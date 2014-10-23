@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5359ed2_7b455372",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2014-10-23T12:59:33Z",
+      "side": 1,
+      "message": "Can you exclude v8-admins from that list and instead give v8-admins push access to it, so that we can give/redraw the access rights on demand.",
+      "revId": "edfdd446f743512941d034a5a2cec88e1765d5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7597ee02_deb7855c",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2014-10-23T12:59:33Z",
+      "side": 1,
+      "message": "Why does the numbering bot forge author/committer here?",
+      "revId": "edfdd446f743512941d034a5a2cec88e1765d5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7597ee02_9ec1fdba",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2014-10-23T12:59:33Z",
+      "side": 1,
+      "message": "Should the chrome commit bot also forge author/committer for a CQ?",
+      "revId": "edfdd446f743512941d034a5a2cec88e1765d5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
