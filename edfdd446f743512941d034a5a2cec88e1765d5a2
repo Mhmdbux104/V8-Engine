@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5359ed2_66adb62c",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-10-24T08:31:15Z",
+      "side": 1,
+      "message": "Done. I\u0027ve given the v8-admins group access to the refs/meta/config ref in the parent \"v8\" project (see the inheritFrom line above).",
+      "parentUuid": "f5359ed2_7b455372",
+      "revId": "edfdd446f743512941d034a5a2cec88e1765d5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7597ee02_deb7855c",
         "filename": "project.config",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f5359ed2_46b2b290",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-10-24T08:31:15Z",
+      "side": 1,
+      "message": "I\u0027m honestly not sure why forge* permissions are necessary for the tags. They\u0027re probably not. But this is how Chromium has it set up and I don\u0027t want to second-guess that right now.",
+      "parentUuid": "7597ee02_deb7855c",
+      "revId": "edfdd446f743512941d034a5a2cec88e1765d5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7597ee02_9ec1fdba",
         "filename": "project.config",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2014-10-23T12:59:33Z",
       "side": 1,
       "message": "Should the chrome commit bot also forge author/committer for a CQ?",
+      "revId": "edfdd446f743512941d034a5a2cec88e1765d5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7597ee02_a4bf06a2",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2014-10-24T08:31:15Z",
+      "side": 1,
+      "message": "definitely not forgeCommitter -- it is the real committer. It is given forgeAuthor permission in the All-Projects ACLs, but I agree that it would be better to show it directly here.",
+      "parentUuid": "7597ee02_9ec1fdba",
       "revId": "edfdd446f743512941d034a5a2cec88e1765d5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
