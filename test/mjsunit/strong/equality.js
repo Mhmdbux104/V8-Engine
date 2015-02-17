@@ -7,8 +7,4 @@
 (function NoSloppyEquality() {
   assertThrows("'use strong'; 0 == 0", SyntaxError);
   assertThrows("'use strong'; 0 != 0", SyntaxError);
-  assertThrows("function f() { 'use strong'; 0 == 0 }", SyntaxError);
-  assertThrows("function f() { 'use strong'; 0 != 0 }", SyntaxError);
-  assertTrue(eval("function f() { 'use strong' } 0 == 0"));
-  assertTrue(eval("function f() { 'use strong' } 0 != 1"));
 })();
