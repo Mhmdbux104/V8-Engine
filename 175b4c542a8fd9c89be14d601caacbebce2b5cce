@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cdfaef2_af1d9954",
+        "filename": "snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002068
+      },
+      "writtenOn": "2016-03-16T16:56:44Z",
+      "side": 1,
+      "message": "This seems equivalent to \"snapshot_toolchain \u003d host_toolchain\"\n\nhttps://code.google.com/p/chromium/codesearch#chromium/src/build/config/BUILDCONFIG.gn\u0026q\u003dhost_toolchain",
+      "revId": "175b4c542a8fd9c89be14d601caacbebce2b5cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
