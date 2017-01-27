@@ -135,6 +135,9 @@ namespace internal {
   TFS(StringCharAt, BUILTIN, kNoExtraICState, StringCharAt)                    \
   TFS(StringCharCodeAt, BUILTIN, kNoExtraICState, StringCharCodeAt)            \
                                                                                \
+  /* Misc helpers */                                                           \
+  TFS(HasProperty, BUILTIN, kNoExtraICState, HasProperty)                      \
+                                                                               \
   /* Interpreter */                                                            \
   ASM(InterpreterEntryTrampoline)                                              \
   ASM(InterpreterPushArgsAndCall)                                              \
@@ -261,6 +264,8 @@ namespace internal {
   CPP(ArrayUnshift)                                                            \
   /* ES6 #sec-array.prototype.entries */                                       \
   TFJ(ArrayPrototypeEntries, 0)                                                \
+  /* ES6 #sec-array.prototype.forEach */                                       \
+  TFJ(ArrayPrototypeForEach, 2)                                                \
   /* ES6 #sec-array.prototype.keys */                                          \
   TFJ(ArrayPrototypeKeys, 0)                                                   \
   /* ES6 #sec-array.prototype.values */                                        \
@@ -620,7 +625,6 @@ namespace internal {
   CPP(ObjectSeal)                                                              \
   CPP(ObjectValues)                                                            \
                                                                                \
-  TFS(HasProperty, BUILTIN, kNoExtraICState, HasProperty)                      \
   TFS(InstanceOf, BUILTIN, kNoExtraICState, Compare)                           \
   TFS(OrdinaryHasInstance, BUILTIN, kNoExtraICState, Compare)                  \
   TFS(ForInFilter, BUILTIN, kNoExtraICState, ForInFilter)                      \

@@ -2269,6 +2269,178 @@ void Builtins::Generate_ArrayPrototypeKeys(
   Generate_ArrayPrototypeIterationMethod<IterationKind::kKeys>(state);
 }
 
+void Builtins::Generate_ArrayPrototypeForEach(
+    compiler::CodeAssemblerState* state) {
+  typedef compiler::Node Node;
+  typedef CodeStubAssembler::Label Label;
+  typedef CodeStubAssembler::Variable Variable;
+  CodeStubAssembler assembler(state);
+
+  Node* receiver = assembler.Parameter(0);
+  Node* callback = assembler.Parameter(1);
+  Node* this_arg = assembler.Parameter(2);
+  Node* context = assembler.Parameter(5);
+
+  // Convert the {receiver} using ToObject.
+  Node* receiver_map;
+  Node* receiver_instance_type;
+  {
+    Variable var_receiver(&assembler, MachineRepresentation::kTagged);
+    Variable var_receiver_map(&assembler,
+                              MachineRepresentation::kTaggedPointer);
+    Variable var_receiver_instance_type(&assembler,
+                                        MachineRepresentation::kWord32);
+
+    Label if_receiverisnotobject(&assembler, Label::kDeferred),
+        if_receiverisobject(&assembler);
+    assembler.GotoIf(assembler.TaggedIsSmi(receiver), &if_receiverisnotobject);
+    var_receiver.Bind(receiver);
+    var_receiver_map.Bind(assembler.LoadMap(receiver));
+    var_receiver_instance_type.Bind(
+        assembler.LoadMapInstanceType(var_receiver_map.value()));
+    assembler.Branch(
+        assembler.IsJSReceiverInstanceType(var_receiver_instance_type.value()),
+        &if_receiverisobject, &if_receiverisnotobject);
+    assembler.Bind(&if_receiverisnotobject);
+    {
+      Callable callable = CodeFactory::ToObject(assembler.isolate());
+      var_receiver.Bind(assembler.CallStub(callable, context, receiver));
+      var_receiver_map.Bind(assembler.LoadMap(var_receiver.value()));
+      var_receiver_instance_type.Bind(
+          assembler.LoadMapInstanceType(var_receiver_map.value()));
+    }
+    assembler.Goto(&if_receiverisobject);
+    assembler.Bind(&if_receiverisobject);
+
+    receiver = var_receiver.value();
+    receiver_map = var_receiver_map.value();
+    receiver_instance_type = var_receiver_instance_type.value();
+  }
+
+  // TODO(bmeurer)
+  Label if_notarray(&assembler), if_array(&assembler);
+  assembler.GotoIf(
+      assembler.Word32NotEqual(receiver_instance_type,
+                               assembler.Int32Constant(JS_ARRAY_TYPE)),
+      &if_notarray);
+  Node* receiver_elements_kind = assembler.LoadMapElementsKind(receiver_map);
+  assembler.Branch(assembler.IsFastElementsKind(receiver_elements_kind),
+                   &if_array, &if_notarray);
+  assembler.Bind(&if_array);
+  {
+    Node* length =
+        assembler.LoadAndUntagObjectField(receiver, JSArray::kLengthOffset);
+
+    Variable var_index(&assembler, MachineRepresentation::kWord32);
+    Label loop(&assembler, &var_index), done_loop(&assembler);
+    var_index.Bind(assembler.Int32Constant(0));
+    assembler.Goto(&loop);
+    assembler.Bind(&loop);
+    {
+      // Load the current {index}.
+      Node* index = var_index.value();
+
+      // Check if {index} is still less than {length}.
+      assembler.GotoUnless(assembler.Uint32LessThan(index, length), &done_loop);
+
+      Node* elements =
+          assembler.LoadObjectField(receiver, JSArray::kElementsOffset);
+      Node* elements_length =
+          assembler.LoadAndUntagFixedArrayBaseLength(elements);
+      assembler.GotoUnless(assembler.Uint32LessThan(index, elements_length),
+                           &done_loop);
+
+      // Load the element at the given {index} from the {elements}.
+      Node* element = assembler.LoadFixedArrayElement(elements, index);
+
+      // Invoke the {callback} with the given {element}.
+      Callable callable = CodeFactory::Call(assembler.isolate());
+      assembler.CallJS(callable, context, callback, this_arg, element, index,
+                       receiver);
+
+      // Increment {index} and run another iteration.
+      index = assembler.Int32Add(index, assembler.Int32Constant(1));
+      var_index.Bind(index);
+      assembler.Goto(&loop);
+    }
+    assembler.Bind(&done_loop);
+    assembler.Return(assembler.UndefinedConstant());
+  }
+  assembler.Bind(&if_notarray);
+  // TODO(bmeurer)
+
+  // Load the "length" of the {receiver}.
+  Node* length;
+  {
+    Callable callable = CodeFactory::GetProperty(assembler.isolate());
+    length = assembler.CallStub(
+        callable, context, receiver,
+        assembler.HeapConstant(assembler.factory()->length_string()));
+  }
+
+  // Convert the {length} using ToLength.
+  {
+    Callable callable = CodeFactory::ToLength(assembler.isolate());
+    length = assembler.CallStub(callable, context, length);
+  }
+
+  // Check that {callback} is actually callable.
+  {
+    Label if_callable(&assembler), if_notcallable(&assembler, Label::kDeferred);
+    assembler.GotoIf(assembler.TaggedIsSmi(callback), &if_notcallable);
+    Node* callback_map = assembler.LoadMap(callback);
+    assembler.Branch(assembler.IsCallableMap(callback_map), &if_callable,
+                     &if_notcallable);
+    assembler.Bind(&if_notcallable);
+    {
+      Node* result = assembler.CallRuntime(Runtime::kThrowCalledNonCallable,
+                                           context, callback);
+      assembler.Return(result);
+    }
+    assembler.Bind(&if_callable);
+  }
+
+  // Loop over all the elements up to {length}.
+  Variable var_index(&assembler, MachineRepresentation::kTagged);
+  Label loop(&assembler, &var_index), done_loop(&assembler),
+      next_loop(&assembler);
+  var_index.Bind(assembler.SmiConstant(Smi::kZero));
+  assembler.Goto(&loop);
+  assembler.Bind(&loop);
+  {
+    // Load the current {index}.
+    Node* index = var_index.value();
+
+    // Check if {index} is still less than {length}.
+    assembler.GotoUnlessNumberLessThan(index, length, &done_loop);
+
+    // Check if {receiver} has the given {index}.
+    // TODO(bmeurer): Introduce a HasElement builtin?
+    Callable has_property = CodeFactory::HasProperty(assembler.isolate());
+    Node* present = assembler.CallStub(has_property, context, index, receiver);
+    assembler.GotoIf(assembler.IsFalse(present), &next_loop);
+
+    // Load the element at the given {index} from the {receiver}.
+    // TODO(bmeurer): Introduce a GetElement builtin?
+    Callable get_property = CodeFactory::GetProperty(assembler.isolate());
+    Node* element = assembler.CallStub(get_property, context, receiver, index);
+
+    // Invoke the {callback} with the given {element}.
+    Callable callable = CodeFactory::Call(assembler.isolate());
+    assembler.CallJS(callable, context, callback, this_arg, element, index,
+                     receiver);
+
+    // Increment {index} and run another iteration.
+    assembler.Goto(&next_loop);
+    assembler.Bind(&next_loop);
+    index = assembler.NumberInc(index);
+    var_index.Bind(index);
+    assembler.Goto(&loop);
+  }
+  assembler.Bind(&done_loop);
+  assembler.Return(assembler.UndefinedConstant());
+}
+
 void Builtins::Generate_ArrayIteratorPrototypeNext(
     compiler::CodeAssemblerState* state) {
   typedef compiler::Node Node;
