@@ -748,12 +748,43 @@ static void Generate_InterpreterPushArgs(MacroAssembler* masm,
   __ negp(scratch);
   __ addp(scratch, start_address);
 
-  // Push the arguments.
+  const int kLoopUnrollIters = 4;
   Label loop_header, loop_check;
+
+  if (kLoopUnrollIters > 1) {
+    // Labels for the "remainder" pushes after the loop unrolling.
+    // We don't need labels for 0, because then we can go straight to the loop,
+    // or (kLoopUnrollIters - 1), because then we just fall through.
+    Label loop_pre[kLoopUnrollIters - 2];
+
+    __ andp(num_args, Immediate(kLoopUnrollIters - 1));
+    // Jump directly to the loop check if (num_args % kLoopUnrollIters) == 0.
+    __ j(zero, &loop_check);
+
+    // Otherwise, jump to the setup ops
+    for (int i = 1; i < kLoopUnrollIters - 1; ++i) {
+      __ cmpp(num_args, Immediate(i));
+      __ j(equal, &loop_pre[i - 1]);
+    }
+    // Fall-through for (num_args % kLoopUnrollIters) == (kLoopUnrollIters - 1).
+
+    // Push the first couple of operands so the remainder can be loop unrolled.
+    __ Push(Operand(start_address, 0));
+    __ subp(start_address, Immediate(kPointerSize));
+    for (int i = kLoopUnrollIters - 2; i > 0; --i) {
+      __ bind(&loop_pre[i - 1]);
+      __ Push(Operand(start_address, 0));
+      __ subp(start_address, Immediate(kPointerSize));
+    }
+  }
   __ j(always, &loop_check);
+
+  // Push the arguments.
   __ bind(&loop_header);
-  __ Push(Operand(start_address, 0));
-  __ subp(start_address, Immediate(kPointerSize));
+  for (int i = 0; i < kLoopUnrollIters; ++i) {
+    __ Push(Operand(start_address, i * -kPointerSize));
+  }
+  __ subp(start_address, Immediate(kLoopUnrollIters * kPointerSize));
   __ bind(&loop_check);
   __ cmpp(start_address, scratch);
   __ j(greater, &loop_header, Label::kNear);
@@ -782,7 +813,7 @@ void Builtins::Generate_InterpreterPushArgsAndCallImpl(
   // Pop return address to allow tail-call after pushing arguments.
   __ PopReturnAddressTo(kScratchRegister);
 
-  // rbx and rdx will be modified.
+  // rcx, rbx and rdx will be modified.
   Generate_InterpreterPushArgs(masm, rcx, rbx, rdx);
 
   // Call the target.
@@ -834,8 +865,11 @@ void Builtins::Generate_InterpreterPushArgsAndConstructImpl(
   // Push slot for the receiver to be constructed.
   __ Push(Immediate(0));
 
-  // rcx and r8 will be modified.
-  Generate_InterpreterPushArgs(masm, rax, rcx, r8);
+  // Move rax to r9 so that it can be clobbered.
+  __ Move(r9, rax);
+
+  // r9, rcx and r8 will be modified.
+  Generate_InterpreterPushArgs(masm, r9, rcx, r8);
 
   // Push return address in preparation for the tail-call.
   __ PushReturnAddressFrom(kScratchRegister);
@@ -893,7 +927,7 @@ void Builtins::Generate_InterpreterPushArgsAndConstructArray(
   // Pop return address to allow tail-call after pushing arguments.
   __ PopReturnAddressTo(kScratchRegister);
 
-  // rcx and rdi will be modified.
+  // r8, rcx and rdi will be modified.
   Generate_InterpreterPushArgs(masm, r8, rcx, rdi);
 
   // Push return address in preparation for the tail-call.
