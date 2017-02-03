@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feb8743a_4214f657",
+        "filename": "test/mjsunit/wasm/trap-location.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-02-03T13:39:38Z",
+      "side": 1,
+      "message": "I think this should be --no-wasm-trap-if.\n\nAlso, shouldn\u0027t we run the test in both configurations?\nI don\u0027t know how to do this nicely though. Just copying the whole file seems wrong.\nMaybe a runtime function to flip the flag? But then we need to ensure that the code gets recompiled.",
+      "revId": "e7880c6c19e3868049587fce3b3205b271185de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
