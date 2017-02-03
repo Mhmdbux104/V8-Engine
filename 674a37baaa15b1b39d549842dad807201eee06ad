@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9c1dfc8_5d7be6d5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4134,
+      "author": {
+        "id": 1118574
+      },
+      "writtenOn": "2017-02-03T19:21:03Z",
+      "side": 1,
+      "message": "This is not correct, you cannot just return the Smi. For example -1 has to be returned as 0xffffffff, so HeapNumber 4294967296.",
+      "range": {
+        "startLine": 4134,
+        "startChar": 11,
+        "endLine": 4134,
+        "endChar": 22
+      },
+      "revId": "674a37baaa15b1b39d549842dad807201eee06ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cdfb50d_cd5a1fe3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4143,
+      "author": {
+        "id": 1118574
+      },
+      "writtenOn": "2017-02-03T19:21:03Z",
+      "side": 1,
+      "message": "ToNumber can also return a Smi, which would crash with LoadHeapNumberValue.",
+      "range": {
+        "startLine": 4143,
+        "startChar": 24,
+        "endLine": 4143,
+        "endChar": 43
+      },
+      "revId": "674a37baaa15b1b39d549842dad807201eee06ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
