@@ -45,6 +45,24 @@
       "revId": "674a37baaa15b1b39d549842dad807201eee06ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f577ddb6_688fccac",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4143,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2017-02-03T19:30:49Z",
+      "side": 1,
+      "message": "Yep, didn\u0027t intend to remove the re-check for Smi. Will add it back.",
+      "parentUuid": "6cdfb50d_cd5a1fe3",
+      "revId": "674a37baaa15b1b39d549842dad807201eee06ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
