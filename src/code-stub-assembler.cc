@@ -4128,39 +4128,25 @@ Node* CodeStubAssembler::ToUint32(Node* context, Node* input) {
 
   Variable var_result(this, MachineRepresentation::kTagged, input);
 
-  // Early exit for positive smis.
+  // Early exit for smis.
   {
-    // TODO(jgruber): This branch and the recheck below can be removed once we
+    // TODO(jgruber): this branch and the recheck below can be removed once we
     // have a ToNumber with multiple exits.
     Label next(this, Label::kDeferred);
-    Branch(TaggedIsPositiveSmi(input), &out, &next);
+    Branch(TaggedIsSmi(input), &out, &next);
     Bind(&next);
   }
 
   Node* const number = ToNumber(context, input);
   var_result.Bind(number);
 
-  // Perhaps we have a positive smi now.
+  // Perhaps we have a smi now.
   {
     Label next(this, Label::kDeferred);
-    Branch(TaggedIsPositiveSmi(number), &out, &next);
+    Branch(TaggedIsSmi(input), &out, &next);
     Bind(&next);
   }
 
-  Label if_isnegativesmi(this), if_isheapnumber(this);
-  Branch(TaggedIsSmi(number), &if_isnegativesmi, &if_isheapnumber);
-
-  Bind(&if_isnegativesmi);
-  {
-    // floor({input}) mod 2^32 === {input} + 2^32.
-    Node* const float_number = SmiToFloat64(number);
-    Node* const float_result = Float64Add(float_number, float_two_32);
-    Node* const result = ChangeFloat64ToTagged(float_result);
-    var_result.Bind(result);
-    Goto(&out);
-  }
-
-  Bind(&if_isheapnumber);
   {
     Label return_zero(this);
     Node* const value = LoadHeapNumberValue(number);
