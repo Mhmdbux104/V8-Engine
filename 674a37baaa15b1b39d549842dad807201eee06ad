@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "e132f04e_3c74c685",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4134,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2017-02-05T16:39:14Z",
+      "side": 1,
+      "message": "Gotcha. I was thinking about this from a FFI point of view. This function still needs to produce a JS Value, and you\u0027re right that 4294967295 (fixed your typo) cannot be represented as Smi. Will fix. \n\nEven in the FFI case, returning the smi isn\u0027t the correct answer. We\u0027ll need to return the unshifted int value. At least this exercise fixed my mental model. Thanks!",
+      "parentUuid": "a9c1dfc8_5d7be6d5",
+      "revId": "674a37baaa15b1b39d549842dad807201eee06ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cdfb50d_cd5a1fe3",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 1
