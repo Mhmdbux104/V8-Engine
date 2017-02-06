@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "063ceb4d_c6a696fb",
+        "filename": "tools/foozzie/v8_mock.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-02-06T11:45:15Z",
+      "side": 1,
+      "message": "performance.now is used very rarely, so I don\u0027t think we need something better to retain coverage. This is to just shut it up.",
+      "range": {
+        "startLine": 56,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "11a9eeca310d66ee15557caf8be19cda05ad09ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
