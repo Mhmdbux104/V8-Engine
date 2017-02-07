@@ -26,6 +26,13 @@ static int GetIndex(FeedbackSlot slot) {
   return FeedbackVector::GetIndex(slot);
 }
 
+static AstValueFactory* GetAstValueFactory(HandleAndZoneScope* handles) {
+  Isolate* isolate = handles->main_isolate();
+  Zone* zone = handles->main_zone();
+  return new AstValueFactory(zone, isolate->ast_string_constants(),
+                             isolate->heap()->HashSeed());
+}
+
 TEST(InterpreterReturn) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
@@ -125,7 +132,6 @@ TEST(InterpreterLoadFalse) {
 TEST(InterpreterLoadLiteral) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
-  Factory* factory = isolate->factory();
 
   // Small Smis.
   for (int i = -128; i < 128; i++) {
@@ -154,9 +160,13 @@ TEST(InterpreterLoadLiteral) {
 
   // Heap numbers.
   {
+    AstValueFactory* ast_factory = GetAstValueFactory(&handles);
+
     BytecodeArrayBuilder builder(isolate, handles.main_zone(), 1, 0, 0);
 
-    builder.LoadLiteral(factory->NewHeapNumber(-2.1e19)).Return();
+    builder.LoadLiteral(ast_factory->NewNumber(-2.1e19)).Return();
+
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array);
@@ -167,16 +177,20 @@ TEST(InterpreterLoadLiteral) {
 
   // Strings.
   {
+    AstValueFactory* ast_factory = GetAstValueFactory(&handles);
+
     BytecodeArrayBuilder builder(isolate, handles.main_zone(), 1, 0, 0);
 
-    Handle<i::String> string = factory->NewStringFromAsciiChecked("String");
-    builder.LoadLiteral(string).Return();
+    const AstRawString* raw_string = ast_factory->GetOneByteString("String");
+    builder.LoadLiteral(raw_string).Return();
+
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array);
     auto callable = tester.GetCallable<>();
     Handle<Object> return_val = callable().ToHandleChecked();
-    CHECK(i::String::cast(*return_val)->Equals(*string));
+    CHECK(i::String::cast(*return_val)->Equals(*raw_string->string()));
   }
 }
 
@@ -349,6 +363,7 @@ TEST(InterpreterBinaryOpsHeapNumber) {
         HandleAndZoneScope handles;
         Isolate* isolate = handles.main_isolate();
         Factory* factory = isolate->factory();
+        AstValueFactory* ast_factory = GetAstValueFactory(&handles);
         Zone zone(isolate->allocator(), ZONE_NAME);
         BytecodeArrayBuilder builder(isolate, handles.main_zone(), 1, 0, 1);
 
@@ -360,11 +375,12 @@ TEST(InterpreterBinaryOpsHeapNumber) {
         Register reg(0);
         double lhs = lhs_inputs[l];
         double rhs = rhs_inputs[r];
-        builder.LoadLiteral(factory->NewNumber(lhs))
+        builder.LoadLiteral(ast_factory->NewNumber(lhs))
             .StoreAccumulatorInRegister(reg)
-            .LoadLiteral(factory->NewNumber(rhs))
+            .LoadLiteral(ast_factory->NewNumber(rhs))
             .BinaryOperation(kArithmeticOperators[o], reg, GetIndex(slot))
             .Return();
+        ast_factory->Internalize(isolate);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
         InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -383,41 +399,42 @@ TEST(InterpreterStringAdd) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   Zone zone(isolate->allocator(), ZONE_NAME);
 
   struct TestCase {
-    Handle<Object> lhs;
-    Handle<Object> rhs;
+    const AstRawString* lhs;
+    const AstValue* rhs;
     Handle<Object> expected_value;
     int32_t expected_feedback;
   } test_cases[] = {
-      {factory->NewStringFromStaticChars("a"),
-       factory->NewStringFromStaticChars("b"),
+      {ast_factory->GetOneByteString("a"),
+       ast_factory->NewString(ast_factory->GetOneByteString("b")),
        factory->NewStringFromStaticChars("ab"),
        BinaryOperationFeedback::kString},
-      {factory->NewStringFromStaticChars("aaaaaa"),
-       factory->NewStringFromStaticChars("b"),
+      {ast_factory->GetOneByteString("aaaaaa"),
+       ast_factory->NewString(ast_factory->GetOneByteString("b")),
        factory->NewStringFromStaticChars("aaaaaab"),
        BinaryOperationFeedback::kString},
-      {factory->NewStringFromStaticChars("aaa"),
-       factory->NewStringFromStaticChars("bbbbb"),
+      {ast_factory->GetOneByteString("aaa"),
+       ast_factory->NewString(ast_factory->GetOneByteString("bbbbb")),
        factory->NewStringFromStaticChars("aaabbbbb"),
        BinaryOperationFeedback::kString},
-      {factory->NewStringFromStaticChars(""),
-       factory->NewStringFromStaticChars("b"),
+      {ast_factory->GetOneByteString(""),
+       ast_factory->NewString(ast_factory->GetOneByteString("b")),
        factory->NewStringFromStaticChars("b"),
        BinaryOperationFeedback::kString},
-      {factory->NewStringFromStaticChars("a"),
-       factory->NewStringFromStaticChars(""),
+      {ast_factory->GetOneByteString("a"),
+       ast_factory->NewString(ast_factory->GetOneByteString("")),
        factory->NewStringFromStaticChars("a"),
        BinaryOperationFeedback::kString},
-      {factory->NewStringFromStaticChars("1.11"), factory->NewHeapNumber(2.5),
+      {ast_factory->GetOneByteString("1.11"), ast_factory->NewNumber(2.5),
        factory->NewStringFromStaticChars("1.112.5"),
        BinaryOperationFeedback::kAny},
-      {factory->NewStringFromStaticChars("-1.11"), factory->NewHeapNumber(2.56),
+      {ast_factory->GetOneByteString("-1.11"), ast_factory->NewNumber(2.56),
        factory->NewStringFromStaticChars("-1.112.56"),
        BinaryOperationFeedback::kAny},
-      {factory->NewStringFromStaticChars(""), factory->NewHeapNumber(2.5),
+      {ast_factory->GetOneByteString(""), ast_factory->NewNumber(2.5),
        factory->NewStringFromStaticChars("2.5"), BinaryOperationFeedback::kAny},
   };
 
@@ -434,6 +451,7 @@ TEST(InterpreterStringAdd) {
         .LoadLiteral(test_cases[i].rhs)
         .BinaryOperation(Token::Value::ADD, reg, GetIndex(slot))
         .Return();
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -476,6 +494,7 @@ TEST(InterpreterParameter8) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone zone(isolate->allocator(), ZONE_NAME);
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   BytecodeArrayBuilder builder(isolate, handles.main_zone(), 8, 0, 0);
 
   FeedbackVectorSpec feedback_spec(&zone);
@@ -499,6 +518,7 @@ TEST(InterpreterParameter8) {
       .BinaryOperation(Token::Value::ADD, builder.Parameter(6), GetIndex(slot5))
       .BinaryOperation(Token::Value::ADD, builder.Parameter(7), GetIndex(slot6))
       .Return();
+  ast_factory->Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -524,121 +544,111 @@ TEST(InterpreterBinaryOpTypeFeedback) {
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
   i::Zone zone(isolate->allocator(), ZONE_NAME);
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
 
   struct BinaryOpExpectation {
     Token::Value op;
-    Handle<Object> arg1;
-    Handle<Object> arg2;
+    const AstValue* arg1;
+    const AstValue* arg2;
     Handle<Object> result;
     int32_t feedback;
   };
 
   BinaryOpExpectation const kTestCases[] = {
       // ADD
-      {Token::Value::ADD, Handle<Smi>(Smi::FromInt(2), isolate),
-       Handle<Smi>(Smi::FromInt(3), isolate),
+      {Token::Value::ADD, ast_factory->NewSmi(2), ast_factory->NewSmi(3),
        Handle<Smi>(Smi::FromInt(5), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::ADD, Handle<Smi>(Smi::FromInt(Smi::kMaxValue), isolate),
-       Handle<Smi>(Smi::FromInt(1), isolate),
+      {Token::Value::ADD, ast_factory->NewSmi(Smi::kMaxValue),
+       ast_factory->NewSmi(1),
        isolate->factory()->NewHeapNumber(Smi::kMaxValue + 1.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::ADD, isolate->factory()->NewHeapNumber(3.1415),
-       Handle<Smi>(Smi::FromInt(3), isolate),
-       isolate->factory()->NewHeapNumber(3.1415 + 3),
+      {Token::Value::ADD, ast_factory->NewNumber(3.1415),
+       ast_factory->NewSmi(3), isolate->factory()->NewHeapNumber(3.1415 + 3),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::ADD, isolate->factory()->NewHeapNumber(3.1415),
-       isolate->factory()->NewHeapNumber(1.4142),
+      {Token::Value::ADD, ast_factory->NewNumber(3.1415),
+       ast_factory->NewNumber(1.4142),
        isolate->factory()->NewHeapNumber(3.1415 + 1.4142),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::ADD, isolate->factory()->NewStringFromAsciiChecked("foo"),
-       isolate->factory()->NewStringFromAsciiChecked("bar"),
+      {Token::Value::ADD,
+       ast_factory->NewString(ast_factory->GetOneByteString("foo")),
+       ast_factory->NewString(ast_factory->GetOneByteString("bar")),
        isolate->factory()->NewStringFromAsciiChecked("foobar"),
        BinaryOperationFeedback::kString},
-      {Token::Value::ADD, Handle<Smi>(Smi::FromInt(2), isolate),
-       isolate->factory()->NewStringFromAsciiChecked("2"),
+      {Token::Value::ADD, ast_factory->NewSmi(2),
+       ast_factory->NewString(ast_factory->GetOneByteString("2")),
        isolate->factory()->NewStringFromAsciiChecked("22"),
        BinaryOperationFeedback::kAny},
       // SUB
-      {Token::Value::SUB, Handle<Smi>(Smi::FromInt(2), isolate),
-       Handle<Smi>(Smi::FromInt(3), isolate),
+      {Token::Value::SUB, ast_factory->NewSmi(2), ast_factory->NewSmi(3),
        Handle<Smi>(Smi::FromInt(-1), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::SUB, Handle<Smi>(Smi::FromInt(Smi::kMinValue), isolate),
-       Handle<Smi>(Smi::FromInt(1), isolate),
+      {Token::Value::SUB, ast_factory->NewSmi(Smi::kMinValue),
+       ast_factory->NewSmi(1),
        isolate->factory()->NewHeapNumber(Smi::kMinValue - 1.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::SUB, isolate->factory()->NewHeapNumber(3.1415),
-       Handle<Smi>(Smi::FromInt(3), isolate),
-       isolate->factory()->NewHeapNumber(3.1415 - 3),
+      {Token::Value::SUB, ast_factory->NewNumber(3.1415),
+       ast_factory->NewSmi(3), isolate->factory()->NewHeapNumber(3.1415 - 3),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::SUB, isolate->factory()->NewHeapNumber(3.1415),
-       isolate->factory()->NewHeapNumber(1.4142),
+      {Token::Value::SUB, ast_factory->NewNumber(3.1415),
+       ast_factory->NewNumber(1.4142),
        isolate->factory()->NewHeapNumber(3.1415 - 1.4142),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::SUB, Handle<Smi>(Smi::FromInt(2), isolate),
-       isolate->factory()->NewStringFromAsciiChecked("1"),
+      {Token::Value::SUB, ast_factory->NewSmi(2),
+       ast_factory->NewString(ast_factory->GetOneByteString("1")),
        Handle<Smi>(Smi::FromInt(1), isolate), BinaryOperationFeedback::kAny},
       // MUL
-      {Token::Value::MUL, Handle<Smi>(Smi::FromInt(2), isolate),
-       Handle<Smi>(Smi::FromInt(3), isolate),
+      {Token::Value::MUL, ast_factory->NewSmi(2), ast_factory->NewSmi(3),
        Handle<Smi>(Smi::FromInt(6), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::MUL, Handle<Smi>(Smi::FromInt(Smi::kMinValue), isolate),
-       Handle<Smi>(Smi::FromInt(2), isolate),
+      {Token::Value::MUL, ast_factory->NewSmi(Smi::kMinValue),
+       ast_factory->NewSmi(2),
        isolate->factory()->NewHeapNumber(Smi::kMinValue * 2.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::MUL, isolate->factory()->NewHeapNumber(3.1415),
-       Handle<Smi>(Smi::FromInt(3), isolate),
-       isolate->factory()->NewHeapNumber(3 * 3.1415),
+      {Token::Value::MUL, ast_factory->NewNumber(3.1415),
+       ast_factory->NewSmi(3), isolate->factory()->NewHeapNumber(3 * 3.1415),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::MUL, isolate->factory()->NewHeapNumber(3.1415),
-       isolate->factory()->NewHeapNumber(1.4142),
+      {Token::Value::MUL, ast_factory->NewNumber(3.1415),
+       ast_factory->NewNumber(1.4142),
        isolate->factory()->NewHeapNumber(3.1415 * 1.4142),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::MUL, Handle<Smi>(Smi::FromInt(2), isolate),
-       isolate->factory()->NewStringFromAsciiChecked("1"),
+      {Token::Value::MUL, ast_factory->NewSmi(2),
+       ast_factory->NewString(ast_factory->GetOneByteString("1")),
        Handle<Smi>(Smi::FromInt(2), isolate), BinaryOperationFeedback::kAny},
       // DIV
-      {Token::Value::DIV, Handle<Smi>(Smi::FromInt(6), isolate),
-       Handle<Smi>(Smi::FromInt(3), isolate),
+      {Token::Value::DIV, ast_factory->NewSmi(6), ast_factory->NewSmi(3),
        Handle<Smi>(Smi::FromInt(2), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::DIV, Handle<Smi>(Smi::FromInt(3), isolate),
-       Handle<Smi>(Smi::FromInt(2), isolate),
+      {Token::Value::DIV, ast_factory->NewSmi(3), ast_factory->NewSmi(2),
        isolate->factory()->NewHeapNumber(3.0 / 2.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::DIV, isolate->factory()->NewHeapNumber(3.1415),
-       Handle<Smi>(Smi::FromInt(3), isolate),
-       isolate->factory()->NewHeapNumber(3.1415 / 3),
+      {Token::Value::DIV, ast_factory->NewNumber(3.1415),
+       ast_factory->NewSmi(3), isolate->factory()->NewHeapNumber(3.1415 / 3),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::DIV, isolate->factory()->NewHeapNumber(3.1415),
-       isolate->factory()->NewHeapNumber(
-           -std::numeric_limits<double>::infinity()),
+      {Token::Value::DIV, ast_factory->NewNumber(3.1415),
+       ast_factory->NewNumber(-std::numeric_limits<double>::infinity()),
        isolate->factory()->NewHeapNumber(-0.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::DIV, Handle<Smi>(Smi::FromInt(2), isolate),
-       isolate->factory()->NewStringFromAsciiChecked("1"),
+      {Token::Value::DIV, ast_factory->NewSmi(2),
+       ast_factory->NewString(ast_factory->GetOneByteString("1")),
        Handle<Smi>(Smi::FromInt(2), isolate), BinaryOperationFeedback::kAny},
       // MOD
-      {Token::Value::MOD, Handle<Smi>(Smi::FromInt(5), isolate),
-       Handle<Smi>(Smi::FromInt(3), isolate),
+      {Token::Value::MOD, ast_factory->NewSmi(5), ast_factory->NewSmi(3),
        Handle<Smi>(Smi::FromInt(2), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::MOD, Handle<Smi>(Smi::FromInt(-4), isolate),
-       Handle<Smi>(Smi::FromInt(2), isolate),
+      {Token::Value::MOD, ast_factory->NewSmi(-4), ast_factory->NewSmi(2),
        isolate->factory()->NewHeapNumber(-0.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::MOD, isolate->factory()->NewHeapNumber(3.1415),
-       Handle<Smi>(Smi::FromInt(3), isolate),
+      {Token::Value::MOD, ast_factory->NewNumber(3.1415),
+       ast_factory->NewSmi(3),
        isolate->factory()->NewHeapNumber(fmod(3.1415, 3.0)),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::MOD, isolate->factory()->NewHeapNumber(-3.1415),
-       isolate->factory()->NewHeapNumber(-1.4142),
+      {Token::Value::MOD, ast_factory->NewNumber(-3.1415),
+       ast_factory->NewNumber(-1.4142),
        isolate->factory()->NewHeapNumber(fmod(-3.1415, -1.4142)),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::MOD, Handle<Smi>(Smi::FromInt(3), isolate),
-       isolate->factory()->NewStringFromAsciiChecked("-2"),
+      {Token::Value::MOD, ast_factory->NewSmi(3),
+       ast_factory->NewString(ast_factory->GetOneByteString("-2")),
        Handle<Smi>(Smi::FromInt(1), isolate), BinaryOperationFeedback::kAny}};
 
   for (const BinaryOpExpectation& test_case : kTestCases) {
@@ -657,6 +667,7 @@ TEST(InterpreterBinaryOpTypeFeedback) {
         .BinaryOperation(test_case.op, reg, GetIndex(slot0))
         .Return();
 
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -674,10 +685,11 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
   i::Zone zone(isolate->allocator(), ZONE_NAME);
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
 
   struct BinaryOpExpectation {
     Token::Value op;
-    Handle<Object> arg1;
+    const AstValue* arg1;
     int32_t arg2;
     Handle<Object> result;
     int32_t feedback;
@@ -685,64 +697,69 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
 
   BinaryOpExpectation const kTestCases[] = {
       // ADD
-      {Token::Value::ADD, Handle<Smi>(Smi::FromInt(2), isolate), 42,
+      {Token::Value::ADD, ast_factory->NewSmi(2), 42,
        Handle<Smi>(Smi::FromInt(44), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::ADD, Handle<Smi>(Smi::FromInt(2), isolate), Smi::kMaxValue,
+      {Token::Value::ADD, ast_factory->NewSmi(2), Smi::kMaxValue,
        isolate->factory()->NewHeapNumber(Smi::kMaxValue + 2.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::ADD, isolate->factory()->NewHeapNumber(3.1415), 2,
+      {Token::Value::ADD, ast_factory->NewNumber(3.1415), 2,
        isolate->factory()->NewHeapNumber(3.1415 + 2.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::ADD, isolate->factory()->NewStringFromAsciiChecked("2"), 2,
+      {Token::Value::ADD,
+       ast_factory->NewString(ast_factory->GetOneByteString("2")), 2,
        isolate->factory()->NewStringFromAsciiChecked("22"),
        BinaryOperationFeedback::kAny},
       // SUB
-      {Token::Value::SUB, Handle<Smi>(Smi::FromInt(2), isolate), 42,
+      {Token::Value::SUB, ast_factory->NewSmi(2), 42,
        Handle<Smi>(Smi::FromInt(-40), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::SUB, Handle<Smi>(Smi::FromInt(Smi::kMinValue), isolate), 1,
+      {Token::Value::SUB, ast_factory->NewSmi(Smi::kMinValue), 1,
        isolate->factory()->NewHeapNumber(Smi::kMinValue - 1.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::SUB, isolate->factory()->NewHeapNumber(3.1415), 2,
+      {Token::Value::SUB, ast_factory->NewNumber(3.1415), 2,
        isolate->factory()->NewHeapNumber(3.1415 - 2.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::SUB, isolate->factory()->NewStringFromAsciiChecked("2"), 2,
+      {Token::Value::SUB,
+       ast_factory->NewString(ast_factory->GetOneByteString("2")), 2,
        Handle<Smi>(Smi::kZero, isolate), BinaryOperationFeedback::kAny},
       // BIT_OR
-      {Token::Value::BIT_OR, Handle<Smi>(Smi::FromInt(4), isolate), 1,
+      {Token::Value::BIT_OR, ast_factory->NewSmi(4), 1,
        Handle<Smi>(Smi::FromInt(5), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::BIT_OR, isolate->factory()->NewHeapNumber(3.1415), 8,
+      {Token::Value::BIT_OR, ast_factory->NewNumber(3.1415), 8,
        Handle<Smi>(Smi::FromInt(11), isolate),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::BIT_OR, isolate->factory()->NewStringFromAsciiChecked("2"),
-       1, Handle<Smi>(Smi::FromInt(3), isolate), BinaryOperationFeedback::kAny},
+      {Token::Value::BIT_OR,
+       ast_factory->NewString(ast_factory->GetOneByteString("2")), 1,
+       Handle<Smi>(Smi::FromInt(3), isolate), BinaryOperationFeedback::kAny},
       // BIT_AND
-      {Token::Value::BIT_AND, Handle<Smi>(Smi::FromInt(3), isolate), 1,
+      {Token::Value::BIT_AND, ast_factory->NewSmi(3), 1,
        Handle<Smi>(Smi::FromInt(1), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::BIT_AND, isolate->factory()->NewHeapNumber(3.1415), 2,
+      {Token::Value::BIT_AND, ast_factory->NewNumber(3.1415), 2,
        Handle<Smi>(Smi::FromInt(2), isolate), BinaryOperationFeedback::kNumber},
       {Token::Value::BIT_AND,
-       isolate->factory()->NewStringFromAsciiChecked("2"), 1,
+       ast_factory->NewString(ast_factory->GetOneByteString("2")), 1,
        Handle<Smi>(Smi::kZero, isolate), BinaryOperationFeedback::kAny},
       // SHL
-      {Token::Value::SHL, Handle<Smi>(Smi::FromInt(3), isolate), 1,
+      {Token::Value::SHL, ast_factory->NewSmi(3), 1,
        Handle<Smi>(Smi::FromInt(6), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::SHL, isolate->factory()->NewHeapNumber(3.1415), 2,
+      {Token::Value::SHL, ast_factory->NewNumber(3.1415), 2,
        Handle<Smi>(Smi::FromInt(12), isolate),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::SHL, isolate->factory()->NewStringFromAsciiChecked("2"), 1,
+      {Token::Value::SHL,
+       ast_factory->NewString(ast_factory->GetOneByteString("2")), 1,
        Handle<Smi>(Smi::FromInt(4), isolate), BinaryOperationFeedback::kAny},
       // SAR
-      {Token::Value::SAR, Handle<Smi>(Smi::FromInt(3), isolate), 1,
+      {Token::Value::SAR, ast_factory->NewSmi(3), 1,
        Handle<Smi>(Smi::FromInt(1), isolate),
        BinaryOperationFeedback::kSignedSmall},
-      {Token::Value::SAR, isolate->factory()->NewHeapNumber(3.1415), 2,
+      {Token::Value::SAR, ast_factory->NewNumber(3.1415), 2,
        Handle<Smi>(Smi::kZero, isolate), BinaryOperationFeedback::kNumber},
-      {Token::Value::SAR, isolate->factory()->NewStringFromAsciiChecked("2"), 1,
+      {Token::Value::SAR,
+       ast_factory->NewString(ast_factory->GetOneByteString("2")), 1,
        Handle<Smi>(Smi::FromInt(1), isolate), BinaryOperationFeedback::kAny}};
 
   for (const BinaryOpExpectation& test_case : kTestCases) {
@@ -761,6 +778,7 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
         .BinaryOperation(test_case.op, reg, GetIndex(slot0))
         .Return();
 
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1029,7 +1047,7 @@ TEST(InterpreterStoreUnallocated) {
 TEST(InterpreterLoadNamedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
-  Factory* factory = isolate->factory();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   Zone zone(isolate->allocator(), ZONE_NAME);
 
   FeedbackVectorSpec feedback_spec(&zone);
@@ -1038,13 +1056,13 @@ TEST(InterpreterLoadNamedProperty) {
   Handle<i::FeedbackMetadata> metadata =
       NewFeedbackMetadata(isolate, &feedback_spec);
 
-  Handle<i::String> name = factory->NewStringFromAsciiChecked("val");
-  name = factory->string_table()->LookupString(isolate, name);
+  const AstRawString* name = ast_factory->GetOneByteString("val");
 
   BytecodeArrayBuilder builder(isolate, handles.main_zone(), 1, 0, 0);
 
   builder.LoadNamedProperty(builder.Parameter(0), name, GetIndex(slot))
       .Return();
+  ast_factory->Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1082,7 +1100,7 @@ TEST(InterpreterLoadNamedProperty) {
 TEST(InterpreterLoadKeyedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
-  Factory* factory = isolate->factory();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   Zone zone(isolate->allocator(), ZONE_NAME);
 
   FeedbackVectorSpec feedback_spec(&zone);
@@ -1091,14 +1109,14 @@ TEST(InterpreterLoadKeyedProperty) {
   Handle<i::FeedbackMetadata> metadata =
       NewFeedbackMetadata(isolate, &feedback_spec);
 
-  Handle<i::String> key = factory->NewStringFromAsciiChecked("key");
-  key = factory->string_table()->LookupString(isolate, key);
+  const AstRawString* key = ast_factory->GetOneByteString("key");
 
   BytecodeArrayBuilder builder(isolate, handles.main_zone(), 1, 0, 1);
 
   builder.LoadLiteral(key)
       .LoadKeyedProperty(builder.Parameter(0), GetIndex(slot))
       .Return();
+  ast_factory->Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1124,7 +1142,7 @@ TEST(InterpreterLoadKeyedProperty) {
 TEST(InterpreterStoreNamedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
-  Factory* factory = isolate->factory();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   Zone zone(isolate->allocator(), ZONE_NAME);
 
   FeedbackVectorSpec feedback_spec(&zone);
@@ -1133,14 +1151,14 @@ TEST(InterpreterStoreNamedProperty) {
   Handle<i::FeedbackMetadata> metadata =
       NewFeedbackMetadata(isolate, &feedback_spec);
 
-  Handle<i::String> name = factory->NewStringFromAsciiChecked("val");
-  name = factory->string_table()->LookupString(isolate, name);
+  const AstRawString* name = ast_factory->GetOneByteString("val");
 
   BytecodeArrayBuilder builder(isolate, handles.main_zone(), 1, 0, 0);
 
   builder.LoadLiteral(Smi::FromInt(999))
       .StoreNamedProperty(builder.Parameter(0), name, GetIndex(slot), STRICT)
       .Return();
+  ast_factory->Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1149,19 +1167,22 @@ TEST(InterpreterStoreNamedProperty) {
   // Test IC miss.
   Handle<Object> result;
   callable(object).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object, name).ToHandle(&result));
+  CHECK(Runtime::GetObjectProperty(isolate, object, name->string())
+            .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
   // Test transition to monomorphic IC.
   callable(object).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object, name).ToHandle(&result));
+  CHECK(Runtime::GetObjectProperty(isolate, object, name->string())
+            .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
   // Test transition to polymorphic IC.
   Handle<Object> object2 =
       InterpreterTester::NewObject("({ val : 456, other : 123 })");
   callable(object2).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object2, name).ToHandle(&result));
+  CHECK(Runtime::GetObjectProperty(isolate, object2, name->string())
+            .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
   // Test transition to megamorphic IC.
@@ -1174,7 +1195,8 @@ TEST(InterpreterStoreNamedProperty) {
   Handle<Object> object5 =
       InterpreterTester::NewObject("({ val : 789, val4 : 123 })");
   callable(object5).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object5, name).ToHandle(&result));
+  CHECK(Runtime::GetObjectProperty(isolate, object5, name->string())
+            .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 }
 
@@ -1182,7 +1204,7 @@ TEST(InterpreterStoreNamedProperty) {
 TEST(InterpreterStoreKeyedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
-  Factory* factory = isolate->factory();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   Zone zone(isolate->allocator(), ZONE_NAME);
 
   FeedbackVectorSpec feedback_spec(&zone);
@@ -1191,8 +1213,7 @@ TEST(InterpreterStoreKeyedProperty) {
   Handle<i::FeedbackMetadata> metadata =
       NewFeedbackMetadata(isolate, &feedback_spec);
 
-  Handle<i::String> name = factory->NewStringFromAsciiChecked("val");
-  name = factory->string_table()->LookupString(isolate, name);
+  const AstRawString* name = ast_factory->GetOneByteString("val");
 
   BytecodeArrayBuilder builder(isolate, handles.main_zone(), 1, 0, 1);
 
@@ -1202,6 +1223,7 @@ TEST(InterpreterStoreKeyedProperty) {
       .StoreKeyedProperty(builder.Parameter(0), Register(0), GetIndex(slot),
                           i::SLOPPY)
       .Return();
+  ast_factory->Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1210,19 +1232,22 @@ TEST(InterpreterStoreKeyedProperty) {
   // Test IC miss.
   Handle<Object> result;
   callable(object).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object, name).ToHandle(&result));
+  CHECK(Runtime::GetObjectProperty(isolate, object, name->string())
+            .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
   // Test transition to monomorphic IC.
   callable(object).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object, name).ToHandle(&result));
+  CHECK(Runtime::GetObjectProperty(isolate, object, name->string())
+            .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
   // Test transition to megamorphic IC.
   Handle<Object> object2 =
       InterpreterTester::NewObject("({ val : 456, other : 123 })");
   callable(object2).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object2, name).ToHandle(&result));
+  CHECK(Runtime::GetObjectProperty(isolate, object2, name->string())
+            .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 }
 
@@ -1230,6 +1255,7 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   Zone zone(isolate->allocator(), ZONE_NAME);
 
   FeedbackVectorSpec feedback_spec(&zone);
@@ -1242,8 +1268,7 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
   int call_slot_index = -1;
   call_slot_index = GetIndex(call_slot);
 
-  Handle<i::String> name = factory->NewStringFromAsciiChecked("func");
-  name = factory->string_table()->LookupString(isolate, name);
+  const AstRawString* name = ast_factory->GetOneByteString("func");
 
   // Check with no args.
   {
@@ -1257,6 +1282,7 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
     builder.Call(reg, args, call_slot_index, Call::GLOBAL_CALL, tail_call_mode);
 
     builder.Return();
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1278,6 +1304,7 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
         .MoveRegister(builder.Parameter(0), args[0]);
     builder.Call(reg, args, call_slot_index, Call::GLOBAL_CALL, tail_call_mode);
     builder.Return();
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1311,6 +1338,7 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
 
     builder.Return();
 
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1334,31 +1362,32 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
         .StoreAccumulatorInRegister(reg)
         .LoadAccumulatorWithRegister(builder.Parameter(0))
         .StoreAccumulatorInRegister(args[0])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("a"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("a")))
         .StoreAccumulatorInRegister(args[1])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("b"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("b")))
         .StoreAccumulatorInRegister(args[2])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("c"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("c")))
         .StoreAccumulatorInRegister(args[3])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("d"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("d")))
         .StoreAccumulatorInRegister(args[4])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("e"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("e")))
         .StoreAccumulatorInRegister(args[5])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("f"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("f")))
         .StoreAccumulatorInRegister(args[6])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("g"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("g")))
         .StoreAccumulatorInRegister(args[7])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("h"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("h")))
         .StoreAccumulatorInRegister(args[8])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("i"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("i")))
         .StoreAccumulatorInRegister(args[9])
-        .LoadLiteral(factory->NewStringFromAsciiChecked("j"))
+        .LoadLiteral(ast_factory->NewString(ast_factory->GetOneByteString("j")))
         .StoreAccumulatorInRegister(args[10]);
 
     builder.Call(reg, args, call_slot_index, Call::GLOBAL_CALL, tail_call_mode);
 
     builder.Return();
 
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1543,6 +1572,7 @@ TEST(InterpreterConditionalJumps2) {
 TEST(InterpreterJumpConstantWith16BitOperand) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   BytecodeArrayBuilder builder(isolate, handles.main_zone(), 1, 0, 257);
 
   Zone zone(isolate->allocator(), ZONE_NAME);
@@ -1559,7 +1589,7 @@ TEST(InterpreterJumpConstantWith16BitOperand) {
   builder.StoreAccumulatorInRegister(reg);
   // Consume all 8-bit operands
   for (int i = 1; i <= 256; i++) {
-    builder.LoadLiteral(isolate->factory()->NewNumber(i));
+    builder.LoadLiteral(ast_factory->NewNumber(i + 0.5));
     builder.BinaryOperation(Token::Value::ADD, reg, GetIndex(slot));
     builder.StoreAccumulatorInRegister(reg);
   }
@@ -1578,6 +1608,7 @@ TEST(InterpreterJumpConstantWith16BitOperand) {
   builder.LoadAccumulatorWithRegister(reg);
   builder.Return();
 
+  ast_factory->Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
   BytecodeArrayIterator iterator(bytecode_array);
 
@@ -1595,28 +1626,33 @@ TEST(InterpreterJumpConstantWith16BitOperand) {
   InterpreterTester tester(isolate, bytecode_array, metadata);
   auto callable = tester.GetCallable<>();
   Handle<Object> return_value = callable().ToHandleChecked();
-  CHECK_EQ(Smi::cast(*return_value)->value(), 256.0 / 2 * (1 + 256));
+  CHECK_EQ(Handle<HeapNumber>::cast(return_value)->value(),
+           256.0 / 2 * (1.5 + 256.5));
 }
 
 TEST(InterpreterJumpWith32BitOperand) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   BytecodeArrayBuilder builder(isolate, handles.main_zone(), 1, 0, 1);
   Register reg(0);
   BytecodeLabel done;
 
   builder.LoadLiteral(Smi::kZero);
   builder.StoreAccumulatorInRegister(reg);
-  // Consume all 16-bit constant pool entries
+  // Consume all 16-bit constant pool entries. Make sure to use doubles so that
+  // the jump can't re-use an integer.
   for (int i = 1; i <= 65536; i++) {
-    builder.LoadLiteral(isolate->factory()->NewNumber(i));
+    builder.LoadLiteral(ast_factory->NewNumber(i + 0.5));
   }
   builder.Jump(&done);
   builder.LoadLiteral(Smi::kZero);
   builder.Bind(&done);
   builder.Return();
 
+  ast_factory->Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+
   BytecodeArrayIterator iterator(bytecode_array);
 
   bool found_32bit_jump = false;
@@ -1633,7 +1669,7 @@ TEST(InterpreterJumpWith32BitOperand) {
   InterpreterTester tester(isolate, bytecode_array);
   auto callable = tester.GetCallable<>();
   Handle<Object> return_value = callable().ToHandleChecked();
-  CHECK_EQ(Smi::cast(*return_value)->value(), 65536.0);
+  CHECK_EQ(Handle<HeapNumber>::cast(return_value)->value(), 65536.5);
 }
 
 static const Token::Value kComparisonTypes[] = {
@@ -1736,7 +1772,7 @@ TEST(InterpreterHeapNumberComparisons) {
       for (size_t j = 0; j < arraysize(inputs); j++) {
         HandleAndZoneScope handles;
         Isolate* isolate = handles.main_isolate();
-        Factory* factory = isolate->factory();
+        AstValueFactory* ast_factory = GetAstValueFactory(&handles);
         Zone zone(isolate->allocator(), ZONE_NAME);
         BytecodeArrayBuilder builder(isolate, handles.main_zone(), 0, 0, 1);
 
@@ -1746,12 +1782,13 @@ TEST(InterpreterHeapNumberComparisons) {
             NewFeedbackMetadata(isolate, &feedback_spec);
 
         Register r0(0);
-        builder.LoadLiteral(factory->NewHeapNumber(inputs[i]))
+        builder.LoadLiteral(ast_factory->NewNumber(inputs[i]))
             .StoreAccumulatorInRegister(r0)
-            .LoadLiteral(factory->NewHeapNumber(inputs[j]))
+            .LoadLiteral(ast_factory->NewNumber(inputs[j]))
             .CompareOperation(comparison, r0, GetIndex(slot))
             .Return();
 
+        ast_factory->Internalize(isolate);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
         InterpreterTester tester(isolate, bytecode_array, metadata);
         auto callable = tester.GetCallable<>();
@@ -1772,7 +1809,6 @@ TEST(InterpreterHeapNumberComparisons) {
 TEST(InterpreterStringComparisons) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
-  Factory* factory = isolate->factory();
   Zone zone(isolate->allocator(), ZONE_NAME);
 
   std::string inputs[] = {"A", "abc", "z", "", "Foo!", "Foo"};
@@ -1781,6 +1817,8 @@ TEST(InterpreterStringComparisons) {
     Token::Value comparison = kComparisonTypes[c];
     for (size_t i = 0; i < arraysize(inputs); i++) {
       for (size_t j = 0; j < arraysize(inputs); j++) {
+        AstValueFactory* ast_factory = GetAstValueFactory(&handles);
+
         CanonicalHandleScope canonical(isolate);
         const char* lhs = inputs[i].c_str();
         const char* rhs = inputs[j].c_str();
@@ -1792,12 +1830,13 @@ TEST(InterpreterStringComparisons) {
 
         BytecodeArrayBuilder builder(isolate, handles.main_zone(), 0, 0, 1);
         Register r0(0);
-        builder.LoadLiteral(factory->InternalizeUtf8String(lhs))
+        builder.LoadLiteral(ast_factory->GetOneByteString(lhs))
             .StoreAccumulatorInRegister(r0)
-            .LoadLiteral(factory->InternalizeUtf8String(rhs))
+            .LoadLiteral(ast_factory->GetOneByteString(rhs))
             .CompareOperation(comparison, r0, GetIndex(slot))
             .Return();
 
+        ast_factory->Internalize(isolate);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
         InterpreterTester tester(isolate, bytecode_array, metadata);
         auto callable = tester.GetCallable<>();
@@ -1829,9 +1868,12 @@ TEST(InterpreterMixedComparisons) {
 
   for (size_t c = 0; c < arraysize(kComparisonTypes); c++) {
     Token::Value comparison = kComparisonTypes[c];
+    bool can_have_internalized_feedback =
+        !Token::IsOrderedRelationalCompareOp(comparison);
+
     for (size_t i = 0; i < arraysize(inputs); i++) {
       for (size_t j = 0; j < arraysize(inputs); j++) {
-        for (int pass = 0; pass < 2; pass++) {
+        for (int pass = 0; pass < 4; pass++) {
           const char* lhs_cstr = inputs[i];
           const char* rhs_cstr = inputs[j];
           double lhs = StringToDouble(&unicode_cache, lhs_cstr,
@@ -1840,32 +1882,65 @@ TEST(InterpreterMixedComparisons) {
                                       ConversionFlags::NO_FLAGS);
           HandleAndZoneScope handles;
           Isolate* isolate = handles.main_isolate();
-          Factory* factory = isolate->factory();
-          BytecodeArrayBuilder builder(isolate, handles.main_zone(), 0, 0, 1);
+          AstValueFactory* ast_factory = GetAstValueFactory(&handles);
+          BytecodeArrayBuilder builder(isolate, handles.main_zone(), 0, 0, 0);
           Zone zone(isolate->allocator(), ZONE_NAME);
 
           FeedbackVectorSpec feedback_spec(&zone);
+          FeedbackSlot string_add_slot =
+              feedback_spec.AddInterpreterBinaryOpICSlot();
           FeedbackSlot slot = feedback_spec.AddInterpreterCompareICSlot();
           Handle<i::FeedbackMetadata> metadata =
               NewFeedbackMetadata(isolate, &feedback_spec);
 
-          Register r0(0);
-          if (pass == 0) {
-            // Comparison with HeapNumber on the lhs and String on the rhs
-            builder.LoadLiteral(factory->NewNumber(lhs))
-                .StoreAccumulatorInRegister(r0)
-                .LoadLiteral(factory->NewStringFromAsciiChecked(rhs_cstr))
-                .CompareOperation(comparison, r0, GetIndex(slot))
-                .Return();
+          Register r0 = builder.register_allocator()->NewRegister();
+          Register r1 = builder.register_allocator()->NewRegister();
+          if (pass % 2 == 0) {
+            // Comparison with HeapNumber on the lhs and String on the rhs.
+            builder.LoadLiteral(ast_factory->NewNumber(lhs))
+                .StoreAccumulatorInRegister(r0);
+
+            if (pass < 2) {
+              // String is internalized.
+              builder.LoadLiteral(ast_factory->NewString(
+                  ast_factory->GetOneByteString(rhs_cstr)));
+            } else {
+              // String is not internalized (append a space to the end).
+              builder
+                  .LoadLiteral(ast_factory->NewString(
+                      ast_factory->GetOneByteString(rhs_cstr)))
+                  .StoreAccumulatorInRegister(r1)
+                  .LoadLiteral(ast_factory->NewString(
+                      ast_factory->GetOneByteString(" ")))
+                  .BinaryOperation(Token::Value::ADD, r1,
+                                   GetIndex(string_add_slot));
+            }
+
+            builder.CompareOperation(comparison, r0, GetIndex(slot)).Return();
           } else {
-            // Comparison with HeapNumber on the rhs and String on the lhs
-            builder.LoadLiteral(factory->NewStringFromAsciiChecked(lhs_cstr))
-                .StoreAccumulatorInRegister(r0)
-                .LoadLiteral(factory->NewNumber(rhs))
+            // Comparison with HeapNumber on the rhs and String on the lhs.
+            if (pass < 2) {
+              // String is internalized
+              builder.LoadLiteral(ast_factory->NewString(
+                  ast_factory->GetOneByteString(lhs_cstr)));
+            } else {
+              // String is not internalized (append a space to the end).
+              builder
+                  .LoadLiteral(ast_factory->NewString(
+                      ast_factory->GetOneByteString(lhs_cstr)))
+                  .StoreAccumulatorInRegister(r1)
+                  .LoadLiteral(ast_factory->NewString(
+                      ast_factory->GetOneByteString(" ")))
+                  .BinaryOperation(Token::Value::ADD, r1,
+                                   GetIndex(string_add_slot));
+            }
+            builder.StoreAccumulatorInRegister(r0)
+                .LoadLiteral(ast_factory->NewNumber(rhs))
                 .CompareOperation(comparison, r0, GetIndex(slot))
                 .Return();
           }
 
+          ast_factory->Internalize(isolate);
           Handle<BytecodeArray> bytecode_array =
               builder.ToBytecodeArray(isolate);
           InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1876,9 +1951,12 @@ TEST(InterpreterMixedComparisons) {
                    CompareC(comparison, lhs, rhs, true));
           Object* feedback = callable.vector()->Get(slot);
           CHECK(feedback->IsSmi());
-          // kNumber | kString gets converted to CompareOperationHint::kAny.
-          int expected_feedback = CompareOperationFeedback::kNumber |
-                                  CompareOperationFeedback::kString;
+          int expected_feedback = CompareOperationFeedback::kNumber;
+          if (can_have_internalized_feedback && pass < 2) {
+            expected_feedback |= CompareOperationFeedback::kInternalizedString;
+          } else {
+            expected_feedback |= CompareOperationFeedback::kString;
+          }
           CHECK_EQ(expected_feedback, static_cast<Smi*>(feedback)->value());
         }
       }
@@ -1972,9 +2050,13 @@ TEST(InterpreterInstanceOf) {
     BytecodeArrayBuilder builder(isolate, handles.main_zone(), 0, 0, 1);
 
     Register r0(0);
-    builder.LoadLiteral(cases[i]);
-    builder.StoreAccumulatorInRegister(r0)
-        .LoadLiteral(func)
+    size_t case_entry = builder.AllocateDeferredConstantPoolEntry();
+    builder.SetDeferredConstantPoolEntry(case_entry, cases[i]);
+    builder.LoadConstantPoolEntry(case_entry).StoreAccumulatorInRegister(r0);
+
+    size_t func_entry = builder.AllocateDeferredConstantPoolEntry();
+    builder.SetDeferredConstantPoolEntry(func_entry, func);
+    builder.LoadConstantPoolEntry(func_entry)
         .CompareOperation(Token::Value::INSTANCEOF, r0, 0)
         .Return();
 
@@ -1992,6 +2074,7 @@ TEST(InterpreterTestIn) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Factory* factory = isolate->factory();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
   // Allocate an array
   Handle<i::JSArray> array =
       factory->NewJSArray(0, i::ElementsKind::FAST_SMI_ELEMENTS);
@@ -2002,12 +2085,16 @@ TEST(InterpreterTestIn) {
     BytecodeArrayBuilder builder(isolate, handles.main_zone(), 0, 0, 1);
 
     Register r0(0);
-    builder.LoadLiteral(factory->NewStringFromAsciiChecked(properties[i]))
-        .StoreAccumulatorInRegister(r0)
-        .LoadLiteral(Handle<Object>::cast(array))
+    builder.LoadLiteral(ast_factory->GetOneByteString(properties[i]))
+        .StoreAccumulatorInRegister(r0);
+
+    size_t array_entry = builder.AllocateDeferredConstantPoolEntry();
+    builder.SetDeferredConstantPoolEntry(array_entry, array);
+    builder.LoadConstantPoolEntry(array_entry)
         .CompareOperation(Token::Value::IN, r0, 0)
         .Return();
 
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
     InterpreterTester tester(isolate, bytecode_array);
     auto callable = tester.GetCallable<>();
@@ -2041,56 +2128,33 @@ TEST(InterpreterUnaryNot) {
 }
 
 
-static void LoadAny(BytecodeArrayBuilder* builder,
-                    v8::internal::Factory* factory, Handle<Object> obj) {
-  if (obj->IsOddball()) {
-    if (obj->SameValue(*factory->true_value())) {
-      builder->LoadTrue();
-    } else if (obj->SameValue(*factory->false_value())) {
-      builder->LoadFalse();
-    } else if (obj->SameValue(*factory->the_hole_value())) {
-      builder->LoadTheHole();
-    } else if (obj->SameValue(*factory->null_value())) {
-      builder->LoadNull();
-    } else if (obj->SameValue(*factory->undefined_value())) {
-      builder->LoadUndefined();
-    } else {
-      UNREACHABLE();
-    }
-  } else if (obj->IsSmi()) {
-    builder->LoadLiteral(*Handle<Smi>::cast(obj));
-  } else {
-    builder->LoadLiteral(obj);
-  }
-}
-
-
 TEST(InterpreterUnaryNotNonBoolean) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
-  Factory* factory = isolate->factory();
+  AstValueFactory* ast_factory = GetAstValueFactory(&handles);
 
-  std::pair<Handle<Object>, bool> object_type_tuples[] = {
-      std::make_pair(factory->undefined_value(), true),
-      std::make_pair(factory->null_value(), true),
-      std::make_pair(factory->false_value(), true),
-      std::make_pair(factory->true_value(), false),
-      std::make_pair(factory->NewNumber(9.1), false),
-      std::make_pair(factory->NewNumberFromInt(0), true),
+  std::pair<const AstValue*, bool> object_type_tuples[] = {
+      std::make_pair(ast_factory->NewUndefined(), true),
+      std::make_pair(ast_factory->NewNull(), true),
+      std::make_pair(ast_factory->NewBoolean(false), true),
+      std::make_pair(ast_factory->NewBoolean(true), false),
+      std::make_pair(ast_factory->NewNumber(9.1), false),
+      std::make_pair(ast_factory->NewNumber(0), true),
       std::make_pair(
-          Handle<Object>::cast(factory->NewStringFromStaticChars("hello")),
+          ast_factory->NewString(ast_factory->GetOneByteString("hello")),
           false),
-      std::make_pair(
-          Handle<Object>::cast(factory->NewStringFromStaticChars("")), true),
+      std::make_pair(ast_factory->NewString(ast_factory->GetOneByteString("")),
+                     true),
   };
 
   for (size_t i = 0; i < arraysize(object_type_tuples); i++) {
     BytecodeArrayBuilder builder(isolate, handles.main_zone(), 0, 0, 0);
 
     Register r0(0);
-    LoadAny(&builder, factory, object_type_tuples[i].first);
+    builder.LoadLiteral(object_type_tuples[i].first);
     builder.LogicalNot();
     builder.Return();
+    ast_factory->Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
     InterpreterTester tester(isolate, bytecode_array);
     auto callable = tester.GetCallable<>();
