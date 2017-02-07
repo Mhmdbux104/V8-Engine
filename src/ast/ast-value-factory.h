@@ -152,14 +152,15 @@ class AstConsString final : public AstString {
   const AstString* right_;
 };
 
-
-// AstValue is either a string, a number, a string array, a boolean, or a
-// special value (null, undefined, the hole).
+// AstValue is either a string, a symbol name, a number, a string array, a
+// boolean, or a special value (null, undefined, the hole).
 class AstValue : public ZoneObject {
  public:
   bool IsString() const {
     return type_ == STRING;
   }
+
+  bool IsSymbolName() const { return type_ == SYMBOL; }
 
   bool IsNumber() const { return IsSmi() || IsHeapNumber(); }
 
@@ -170,6 +171,11 @@ class AstValue : public ZoneObject {
   const AstRawString* AsString() const {
     CHECK_EQ(STRING, type_);
     return string_;
+  }
+
+  const char* AsSymbolName() const {
+    CHECK_EQ(SYMBOL, type_);
+    return symbol_name_;
   }
 
   double AsNumber() const {

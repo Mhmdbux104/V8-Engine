@@ -7,6 +7,10 @@
 #include <functional>
 #include <set>
 
+#include "src/ast/ast-value-factory.h"
+#include "src/ast/ast.h"
+#include "src/ast/scopes.h"
+#include "src/base/functional.h"
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 
@@ -34,39 +38,45 @@ void ConstantArrayBuilder::ConstantArraySlice::Unreserve() {
 }
 
 size_t ConstantArrayBuilder::ConstantArraySlice::Allocate(
-    Handle<Object> object) {
+    ConstantArrayBuilder::Entry entry) {
   DCHECK_GT(available(), 0u);
   size_t index = constants_.size();
   DCHECK_LT(index, capacity());
-  constants_.push_back(object);
+  constants_.push_back(entry);
   return index + start_index();
 }
 
-Handle<Object> ConstantArrayBuilder::ConstantArraySlice::At(
+ConstantArrayBuilder::Entry& ConstantArrayBuilder::ConstantArraySlice::At(
+    size_t index) {
+  DCHECK_GE(index, start_index());
+  DCHECK_LT(index, start_index() + size());
+  return constants_[index - start_index()];
+}
+
+const ConstantArrayBuilder::Entry& ConstantArrayBuilder::ConstantArraySlice::At(
     size_t index) const {
   DCHECK_GE(index, start_index());
   DCHECK_LT(index, start_index() + size());
   return constants_[index - start_index()];
 }
 
-void ConstantArrayBuilder::ConstantArraySlice::InsertAt(size_t index,
-                                                        Handle<Object> object) {
-  DCHECK_GE(index, start_index());
-  DCHECK_LT(index, start_index() + size());
-  constants_[index - start_index()] = object;
-}
-
 #if DEBUG
-void ConstantArrayBuilder::ConstantArraySlice::CheckAllElementsAreUnique()
-    const {
+void ConstantArrayBuilder::ConstantArraySlice::CheckAllElementsAreUnique(
+    Isolate* isolate) const {
   std::set<Object*> elements;
-  for (auto constant : constants_) {
-    if (elements.find(*constant) != elements.end()) {
+  for (const Entry& entry : constants_) {
+    Handle<Object> handle = entry.ToHandle(isolate);
+    if (elements.find(*handle) != elements.end()) {
       std::ostringstream os;
-      os << "Duplicate constant found: " << Brief(*constant);
+      os << "Duplicate constant found: " << Brief(*handle) << std::endl;
+      // Print all the entries in the slice to help debug duplicates.
+      size_t i = start_index();
+      for (const Entry& prev_entry : constants_) {
+        os << i++ << ": " << Brief(*prev_entry.ToHandle(isolate)) << std::endl;
+      }
       FATAL(os.str().c_str());
     }
-    elements.insert(*constant);
+    elements.insert(*handle);
   }
 }
 #endif
@@ -77,14 +87,16 @@ STATIC_CONST_MEMBER_DEFINITION const size_t
 STATIC_CONST_MEMBER_DEFINITION const size_t
     ConstantArrayBuilder::k32BitCapacity;
 
-ConstantArrayBuilder::ConstantArrayBuilder(Zone* zone,
-                                           Handle<Object> the_hole_value)
-    : constants_map_(16, base::KeyEqualityMatcher<Address>(),
+ConstantArrayBuilder::ConstantArrayBuilder(Zone* zone)
+    : constants_map_(16, base::KeyEqualityMatcher<intptr_t>(),
                      ZoneAllocationPolicy(zone)),
       smi_map_(zone),
       smi_pairs_(zone),
       zone_(zone),
-      the_hole_value_(the_hole_value) {
+      iterator_symbol_entry_(-1),
+      has_instance_symbol_entry_(-1),
+      home_object_symbol_entry_(-1),
+      empty_fixed_array_entry_(-1) {
   idx_slice_[0] =
       new (zone) ConstantArraySlice(zone, 0, k8BitCapacity, OperandSize::kByte);
   idx_slice_[1] = new (zone) ConstantArraySlice(
@@ -115,38 +127,35 @@ ConstantArrayBuilder::ConstantArraySlice* ConstantArrayBuilder::IndexToSlice(
   return nullptr;
 }
 
-Handle<Object> ConstantArrayBuilder::At(size_t index) const {
+MaybeHandle<Object> ConstantArrayBuilder::At(size_t index,
+                                             Isolate* isolate) const {
   const ConstantArraySlice* slice = IndexToSlice(index);
   if (index < slice->start_index() + slice->size()) {
-    return slice->At(index);
+    return slice->At(index).ToHandle(isolate);
   } else {
     DCHECK_LT(index, slice->capacity());
-    return the_hole_value();
+    return MaybeHandle<Object>();
   }
 }
 
 Handle<FixedArray> ConstantArrayBuilder::ToFixedArray(Isolate* isolate) {
-  // First insert reserved SMI values.
-  for (auto reserved_smi : smi_pairs_) {
-    InsertAllocatedEntry(reserved_smi.second,
-                         handle(reserved_smi.first, isolate));
-  }
-
   Handle<FixedArray> fixed_array = isolate->factory()->NewFixedArrayWithHoles(
       static_cast<int>(size()), PretenureFlag::TENURED);
   int array_index = 0;
   for (const ConstantArraySlice* slice : idx_slice_) {
+    DCHECK_EQ(slice->reserved(), 0);
     DCHECK(array_index == 0 ||
            base::bits::IsPowerOfTwo32(static_cast<uint32_t>(array_index)));
 #if DEBUG
     // Different slices might contain the same element due to reservations, but
     // all elements within a slice should be unique. If this DCHECK fails, then
     // the AST nodes are not being internalized within a CanonicalHandleScope.
-    slice->CheckAllElementsAreUnique();
+    slice->CheckAllElementsAreUnique(isolate);
 #endif
     // Copy objects from slice into array.
     for (size_t i = 0; i < slice->size(); ++i) {
-      fixed_array->set(array_index++, *slice->At(slice->start_index() + i));
+      fixed_array->set(array_index++,
+                       *slice->At(slice->start_index() + i).ToHandle(isolate));
     }
     // Leave holes where reservations led to unused slots.
     size_t padding = slice->capacity() - slice->size();
@@ -159,19 +168,80 @@ Handle<FixedArray> ConstantArrayBuilder::ToFixedArray(Isolate* isolate) {
   return fixed_array;
 }
 
-size_t ConstantArrayBuilder::Insert(Handle<Object> object) {
+size_t ConstantArrayBuilder::Insert(Smi* smi) {
+  auto entry = smi_map_.find(smi);
+  if (entry == smi_map_.end()) {
+    return AllocateReservedEntry(smi);
+  }
+  return entry->second;
+}
+
+size_t ConstantArrayBuilder::Insert(const AstRawString* raw_string) {
   return constants_map_
-      .LookupOrInsert(object.address(), ObjectHash(object.address()),
-                      [&]() { return AllocateIndex(object); },
+      .LookupOrInsert(reinterpret_cast<intptr_t>(raw_string),
+                      raw_string->hash(),
+                      [&]() { return AllocateIndex(Entry(raw_string)); },
                       ZoneAllocationPolicy(zone_))
       ->value;
 }
 
+size_t ConstantArrayBuilder::Insert(const AstValue* ast_value) {
+  // Smis and strings should be passed through as raw values, not wrapped in
+  // AstValue, so that we can de-duplicate them. Similarly, symbols should use
+  // one of the singleton insert methods.
+  DCHECK(!ast_value->IsSmi());
+  DCHECK(!ast_value->IsString());
+  DCHECK(!ast_value->IsSymbolName());
+  return constants_map_
+      .LookupOrInsert(reinterpret_cast<intptr_t>(ast_value),
+                      static_cast<uint32_t>(base::hash_value(ast_value)),
+                      [&]() { return AllocateIndex(Entry(ast_value)); },
+                      ZoneAllocationPolicy(zone_))
+      ->value;
+}
+
+size_t ConstantArrayBuilder::Insert(const Scope* scope) {
+  return constants_map_
+      .LookupOrInsert(reinterpret_cast<intptr_t>(scope),
+                      static_cast<uint32_t>(base::hash_value(scope)),
+                      [&]() { return AllocateIndex(Entry(scope)); },
+                      ZoneAllocationPolicy(zone_))
+      ->value;
+}
+
+size_t ConstantArrayBuilder::InsertIteratorSymbol() {
+  if (iterator_symbol_entry_ < 0) {
+    iterator_symbol_entry_ = AllocateIndex(Entry::IteratorSymbol());
+  }
+  return iterator_symbol_entry_;
+}
+
+size_t ConstantArrayBuilder::InsertHasInstanceSymbol() {
+  if (has_instance_symbol_entry_ < 0) {
+    has_instance_symbol_entry_ = AllocateIndex(Entry::HasInstanceSymbol());
+  }
+  return has_instance_symbol_entry_;
+}
+
+size_t ConstantArrayBuilder::InsertHomeObjectSymbol() {
+  if (home_object_symbol_entry_ < 0) {
+    home_object_symbol_entry_ = AllocateIndex(Entry::HomeObjectSymbol());
+  }
+  return home_object_symbol_entry_;
+}
+
+size_t ConstantArrayBuilder::InsertEmptyFixedArray() {
+  if (empty_fixed_array_entry_ < 0) {
+    empty_fixed_array_entry_ = AllocateIndex(Entry::EmptyFixedArray());
+  }
+  return empty_fixed_array_entry_;
+}
+
 ConstantArrayBuilder::index_t ConstantArrayBuilder::AllocateIndex(
-    Handle<Object> object) {
+    ConstantArrayBuilder::Entry entry) {
   for (size_t i = 0; i < arraysize(idx_slice_); ++i) {
     if (idx_slice_[i]->available() > 0) {
-      return static_cast<index_t>(idx_slice_[i]->Allocate(object));
+      return static_cast<index_t>(idx_slice_[i]->Allocate(entry));
     }
   }
   UNREACHABLE();
@@ -199,15 +269,13 @@ ConstantArrayBuilder::OperandSizeToSlice(OperandSize operand_size) const {
   return slice;
 }
 
-size_t ConstantArrayBuilder::AllocateEntry() {
-  return AllocateIndex(the_hole_value());
+size_t ConstantArrayBuilder::InsertDeferred() {
+  return AllocateIndex(Entry::Deferred());
 }
 
-void ConstantArrayBuilder::InsertAllocatedEntry(size_t index,
-                                                Handle<Object> object) {
-  DCHECK_EQ(the_hole_value().address(), At(index).address());
+void ConstantArrayBuilder::SetDeferredAt(size_t index, Handle<Object> object) {
   ConstantArraySlice* slice = IndexToSlice(index);
-  slice->InsertAt(index, object);
+  return slice->At(index).SetDeferred(object);
 }
 
 OperandSize ConstantArrayBuilder::CreateReservedEntry() {
@@ -223,9 +291,8 @@ OperandSize ConstantArrayBuilder::CreateReservedEntry() {
 
 ConstantArrayBuilder::index_t ConstantArrayBuilder::AllocateReservedEntry(
     Smi* value) {
-  index_t index = static_cast<index_t>(AllocateEntry());
+  index_t index = static_cast<index_t>(AllocateIndex(Entry(value)));
   smi_map_[value] = index;
-  smi_pairs_.push_back(std::make_pair(value, index));
   return index;
 }
 
@@ -252,6 +319,37 @@ size_t ConstantArrayBuilder::CommitReservedEntry(OperandSize operand_size,
 
 void ConstantArrayBuilder::DiscardReservedEntry(OperandSize operand_size) {
   OperandSizeToSlice(operand_size)->Unreserve();
+}
+
+Handle<Object> ConstantArrayBuilder::Entry::ToHandle(Isolate* isolate) const {
+  switch (tag_) {
+    case Tag::kDeferred:
+      // We shouldn't have any deferred entries by now.
+      return Handle<Object>::null();
+    case Tag::kHandle:
+      return handle_;
+    case Tag::kSmi:
+      return handle(smi_, isolate);
+    case Tag::kIteratorSymbol:
+      return isolate->factory()->iterator_symbol();
+    case Tag::kHasInstanceSymbol:
+      return isolate->factory()->has_instance_symbol();
+    case Tag::kHomeObjectSymbol:
+      return isolate->factory()->home_object_symbol();
+    case Tag::kEmptyFixedArray:
+      return isolate->factory()->empty_fixed_array();
+    case Tag::kRawString:
+      return raw_string_->string();
+    case Tag::kAstValue:
+      // Strings, Symbols and Smis are inserted separately to allow them to be
+      // de-duplicated.
+      DCHECK(!ast_value_->IsSmi());
+      DCHECK(!ast_value_->IsString());
+      DCHECK(!ast_value_->IsSymbolName());
+      return ast_value_->value();
+    case Tag::kScope:
+      return scope_->scope_info();
+  }
 }
 
 }  // namespace interpreter
