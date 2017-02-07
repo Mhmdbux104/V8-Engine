@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/compiler/js-call-reducer.h"
+#include "src/feedback-vector-inl.h"
 
 #include "src/code-factory.h"
 #include "src/code-stubs.h"
@@ -12,7 +13,6 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/objects-inl.h"
-#include "src/type-feedback-vector-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -533,7 +533,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
     Node* stub_arity = jsgraph()->Constant(arg_count);
     Node* slot_index =
-        jsgraph()->Constant(TypeFeedbackVector::GetIndex(p.feedback().slot()));
+        jsgraph()->Constant(FeedbackVector::GetIndex(p.feedback().slot()));
     Node* feedback_vector = jsgraph()->HeapConstant(p.feedback().vector());
     node->InsertInput(graph()->zone(), 0, stub_code);
     node->InsertInput(graph()->zone(), 2, stub_arity);
