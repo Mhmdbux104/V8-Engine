@@ -152,14 +152,15 @@ class AstConsString final : public AstString {
   const AstString* right_;
 };
 
-
-// AstValue is either a string, a number, a string array, a boolean, or a
-// special value (null, undefined, the hole).
+// AstValue is either a string, a symbol name, a number, a string array, a
+// boolean, or a special value (null, undefined, the hole).
 class AstValue : public ZoneObject {
  public:
   bool IsString() const {
     return type_ == STRING;
   }
+
+  bool IsSymbolName() const { return type_ == SYMBOL; }
 
   bool IsNumber() const { return IsSmi() || IsHeapNumber(); }
 
@@ -170,6 +171,11 @@ class AstValue : public ZoneObject {
   const AstRawString* AsString() const {
     CHECK_EQ(STRING, type_);
     return string_;
+  }
+
+  const char* AsSymbolName() const {
+    CHECK_EQ(SYMBOL, type_);
+    return symbol_name_;
   }
 
   double AsNumber() const {
@@ -417,7 +423,7 @@ class AstValueFactory {
   const AstConsString* NewConsString(const AstString* left,
                                      const AstString* right);
 
-  void Internalize(Isolate* isolate);
+  V8_EXPORT_PRIVATE void Internalize(Isolate* isolate);
 
 #define F(name, str)                           \
   const AstRawString* name##_string() {        \
@@ -426,10 +432,11 @@ class AstValueFactory {
   STRING_CONSTANTS(F)
 #undef F
 
-  const AstValue* NewString(const AstRawString* string);
+  V8_EXPORT_PRIVATE const AstValue* NewString(const AstRawString* string);
   // A JavaScript symbol (ECMA-262 edition 6).
   const AstValue* NewSymbol(const char* name);
-  const AstValue* NewNumber(double number, bool with_dot = false);
+  V8_EXPORT_PRIVATE const AstValue* NewNumber(double number,
+                                              bool with_dot = false);
   const AstValue* NewSmi(uint32_t number);
   const AstValue* NewBoolean(bool b);
   const AstValue* NewStringList(ZoneList<const AstRawString*>* strings);
@@ -473,7 +480,7 @@ class AstValueFactory {
 #undef F
   }
 
-  static bool AstRawStringCompare(void* a, void* b);
+  V8_EXPORT_PRIVATE static bool AstRawStringCompare(void* a, void* b);
 
   // All strings are copied here, one after another (no NULLs inbetween).
   base::CustomMatcherHashMap string_table_;
