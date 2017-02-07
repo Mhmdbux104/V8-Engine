@@ -36,10 +36,17 @@ class RootMarkingVisitor;
 
 class ObjectMarking : public AllStatic {
  public:
+  static constexpr MarkingMode marking_mode(MarkCompactMode mode) {
+    return mode == MarkCompactMode::FULL ? MarkingMode::INTERNAL
+                                         : MarkingMode::EXTERNAL;
+  }
+
+  template <MarkCompactMode mode = MarkCompactMode::FULL>
   V8_INLINE static MarkBit MarkBitFrom(HeapObject* obj) {
     const Address address = obj->address();
     MemoryChunk* p = MemoryChunk::FromAddress(address);
-    return p->markbits()->MarkBitFromIndex(p->AddressToMarkbitIndex(address));
+    return p->markbits<marking_mode(mode)>()->MarkBitFromIndex(
+        p->AddressToMarkbitIndex(address));
   }
 
   static Marking::ObjectColor Color(HeapObject* obj) {
@@ -94,11 +101,12 @@ class ObjectMarking : public AllStatic {
     Marking::WhiteToGrey(MarkBitFrom(obj));
   }
 
+  template <MarkCompactMode mode = MarkCompactMode::FULL>
   V8_INLINE static void WhiteToBlack(HeapObject* obj) {
     DCHECK(IsWhite(obj));
-    MarkBit markbit = MarkBitFrom(obj);
+    MarkBit markbit = MarkBitFrom<mode>(obj);
     Marking::WhiteToBlack(markbit);
-    MemoryChunk::IncrementLiveBytes(obj, obj->Size());
+    MemoryChunk::IncrementLiveBytes<marking_mode(mode)>(obj, obj->Size());
   }
 
   V8_INLINE static void GreyToBlack(HeapObject* obj) {
