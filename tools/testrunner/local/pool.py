@@ -50,15 +50,16 @@ def Worker(fn, work_queue, done_queue, done,
     kwargs = {}
     if process_context_fn and process_context_args is not None:
       kwargs.update(process_context=process_context_fn(*process_context_args))
-    for args in iter(work_queue.get, "STOP"):
-      if done.is_set():
-        break
-      try:
-        done_queue.put(NormalResult(fn(*args, **kwargs)))
-      except Exception, e:
-        traceback.print_exc()
-        print(">>> EXCEPTION: %s" % e)
-        done_queue.put(ExceptionResult())
+    for args_list in iter(work_queue.get, "STOP"):
+      for args in args_list:
+        if done.is_set():
+          break
+        try:
+          done_queue.put(NormalResult(fn(*args, **kwargs)))
+        except Exception, e:
+          traceback.print_exc()
+          print(">>> EXCEPTION: %s" % e)
+          done_queue.put(ExceptionResult())
   except KeyboardInterrupt:
     done_queue.put(BreakResult())
 
@@ -162,10 +163,17 @@ class Pool():
   def _advance_empty(self, gen):
     pass
 
-  def add(self, args):
+  def add(self, args_list):
     """Adds an item to the work queue. Can be called dynamically while
-    processing the results from imap_unordered."""
-    self.work_queue.put(args)
+    processing the results from imap_unordered.
+
+    Args:
+      args_list: List of lists of arguments. Each item in the outermost list
+          causes one call to the worker function with the list of arguments.
+          All items in the outermost list will be processed in sequence on
+          one worker.
+    """
+    self.work_queue.put(args_list)
     self.count += 1
 
   def terminate(self):
