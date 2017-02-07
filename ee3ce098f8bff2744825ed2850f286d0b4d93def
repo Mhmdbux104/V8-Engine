@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ba3d9c3_29bdfd59",
+        "filename": "src/feedback-vector-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-07T13:59:37Z",
+      "side": 1,
+      "message": "Please adapt the header guard as well.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "ee3ce098f8bff2744825ed2850f286d0b4d93def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b344655_02de90e6",
+        "filename": "src/feedback-vector-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-07T13:59:37Z",
+      "side": 1,
+      "message": "Please adapt the header guard as well.",
+      "range": {
+        "startLine": 302,
+        "startChar": 11,
+        "endLine": 302,
+        "endChar": 41
+      },
+      "revId": "ee3ce098f8bff2744825ed2850f286d0b4d93def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a04f34fd_b196a7b6",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-07T13:59:37Z",
+      "side": 1,
+      "message": "Please adapt the header guard as well.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "ee3ce098f8bff2744825ed2850f286d0b4d93def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0db66f0_e4a72be9",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-07T13:59:37Z",
+      "side": 1,
+      "message": "Please adapt the header guard as well.",
+      "range": {
+        "startLine": 751,
+        "startChar": 11,
+        "endLine": 751,
+        "endChar": 28
+      },
+      "revId": "ee3ce098f8bff2744825ed2850f286d0b4d93def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
