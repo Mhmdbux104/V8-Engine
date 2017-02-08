@@ -380,6 +380,66 @@ class JsonTestProgressIndicator(ProgressIndicator):
     })
 
 
+class FlakinessTestProgressIndicator(ProgressIndicator):
+
+  def __init__(self, json_test_results, arch, mode):
+    self.json_test_results = json_test_results
+    self.arch = arch
+    self.mode = mode
+    self.results = []
+    self.tests = []
+
+  def Done(self):
+    complete_results = []
+    if os.path.exists(self.json_test_results):
+      with open(self.json_test_results, "r") as f:
+        # Buildbot might start out with an empty file.
+        complete_results = json.loads(f.read() or "[]")
+
+    duration_mean = None
+    if self.tests:
+      # Get duration mean.
+      duration_mean = (
+          sum(t.duration for t in self.tests) / float(len(self.tests)))
+
+    # Sort tests by duration.
+    timed_tests = [t for t in self.tests if t.duration is not None]
+    timed_tests.sort(lambda a, b: cmp(b.duration, a.duration))
+    slowest_tests = [
+      {
+        "name": test.GetLabel(),
+        "flags": test.flags,
+        "command": self._EscapeCommand(test).replace(ABS_PATH_PREFIX, ""),
+        "duration": test.duration,
+        "marked_slow": statusfile.IsSlow(test.outcomes),
+      } for test in timed_tests[:20]
+    ]
+
+    complete_results.append({
+      "arch": self.arch,
+      "mode": self.mode,
+      "results": self.results,
+      "slowest_tests": slowest_tests,
+      "duration_mean": duration_mean,
+      "test_total": len(self.tests),
+    })
+
+    with open(self.json_test_results, "w") as f:
+      f.write(json.dumps(complete_results))
+
+  def HasRun(self, test, has_unexpected_output):
+    self.results.append({
+      "name": test.GetLabel(),
+      "flags": test.flags,
+      # TODO: normalize the outcome. Label from the label + all flags from below.
+      # better use context.extra_flags + test.flags + label
+      "key": test.GetLabel() + "/".join(self.runner.context.extra_flags + test.flags),
+      "run": test.run,
+      
+      "result": test.suite.GetOutcome(test),
+      "expected": list(test.outcomes or ["PASS"]),
+    })
+
 PROGRESS_INDICATORS = {
   'verbose': VerboseProgressIndicator,
   'dots': DotsProgressIndicator,
