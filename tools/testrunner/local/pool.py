@@ -9,22 +9,25 @@ import traceback
 
 
 class NormalResult():
-  def __init__(self, result):
+  def __init__(self, result, last):
     self.result = result
     self.exception = False
     self.break_now = False
+    self.last = last
 
 
 class ExceptionResult():
-  def __init__(self):
+  def __init__(self, last):
     self.exception = True
     self.break_now = False
+    self.last = last
 
 
 class BreakResult():
   def __init__(self):
     self.exception = False
     self.break_now = True
+    self.last = True
 
 
 class MaybeResult():
@@ -50,15 +53,18 @@ def Worker(fn, work_queue, done_queue, done,
     kwargs = {}
     if process_context_fn and process_context_args is not None:
       kwargs.update(process_context=process_context_fn(*process_context_args))
-    for args in iter(work_queue.get, "STOP"):
-      if done.is_set():
-        break
-      try:
-        done_queue.put(NormalResult(fn(*args, **kwargs)))
-      except Exception, e:
-        traceback.print_exc()
-        print(">>> EXCEPTION: %s" % e)
-        done_queue.put(ExceptionResult())
+    for args_list in iter(work_queue.get, "STOP"):
+      for i, args in enumerate(args_list):
+        if done.is_set():
+          break
+        # Indicate the last result from a batch of jobs.
+        last = i == len(args_list) - 1
+        try:
+          done_queue.put(NormalResult(fn(*args, **kwargs), last=last))
+        except Exception, e:
+          traceback.print_exc()
+          print(">>> EXCEPTION: %s" % e)
+          done_queue.put(ExceptionResult(last=last))
   except KeyboardInterrupt:
     done_queue.put(BreakResult())
 
@@ -84,8 +90,12 @@ class Pool():
     # e.g. when all workers have finished, and when no results are processed.
     # Count is only accessed by the parent process. Only the parent process is
     # allowed to remove items from the done_queue and to add items to the
-    # work_queue.
+    # work_queue. Note that #work_queue here means the sum of all jobs of
+    # all batches of jobs submitted to the work_queue.
     self.count = 0
+
+    # Count the number of batches submitted to the work_queue.
+    self.batches = 0
     self.work_queue = Queue()
     self.done_queue = Queue()
     self.done = Event()
@@ -94,11 +104,14 @@ class Pool():
   def imap_unordered(self, fn, gen,
                      process_context_fn=None, process_context_args=None):
     """Maps function "fn" to items in generator "gen" on the worker processes
-    in an arbitrary order. The items are expected to be lists of arguments to
-    the function. Returns a results iterator. A result value of type
-    MaybeResult either indicates a heartbeat of the runner, i.e. indicating
-    that the runner is still waiting for the result to be computed, or it wraps
-    the real result.
+    in an arbitrary order. The items are expected to be lists of lists of
+    arguments to the function. Each item in the outermost list causes one
+    call to the worker function with the list of arguments. All items in the
+    outermost list will be processed in sequence on one worker.
+
+    Returns a results iterator. A result value of type MaybeResult either
+    indicates a heartbeat of the runner, i.e. indicating that the runner is
+    still waiting for the result to be computed, or it wraps the real result.
 
     Args:
       process_context_fn: Function executed once by each worker. Expected to
@@ -134,6 +147,8 @@ class Pool():
             # next result.
             yield MaybeResult.create_heartbeat()
         self.count -= 1
+        if result.last:
+           self.batches -= 1
         if result.exception:
           # TODO(machenbach): Handle a few known types of internal errors
           # gracefully, e.g. missing test files.
@@ -151,10 +166,13 @@ class Pool():
       raise Exception("Internal error in a worker process.")
 
   def _advance_more(self, gen):
-    while self.count < self.num_workers * self.BUFFER_FACTOR:
+    while self.batches < self.num_workers * self.BUFFER_FACTOR:
       try:
-        self.work_queue.put(gen.next())
-        self.count += 1
+        args_list = gen.next()
+        assert args_list
+        self.work_queue.put(args_list)
+        self.count += len(args_list)
+        self.batches += 1
       except StopIteration:
         self.advance = self._advance_empty
         break
@@ -162,11 +180,20 @@ class Pool():
   def _advance_empty(self, gen):
     pass
 
-  def add(self, args):
+  def add(self, args_list):
     """Adds an item to the work queue. Can be called dynamically while
-    processing the results from imap_unordered."""
-    self.work_queue.put(args)
-    self.count += 1
+    processing the results from imap_unordered.
+
+    Args:
+      args_list: List of lists of arguments. Each item in the outermost list
+          causes one call to the worker function with the list of arguments.
+          All items in the outermost list will be processed in sequence on
+          one worker.
+    """
+    assert args_list
+    self.work_queue.put(args_list)
+    self.count += len(args_list)
+    self.batches += 1
 
   def terminate(self):
     if self.terminated:
