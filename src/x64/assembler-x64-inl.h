@@ -9,6 +9,8 @@
 
 #include "src/base/cpu.h"
 #include "src/debug/debug.h"
+#include "src/heap/incremental-marking.h"
+#include "src/heap/spaces.h"
 #include "src/v8memory.h"
 
 namespace v8 {
