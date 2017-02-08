@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba2dc531_e8307069",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-08T09:56:16Z",
+      "side": 1,
+      "message": "As discussed offline: Would it be possible to move the offending functions into assembler-x64-inl.h instead? I don\u0027t know how many functions are affected, if it\u0027s a small amount I\u0027d vote for that. Also, is x64 the only assembler being affected? I assume the others are too and the CL just hasn\u0027t been ported yet.",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "e0c8d9fd348d8f68d8df9b4fd38917f151b11cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
