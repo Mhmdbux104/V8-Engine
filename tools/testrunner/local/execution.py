@@ -208,6 +208,10 @@ class Runner(object):
         t.duration = self.perfdata.FetchPerfData(t) or 1.0
       self.tests.sort(key=lambda t: t.duration, reverse=True)
 
+    self.test_map = collections.OrderedDict()
+    for t in self.tests:
+      self.test_map.setdefault(t.GetLabel(), []).append(t)
+
     self._CommonInit(suites, progress_indicator, context)
 
   def _CommonInit(self, suites, progress_indicator, context):
@@ -252,7 +256,7 @@ class Runner(object):
       test.duration = None
       test.output = None
       test.run += 1
-      pool.add([TestJob(test)])
+      pool.add([[TestJob(test)]])
       self.remaining += 1
       self.total += 1
 
@@ -317,7 +321,7 @@ class Runner(object):
       # remember the output for comparison.
       test.run += 1
       test.output = result[1]
-      pool.add([TestJob(test)])
+      pool.add([[TestJob(test)]])
     # Always update the perf database.
     return True
 
@@ -336,11 +340,12 @@ class Runner(object):
     test_map = {}
     queued_exception = [None]
     def gen_tests():
-      for test in self.tests:
-        assert test.id >= 0
-        test_map[test.id] = test
+      for tests in self.test_map.itervalues():
+        for test in tests:
+          assert test.id >= 0
+          test_map[test.id] = test
         try:
-          yield [TestJob(test)]
+          yield [[TestJob(test)] for test in tests]
         except Exception, e:
           # If this failed, save the exception and re-raise it later (after
           # all other tests have had a chance to run).

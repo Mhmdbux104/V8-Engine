@@ -16,15 +16,24 @@ class PoolTest(unittest.TestCase):
   def testNormal(self):
     results = set()
     pool = Pool(3)
-    for result in pool.imap_unordered(Run, [[x] for x in range(0, 10)]):
+    for result in pool.imap_unordered(Run, [[[x]] for x in range(0, 10)]):
       results.add(result.value)
     self.assertEquals(set(range(0, 10)), results)
+
+  def testBatches(self):
+    results = set()
+    pool = Pool(3)
+    # Test badges of [0, 1, 2], [3, 4, 5], [6, 7, 8].
+    for result in pool.imap_unordered(
+        Run, [[[x] for x in range(y, y + 3)] for y in range(0, 9, 3)]):
+      results.add(result.value)
+    self.assertEquals(set(range(0, 9)), results)
 
   def testException(self):
     results = set()
     pool = Pool(3)
     with self.assertRaises(Exception):
-      for result in pool.imap_unordered(Run, [[x] for x in range(0, 12)]):
+      for result in pool.imap_unordered(Run, [[[x]] for x in range(0, 12)]):
         # Item 10 will not appear in results due to an internal exception.
         results.add(result.value)
     expect = set(range(0, 12))
@@ -34,9 +43,9 @@ class PoolTest(unittest.TestCase):
   def testAdd(self):
     results = set()
     pool = Pool(3)
-    for result in pool.imap_unordered(Run, [[x] for x in range(0, 10)]):
+    for result in pool.imap_unordered(Run, [[[x]] for x in range(0, 10)]):
       results.add(result.value)
       if result.value < 30:
-        pool.add([result.value + 20])
+        pool.add([[result.value + 20]])
     self.assertEquals(set(range(0, 10) + range(20, 30) + range(40, 50)),
                       results)
