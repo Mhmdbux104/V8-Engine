@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a050a4f6_a4303fe5",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-02-08T09:47:30Z",
+      "side": 0,
+      "message": "Really nice to get rid of this FrameDepth stuff!",
+      "revId": "8d8aec7be805499bc605bac8c19a0bd1d92434c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
