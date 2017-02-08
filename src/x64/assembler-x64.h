@@ -40,6 +40,7 @@
 #include <deque>
 
 #include "src/assembler.h"
+#include "src/objects-inl.h"
 #include "src/x64/sse-instr.h"
 
 namespace v8 {
