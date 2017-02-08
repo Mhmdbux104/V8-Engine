@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f334b018_ce231e8c",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-08T13:43:58Z",
+      "side": 1,
+      "message": "sequentially",
+      "range": {
+        "startLine": 212,
+        "startChar": 55,
+        "endLine": 212,
+        "endChar": 67
+      },
+      "revId": "0e5cd6720953d37d754a9c028a1e174327533aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00950662_9b3faf07",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-08T13:43:58Z",
+      "side": 1,
+      "message": "i\u0027d name \"tests_by_label\" to avoid conflict with local var test_map for result mapping below.",
+      "range": {
+        "startLine": 213,
+        "startChar": 9,
+        "endLine": 213,
+        "endChar": 17
+      },
+      "revId": "0e5cd6720953d37d754a9c028a1e174327533aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27b1d42_756f9c26",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-08T13:43:58Z",
+      "side": 1,
+      "message": "s/imap_unordered/imap_batches, so long as it differs from imap_unordered that stdlib has.",
+      "range": {
+        "startLine": 106,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "0e5cd6720953d37d754a9c028a1e174327533aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf9298a_15fbc0d2",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-08T13:43:58Z",
+      "side": 1,
+      "message": "how about add_batch(self, batch):\n  batch: list of lists of arguments.\n\nimo, args_list is often confused with just [arg1, arg2].",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 9
+      },
+      "revId": "0e5cd6720953d37d754a9c028a1e174327533aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa99d0e_994df460",
+        "filename": "tools/testrunner/local/pool_unittest.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-08T13:43:58Z",
+      "side": 1,
+      "message": "batches",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "0e5cd6720953d37d754a9c028a1e174327533aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
