@@ -185,7 +185,7 @@ void AstValue::Internalize(Isolate* isolate) {
       break;
     case SYMBOL:
       switch (symbol_) {
-        case AstSymbol::kHomeObjectSymbol:
+        case AstSymbol::kHomeSymbol:
           set_value(isolate->factory()->home_object_symbol());
           break;
       }
