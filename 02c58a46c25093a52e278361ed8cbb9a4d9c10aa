@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd50c926_154f237a",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-09T17:48:19Z",
+      "side": 1,
+      "message": "Locally, I\u0027ve been copying the TypedArrays portion of this file to a separate TypedArrays.json, so that I can run just the subset of the suite I\u0027m working on at the time.\n\nI keep meaning to check in a version like that, do you think it would be a problem to submit that as part of this patch?\n\nA cleaner alternative would be to modify run_perf.py to be able to run a subset of tests, but seems like more work.",
+      "revId": "02c58a46c25093a52e278361ed8cbb9a4d9c10aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
