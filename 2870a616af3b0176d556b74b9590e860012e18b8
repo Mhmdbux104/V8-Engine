@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b097fe66_863062c1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-09T17:34:18Z",
+      "side": 1,
+      "message": "Another possibility would\u0027ve been to check the flag on the caller\u0027s side, but I find this simpler. And now preparsed scopes get has_rest and has_arguments_parameter_ right in all cases, also without the flag, which is an improvement. (They\u0027re not needed for the non-flag case, but it\u0027s less surprising that they\u0027re set correctly.)",
+      "range": {
+        "startLine": 965,
+        "startChar": 6,
+        "endLine": 965,
+        "endChar": 35
+      },
+      "revId": "2870a616af3b0176d556b74b9590e860012e18b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
