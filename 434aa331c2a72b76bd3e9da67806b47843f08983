@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "3dbf89a8_47f4449b",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0790f57b_c3110931",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "200450d5_d2081788",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 8
@@ -45,6 +63,24 @@
       "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2972418f_d7afd4fc",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "Rebased on top of https://chromium-review.googlesource.com/c/440204/ to fix this.",
+      "parentUuid": "200450d5_d2081788",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "60333eb4_f348fdf8",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "I need to add a pre-submit for this :/. Done.",
+      "parentUuid": "1849ff49_b5e5bd64",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ebff492_4ee8b931",
         "filename": "src/interpreter/bytecode-array-builder.h",
         "patchSetId": 8
@@ -91,6 +145,24 @@
       "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc27b1f_ac226908",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "I moved it here to be private, but sure. Comments added, I even remembered the full-stops.",
+      "parentUuid": "0ebff492_4ee8b931",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "01fc85c2_1fb4693e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9d4c16_82f41d5c",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dc58a62_ecca5422",
         "filename": "src/interpreter/constant-array-builder.cc",
         "patchSetId": 8
@@ -140,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "ab609c92_dd7267f0",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "Done (the insert for heapnums, not the deduping). I kept it as an AstValue so that the internalized value in the Ast matches the value in the constant array -- I\u0027m not sure how important this is in real life, but I didn\u0027t want to find out :)",
+      "parentUuid": "1dc58a62_ecca5422",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2b841d4_dd66f09f",
         "filename": "src/interpreter/constant-array-builder.cc",
         "patchSetId": 8
@@ -157,6 +265,24 @@
         "endLine": 328,
         "endChar": 36
       },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea94fed6_0536fb21",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "I actually had this as UNREACHABLE() at first, but I was getting failures in tests who expect to be able to read the handle *using builder-\u003eAt) before internalization and get back a null handle for not-yet-set deferred values. Agree that this isn\u0027t super clean, maybe I should make builder-\u003eAt check for kDeferred explicitly? WDYT?",
+      "parentUuid": "d2b841d4_dd66f09f",
       "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -186,6 +312,24 @@
     },
     {
       "key": {
+        "uuid": "689cd145_d0319a17",
+        "filename": "src/interpreter/constant-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac752fff_bbb519ca",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e82c5da2_804bb34a",
         "filename": "src/interpreter/constant-array-builder.h",
         "patchSetId": 8
@@ -203,6 +347,24 @@
         "endLine": 29,
         "endChar": 34
       },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d543e448_d11bf63d",
+        "filename": "src/interpreter/constant-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "I dunno, there\u0027s a lot of them (though fewer than when I\u0027d first introduced the macro). Let\u0027s discuss :)",
+      "parentUuid": "e82c5da2_804bb34a",
       "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -229,6 +391,24 @@
       "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9100f5f4_c445477f",
+        "filename": "src/interpreter/constant-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-09T15:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd7128a_be5c0df7",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
