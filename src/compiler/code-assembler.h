@@ -321,6 +321,14 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   }
 
   template <class... TArgs>
+  Node* CallStub(Callable const& callable, size_t result_size, Node* context,
+                 TArgs... args) {
+    Node* target = HeapConstant(callable.code());
+    return CallStubR(callable.descriptor(), result_size, target, context,
+                     args...);
+  }
+
+  template <class... TArgs>
   Node* CallStub(const CallInterfaceDescriptor& descriptor, Node* target,
                  Node* context, TArgs... args) {
     return CallStubR(descriptor, 1, target, context, args...);

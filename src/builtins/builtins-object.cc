@@ -934,6 +934,7 @@ TF_BUILTIN(ForInPrepare, ObjectBuiltinsAssembler) {
   Label use_cache(this), nothing_to_iterate(this), call_runtime(this);
   Node* object = Parameter(Descriptor::kObject);
   Node* context = Parameter(Descriptor::kContext);
+  CSA_ASSERT(this, IsJSReceiver(object));
 
   CheckEnumCache(object, &use_cache, &call_runtime);
   Bind(&use_cache);
