@@ -289,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "01ed7304_5fcc2142",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T16:33:59Z",
+      "side": 1,
+      "message": "Sounds good, particularly since At() is only meant to be used in tests.",
+      "parentUuid": "ea94fed6_0536fb21",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac752fff_bbb519ca",
         "filename": "src/interpreter/constant-array-builder.h",
         "patchSetId": 8
@@ -365,6 +383,24 @@
       "side": 1,
       "message": "I dunno, there\u0027s a lot of them (though fewer than when I\u0027d first introduced the macro). Let\u0027s discuss :)",
       "parentUuid": "e82c5da2_804bb34a",
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad2ae3ca_5a63244d",
+        "filename": "src/interpreter/constant-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T16:33:59Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s drop this, thanks.",
+      "parentUuid": "d543e448_d11bf63d",
       "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
