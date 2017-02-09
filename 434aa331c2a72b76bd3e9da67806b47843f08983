@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0790f57b_c3110931",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "nit - just V8_EXPORT_PRIVATE the class ?",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 19
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200450d5_d2081788",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "Hmm not super keen on this. Could we somehow keep this in-sync with the code in ast-value-factory to ensure if a new symbol is added to one it is also added here (i.e., causes a compile error if there is no equivalent ConstantPoolEntry. Ideally there should be a macro somewhere with the list of symbols and have it shared between here and ast-value-factory",
+      "range": {
+        "startLine": 419,
+        "startChar": 6,
+        "endLine": 419,
+        "endChar": 34
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1849ff49_b5e5bd64",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "fullstop at end of comment",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 49
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ebff492_4ee8b931",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "nit - can you move this up near the other StoreNamedProperty functions (and add appropriate comments for each).",
+      "range": {
+        "startLine": 407,
+        "startChar": 24,
+        "endLine": 407,
+        "endChar": 42
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9d4c16_82f41d5c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "nit - how about naming them EmptyFixedArrayConstantPoolEntry() ?",
+      "range": {
+        "startLine": 1641,
+        "startChar": 23,
+        "endLine": 1641,
+        "endChar": 61
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dc58a62_ecca5422",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "The only remaining type which should ever end up here is Number (i.e., HeapNumber) could we just have an explicit Insert for that type and CHECK against anything else getting inserted in BytecodeArrayBuilder::LoadLiteral ? We could also potentially de-dup doubles which we don\u0027t do currently (although do that in a separate CL if at all).",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 76
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b841d4_dd66f09f",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "UNREACHABLE()",
+      "range": {
+        "startLine": 328,
+        "startChar": 6,
+        "endLine": 328,
+        "endChar": 36
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac752fff_bbb519ca",
+        "filename": "src/interpreter/constant-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "nit - could you put these each on a seperate line?",
+      "range": {
+        "startLine": 26,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e82c5da2_804bb34a",
+        "filename": "src/interpreter/constant-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "Personally I\u0027d prefer these were specified explicitly each time rather than with a macro. Open to discussion though.",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd7128a_be5c0df7",
+        "filename": "src/interpreter/constant-array-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-09T12:25:00Z",
+      "side": 1,
+      "message": "nit - use SINGLETON_CONSTANT_ENTRY_TYPES (have two names upper and lower case and ignore the arguments you don\u0027t need) ?",
+      "range": {
+        "startLine": 189,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 29
+      },
+      "revId": "434aa331c2a72b76bd3e9da67806b47843f08983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
