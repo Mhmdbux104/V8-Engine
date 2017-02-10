@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3cb0e79_4fba2e96",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-10T12:27:30Z",
+      "side": 1,
+      "message": "nit - continue if / else chain:\n} else if (ast_value-\u003eIsHeapNumber()) {\n  OutputLdaConstant(GetConstantPoolEntry(ast_value));\n  return *this;\n} else {\n  DCHECK(ast_value-\u003eIsSymbol();\n  switch (ast_value-\u003eAsSymbol()) {\n    case AstSymbol::kHomeObjectSymbol:\n       OutputLdaConstant(HomeObjectSymbolConstantPoolEntry());\n       return *this;\n       // No default case so that we get a warning if AstSymbol changes\n  }\n  UNREACHABLE();\n}",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 8
+      },
+      "revId": "5a9394a1d987016d8be98918a742fe18f771b768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "773f753c_1b270c13",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-10T12:27:30Z",
+      "side": 1,
+      "message": "nit - DCHECK (heap_number-\u003eIsNumber());",
+      "range": {
+        "startLine": 1082,
+        "startChar": 2,
+        "endLine": 1082,
+        "endChar": 10
+      },
+      "revId": "5a9394a1d987016d8be98918a742fe18f771b768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cce2cd6_e9e4544e",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-10T12:27:30Z",
+      "side": 1,
+      "message": "Can you DCHECK it is a heap number here instead (and update ast_value to heap_number)",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 33
+      },
+      "revId": "5a9394a1d987016d8be98918a742fe18f771b768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6da829a_93462b4e",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-10T12:27:30Z",
+      "side": 1,
+      "message": "As discussed offline, lets make this a new inner loop rather than extending pass, and maybe pull the builder changes into a helper.",
+      "range": {
+        "startLine": 1875,
+        "startChar": 9,
+        "endLine": 1875,
+        "endChar": 15
+      },
+      "revId": "5a9394a1d987016d8be98918a742fe18f771b768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
