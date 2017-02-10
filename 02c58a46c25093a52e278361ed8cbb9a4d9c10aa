@@ -16,6 +16,24 @@
       "revId": "02c58a46c25093a52e278361ed8cbb9a4d9c10aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db40ec8_2f48ca40",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-02-10T09:28:25Z",
+      "side": 1,
+      "message": "Yes for local testing it makes a lot of sense to be able to run just a subset of the tests.\n\nFor this CL I think we would also need to change some bot configuration so that the new .json file was actually run, if we wanted to have a new .json file. I talked to machenbach@ last week about this sort of thing, I think there is also some consideration about how to split up the tests across bots so that they run as fast as possible. Maybe it would be a good idea to split even more things out of JSTests.json to allow the load to be shared between more bots.\n\nI think we could probably come up with a nice solution to both problems (local testing some sub-test, and splitting across bots) if I talk to machenbach@ a bit more - he is WFH today so I\u0027ll talk to him next week. I\u0027ll submit this as-is for now so that we can get the graph started, but we should be able to change the config later without interrupting the graph.",
+      "parentUuid": "fd50c926_154f237a",
+      "revId": "02c58a46c25093a52e278361ed8cbb9a4d9c10aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
