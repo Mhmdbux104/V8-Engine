@@ -22,6 +22,53 @@
       "revId": "2870a616af3b0176d556b74b9590e860012e18b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba31845_15defd57",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-10T09:12:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b097fe66_863062c1",
+      "range": {
+        "startLine": 965,
+        "startChar": 6,
+        "endLine": 965,
+        "endChar": 35
+      },
+      "revId": "2870a616af3b0176d556b74b9590e860012e18b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f52df6_d6b3b767",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-10T09:12:19Z",
+      "side": 1,
+      "message": "Maybe also please test module scopes [now, or TODO], since those appear to be slightly different from regular function scopes.",
+      "range": {
+        "startLine": 302,
+        "startChar": 22,
+        "endLine": 302,
+        "endChar": 23
+      },
+      "revId": "2870a616af3b0176d556b74b9590e860012e18b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
