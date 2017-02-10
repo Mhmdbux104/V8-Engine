@@ -92,12 +92,15 @@ void PipelineStatistics::BeginPhase(const char* name) {
   phase_stats_.Begin(this);
 }
 
-
-void PipelineStatistics::EndPhase() {
+void PipelineStatistics::EndPhase(RuntimeCallStats::CounterId counter_id) {
   DCHECK(InPhaseKind());
   CompilationStatistics::BasicStats diff;
   phase_stats_.End(this, &diff);
   compilation_stats_->RecordPhaseStats(phase_kind_name_, phase_name_, diff);
+  if (counter_id != &RuntimeCallStats::UNUSED &&
+      V8_UNLIKELY(FLAG_runtime_stats)) {
+    RuntimeCallStats::AddDeltaAndIncrement(isolate_, counter_id, diff.delta_);
+  }
 }
 
 }  // namespace compiler

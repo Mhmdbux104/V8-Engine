@@ -11,6 +11,7 @@
 #include "src/base/platform/elapsed-timer.h"
 #include "src/compilation-statistics.h"
 #include "src/compiler/zone-stats.h"
+#include "src/counters.h"
 
 namespace v8 {
 namespace internal {
@@ -53,7 +54,7 @@ class PipelineStatistics : public Malloced {
   friend class PhaseScope;
   bool InPhase() { return !!phase_stats_.scope_; }
   void BeginPhase(const char* name);
-  void EndPhase();
+  void EndPhase(RuntimeCallStats::CounterId counter_id);
 
   Isolate* isolate_;
   Zone* outer_zone_;
@@ -79,16 +80,18 @@ class PipelineStatistics : public Malloced {
 
 class PhaseScope {
  public:
-  PhaseScope(PipelineStatistics* pipeline_stats, const char* name)
-      : pipeline_stats_(pipeline_stats) {
+  PhaseScope(PipelineStatistics* pipeline_stats, const char* name,
+             RuntimeCallStats::CounterId counter_id = &RuntimeCallStats::UNUSED)
+      : pipeline_stats_(pipeline_stats), counter_id_(counter_id) {
     if (pipeline_stats_ != nullptr) pipeline_stats_->BeginPhase(name);
   }
   ~PhaseScope() {
-    if (pipeline_stats_ != nullptr) pipeline_stats_->EndPhase();
+    if (pipeline_stats_ != nullptr) pipeline_stats_->EndPhase(counter_id_);
   }
 
  private:
   PipelineStatistics* const pipeline_stats_;
+  RuntimeCallStats::CounterId const counter_id_;
 
   DISALLOW_COPY_AND_ASSIGN(PhaseScope);
 };
