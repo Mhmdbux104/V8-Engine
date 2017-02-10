@@ -27,9 +27,10 @@ void MarkCompactCollector::UnshiftBlack(HeapObject* obj) {
   }
 }
 
+template <MarkCompactMode mode>
 void MarkCompactCollector::MarkObject(HeapObject* obj) {
-  if (ObjectMarking::IsWhite(obj)) {
-    ObjectMarking::WhiteToBlack(obj);
+  if (ObjectMarking::IsWhite<mode>(obj)) {
+    ObjectMarking::WhiteToBlack<mode>(obj);
     PushBlack(obj);
   }
 }

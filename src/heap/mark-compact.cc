@@ -1080,7 +1080,9 @@ class StaticYoungGenerationMarkingVisitor
     Object* target = *p;
     if (heap->InNewSpace(target)) {
       if (MarkRecursively(heap, HeapObject::cast(target))) return;
-      heap->mark_compact_collector()->MarkObject(HeapObject::cast(target));
+      heap->mark_compact_collector()
+          ->MarkObject<MarkCompactMode::YOUNG_GENERATION>(
+              HeapObject::cast(target));
     }
   }
 
@@ -1089,8 +1091,9 @@ class StaticYoungGenerationMarkingVisitor
     StackLimitCheck check(heap->isolate());
     if (check.HasOverflowed()) return false;
 
-    if (ObjectMarking::IsBlackOrGrey(object)) return true;
-    ObjectMarking::WhiteToBlack(object);
+    if (ObjectMarking::IsBlackOrGrey<MarkCompactMode::YOUNG_GENERATION>(object))
+      return true;
+    ObjectMarking::WhiteToBlack<MarkCompactMode::YOUNG_GENERATION>(object);
     IterateBody(object->map(), object);
     return true;
   }
@@ -2037,7 +2040,7 @@ void MarkCompactCollector::EmptyMarkingDeque() {
         MarkCompactMarkingVisitor::IterateBody(map, object);
       } break;
       case MarkCompactMode::YOUNG_GENERATION: {
-        DCHECK(ObjectMarking::IsBlack(object));
+        DCHECK(ObjectMarking::IsBlack<mode>(object));
         StaticYoungGenerationMarkingVisitor::IterateBody(map, object);
       } break;
     }

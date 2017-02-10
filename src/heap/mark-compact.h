@@ -36,10 +36,17 @@ class RootMarkingVisitor;
 
 class ObjectMarking : public AllStatic {
  public:
+  static constexpr MarkingMode marking_mode(MarkCompactMode mode) {
+    return mode == MarkCompactMode::FULL ? MarkingMode::INTERNAL
+                                         : MarkingMode::EXTERNAL;
+  }
+
+  template <MarkCompactMode mode = MarkCompactMode::FULL>
   V8_INLINE static MarkBit MarkBitFrom(HeapObject* obj) {
     const Address address = obj->address();
     MemoryChunk* p = MemoryChunk::FromAddress(address);
-    return p->markbits()->MarkBitFromIndex(p->AddressToMarkbitIndex(address));
+    return p->markbits<marking_mode(mode)>()->MarkBitFromIndex(
+        p->AddressToMarkbitIndex(address));
   }
 
   static Marking::ObjectColor Color(HeapObject* obj) {
@@ -50,20 +57,23 @@ class ObjectMarking : public AllStatic {
     return Marking::IsImpossible(MarkBitFrom(obj));
   }
 
+  template <MarkCompactMode mode = MarkCompactMode::FULL>
   V8_INLINE static bool IsBlack(HeapObject* obj) {
-    return Marking::IsBlack(MarkBitFrom(obj));
+    return Marking::IsBlack(MarkBitFrom<mode>(obj));
   }
 
+  template <MarkCompactMode mode = MarkCompactMode::FULL>
   V8_INLINE static bool IsWhite(HeapObject* obj) {
-    return Marking::IsWhite(MarkBitFrom(obj));
+    return Marking::IsWhite(MarkBitFrom<mode>(obj));
   }
 
   V8_INLINE static bool IsGrey(HeapObject* obj) {
     return Marking::IsGrey(MarkBitFrom(obj));
   }
 
+  template <MarkCompactMode mode = MarkCompactMode::FULL>
   V8_INLINE static bool IsBlackOrGrey(HeapObject* obj) {
-    return Marking::IsBlackOrGrey(MarkBitFrom(obj));
+    return Marking::IsBlackOrGrey(MarkBitFrom<mode>(obj));
   }
 
   V8_INLINE static void ClearMarkBit(HeapObject* obj) {
@@ -94,11 +104,12 @@ class ObjectMarking : public AllStatic {
     Marking::WhiteToGrey(MarkBitFrom(obj));
   }
 
+  template <MarkCompactMode mode = MarkCompactMode::FULL>
   V8_INLINE static void WhiteToBlack(HeapObject* obj) {
     DCHECK(IsWhite(obj));
-    MarkBit markbit = MarkBitFrom(obj);
+    MarkBit markbit = MarkBitFrom<mode>(obj);
     Marking::WhiteToBlack(markbit);
-    MemoryChunk::IncrementLiveBytes(obj, obj->Size());
+    MemoryChunk::IncrementLiveBytes<marking_mode(mode)>(obj, obj->Size());
   }
 
   V8_INLINE static void GreyToBlack(HeapObject* obj) {
@@ -656,6 +667,7 @@ class MarkCompactCollector {
 
   // Marks the object black and pushes it on the marking stack.
   // This is for non-incremental marking only.
+  template <MarkCompactMode mode = MarkCompactMode::FULL>
   INLINE(void MarkObject(HeapObject* obj));
 
   // Mark the heap roots and all objects reachable from them.
