@@ -28,7 +28,6 @@ bool DoNextStepOnMainThread(Isolate* isolate, CompilerDispatcherJob* job,
   // Ensure we are in the correct context for the job.
   SaveContext save(isolate);
   isolate->set_context(job->context());
-
   switch (job->status()) {
     case CompileJobStatus::kInitial:
       job->PrepareToParseOnMainThread();
@@ -278,6 +277,7 @@ bool CompilerDispatcher::Enqueue(Handle<SharedFunctionInfo> function) {
 }
 
 bool CompilerDispatcher::EnqueueAndStep(Handle<SharedFunctionInfo> function) {
+  if (IsEnqueued(function)) return true;
   if (!Enqueue(function)) return false;
 
   if (trace_compiler_dispatcher_) {
@@ -321,6 +321,7 @@ bool CompilerDispatcher::EnqueueAndStep(
     std::shared_ptr<Zone> parse_zone,
     std::shared_ptr<DeferredHandles> parse_handles,
     std::shared_ptr<DeferredHandles> compile_handles) {
+  if (IsEnqueued(function)) return true;
   if (!Enqueue(function, literal, parse_zone, parse_handles, compile_handles)) {
     return false;
   }
