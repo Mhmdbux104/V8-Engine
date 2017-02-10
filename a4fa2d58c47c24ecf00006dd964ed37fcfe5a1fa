@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10b1f518_da6594d2",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-10T12:59:24Z",
+      "side": 1,
+      "message": "This code is weird... Do I read this correctly:\n- in case of formals.is_simple, inner_scope \u003d\u003d function_scope.\n- So the if inside the else-branch operates on inner_scope (which is the same as function_scope), just like the if in the if-branch.\n\nIf so... couldn\u0027t we merge that? I mean, the sloppy-mode hoisting isn\u0027t really dependent on formals being simple or not, right?",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 0
+      },
+      "revId": "a4fa2d58c47c24ecf00006dd964ed37fcfe5a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15109b3c_de5b2012",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-10T12:59:24Z",
+      "side": 1,
+      "message": "Some of these test cases are fairly mechanical, e.g. the last 3 blocks test the same 5 \"sources\" with 3 different \"params\", with presumably more to follow. It might be more maintainable if one could run NxM combinations of \"params\" and \"sources\". Not sure, though... it might make the test itself more complicated to follow, so.. whatever makes sense to you.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 49
+      },
+      "revId": "a4fa2d58c47c24ecf00006dd964ed37fcfe5a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
