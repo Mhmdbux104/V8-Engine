@@ -369,6 +369,16 @@ void RuntimeCallStats::CorrectCurrentCounterId(RuntimeCallStats* stats,
   timer->set_counter(&(stats->*counter_id));
 }
 
+// static
+void RuntimeCallStats::AddDeltaAndIncrement(
+    Isolate* isolate, RuntimeCallStats::CounterId counter_id,
+    base::TimeDelta delta) {
+  RuntimeCallCounter* counter =
+      &(isolate->counters()->runtime_call_stats()->*counter_id);
+  counter->Add(delta);
+  counter->Increment();
+}
+
 void RuntimeCallStats::Print(std::ostream& os) {
   RuntimeCallStatEntries entries;
   if (current_timer_.Value() != nullptr) {

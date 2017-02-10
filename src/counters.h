@@ -676,6 +676,7 @@ class RuntimeCallTimer final {
   V(ValueSerializer_WriteValue)
 
 #define FOR_EACH_MANUAL_COUNTER(V)                  \
+  V(UNUSED)                                         \
   V(AccessorGetterCallback)                         \
   V(AccessorNameGetterCallback)                     \
   V(AccessorNameGetterCallback_ArrayLength)         \
@@ -735,6 +736,50 @@ class RuntimeCallTimer final {
   V(ParseFunction)                                  \
   V(ParseFunctionLiteral)                           \
   V(ParseProgram)                                   \
+  V(Pipeline_AllocateFPRegistersPhase)              \
+  V(Pipeline_AllocateGeneralRegistersPhase)         \
+  V(Pipeline_AssignSpillSlotsPhase)                 \
+  V(Pipeline_BuildLiveRangesPhase)                  \
+  V(Pipeline_CommitAssignmentPhase)                 \
+  V(Pipeline_ComputeSchedulePhase)                  \
+  V(Pipeline_ConcurrentOptimizationPrepPhase)       \
+  V(Pipeline_ConnectRangesPhase)                    \
+  V(Pipeline_ControlFlowOptimizationPhase)          \
+  V(Pipeline_DeadCodeEliminationPhase)              \
+  V(Pipeline_EarlyGraphTrimmingPhase)               \
+  V(Pipeline_EarlyOptimizationPhase)                \
+  V(Pipeline_EffectControlLinearizationPhase)       \
+  V(Pipeline_EscapeAnalysisPhase)                   \
+  V(Pipeline_FrameElisionPhase)                     \
+  V(Pipeline_GenerateCodePhase)                     \
+  V(Pipeline_GenericLoweringPhase)                  \
+  V(Pipeline_GraphBuilderPhase)                     \
+  V(Pipeline_InliningPhase)                         \
+  V(Pipeline_InstructionSelectionPhase)             \
+  V(Pipeline_JumpThreadingPhase)                    \
+  V(Pipeline_LateGraphTrimmingPhase)                \
+  V(Pipeline_LateOptimizationPhase)                 \
+  V(Pipeline_LoadEliminationPhase)                  \
+  V(Pipeline_LocateSpillSlotsPhase)                 \
+  V(Pipeline_LoopAssignmentAnalysisPhase)           \
+  V(Pipeline_LoopExitEliminationPhase)              \
+  V(Pipeline_LoopPeelingPhase)                      \
+  V(Pipeline_MeetRegisterConstraintsPhase)          \
+  V(Pipeline_MemoryOptimizationPhase)               \
+  V(Pipeline_MergeSplintersPhase)                   \
+  V(Pipeline_OptimizeMovesPhase)                    \
+  V(Pipeline_OsrDeconstructionPhase)                \
+  V(Pipeline_PopulateReferenceMapsPhase)            \
+  V(Pipeline_PrintGraphPhase)                       \
+  V(Pipeline_ResolveControlFlowPhase)               \
+  V(Pipeline_ResolvePhisPhase)                      \
+  V(Pipeline_SimplifiedLoweringPhase)               \
+  V(Pipeline_SplinterLiveRangesPhase)               \
+  V(Pipeline_StoreStoreEliminationPhase)            \
+  V(Pipeline_TypedLoweringPhase)                    \
+  V(Pipeline_TyperPhase)                            \
+  V(Pipeline_UntyperPhase)                          \
+  V(Pipeline_VerifyGraphPhase)                      \
   V(PreParseArrowFunctionLiteral)                   \
   V(PreParseBackgroundArrowFunctionLiteral)         \
   V(PreParseBackgroundNoVariableResolution)         \
@@ -866,6 +911,12 @@ class RuntimeCallStats final : public ZoneObject {
                                                         CounterId counter_id);
 
   V8_EXPORT_PRIVATE void Reset();
+
+  // Increment the given counter by one and add the given delta to it.
+  V8_EXPORT_PRIVATE static void AddDeltaAndIncrement(
+      Isolate* isolate, RuntimeCallStats::CounterId counter,
+      base::TimeDelta delta);
+
   // Add all entries from another stats object.
   void Add(RuntimeCallStats* other);
   V8_EXPORT_PRIVATE void Print(std::ostream& os);

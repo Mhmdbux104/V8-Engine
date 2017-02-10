@@ -387,11 +387,11 @@ class PipelineImpl final {
 
   // Helpers for executing pipeline phases.
   template <typename Phase>
-  void Run();
+  void Run(RuntimeCallStats::CounterId counter_id);
   template <typename Phase, typename Arg0>
-  void Run(Arg0 arg_0);
+  void Run(RuntimeCallStats::CounterId counter_id, Arg0 arg_0);
   template <typename Phase, typename Arg0, typename Arg1>
-  void Run(Arg0 arg_0, Arg1 arg_1);
+  void Run(RuntimeCallStats::CounterId counter_id, Arg0 arg_0, Arg1 arg_1);
 
   // Run the graph creation and initial optimization passes.
   bool CreateGraph();
@@ -492,13 +492,14 @@ void AddReducer(PipelineData* data, GraphReducer* graph_reducer,
   }
 }
 
-
 class PipelineRunScope {
  public:
-  PipelineRunScope(PipelineData* data, const char* phase_name)
+  PipelineRunScope(
+      PipelineData* data, const char* phase_name,
+      RuntimeCallStats::CounterId counter_id = &RuntimeCallStats::UNUSED)
       : phase_scope_(
             phase_name == nullptr ? nullptr : data->pipeline_statistics(),
-            phase_name),
+            phase_name, counter_id),
         zone_scope_(data->zone_stats(), ZONE_NAME) {}
 
   Zone* zone() { return zone_scope_.zone(); }
@@ -706,23 +707,30 @@ PipelineWasmCompilationJob::FinalizeJobImpl() {
   return SUCCEEDED;
 }
 
+#define RUN_PHASE_WITH_RCS(Phase) \
+  Run<Phase>(&RuntimeCallStats::Pipeline_##Phase)
+
+#define RUN_PHASE_WITH_RCS_N(Phase, ...) \
+  Run<Phase>(&RuntimeCallStats::Pipeline_##Phase, __VA_ARGS__)
+
 template <typename Phase>
-void PipelineImpl::Run() {
-  PipelineRunScope scope(this->data_, Phase::phase_name());
+void PipelineImpl::Run(RuntimeCallStats::CounterId counter_id) {
+  PipelineRunScope scope(this->data_, Phase::phase_name(), counter_id);
   Phase phase;
   phase.Run(this->data_, scope.zone());
 }
 
 template <typename Phase, typename Arg0>
-void PipelineImpl::Run(Arg0 arg_0) {
-  PipelineRunScope scope(this->data_, Phase::phase_name());
+void PipelineImpl::Run(RuntimeCallStats::CounterId counter_id, Arg0 arg_0) {
+  PipelineRunScope scope(this->data_, Phase::phase_name(), counter_id);
   Phase phase;
   phase.Run(this->data_, scope.zone(), arg_0);
 }
 
 template <typename Phase, typename Arg0, typename Arg1>
-void PipelineImpl::Run(Arg0 arg_0, Arg1 arg_1) {
-  PipelineRunScope scope(this->data_, Phase::phase_name());
+void PipelineImpl::Run(RuntimeCallStats::CounterId counter_id, Arg0 arg_0,
+                       Arg1 arg_1) {
+  PipelineRunScope scope(this->data_, Phase::phase_name(), counter_id);
   Phase phase;
   phase.Run(this->data_, scope.zone(), arg_0, arg_1);
 }
@@ -1464,10 +1472,10 @@ struct VerifyGraphPhase {
 
 void PipelineImpl::RunPrintAndVerify(const char* phase, bool untyped) {
   if (FLAG_trace_turbo) {
-    Run<PrintGraphPhase>(phase);
+    RUN_PHASE_WITH_RCS_N(PrintGraphPhase, phase);
   }
   if (FLAG_turbo_verify) {
-    Run<VerifyGraphPhase>(untyped);
+    RUN_PHASE_WITH_RCS_N(VerifyGraphPhase, untyped);
   }
 }
 
@@ -1489,10 +1497,10 @@ bool PipelineImpl::CreateGraph() {
   data->source_positions()->AddDecorator();
 
   if (FLAG_loop_assignment_analysis) {
-    Run<LoopAssignmentAnalysisPhase>();
+    RUN_PHASE_WITH_RCS(LoopAssignmentAnalysisPhase);
   }
 
-  Run<GraphBuilderPhase>();
+  RUN_PHASE_WITH_RCS(GraphBuilderPhase);
   if (data->compilation_failed()) {
     data->EndPhaseKind();
     return false;
@@ -1501,18 +1509,18 @@ bool PipelineImpl::CreateGraph() {
 
   // Perform OSR deconstruction.
   if (info()->is_osr()) {
-    Run<OsrDeconstructionPhase>();
+    RUN_PHASE_WITH_RCS(OsrDeconstructionPhase);
 
-    Run<UntyperPhase>();
+    RUN_PHASE_WITH_RCS(UntyperPhase);
     RunPrintAndVerify("OSR deconstruction", true);
   }
 
   // Perform function context specialization and inlining (if enabled).
-  Run<InliningPhase>();
+  RUN_PHASE_WITH_RCS(InliningPhase);
   RunPrintAndVerify("Inlined", true);
 
   // Remove dead->live edges from the graph.
-  Run<EarlyGraphTrimmingPhase>();
+  RUN_PHASE_WITH_RCS(EarlyGraphTrimmingPhase);
   RunPrintAndVerify("Early trimmed", true);
 
   if (FLAG_print_turbo_replay) {
@@ -1538,19 +1546,19 @@ bool PipelineImpl::CreateGraph() {
     // this scope; the Typer is automatically unlinked from the Graph once we
     // leave this scope below.
     Typer typer(isolate(), flags, data->graph());
-    Run<TyperPhase>(&typer);
+    RUN_PHASE_WITH_RCS_N(TyperPhase, &typer);
     RunPrintAndVerify("Typed");
 
     data->BeginPhaseKind("lowering");
 
     // Lower JSOperators where we can determine types.
-    Run<TypedLoweringPhase>();
+    RUN_PHASE_WITH_RCS(TypedLoweringPhase);
     RunPrintAndVerify("Lowered typed");
   }
 
   // Do some hacky things to prepare for the optimization phase.
   // (caching handles, etc.).
-  Run<ConcurrentOptimizationPrepPhase>();
+  RUN_PHASE_WITH_RCS(ConcurrentOptimizationPrepPhase);
 
   data->EndPhaseKind();
 
@@ -1561,21 +1569,21 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   PipelineData* data = this->data_;
 
   if (data->info()->is_loop_peeling_enabled()) {
-    Run<LoopPeelingPhase>();
+    RUN_PHASE_WITH_RCS(LoopPeelingPhase);
     RunPrintAndVerify("Loops peeled", true);
   } else {
-    Run<LoopExitEliminationPhase>();
+    RUN_PHASE_WITH_RCS(LoopExitEliminationPhase);
     RunPrintAndVerify("Loop exits eliminated", true);
   }
 
   if (!data->is_asm()) {
     if (FLAG_turbo_load_elimination) {
-      Run<LoadEliminationPhase>();
+      RUN_PHASE_WITH_RCS(LoadEliminationPhase);
       RunPrintAndVerify("Load eliminated");
     }
 
     if (FLAG_turbo_escape) {
-      Run<EscapeAnalysisPhase>();
+      RUN_PHASE_WITH_RCS(EscapeAnalysisPhase);
       if (data->compilation_failed()) {
         info()->AbortOptimization(kCyclicObjectStateDetectedInEscapeAnalysis);
         data->EndPhaseKind();
@@ -1588,7 +1596,7 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   // Perform simplified lowering. This has to run w/o the Typer decorator,
   // because we cannot compute meaningful types anyways, and the computed types
   // might even conflict with the representation/truncation logic.
-  Run<SimplifiedLoweringPhase>();
+  RUN_PHASE_WITH_RCS(SimplifiedLoweringPhase);
   RunPrintAndVerify("Simplified lowering", true);
 
 #ifdef DEBUG
@@ -1604,44 +1612,44 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   //
   // In order to catch bugs related to type access after this point we remove
   // the types from the nodes at this point (currently only in Debug builds).
-  Run<UntyperPhase>();
+  RUN_PHASE_WITH_RCS(UntyperPhase);
   RunPrintAndVerify("Untyped", true);
 #endif
 
   // Run generic lowering pass.
-  Run<GenericLoweringPhase>();
+  RUN_PHASE_WITH_RCS(GenericLoweringPhase);
   RunPrintAndVerify("Generic lowering", true);
 
   data->BeginPhaseKind("block building");
 
   // Run early optimization pass.
-  Run<EarlyOptimizationPhase>();
+  RUN_PHASE_WITH_RCS(EarlyOptimizationPhase);
   RunPrintAndVerify("Early optimized", true);
 
-  Run<EffectControlLinearizationPhase>();
+  RUN_PHASE_WITH_RCS(EffectControlLinearizationPhase);
   RunPrintAndVerify("Effect and control linearized", true);
 
-  Run<DeadCodeEliminationPhase>();
+  RUN_PHASE_WITH_RCS(DeadCodeEliminationPhase);
   RunPrintAndVerify("Dead code elimination", true);
 
   if (FLAG_turbo_store_elimination) {
-    Run<StoreStoreEliminationPhase>();
+    RUN_PHASE_WITH_RCS(StoreStoreEliminationPhase);
     RunPrintAndVerify("Store-store elimination", true);
   }
 
   // Optimize control flow.
   if (FLAG_turbo_cf_optimization) {
-    Run<ControlFlowOptimizationPhase>();
+    RUN_PHASE_WITH_RCS(ControlFlowOptimizationPhase);
     RunPrintAndVerify("Control flow optimized", true);
   }
 
   // Optimize memory access and allocation operations.
-  Run<MemoryOptimizationPhase>();
+  RUN_PHASE_WITH_RCS(MemoryOptimizationPhase);
   // TODO(jarin, rossberg): Remove UNTYPED once machine typing works.
   RunPrintAndVerify("Memory optimized", true);
 
   // Lower changes that have been inserted before.
-  Run<LateOptimizationPhase>();
+  RUN_PHASE_WITH_RCS(LateOptimizationPhase);
   // TODO(jarin, rossberg): Remove UNTYPED once machine typing works.
   RunPrintAndVerify("Late optimized", true);
 
@@ -1684,10 +1692,12 @@ Handle<Code> Pipeline::GenerateCodeForCodeStub(Isolate* isolate,
       json_of << "{\"function\":\"" << info.GetDebugName().get()
               << "\", \"source\":\"\",\n\"phases\":[";
     }
-    pipeline.Run<PrintGraphPhase>("Machine");
+    pipeline.Run<PrintGraphPhase>(&RuntimeCallStats::Pipeline_PrintGraphPhase,
+                                  "Machine");
   }
 
-  pipeline.Run<VerifyGraphPhase>(false, true);
+  pipeline.Run<VerifyGraphPhase>(&RuntimeCallStats::Pipeline_PrintGraphPhase,
+                                 false, true);
   return pipeline.ScheduleAndGenerateCode(call_descriptor);
 }
 
@@ -1782,10 +1792,10 @@ bool PipelineImpl::ScheduleAndSelectInstructions(Linkage* linkage,
   DCHECK_NOT_NULL(data->graph());
 
   if (trim_graph) {
-    Run<LateGraphTrimmingPhase>();
+    RUN_PHASE_WITH_RCS(LateGraphTrimmingPhase);
     RunPrintAndVerify("Late trimmed", true);
   }
-  if (data->schedule() == nullptr) Run<ComputeSchedulePhase>();
+  if (data->schedule() == nullptr) RUN_PHASE_WITH_RCS(ComputeSchedulePhase);
   TraceSchedule(data->info(), data->schedule());
 
   if (FLAG_turbo_profiling) {
@@ -1821,7 +1831,7 @@ bool PipelineImpl::ScheduleAndSelectInstructions(Linkage* linkage,
 
   data->InitializeFrameData(call_descriptor);
   // Select and schedule instructions covering the scheduled graph.
-  Run<InstructionSelectionPhase>(linkage);
+  RUN_PHASE_WITH_RCS_N(InstructionSelectionPhase, linkage);
   if (data->compilation_failed()) {
     info()->AbortOptimization(kCodeGenerationFailed);
     data->EndPhaseKind();
@@ -1851,7 +1861,7 @@ bool PipelineImpl::ScheduleAndSelectInstructions(Linkage* linkage,
   // Allocate registers.
   AllocateRegisters(RegisterConfiguration::Turbofan(), call_descriptor,
                     run_verifier);
-  Run<FrameElisionPhase>();
+  RUN_PHASE_WITH_RCS(FrameElisionPhase);
   if (data->compilation_failed()) {
     info()->AbortOptimization(kNotEnoughVirtualRegistersRegalloc);
     data->EndPhaseKind();
@@ -1863,7 +1873,7 @@ bool PipelineImpl::ScheduleAndSelectInstructions(Linkage* linkage,
       data_->sequence()->instruction_blocks().front()->must_construct_frame();
   // Optimimize jumps.
   if (FLAG_turbo_jt) {
-    Run<JumpThreadingPhase>(generate_frame_at_start);
+    RUN_PHASE_WITH_RCS_N(JumpThreadingPhase, generate_frame_at_start);
   }
 
   data->EndPhaseKind();
@@ -1877,7 +1887,7 @@ Handle<Code> PipelineImpl::GenerateCode(Linkage* linkage) {
   data->BeginPhaseKind("code generation");
 
   // Generate final machine code.
-  Run<GenerateCodePhase>(linkage);
+  RUN_PHASE_WITH_RCS_N(GenerateCodePhase, linkage);
 
   Handle<Code> code = data->code();
   if (data->profiler_data()) {
@@ -1954,9 +1964,9 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
     osr_helper.SetupFrame(data->frame());
   }
 
-  Run<MeetRegisterConstraintsPhase>();
-  Run<ResolvePhisPhase>();
-  Run<BuildLiveRangesPhase>();
+  RUN_PHASE_WITH_RCS(MeetRegisterConstraintsPhase);
+  RUN_PHASE_WITH_RCS(ResolvePhisPhase);
+  RUN_PHASE_WITH_RCS(BuildLiveRangesPhase);
   if (FLAG_trace_turbo_graph) {
     AllowHandleDereference allow_deref;
     CodeTracer::Scope tracing_scope(isolate()->GetCodeTracer());
@@ -1971,27 +1981,29 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
   }
 
   if (FLAG_turbo_preprocess_ranges) {
-    Run<SplinterLiveRangesPhase>();
+    RUN_PHASE_WITH_RCS(SplinterLiveRangesPhase);
   }
 
-  Run<AllocateGeneralRegistersPhase<LinearScanAllocator>>();
-  Run<AllocateFPRegistersPhase<LinearScanAllocator>>();
+  Run<AllocateGeneralRegistersPhase<LinearScanAllocator>>(
+      &RuntimeCallStats::Pipeline_AllocateGeneralRegistersPhase);
+  Run<AllocateFPRegistersPhase<LinearScanAllocator>>(
+      &RuntimeCallStats::Pipeline_AllocateFPRegistersPhase);
 
   if (FLAG_turbo_preprocess_ranges) {
-    Run<MergeSplintersPhase>();
+    RUN_PHASE_WITH_RCS(MergeSplintersPhase);
   }
 
-  Run<AssignSpillSlotsPhase>();
+  RUN_PHASE_WITH_RCS(AssignSpillSlotsPhase);
 
-  Run<CommitAssignmentPhase>();
-  Run<PopulateReferenceMapsPhase>();
-  Run<ConnectRangesPhase>();
-  Run<ResolveControlFlowPhase>();
+  RUN_PHASE_WITH_RCS(CommitAssignmentPhase);
+  RUN_PHASE_WITH_RCS(PopulateReferenceMapsPhase);
+  RUN_PHASE_WITH_RCS(ConnectRangesPhase);
+  RUN_PHASE_WITH_RCS(ResolveControlFlowPhase);
   if (FLAG_turbo_move_optimization) {
-    Run<OptimizeMovesPhase>();
+    RUN_PHASE_WITH_RCS(OptimizeMovesPhase);
   }
 
-  Run<LocateSpillSlotsPhase>();
+  RUN_PHASE_WITH_RCS(LocateSpillSlotsPhase);
 
   if (FLAG_trace_turbo_graph) {
     AllowHandleDereference allow_deref;
@@ -2018,6 +2030,9 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
 CompilationInfo* PipelineImpl::info() const { return data_->info(); }
 
 Isolate* PipelineImpl::isolate() const { return info()->isolate(); }
+
+#undef RUN_PHASE_WITH_RCS
+#undef RUN_PHASE_WITH_RCS_N
 
 }  // namespace compiler
 }  // namespace internal
