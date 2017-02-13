@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "285b0b21_6426ea71",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2825,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-13T20:29:09Z",
+      "side": 1,
+      "message": "In my version of the fix for this, I\u0027ve added a few additional changes:\n\n- if the search value is undefined, and length \u003e start_from, return true\n- otherwise, return false\n\nThis way, if the array is detached during the ToInteger() call on the 3rd argument, `length` can still be non-zero, and every element access currently returns undefined since the array is detached, so searching for `undefined` would return true in that case. I believe this should match the old JS implementation of A.p.includes()",
+      "revId": "50fcf6b1899bbea23bf0a69e14da8042ff18bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
