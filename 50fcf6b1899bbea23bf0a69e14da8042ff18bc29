@@ -33,6 +33,23 @@
       "revId": "50fcf6b1899bbea23bf0a69e14da8042ff18bc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8d30ec_570984dc",
+        "filename": "test/mjsunit/regress/regress-crbug-691323.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-13T20:33:56Z",
+      "side": 1,
+      "message": "and, should probably add a regression test for A.p.includes(), too :)",
+      "revId": "50fcf6b1899bbea23bf0a69e14da8042ff18bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
