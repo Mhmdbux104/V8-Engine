@@ -16,6 +16,23 @@
       "revId": "50fcf6b1899bbea23bf0a69e14da8042ff18bc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda85d4d_8fd032dc",
+        "filename": "test/mjsunit/regress/regress-crbug-691323.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-13T20:32:03Z",
+      "side": 1,
+      "message": "`arr3` isn\u0027 t really important to the test here, might be less confusing if it\u0027s removed",
+      "revId": "50fcf6b1899bbea23bf0a69e14da8042ff18bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
