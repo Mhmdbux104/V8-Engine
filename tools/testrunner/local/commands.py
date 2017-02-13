@@ -26,6 +26,7 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
+import os
 import subprocess
 import sys
 from threading import Timer
@@ -62,11 +63,18 @@ def RunProcess(verbose, timeout, args, **rest):
     prev_error_mode = Win32SetErrorMode(error_mode)
     Win32SetErrorMode(error_mode | prev_error_mode)
 
+  env = os.environ.copy()
+  if env.get('GTEST_TOTAL_SHARDS'):
+    env.pop('GTEST_TOTAL_SHARDS')
+  if env.get('GTEST_SHARD_INDEX'):
+    env.pop('GTEST_SHARD_INDEX')
+
   try:
     process = subprocess.Popen(
       args=popen_args,
       stdout=subprocess.PIPE,
       stderr=subprocess.PIPE,
+      env=env,
       **rest
     )
   except Exception as e:
