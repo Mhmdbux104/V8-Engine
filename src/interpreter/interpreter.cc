@@ -4,6 +4,7 @@
 
 #include "src/interpreter/interpreter.h"
 
+#include <array>
 #include <fstream>
 #include <memory>
 
@@ -131,8 +132,6 @@ void Interpreter::Initialize() {
 void Interpreter::InstallBytecodeHandler(Zone* zone, Bytecode bytecode,
                                          OperandScale operand_scale,
                                          BytecodeGeneratorFunc generator) {
-  if (!Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) return;
-
   InterpreterDispatchDescriptor descriptor(isolate_);
   compiler::CodeAssemblerState state(
       isolate_, zone, descriptor, Code::ComputeFlags(Code::BYTECODE_HANDLER),
@@ -2085,20 +2084,23 @@ void Interpreter::DoGetSuperConstructor(InterpreterAssembler* assembler) {
 
 void Interpreter::DoJSCall(InterpreterAssembler* assembler,
                            TailCallMode tail_call_mode) {
-  Node* function_reg = __ BytecodeOperandReg(0);
-  Node* function = __ LoadRegister(function_reg);
-  Node* receiver_reg = __ BytecodeOperandReg(1);
-  Node* receiver_arg = __ RegisterLocation(receiver_reg);
-  Node* receiver_args_count = __ BytecodeOperandCount(2);
-  Node* receiver_count = __ Int32Constant(1);
-  Node* args_count = __ Int32Sub(receiver_args_count, receiver_count);
-  Node* slot_id = __ BytecodeOperandIdx(3);
-  Node* feedback_vector = __ LoadFeedbackVector();
-  Node* context = __ GetContext();
-  Node* result =
-      __ CallJSWithFeedback(function, context, receiver_arg, args_count,
-                            slot_id, feedback_vector, tail_call_mode);
-  __ SetAccumulator(result);
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* function_reg = __ BytecodeOperandReg(0);
+    Node* function = __ LoadRegister(function_reg);
+    Node* receiver_reg = __ BytecodeOperandReg(1);
+    Node* receiver_arg = __ RegisterLocation(receiver_reg);
+    Node* receiver_args_count = __ BytecodeOperandCount(2);
+    Node* receiver_count = __ Int32Constant(1);
+    Node* args_count = __ Int32Sub(receiver_args_count, receiver_count);
+    Node* slot_id = __ BytecodeOperandIdx(3);
+    Node* feedback_vector = __ LoadFeedbackVector();
+    Node* context = __ GetContext();
+    Node* result =
+        __ CallJSWithFeedback(function, context, receiver_arg, args_count,
+                              slot_id, feedback_vector, tail_call_mode);
+    __ SetAccumulator(result);
+  }
   __ Dispatch();
 }
 
@@ -2111,14 +2113,7 @@ void Interpreter::DoCall(InterpreterAssembler* assembler) {
   DoJSCall(assembler, TailCallMode::kDisallow);
 }
 
-// CallProperty <callable> <receiver> <arg_count> <feedback_slot_id>
-//
-// Call a JSfunction or Callable in |callable| with the |receiver| and
-// |arg_count| arguments in subsequent registers. Collect type feedback into
-// |feedback_slot_id|. The callable is known to be a property of the receiver.
 void Interpreter::DoCallProperty(InterpreterAssembler* assembler) {
-  // TODO(leszeks): Look into making the interpreter use the fact that the
-  // receiver is non-null.
   DoJSCall(assembler, TailCallMode::kDisallow);
 }
 
@@ -2137,13 +2132,16 @@ void Interpreter::DoTailCall(InterpreterAssembler* assembler) {
 // register |first_arg| and |arg_count| arguments in subsequent
 // registers.
 void Interpreter::DoCallRuntime(InterpreterAssembler* assembler) {
-  Node* function_id = __ BytecodeOperandRuntimeId(0);
-  Node* first_arg_reg = __ BytecodeOperandReg(1);
-  Node* first_arg = __ RegisterLocation(first_arg_reg);
-  Node* args_count = __ BytecodeOperandCount(2);
-  Node* context = __ GetContext();
-  Node* result = __ CallRuntimeN(function_id, context, first_arg, args_count);
-  __ SetAccumulator(result);
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* function_id = __ BytecodeOperandRuntimeId(0);
+    Node* first_arg_reg = __ BytecodeOperandReg(1);
+    Node* first_arg = __ RegisterLocation(first_arg_reg);
+    Node* args_count = __ BytecodeOperandCount(2);
+    Node* context = __ GetContext();
+    Node* result = __ CallRuntimeN(function_id, context, first_arg, args_count);
+    __ SetAccumulator(result);
+  }
   __ Dispatch();
 }
 
@@ -2153,14 +2151,17 @@ void Interpreter::DoCallRuntime(InterpreterAssembler* assembler) {
 // |function_id| with the first argument in |first_arg| and |arg_count|
 // arguments in subsequent registers.
 void Interpreter::DoInvokeIntrinsic(InterpreterAssembler* assembler) {
-  Node* function_id = __ BytecodeOperandIntrinsicId(0);
-  Node* first_arg_reg = __ BytecodeOperandReg(1);
-  Node* arg_count = __ BytecodeOperandCount(2);
-  Node* context = __ GetContext();
-  IntrinsicsHelper helper(assembler);
-  Node* result =
-      helper.InvokeIntrinsic(function_id, context, first_arg_reg, arg_count);
-  __ SetAccumulator(result);
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* function_id = __ BytecodeOperandIntrinsicId(0);
+    Node* first_arg_reg = __ BytecodeOperandReg(1);
+    Node* arg_count = __ BytecodeOperandCount(2);
+    Node* context = __ GetContext();
+    IntrinsicsHelper helper(assembler);
+    Node* result =
+        helper.InvokeIntrinsic(function_id, context, first_arg_reg, arg_count);
+    __ SetAccumulator(result);
+  }
   __ Dispatch();
 }
 
@@ -2172,14 +2173,17 @@ void Interpreter::DoInvokeIntrinsic(InterpreterAssembler* assembler) {
 // <first_return + 1>
 void Interpreter::DoCallRuntimeForPair(InterpreterAssembler* assembler) {
   // Call the runtime function.
-  Node* function_id = __ BytecodeOperandRuntimeId(0);
-  Node* first_arg_reg = __ BytecodeOperandReg(1);
-  Node* first_arg = __ RegisterLocation(first_arg_reg);
-  Node* args_count = __ BytecodeOperandCount(2);
-  Node* context = __ GetContext();
-  Node* result_pair =
-      __ CallRuntimeN(function_id, context, first_arg, args_count, 2);
-
+  Node* result_pair = nullptr;
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* function_id = __ BytecodeOperandRuntimeId(0);
+    Node* first_arg_reg = __ BytecodeOperandReg(1);
+    Node* first_arg = __ RegisterLocation(first_arg_reg);
+    Node* args_count = __ BytecodeOperandCount(2);
+    Node* context = __ GetContext();
+    result_pair =
+        __ CallRuntimeN(function_id, context, first_arg, args_count, 2);
+  }
   // Store the results in <first_return> and <first_return + 1>
   Node* first_return_reg = __ BytecodeOperandReg(3);
   Node* second_return_reg = __ NextRegister(first_return_reg);
@@ -2195,22 +2199,25 @@ void Interpreter::DoCallRuntimeForPair(InterpreterAssembler* assembler) {
 // Call the JS runtime function that has the |context_index| with the receiver
 // in register |receiver| and |arg_count| arguments in subsequent registers.
 void Interpreter::DoCallJSRuntime(InterpreterAssembler* assembler) {
-  Node* context_index = __ BytecodeOperandIdx(0);
-  Node* receiver_reg = __ BytecodeOperandReg(1);
-  Node* first_arg = __ RegisterLocation(receiver_reg);
-  Node* receiver_args_count = __ BytecodeOperandCount(2);
-  Node* receiver_count = __ Int32Constant(1);
-  Node* args_count = __ Int32Sub(receiver_args_count, receiver_count);
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* context_index = __ BytecodeOperandIdx(0);
+    Node* receiver_reg = __ BytecodeOperandReg(1);
+    Node* first_arg = __ RegisterLocation(receiver_reg);
+    Node* receiver_args_count = __ BytecodeOperandCount(2);
+    Node* receiver_count = __ Int32Constant(1);
+    Node* args_count = __ Int32Sub(receiver_args_count, receiver_count);
 
-  // Get the function to call from the native context.
-  Node* context = __ GetContext();
-  Node* native_context = __ LoadNativeContext(context);
-  Node* function = __ LoadContextElement(native_context, context_index);
+    // Get the function to call from the native context.
+    Node* context = __ GetContext();
+    Node* native_context = __ LoadNativeContext(context);
+    Node* function = __ LoadContextElement(native_context, context_index);
 
-  // Call the function.
-  Node* result = __ CallJS(function, context, first_arg, args_count,
-                           TailCallMode::kDisallow);
-  __ SetAccumulator(result);
+    // Call the function.
+    Node* result = __ CallJS(function, context, first_arg, args_count,
+                             TailCallMode::kDisallow);
+    __ SetAccumulator(result);
+  }
   __ Dispatch();
 }
 
@@ -2221,19 +2228,22 @@ void Interpreter::DoCallJSRuntime(InterpreterAssembler* assembler) {
 // final argument is always a spread.
 //
 void Interpreter::DoCallWithSpread(InterpreterAssembler* assembler) {
-  Node* callable_reg = __ BytecodeOperandReg(0);
-  Node* callable = __ LoadRegister(callable_reg);
-  Node* receiver_reg = __ BytecodeOperandReg(1);
-  Node* receiver_arg = __ RegisterLocation(receiver_reg);
-  Node* receiver_args_count = __ BytecodeOperandCount(2);
-  Node* receiver_count = __ Int32Constant(1);
-  Node* args_count = __ Int32Sub(receiver_args_count, receiver_count);
-  Node* context = __ GetContext();
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* callable_reg = __ BytecodeOperandReg(0);
+    Node* callable = __ LoadRegister(callable_reg);
+    Node* receiver_reg = __ BytecodeOperandReg(1);
+    Node* receiver_arg = __ RegisterLocation(receiver_reg);
+    Node* receiver_args_count = __ BytecodeOperandCount(2);
+    Node* receiver_count = __ Int32Constant(1);
+    Node* args_count = __ Int32Sub(receiver_args_count, receiver_count);
+    Node* context = __ GetContext();
 
-  // Call into Runtime function CallWithSpread which does everything.
-  Node* result =
-      __ CallJSWithSpread(callable, context, receiver_arg, args_count);
-  __ SetAccumulator(result);
+    // Call into Runtime function CallWithSpread which does everything.
+    Node* result =
+        __ CallJSWithSpread(callable, context, receiver_arg, args_count);
+    __ SetAccumulator(result);
+  }
   __ Dispatch();
 }
 
@@ -2244,16 +2254,19 @@ void Interpreter::DoCallWithSpread(InterpreterAssembler* assembler) {
 // argument is always a spread. The new.target is in the accumulator.
 //
 void Interpreter::DoConstructWithSpread(InterpreterAssembler* assembler) {
-  Node* new_target = __ GetAccumulator();
-  Node* constructor_reg = __ BytecodeOperandReg(0);
-  Node* constructor = __ LoadRegister(constructor_reg);
-  Node* first_arg_reg = __ BytecodeOperandReg(1);
-  Node* first_arg = __ RegisterLocation(first_arg_reg);
-  Node* args_count = __ BytecodeOperandCount(2);
-  Node* context = __ GetContext();
-  Node* result = __ ConstructWithSpread(constructor, context, new_target,
-                                        first_arg, args_count);
-  __ SetAccumulator(result);
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* new_target = __ GetAccumulator();
+    Node* constructor_reg = __ BytecodeOperandReg(0);
+    Node* constructor = __ LoadRegister(constructor_reg);
+    Node* first_arg_reg = __ BytecodeOperandReg(1);
+    Node* first_arg = __ RegisterLocation(first_arg_reg);
+    Node* args_count = __ BytecodeOperandCount(2);
+    Node* context = __ GetContext();
+    Node* result = __ ConstructWithSpread(constructor, context, new_target,
+                                          first_arg, args_count);
+    __ SetAccumulator(result);
+  }
   __ Dispatch();
 }
 
@@ -2264,18 +2277,21 @@ void Interpreter::DoConstructWithSpread(InterpreterAssembler* assembler) {
 // registers. The new.target is in the accumulator.
 //
 void Interpreter::DoConstruct(InterpreterAssembler* assembler) {
-  Node* new_target = __ GetAccumulator();
-  Node* constructor_reg = __ BytecodeOperandReg(0);
-  Node* constructor = __ LoadRegister(constructor_reg);
-  Node* first_arg_reg = __ BytecodeOperandReg(1);
-  Node* first_arg = __ RegisterLocation(first_arg_reg);
-  Node* args_count = __ BytecodeOperandCount(2);
-  Node* slot_id = __ BytecodeOperandIdx(3);
-  Node* feedback_vector = __ LoadFeedbackVector();
-  Node* context = __ GetContext();
-  Node* result = __ Construct(constructor, context, new_target, first_arg,
-                              args_count, slot_id, feedback_vector);
-  __ SetAccumulator(result);
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* new_target = __ GetAccumulator();
+    Node* constructor_reg = __ BytecodeOperandReg(0);
+    Node* constructor = __ LoadRegister(constructor_reg);
+    Node* first_arg_reg = __ BytecodeOperandReg(1);
+    Node* first_arg = __ RegisterLocation(first_arg_reg);
+    Node* args_count = __ BytecodeOperandCount(2);
+    Node* slot_id = __ BytecodeOperandIdx(3);
+    Node* feedback_vector = __ LoadFeedbackVector();
+    Node* context = __ GetContext();
+    Node* result = __ Construct(constructor, context, new_target, first_arg,
+                                args_count, slot_id, feedback_vector);
+    __ SetAccumulator(result);
+  }
   __ Dispatch();
 }
 
@@ -2714,16 +2730,19 @@ void Interpreter::DoJumpLoop(InterpreterAssembler* assembler) {
 // Creates a regular expression literal for literal index <literal_idx> with
 // <flags> and the pattern in <pattern_idx>.
 void Interpreter::DoCreateRegExpLiteral(InterpreterAssembler* assembler) {
-  Node* index = __ BytecodeOperandIdx(0);
-  Node* pattern = __ LoadConstantPoolEntry(index);
-  Node* literal_index = __ BytecodeOperandIdxSmi(1);
-  Node* flags = __ SmiFromWord32(__ BytecodeOperandFlag(2));
-  Node* closure = __ LoadRegister(Register::function_closure());
-  Node* context = __ GetContext();
-  ConstructorBuiltinsAssembler constructor_assembler(assembler->state());
-  Node* result = constructor_assembler.EmitFastCloneRegExp(
-      closure, literal_index, pattern, flags, context);
-  __ SetAccumulator(result);
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* index = __ BytecodeOperandIdx(0);
+    Node* pattern = __ LoadConstantPoolEntry(index);
+    Node* literal_index = __ BytecodeOperandIdxSmi(1);
+    Node* flags = __ SmiFromWord32(__ BytecodeOperandFlag(2));
+    Node* closure = __ LoadRegister(Register::function_closure());
+    Node* context = __ GetContext();
+    ConstructorBuiltinsAssembler constructor_assembler(assembler->state());
+    Node* result = constructor_assembler.EmitFastCloneRegExp(
+        closure, literal_index, pattern, flags, context);
+    __ SetAccumulator(result);
+  }
   __ Dispatch();
 }
 
@@ -2875,16 +2894,19 @@ void Interpreter::DoCreateBlockContext(InterpreterAssembler* assembler) {
 // the variable name at |name_idx|, the ScopeInfo at |scope_info_idx|, and the
 // closure in the accumulator.
 void Interpreter::DoCreateCatchContext(InterpreterAssembler* assembler) {
-  Node* exception_reg = __ BytecodeOperandReg(0);
-  Node* exception = __ LoadRegister(exception_reg);
-  Node* name_idx = __ BytecodeOperandIdx(1);
-  Node* name = __ LoadConstantPoolEntry(name_idx);
-  Node* scope_info_idx = __ BytecodeOperandIdx(2);
-  Node* scope_info = __ LoadConstantPoolEntry(scope_info_idx);
-  Node* closure = __ GetAccumulator();
-  Node* context = __ GetContext();
-  __ SetAccumulator(__ CallRuntime(Runtime::kPushCatchContext, context, name,
-                                   exception, scope_info, closure));
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* exception_reg = __ BytecodeOperandReg(0);
+    Node* exception = __ LoadRegister(exception_reg);
+    Node* name_idx = __ BytecodeOperandIdx(1);
+    Node* name = __ LoadConstantPoolEntry(name_idx);
+    Node* scope_info_idx = __ BytecodeOperandIdx(2);
+    Node* scope_info = __ LoadConstantPoolEntry(scope_info_idx);
+    Node* closure = __ GetAccumulator();
+    Node* context = __ GetContext();
+    __ SetAccumulator(__ CallRuntime(Runtime::kPushCatchContext, context, name,
+                                     exception, scope_info, closure));
+  }
   __ Dispatch();
 }
 
@@ -2920,14 +2942,17 @@ void Interpreter::DoCreateEvalContext(InterpreterAssembler* assembler) {
 // with-statement with the object in |register| and the closure in the
 // accumulator.
 void Interpreter::DoCreateWithContext(InterpreterAssembler* assembler) {
-  Node* reg_index = __ BytecodeOperandReg(0);
-  Node* object = __ LoadRegister(reg_index);
-  Node* scope_info_idx = __ BytecodeOperandIdx(1);
-  Node* scope_info = __ LoadConstantPoolEntry(scope_info_idx);
-  Node* closure = __ GetAccumulator();
-  Node* context = __ GetContext();
-  __ SetAccumulator(__ CallRuntime(Runtime::kPushWithContext, context, object,
-                                   scope_info, closure));
+  {
+    InterpreterAssembler::ScopedFlushSystemRegisters saved(assembler);
+    Node* reg_index = __ BytecodeOperandReg(0);
+    Node* object = __ LoadRegister(reg_index);
+    Node* scope_info_idx = __ BytecodeOperandIdx(1);
+    Node* scope_info = __ LoadConstantPoolEntry(scope_info_idx);
+    Node* closure = __ GetAccumulator();
+    Node* context = __ GetContext();
+    __ SetAccumulator(__ CallRuntime(Runtime::kPushWithContext, context, object,
+                                     scope_info, closure));
+  }
   __ Dispatch();
 }
 

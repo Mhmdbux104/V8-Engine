@@ -31,19 +31,30 @@ InterpreterAssembler::InterpreterAssembler(CodeAssemblerState* state,
       operand_scale_(operand_scale),
       bytecode_offset_(this, MachineType::PointerRepresentation()),
       interpreted_frame_pointer_(this, MachineType::PointerRepresentation()),
+      bytecode_array_(this, MachineRepresentation::kTagged),
+      dispatch_table_(this, MachineType::PointerRepresentation()),
       accumulator_(this, MachineRepresentation::kTagged),
       accumulator_use_(AccumulatorUse::kNone),
       made_call_(false),
+      saved_bytecode_offset_(false),
       disable_stack_check_across_call_(false),
       stack_pointer_before_call_(nullptr) {
   accumulator_.Bind(Parameter(InterpreterDispatchDescriptor::kAccumulator));
-  bytecode_offset_.Bind(
-      Parameter(InterpreterDispatchDescriptor::kBytecodeOffset));
+
   if (FLAG_trace_ignition) {
     TraceBytecode(Runtime::kInterpreterTraceBytecodeEntry);
   }
   RegisterCallGenerationCallbacks([this] { CallPrologue(); },
                                   [this] { CallEpilogue(); });
+
+  dispatch_table_.Bind(
+      Parameter(InterpreterDispatchDescriptor::kDispatchTable));
+
+  bytecode_offset_.Bind(
+      Parameter(InterpreterDispatchDescriptor::kBytecodeOffset));
+
+  bytecode_array_.Bind(
+      Parameter(InterpreterDispatchDescriptor::kBytecodeArray));
 }
 
 InterpreterAssembler::~InterpreterAssembler() {
@@ -150,22 +161,38 @@ void InterpreterAssembler::GotoIfHasContextExtensionUpToDepth(Node* context,
   }
 }
 
+Node* InterpreterAssembler::BytecodeArrayTaggedPointer() {
+  // Force a re-load of the bytecode array after every call in case the debugger
+  // has been activated.
+  if (!bytecode_array_.IsBound() ||
+      (made_call_ &&
+       bytecode_array_.value() ==
+           Parameter(InterpreterDispatchDescriptor::kBytecodeArray))) {
+    bytecode_array_.Bind(LoadRegister(Register::bytecode_array()));
+  }
+  return bytecode_array_.value();
+}
+
 Node* InterpreterAssembler::BytecodeOffset() {
+  if (!bytecode_offset_.IsBound()) {
+    bytecode_offset_.Bind(LoadAndUntagRegister(Register::bytecode_offset()));
+  }
   return bytecode_offset_.value();
 }
 
-Node* InterpreterAssembler::BytecodeArrayTaggedPointer() {
-  if (made_call_) {
-    // If we have made a call, restore bytecode array from stack frame in case
-    // the debugger has swapped us to the patched debugger bytecode array.
-    return LoadRegister(Register::bytecode_array());
-  } else {
-    return Parameter(InterpreterDispatchDescriptor::kBytecodeArray);
+Node* InterpreterAssembler::DispatchTableRawPointer() {
+  if (!dispatch_table_.IsBound()) {
+    dispatch_table_.Bind(ExternalConstant(
+        ExternalReference::interpreter_dispatch_table_address(isolate())));
   }
+  return dispatch_table_.value();
 }
 
-Node* InterpreterAssembler::DispatchTableRawPointer() {
-  return Parameter(InterpreterDispatchDescriptor::kDispatchTable);
+void InterpreterAssembler::InvalidateSystemRegisters() {
+  bytecode_array_.Unbind();
+  bytecode_offset_.Unbind();
+  interpreted_frame_pointer_.Unbind();
+  dispatch_table_.Unbind();
 }
 
 Node* InterpreterAssembler::RegisterLocation(Node* reg_index) {
@@ -187,6 +214,11 @@ Node* InterpreterAssembler::LoadRegister(Node* reg_index) {
               RegisterFrameOffset(reg_index));
 }
 
+Node* InterpreterAssembler::LoadAndUntagRegister(Register reg) {
+  return LoadAndUntagSmi(GetInterpretedFramePointer(), reg.ToOperand()
+                                                           << kPointerSizeLog2);
+}
+
 Node* InterpreterAssembler::StoreRegister(Node* value, Register reg) {
   return StoreNoWriteBarrier(
       MachineRepresentation::kTagged, GetInterpretedFramePointer(),
@@ -197,6 +229,19 @@ Node* InterpreterAssembler::StoreRegister(Node* value, Node* reg_index) {
   return StoreNoWriteBarrier(MachineRepresentation::kTagged,
                              GetInterpretedFramePointer(),
                              RegisterFrameOffset(reg_index), value);
+}
+
+Node* InterpreterAssembler::StoreAndTagRegister(compiler::Node* value,
+                                                Register reg,
+                                                ParameterMode mode) {
+  int offset = reg.ToOperand() << kPointerSizeLog2;
+  if (mode == SMI_PARAMETERS) {
+    return StoreNoWriteBarrier(MachineRepresentation::kTagged,
+                               GetInterpretedFramePointer(),
+                               IntPtrConstant(offset), value);
+  } else {
+    return StoreAndTagSmi(GetInterpretedFramePointer(), offset, value);
+  }
 }
 
 Node* InterpreterAssembler::NextRegister(Node* reg_index) {
@@ -415,13 +460,16 @@ Node* InterpreterAssembler::BytecodeOperandImmSmi(int operand_index) {
   return SmiFromWord32(BytecodeOperandImm(operand_index));
 }
 
-Node* InterpreterAssembler::BytecodeOperandIdx(int operand_index) {
+Node* InterpreterAssembler::BytecodeOperandIdxInt32(int operand_index) {
   DCHECK(OperandType::kIdx ==
          Bytecodes::GetOperandType(bytecode_, operand_index));
   OperandSize operand_size =
       Bytecodes::GetOperandSize(bytecode_, operand_index, operand_scale());
-  return ChangeUint32ToWord(
-      BytecodeUnsignedOperand(operand_index, operand_size));
+  return BytecodeUnsignedOperand(operand_index, operand_size);
+}
+
+Node* InterpreterAssembler::BytecodeOperandIdx(int operand_index) {
+  return ChangeUint32ToWord(BytecodeOperandIdxInt32(operand_index));
 }
 
 Node* InterpreterAssembler::BytecodeOperandIdxSmi(int operand_index) {
@@ -472,8 +520,17 @@ Node* InterpreterAssembler::LoadFeedbackVector() {
   return vector;
 }
 
+void InterpreterAssembler::SaveBytecodeOffset() {
+  StoreAndTagRegister(BytecodeOffset(), Register::bytecode_offset(),
+                      INTPTR_PARAMETERS);
+  saved_bytecode_offset_ = true;
+}
+
 void InterpreterAssembler::CallPrologue() {
-  StoreRegister(SmiTag(BytecodeOffset()), Register::bytecode_offset());
+  if (!saved_bytecode_offset_) {
+    StoreAndTagRegister(BytecodeOffset(), Register::bytecode_offset(),
+                        INTPTR_PARAMETERS);
+  }
 
   if (FLAG_debug_code && !disable_stack_check_across_call_) {
     DCHECK(stack_pointer_before_call_ == nullptr);

@@ -721,6 +721,8 @@ CodeAssemblerVariable::~CodeAssemblerVariable() {
 
 void CodeAssemblerVariable::Bind(Node* value) { impl_->value_ = value; }
 
+void CodeAssemblerVariable::Unbind() { impl_->value_ = nullptr; }
+
 Node* CodeAssemblerVariable::value() const {
   DCHECK_NOT_NULL(impl_->value_);
   return impl_->value_;
