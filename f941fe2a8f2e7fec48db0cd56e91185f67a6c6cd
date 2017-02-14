@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8a60ffa_91cbe708",
+        "filename": "src/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-14T15:24:47Z",
+      "side": 1,
+      "message": "So, this only makes sense if the `value` is undefined, right?",
+      "revId": "f941fe2a8f2e7fec48db0cd56e91185f67a6c6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
