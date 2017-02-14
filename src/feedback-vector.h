@@ -332,11 +332,7 @@ class FeedbackVector : public FixedArray {
   DECLARE_PRINTER(FeedbackVector)
 
   // Clears the vector slots.
-  void ClearSlots(SharedFunctionInfo* shared) { ClearSlotsImpl(shared, true); }
-
-  void ClearSlotsAtGCTime(SharedFunctionInfo* shared) {
-    ClearSlotsImpl(shared, false);
-  }
+  void ClearSlots(JSFunction* host_function);
 
   // The object that indicates an uninitialized cache.
   static inline Handle<Symbol> UninitializedSentinel(Isolate* isolate);
@@ -352,7 +348,6 @@ class FeedbackVector : public FixedArray {
   static inline Symbol* RawUninitializedSentinel(Isolate* isolate);
 
  private:
-  void ClearSlotsImpl(SharedFunctionInfo* shared, bool force_clear);
   static void AddToCodeCoverageList(Isolate* isolate,
                                     Handle<FeedbackVector> vector);
 
@@ -494,8 +489,6 @@ class CallICNexus final : public FeedbackNexus {
     DCHECK(vector->IsCallIC(slot));
   }
 
-  void Clear(Code* host);
-
   void ConfigureUninitialized() override;
   void ConfigureMonomorphicArray();
   void ConfigureMonomorphic(Handle<JSFunction> function);
@@ -534,8 +527,6 @@ class LoadICNexus : public FeedbackNexus {
     DCHECK(vector->IsLoadIC(slot));
   }
 
-  void Clear(Code* host);
-
   void ConfigureMonomorphic(Handle<Map> receiver_map, Handle<Object> handler);
 
   void ConfigurePolymorphic(MapHandleList* maps,
@@ -568,7 +559,6 @@ class LoadGlobalICNexus : public FeedbackNexus {
   }
 
   void ConfigureMegamorphic() override { UNREACHABLE(); }
-  void Clear(Code* host);
 
   void ConfigureUninitialized() override;
   void ConfigurePropertyCellMode(Handle<PropertyCell> cell);
@@ -587,8 +577,6 @@ class KeyedLoadICNexus : public FeedbackNexus {
       : FeedbackNexus(vector, slot) {
     DCHECK(vector->IsKeyedLoadIC(slot));
   }
-
-  void Clear(Code* host);
 
   // name can be a null handle for element loads.
   void ConfigureMonomorphic(Handle<Name> name, Handle<Map> receiver_map,
@@ -615,8 +603,6 @@ class StoreICNexus : public FeedbackNexus {
     DCHECK(vector->IsStoreIC(slot));
   }
 
-  void Clear(Code* host);
-
   void ConfigureMonomorphic(Handle<Map> receiver_map, Handle<Object> handler);
 
   void ConfigurePolymorphic(MapHandleList* maps,
@@ -635,8 +621,6 @@ class KeyedStoreICNexus : public FeedbackNexus {
       : FeedbackNexus(vector, slot) {
     DCHECK(vector->IsKeyedStoreIC(slot));
   }
-
-  void Clear(Code* host);
 
   // name can be a null handle for element loads.
   void ConfigureMonomorphic(Handle<Name> name, Handle<Map> receiver_map,
@@ -728,7 +712,7 @@ class StoreDataPropertyInLiteralICNexus : public FeedbackNexus {
               vector->GetKind(slot));
   }
 
-  void Clear(Code* host) { ConfigureUninitialized(); }
+  void Clear() { ConfigureUninitialized(); }
 
   void ConfigureMonomorphic(Handle<Name> name, Handle<Map> receiver_map);
 

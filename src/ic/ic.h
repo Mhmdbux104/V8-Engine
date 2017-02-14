@@ -87,10 +87,8 @@ class IC {
   Address pc() const { return *pc_address_; }
   Isolate* isolate() const { return isolate_; }
 
-  // Get the shared function info of the caller.
-  SharedFunctionInfo* GetSharedFunctionInfo() const;
-  // Get the code object of the caller.
-  Code* GetCode() const;
+  // Get the caller function object.
+  JSFunction* GetHostFunction() const;
 
   inline bool AddressIsDeoptimizedCode() const;
   inline static bool AddressIsDeoptimizedCode(Isolate* isolate,
@@ -135,8 +133,9 @@ class IC {
                                          Address constant_pool);
   static inline void SetTargetAtAddress(Address address, Code* target,
                                         Address constant_pool);
-  // As a vector-based IC, type feedback must be updated differently.
-  static void OnTypeFeedbackChanged(Isolate* isolate, Code* host);
+  // As a vector-based IC, feedback must be updated differently.
+  static void OnTypeFeedbackChanged(Isolate* isolate,
+                                    JSFunction* host_function);
   static void PostPatching(Address address, Code* target, Code* old_target);
 
   void TraceHandlerCacheHitStats(LookupIterator* lookup);
@@ -213,7 +212,6 @@ class IC {
   }
   FeedbackNexus* nexus() const { return nexus_; }
 
-  inline Code* get_host();
   inline Code* target() const;
 
  private:
@@ -266,7 +264,8 @@ class CallIC : public IC {
     DCHECK(nexus != NULL);
   }
 
-  static void Clear(Isolate* isolate, Code* host, CallICNexus* nexus);
+  static void Clear(Isolate* isolate, JSFunction* host_function,
+                    CallICNexus* nexus);
 };
 
 
@@ -289,7 +288,8 @@ class LoadIC : public IC {
   MUST_USE_RESULT MaybeHandle<Object> Load(Handle<Object> object,
                                            Handle<Name> name);
 
-  static void Clear(Isolate* isolate, Code* host, LoadICNexus* nexus);
+  static void Clear(Isolate* isolate, JSFunction* host_function,
+                    LoadICNexus* nexus);
 
  protected:
   virtual Handle<Code> slow_stub() const {
@@ -330,7 +330,8 @@ class LoadGlobalIC : public LoadIC {
 
   MUST_USE_RESULT MaybeHandle<Object> Load(Handle<Name> name);
 
-  static void Clear(Isolate* isolate, Code* host, LoadGlobalICNexus* nexus);
+  static void Clear(Isolate* isolate, JSFunction* host_function,
+                    LoadGlobalICNexus* nexus);
 
  protected:
   Handle<Code> slow_stub() const override {
@@ -348,7 +349,8 @@ class KeyedLoadIC : public LoadIC {
   MUST_USE_RESULT MaybeHandle<Object> Load(Handle<Object> object,
                                            Handle<Object> key);
 
-  static void Clear(Isolate* isolate, Code* host, KeyedLoadICNexus* nexus);
+  static void Clear(Isolate* isolate, JSFunction* host_function,
+                    KeyedLoadICNexus* nexus);
 
  protected:
   // receiver is HeapObject because it could be a String or a JSObject
@@ -378,7 +380,8 @@ class StoreIC : public IC {
   bool LookupForWrite(LookupIterator* it, Handle<Object> value,
                       JSReceiver::StoreFromKeyed store_mode);
 
-  static void Clear(Isolate* isolate, Code* host, StoreICNexus* nexus);
+  static void Clear(Isolate* isolate, JSFunction* host_function,
+                    StoreICNexus* nexus);
 
  protected:
   // Stub accessors.
@@ -423,7 +426,8 @@ class KeyedStoreIC : public StoreIC {
                                             Handle<Object> name,
                                             Handle<Object> value);
 
-  static void Clear(Isolate* isolate, Code* host, KeyedStoreICNexus* nexus);
+  static void Clear(Isolate* isolate, JSFunction* host_function,
+                    KeyedStoreICNexus* nexus);
 
  protected:
   void UpdateStoreElement(Handle<Map> receiver_map,
