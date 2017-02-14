@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deba311f_21e0484c",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-14T15:02:45Z",
+      "side": 0,
+      "message": "Do we no longer use the binary op hints for or / xor / etc. ? If so, could we update the interpreter to avoid collecting this feedback?",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1553,
+        "endChar": 58
+      },
+      "revId": "8dde6acb74a02ef58ebf77749128cd84873d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
