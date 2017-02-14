@@ -157,6 +157,7 @@ Heap::Heap()
       strong_roots_list_(NULL),
       heap_iterator_depth_(0),
       local_embedder_heap_tracer_(nullptr),
+      fast_promotion_mode_(false),
       force_oom_(false),
       delay_sweeper_tasks_for_testing_(false) {
 // Allow build-time customization of the max semispace size. Building
@@ -1357,7 +1358,10 @@ bool Heap::PerformGarbageCollection(
         MinorMarkCompact();
         break;
       case SCAVENGER:
-        Scavenge();
+        if (fast_promotion_mode_)
+          EvacuateYoungGeneration();
+        else
+          Scavenge();
         break;
     }
 
@@ -1604,6 +1608,40 @@ class ScavengeWeakObjectRetainer : public WeakObjectRetainer {
   Heap* heap_;
 };
 
+void Heap::EvacuateYoungGeneration() {
+  DCHECK(fast_promotion_mode_);
+
+  mark_compact_collector()->sweeper().EnsureNewSpaceCompleted();
+
+  SetGCState(SCAVENGE);
+  LOG(isolate_, ResourceEvent("scavenge", "begin"));
+
+  // Move pages from new->old generation.
+  for (auto it = new_space()->begin(); it != new_space()->end();) {
+    Page* p = (*++it)->prev_page();
+    p->Unlink();
+    Page::ConvertNewToOld(p);
+    old_space()->IncreaseCapacity(p->size());
+  }
+
+  // Reset new space.
+  if (!new_space()->Rebalance()) {
+    FatalProcessOutOfMemory("NewSpace::Rebalance");
+  }
+  new_space()->ResetAllocationInfo();
+  new_space()->set_age_mark(new_space()->top());
+
+  // Fix up special trackers.
+  // TODO(mlippautz): GlobalHandles.
+  external_string_table_.PromoteAllNewSpaceString();
+
+  IncrementYoungSurvivorsCounter(new_space()->TotalCapacity());
+  IncrementPromotedObjectsSize(new_space()->TotalCapacity());
+  IncrementSemiSpaceCopiedObjectSize(0);
+
+  LOG(isolate_, ResourceEvent("scavenge", "end"));
+  SetGCState(NOT_IN_GC);
+}
 
 void Heap::Scavenge() {
   TRACE_GC(tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE);
@@ -1740,11 +1778,25 @@ void Heap::Scavenge() {
   // page.
   local_embedder_heap_tracer()->RegisterWrappersWithRemoteTracer();
 
+  if (!fast_promotion_mode_) {
+    ComputeFastPromotionMode(promotion_rate_);
+  }
+
   LOG(isolate_, ResourceEvent("scavenge", "end"));
 
   SetGCState(NOT_IN_GC);
 }
 
+void Heap::ComputeFastPromotionMode(double survival_rate) {
+  if (new_space_->IsAtMaximumCapacity()) {
+    fast_promotion_mode_ =
+        survival_rate >= kMinPromotedPercentForFastPromotionMode;
+    if (FLAG_trace_gc_verbose) {
+      PrintIsolate(isolate(), "Fast promotion mode: %s survival rate: %f%%\n",
+                   fast_promotion_mode_ ? "true" : "false", survival_rate);
+    }
+  }
+}
 
 String* Heap::UpdateNewSpaceReferenceInExternalStringTableEntry(Heap* heap,
                                                                 Object** p) {
@@ -5176,7 +5228,7 @@ const double Heap::kMaxHeapGrowingFactorMemoryConstrained = 2.0;
 const double Heap::kMaxHeapGrowingFactorIdle = 1.5;
 const double Heap::kConservativeHeapGrowingFactor = 1.3;
 const double Heap::kTargetMutatorUtilization = 0.97;
-
+const double Heap::kMinPromotedPercentForFastPromotionMode = 90;
 
 // Given GC speed in bytes per ms, the allocation throughput in bytes per ms
 // (mutator speed), this function returns the heap growing factor that will

@@ -1738,8 +1738,8 @@ class MarkCompactCollector::EvacuateNewSpaceVisitor final
     return true;
   }
 
-  intptr_t promoted_size() { return promoted_size_; }
-  intptr_t semispace_copied_size() { return semispace_copied_size_; }
+  intptr_t promoted_size() const { return promoted_size_; }
+  intptr_t semispace_copied_size() const { return semispace_copied_size_; }
 
  private:
   enum NewSpaceAllocationMode {
@@ -1881,7 +1881,7 @@ class MarkCompactCollector::EvacuateNewSpacePageVisitor final
     return true;
   }
 
-  intptr_t moved_bytes() { return moved_bytes_; }
+  intptr_t moved_bytes() const { return moved_bytes_; }
   void account_moved_bytes(intptr_t bytes) { moved_bytes_ += bytes; }
 
  private:
@@ -3055,6 +3055,13 @@ class MarkCompactCollector::Evacuator : public Malloced {
 
   CompactionSpaceCollection* compaction_spaces() { return &compaction_spaces_; }
 
+  size_t survived_bytes() const {
+    return new_space_visitor_.promoted_size() +
+           new_space_visitor_.semispace_copied_size() +
+           new_to_old_page_visitor_.moved_bytes() +
+           new_to_new_page_visitor_.moved_bytes();
+  }
+
  private:
   static const int kInitialLocalPretenuringFeedbackCapacity = 256;
 
@@ -3167,11 +3174,7 @@ void MarkCompactCollector::Evacuator::Finalize() {
   heap()->IncrementSemiSpaceCopiedObjectSize(
       new_space_visitor_.semispace_copied_size() +
       new_to_new_page_visitor_.moved_bytes());
-  heap()->IncrementYoungSurvivorsCounter(
-      new_space_visitor_.promoted_size() +
-      new_space_visitor_.semispace_copied_size() +
-      new_to_old_page_visitor_.moved_bytes() +
-      new_to_new_page_visitor_.moved_bytes());
+  heap()->IncrementYoungSurvivorsCounter(survived_bytes());
   heap()->MergeAllocationSitePretenuringFeedback(local_pretenuring_feedback_);
 }
 
@@ -3292,11 +3295,16 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     evacuators[i] = new Evacuator(this);
   }
   job.Run(wanted_num_tasks, [evacuators](int i) { return evacuators[i]; });
+  size_t survived_bytes = 0;
   for (int i = 0; i < wanted_num_tasks; i++) {
     evacuators[i]->Finalize();
+    survived_bytes += evacuators[i]->survived_bytes();
     delete evacuators[i];
   }
   delete[] evacuators;
+
+  heap()->ComputeFastPromotionMode(static_cast<double>(survived_bytes) /
+                                   heap()->new_space()->TotalCapacity() * 100);
 
   if (FLAG_trace_evacuation) {
     PrintIsolate(isolate(),
