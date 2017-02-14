@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0bf49c7_19992578",
+        "filename": "test/fuzzer/wasm-call.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-02-14T18:47:00Z",
+      "side": 1,
+      "message": "Do you want to place a \"if (possible_nondeterminism) return 0;\" here, and skip the checks below?",
+      "revId": "d7e1ba465506145aead67aadb3f6cd5df2e0c235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
