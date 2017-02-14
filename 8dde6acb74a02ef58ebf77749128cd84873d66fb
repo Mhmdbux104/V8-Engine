@@ -46,6 +46,30 @@
       "revId": "8dde6acb74a02ef58ebf77749128cd84873d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "887f20b9_e502ee4e",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-14T15:17:17Z",
+      "side": 0,
+      "message": "Ahh I see, thanks for the explanation.",
+      "parentUuid": "1244e3c3_9a8c16f9",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1553,
+        "endChar": 58
+      },
+      "revId": "8dde6acb74a02ef58ebf77749128cd84873d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
