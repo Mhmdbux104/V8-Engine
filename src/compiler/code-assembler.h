@@ -419,6 +419,7 @@ class CodeAssemblerVariable {
                         Node* initial_value);
   ~CodeAssemblerVariable();
   void Bind(Node* value);
+  void Unbind();
   Node* value() const;
   MachineRepresentation rep() const;
   bool IsBound() const;
