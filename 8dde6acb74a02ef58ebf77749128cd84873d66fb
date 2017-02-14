@@ -22,6 +22,30 @@
       "revId": "8dde6acb74a02ef58ebf77749128cd84873d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1244e3c3_9a8c16f9",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-14T15:10:59Z",
+      "side": 0,
+      "message": "It is still used by the JSTypeHintLowering above. It is used directly when the lowering is invoked during graph building now. It is no longer used after the graph is fully constructed and hence not carried on the IR.",
+      "parentUuid": "deba311f_21e0484c",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1553,
+        "endChar": 58
+      },
+      "revId": "8dde6acb74a02ef58ebf77749128cd84873d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
