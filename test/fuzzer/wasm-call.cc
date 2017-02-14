@@ -169,10 +169,13 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
         i_isolate, instance, &compiler_thrower, "main", argc, compiled_args,
         v8::internal::wasm::ModuleOrigin::kWasmOrigin);
   }
-  if (result_interpreted == bit_cast<int32_t>(0xdeadbeef)) {
+  if (result_interpreted == bit_cast<int32_t>(0xdeadbeef) &&
+      !possible_nondeterminism) {
     CHECK(i_isolate->has_pending_exception());
     i_isolate->clear_pending_exception();
   } else {
+    // Either there was possible nondeterminism, or no trap happened.
+    CHECK(possible_nondeterminism || !i_isolate->has_pending_exception());
     // The WebAssembly spec allows the sign bit of NaN to be non-deterministic.
     // This sign bit may cause result_interpreted to be different than
     // result_compiled. Therefore we do not check the equality of the results
