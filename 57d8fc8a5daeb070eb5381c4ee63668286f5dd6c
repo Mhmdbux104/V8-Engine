@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "739d5ef5_b9bdb670",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-15T11:55:44Z",
+      "side": 1,
+      "message": "Could we create a system with the unbinding of variables where it\u0027s no longer necessary to have this made_call_ bool (see comments about)? It seems like we have two different systems for dealing with resetting machine registers on calls now.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b272506c_46a62a07",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 3
@@ -41,6 +64,29 @@
         "startChar": 14,
         "endLine": 235,
         "endChar": 28
+      },
+      "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28081b97_cde26be9",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-15T11:55:44Z",
+      "side": 1,
+      "message": "SaveBytecodeOffset here instead?",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 525,
+        "endChar": 23
       },
       "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -87,6 +133,53 @@
         "startChar": 8,
         "endLine": 228,
         "endChar": 34
+      },
+      "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40384cae_8686d173",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-15T11:55:44Z",
+      "side": 1,
+      "message": "I agree \"SystemRegisters\" seems a confusing name. How about FlushInterpreterStateScope or similar?",
+      "parentUuid": "8fd0fd50_bcaa7fe2",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e69f6bd_da805063",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2144,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-15T11:55:44Z",
+      "side": 1,
+      "message": "Rather than doing this scoping every time, could we move it into InterpreterAssembler::CallRuntimeN / CallJS / etc.? I think that would give the same effect, and would ensure we don\u0027t miss any cases when new bytecodes are added.\n\nFor cases where we make calls within CodeStub / Builtin inlining, could we have some wrapper, or parameter when creating the CodeStubAssembler / BuiltinAssembler which creates one of these ScopedFlushSystemRegisters for the duration of the inlined code, thereby automatically flushing the registers for all bytecode handlers which make calls (and meaning we no longer need the made_call_ boolean in interpreter-assembler). We could add a DCHECK in CallPrologue/Epilogue which ensures that one of these scoped objects is allocated whenever a call is made. I\u0027m fine with this being a separate CL if you agree it makes sense.",
+      "range": {
+        "startLine": 2144,
+        "startChar": 4,
+        "endLine": 2144,
+        "endChar": 70
       },
       "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
