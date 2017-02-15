@@ -211,6 +211,18 @@ class RememberedSet : public AllStatic {
     }
   }
 
+  // Clear all old to old slots from the remembered set.
+  static void ClearAllNew(Heap* heap) {
+    STATIC_ASSERT(direction == OLD_TO_NEW);
+    MemoryChunkIterator it(heap);
+    MemoryChunk* chunk;
+    while ((chunk = it.next()) != nullptr) {
+      chunk->SetFlag(Page::LAZY_DELETE_SLOTS);
+      // chunk->ReleaseOldToNewSlots();
+      // chunk->ReleaseTypedOldToNewSlots();
+    }
+  }
+
   // Eliminates all stale slots from the remembered set, i.e.
   // slots that are not part of live objects anymore. This method must be
   // called after marking, when the whole transitive closure is known and
@@ -222,6 +234,11 @@ class RememberedSet : public AllStatic {
     if (direction == OLD_TO_OLD) {
       return chunk->old_to_old_slots();
     } else {
+      if (chunk->IsFlagSet(Page::LAZY_DELETE_SLOTS)) {
+        chunk->ClearFlag(Page::LAZY_DELETE_SLOTS);
+        chunk->ReleaseOldToNewSlots();
+        return nullptr;
+      }
       return chunk->old_to_new_slots();
     }
   }
@@ -230,6 +247,11 @@ class RememberedSet : public AllStatic {
     if (direction == OLD_TO_OLD) {
       return chunk->typed_old_to_old_slots();
     } else {
+      if (chunk->IsFlagSet(Page::LAZY_DELETE_SLOTS)) {
+        chunk->ClearFlag(Page::LAZY_DELETE_SLOTS);
+        chunk->ReleaseTypedOldToNewSlots();
+        return nullptr;
+      }
       return chunk->typed_old_to_new_slots();
     }
   }

@@ -282,8 +282,10 @@ class MemoryChunk {
     // triggering on the same page.
     COMPACTION_WAS_ABORTED_FOR_TESTING = 1u << 16,
 
+    LAZY_DELETE_SLOTS = 1u << 17,
+
     // |ANCHOR|: Flag is set if page is an anchor.
-    ANCHOR = 1u << 17,
+    ANCHOR = 1u << 18,
   };
   typedef base::Flags<Flag, uintptr_t> Flags;
 
@@ -1108,7 +1110,12 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
     explicit Unmapper(MemoryAllocator* allocator)
         : allocator_(allocator),
           pending_unmapping_tasks_semaphore_(0),
-          concurrent_unmapping_tasks_active_(0) {}
+          concurrent_unmapping_tasks_active_(0) {
+      // chunks_[kRegular].Initialize(32);
+      // chunks_[kPooled].Initialize(32);
+      chunks_[kRegular].reserve(32);
+      chunks_[kPooled].reserve(32);
+    }
 
     void AddMemoryChunkSafe(MemoryChunk* chunk) {
       if ((chunk->size() == Page::kPageSize) &&
@@ -1169,9 +1176,12 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
     MemoryChunk* GetMemoryChunkSafe() {
       base::LockGuard<base::Mutex> guard(&mutex_);
       if (chunks_[type].empty()) return nullptr;
-      MemoryChunk* chunk = chunks_[type].front();
-      chunks_[type].pop_front();
+      // MemoryChunk* chunk = chunks_[type].front();
+      // chunks_[type].pop_front();
+      MemoryChunk* chunk = chunks_[type].back();
+      chunks_[type].pop_back();
       return chunk;
+      // return chunks_[type].pop_back();
     }
 
     void ReconsiderDelayedChunks();
@@ -1180,7 +1190,7 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
 
     base::Mutex mutex_;
     MemoryAllocator* allocator_;
-    std::list<MemoryChunk*> chunks_[kNumberOfChunkQueues];
+    std::vector<MemoryChunk*> chunks_[kNumberOfChunkQueues];
     // Delayed chunks cannot be processed in the current unmapping cycle because
     // of dependencies such as an active sweeper.
     // See MemoryAllocator::CanFreeMemoryChunk.

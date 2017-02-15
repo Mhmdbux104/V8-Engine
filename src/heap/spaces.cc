@@ -16,6 +16,7 @@
 #include "src/msan.h"
 #include "src/snapshot/snapshot.h"
 #include "src/v8.h"
+#include "src/utils-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -939,6 +940,7 @@ void MemoryAllocator::Free(MemoryChunk* chunk) {
   }
 }
 
+
 template void MemoryAllocator::Free<MemoryAllocator::kFull>(MemoryChunk* chunk);
 
 template void MemoryAllocator::Free<MemoryAllocator::kAlreadyPooled>(
@@ -1602,6 +1604,7 @@ bool SemiSpace::EnsureCurrentCapacity() {
         // Make sure we don't overtake the actual top pointer.
         CHECK_NE(to_remove, current_page_);
         to_remove->Unlink();
+        to_remove->SetFlags(0, ~0);
         heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(
             to_remove);
       }
