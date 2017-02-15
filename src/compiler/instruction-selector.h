@@ -220,6 +220,8 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
  private:
   friend class OperandGenerator;
 
+  void EmitComment(const char* format, ...);
+
   bool UseInstructionScheduling() const {
     return (enable_scheduling_ == kEnableScheduling) &&
            InstructionScheduler::SchedulerSupported();
@@ -272,12 +274,12 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   void MarkAsRepresentation(MachineRepresentation rep,
                             const InstructionOperand& op);
 
-  enum CallBufferFlag {
-    kCallCodeImmediate = 1u << 0,
-    kCallAddressImmediate = 1u << 1,
-    kCallTail = 1u << 2
-  };
+  enum CallBufferFlag { kCallTail = 1u << 0 };
   typedef base::Flags<CallBufferFlag> CallBufferFlags;
+
+  AddressingMode PushCalleeArg(Node* call, Node* callee,
+                               const CallDescriptor* descriptor,
+                               InstructionOperandVector* buffer);
 
   // Initialize the call buffer with the InstructionOperands, nodes, etc,
   // corresponding
@@ -286,7 +288,6 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   // {call_address_immediate} to generate immediate operands to address calls.
   void InitializeCallBuffer(Node* call, CallBuffer* buffer,
                             CallBufferFlags flags, int stack_slot_delta = 0);
-  bool IsTailCallAddressImmediate();
   int GetTempsCountForTailCallFromJSFunction();
 
   FrameStateDescriptor* GetFrameStateDescriptor(Node* node);

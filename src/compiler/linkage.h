@@ -100,6 +100,13 @@ class LinkageLocation {
     return caller_location;
   }
 
+  int32_t GetLocation() const {
+    return static_cast<int32_t>(bit_field_ & LocationField::kMask) >>
+           LocationField::kShift;
+  }
+
+  bool IsRegister() const { return TypeField::decode(bit_field_) == REGISTER; }
+
  private:
   friend class CallDescriptor;
   friend class OperandGenerator;
@@ -129,13 +136,6 @@ class LinkageLocation {
     // Round up
     return (GetSize() + kPointerSize - 1) / kPointerSize;
   }
-
-  int32_t GetLocation() const {
-    return static_cast<int32_t>(bit_field_ & LocationField::kMask) >>
-           LocationField::kShift;
-  }
-
-  bool IsRegister() const { return TypeField::decode(bit_field_) == REGISTER; }
   bool IsAnyRegister() const {
     return IsRegister() && GetLocation() == ANY_REGISTER;
   }

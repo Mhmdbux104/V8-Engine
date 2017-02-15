@@ -629,7 +629,8 @@ struct CallBuffer {
         output_nodes(zone),
         outputs(zone),
         instruction_args(zone),
-        pushed_nodes(zone) {
+        pushed_nodes(zone),
+        addressing_mode(kMode_None) {
     output_nodes.reserve(descriptor->ReturnCount());
     outputs.reserve(descriptor->ReturnCount());
     pushed_nodes.reserve(input_count());
@@ -643,6 +644,7 @@ struct CallBuffer {
   InstructionOperandVector outputs;
   InstructionOperandVector instruction_args;
   ZoneVector<PushParameter> pushed_nodes;
+  AddressingMode addressing_mode;
 
   size_t input_count() const { return descriptor->InputCount(); }
 
@@ -713,28 +715,9 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
 
   // The first argument is always the callee code.
   Node* callee = call->InputAt(0);
-  bool call_code_immediate = (flags & kCallCodeImmediate) != 0;
-  bool call_address_immediate = (flags & kCallAddressImmediate) != 0;
-  switch (buffer->descriptor->kind()) {
-    case CallDescriptor::kCallCodeObject:
-      buffer->instruction_args.push_back(
-          (call_code_immediate && callee->opcode() == IrOpcode::kHeapConstant)
-              ? g.UseImmediate(callee)
-              : g.UseRegister(callee));
-      break;
-    case CallDescriptor::kCallAddress:
-      buffer->instruction_args.push_back(
-          (call_address_immediate &&
-           callee->opcode() == IrOpcode::kExternalConstant)
-              ? g.UseImmediate(callee)
-              : g.UseRegister(callee));
-      break;
-    case CallDescriptor::kCallJSFunction:
-      buffer->instruction_args.push_back(
-          g.UseLocation(callee, buffer->descriptor->GetInputLocation(0)));
-      break;
-  }
-  DCHECK_EQ(1u, buffer->instruction_args.size());
+  buffer->addressing_mode = PushCalleeArg(call, callee, buffer->descriptor,
+                                          &buffer->instruction_args);
+  DCHECK_LE(1u, buffer->instruction_args.size());
 
   // If the call needs a frame state, we insert the state information as
   // follows (n is the number of value inputs to the frame state):
@@ -799,6 +782,16 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
       location = LinkageLocation::ConvertToTailCallerLocation(
           location, stack_param_delta);
     }
+    if (location.IsRegister()) {
+      EmitComment(
+          "%d. %s", index,
+          location.GetLocation() == -1
+              ? "any"
+              : RegisterConfiguration::Turbofan()->GetGeneralRegisterName(
+                    location.GetLocation()));
+    } else {
+      EmitComment("%d. %s %d", index, "stack", location.GetLocation());
+    }
     InstructionOperand op = g.UseLocation(*iter, location);
     if (UnallocatedOperand::cast(op).HasFixedSlotPolicy() && !call_tail) {
       int stack_index = -UnallocatedOperand::cast(op).fixed_slot_index() - 1;
@@ -812,7 +805,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
       buffer->instruction_args.push_back(op);
     }
   }
-  DCHECK_EQ(input_count, buffer->instruction_args.size() + pushed_count -
+  DCHECK_LE(input_count, buffer->instruction_args.size() + pushed_count -
                              frame_state_entries);
   if (V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK && call_tail &&
       stack_param_delta != 0) {
@@ -2350,7 +2343,7 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   // the code object in a register if there are multiple uses of it.
   // Improve constant pool and the heuristics in the register allocator
   // for where to emit constants.
-  CallBufferFlags call_buffer_flags(kCallCodeImmediate | kCallAddressImmediate);
+  CallBufferFlags call_buffer_flags;
   InitializeCallBuffer(node, &buffer, call_buffer_flags);
 
   EmitPrepareArguments(&(buffer.pushed_nodes), descriptor, node);
@@ -2388,6 +2381,8 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
       break;
   }
 
+  opcode |= AddressingModeField::encode(buffer.addressing_mode);
+
   // Emit the call instruction.
   size_t const output_count = buffer.outputs.size();
   auto* outputs = output_count ? &buffer.outputs.front() : nullptr;
@@ -2398,6 +2393,23 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   call_instr->MarkAsCall();
 }
 
+void InstructionSelector::EmitComment(const char* format, ...) {
+  if (!FLAG_code_comments) return;
+  char buffer[4 * KB];
+  StringBuilder builder(buffer, arraysize(buffer));
+  va_list arguments;
+  va_start(arguments, format);
+  builder.AddFormattedList(format, arguments);
+  va_end(arguments);
+
+  size_t length = builder.position() + 1;
+  char* copy = reinterpret_cast<char*>(malloc(length));
+  MemCopy(copy, builder.Finalize(), length);
+
+  ExternalReference er = bit_cast<ExternalReference>(copy);
+  InstructionOperand cmtop(sequence()->AddImmediate(Constant(er)));
+  Emit(kArchComment, 0, nullptr, 1, &cmtop);
+}
 
 void InstructionSelector::VisitTailCall(Node* node) {
   OperandGenerator g(this);
@@ -2411,10 +2423,7 @@ void InstructionSelector::VisitTailCall(Node* node) {
   CallBuffer buffer(zone(), descriptor, nullptr);
 
   // Compute InstructionOperands for inputs and outputs.
-  CallBufferFlags flags(kCallCodeImmediate | kCallTail);
-  if (IsTailCallAddressImmediate()) {
-    flags |= kCallAddressImmediate;
-  }
+  CallBufferFlags flags(kCallTail);
   InitializeCallBuffer(node, &buffer, flags, stack_param_delta);
 
   // Select the appropriate opcode based on the call type.
@@ -2450,6 +2459,7 @@ void InstructionSelector::VisitTailCall(Node* node) {
     }
   }
   opcode |= MiscField::encode(descriptor->flags());
+  opcode |= AddressingModeField::encode(buffer.addressing_mode);
 
   Emit(kArchPrepareTailCall, g.NoOutput());
 
@@ -2457,6 +2467,8 @@ void InstructionSelector::VisitTailCall(Node* node) {
       (V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK ? 1 : 0) +
       stack_param_delta;
   buffer.instruction_args.push_back(g.TempImmediate(first_unused_stack_slot));
+
+  EmitComment("Emit jump");
 
   // Emit the tailcall instruction.
   Emit(opcode, 0, nullptr, buffer.instruction_args.size(),

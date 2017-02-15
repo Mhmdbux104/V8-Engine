@@ -985,7 +985,9 @@ Node* InterpreterAssembler::StarDispatchLookahead(Node* target_bytecode) {
 
   Bind(&do_inline_star);
   {
+    Comment("========= StarDispatchLookahead - InlineStar");
     InlineStar();
+    Comment("========= StarDispatchLookahead - Load");
     var_bytecode.Bind(LoadBytecode(BytecodeOffset()));
     Goto(&done);
   }
@@ -1007,6 +1009,7 @@ void InterpreterAssembler::InlineStar() {
 
   DCHECK_EQ(accumulator_use_, Bytecodes::GetAccumulatorUse(bytecode_));
 
+  Comment("========= StarDispatchLookahead - Advance");
   Advance();
   bytecode_ = previous_bytecode;
   accumulator_use_ = previous_acc_use;
@@ -1014,9 +1017,12 @@ void InterpreterAssembler::InlineStar() {
 
 Node* InterpreterAssembler::Dispatch() {
   Comment("========= Dispatch");
+  Comment("========= Dispatch - Advance");
   Node* target_offset = Advance();
+  Comment("========= Dispatch - Load bytecode");
   Node* target_bytecode = LoadBytecode(target_offset);
 
+  Comment("========= Dispatch - Star check");
   if (Bytecodes::IsStarLookahead(bytecode_, operand_scale_)) {
     target_bytecode = StarDispatchLookahead(target_bytecode);
   }
@@ -1025,6 +1031,7 @@ Node* InterpreterAssembler::Dispatch() {
 
 Node* InterpreterAssembler::DispatchToBytecode(Node* target_bytecode,
                                                Node* new_bytecode_offset) {
+  Comment("========= Dispatch - DispatchToBytecode");
   if (FLAG_trace_ignition_dispatches) {
     TraceBytecodeDispatch(target_bytecode);
   }
@@ -1047,6 +1054,7 @@ Node* InterpreterAssembler::DispatchToBytecodeHandler(Node* handler,
 
 Node* InterpreterAssembler::DispatchToBytecodeHandlerEntry(
     Node* handler_entry, Node* bytecode_offset) {
+  Comment("========= Dispatch - DispatchToBytecodeHandlerEntry");
   InterpreterDispatchDescriptor descriptor(isolate());
   return TailCallBytecodeDispatch(
       descriptor, handler_entry, GetAccumulatorUnchecked(), bytecode_offset,

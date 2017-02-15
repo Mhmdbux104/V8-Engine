@@ -284,8 +284,10 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
     case kArchTailCallCodeObjectFromJSFunction:
     case kArchTailCallCodeObject:
     case kArchTailCallJSFunctionFromJSFunction:
-    case kArchTailCallAddress:
       return kHasSideEffect | kIsBlockTerminator;
+
+    case kArchTailCallAddress:
+      return kIsLoadOperation | kHasSideEffect | kIsBlockTerminator;
 
     case kArchDeoptimize:
     case kArchJmp:

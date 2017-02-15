@@ -845,9 +845,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchTailCallAddress: {
-      CHECK(!HasImmediateInput(instr, 0));
-      Register reg = i.InputRegister(0);
-      __ jmp(reg);
+      if (instr->addressing_mode() == kMode_None) {
+        CHECK(!HasImmediateInput(instr, 0));
+        Register reg = i.InputRegister(0);
+        __ jmp(reg);
+      } else {
+        Operand operand = i.MemoryOperand();
+        __ jmp(operand);
+      }
       unwinding_info_writer_.MarkBlockWillExit();
       frame_access_state()->ClearSPDelta();
       frame_access_state()->SetFrameAccessToDefault();

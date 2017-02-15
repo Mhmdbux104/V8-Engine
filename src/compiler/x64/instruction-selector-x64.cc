@@ -1533,9 +1533,58 @@ void InstructionSelector::EmitPrepareArguments(
 }
 
 
-bool InstructionSelector::IsTailCallAddressImmediate() { return true; }
-
 int InstructionSelector::GetTempsCountForTailCallFromJSFunction() { return 3; }
+
+AddressingMode InstructionSelector::PushCalleeArg(
+    Node* call, Node* callee, const CallDescriptor* descriptor,
+    InstructionOperandVector* instruction_args) {
+  X64OperandGenerator g(this);
+  switch (descriptor->kind()) {
+    case CallDescriptor::kCallCodeObject:
+      switch (callee->opcode()) {
+        case IrOpcode::kHeapConstant:
+          // Use an immediate for heap constants.
+          instruction_args->push_back(g.UseImmediate(callee));
+          return kMode_None;
+        default:
+          break;
+      }
+      // Fall back to using a register.
+      instruction_args->push_back(g.UseRegister(callee));
+      return kMode_None;
+
+    case CallDescriptor::kCallAddress:
+      switch (callee->opcode()) {
+        case IrOpcode::kExternalConstant:
+          // Use an immediate for external constants (addresses of builtins).
+          instruction_args->push_back(g.UseImmediate(callee));
+          return kMode_None;
+        case IrOpcode::kLoad:
+          if (callee->OwnedBy(call)) {
+            InstructionOperand inputs[4];
+            size_t input_count = 0;
+            AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
+                callee, inputs, &input_count);
+            for (size_t i = 0; i < input_count; ++i) {
+              instruction_args->push_back(inputs[i]);
+            }
+            return mode;
+          }
+          // Go to fallback.
+          break;
+        default:
+          break;
+      }
+      // Fall back to using a register.
+      instruction_args->push_back(g.UseRegister(callee));
+      return kMode_None;
+
+    case CallDescriptor::kCallJSFunction:
+      instruction_args->push_back(
+          g.UseLocation(callee, descriptor->GetInputLocation(0)));
+      return kMode_None;
+  }
+}
 
 namespace {
 
