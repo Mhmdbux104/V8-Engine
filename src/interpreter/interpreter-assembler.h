@@ -88,9 +88,11 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Loads from and stores to the interpreter register file.
   compiler::Node* LoadRegister(Register reg);
   compiler::Node* LoadRegister(compiler::Node* reg_index);
+  compiler::Node* LoadAndUntagRegister(Register reg);
   compiler::Node* StoreRegister(compiler::Node* value, Register reg);
   compiler::Node* StoreRegister(compiler::Node* value,
                                 compiler::Node* reg_index);
+  compiler::Node* StoreAndTagRegister(compiler::Node* value, Register reg);
 
   // Returns the next consecutive register.
   compiler::Node* NextRegister(compiler::Node* reg_index);
@@ -221,6 +223,29 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Returns the offset from the BytecodeArrayPointer of the current bytecode.
   compiler::Node* BytecodeOffset();
 
+  // For interpreter handlers that make calls along non-deferred paths, it's
+  // possible to improve the generated code after the call by reloading
+  // registers used for the interpreter state from the interpreter frame rather
+  // than spilling them accross the call. An instance of this class is intended
+  // to be declared in a scope that surrounds handler code which make calls on
+  // non-deffered paths. Note that the scope must end before the Dispatch at the
+  // end of the handler to ensure proper reloading of the interpreter
+  // state. Also note that by declaring this scoped object early in a handler,
+  // it can ensure that there are no stores immediately before a call, which
+  // might prevent the folding of complex addressing modes into parameter pushes
+  // immediately proceeding a call.
+  class FlushInterpreterStateScope {
+   public:
+    explicit FlushInterpreterStateScope(InterpreterAssembler* assembler)
+        : assembler_(assembler) {
+      assembler->SaveBytecodeOffset();
+    }
+    ~FlushInterpreterStateScope() { assembler_->InvalidateSystemRegisters(); }
+
+   private:
+    InterpreterAssembler* assembler_;
+  };
+
  protected:
   Bytecode bytecode() const { return bytecode_; }
   static bool TargetSupportsUnalignedAccess();
@@ -331,13 +356,19 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
 
   OperandScale operand_scale() const { return operand_scale_; }
 
+  void SaveBytecodeOffset();
+  void InvalidateSystemRegisters();
+
   Bytecode bytecode_;
   OperandScale operand_scale_;
   CodeStubAssembler::Variable bytecode_offset_;
   CodeStubAssembler::Variable interpreted_frame_pointer_;
+  CodeStubAssembler::Variable bytecode_array_;
+  CodeStubAssembler::Variable dispatch_table_;
   CodeStubAssembler::Variable accumulator_;
   AccumulatorUse accumulator_use_;
   bool made_call_;
+  bool saved_bytecode_offset_;
 
   bool disable_stack_check_across_call_;
   compiler::Node* stack_pointer_before_call_;
