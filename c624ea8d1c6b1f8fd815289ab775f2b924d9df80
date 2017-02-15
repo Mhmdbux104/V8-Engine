@@ -22,6 +22,30 @@
       "revId": "c624ea8d1c6b1f8fd815289ab775f2b924d9df80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7251aed_1dfe1e6b",
+        "filename": "tools/foozzie/v8_mock.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-02-15T10:03:53Z",
+      "side": 1,
+      "message": "Without it, it takes a fast path, and subsequent calls to .buffer differ, dependent on optimized vs. non-optimized version. This is  mostly a workaround to avoid the fast path.\n\nI tested locally that for the reported bug (referenced), this is indeed sufficient. The real fix would probably be to properly mock out access to the buffer property and replacing it with something that can\u0027t contain NaNs.",
+      "parentUuid": "808a1f25_9ad298a3",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "c624ea8d1c6b1f8fd815289ab775f2b924d9df80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
