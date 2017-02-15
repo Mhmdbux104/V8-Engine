@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "209f7fda_088223ae",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-15T09:21:27Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "range": {
+        "startLine": 585,
+        "startChar": 19,
+        "endLine": 585,
+        "endChar": 25
+      },
+      "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b272506c_46a62a07",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-15T09:21:27Z",
+      "side": 1,
+      "message": "It seems the SMI_PARAMETER case is never used. Can we drop the ParameterMode argument?",
+      "range": {
+        "startLine": 235,
+        "startChar": 14,
+        "endLine": 235,
+        "endChar": 28
+      },
+      "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d107c5_76e839f5",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-15T09:21:27Z",
+      "side": 1,
+      "message": "No need to make this class a friend, inner classes should be friends implicitly. Also, IIUC, then this friend declaration is actually a forward declaration of \"v8::i::i::ScopedFlushSystemRegisters\" and does not target the below \"v8::i::i::InterpreterAssembler::ScopedFlushSystemRegisters\".",
+      "range": {
+        "startLine": 227,
+        "startChar": 15,
+        "endLine": 227,
+        "endChar": 41
+      },
+      "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd0fd50_bcaa7fe2",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-15T09:21:27Z",
+      "side": 1,
+      "message": "nit: Can we add a comment to this class explaining what \"system registers\" are? Ideally enumerate them in the comment. I was initially confused as to whether the accumulator register was part of this set or not.",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "57d8fc8a5daeb070eb5381c4ee63668286f5dd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
