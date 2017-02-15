@@ -1,0 +1,77 @@
+#!/bin/bash
+
+# Copyright 2017 the V8 project authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+set -e
+set -u
+
+PROGNAME="nonumdiff"
+
+print_usage() {
+  echo "Usage: $PROGNAME [options] <old_file> <new_file>"
+  echo ""
+  echo "Compare OLD_FILE and NEW_FILE line by line, ignoring differences"
+  echo "in decimal and hex numbers."
+  echo ""
+  echo "Options:"
+  echo ""
+  echo "  -h, --help                  Show this help."
+  echo "  -C<N>, --context-lines=<N>  Display <N> lines of context [default=3]"
+}
+
+set +e
+GETOPTARGS=$(getopt -o h,C: \
+             --long help,context-lines: \
+             -n "$PROGNAME" -- "$@")
+if [ $? != 0 ] ; then
+  echo ""
+  print_usage
+  exit 1
+fi
+set -e
+
+eval set -- "$GETOPTARGS"
+
+CONTEXT_LINES=3
+
+while true; do
+  case "$1" in
+    -h | --help)
+      print_usage
+      exit 0
+      ;;
+    -C | --context-lines)
+      CONTEXT_LINES="$2"
+      shift 2
+      ;;
+    -- ) shift; break ;;
+    * ) break ;;
+  esac
+done
+
+if [ "$#" != 2 ] ; then
+  echo "$PROGNAME: need to specify exactly two files to compare"
+  echo ""
+  print_usage
+  exit 1
+fi
+
+SCRIPT_DIR=$(dirname "$0")
+PARSER="$SCRIPT_DIR/nonumdiffparser.py"
+
+remove_nums() {
+  FILE="$1"
+
+  sed \
+    -e 's/\<[0-9]\+\>/XX/g' \
+    -e 's/\<[0-9a-fA-F]\+\>/XXXX/g' \
+    -e 's/\<0x[0-9a-fA-F]\+\>/0xXXXX/g' \
+    "$FILE"
+}
+
+diff <(remove_nums "$1") <(remove_nums "$2") --unchanged-line-format=" %dn
+" --old-line-format="-%dn
+" --new-line-format="+%dn
+" | "$PARSER" "$1" "$2" "$CONTEXT_LINES"
