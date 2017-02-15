@@ -22,6 +22,30 @@
       "revId": "e462eee28d9c70cdeb4b1633fb7cbf2a2873244f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65407c46_665ac27f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-15T21:35:44Z",
+      "side": 1,
+      "message": "I think this is future proof as anything that is Free\u003c\u003e\u0027d (line below) can only be retrieved using AllocatePage, which calls the appropriate Page initializers. In fact, since pages are either uncommitted or unmapped (which could happen right synchronously as the api doesn\u0027t say anything) there is no guarantee that even a single bit stays the same.",
+      "parentUuid": "3b551d52_6e7f4183",
+      "range": {
+        "startLine": 1607,
+        "startChar": 19,
+        "endLine": 1607,
+        "endChar": 27
+      },
+      "revId": "e462eee28d9c70cdeb4b1633fb7cbf2a2873244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
