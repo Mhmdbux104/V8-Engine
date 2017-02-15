@@ -551,8 +551,6 @@ std::ostream& operator<<(std::ostream&, CreateLiteralParameters const&);
 
 const CreateLiteralParameters& CreateLiteralParametersOf(const Operator* op);
 
-BinaryOperationHint BinaryOperationHintOf(const Operator* op);
-
 CompareOperationHint CompareOperationHintOf(const Operator* op);
 
 // Interface for building JavaScript-level operators, e.g. directly from the
@@ -578,7 +576,7 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* ShiftLeft();
   const Operator* ShiftRight();
   const Operator* ShiftRightLogical();
-  const Operator* Add(BinaryOperationHint hint);
+  const Operator* Add();
   const Operator* Subtract();
   const Operator* Multiply();
   const Operator* Divide();

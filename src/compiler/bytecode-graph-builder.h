@@ -165,10 +165,6 @@ class BytecodeGraphBuilder {
   // Check the context chain for extensions, for lookup fast paths.
   Environment* CheckContextExtensions(uint32_t depth);
 
-  // Helper function to create binary operation hint from the recorded
-  // type feedback.
-  BinaryOperationHint GetBinaryOperationHint(int operand_index);
-
   // Helper function to create compare operation hint from the recorded
   // type feedback.
   CompareOperationHint GetCompareOperationHint();

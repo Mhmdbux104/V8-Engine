@@ -2745,7 +2745,6 @@ Node* AstGraphBuilder::BuildThrow(Node* exception_value) {
 Node* AstGraphBuilder::BuildBinaryOp(Node* left, Node* right, Token::Value op,
                                      TypeFeedbackId feedback_id) {
   const Operator* js_op;
-  BinaryOperationHint hint = BinaryOperationHint::kAny;
   switch (op) {
     case Token::BIT_OR:
       js_op = javascript()->BitwiseOr();
@@ -2766,7 +2765,7 @@ Node* AstGraphBuilder::BuildBinaryOp(Node* left, Node* right, Token::Value op,
       js_op = javascript()->ShiftRightLogical();
       break;
     case Token::ADD:
-      js_op = javascript()->Add(hint);
+      js_op = javascript()->Add();
       break;
     case Token::SUB:
       js_op = javascript()->Subtract();
