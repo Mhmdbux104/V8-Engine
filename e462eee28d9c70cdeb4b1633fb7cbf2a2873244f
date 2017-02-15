@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b551d52_6e7f4183",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-02-15T21:09:15Z",
+      "side": 1,
+      "message": "Can you clear only the new space flags? Clearing all flags seems error-prone, we might be breaking invariant of some (future) flag here.",
+      "range": {
+        "startLine": 1607,
+        "startChar": 19,
+        "endLine": 1607,
+        "endChar": 27
+      },
+      "revId": "e462eee28d9c70cdeb4b1633fb7cbf2a2873244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
