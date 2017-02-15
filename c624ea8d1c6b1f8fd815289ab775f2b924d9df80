@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "808a1f25_9ad298a3",
+        "filename": "tools/foozzie/v8_mock.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-02-15T09:44:10Z",
+      "side": 1,
+      "message": "why is this necessary?",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "c624ea8d1c6b1f8fd815289ab775f2b924d9df80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
