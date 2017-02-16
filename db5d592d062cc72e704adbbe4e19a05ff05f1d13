@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b9958ff_ba3e0fd3",
+        "filename": "src/interpreter/bytecodes.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T15:18:49Z",
+      "side": 1,
+      "message": "Yes, but if we want to police this, we need the list to be complete right now. I will at least simplify with the existing predicates.",
+      "parentUuid": "4e22aec4_c005243e",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 21
+      },
+      "revId": "db5d592d062cc72e704adbbe4e19a05ff05f1d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f483b55_bd765f31",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-16T14:35:09Z",
       "side": 1,
       "message": "Would it work to just unbind these variables in CallPrologue if  Bytecodes::MakesCallAlongCriticalPath(bytecode_), then the check here and in the other places would simply be to check if the value was bound (would avoid the need for the extra bool here).",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "db5d592d062cc72e704adbbe4e19a05ff05f1d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb4028ee_b8e16112",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T15:18:49Z",
+      "side": 1,
+      "message": "Unfortunately, no. That\u0027s what I thought the first time I tried. The problem is that all paths need to unbind if a single one does. The only way to guarantee that is make sure that we\u0027re back in the core dispatcher implementation by doing the reload on the single-remerged code path.",
+      "parentUuid": "2f483b55_bd765f31",
       "range": {
         "startLine": 69,
         "startChar": 13,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "22124abb_e33697ca",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T15:18:49Z",
+      "side": 1,
+      "message": "Unfortunately, no, see above.",
+      "parentUuid": "56455160_3e9a22e4",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 65
+      },
+      "revId": "db5d592d062cc72e704adbbe4e19a05ff05f1d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8728239_9be202bf",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "db5d592d062cc72e704adbbe4e19a05ff05f1d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f352a45_e1fc53e9",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T15:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8728239_9be202bf",
+      "range": {
+        "startLine": 1070,
+        "startChar": 32,
+        "endLine": 1071,
+        "endChar": 33
+      },
+      "revId": "db5d592d062cc72e704adbbe4e19a05ff05f1d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
