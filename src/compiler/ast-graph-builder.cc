@@ -2662,8 +2662,7 @@ Node* AstGraphBuilder::BuildLoadNativeContextField(int index) {
 
 Node* AstGraphBuilder::BuildToBoolean(Node* input, TypeFeedbackId feedback_id) {
   if (Node* node = TryFastToBoolean(input)) return node;
-  ToBooleanHints hints = ToBooleanHint::kAny;
-  return NewNode(javascript()->ToBoolean(hints), input);
+  return NewNode(javascript()->ToBoolean(), input);
 }
 
 
