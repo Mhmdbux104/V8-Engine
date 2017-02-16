@@ -450,6 +450,36 @@ class StackFrame BASE_EMBEDDED {
     Address* constant_pool_address = nullptr;
   };
 
+  // Convert a stack frame type to a marker that can be stored on the stack.
+  //
+  // The type is not simply a Smi as Smis on 64-bit architectures are stored in
+  // the top 32 bits of a 64-bit value, which in turn makes them expensive (in
+  // terms of code/instruction size) to push as immediates onto the stack.
+  // Instead, they are stored as Smi-like values, with the same tagging as Smis
+  // so that markers aren't interpreted as tagged pointers, but shifting their
+  // value by a minimal amount to keep their tagged value small (and guaranteed
+  // to be a 32 bit value).
+  static int32_t TypeToMarker(Type type) {
+    DCHECK_GE(type, 0);
+    return (type << kSmiTagSize) | kSmiTag;
+  }
+
+  // Convert a marker back to a stack frame type.
+  //
+  // Unlike the return value of TypeToMarker, this takes an intptr_t, as that is
+  // the type of the value on the stack.
+  static Type MarkerToType(intptr_t marker) {
+    DCHECK(IsStackFrameMarker(marker));
+    return static_cast<Type>(marker >> kSmiTagSize);
+  }
+
+  static bool IsStackFrameMarker(intptr_t function_or_marker) {
+    bool is_marker = ((function_or_marker & kSmiTagMask) == kSmiTag);
+    // Assume that any marker with the low-bit unset is within bounds.
+    DCHECK_IMPLIES(is_marker, (function_or_marker >> kSmiTagSize) <= MANUAL);
+    return is_marker;
+  }
+
   // Copy constructor; it breaks the connection to host iterator
   // (as an iterator usually lives on stack).
   StackFrame(const StackFrame& original) {
