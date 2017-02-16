@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3793cf80_cdd45b19",
+        "filename": "src/builtins/builtins-arguments.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T12:57:33Z",
+      "side": 1,
+      "message": "Could you move this combined logic into the CSA? e.g. GotoIfFrameType or GotoIfNotFrameType?",
+      "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62d09cf1_ecbf8999",
+        "filename": "src/builtins/builtins-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T12:57:33Z",
+      "side": 1,
+      "message": "Again, perhaps move this logic into a common predicate in the CSA. For the conversion of the StackFrameType to an integer, there should probably by a wrapper function(s):\n\nStackFrame::TypeToMarker\nStackFrame::MarkerToType",
+      "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02708917_3f1b39fc",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2420,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T12:57:33Z",
+      "side": 1,
+      "message": "why can\u0027t the immediate be part of the operand like in the Smi version?",
+      "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "212f0c2e_a13e876f",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T12:57:33Z",
+      "side": 1,
+      "message": "Use StackFrame::MarkerToType here",
+      "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
