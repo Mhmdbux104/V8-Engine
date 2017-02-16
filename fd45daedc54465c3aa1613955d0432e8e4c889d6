@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e24e7462_189a5466",
+        "filename": "src/builtins/builtins-arguments.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T15:49:40Z",
+      "side": 1,
+      "message": "Might be a micro optimization that doesn\u0027t matter, but your code here is slightly worse that the code before. The unless creates a temporary label that is jumped over for the positive condition, followed by a Goto for negative condition. This is more code that in the previous version, which only had a single jump in the negative condition.\n\nThis suggests adding a MarkerIsNotFrame method as well and using a GotoIf.",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "fd45daedc54465c3aa1613955d0432e8e4c889d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1113a7ba_3bd08e19",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-02-16T15:49:40Z",
+      "side": 1,
+      "message": "did you miss these (here, below) somehow when converting to TypeToMarker?",
+      "revId": "fd45daedc54465c3aa1613955d0432e8e4c889d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
