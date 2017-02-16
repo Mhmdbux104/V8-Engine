@@ -166,6 +166,28 @@ bool Bytecodes::IsRegisterOperandType(OperandType operand_type) {
   return false;
 }
 
+bool Bytecodes::MakesCallAlongCriticalPath(Bytecode bytecode) {
+  switch (bytecode) {
+    case Bytecode::kCall:
+    case Bytecode::kCallProperty:
+    case Bytecode::kCallWithSpread:
+    case Bytecode::kTailCall:
+    case Bytecode::kCallRuntime:
+    case Bytecode::kCallRuntimeForPair:
+    case Bytecode::kCallJSRuntime:
+    case Bytecode::kInvokeIntrinsic:
+    case Bytecode::kConstruct:
+    case Bytecode::kConstructWithSpread:
+    case Bytecode::kCreateWithContext:
+    case Bytecode::kCreateBlockContext:
+    case Bytecode::kCreateCatchContext:
+    case Bytecode::kCreateRegExpLiteral:
+      return true;
+    default:
+      return false;
+  }
+}
+
 // static
 bool Bytecodes::IsRegisterInputOperandType(OperandType operand_type) {
   switch (operand_type) {
