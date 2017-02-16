@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff3c0b0b_02897ced",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-16T13:29:58Z",
+      "side": 1,
+      "message": "Will look into scavenge reason.",
+      "parentUuid": "90a20896_75e1a8e1",
+      "range": {
+        "startLine": 1362,
+        "startChar": 10,
+        "endLine": 1362,
+        "endChar": 33
+      },
+      "revId": "eeb24dceed11aed4a4409e1174627b477ce2eb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f2c9139_a29d2e60",
         "filename": "src/heap/heap.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "69a96441_d5c2804c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-16T13:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2c9139_a29d2e60",
+      "range": {
+        "startLine": 1616,
+        "startChar": 2,
+        "endLine": 1616,
+        "endChar": 8
+      },
+      "revId": "eeb24dceed11aed4a4409e1174627b477ce2eb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ede2c8bb_9219bcbe",
         "filename": "src/heap/heap.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2017-02-16T13:07:54Z",
       "side": 1,
       "message": "We need to check for max old generation size, to ensure that we don\u0027t go over it.",
+      "range": {
+        "startLine": 1627,
+        "startChar": 10,
+        "endLine": 1627,
+        "endChar": 25
+      },
+      "revId": "eeb24dceed11aed4a4409e1174627b477ce2eb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3504f005_38e581e1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-16T13:29:58Z",
+      "side": 1,
+      "message": "Done: Added a guard for CanExpandOldGeneration(new_space()-\u003eSize())",
+      "parentUuid": "ede2c8bb_9219bcbe",
       "range": {
         "startLine": 1627,
         "startChar": 10,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1522bc96_81f9158e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-16T13:29:58Z",
+      "side": 1,
+      "message": "It\u0027s in there. Pretty confusing:\n  void PagedSpace::IncreaseCapacity(size_t bytes) {\n    accounting_stats_.ExpandSpace(bytes); // both size and capacity\n  }",
+      "parentUuid": "c75eca18_45b08690",
+      "range": {
+        "startLine": 1628,
+        "startChar": 17,
+        "endLine": 1628,
+        "endChar": 33
+      },
+      "revId": "eeb24dceed11aed4a4409e1174627b477ce2eb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0078913a_5cd47810",
         "filename": "src/heap/heap.cc",
         "patchSetId": 5
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0c87598c_0e2c8135",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-16T13:29:58Z",
+      "side": 1,
+      "message": "Done: Using Size() now. (Only thought of allocation failure scavenges where Capacity() should equal Size()).",
+      "parentUuid": "0078913a_5cd47810",
+      "range": {
+        "startLine": 1642,
+        "startChar": 46,
+        "endLine": 1642,
+        "endChar": 54
+      },
+      "revId": "eeb24dceed11aed4a4409e1174627b477ce2eb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d06ba169_12743d7a",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2017-02-16T13:07:54Z",
       "side": 1,
       "message": "Page move should increase the old_space size. Then OldGenerationAllocationCounter() would be correct and this special case wouldn\u0027t be needed.",
+      "range": {
+        "startLine": 1074,
+        "startChar": 17,
+        "endLine": 1074,
+        "endChar": 32
+      },
+      "revId": "eeb24dceed11aed4a4409e1174627b477ce2eb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf20ce4_839f8090",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-16T13:29:58Z",
+      "side": 1,
+      "message": "Page move increases old space size. The problem here is that this only happens on young generation evacuation. So if we don\u0027t have any of those evacuation during incremental marking we will not increase speed for the current 32M young generation. \n\nLocally this made a slight difference on Splay Latency. There\u0027s no other benefit than that.",
+      "parentUuid": "d06ba169_12743d7a",
       "range": {
         "startLine": 1074,
         "startChar": 17,
