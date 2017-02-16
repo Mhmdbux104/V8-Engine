@@ -666,30 +666,33 @@ TARGET_TEST_F(InterpreterAssemblerTest, CallRuntime) {
   const int kResultSizes[] = {1, 2};
   TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
     TRACED_FOREACH(int, result_size, kResultSizes) {
-      InterpreterAssemblerTestState state(this, bytecode);
-      InterpreterAssemblerForTest m(&state, bytecode);
-      Callable builtin = CodeFactory::InterpreterCEntry(isolate(), result_size);
+      if (Bytecodes::IsCallRuntime(bytecode)) {
+        InterpreterAssemblerTestState state(this, bytecode);
+        InterpreterAssemblerForTest m(&state, bytecode);
+        Callable builtin =
+            CodeFactory::InterpreterCEntry(isolate(), result_size);
 
-      Node* function_id = m.Int32Constant(0);
-      Node* first_arg = m.IntPtrConstant(1);
-      Node* arg_count = m.Int32Constant(2);
-      Node* context = m.IntPtrConstant(4);
+        Node* function_id = m.Int32Constant(0);
+        Node* first_arg = m.IntPtrConstant(1);
+        Node* arg_count = m.Int32Constant(2);
+        Node* context = m.IntPtrConstant(4);
 
-      Matcher<Node*> function_table = IsExternalConstant(
-          ExternalReference::runtime_function_table_address(isolate()));
-      Matcher<Node*> function = IsIntPtrAdd(
-          function_table,
-          IsChangeUint32ToWord(IsInt32Mul(
-              function_id, IsInt32Constant(sizeof(Runtime::Function)))));
-      Matcher<Node*> function_entry =
-          m.IsLoad(MachineType::Pointer(), function,
-                   IsIntPtrConstant(offsetof(Runtime::Function, entry)));
+        Matcher<Node*> function_table = IsExternalConstant(
+            ExternalReference::runtime_function_table_address(isolate()));
+        Matcher<Node*> function = IsIntPtrAdd(
+            function_table,
+            IsChangeUint32ToWord(IsInt32Mul(
+                function_id, IsInt32Constant(sizeof(Runtime::Function)))));
+        Matcher<Node*> function_entry =
+            m.IsLoad(MachineType::Pointer(), function,
+                     IsIntPtrConstant(offsetof(Runtime::Function, entry)));
 
-      Node* call_runtime = m.CallRuntimeN(function_id, context, first_arg,
-                                          arg_count, result_size);
-      EXPECT_THAT(call_runtime,
-                  IsCall(_, IsHeapConstant(builtin.code()), arg_count,
-                         first_arg, function_entry, context, _, _));
+        Node* call_runtime = m.CallRuntimeN(function_id, context, first_arg,
+                                            arg_count, result_size);
+        EXPECT_THAT(call_runtime,
+                    IsCall(_, IsHeapConstant(builtin.code()), arg_count,
+                           first_arg, function_entry, context, _, _));
+      }
     }
   }
 }
@@ -699,18 +702,21 @@ TARGET_TEST_F(InterpreterAssemblerTest, CallJS) {
                                     TailCallMode::kAllow};
   TRACED_FOREACH(TailCallMode, tail_call_mode, tail_call_modes) {
     TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
-      InterpreterAssemblerTestState state(this, bytecode);
-      InterpreterAssemblerForTest m(&state, bytecode);
-      Callable builtin = CodeFactory::InterpreterPushArgsAndCall(
-          isolate(), tail_call_mode, InterpreterPushArgsMode::kOther);
-      Node* function = m.IntPtrConstant(0);
-      Node* first_arg = m.IntPtrConstant(1);
-      Node* arg_count = m.Int32Constant(2);
-      Node* context = m.IntPtrConstant(3);
-      Node* call_js =
-          m.CallJS(function, context, first_arg, arg_count, tail_call_mode);
-      EXPECT_THAT(call_js, IsCall(_, IsHeapConstant(builtin.code()), arg_count,
-                                  first_arg, function, context, _, _));
+      if (Bytecodes::IsCallOrConstruct(bytecode)) {
+        InterpreterAssemblerTestState state(this, bytecode);
+        InterpreterAssemblerForTest m(&state, bytecode);
+        Callable builtin = CodeFactory::InterpreterPushArgsAndCall(
+            isolate(), tail_call_mode, InterpreterPushArgsMode::kOther);
+        Node* function = m.IntPtrConstant(0);
+        Node* first_arg = m.IntPtrConstant(1);
+        Node* arg_count = m.Int32Constant(2);
+        Node* context = m.IntPtrConstant(3);
+        Node* call_js =
+            m.CallJS(function, context, first_arg, arg_count, tail_call_mode);
+        EXPECT_THAT(call_js,
+                    IsCall(_, IsHeapConstant(builtin.code()), arg_count,
+                           first_arg, function, context, _, _));
+      }
     }
   }
 }
