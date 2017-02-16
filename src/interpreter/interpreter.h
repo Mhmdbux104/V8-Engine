@@ -124,6 +124,9 @@ class Interpreter {
   // Generates code to perform a JS call that collects type feedback.
   void DoJSCall(InterpreterAssembler* assembler, TailCallMode tail_call_mode);
 
+  // Generates code to perform a JS call that collects type feedback.
+  void DoJSCallN(InterpreterAssembler* assembler, int n);
+
   // Generates code to perform delete via function_id.
   void DoDelete(Runtime::FunctionId function_id,
                 InterpreterAssembler* assembler);
