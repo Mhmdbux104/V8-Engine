@@ -380,6 +380,41 @@ class JsonTestProgressIndicator(ProgressIndicator):
     })
 
 
+class FlakinessTestProgressIndicator(ProgressIndicator):
+
+  def __init__(self, json_test_results):
+    self.json_test_results = json_test_results
+    self.results = {}
+
+  def Done(self):
+    with open(self.json_test_results, "w") as f:
+      json.dump({
+        "tests": self.results,
+        "path_delimiter": "/",
+        "version": 3,
+      }, f)
+
+  def HasRun(self, test, has_unexpected_output):
+    key = "/".join(
+        sorted(flag.lstrip("-")
+               for flag in self.runner.context.extra_flags + test.flags) +
+        ["test", test.GetLabel()],
+    )
+    outcome = test.suite.GetOutcome(test)
+    result = self.results.get(key)
+    if result:
+      result["actual"] = "%s %s" % (result["actual"], outcome)
+    else:
+      expected_outcomes = [
+        expected
+        for expected in (test.outcomes or ["PASS"])
+        if expected in ["PASS", "FAIL", "CRASH", "TIMEOUT"]
+      ]
+      self.results[key] = {
+        "actual": outcome,
+        "expected": " ".join(expected_outcomes)
+      }
+
 PROGRESS_INDICATORS = {
   'verbose': VerboseProgressIndicator,
   'dots': DotsProgressIndicator,
