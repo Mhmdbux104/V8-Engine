@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6981e765_1760ff66",
+        "filename": "src/builtins/builtins-arguments.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-16T15:53:18Z",
+      "side": 1,
+      "message": "Oh, whoops, I thought it was equivalent. I\u0027ll change it in the next PS.",
+      "parentUuid": "e24e7462_189a5466",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "fd45daedc54465c3aa1613955d0432e8e4c889d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1113a7ba_3bd08e19",
         "filename": "src/x64/code-stubs-x64.cc",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2017-02-16T15:49:40Z",
       "side": 1,
       "message": "did you miss these (here, below) somehow when converting to TypeToMarker?",
+      "revId": "fd45daedc54465c3aa1613955d0432e8e4c889d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3b4038b_4b95dbe1",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-16T15:53:18Z",
+      "side": 1,
+      "message": "Ah, so this is interesting -- these aren\u0027t actually StackFrame::Type markers, but StackFrame::JsEntryMarker values. I noticed that because of the static typing of the helper function. I thought I\u0027d reverted them but clearly not -- that said, this is more optimal, so maybe I should leave it? Or add more helper methods? WDYT?",
+      "parentUuid": "1113a7ba_3bd08e19",
       "revId": "fd45daedc54465c3aa1613955d0432e8e4c889d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
