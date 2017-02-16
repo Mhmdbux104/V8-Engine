@@ -499,9 +499,9 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
     }
   }
 
-  DCHECK(marker->IsSmi());
-  StackFrame::Type candidate =
-      static_cast<StackFrame::Type>(Smi::cast(marker)->value());
+  intptr_t marker_int = bit_cast<intptr_t>(marker);
+  DCHECK_EQ(marker_int & 0x1, 0x0);
+  StackFrame::Type candidate = static_cast<StackFrame::Type>(marker_int >> 1);
   switch (candidate) {
     case ENTRY:
     case ENTRY_CONSTRUCT:
@@ -636,8 +636,9 @@ StackFrame::Type ExitFrame::ComputeFrameType(Address fp) {
     return EXIT;
   }
 
-  StackFrame::Type frame_type =
-      static_cast<StackFrame::Type>(Smi::cast(marker)->value());
+  intptr_t marker_int = bit_cast<intptr_t>(marker);
+
+  StackFrame::Type frame_type = static_cast<StackFrame::Type>(marker_int >> 1);
   if (frame_type == EXIT || frame_type == BUILTIN_EXIT) {
     return frame_type;
   }
@@ -800,8 +801,8 @@ void StandardFrame::IterateCompiledFrame(ObjectVisitor* v) const {
   Object* marker =
       Memory::Object_at(fp() + CommonFrameConstants::kContextOrFrameTypeOffset);
   if (marker->IsSmi()) {
-    StackFrame::Type candidate =
-        static_cast<StackFrame::Type>(Smi::cast(marker)->value());
+    intptr_t marker_int = bit_cast<intptr_t>(marker);
+    StackFrame::Type candidate = static_cast<StackFrame::Type>(marker_int >> 1);
     switch (candidate) {
       case ENTRY:
       case ENTRY_CONSTRUCT:

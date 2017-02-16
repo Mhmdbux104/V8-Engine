@@ -42,8 +42,8 @@ ArgumentsBuiltinsAssembler::GetArgumentsFrameAndCount(Node* function,
   argument_count.Bind(formal_parameter_count);
   Node* marker_or_function = LoadBufferObject(
       frame_ptr_above, CommonFrameConstants::kContextOrFrameTypeOffset);
-  GotoIf(SmiNotEqual(marker_or_function,
-                     SmiConstant(StackFrame::ARGUMENTS_ADAPTOR)),
+  GotoIf(WordNotEqual(marker_or_function,
+                      IntPtrConstant(StackFrame::ARGUMENTS_ADAPTOR << 1)),
          &done_argument_count);
   Node* adapted_parameter_count = LoadBufferObject(
       frame_ptr_above, ArgumentsAdaptorFrameConstants::kLengthOffset);

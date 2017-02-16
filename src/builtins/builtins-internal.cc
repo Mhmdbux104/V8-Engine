@@ -250,7 +250,7 @@ void Builtins::Generate_NewUnmappedArgumentsElements(
   assembler.GotoUnless(
       assembler.WordEqual(
           parent_frame_type,
-          assembler.SmiConstant(Smi::FromInt(StackFrame::ARGUMENTS_ADAPTOR))),
+          assembler.IntPtrConstant(StackFrame::ARGUMENTS_ADAPTOR << 1)),
       &done);
   {
     // Determine the length from the ArgumentsAdaptorFrame.
@@ -290,8 +290,8 @@ void Builtins::Generate_NewRestParameterElements(
                      assembler.IntPtrConstant(
                          CommonFrameConstants::kContextOrFrameTypeOffset));
   assembler.GotoUnless(
-      assembler.WordEqual(frame_type, assembler.SmiConstant(Smi::FromInt(
-                                          StackFrame::ARGUMENTS_ADAPTOR))),
+      assembler.WordEqual(frame_type, assembler.IntPtrConstant(
+                                          StackFrame::ARGUMENTS_ADAPTOR << 1)),
       &if_empty);
 
   // Determine the length from the ArgumentsAdaptorFrame.
