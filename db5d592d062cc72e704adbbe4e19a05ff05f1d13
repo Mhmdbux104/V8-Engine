@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e22aec4_c005243e",
+        "filename": "src/interpreter/bytecodes.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-16T14:35:09Z",
+      "side": 1,
+      "message": "Can we make this:  IsCallOrConstruct(bytecode) || IsRuntimeCall(bytecode) ||  CreateWithContext / CreateBlockContext / CreateCatchContext  / CreateRegExpLiteral\n\nI presume the CreateXXContext and CreateRegExpLiteral bytecodes might end up getting fast-paths anyway - do we need them here?",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 21
+      },
+      "revId": "db5d592d062cc72e704adbbe4e19a05ff05f1d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f483b55_bd765f31",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-16T14:35:09Z",
+      "side": 1,
+      "message": "Would it work to just unbind these variables in CallPrologue if  Bytecodes::MakesCallAlongCriticalPath(bytecode_), then the check here and in the other places would simply be to check if the value was bound (would avoid the need for the extra bool here).",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "db5d592d062cc72e704adbbe4e19a05ff05f1d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56455160_3e9a22e4",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-16T14:35:09Z",
+      "side": 1,
+      "message": "Similarly this  (and each of the three below) could just be an is_bound check if we do the suggestion above?",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 65
+      },
+      "revId": "db5d592d062cc72e704adbbe4e19a05ff05f1d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8728239_9be202bf",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-16T14:35:09Z",
+      "side": 1,
+      "message": "As discussed offline, could you add a DCHECK here that:\nDCHECK_IMPLIES(Bytecodes::MakesCallAlongCriticalPath(), made_call_);\n\nThis should ensure that all bytecodes which have MakesCallAlongCriticalPath only dispatch after having made a call so should catch the case where non-calling fast-paths are added.",
+      "range": {
+        "startLine": 1070,
+        "startChar": 32,
+        "endLine": 1071,
+        "endChar": 33
+      },
+      "revId": "db5d592d062cc72e704adbbe4e19a05ff05f1d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
