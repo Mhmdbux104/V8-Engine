@@ -285,6 +285,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   double start_time_ms_;
   size_t initial_old_generation_size_;
   size_t old_generation_allocation_counter_;
+  size_t new_space_allocation_counter_;
   size_t bytes_allocated_;
   size_t bytes_marked_ahead_of_schedule_;
   size_t unscanned_bytes_of_large_object_;
