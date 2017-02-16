@@ -56,10 +56,6 @@ size_t hash_value(VectorSlotPair const&);
 ConvertReceiverMode ConvertReceiverModeOf(Operator const* op);
 
 
-// The ToBooleanHints are used as parameter by JSToBoolean operators.
-ToBooleanHints ToBooleanHintsOf(Operator const* op);
-
-
 // Defines the arity and the feedback for a JavaScript constructor call. This is
 // used as a parameter by JSConstruct operators.
 class ConstructParameters final {
@@ -584,7 +580,7 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* Divide();
   const Operator* Modulus();
 
-  const Operator* ToBoolean(ToBooleanHints hints);
+  const Operator* ToBoolean();
   const Operator* ToInteger();
   const Operator* ToLength();
   const Operator* ToName();
