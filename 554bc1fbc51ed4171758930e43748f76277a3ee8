@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "580d4b2b_cfde8a3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-16T09:48:16Z",
+      "side": 1,
+      "message": "nitpick: As I read it, this also drops some materialization of literals (for spreads, or something), and can thus dispense with the counting. Maybe: \n[parser] Remove materialization \u0026 tracking of materialized literals.",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "554bc1fbc51ed4171758930e43748f76277a3ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
