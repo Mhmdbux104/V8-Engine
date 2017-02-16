@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e9ff401_cfa5e117",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-16T10:12:30Z",
+      "side": 1,
+      "message": "style nitpick: I thought we mostly do if-chains this way:\n  if (..) {\n  } else if (...) {\n  } else if (...) {\n\nDoesn\u0027t really make a difference... pick whichever you like better.",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 7
+      },
+      "revId": "3eec541e75dbb04aa407fbc953da27158de63f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a46d17_b0ab034b",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-16T10:12:30Z",
+      "side": 1,
+      "message": "Doesn\u0027t auto (rather than auto\u0026) make a copy? Is this intentional? Those are tiny objects, but still... [here and below]",
+      "range": {
+        "startLine": 1393,
+        "startChar": 16,
+        "endLine": 1393,
+        "endChar": 25
+      },
+      "revId": "3eec541e75dbb04aa407fbc953da27158de63f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
