@@ -23,6 +23,8 @@ IncrementalMarking::IncrementalMarking(Heap* heap)
     : heap_(heap),
       state_(STOPPED),
       initial_old_generation_size_(0),
+      old_generation_allocation_counter_(0),
+      new_space_allocation_counter_(0),
       bytes_marked_ahead_of_schedule_(0),
       unscanned_bytes_of_large_object_(0),
       idle_marking_delay_counter_(0),
@@ -466,6 +468,7 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   start_time_ms_ = heap()->MonotonicallyIncreasingTimeInMs();
   initial_old_generation_size_ = heap_->PromotedSpaceSizeOfObjects();
   old_generation_allocation_counter_ = heap_->OldGenerationAllocationCounter();
+  new_space_allocation_counter_ = heap_->NewSpaceAllocationCounter();
   bytes_allocated_ = 0;
   bytes_marked_ahead_of_schedule_ = 0;
   should_hurry_ = false;
@@ -1064,9 +1067,14 @@ void IncrementalMarking::FinalizeSweeping() {
 
 size_t IncrementalMarking::StepSizeToKeepUpWithAllocations() {
   // Update bytes_allocated_ based on the allocation counter.
-  size_t current_counter = heap_->OldGenerationAllocationCounter();
+  const size_t current_counter = heap_->OldGenerationAllocationCounter();
   bytes_allocated_ += current_counter - old_generation_allocation_counter_;
   old_generation_allocation_counter_ = current_counter;
+  if (heap_->fast_promotion_mode()) {
+    const size_t current_counter = heap_->NewSpaceAllocationCounter();
+    bytes_allocated_ += current_counter - new_space_allocation_counter_;
+    new_space_allocation_counter_ = current_counter;
+  }
   return bytes_allocated_;
 }
 
