@@ -30,7 +30,7 @@
   # Modules which are only meant to be imported from by other tests, not to be
   # tested standalone.
   'modules-skip*': [SKIP],
-
+  'delay-syntax-error': [FAIL],
   # All tests in the bug directory are expected to fail.
   'bugs/*': [FAIL],
 
