@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0c6df522_6ac5639e",
+        "filename": "src/builtins/builtins-arguments.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-16T15:30:47Z",
+      "side": 1,
+      "message": "Done, with a MarkerIsFrameType method to maintain consistency with other similar helpers.",
+      "parentUuid": "3793cf80_cdd45b19",
+      "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62d09cf1_ecbf8999",
         "filename": "src/builtins/builtins-internal.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55071975_8632ca5a",
+        "filename": "src/builtins/builtins-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-16T15:30:47Z",
+      "side": 1,
+      "message": "Absolutely, this was just a quick hack to get things working. Now done, along with a wall of text explaining it.",
+      "parentUuid": "62d09cf1_ecbf8999",
+      "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3c59fbd7_16b33f6a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2420,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-16T15:30:47Z",
+      "side": 1,
+      "message": "Why not indeed. The actual reason was that I wanted to compare against a 64 bit value, but then I found out that cmpp sign extends its immediate input, so an immediate is fine.",
+      "parentUuid": "02708917_3f1b39fc",
+      "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "212f0c2e_a13e876f",
         "filename": "src/deoptimizer.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2db842_89deceef",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-02-16T15:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "212f0c2e_a13e876f",
+      "revId": "2de12610a3ca64b46e340ba73a23391761ddb6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
