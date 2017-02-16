@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21c45303_1b215d4d",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-16T13:45:01Z",
+      "side": 1,
+      "message": "relative",
+      "range": {
+        "startLine": 45,
+        "startChar": 61,
+        "endLine": 45,
+        "endChar": 68
+      },
+      "revId": "0c4cb9af9bbcb5525483b74c1fa9f9d59ecab247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd10b44d_3a0ef0c5",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-16T13:45:01Z",
+      "side": 1,
+      "message": "this shadows the variable from above, which is correct, but potentially confusing. Maybe result? Or just out \u003d?",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 8
+      },
+      "revId": "0c4cb9af9bbcb5525483b74c1fa9f9d59ecab247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02004778_07f14d5d",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-16T13:45:01Z",
+      "side": 1,
+      "message": "you don\u0027t have to change this, but i find \"stdouts_iter\" to be better name. AT least, `stdout_iiter` first suggests me it iterates over HUGE stdout in small chunks",
+      "range": {
+        "startLine": 469,
+        "startChar": 24,
+        "endLine": 469,
+        "endChar": 35
+      },
+      "revId": "0c4cb9af9bbcb5525483b74c1fa9f9d59ecab247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38a77edf_fba316ab",
+        "filename": "tools/unittests/run_perf_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-02-16T13:45:01Z",
+      "side": 1,
+      "message": "intentional?",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 9
+      },
+      "revId": "0c4cb9af9bbcb5525483b74c1fa9f9d59ecab247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
