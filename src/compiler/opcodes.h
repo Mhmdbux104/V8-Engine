@@ -138,6 +138,7 @@
   V(JSCreateLiteralArray)         \
   V(JSCreateLiteralObject)        \
   V(JSCreateLiteralRegExp)        \
+  V(JSStoreNamedOwn)              \
   V(JSLoadProperty)               \
   V(JSLoadNamed)                  \
   V(JSLoadGlobal)                 \
