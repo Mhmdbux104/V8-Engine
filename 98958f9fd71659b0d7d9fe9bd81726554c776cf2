@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "165e00b4_ba04acb5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1118570
+      },
+      "writtenOn": "2017-02-17T15:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a622c9a_a6093e10",
+      "range": {
+        "startLine": 1051,
+        "startChar": 43,
+        "endLine": 1051,
+        "endChar": 66
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62c9b0c8_52fb0fed",
         "filename": "src/compiler/js-operator.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033bf170_10b2c561",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1118570
+      },
+      "writtenOn": "2017-02-17T15:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c9b0c8_52fb0fed",
+      "range": {
+        "startLine": 293,
+        "startChar": 9,
+        "endLine": 293,
+        "endChar": 11
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "73b02321_a5769a69",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1118570
+      },
+      "writtenOn": "2017-02-17T15:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6986a551_a68dedeb",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 8
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2864505c_c54c9bf1",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "75225afb_20c6fd47",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118570
+      },
+      "writtenOn": "2017-02-17T15:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2864505c_c54c9bf1",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 19
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7f91bf2_ac13a42c",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7d6ffbe_bd15ef42",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1118570
+      },
+      "writtenOn": "2017-02-17T15:15:53Z",
+      "side": 1,
+      "message": "I\u0027d like to have a good coverage because the slot kind must be in sync with the bytecode/IC dispatcher. I\u0027ll address all these TODOs in a separate CL next week.",
+      "parentUuid": "d7f91bf2_ac13a42c",
+      "range": {
+        "startLine": 669,
+        "startChar": 5,
+        "endLine": 669,
+        "endChar": 44
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
