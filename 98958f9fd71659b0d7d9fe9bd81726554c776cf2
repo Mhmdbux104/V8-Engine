@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a622c9a_a6093e10",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-17T10:59:43Z",
+      "side": 1,
+      "message": "nit - could this be an enum",
+      "range": {
+        "startLine": 1051,
+        "startChar": 43,
+        "endLine": 1051,
+        "endChar": 66
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f91bf2_ac13a42c",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-17T10:59:43Z",
+      "side": 1,
+      "message": "Could we do these only in debug mode now (wrap with #ifdef DEBUG) or is there a reason you are keeping the checks in release for now?",
+      "range": {
+        "startLine": 669,
+        "startChar": 5,
+        "endLine": 669,
+        "endChar": 44
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
