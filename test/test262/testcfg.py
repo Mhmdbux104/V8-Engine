@@ -42,7 +42,7 @@ from testrunner.objects import testcase
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 ARCHIVE = DATA + ".tar"
 
-TEST_262_HARNESS_FILES = ["sta.js", "assert.js"]
+TEST_262_HARNESS_FILES = []
 TEST_262_NATIVE_FILES = ["detachArrayBuffer.js"]
 
 TEST_262_SUITE_PATH = ["data", "test"]
