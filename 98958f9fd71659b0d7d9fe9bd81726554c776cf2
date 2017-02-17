@@ -234,6 +234,30 @@
       "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77a9b45e_54e4bb35",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-17T15:41:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7d6ffbe_bd15ef42",
+      "range": {
+        "startLine": 669,
+        "startChar": 5,
+        "endLine": 669,
+        "endChar": 44
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
