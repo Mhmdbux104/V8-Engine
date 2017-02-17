@@ -25,6 +25,75 @@
     },
     {
       "key": {
+        "uuid": "62c9b0c8_52fb0fed",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-17T12:10:11Z",
+      "side": 1,
+      "message": "nit: Can we print the name with \"return os \u003c\u003c Brief(*p.name());\" here?",
+      "range": {
+        "startLine": 293,
+        "startChar": 9,
+        "endLine": 293,
+        "endChar": 11
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6986a551_a68dedeb",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-17T12:10:11Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 8
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2864505c_c54c9bf1",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-17T12:10:11Z",
+      "side": 1,
+      "message": "nit: Please move it down to after {JSStoreGlobal} so that all stores stay grouped together.",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 19
+      },
+      "revId": "98958f9fd71659b0d7d9fe9bd81726554c776cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7f91bf2_ac13a42c",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 4
