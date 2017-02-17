@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb2b641f_95074797",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-17T10:48:56Z",
+      "side": 1,
+      "message": "nitpick: Des_c_tructuring -\u003e Destructuring",
+      "range": {
+        "startLine": 365,
+        "startChar": 9,
+        "endLine": 365,
+        "endChar": 23
+      },
+      "revId": "3b093905a89446be51f62f0b067e9f85e211d4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085e97b3_5f11026e",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-17T10:48:56Z",
+      "side": 1,
+      "message": "Super grammar nitpick: Why semicolon? Those are two perfectly fine full sentences.",
+      "range": {
+        "startLine": 366,
+        "startChar": 42,
+        "endLine": 366,
+        "endChar": 43
+      },
+      "revId": "3b093905a89446be51f62f0b067e9f85e211d4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
