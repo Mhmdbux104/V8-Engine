@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7ce5269_96e014cf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-17T15:34:05Z",
+      "side": 1,
+      "message": "Can we remove this accessor, it shouldn\u0027t be needed any longer.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "a06ed715df47ac974854ce6b6935eedfe1309fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289dde6d_b5832ab2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-17T15:34:05Z",
+      "side": 1,
+      "message": "Can it every be null in valid situations? If not can we just make it a DCHECK?",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 25
+      },
+      "revId": "a06ed715df47ac974854ce6b6935eedfe1309fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
