@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6c3ad70_019e3e0f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-02-17T15:57:32Z",
+      "side": 1,
+      "message": "It\u0027s possible that this was another bug before.",
+      "range": {
+        "startLine": 2613,
+        "startChar": 34,
+        "endLine": 2613,
+        "endChar": 47
+      },
+      "revId": "e9f288481d5bcad998655e3a401a99a8b4b984d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
