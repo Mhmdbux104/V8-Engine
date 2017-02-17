@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d753c61_771ad40e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-02-17T15:45:43Z",
+      "side": 1,
+      "message": "Ah good point. I eliminated the remaining uses.",
+      "parentUuid": "e7ce5269_96e014cf",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "a06ed715df47ac974854ce6b6935eedfe1309fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "289dde6d_b5832ab2",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-17T15:34:05Z",
       "side": 1,
       "message": "Can it every be null in valid situations? If not can we just make it a DCHECK?",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 25
+      },
+      "revId": "a06ed715df47ac974854ce6b6935eedfe1309fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890a39c7_172a3216",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-02-17T15:45:43Z",
+      "side": 1,
+      "message": "Blocks frequently have no own scope attached.",
+      "parentUuid": "289dde6d_b5832ab2",
       "range": {
         "startLine": 602,
         "startChar": 4,
