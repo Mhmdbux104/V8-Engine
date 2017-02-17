@@ -555,7 +555,6 @@ TEST(Iterator_smi_num_gc) {
 }
 
 TEST(Iterator_smi_delete) {
-  const int kShift = 16039;
   IdentityMapTester t;
   int smi_keys[] = {1, 2, 7, 15, 23};
 

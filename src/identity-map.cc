@@ -18,8 +18,6 @@ IdentityMapBase::~IdentityMapBase() { Clear(); }
 void IdentityMapBase::Clear() {
   if (keys_) {
     heap_->UnregisterStrongRoots(keys_);
-    DeleteArray(keys_);
-    DeleteArray(values_);
     keys_ = nullptr;
     values_ = nullptr;
     size_ = 0;
@@ -70,7 +68,7 @@ void* IdentityMapBase::DeleteIndex(int index) {
   size_--;
   DCHECK_GE(size_, 0);
 
-  // Move any collisions to their new correct location.
+  // Move any collisions to the new correct location
   int next_index = index;
   for (;;) {
     next_index = (next_index + 1) % mask_;

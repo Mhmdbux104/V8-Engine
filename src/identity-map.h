@@ -45,8 +45,8 @@ class IdentityMapBase {
   void* DeleteIndex(int index);
   void Clear();
 
-  RawEntry EntryAtIndex(int index) const;
-  int NextIndex(int index) const;
+  V8_PRIVATE_EXPORT RawEntry EntryAtIndex(int index) const;
+  V8_PRIVATE_EXPORT int NextIndex(int index) const;
 
   virtual void** NewPointerArray(size_t length) = 0;
   virtual void DeleteArray(void* array) = 0;
@@ -69,8 +69,6 @@ class IdentityMapBase {
   int mask_;
   Object** keys_;
   void** values_;
-
-  DISALLOW_COPY_AND_ASSIGN(IdentityMapBase);
 };
 
 // Implements an identity map from object addresses to a given value type {V}.
@@ -149,7 +147,6 @@ class IdentityMap : public IdentityMapBase {
 
  private:
   AllocationPolicy allocator_;
-  DISALLOW_COPY_AND_ASSIGN(IdentityMap);
 };
 }  // namespace internal
 }  // namespace v8
