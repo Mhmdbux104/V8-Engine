@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/interpreter/interpreter-intrinsics.h"
+#include "src/objects-inl.h"
 
 #include "src/code-factory.h"
 
