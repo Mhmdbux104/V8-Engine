@@ -828,6 +828,9 @@ DEFINE_BOOL(move_object_start, true, "enable moving of object starts")
 DEFINE_BOOL(memory_reducer, true, "use memory reducer")
 DEFINE_INT(heap_growing_percent, 0,
            "specifies heap growing factor as (1 + heap_growing_percent/100)")
+DEFINE_BOOL(fast_promotion_new_space, true,
+            "fast promote new space on high survival rates")
+DEFINE_NEG_IMPLICATION(fast_promotion_new_space, allocation_site_pretenuring)
 
 // spaces.cc
 DEFINE_INT(v8_os_page_size, 0, "override OS page size (in KBytes)")
