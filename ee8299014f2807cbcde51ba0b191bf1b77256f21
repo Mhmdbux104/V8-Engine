@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85995ec2_24d337e2",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-20T12:01:53Z",
+      "side": 1,
+      "message": "Is there a DCHECK-able relationship between has_initializer and the two initializer_* parameters?\n\n(It seems that you always have an end position, but the start position is kNoSourcePosition if !has_initializer. Intuitively, I\u0027d have expected something like, DCHECK_EQ(has_initializer, initializer_*_position !\u003d kNoSourcePosition). I\u0027m not sure if that\u0027s merely an implementation artefact, or if I don\u0027t quite understand the code. Either way, please decide as you see fit.)",
+      "range": {
+        "startLine": 796,
+        "startChar": 18,
+        "endLine": 796,
+        "endChar": 42
+      },
+      "revId": "ee8299014f2807cbcde51ba0b191bf1b77256f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a507fc_c9eecade",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-02-20T12:01:53Z",
+      "side": 1,
+      "message": "nitpick: Why declare param_scope() outside the if? I don\u0027t see a use of it outside the if-block.",
+      "range": {
+        "startLine": 1403,
+        "startChar": 15,
+        "endLine": 1403,
+        "endChar": 26
+      },
+      "revId": "ee8299014f2807cbcde51ba0b191bf1b77256f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
