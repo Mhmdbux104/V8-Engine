@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1632a902_0698d73c",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-02-20T09:15:57Z",
+      "side": 1,
+      "message": "why does this have to be mutable now?",
+      "revId": "ed94af839e6379ee61e834c34e5a0dcccaf0db47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
