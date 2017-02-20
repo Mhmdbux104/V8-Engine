@@ -16,6 +16,24 @@
       "revId": "ed94af839e6379ee61e834c34e5a0dcccaf0db47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e464e91_01d4e6a0",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-20T22:14:14Z",
+      "side": 1,
+      "message": "It needed to be mutable because the map might need to rehash on Find operations. I\u0027ve modified IdentityMap to allow Find to be const (and do a const_cast if it needs to rehash) so this avoids this needing to be mutable now.",
+      "parentUuid": "1632a902_0698d73c",
+      "revId": "ed94af839e6379ee61e834c34e5a0dcccaf0db47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
