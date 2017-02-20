@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "272e70ae_1b915296",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-20T16:02:02Z",
+      "side": 1,
+      "message": "Added that DCHECK:\n\n      DCHECK_IMPLIES(is_rest, !has_initializer);\n      DCHECK_IMPLIES(has_initializer,\n                     initializer_start_pos !\u003d kNoSourcePosition);\n      DCHECK_IMPLIES(has_initializer, initializer_end_pos !\u003d kNoSourcePosition);",
+      "parentUuid": "85995ec2_24d337e2",
+      "range": {
+        "startLine": 796,
+        "startChar": 18,
+        "endLine": 796,
+        "endChar": 42
+      },
+      "revId": "ee8299014f2807cbcde51ba0b191bf1b77256f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45a507fc_c9eecade",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ee8299014f2807cbcde51ba0b191bf1b77256f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2728d8_3d33aa33",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-20T16:02:02Z",
+      "side": 1,
+      "message": "I was confused about why the DeclareVariableName below is not done in param_scope but scope().\n\nBut that\u0027s how it\u0027s in parser too; and on the preparser side, this scope remains dummy. I\u0027m still not sure how to handle un-interesting scopes (whether to just leave them out of the data, and make it OK for a scope not be found later). For now, did the change you suggested and left the dummy scope creation in place too.",
+      "parentUuid": "45a507fc_c9eecade",
+      "range": {
+        "startLine": 1403,
+        "startChar": 15,
+        "endLine": 1403,
+        "endChar": 26
+      },
+      "revId": "ee8299014f2807cbcde51ba0b191bf1b77256f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
