@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cfc636e_233c092b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5546,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-20T10:37:49Z",
+      "side": 1,
+      "message": "Calling FinalizeBlockScope only in debug mode is probably not what you want; the code on the left is fixing a bug where we\u0027d only call FinalizeBlosckScope in debug mode.",
+      "range": {
+        "startLine": 5546,
+        "startChar": 4,
+        "endLine": 5546,
+        "endChar": 15
+      },
+      "revId": "f59614a0f12b44b986d280bea59214662c44bec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e26d8c_2005f52c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5757,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-20T10:37:49Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 5757,
+        "startChar": 29,
+        "endLine": 5757,
+        "endChar": 47
+      },
+      "revId": "f59614a0f12b44b986d280bea59214662c44bec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
