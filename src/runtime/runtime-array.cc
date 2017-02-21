@@ -475,23 +475,22 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
 
   // Let n be ? ToInteger(fromIndex). (If fromIndex is undefined, this step
   // produces the value 0.)
-  int64_t start_from;
-  {
+  int64_t index = 0;
+  if (!from_index->IsUndefined(isolate)) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, from_index,
                                        Object::ToInteger(isolate, from_index));
-    double fp = from_index->Number();
-    if (fp > len) return isolate->heap()->false_value();
-    start_from = static_cast<int64_t>(fp);
-  }
+    double start_from = from_index->Number();
+    if (start_from > len) return isolate->heap()->false_value();
 
-  int64_t index;
-  if (start_from >= 0) {
-    index = start_from;
-  } else {
-    index = len + start_from;
-    if (index < 0) {
-      index = 0;
+    if (start_from >= 0) {
+      index = static_cast<int64_t>(start_from);
+    } else {
+      double fp_index = len + start_from;
+      if (fp_index < 0) fp_index = 0;
+      index = static_cast<int64_t>(fp_index);
     }
+    DCHECK_GE(index, 0);
+    DCHECK_LT(index, len);
   }
 
   // If the receiver is not a special receiver type, and the length is a valid
