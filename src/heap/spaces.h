@@ -224,6 +224,8 @@ class FreeListCategory {
   friend class PagedSpace;
 };
 
+enum class MarkingMode { INTERNAL, EXTERNAL };
+
 // MemoryChunk represents a memory region owned by a specific space.
 // It is divided into the header and the body. Chunk start is always
 // 1MB aligned. Start of the body is aligned so it can accommodate
@@ -346,7 +348,9 @@ class MemoryChunk {
       + kPointerSize            // AtomicValue prev_chunk_
       // FreeListCategory categories_[kNumberOfCategories]
       + FreeListCategory::kSize * kNumberOfCategories +
-      kPointerSize;  // LocalArrayBufferTracker* local_tracker_
+      kPointerSize     // LocalArrayBufferTracker* local_tracker_
+      + kIntptrSize    // intptr_t external_live_byte_count_
+      + kPointerSize;  // Bitmap* external_bitmap_
 
   // We add some more space to the computed header size to amount for missing
   // alignment requirements in our computation.
@@ -370,6 +374,7 @@ class MemoryChunk {
 
   static const int kAllocatableMemory = kPageSize - kObjectStartOffset;
 
+  template <MarkingMode mode = MarkingMode::INTERNAL>
   static inline void IncrementLiveBytes(HeapObject* object, int by);
 
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
@@ -419,11 +424,21 @@ class MemoryChunk {
 
   // Manage live byte count, i.e., count of bytes in black objects.
   inline void ResetLiveBytes();
+  template <MarkingMode mode = MarkingMode::INTERNAL>
   inline void IncrementLiveBytes(int by);
 
+  template <MarkingMode mode = MarkingMode::INTERNAL>
   int LiveBytes() {
-    DCHECK_LE(static_cast<unsigned>(live_byte_count_), size_);
-    return live_byte_count_;
+    switch (mode) {
+      case MarkingMode::INTERNAL:
+        DCHECK_LE(static_cast<unsigned>(live_byte_count_), size_);
+        return live_byte_count_;
+      case MarkingMode::EXTERNAL:
+        DCHECK_LE(static_cast<unsigned>(external_live_byte_count_), size_);
+        return static_cast<int>(external_live_byte_count_);
+    }
+    UNREACHABLE();
+    return 0;
   }
 
   void SetLiveBytes(int live_bytes) {
@@ -461,6 +476,8 @@ class MemoryChunk {
   void ReleaseTypedOldToOldSlots();
   void AllocateLocalTracker();
   void ReleaseLocalTracker();
+  void AllocateExternalBitmap();
+  void ReleaseExternalBitmap();
 
   Address area_start() { return area_start_; }
   Address area_end() { return area_end_; }
@@ -489,8 +506,11 @@ class MemoryChunk {
     }
   }
 
+  template <MarkingMode mode = MarkingMode::INTERNAL>
   inline Bitmap* markbits() {
-    return Bitmap::FromAddress(address() + kHeaderSize);
+    if (mode == MarkingMode::INTERNAL)
+      return Bitmap::FromAddress(address() + kHeaderSize);
+    return external_bitmap_;
   }
 
   inline uint32_t AddressToMarkbitIndex(Address addr) {
@@ -642,6 +662,9 @@ class MemoryChunk {
   FreeListCategory categories_[kNumberOfCategories];
 
   LocalArrayBufferTracker* local_tracker_;
+
+  intptr_t external_live_byte_count_;
+  Bitmap* external_bitmap_;
 
  private:
   void InitializeReservedMemory() { reservation_.Reset(); }
@@ -2642,6 +2665,9 @@ class NewSpace : public Space {
   iterator end() { return to_space_.end(); }
 
   std::unique_ptr<ObjectIterator> GetObjectIterator() override;
+
+  SemiSpace& from_space() { return from_space_; }
+  SemiSpace& to_space() { return to_space_; }
 
  private:
   // Update allocation info to match the current to-space page.
