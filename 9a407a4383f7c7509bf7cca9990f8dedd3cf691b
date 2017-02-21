@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "066b03ed_dd179f51",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-02-21T13:55:06Z",
+      "side": 0,
+      "message": "Shouldn\u0027t this also affect FullCodeGenerator::VisitArrayLiteral then?",
+      "range": {
+        "startLine": 2807,
+        "startChar": 11,
+        "endLine": 2807,
+        "endChar": 43
+      },
+      "revId": "9a407a4383f7c7509bf7cca9990f8dedd3cf691b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
