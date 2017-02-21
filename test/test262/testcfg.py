@@ -141,16 +141,13 @@ class Test262TestSuite(testsuite.TestSuite):
     return [testcase.TestCase(self, testname) for testname in testnames]
 
   def GetFlagsForTestCase(self, testcase, context):
-    return (testcase.flags + context.mode_flags + self.harness +
-            self.GetIncludesForTest(testcase) +
+    return (testcase.flags + context.mode_flags +
+            ["/usr/local/google/home/machenbach/v8/clusterfuzz-data/fuzzers/mbarbella_js_mutation/test262_foozzie.js"] +
             (["--module"] if "module" in self.GetTestRecord(testcase) else []) +
             [self.GetPathForTest(testcase)] +
             (["--throws"] if "negative" in self.GetTestRecord(testcase)
                           else []) +
-            (["--allow-natives-syntax"]
-             if "detachArrayBuffer.js" in
-                self.GetTestRecord(testcase).get("includes", [])
-             else []) +
+            ["--allow-natives-syntax"] +
             ([flag for flag in testcase.outcomes if flag.startswith("--")]))
 
   def _VariantGeneratorFactory(self):
