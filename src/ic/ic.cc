@@ -2037,9 +2037,13 @@ Handle<Object> StoreIC::GetMapIndependentHandler(LookupIterator* lookup) {
         TRACE_HANDLER_STATS(isolate(), StoreIC_StoreFieldDH);
         int descriptor = lookup->GetFieldDescriptorIndex();
         FieldIndex index = lookup->GetFieldIndex();
+        PropertyConstness constness = lookup->constness();
+        if (constness == kConst && IsStoreOwnICKind(nexus()->kind())) {
+          // StoreOwnICs do not require a constant value check.
+          constness = kMutable;
+        }
         return StoreHandler::StoreField(isolate(), descriptor, index,
-                                        lookup->constness(),
-                                        lookup->representation());
+                                        constness, lookup->representation());
       }
 
       // -------------- Constant properties --------------
