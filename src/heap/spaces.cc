@@ -1180,6 +1180,16 @@ void MemoryChunk::ReleaseLocalTracker() {
   local_tracker_ = nullptr;
 }
 
+void MemoryChunk::AllocateExternalBitmap() {
+  external_bitmap_ = static_cast<Bitmap*>(calloc(1, Bitmap::kSize));
+  external_live_byte_count_ = 0;
+}
+
+void MemoryChunk::ReleaseExternalBitmap() {
+  free(external_bitmap_);
+  external_bitmap_ = nullptr;
+}
+
 void MemoryChunk::ClearLiveness() {
   markbits()->Clear();
   ResetLiveBytes();
