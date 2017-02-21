@@ -226,8 +226,9 @@ void Page::InitializeFreeListCategories() {
   }
 }
 
+template <MarkingMode mode>
 void MemoryChunk::IncrementLiveBytes(HeapObject* object, int by) {
-  MemoryChunk::FromAddress(object->address())->IncrementLiveBytes(by);
+  MemoryChunk::FromAddress(object->address())->IncrementLiveBytes<mode>(by);
 }
 
 void MemoryChunk::ResetLiveBytes() {
@@ -238,15 +239,33 @@ void MemoryChunk::ResetLiveBytes() {
   live_byte_count_ = 0;
 }
 
+template <MarkingMode mode>
 void MemoryChunk::IncrementLiveBytes(int by) {
-  if (FLAG_trace_live_bytes) {
-    PrintIsolate(
-        heap()->isolate(), "live-bytes: update page=%p delta=%d %d->%d\n",
-        static_cast<void*>(this), by, live_byte_count_, live_byte_count_ + by);
+  switch (mode) {
+    case MarkingMode::INTERNAL:
+      if (FLAG_trace_live_bytes) {
+        PrintIsolate(heap()->isolate(),
+                     "live-bytes: update page=%p delta=%d %d->%d\n",
+                     static_cast<void*>(this), by, live_byte_count_,
+                     live_byte_count_ + by);
+      }
+      live_byte_count_ += by;
+      DCHECK_GE(live_byte_count_, 0);
+      DCHECK_LE(static_cast<size_t>(live_byte_count_), size_);
+      break;
+    case MarkingMode::EXTERNAL:
+      if (FLAG_trace_live_bytes) {
+        PrintIsolate(heap()->isolate(),
+                     "live-bytes: update page=%p delta=%d %d->%d\n",
+                     static_cast<void*>(this), by,
+                     static_cast<int>(external_live_byte_count_),
+                     static_cast<int>(external_live_byte_count_) + by);
+      }
+      external_live_byte_count_ += by;
+      DCHECK_GE(external_live_byte_count_, 0);
+      DCHECK_LE(static_cast<size_t>(external_live_byte_count_), size_);
+      break;
   }
-  live_byte_count_ += by;
-  DCHECK_GE(live_byte_count_, 0);
-  DCHECK_LE(static_cast<size_t>(live_byte_count_), size_);
 }
 
 bool PagedSpace::Contains(Address addr) {
