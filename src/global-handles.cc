@@ -382,6 +382,13 @@ class GlobalHandles::Node {
     Node* next_free;
   } parameter_or_next_free_;
 
+#ifdef VERIFY_HEAP
+  friend std::vector<std::pair<void*, uint8_t>>
+  GlobalHandles::GetNewSpaceNodeStates();
+  friend void GlobalHandles::RestoreNewSpaceNodeStates(
+      const std::vector<std::pair<void*, uint8_t>>& states);
+#endif  // VERIFY_HEAP
+
   DISALLOW_COPY_AND_ASSIGN(Node);
 };
 
@@ -759,6 +766,27 @@ template void GlobalHandles::IterateNewSpaceWeakUnmodifiedRoots<
 
 template void GlobalHandles::IterateNewSpaceWeakUnmodifiedRoots<
     GlobalHandles::HANDLE_PHANTOM_NODES_VISIT_OTHERS>(ObjectVisitor* v);
+
+#ifdef VERIFY_HEAP
+
+std::vector<std::pair<void*, uint8_t>> GlobalHandles::GetNewSpaceNodeStates() {
+  std::vector<std::pair<void*, uint8_t>> states;
+  for (int i = 0; i < new_space_nodes_.length(); ++i) {
+    Node* node = new_space_nodes_[i];
+    DCHECK(node->is_in_new_space_list());
+    states.push_back(std::make_pair(static_cast<void*>(node), node->flags_));
+  }
+  return states;
+}
+
+void GlobalHandles::RestoreNewSpaceNodeStates(
+    const std::vector<std::pair<void*, uint8_t>>& states) {
+  for (auto pair : states) {
+    static_cast<Node*>(pair.first)->flags_ = pair.second;
+  }
+}
+
+#endif  // VERIFY_HEAP
 
 DISABLE_CFI_PERF
 bool GlobalHandles::IterateObjectGroups(ObjectVisitor* v,

@@ -5,6 +5,8 @@
 #ifndef V8_GLOBAL_HANDLES_H_
 #define V8_GLOBAL_HANDLES_H_
 
+#include <vector>
+
 #include "include/v8.h"
 #include "include/v8-profiler.h"
 
@@ -298,6 +300,12 @@ class GlobalHandles {
   void PrintStats();
   void Print();
 #endif  // DEBUG
+
+#ifdef VERIFY_HEAP
+  typedef std::vector<std::pair<void*, uint8_t>> NewSpaceNodeStates;
+  NewSpaceNodeStates GetNewSpaceNodeStates();
+  void RestoreNewSpaceNodeStates(const NewSpaceNodeStates& states);
+#endif  // VERIFY_HEAP
 
  private:
   explicit GlobalHandles(Isolate* isolate);

@@ -1367,8 +1367,20 @@ bool Heap::PerformGarbageCollection(
         } else {
           tracer()->NotifyYoungGenerationHandling(
               YoungGenerationHandling::kRegularScavenge);
-
+#ifdef VERIFY_HEAP
+          MarkCompactCollector::YounGenerationMarkingVerificationState state;
+          if (FLAG_verify_minor_mc_marking) {
+            state =
+                mark_compact_collector()->MarkYoungGenerationForVerification();
+          }
+#endif  // VERIFY_HEAP
           Scavenge();
+#ifdef VERIFY_HEAP
+          if (FLAG_verify_minor_mc_marking) {
+            mark_compact_collector()
+                ->VerifyYoungGenerationMarkbitsUsingForwardingPointers(state);
+          }
+#endif  // VERIFY_HEAP
         }
         break;
     }

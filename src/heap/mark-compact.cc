@@ -348,6 +348,52 @@ void MarkCompactCollector::VerifyMarkbitsAreClean() {
   }
 }
 
+MarkCompactCollector::YounGenerationMarkingVerificationState
+MarkCompactCollector::MarkYoungGenerationForVerification() {
+  YounGenerationMarkingVerificationState state = GetObjectsInToSpace();
+  GlobalHandles::NewSpaceNodeStates new_space_node_states =
+      isolate()->global_handles()->GetNewSpaceNodeStates();
+  MarkLiveObjectsInYoungGeneration();
+  isolate()->global_handles()->RestoreNewSpaceNodeStates(new_space_node_states);
+  return state;
+}
+
+std::vector<HeapObject*> MarkCompactCollector::GetObjectsInToSpace() {
+  std::vector<HeapObject*> objects;
+  const Address top = heap()->new_space()->top();
+  const Address space_start = heap()->new_space()->bottom();
+  const Address space_end = heap()->new_space()->top();
+  for (Page* page : PageRange(space_start, space_end)) {
+    HeapObject* object = HeapObject::FromAddress(page->area_start());
+    while (object->address() < page->area_end() &&
+           (!page->ContainsLimit(top) || (object->address() < top))) {
+      if (!object->IsFiller()) {
+        objects.push_back(object);
+      }
+      object = HeapObject::FromAddress(object->address() + object->Size());
+    }
+  }
+  return objects;
+}
+
+void MarkCompactCollector::VerifyYoungGenerationMarkbitsUsingForwardingPointers(
+    const YounGenerationMarkingVerificationState& state) {
+  for (HeapObject* object : state) {
+    const MapWord map_word = object->map_word();
+    const bool is_black = Marking::IsBlack(ObjectMarking::MarkBitFrom(object));
+    if (map_word.IsForwardingAddress()) {
+      CHECK(is_black);
+    } else {
+      CHECK(!is_black);
+    }
+  }
+
+  for (Page* p : PageRange(heap()->new_space()->FromSpaceStart(),
+                           heap()->new_space()->FromSpaceEnd())) {
+    p->ClearLiveness();
+  }
+}
+
 void MarkCompactCollector::VerifyWeakEmbeddedObjectsInCode() {
   HeapObjectIterator code_iterator(heap()->code_space());
   for (HeapObject* obj = code_iterator.Next(); obj != NULL;
