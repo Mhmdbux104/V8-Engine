@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6478ef4b_50cbb1d2",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-22T09:52:49Z",
+      "side": 1,
+      "message": "I am not convinced that the trace_live_bytes flag is actually useful. As far as I remember I also had to add manual instrumentation as this was just too much information.",
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
