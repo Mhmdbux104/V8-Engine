@@ -534,8 +534,8 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   chunk->mutex_ = new base::Mutex();
   chunk->available_in_free_list_ = 0;
   chunk->wasted_memory_ = 0;
-  chunk->ResetLiveBytes();
   chunk->ClearLiveness();
+  chunk->external_bitmap_ = nullptr;
   chunk->set_next_chunk(nullptr);
   chunk->set_prev_chunk(nullptr);
   chunk->local_tracker_ = nullptr;
@@ -1115,6 +1115,7 @@ void MemoryChunk::ReleaseAllocatedMemory() {
   if (typed_old_to_new_slots_.Value() != nullptr) ReleaseTypedOldToNewSlots();
   if (typed_old_to_old_slots_ != nullptr) ReleaseTypedOldToOldSlots();
   if (local_tracker_ != nullptr) ReleaseLocalTracker();
+  if (external_bitmap_ != nullptr) ReleaseExternalBitmap();
 }
 
 static SlotSet* AllocateSlotSet(size_t size, Address page_start) {
@@ -1178,6 +1179,17 @@ void MemoryChunk::ReleaseLocalTracker() {
   DCHECK_NOT_NULL(local_tracker_);
   delete local_tracker_;
   local_tracker_ = nullptr;
+}
+
+void MemoryChunk::AllocateExternalBitmap() {
+  external_bitmap_ = static_cast<Bitmap*>(calloc(1, Bitmap::kSize));
+  external_live_byte_count_ = 0;
+}
+
+void MemoryChunk::ReleaseExternalBitmap() {
+  DCHECK_NOT_NULL(external_bitmap_);
+  free(external_bitmap_);
+  external_bitmap_ = nullptr;
 }
 
 void MemoryChunk::ClearLiveness() {
