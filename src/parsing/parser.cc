@@ -2756,6 +2756,19 @@ Parser::LazyParsingResult Parser::SkipFunction(
   DCHECK_IMPLIES(IsArrowFunction(kind),
                  scanner()->current_token() == Token::ARROW);
 
+  // FIXME(marja): only skip inner functions if we can do scope allocation based
+  // on existing preparse data. Mark the scope as "allocate based on preparse data".
+  if (preparsed_scope_data_->Consuming()) {
+    int end_pos = kNoSourcePosition;
+    if (preparsed_scope_data_->FindFunction(function_scope->start_position(), &end_pos)) {
+      function_scope->set_end_position(end_pos);
+      scanner()->SeekForward(end_pos - 1);
+      Expect(Token::RBRACE, CHECK_OK_VALUE(kLazyParsingComplete));
+      return kLazyParsingComplete;
+    }
+    // FIXME(marja): How to handle cases where the function is not found?
+  }
+
   // Inner functions are not part of the cached data.
   if (!is_inner_function && consume_cached_parse_data() &&
       !cached_parse_data_->rejected()) {

@@ -1115,6 +1115,20 @@ MaybeHandle<Code> GetLazyCode(Handle<JSFunction> function) {
   ParseInfo parse_info(handle(function->shared()));
   Zone compile_zone(isolate->allocator(), ZONE_NAME);
   CompilationInfo info(&compile_zone, &parse_info, function);
+  if (FLAG_preparser_scope_analysis) {
+    // FIXME(marja): do this for the streaming case too.
+    Handle<SharedFunctionInfo> shared(function->shared());
+    if (!shared.is_null()) {
+      Handle<Script> script(Script::cast(function->shared()->script()));
+      // FIXME(marja): this is not the correct check.
+      if (!script.is_null() && script->preparsed_scope_data()) {
+        Handle<FixedUint32Array> preparsed_scope_data(script->preparsed_scope_data());
+        if (!preparsed_scope_data.is_null()) {
+          parse_info.preparsed_scope_data()->Outernalize(script->preparsed_scope_data());
+        }
+      }
+    }
+  }
   Handle<Code> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result, GetUnoptimizedCode(&info, Compiler::CONCURRENT), Code);
@@ -1137,6 +1151,8 @@ Handle<SharedFunctionInfo> CompileToplevel(CompilationInfo* info) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.CompileCode");
   PostponeInterruptsScope postpone(isolate);
   DCHECK(!isolate->native_context().is_null());
+  // FIXME(marja): set a flag to generate the preparsed scope data. And in the
+  // streaming case too.
   ParseInfo* parse_info = info->parse_info();
 
   RuntimeCallTimerScope runtimeTimer(
@@ -1201,8 +1217,12 @@ Handle<SharedFunctionInfo> CompileToplevel(CompilationInfo* info) {
     PROFILE(isolate, CodeCreateEvent(log_tag, result->abstract_code(), *result,
                                      *script_name));
 
-    if (!script.is_null())
+    if (!script.is_null()) {
       script->set_compilation_state(Script::COMPILATION_STATE_COMPILED);
+      if (FLAG_preparser_scope_analysis) {
+        script->set_preparsed_scope_data(parse_info->preparsed_scope_data()->Internalize(isolate));
+      }
+    }
   }
 
   return result;
@@ -1246,6 +1266,7 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag) {
   Handle<Code> code;
   if (dispatcher->IsEnqueued(shared)) {
     if (!dispatcher->FinishNow(shared)) {
+      // FIXME(marja): make the dispatcher also use the preparse skip data.
       if (flag == CLEAR_EXCEPTION) {
         isolate->clear_pending_exception();
       }
