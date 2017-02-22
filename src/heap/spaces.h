@@ -224,6 +224,8 @@ class FreeListCategory {
   friend class PagedSpace;
 };
 
+enum class MarkingMode { INTERNAL, EXTERNAL };
+
 // MemoryChunk represents a memory region owned by a specific space.
 // It is divided into the header and the body. Chunk start is always
 // 1MB aligned. Start of the body is aligned so it can accommodate
@@ -346,7 +348,9 @@ class MemoryChunk {
       + kPointerSize            // AtomicValue prev_chunk_
       // FreeListCategory categories_[kNumberOfCategories]
       + FreeListCategory::kSize * kNumberOfCategories +
-      kPointerSize;  // LocalArrayBufferTracker* local_tracker_
+      kPointerSize     // LocalArrayBufferTracker* local_tracker_
+      + kIntptrSize    // intptr_t external_live_byte_count_
+      + kPointerSize;  // Bitmap* external_bitmap_
 
   // We add some more space to the computed header size to amount for missing
   // alignment requirements in our computation.
@@ -370,6 +374,7 @@ class MemoryChunk {
 
   static const int kAllocatableMemory = kPageSize - kObjectStartOffset;
 
+  template <MarkingMode mode = MarkingMode::INTERNAL>
   static inline void IncrementLiveBytes(HeapObject* object, int by);
 
   // Only works if the pointer is in the first kPageSize of the MemoryChunk.
@@ -395,7 +400,9 @@ class MemoryChunk {
 
   static bool IsValid(MemoryChunk* chunk) { return chunk != nullptr; }
 
-  Address address() { return reinterpret_cast<Address>(this); }
+  Address address() const {
+    return reinterpret_cast<Address>(const_cast<MemoryChunk*>(this));
+  }
 
   base::Mutex* mutex() { return mutex_; }
 
@@ -418,12 +425,23 @@ class MemoryChunk {
   }
 
   // Manage live byte count, i.e., count of bytes in black objects.
+  template <MarkingMode mode = MarkingMode::INTERNAL>
   inline void ResetLiveBytes();
+  template <MarkingMode mode = MarkingMode::INTERNAL>
   inline void IncrementLiveBytes(int by);
 
+  template <MarkingMode mode = MarkingMode::INTERNAL>
   int LiveBytes() {
-    DCHECK_LE(static_cast<unsigned>(live_byte_count_), size_);
-    return live_byte_count_;
+    switch (mode) {
+      case MarkingMode::INTERNAL:
+        DCHECK_LE(static_cast<unsigned>(live_byte_count_), size_);
+        return live_byte_count_;
+      case MarkingMode::EXTERNAL:
+        DCHECK_LE(static_cast<unsigned>(external_live_byte_count_), size_);
+        return static_cast<int>(external_live_byte_count_);
+    }
+    UNREACHABLE();
+    return 0;
   }
 
   void SetLiveBytes(int live_bytes) {
@@ -461,6 +479,8 @@ class MemoryChunk {
   void ReleaseTypedOldToOldSlots();
   void AllocateLocalTracker();
   void ReleaseLocalTracker();
+  void AllocateExternalBitmap();
+  void ReleaseExternalBitmap();
 
   Address area_start() { return area_start_; }
   Address area_end() { return area_end_; }
@@ -489,15 +509,18 @@ class MemoryChunk {
     }
   }
 
-  inline Bitmap* markbits() {
-    return Bitmap::FromAddress(address() + kHeaderSize);
+  template <MarkingMode mode = MarkingMode::INTERNAL>
+  inline Bitmap* markbits() const {
+    return mode == MarkingMode::INTERNAL
+               ? Bitmap::FromAddress(address() + kHeaderSize)
+               : external_bitmap_;
   }
 
-  inline uint32_t AddressToMarkbitIndex(Address addr) {
+  inline uint32_t AddressToMarkbitIndex(Address addr) const {
     return static_cast<uint32_t>(addr - this->address()) >> kPointerSizeLog2;
   }
 
-  inline Address MarkbitIndexToAddress(uint32_t index) {
+  inline Address MarkbitIndexToAddress(uint32_t index) const {
     return this->address() + (index << kPointerSizeLog2);
   }
 
@@ -588,6 +611,9 @@ class MemoryChunk {
 
   base::VirtualMemory* reserved_memory() { return &reservation_; }
 
+  template <MarkingMode mode = MarkingMode::INTERNAL>
+  inline void TraceLiveBytes(intptr_t old_value, intptr_t new_value);
+
   size_t size_;
   Flags flags_;
 
@@ -642,6 +668,9 @@ class MemoryChunk {
   FreeListCategory categories_[kNumberOfCategories];
 
   LocalArrayBufferTracker* local_tracker_;
+
+  intptr_t external_live_byte_count_;
+  Bitmap* external_bitmap_;
 
  private:
   void InitializeReservedMemory() { reservation_.Reset(); }
@@ -2642,6 +2671,9 @@ class NewSpace : public Space {
   iterator end() { return to_space_.end(); }
 
   std::unique_ptr<ObjectIterator> GetObjectIterator() override;
+
+  SemiSpace& from_space() { return from_space_; }
+  SemiSpace& to_space() { return to_space_; }
 
  private:
   // Update allocation info to match the current to-space page.

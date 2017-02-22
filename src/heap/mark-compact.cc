@@ -59,6 +59,7 @@ MarkCompactCollector::MarkCompactCollector(Heap* heap)
       black_allocation_(false),
       have_code_to_deoptimize_(false),
       marking_deque_(heap),
+      marking_deque_young_generation_(heap),
       code_flusher_(nullptr),
       sweeper_(heap) {
 }
@@ -237,6 +238,7 @@ void MarkCompactCollector::SetUp() {
   DCHECK(strcmp(Marking::kGreyBitPattern, "10") == 0);
   DCHECK(strcmp(Marking::kImpossibleBitPattern, "01") == 0);
   marking_deque()->SetUp();
+  marking_deque<MarkCompactMode::YOUNG_GENERATION>()->SetUp();
 
   if (FLAG_flush_code) {
     code_flusher_ = new CodeFlusher(isolate());
@@ -250,6 +252,7 @@ void MarkCompactCollector::SetUp() {
 void MarkCompactCollector::TearDown() {
   AbortCompaction();
   marking_deque()->TearDown();
+  marking_deque<MarkCompactMode::YOUNG_GENERATION>()->TearDown();
   delete code_flusher_;
 }
 
@@ -1080,7 +1083,9 @@ class StaticYoungGenerationMarkingVisitor
     Object* target = *p;
     if (heap->InNewSpace(target)) {
       if (MarkRecursively(heap, HeapObject::cast(target))) return;
-      heap->mark_compact_collector()->MarkObject(HeapObject::cast(target));
+      heap->mark_compact_collector()
+          ->MarkObject<MarkCompactMode::YOUNG_GENERATION>(
+              HeapObject::cast(target));
     }
   }
 
@@ -1089,8 +1094,9 @@ class StaticYoungGenerationMarkingVisitor
     StackLimitCheck check(heap->isolate());
     if (check.HasOverflowed()) return false;
 
-    if (ObjectMarking::IsBlackOrGrey(object)) return true;
-    ObjectMarking::WhiteToBlack(object);
+    if (ObjectMarking::IsBlackOrGrey<MarkCompactMode::YOUNG_GENERATION>(object))
+      return true;
+    ObjectMarking::WhiteToBlack<MarkCompactMode::YOUNG_GENERATION>(object);
     IterateBody(object->map(), object);
     return true;
   }
@@ -1369,11 +1375,11 @@ class RootMarkingVisitor : public ObjectVisitor {
         !collector_->heap()->InNewSpace(object))
       return;
 
-    if (ObjectMarking::IsBlackOrGrey(object)) return;
+    if (ObjectMarking::IsBlackOrGrey<mode>(object)) return;
 
     Map* map = object->map();
     // Mark the object.
-    ObjectMarking::WhiteToBlack(object);
+    ObjectMarking::WhiteToBlack<mode>(object);
 
     switch (mode) {
       case MarkCompactMode::FULL: {
@@ -2022,13 +2028,13 @@ void MarkCompactCollector::MarkImplicitRefGroups(
 // marking stack have been marked, or are overflowed in the heap.
 template <MarkCompactMode mode>
 void MarkCompactCollector::EmptyMarkingDeque() {
-  while (!marking_deque()->IsEmpty()) {
-    HeapObject* object = marking_deque()->Pop();
+  while (!marking_deque<mode>()->IsEmpty()) {
+    HeapObject* object = marking_deque<mode>()->Pop();
 
     DCHECK(!object->IsFiller());
     DCHECK(object->IsHeapObject());
     DCHECK(heap()->Contains(object));
-    DCHECK(!ObjectMarking::IsWhite(object));
+    DCHECK(!ObjectMarking::IsWhite<mode>(object));
 
     Map* map = object->map();
     switch (mode) {
@@ -2037,7 +2043,7 @@ void MarkCompactCollector::EmptyMarkingDeque() {
         MarkCompactMarkingVisitor::IterateBody(map, object);
       } break;
       case MarkCompactMode::YOUNG_GENERATION: {
-        DCHECK(ObjectMarking::IsBlack(object));
+        DCHECK(ObjectMarking::IsBlack<mode>(object));
         StaticYoungGenerationMarkingVisitor::IterateBody(map, object);
       } break;
     }
@@ -2053,24 +2059,24 @@ void MarkCompactCollector::EmptyMarkingDeque() {
 template <MarkCompactMode mode>
 void MarkCompactCollector::RefillMarkingDeque() {
   isolate()->CountUsage(v8::Isolate::UseCounterFeature::kMarkDequeOverflow);
-  DCHECK(marking_deque()->overflowed());
+  DCHECK(marking_deque<mode>()->overflowed());
 
   DiscoverGreyObjectsInNewSpace();
-  if (marking_deque()->IsFull()) return;
+  if (marking_deque<mode>()->IsFull()) return;
 
   if (mode == MarkCompactMode::FULL) {
     DiscoverGreyObjectsInSpace(heap()->old_space());
-    if (marking_deque()->IsFull()) return;
+    if (marking_deque<mode>()->IsFull()) return;
     DiscoverGreyObjectsInSpace(heap()->code_space());
-    if (marking_deque()->IsFull()) return;
+    if (marking_deque<mode>()->IsFull()) return;
     DiscoverGreyObjectsInSpace(heap()->map_space());
-    if (marking_deque()->IsFull()) return;
+    if (marking_deque<mode>()->IsFull()) return;
     LargeObjectIterator lo_it(heap()->lo_space());
     DiscoverGreyObjectsWithIterator(&lo_it);
-    if (marking_deque()->IsFull()) return;
+    if (marking_deque<mode>()->IsFull()) return;
   }
 
-  marking_deque()->ClearOverflowed();
+  marking_deque<mode>()->ClearOverflowed();
 }
 
 
@@ -2081,11 +2087,11 @@ void MarkCompactCollector::RefillMarkingDeque() {
 template <MarkCompactMode mode>
 void MarkCompactCollector::ProcessMarkingDeque() {
   EmptyMarkingDeque<mode>();
-  while (marking_deque()->overflowed()) {
+  while (marking_deque<mode>()->overflowed()) {
     RefillMarkingDeque<mode>();
     EmptyMarkingDeque<mode>();
   }
-  DCHECK(marking_deque()->IsEmpty());
+  DCHECK(marking_deque<mode>()->IsEmpty());
 }
 
 // Mark all objects reachable (transitively) from objects on the marking
@@ -2297,10 +2303,11 @@ SlotCallbackResult MarkCompactCollector::CheckAndMarkObject(
     // has to be in ToSpace.
     DCHECK(heap->InToSpace(object));
     HeapObject* heap_object = reinterpret_cast<HeapObject*>(object);
-    if (ObjectMarking::IsBlackOrGrey(heap_object)) {
+    if (ObjectMarking::IsBlackOrGrey<MarkCompactMode::YOUNG_GENERATION>(
+            heap_object)) {
       return KEEP_SLOT;
     }
-    ObjectMarking::WhiteToBlack(heap_object);
+    ObjectMarking::WhiteToBlack<MarkCompactMode::YOUNG_GENERATION>(heap_object);
     StaticYoungGenerationMarkingVisitor::IterateBody(heap_object->map(),
                                                      heap_object);
     return KEEP_SLOT;
@@ -2321,7 +2328,10 @@ void MarkCompactCollector::MarkLiveObjectsInYoungGeneration() {
   StaticYoungGenerationMarkingVisitor::Initialize(heap());
   RootMarkingVisitor<MarkCompactMode::YOUNG_GENERATION> root_visitor(heap());
 
-  marking_deque()->StartUsing();
+  marking_deque<MarkCompactMode::YOUNG_GENERATION>()->StartUsing();
+  for (Page* p : heap()->new_space()->to_space()) {
+    p->AllocateExternalBitmap();
+  }
 
   isolate()->global_handles()->IdentifyWeakUnmodifiedObjects(
       &Heap::IsUnmodifiedHeapObject);
@@ -2373,7 +2383,8 @@ void MarkCompactCollector::MarkLiveObjectsInYoungGeneration() {
     ProcessMarkingDeque<MarkCompactMode::YOUNG_GENERATION>();
   }
 
-  marking_deque()->StopUsing();
+  // External bitmap will be deallocated after evacuation.
+  marking_deque<MarkCompactMode::YOUNG_GENERATION>()->StopUsing();
 }
 
 void MarkCompactCollector::MarkLiveObjects() {
