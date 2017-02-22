@@ -413,6 +413,7 @@ bool BuiltinHasNoSideEffect(Builtins::Name id) {
     case Builtins::kArrayPrototypeEntries:
     case Builtins::kArrayPrototypeKeys:
     case Builtins::kArrayForEach:
+    case Builtins::kArrayEvery:
     // Math builtins.
     case Builtins::kMathAbs:
     case Builtins::kMathAcos:

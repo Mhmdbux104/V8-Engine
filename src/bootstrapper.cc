@@ -3560,10 +3560,20 @@ void Genesis::InitializeGlobal_enable_fast_array_builtins() {
   Handle<Object> for_each_function =
       Object::GetProperty(&it3).ToHandleChecked();
   Handle<JSFunction>::cast(for_each_function)
-      ->set_code(isolate->builtins()->builtin(Builtins::kArrayForEach));
-  Handle<JSFunction>::cast(for_each_function)
       ->shared()
       ->set_code(isolate->builtins()->builtin(Builtins::kArrayForEach));
+  Handle<JSFunction>::cast(for_each_function)
+      ->set_code(isolate->builtins()->builtin(Builtins::kArrayForEach));
+
+  LookupIterator it4(array_prototype,
+                     factory->NewStringFromAsciiChecked("every"),
+                     LookupIterator::OWN_SKIP_INTERCEPTOR);
+  Handle<Object> every_function = Object::GetProperty(&it4).ToHandleChecked();
+  Handle<JSFunction>::cast(every_function)
+      ->shared()
+      ->set_code(isolate->builtins()->builtin(Builtins::kArrayEvery));
+  Handle<JSFunction>::cast(every_function)
+      ->set_code(isolate->builtins()->builtin(Builtins::kArrayEvery));
 }
 
 void Genesis::InitializeGlobal_harmony_sharedarraybuffer() {
