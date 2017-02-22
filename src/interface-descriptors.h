@@ -96,7 +96,8 @@ class PlatformInterfaceDescriptor;
   V(ResumeGenerator)                      \
   V(FrameDropperTrampoline)               \
   V(PromiseHandleReject)                  \
-  V(WasmStackGuard)
+  V(WasmStackGuard)                       \
+  V(WasmThrowTrap)
 
 class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
  public:
@@ -956,6 +957,12 @@ class PromiseHandleRejectDescriptor final : public CallInterfaceDescriptor {
 class WasmStackGuardDescriptor final : public CallInterfaceDescriptor {
  public:
   DECLARE_DEFAULT_DESCRIPTOR(WasmStackGuardDescriptor, CallInterfaceDescriptor,
+                             0)
+};
+
+class WasmThrowTrapDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DECLARE_DEFAULT_DESCRIPTOR(WasmThrowTrapDescriptor, CallInterfaceDescriptor,
                              0)
 };
 

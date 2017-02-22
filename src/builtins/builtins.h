@@ -834,7 +834,17 @@ class Isolate;
   CPP(TypedArrayPrototypeCopyWithin)                                           \
                                                                                \
   /* Wasm */                                                                   \
-  TFS(WasmStackGuard, BUILTIN, kNoExtraICState, WasmStackGuard, 1)
+  TFS(WasmStackGuard, BUILTIN, kNoExtraICState, WasmStackGuard, 1)             \
+  TFS(ThrowWasmTrapUnreachable, BUILTIN, kNoExtraICState, WasmThrowTrap, 1)    \
+  TFS(ThrowWasmTrapMemOutOfBounds, BUILTIN, kNoExtraICState, WasmThrowTrap, 1) \
+  TFS(ThrowWasmTrapDivByZero, BUILTIN, kNoExtraICState, WasmThrowTrap, 1)      \
+  TFS(ThrowWasmTrapDivUnrepresentable, BUILTIN, kNoExtraICState,               \
+      WasmThrowTrap, 1)                                                        \
+  TFS(ThrowWasmTrapRemByZero, BUILTIN, kNoExtraICState, WasmThrowTrap, 1)      \
+  TFS(ThrowWasmTrapFloatUnrepresentable, BUILTIN, kNoExtraICState,             \
+      WasmThrowTrap, 1)                                                        \
+  TFS(ThrowWasmTrapFuncInvalid, BUILTIN, kNoExtraICState, WasmThrowTrap, 1)    \
+  TFS(ThrowWasmTrapFuncSigMismatch, BUILTIN, kNoExtraICState, WasmThrowTrap, 1)
 
 #define IGNORE_BUILTIN(...)
 
@@ -874,7 +884,7 @@ class Builtins {
   // Disassembler support.
   const char* Lookup(byte* pc);
 
-  enum Name {
+  enum Name : int32_t {
 #define DEF_ENUM(Name, ...) k##Name,
     BUILTIN_LIST_ALL(DEF_ENUM)
 #undef DEF_ENUM
