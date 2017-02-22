@@ -6332,11 +6332,11 @@ class Map: public HeapObject {
                             PropertyAttributes attributes);
   // TODO(ishell): Move to MapUpdater.
   void PrintGeneralization(FILE* file, const char* reason, int modify_index,
-                           int split, int descriptors, bool constant_to_field,
-                           Representation old_representation,
-                           Representation new_representation,
+                           int split, int descriptors,
+                           PropertyDetails old_details,
                            MaybeHandle<FieldType> old_field_type,
                            MaybeHandle<Object> old_value,
+                           PropertyDetails new_details,
                            MaybeHandle<FieldType> new_field_type,
                            MaybeHandle<Object> new_value);
   static const int kFastPropertiesSoftLimit = 12;

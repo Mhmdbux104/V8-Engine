@@ -192,11 +192,13 @@ MapUpdater::State MapUpdater::TryRecofigureToDataFieldInplace() {
   DCHECK_EQ(new_attributes_, old_details.attributes());
   DCHECK_EQ(kField, old_details.location());
   if (FLAG_trace_generalization) {
+    Handle<FieldType> old_field_type(
+        old_descriptors_->GetFieldType(modified_descriptor_), isolate_);
+    PropertyDetails new_details = GetDetails(modified_descriptor_);
     old_map_->PrintGeneralization(
         stdout, "uninitialized field", modified_descriptor_, old_nof_, old_nof_,
-        false, old_representation, new_representation_,
-        handle(old_descriptors_->GetFieldType(modified_descriptor_), isolate_),
-        MaybeHandle<Object>(), new_field_type_, MaybeHandle<Object>());
+        old_details, old_field_type, MaybeHandle<Object>(), new_details,
+        new_field_type_, MaybeHandle<Object>());
   }
   Handle<Map> field_owner(old_map_->FindFieldOwner(modified_descriptor_),
                           isolate_);
@@ -245,7 +247,8 @@ MapUpdater::State MapUpdater::FindRootMap() {
     if (old_details.location() != kField) {
       return CopyGeneralizeAllFields("GenAll_RootModification2");
     }
-    if (new_constness_ != old_details.constness()) {
+    if (new_constness_ != old_details.constness() &&
+        (!FLAG_modify_map_inplace || !old_map_->is_prototype_map())) {
       return CopyGeneralizeAllFields("GenAll_RootModification3");
     }
     if (!new_representation_.fits_into(old_details.representation())) {
@@ -259,6 +262,19 @@ MapUpdater::State MapUpdater::FindRootMap() {
         old_descriptors_->GetFieldType(modified_descriptor_);
     if (!new_field_type_->NowIs(old_field_type)) {
       return CopyGeneralizeAllFields("GenAll_RootModification5");
+    }
+
+    // Modify root map in-place.
+    if (FLAG_modify_map_inplace && new_constness_ != old_details.constness()) {
+      // Only prototype root maps are allowed to be updated in-place.
+      // TODO(ishell): fix all the stubs that use prototype map check to
+      // ensure that the prototype was not modified.
+      DCHECK(old_map_->is_prototype_map());
+      DCHECK(old_map_->is_stable());
+      DCHECK(IsGeneralizableTo(old_details.constness(), new_constness_));
+      GeneralizeField(old_map_, modified_descriptor_, new_constness_,
+                      old_details.representation(),
+                      handle(old_field_type, isolate_));
     }
   }
 
@@ -295,7 +311,8 @@ MapUpdater::State MapUpdater::FindTargetMap() {
       return CopyGeneralizeAllFields("GenAll_Incompatible");
     }
     PropertyConstness tmp_constness = tmp_details.constness();
-    if (!IsGeneralizableTo(old_details.constness(), tmp_constness)) {
+    if (!FLAG_modify_map_inplace &&
+        !IsGeneralizableTo(old_details.constness(), tmp_constness)) {
       break;
     }
     if (!IsGeneralizableTo(old_details.location(), tmp_details.location())) {
@@ -309,7 +326,10 @@ MapUpdater::State MapUpdater::FindTargetMap() {
     if (tmp_details.location() == kField) {
       Handle<FieldType> old_field_type =
           GetOrComputeFieldType(i, old_details.location(), tmp_representation);
-      GeneralizeField(tmp_map, i, tmp_constness, tmp_representation,
+      PropertyConstness constness = FLAG_modify_map_inplace
+                                                    ? old_details.constness()
+                                                    : tmp_constness;
+      GeneralizeField(tmp_map, i, constness, tmp_representation,
                       old_field_type);
     } else {
       // kDescriptor: Check that the value matches.
@@ -628,10 +648,8 @@ MapUpdater::State MapUpdater::ConstructNewMap() {
     }
 
     old_map_->PrintGeneralization(
-        stdout, "", modified_descriptor_, split_nof, old_nof_,
-        old_details.location() == kDescriptor && new_location_ == kField,
-        old_details.representation(), new_details.representation(),
-        old_field_type, old_value, new_field_type, new_value);
+        stdout, "", modified_descriptor_, split_nof, old_nof_, old_details,
+        old_field_type, old_value, new_details, new_field_type, new_value);
   }
 
   Handle<LayoutDescriptor> new_layout_descriptor =

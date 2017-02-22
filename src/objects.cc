@@ -2814,7 +2814,7 @@ void Map::PrintReconfiguration(FILE* file, int modify_index, PropertyKind kind,
   } else {
     os << "{symbol " << static_cast<void*>(name) << "}";
   }
-  os << ": " << (kind == kData ? "kData" : "ACCESSORS") << ", attrs: ";
+  os << ": " << (kind == kData ? "data" : "accessor") << ", attrs: ";
   os << attributes << " [";
   JavaScriptFrame::PrintTop(GetIsolate(), file, false, true);
   os << "]\n";
@@ -2822,12 +2822,13 @@ void Map::PrintReconfiguration(FILE* file, int modify_index, PropertyKind kind,
 
 void Map::PrintGeneralization(
     FILE* file, const char* reason, int modify_index, int split,
-    int descriptors, bool descriptor_to_field,
-    Representation old_representation, Representation new_representation,
+    int descriptors, PropertyDetails old_details,
     MaybeHandle<FieldType> old_field_type, MaybeHandle<Object> old_value,
-    MaybeHandle<FieldType> new_field_type, MaybeHandle<Object> new_value) {
+    PropertyDetails new_details, MaybeHandle<FieldType> new_field_type,
+    MaybeHandle<Object> new_value) {
+  DCHECK_EQ(kField, new_details.location());
   OFStream os(file);
-  os << "[generalizing]";
+  os << "[generalizing] ";
   Name* name = instance_descriptors()->GetKey(modify_index);
   if (name->IsString()) {
     String::cast(name)->PrintOn(file);
@@ -2835,10 +2836,13 @@ void Map::PrintGeneralization(
     os << "{symbol " << static_cast<void*>(name) << "}";
   }
   os << ":";
-  if (descriptor_to_field) {
+  if (old_details.location() == kDescriptor) {
     os << "c";
   } else {
-    os << old_representation.Mnemonic() << "{";
+    if (old_details.constness() == kConst) {
+      os << "const ";
+    }
+    os << old_details.representation().Mnemonic() << "{";
     if (old_field_type.is_null()) {
       os << Brief(*(old_value.ToHandleChecked()));
     } else {
@@ -2846,7 +2850,11 @@ void Map::PrintGeneralization(
     }
     os << "}";
   }
-  os << "->" << new_representation.Mnemonic() << "{";
+  os << "->";
+  if (new_details.constness() == kConst) {
+    os << "const ";
+  }
+  os << new_details.representation().Mnemonic() << "{";
   if (new_field_type.is_null()) {
     os << Brief(*(new_value.ToHandleChecked()));
   } else {
@@ -3818,11 +3826,11 @@ Handle<Map> Map::CopyGeneralizeAllFields(Handle<Map> map,
         field_type = handle(
             map->instance_descriptors()->GetFieldType(modify_index), isolate);
       }
+      PropertyDetails new_details = descriptors->GetDetails(modify_index);
       map->PrintGeneralization(
           stdout, reason, modify_index, new_map->NumberOfOwnDescriptors(),
-          new_map->NumberOfOwnDescriptors(), details.location() == kDescriptor,
-          details.representation(), Representation::Tagged(), field_type,
-          MaybeHandle<Object>(), FieldType::Any(isolate),
+          new_map->NumberOfOwnDescriptors(), details, field_type,
+          MaybeHandle<Object>(), new_details, FieldType::Any(isolate),
           MaybeHandle<Object>());
     }
   }
@@ -3931,14 +3939,15 @@ void Map::UpdateFieldType(int descriptor, Handle<Name> name,
     PropertyDetails details = descriptors->GetDetails(descriptor);
 
     // Currently constness change implies map change.
-    DCHECK_EQ(new_constness, details.constness());
+    DCHECK(new_constness == details.constness() || FLAG_modify_map_inplace);
 
     // It is allowed to change representation here only from None to something.
     DCHECK(details.representation().Equals(new_representation) ||
            details.representation().IsNone());
 
     // Skip if already updated the shared descriptor.
-    if (descriptors->GetValue(descriptor) != *new_wrapped_type) {
+    if ((FLAG_modify_map_inplace && new_constness != details.constness()) ||
+        descriptors->GetValue(descriptor) != *new_wrapped_type) {
       DCHECK_IMPLIES(!FLAG_track_constant_fields, new_constness == kMutable);
       Descriptor d = Descriptor::DataField(
           name, descriptors->GetFieldIndex(descriptor), details.attributes(),
@@ -3986,7 +3995,11 @@ void Map::GeneralizeField(Handle<Map> map, int modify_index,
   Handle<FieldType> old_field_type(old_descriptors->GetFieldType(modify_index),
                                    isolate);
 
-  if (old_constness == new_constness &&
+  // Return if the current map is general enough to hold requested contness and
+  // representation/field type.
+  if (((FLAG_modify_map_inplace &&
+        IsGeneralizableTo(new_constness, old_constness)) ||
+       (!FLAG_modify_map_inplace && (old_constness == new_constness))) &&
       old_representation.Equals(new_representation) &&
       !FieldTypeIsCleared(new_representation, *new_field_type) &&
       // Checking old_field_type for being cleared is not necessary because
@@ -4007,6 +4020,9 @@ void Map::GeneralizeField(Handle<Map> map, int modify_index,
   new_field_type =
       Map::GeneralizeFieldType(old_representation, old_field_type,
                                new_representation, new_field_type, isolate);
+  if (FLAG_modify_map_inplace) {
+    new_constness = GeneralizeConstness(old_constness, new_constness);
+  }
 
   PropertyDetails details = descriptors->GetDetails(modify_index);
   Handle<Name> name(descriptors->GetKey(modify_index));
@@ -4018,11 +4034,12 @@ void Map::GeneralizeField(Handle<Map> map, int modify_index,
       isolate, DependentCode::kFieldOwnerGroup);
 
   if (FLAG_trace_generalization) {
+    PropertyDetails new_details = descriptors->GetDetails(modify_index);
     map->PrintGeneralization(
-        stdout, "field type generalization", modify_index,
-        map->NumberOfOwnDescriptors(), map->NumberOfOwnDescriptors(), false,
-        details.representation(), details.representation(), old_field_type,
-        MaybeHandle<Object>(), new_field_type, MaybeHandle<Object>());
+        stdout, "field generalization", modify_index,
+        map->NumberOfOwnDescriptors(), map->NumberOfOwnDescriptors(), details,
+        old_field_type, MaybeHandle<Object>(), new_details, new_field_type,
+        MaybeHandle<Object>());
   }
 }
 
@@ -9109,7 +9126,8 @@ Handle<Map> Map::TransitionToDataProperty(Handle<Map> map, Handle<Name> name,
   MaybeHandle<Map> maybe_map;
   if (!FLAG_track_constant_fields && value->IsJSFunction()) {
     maybe_map = Map::CopyWithConstant(map, name, value, attributes, flag);
-  } else if (!map->TooManyFastProperties(store_mode)) {
+  } else if ((FLAG_track_constant_fields && constness == kConst) ||
+             !map->TooManyFastProperties(store_mode)) {
     Isolate* isolate = name->GetIsolate();
     Representation representation = value->OptimalRepresentation();
     Handle<FieldType> type = value->OptimalType(isolate, representation);
