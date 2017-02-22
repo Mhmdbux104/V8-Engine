@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "9c6b5ac0_dea0d010",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-02-22T10:28:16Z",
+      "side": 1,
+      "message": "handle() is clearer than Handle\u003cCode\u003e()",
+      "revId": "c67bc9ef3ded9941daf0822326431b457f7e7b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d041c4_cb762520",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-02-22T10:28:16Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c67bc9ef3ded9941daf0822326431b457f7e7b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2825b2ed_e0d072c7",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-02-22T10:28:16Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c67bc9ef3ded9941daf0822326431b457f7e7b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534a7df7_7f9d6399",
+        "filename": "src/compiler/mips/code-generator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-02-22T10:28:16Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c67bc9ef3ded9941daf0822326431b457f7e7b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225bffcf_436b223b",
+        "filename": "src/compiler/mips64/code-generator-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-02-22T10:28:16Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c67bc9ef3ded9941daf0822326431b457f7e7b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3061f08_4ba9773c",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-02-22T10:28:16Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c67bc9ef3ded9941daf0822326431b457f7e7b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96c795cd_81353ef7",
         "filename": "src/interface-descriptors.h",
         "patchSetId": 1
@@ -31,6 +133,23 @@
       "side": 1,
       "message": "I introduced a WasmRuntimeCallDescriptor now which is shared with the StackGuard builtin.",
       "parentUuid": "96c795cd_81353ef7",
+      "revId": "c67bc9ef3ded9941daf0822326431b457f7e7b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d292e7d1_516a3cfa",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-02-22T10:28:16Z",
+      "side": 1,
+      "message": "*With*TrapIf? Not FromTrapIf?\nAlso, this can be merged with ThrowWasmError once bug 5007 is resolved (remove stack trace patching). We should do this soon anyway.",
       "revId": "c67bc9ef3ded9941daf0822326431b457f7e7b6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
