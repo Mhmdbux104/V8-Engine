@@ -2311,7 +2311,7 @@ bool Map::TooManyFastProperties(StoreFromKeyed store_mode) {
   if (is_prototype_map()) return false;
   int minimum = store_mode == CERTAINLY_NOT_STORE_FROM_KEYED ? 128 : 12;
   int limit = Max(minimum, GetInObjectProperties());
-  int external = NumberOfFields() - GetInObjectProperties();
+  int external = NumberOfMutableFields() - GetInObjectProperties();
   return external > limit;
 }
 

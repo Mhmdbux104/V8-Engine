@@ -79,6 +79,12 @@ AstType* FieldType::Convert(Zone* zone) {
   return AstType::Class(AsClass(), zone);
 }
 
+void FieldType::Print() {
+  OFStream os(stdout);
+  PrintTo(os);
+  os << "\n" << std::flush;
+}
+
 void FieldType::PrintTo(std::ostream& os) {
   if (IsAny()) {
     os << "Any";

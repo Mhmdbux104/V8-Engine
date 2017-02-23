@@ -5531,6 +5531,9 @@ class DependentCode: public FixedArray {
       Handle<DependentCode> entries, DependencyGroup group,
       Handle<Foreign> info);
 
+  static Handle<DependentCode> InsertProtectorCell(
+      Handle<DependentCode> entries, DependencyGroup group, Handle<Cell> cell);
+
   static Handle<DependentCode> InsertWeakCode(Handle<DependentCode> entries,
                                               DependencyGroup group,
                                               Handle<WeakCell> code_cell);
@@ -5837,6 +5840,7 @@ class Map: public HeapObject {
   inline int GetInObjectPropertyOffset(int index);
 
   int NumberOfFields();
+  int NumberOfMutableFields();
 
   // TODO(ishell): candidate with JSObject::MigrateToMap().
   bool InstancesNeedRewriting(Map* target);
@@ -6115,6 +6119,18 @@ class Map: public HeapObject {
 
   inline bool CanOmitMapChecks();
 
+  // Map modification protectors is a code dependency like mechanism suitable
+  // for detecting modifications of exising fields that do not cause map
+  // deprecation. Builtins use this mechanism to guard fast paths requiring
+  // that prototypes of specific builtin objects are not modified.
+  static const int kProtectorValid = 0;
+  static const int kProtectorInvalid = 1;
+
+  // Creates a new protector cell and registers dependencies on given map.
+  // The cell is invalidated when any of the fields owned by the map changes
+  // or when a map changes. The |map| must be a prototype map.
+  static Handle<Cell> CreateProtectorCell(Isolate* isolate, Handle<Map> map);
+
   static void AddDependentCode(Handle<Map> map,
                                DependentCode::DependencyGroup group,
                                Handle<Code> code);
@@ -6332,11 +6348,11 @@ class Map: public HeapObject {
                             PropertyAttributes attributes);
   // TODO(ishell): Move to MapUpdater.
   void PrintGeneralization(FILE* file, const char* reason, int modify_index,
-                           int split, int descriptors, bool constant_to_field,
-                           Representation old_representation,
-                           Representation new_representation,
+                           int split, int descriptors,
+                           PropertyDetails old_details,
                            MaybeHandle<FieldType> old_field_type,
                            MaybeHandle<Object> old_value,
+                           PropertyDetails new_details,
                            MaybeHandle<FieldType> new_field_type,
                            MaybeHandle<Object> new_value);
   static const int kFastPropertiesSoftLimit = 12;

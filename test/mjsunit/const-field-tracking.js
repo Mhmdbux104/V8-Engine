@@ -8,7 +8,7 @@ var global = this;
 
 // TODO(ishell): update the test once const->mutable migration does not
 // create a new map.
-var IS_INPLACE_MAP_MODIFICATION_SUPPORTED = false;
+var IS_INPLACE_MAP_MODIFICATION_SUPPORTED = true;
 
 var unique_id = 0;
 // Creates a function with unique SharedFunctionInfo to ensure the feedback

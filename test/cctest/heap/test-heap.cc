@@ -88,9 +88,30 @@ static void VerifyStoredPrototypeMap(Isolate* isolate,
   CHECK_EQ(*this_map, *that_map);
 }
 
-// Checks that critical maps stored on the context (mostly used for fast-path
-// checks) are unchanged after initialization.
-TEST(ContextMaps) {
+static void VerifyStoredProtectorCell(Isolate* isolate,
+                                      int stored_cell_context_index,
+                                      int stored_ctor_context_index) {
+  Handle<Context> context = isolate->native_context();
+
+  Handle<Cell> protector_cell(
+      Cell::cast(context->get(stored_cell_context_index)));
+  CHECK_EQ(Smi::FromInt(Map::kProtectorValid), protector_cell->value());
+
+  Handle<JSFunction> fun(
+      JSFunction::cast(context->get(stored_ctor_context_index)));
+  Handle<Map> initial_map(fun->initial_map());
+
+  Handle<JSObject> proto(JSObject::cast(initial_map->prototype()));
+  CHECK(proto->HasFastProperties());
+
+  // Invalidate the cell by adding a new property.
+  JSObject::AddProperty(proto, isolate->factory()->NewSymbol(), proto, NONE);
+  CHECK_EQ(Smi::FromInt(Map::kProtectorInvalid), protector_cell->value());
+}
+
+// Checks that critical prototype validity stored on the context (mostly used for
+// fast-path checks) are unchanged after initialization.
+TEST(ContextPrototypeProtectors) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handle_scope(isolate);
@@ -98,10 +119,12 @@ TEST(ContextMaps) {
   VerifyStoredPrototypeMap(isolate,
                            Context::STRING_FUNCTION_PROTOTYPE_MAP_INDEX,
                            Context::STRING_FUNCTION_INDEX);
-  VerifyStoredPrototypeMap(isolate, Context::REGEXP_PROTOTYPE_MAP_INDEX,
-                           Context::REGEXP_FUNCTION_INDEX);
-  VerifyStoredPrototypeMap(isolate, Context::PROMISE_PROTOTYPE_MAP_INDEX,
-                           Context::PROMISE_FUNCTION_INDEX);
+  VerifyStoredProtectorCell(
+      isolate, Context::REGEXP_PROTOTYPE_PROTECTOR_INDEX,
+      Context::REGEXP_FUNCTION_INDEX);
+  VerifyStoredProtectorCell(
+      isolate, Context::PROMISE_PROTOTYPE_PROTECTOR_INDEX,
+      Context::PROMISE_FUNCTION_INDEX);
 }
 
 TEST(InitialObjects) {

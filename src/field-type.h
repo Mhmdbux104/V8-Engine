@@ -43,6 +43,7 @@ class FieldType : public Object {
   bool NowIs(Handle<FieldType> other);
   AstType* Convert(Zone* zone);
 
+  void Print();
   void PrintTo(std::ostream& os);
 };
 

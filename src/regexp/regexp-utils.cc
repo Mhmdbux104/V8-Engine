@@ -140,12 +140,9 @@ bool RegExpUtils::IsUnmodifiedRegExp(Isolate* isolate, Handle<Object> obj) {
   Handle<JSFunction> regexp_function = isolate->regexp_function();
   if (recv->map() != regexp_function->initial_map()) return false;
 
-  // Check the receiver's prototype's map.
-  Object* proto = recv->map()->prototype();
-  if (!proto->IsJSReceiver()) return false;
-
-  Handle<Map> initial_proto_initial_map = isolate->regexp_prototype_map();
-  return (JSReceiver::cast(proto)->map() == *initial_proto_initial_map);
+  // Check the regexp prototype validity cell.
+  Object* cell_value = isolate->regexp_prototype_protector()->value();
+  return cell_value == Smi::FromInt(Map::kProtectorValid);
 }
 
 int RegExpUtils::AdvanceStringIndex(Isolate* isolate, Handle<String> string,

@@ -434,16 +434,12 @@ void RegExpBuiltinsAssembler::BranchIfFastRegExp(Node* const context,
 
   GotoIfNot(has_initialmap, if_ismodified);
 
-  Node* const initial_proto_initial_map =
-      LoadContextElement(native_context, Context::REGEXP_PROTOTYPE_MAP_INDEX);
-  Node* const proto_map = LoadMap(LoadMapPrototype(map));
-  Node* const proto_has_initialmap =
-      WordEqual(proto_map, initial_proto_initial_map);
-
-  // TODO(ishell): Update this check once map changes for constant field
-  // tracking are landing.
-
-  Branch(proto_has_initialmap, if_isunmodified, if_ismodified);
+  Node* const proto_protector_cell =
+      LoadContextElement(native_context,
+                         Context::REGEXP_PROTOTYPE_PROTECTOR_INDEX);
+  Node* cell_value = LoadObjectField(proto_protector_cell, Cell::kValueOffset);
+  Branch(WordEqual(cell_value, SmiConstant(Map::kProtectorValid)),
+         if_isunmodified, if_ismodified);
 }
 
 Node* RegExpBuiltinsAssembler::IsFastRegExpMap(Node* const context,

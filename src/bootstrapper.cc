@@ -1932,9 +1932,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<Map> prototype_map(prototype->map());
     Map::SetShouldBeFastPrototypeMap(prototype_map, true, isolate);
 
-    // Store the initial Promise.prototype map. This is used in fast-path
-    // checks. Do not alter the prototype after this point.
-    native_context()->set_promise_prototype_map(*prototype_map);
+    // Create Promise.prototype modification protector cell which is used in
+    // fast-path checks. Do not alter the prototype after this point.
+    Handle<Cell> cell = Map::CreateProtectorCell(isolate, prototype_map);
+    native_context()->set_promise_prototype_protector(*cell);
 
     {  // Internal: PromiseInternalConstructor
        // Also exposed as extrasUtils.createPromise.
@@ -2098,9 +2099,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       Handle<Map> prototype_map(prototype->map());
       Map::SetShouldBeFastPrototypeMap(prototype_map, true, isolate);
 
-      // Store the initial RegExp.prototype map. This is used in fast-path
-      // checks. Do not alter the prototype after this point.
-      native_context()->set_regexp_prototype_map(*prototype_map);
+      // Create RegExp.prototype modification protector cell which is used in
+      // fast-path checks. Do not alter the prototype after this point.
+      Handle<Cell> cell = Map::CreateProtectorCell(isolate, prototype_map);
+      native_context()->set_regexp_prototype_protector(*cell);
     }
 
     {
@@ -3628,10 +3630,11 @@ void Genesis::InitializeGlobal_harmony_promise_finally() {
                         true, DONT_ENUM);
 
   // The promise prototype map has changed because we added a property
-  // to prototype, so we update the saved map.
+  // to prototype, so we update the prototype protector.
   Handle<Map> prototype_map(prototype->map());
   Map::SetShouldBeFastPrototypeMap(prototype_map, true, isolate());
-  native_context()->set_promise_prototype_map(*prototype_map);
+  Handle<Cell> cell = Map::CreateProtectorCell(isolate(), prototype_map);
+  native_context()->set_promise_prototype_protector(*cell);
 
   {
     Handle<Code> code =

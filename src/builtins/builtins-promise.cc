@@ -641,13 +641,12 @@ void PromiseBuiltinsAssembler::BranchIfFastPath(Node* native_context,
 
   GotoIfNot(has_initialmap, if_ismodified);
 
-  Node* const initial_proto_initial_map =
-      LoadContextElement(native_context, Context::PROMISE_PROTOTYPE_MAP_INDEX);
-  Node* const proto_map = LoadMap(LoadMapPrototype(map));
-  Node* const proto_has_initialmap =
-      WordEqual(proto_map, initial_proto_initial_map);
-
-  Branch(proto_has_initialmap, if_isunmodified, if_ismodified);
+  Node* const proto_protector_cell =
+      LoadContextElement(native_context,
+                         Context::PROMISE_PROTOTYPE_PROTECTOR_INDEX);
+  Node* cell_value = LoadObjectField(proto_protector_cell, Cell::kValueOffset);
+  Branch(WordEqual(cell_value, SmiConstant(Map::kProtectorValid)),
+         if_isunmodified, if_ismodified);
 }
 
 Node* PromiseBuiltinsAssembler::AllocatePromiseResolveThenableJobInfo(
