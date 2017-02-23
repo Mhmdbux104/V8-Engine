@@ -17,6 +17,10 @@ class PreParsedScopeData {
   PreParsedScopeData() {}
   ~PreParsedScopeData() {}
 
+  // Whether the scope has variables whose context allocation or
+  // maybeassignedness we need to decide based on preparsed scope data.
+  static bool ScopeNeedsData(Scope* scope);
+
   class ScopeScope {
    public:
     ScopeScope(PreParsedScopeData* data, ScopeType scope_type,
@@ -32,6 +36,7 @@ class PreParsedScopeData {
 
     int inner_scope_count_;
     int variable_count_;
+    bool got_data_ = false;
     DISALLOW_COPY_AND_ASSIGN(ScopeScope);
   };
 
