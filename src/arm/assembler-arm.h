@@ -1808,6 +1808,7 @@ class Assembler : public AssemblerBase {
   friend class EnsureSpace;
 };
 
+static const int kNoCodeAgeSequenceLength = 3 * Assembler::kInstrSize;
 
 class EnsureSpace BASE_EMBEDDED {
  public:
