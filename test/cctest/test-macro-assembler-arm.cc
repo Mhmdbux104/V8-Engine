@@ -31,10 +31,10 @@
 #include "test/cctest/cctest.h"
 
 #include "src/macro-assembler.h"
-
 #include "src/arm/macro-assembler-arm.h"
-#include "src/arm/simulator-arm.h"
 
+#include "src/arm/simulator-arm.h"
+#include "src/objects-inl.h"
 
 using namespace v8::internal;
 
