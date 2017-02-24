@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "82d23ed9_d4939d5e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T10:18:43Z",
+      "side": 1,
+      "message": "Have you looked into templatizing MarkLiveObjects? Would that make sense?",
+      "range": {
+        "startLine": 2323,
+        "startChar": 27,
+        "endLine": 2323,
+        "endChar": 59
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c5e8d9d_9efdca46",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T10:18:43Z",
+      "side": 1,
+      "message": "Allocating and initializing the bitmap may be a latency problem. Have you measured the performance?\nWe could only release the external bitmaps if we are under memory pressure.\nAnd clear the bitmaps somehow lazily or concurrently if this is a problem. We should measure.",
+      "range": {
+        "startLine": 2333,
+        "startChar": 31,
+        "endLine": 2333,
+        "endChar": 32
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d231d342_a461238a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T10:18:43Z",
+      "side": 1,
+      "message": "I think right now you are allocating over an already allocated bitmap which would be a memory leak.",
+      "range": {
+        "startLine": 2333,
+        "startChar": 32,
+        "endLine": 2333,
+        "endChar": 0
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6478ef4b_50cbb1d2",
         "filename": "src/heap/spaces-inl.h",
         "patchSetId": 9
@@ -13,6 +82,93 @@
       "writtenOn": "2017-02-22T09:52:49Z",
       "side": 1,
       "message": "I am not convinced that the trace_live_bytes flag is actually useful. As far as I remember I also had to add manual instrumentation as this was just too much information.",
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72c8ad0a_3815fc19",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T10:18:43Z",
+      "side": 1,
+      "message": "It was useful in the past to figure out when the counter is off.",
+      "parentUuid": "6478ef4b_50cbb1d2",
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089cfaed_03b82384",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T10:18:43Z",
+      "side": 1,
+      "message": "Add a DCHECK that checks that there is no external_bitmap_ allocated currently.",
+      "range": {
+        "startLine": 1185,
+        "startChar": 2,
+        "endLine": 1185,
+        "endChar": 3
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bc992b_c4bef9e8",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T10:18:43Z",
+      "side": 1,
+      "message": "Please leave a comment that introduces the meaning of the modes.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 4
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "744362bf_1a71f42e",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T10:18:43Z",
+      "side": 1,
+      "message": "make comments aligned",
+      "range": {
+        "startLine": 351,
+        "startChar": 26,
+        "endLine": 351,
+        "endChar": 49
+      },
       "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
