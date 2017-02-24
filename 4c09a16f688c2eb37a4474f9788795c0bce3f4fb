@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fbe0fb7_8c50d383",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-24T12:09:22Z",
+      "side": 1,
+      "message": "I tried that in the beginning. However, except for marking roots there are no similarities, and even then the root set is different. \n\nThe \"policy\" I am using is that it is a template parameter if \"most\" of the tasks are the same, and a new function with suffix InYoungGeneration otherwise.",
+      "parentUuid": "82d23ed9_d4939d5e",
+      "range": {
+        "startLine": 2323,
+        "startChar": 27,
+        "endLine": 2323,
+        "endChar": 59
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c5e8d9d_9efdca46",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 9
@@ -59,6 +83,54 @@
       "writtenOn": "2017-02-24T10:18:43Z",
       "side": 1,
       "message": "I think right now you are allocating over an already allocated bitmap which would be a memory leak.",
+      "range": {
+        "startLine": 2333,
+        "startChar": 32,
+        "endLine": 2333,
+        "endChar": 0
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8baef2aa_60d18f13",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-24T12:09:22Z",
+      "side": 1,
+      "message": "This is definitely on the radar as it might be a latency problem. \n\nI haven\u0027t observed this as problem so far though, that\u0027s why I\u0027d like to do this optimization separately.",
+      "parentUuid": "7c5e8d9d_9efdca46",
+      "range": {
+        "startLine": 2333,
+        "startChar": 31,
+        "endLine": 2333,
+        "endChar": 32
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3380e85_72e2c0ec",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-24T12:09:22Z",
+      "side": 1,
+      "message": "The code that releases the bitmap is not yet there. In my local experiments the verifier released the bitmap. In a complete minor MC this would happen after evacuation. I\u0027d like to keep this as is for now.",
+      "parentUuid": "d231d342_a461238a",
       "range": {
         "startLine": 2333,
         "startChar": 32,
@@ -106,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "96b37ef8_18a2f9af",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-24T12:09:22Z",
+      "side": 1,
+      "message": "I tried to use it for exactly that purpose. However, it was simply too much data to be useful. But lets keep it if it serves some value.",
+      "parentUuid": "72c8ad0a_3815fc19",
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089cfaed_03b82384",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 9
@@ -126,6 +216,30 @@
       "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0f350c_ac4e735c",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-24T12:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089cfaed_03b82384",
+      "range": {
+        "startLine": 1185,
+        "startChar": 2,
+        "endLine": 1185,
+        "endChar": 3
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -152,6 +266,30 @@
     },
     {
       "key": {
+        "uuid": "d0af686e_85cb0399",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-24T12:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87bc992b_c4bef9e8",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 4
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "744362bf_1a71f42e",
         "filename": "src/heap/spaces.h",
         "patchSetId": 9
@@ -163,6 +301,30 @@
       "writtenOn": "2017-02-24T10:18:43Z",
       "side": 1,
       "message": "make comments aligned",
+      "range": {
+        "startLine": 351,
+        "startChar": 26,
+        "endLine": 351,
+        "endChar": 49
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "392a8969_33e484f4",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-24T12:09:22Z",
+      "side": 1,
+      "message": "The linter really doesn\u0027t like this one, so I formatted it manually.",
+      "parentUuid": "744362bf_1a71f42e",
       "range": {
         "startLine": 351,
         "startChar": 26,
