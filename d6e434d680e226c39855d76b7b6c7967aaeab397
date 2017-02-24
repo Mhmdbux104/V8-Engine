@@ -22,6 +22,30 @@
       "revId": "d6e434d680e226c39855d76b7b6c7967aaeab397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ec308a_fe5705b9",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-02-24T17:34:19Z",
+      "side": 1,
+      "message": "Done. (removed enum + renaming)",
+      "parentUuid": "750d989f_929e69cf",
+      "range": {
+        "startLine": 229,
+        "startChar": 25,
+        "endLine": 229,
+        "endChar": 33
+      },
+      "revId": "d6e434d680e226c39855d76b7b6c7967aaeab397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
