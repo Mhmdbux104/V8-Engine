@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0ae3315_2c418055",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-24T10:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d6cfc0_ee43124f",
+      "range": {
+        "startLine": 16,
+        "startChar": 27,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "25a7a2dc45d85f963e550d36cc9802549ef14340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c71cc96_675fe465",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "25a7a2dc45d85f963e550d36cc9802549ef14340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec68217_deea2b6a",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-24T10:45:09Z",
+      "side": 1,
+      "message": "You\u0027re right, this DCHECK was indeed not what I wanted to check (even though it\u0027s coincidentally true).",
+      "parentUuid": "7c71cc96_675fe465",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 13
+      },
+      "revId": "25a7a2dc45d85f963e550d36cc9802549ef14340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ad49b221_6a1f5cd4",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-24T10:45:09Z",
+      "side": 1,
+      "message": "-\u003e HasVariablesWhichNeedAllocationData, as discussed",
+      "parentUuid": "66c1ca11_9860136c",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "25a7a2dc45d85f963e550d36cc9802549ef14340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f9a6f8b_c8736394",
         "filename": "src/parsing/preparsed-scope-data.h",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a78a371e_cf4c158b",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-24T10:45:09Z",
+      "side": 1,
+      "message": "Because it\u0027s so old-fashioned. Made this consistent by moving the initialization for other members here too :)",
+      "parentUuid": "6f9a6f8b_c8736394",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "25a7a2dc45d85f963e550d36cc9802549ef14340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8aa52a2_c0dd9741",
         "filename": "test/cctest/scope-test-helper.h",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2017-02-24T10:10:05Z",
       "side": 1,
       "message": "Just curious: Why CHECK (and not DCHECK)?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "25a7a2dc45d85f963e550d36cc9802549ef14340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425c979f_9bb42b49",
+        "filename": "test/cctest/scope-test-helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-24T10:45:09Z",
+      "side": 1,
+      "message": "So that the test also tests something relevant in release mode (see below, it\u0027s all CHECKs in here).",
+      "parentUuid": "b8aa52a2_c0dd9741",
       "range": {
         "startLine": 22,
         "startChar": 4,
