@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "750d989f_929e69cf",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-02-24T15:50:09Z",
+      "side": 1,
+      "message": "Having two enums MarkingMode and MarkCompactMode is a bit confusing  and adds the burden of ensuring that we always use correct pairs (FULL and INTERNAL), (YOUNG_GENERATION and EXTERNAL).\n\nCan we instead use one enum \"enum class MarkingMode { FULL, YOUNG_GENERATION };\"\nand replace MarkCompactMode with this MarkingMode in mark-compactor?\n\nBesides, the word \"external\" is overloaded. We already have notion of external memory.  \"young_generation_live_byte_count_\" seems more descriptive than \"external_live_byte_count_\".",
+      "range": {
+        "startLine": 229,
+        "startChar": 25,
+        "endLine": 229,
+        "endChar": 33
+      },
+      "revId": "d6e434d680e226c39855d76b7b6c7967aaeab397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
