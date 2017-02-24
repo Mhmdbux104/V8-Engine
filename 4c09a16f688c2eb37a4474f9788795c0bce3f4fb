@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0c00e7c9_e4b80921",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T16:10:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3fbe0fb7_8c50d383",
+      "range": {
+        "startLine": 2323,
+        "startChar": 27,
+        "endLine": 2323,
+        "endChar": 59
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c5e8d9d_9efdca46",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 9
@@ -143,6 +167,54 @@
     },
     {
       "key": {
+        "uuid": "666164ed_01831f2b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T16:10:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8baef2aa_60d18f13",
+      "range": {
+        "startLine": 2333,
+        "startChar": 31,
+        "endLine": 2333,
+        "endChar": 32
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae0ffffa_3c0397f8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T16:10:34Z",
+      "side": 1,
+      "message": "Can you still do that in this CL. We should never leak memory.",
+      "parentUuid": "d3380e85_72e2c0ec",
+      "range": {
+        "startLine": 2333,
+        "startChar": 32,
+        "endLine": 2333,
+        "endChar": 0
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6478ef4b_50cbb1d2",
         "filename": "src/heap/spaces-inl.h",
         "patchSetId": 9
@@ -190,6 +262,24 @@
       "side": 1,
       "message": "I tried to use it for exactly that purpose. However, it was simply too much data to be useful. But lets keep it if it serves some value.",
       "parentUuid": "72c8ad0a_3815fc19",
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47b03fdd_d5d93d39",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T16:10:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96b37ef8_18a2f9af",
       "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -334,6 +424,30 @@
       "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f264b7_052beb85",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-02-24T16:10:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "392a8969_33e484f4",
+      "range": {
+        "startLine": 351,
+        "startChar": 26,
+        "endLine": 351,
+        "endChar": 49
+      },
+      "revId": "4c09a16f688c2eb37a4474f9788795c0bce3f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
