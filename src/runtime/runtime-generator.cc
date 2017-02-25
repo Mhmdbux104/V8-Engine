@@ -77,6 +77,14 @@ RUNTIME_FUNCTION(Runtime_GeneratorGetInputOrDebugPos) {
   return generator->input_or_debug_pos();
 }
 
+RUNTIME_FUNCTION(Runtime_AsyncGeneratorGetAwaitInput) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSAsyncGeneratorObject, generator, 0);
+
+  return generator->await_input();
+}
+
 RUNTIME_FUNCTION(Runtime_GeneratorGetResumeMode) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());

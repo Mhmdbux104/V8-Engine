@@ -337,6 +337,20 @@ Node* IntrinsicsHelper::CreateAsyncFromSyncIterator(Node* args_reg,
   return return_value.value();
 }
 
+Node* IntrinsicsHelper::AsyncGeneratorGetAwaitInput(Node* args_reg,
+                                                    Node* arg_count,
+                                                    Node* context) {
+  Node* generator = __ LoadRegister(args_reg);
+  CSA_SLOW_ASSERT(
+      assembler_,
+      __ HasInstanceType(generator, JS_ASYNC_GENERATOR_OBJECT_TYPE));
+
+  Node* const value =
+      __ LoadObjectField(generator, JSAsyncGeneratorObject::kAwaitInputOffset);
+
+  return value;
+}
+
 void IntrinsicsHelper::AbortIfArgCountMismatch(int expected, Node* actual) {
   InterpreterAssembler::Label match(assembler_);
   Node* comparison = __ Word32Equal(actual, __ Int32Constant(expected));

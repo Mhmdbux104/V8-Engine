@@ -13,7 +13,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 131
+bytecode array length: 132
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -23,7 +23,7 @@ bytecodes: [
                 B(Star), R(1),
                 B(LdaZero),
                 B(TestEqualStrict), R(1), U8(0),
-                B(JumpIfTrue), U8(63),
+                B(JumpIfTrue), U8(64),
                 B(LdaSmi), I8(78),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
@@ -47,7 +47,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(4),
                 B(LdaZero),
-                B(SuspendGenerator), R(4),
+                B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   13 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -85,7 +85,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 131
+bytecode array length: 132
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -95,7 +95,7 @@ bytecodes: [
                 B(Star), R(1),
                 B(LdaZero),
                 B(TestEqualStrict), R(1), U8(0),
-                B(JumpIfTrue), U8(63),
+                B(JumpIfTrue), U8(64),
                 B(LdaSmi), I8(78),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
@@ -119,7 +119,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(4),
                 B(LdaZero),
-                B(SuspendGenerator), R(4),
+                B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   24 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -159,7 +159,7 @@ snippet: "
 "
 frame size: 10
 parameter count: 2
-bytecode array length: 201
+bytecode array length: 202
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -169,7 +169,7 @@ bytecodes: [
                 B(Star), R(2),
                 B(LdaZero),
                 B(TestEqualStrict), R(2), U8(0),
-                B(JumpIfTrue), U8(63),
+                B(JumpIfTrue), U8(64),
                 B(LdaSmi), I8(78),
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kAbort), R(4), U8(1),
@@ -193,7 +193,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(5),
                 B(LdaZero),
-                B(SuspendGenerator), R(5),
+                B(SuspendGenerator), R(5), U8(0),
                 B(Ldar), R(4),
   /*   64 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -265,7 +265,7 @@ snippet: "
 "
 frame size: 10
 parameter count: 2
-bytecode array length: 166
+bytecode array length: 167
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -275,7 +275,7 @@ bytecodes: [
                 B(Star), R(2),
                 B(LdaZero),
                 B(TestEqualStrict), R(2), U8(0),
-                B(JumpIfTrue), U8(63),
+                B(JumpIfTrue), U8(64),
                 B(LdaSmi), I8(78),
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kAbort), R(4), U8(1),
@@ -299,7 +299,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(5),
                 B(LdaZero),
-                B(SuspendGenerator), R(5),
+                B(SuspendGenerator), R(5), U8(0),
                 B(Ldar), R(4),
   /*   49 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -356,7 +356,7 @@ snippet: "
 "
 frame size: 10
 parameter count: 2
-bytecode array length: 170
+bytecode array length: 171
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -366,7 +366,7 @@ bytecodes: [
                 B(Star), R(2),
                 B(LdaZero),
                 B(TestEqualStrict), R(2), U8(0),
-                B(JumpIfTrue), U8(67),
+                B(JumpIfTrue), U8(68),
                 B(LdaSmi), I8(78),
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kAbort), R(4), U8(1),
@@ -392,7 +392,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(5),
                 B(LdaZero),
-                B(SuspendGenerator), R(5),
+                B(SuspendGenerator), R(5), U8(0),
                 B(Ldar), R(4),
   /*   49 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -449,7 +449,7 @@ snippet: "
 "
 frame size: 10
 parameter count: 2
-bytecode array length: 174
+bytecode array length: 175
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -459,7 +459,7 @@ bytecodes: [
                 B(Star), R(2),
                 B(LdaZero),
                 B(TestEqualStrict), R(2), U8(0),
-                B(JumpIfTrue), U8(67),
+                B(JumpIfTrue), U8(68),
                 B(LdaSmi), I8(78),
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kAbort), R(4), U8(1),
@@ -485,7 +485,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(5),
                 B(LdaZero),
-                B(SuspendGenerator), R(5),
+                B(SuspendGenerator), R(5), U8(0),
                 B(Ldar), R(4),
   /*   51 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -540,7 +540,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 142
+bytecode array length: 143
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -550,7 +550,7 @@ bytecodes: [
                 B(Star), R(1),
                 B(LdaZero),
                 B(TestEqualStrict), R(1), U8(0),
-                B(JumpIfTrue), U8(67),
+                B(JumpIfTrue), U8(68),
                 B(LdaSmi), I8(78),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
@@ -576,7 +576,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(4),
                 B(LdaZero),
-                B(SuspendGenerator), R(4),
+                B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   32 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -617,7 +617,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 179
+bytecode array length: 180
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -627,7 +627,7 @@ bytecodes: [
                 B(Star), R(1),
                 B(LdaZero),
                 B(TestEqualStrict), R(1), U8(0),
-                B(JumpIfTrue), U8(67),
+                B(JumpIfTrue), U8(68),
                 B(LdaSmi), I8(78),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
@@ -653,7 +653,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(4),
                 B(LdaZero),
-                B(SuspendGenerator), R(4),
+                B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   26 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -708,7 +708,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 131
+bytecode array length: 132
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -718,7 +718,7 @@ bytecodes: [
                 B(Star), R(1),
                 B(LdaZero),
                 B(TestEqualStrict), R(1), U8(0),
-                B(JumpIfTrue), U8(63),
+                B(JumpIfTrue), U8(64),
                 B(LdaSmi), I8(78),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
@@ -742,7 +742,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(4),
                 B(LdaZero),
-                B(SuspendGenerator), R(4),
+                B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   30 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -780,7 +780,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 131
+bytecode array length: 132
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -790,7 +790,7 @@ bytecodes: [
                 B(Star), R(1),
                 B(LdaZero),
                 B(TestEqualStrict), R(1), U8(0),
-                B(JumpIfTrue), U8(63),
+                B(JumpIfTrue), U8(64),
                 B(LdaSmi), I8(78),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
@@ -814,7 +814,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(4),
                 B(LdaZero),
-                B(SuspendGenerator), R(4),
+                B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   19 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -853,7 +853,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 170
+bytecode array length: 171
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(28),
@@ -863,7 +863,7 @@ bytecodes: [
                 B(Star), R(1),
                 B(LdaZero),
                 B(TestEqualStrict), R(1), U8(0),
-                B(JumpIfTrue), U8(73),
+                B(JumpIfTrue), U8(74),
                 B(LdaSmi), I8(78),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
@@ -891,7 +891,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(4),
                 B(LdaZero),
-                B(SuspendGenerator), R(4),
+                B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   45 S> */ B(Return),
                 B(LdaSmi), I8(-2),
