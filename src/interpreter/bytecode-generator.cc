@@ -107,6 +107,9 @@ class BytecodeGenerator::ControlScope BASE_EMBEDDED {
   void Continue(Statement* stmt) { PerformCommand(CMD_CONTINUE, stmt); }
   void ReturnAccumulator() { PerformCommand(CMD_RETURN, nullptr); }
   void AsyncReturnAccumulator() { PerformCommand(CMD_ASYNC_RETURN, nullptr); }
+  void AsyncGeneratorReturnAccumulator() {
+    PerformCommand(CMD_ASYNC_GENERATOR_RETURN, nullptr);
+  }
   void ReThrowAccumulator() { PerformCommand(CMD_RETHROW, nullptr); }
 
   class DeferredCommands;
@@ -117,6 +120,7 @@ class BytecodeGenerator::ControlScope BASE_EMBEDDED {
     CMD_CONTINUE,
     CMD_RETURN,
     CMD_ASYNC_RETURN,
+    CMD_ASYNC_GENERATOR_RETURN,
     CMD_RETHROW
   };
   void PerformCommand(Command command, Statement* statement);
@@ -231,6 +235,9 @@ class BytecodeGenerator::ControlScopeForTopLevel final
       case CMD_ASYNC_RETURN:
         generator()->BuildAsyncReturn();
         return true;
+      case CMD_ASYNC_GENERATOR_RETURN:
+        generator()->BuildAsyncGeneratorReturn();
+        return true;
       case CMD_RETHROW:
         generator()->BuildReThrow();
         return true;
@@ -260,6 +267,7 @@ class BytecodeGenerator::ControlScopeForBreakable final
       case CMD_CONTINUE:
       case CMD_RETURN:
       case CMD_ASYNC_RETURN:
+      case CMD_ASYNC_GENERATOR_RETURN:
       case CMD_RETHROW:
         break;
     }
@@ -298,6 +306,7 @@ class BytecodeGenerator::ControlScopeForIteration final
         return true;
       case CMD_RETURN:
       case CMD_ASYNC_RETURN:
+      case CMD_ASYNC_GENERATOR_RETURN:
       case CMD_RETHROW:
         break;
     }
@@ -324,6 +333,7 @@ class BytecodeGenerator::ControlScopeForTryCatch final
       case CMD_CONTINUE:
       case CMD_RETURN:
       case CMD_ASYNC_RETURN:
+      case CMD_ASYNC_GENERATOR_RETURN:
         break;
       case CMD_RETHROW:
         generator()->BuildReThrow();
@@ -351,6 +361,7 @@ class BytecodeGenerator::ControlScopeForTryFinally final
       case CMD_CONTINUE:
       case CMD_RETURN:
       case CMD_ASYNC_RETURN:
+      case CMD_ASYNC_GENERATOR_RETURN:
       case CMD_RETHROW:
         commands_->RecordCommand(command, statement);
         try_finally_builder_->LeaveTry();
@@ -1097,7 +1108,11 @@ void BytecodeGenerator::VisitReturnStatement(ReturnStatement* stmt) {
   VisitForAccumulatorValue(stmt->expression());
 
   if (stmt->is_async_return()) {
-    execution_control()->AsyncReturnAccumulator();
+    if (IsAsyncGeneratorFunction(info()->literal()->kind())) {
+      execution_control()->AsyncGeneratorReturnAccumulator();
+    } else {
+      execution_control()->AsyncReturnAccumulator();
+    }
   } else {
     execution_control()->ReturnAccumulator();
   }
@@ -2052,6 +2067,24 @@ void BytecodeGenerator::BuildAsyncReturn() {
   BuildReturn();
 }
 
+void BytecodeGenerator::BuildAsyncGeneratorReturn() {
+  DCHECK(IsAsyncGeneratorFunction(info()->literal()->kind()));
+  // AsyncGenerator: return -> ReturnStatement -> %_AsyncGeneratorReturn
+  RegisterAllocationScope register_scope(this);
+  RegisterList args = register_allocator()->NewRegisterList(2);
+  Register generator = args[0];
+  Register result = args[1];
+
+  builder()->StoreAccumulatorInRegister(result);
+  Variable* var_generator_object = closure_scope()->generator_object_var();
+  DCHECK_NOT_NULL(var_generator_object);
+  BuildVariableLoad(var_generator_object, FeedbackSlot::Invalid(),
+                    HoleCheckMode::kElided);
+  builder()->StoreAccumulatorInRegister(generator).CallRuntime(
+      Runtime::kInlineAsyncGeneratorReturn, args);
+  BuildReturn();
+}
+
 void BytecodeGenerator::BuildReThrow() { builder()->ReThrow(); }
 
 void BytecodeGenerator::BuildAbort(BailoutReason bailout_reason) {
@@ -2344,12 +2377,42 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
 
   Register generator = VisitForRegisterValue(expr->generator_object());
 
-  // Save context, registers, and state. Then return.
-  builder()
-      ->LoadLiteral(Smi::FromInt(expr->yield_id()))
-      .SuspendGenerator(generator)
-      .LoadAccumulatorWithRegister(value)
-      .Return();  // Hard return (ignore any finally blocks).
+  const bool kIsAsyncGenerator =
+      IsAsyncGeneratorFunction(info()->literal()->kind());
+  Yield::YieldType yield_type = expr->yield_type();
+
+  if (kIsAsyncGenerator && expr->yield_id() > 0 &&
+      yield_type != Yield::kAwait) {
+    RegisterList args = register_allocator()->NewRegisterList(2);
+
+    int context_index = Context::ASYNC_GENERATOR_YIELD;
+    if (expr->yield_type() == Yield::kDelegate) {
+      // Avoid wrapping in iterator result for yield* yields
+      context_index = Context::ASYNC_GENERATOR_RAW_YIELD;
+    }
+
+    builder()
+        ->LoadLiteral(Smi::FromInt(expr->yield_id()))
+        .SuspendGenerator(generator, expr->yield_type())
+        .MoveRegister(generator, args[0])
+        .MoveRegister(value, args[1])
+        .CallJSRuntime(context_index, args)
+        .Return();  // Hard return (ignore any finally blocks).
+  } else {
+    // Save context, registers, and state. Then return.
+    Yield::YieldType type_for_opcode = yield_type;
+    if (yield_type == Yield::kAwait && !kIsAsyncGenerator) {
+      // Use SuspendGenerator() rather than AwaitGenerator() for Await in
+      // non-generator async functions.
+      type_for_opcode = Yield::kNormal;
+    }
+
+    builder()
+        ->LoadLiteral(Smi::FromInt(expr->yield_id()))
+        .SuspendGenerator(generator, type_for_opcode)
+        .LoadAccumulatorWithRegister(value)
+        .Return();  // Hard return (ignore any finally blocks).
+  }
 
   builder()->Bind(&(generator_resume_points_[expr->yield_id()]));
   // Upon resume, we continue here.
@@ -2364,9 +2427,17 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
         .StoreAccumulatorInRegister(generator_state_);
 
     Register input = register_allocator()->NewRegister();
-    builder()
-        ->CallRuntime(Runtime::kInlineGeneratorGetInputOrDebugPos, generator)
-        .StoreAccumulatorInRegister(input);
+    if (!kIsAsyncGenerator || yield_type != Yield::kAwait) {
+      builder()
+          ->CallRuntime(Runtime::kInlineGeneratorGetInputOrDebugPos, generator)
+          .StoreAccumulatorInRegister(input);
+    } else {
+      // When resuming an Async Generator from an Await expression, the sent
+      // value is in the [[await_input]] slot.
+      builder()
+          ->CallRuntime(Runtime::kInlineAsyncGeneratorGetAwaitInput, generator)
+          .StoreAccumulatorInRegister(input);
+    }
 
     Register resume_mode = register_allocator()->NewRegister();
     builder()
@@ -2390,13 +2461,19 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
 
     builder()->Bind(&resume_with_return);
     {
-      RegisterList args = register_allocator()->NewRegisterList(2);
-      builder()
-          ->MoveRegister(input, args[0])
-          .LoadTrue()
-          .StoreAccumulatorInRegister(args[1])
-          .CallRuntime(Runtime::kInlineCreateIterResultObject, args);
-      execution_control()->ReturnAccumulator();
+      if (kIsAsyncGenerator) {
+        // Async generator methods will produce the iter result
+        builder()->LoadAccumulatorWithRegister(input);
+        execution_control()->AsyncGeneratorReturnAccumulator();
+      } else {
+        RegisterList args = register_allocator()->NewRegisterList(2);
+        builder()
+            ->MoveRegister(input, args[0])
+            .LoadTrue()
+            .StoreAccumulatorInRegister(args[1])
+            .CallRuntime(Runtime::kInlineCreateIterResultObject, args);
+        execution_control()->ReturnAccumulator();
+      }
     }
 
     builder()->Bind(&resume_with_throw);
@@ -2702,6 +2779,10 @@ void BytecodeGenerator::VisitCallRuntime(CallRuntime* expr) {
     VisitArguments(expr->arguments(), &args);
     Runtime::FunctionId function_id = expr->function()->function_id;
     builder()->CallRuntime(function_id, args);
+
+    if (function_id == Runtime::kInlineAsyncGeneratorReturn) {
+      builder()->Return();
+    }
   }
 }
 

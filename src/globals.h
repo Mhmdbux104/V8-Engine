@@ -1107,7 +1107,11 @@ enum FunctionKind : uint16_t {
   kClassConstructor =
       kBaseConstructor | kDerivedConstructor | kDefaultConstructor,
   kAsyncArrowFunction = kArrowFunction | kAsyncFunction,
-  kAsyncConciseMethod = kAsyncFunction | kConciseMethod
+  kAsyncConciseMethod = kAsyncFunction | kConciseMethod,
+
+  // https://tc39.github.io/proposal-async-iteration/
+  kAsyncConciseGeneratorMethod = kAsyncFunction | kConciseGeneratorMethod,
+  kAsyncGeneratorFunction = kAsyncFunction | kGeneratorFunction
 };
 
 inline bool IsValidFunctionKind(FunctionKind kind) {
@@ -1126,7 +1130,9 @@ inline bool IsValidFunctionKind(FunctionKind kind) {
          kind == FunctionKind::kDerivedConstructor ||
          kind == FunctionKind::kAsyncFunction ||
          kind == FunctionKind::kAsyncArrowFunction ||
-         kind == FunctionKind::kAsyncConciseMethod;
+         kind == FunctionKind::kAsyncConciseMethod ||
+         kind == FunctionKind::kAsyncConciseGeneratorMethod ||
+         kind == FunctionKind::kAsyncGeneratorFunction;
 }
 
 
@@ -1149,6 +1155,12 @@ inline bool IsModule(FunctionKind kind) {
 inline bool IsAsyncFunction(FunctionKind kind) {
   DCHECK(IsValidFunctionKind(kind));
   return kind & FunctionKind::kAsyncFunction;
+}
+
+inline bool IsAsyncGeneratorFunction(FunctionKind kind) {
+  DCHECK(IsValidFunctionKind(kind));
+  const FunctionKind kMask = FunctionKind::kAsyncGeneratorFunction;
+  return (kind & kMask) == kMask;
 }
 
 inline bool IsResumableFunction(FunctionKind kind) {
@@ -1347,6 +1359,54 @@ enum ExternalArrayType {
 // Used by js-builtin-reducer to identify whether ReduceArrayIterator() is
 // reducing a JSArray method, or a JSTypedArray method.
 enum class ArrayIteratorKind { kArray, kTypedArray };
+
+// Static information used by SuspendGenerator bytecode & GeneratorStore, in
+// order to determine where to store bytecode offset in generator.
+enum class SuspendGeneratorType : uint8_t {
+  kGenerator = 0b00,
+  kAsyncGenerator = 0b01,
+  kGeneratorTypeMask = 0b01,
+
+  kYield = 0b00,
+  kAwait = 0b10,
+  kSuspendTypeMask = 0b10,
+
+  kGeneratorYield = kGenerator | kYield,
+  kGeneratorAwait = kGenerator | kAwait,
+  kAsyncGeneratorYield = kAsyncGenerator | kYield,
+  kAsyncGeneratorAwait = kAsyncGenerator | kAwait
+};
+
+inline constexpr SuspendGeneratorType operator&(SuspendGeneratorType lhs,
+                                                SuspendGeneratorType rhs) {
+  return static_cast<SuspendGeneratorType>(static_cast<uint8_t>(lhs) &
+                                           static_cast<uint8_t>(rhs));
+}
+
+inline constexpr SuspendGeneratorType operator|(SuspendGeneratorType lhs,
+                                                SuspendGeneratorType rhs) {
+  return static_cast<SuspendGeneratorType>(static_cast<uint8_t>(lhs) |
+                                           static_cast<uint8_t>(rhs));
+}
+
+inline SuspendGeneratorType& operator|=(SuspendGeneratorType& lhs,
+                                        SuspendGeneratorType rhs) {
+  lhs = lhs | rhs;
+  return lhs;
+}
+
+inline const char* SuspendTypeFor(SuspendGeneratorType type) {
+  switch ((type & SuspendGeneratorType::kSuspendTypeMask)) {
+    case SuspendGeneratorType::kYield:
+      return "yield";
+    case SuspendGeneratorType::kAwait:
+      return "await";
+    default:
+      break;
+  }
+  UNREACHABLE();
+  return "";
+}
 
 namespace i = v8::internal;
 
