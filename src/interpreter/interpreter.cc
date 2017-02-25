@@ -3327,6 +3327,7 @@ void Interpreter::DoNop(InterpreterAssembler* assembler) { __ Dispatch(); }
 // offset (for debugging purposes) into the generator.
 void Interpreter::DoSuspendGenerator(InterpreterAssembler* assembler) {
   Node* generator_reg = __ BytecodeOperandReg(0);
+  Node* flags = __ BytecodeOperandFlag(1);
   Node* generator = __ LoadRegister(generator_reg);
 
   Label if_stepping(assembler, Label::kDeferred), ok(assembler);
@@ -3348,9 +3349,32 @@ void Interpreter::DoSuspendGenerator(InterpreterAssembler* assembler) {
   __ StoreObjectField(generator, JSGeneratorObject::kContextOffset, context);
   __ StoreObjectField(generator, JSGeneratorObject::kContinuationOffset, state);
 
-  Node* offset = __ SmiTag(__ BytecodeOffset());
-  __ StoreObjectField(generator, JSGeneratorObject::kInputOrDebugPosOffset,
-                      offset);
+  Label if_async_generator_await(assembler), if_ordinary_yield(assembler),
+      merge(assembler);
+
+  __ Branch(__ WordEqual(flags,
+                         __ Int32Constant(static_cast<int>(
+                             SuspendGeneratorType::kAsyncGeneratorAwait))),
+            &if_async_generator_await, &if_ordinary_yield);
+
+  __ Bind(&if_async_generator_await);
+  {
+    CSA_ASSERT(assembler,
+               __ HasInstanceType(generator, JS_ASYNC_GENERATOR_OBJECT_TYPE));
+    Node* offset = __ SmiTag(__ BytecodeOffset());
+    __ StoreObjectField(generator, JSAsyncGeneratorObject::kAwaitInputOffset,
+                        offset);
+    __ Goto(&merge);
+  }
+
+  __ Bind(&if_ordinary_yield);
+  {
+    Node* offset = __ SmiTag(__ BytecodeOffset());
+    __ StoreObjectField(generator, JSGeneratorObject::kInputOrDebugPosOffset,
+                        offset);
+    __ Goto(&merge);
+  }
+  __ Bind(&merge);
 
   __ Dispatch();
 
