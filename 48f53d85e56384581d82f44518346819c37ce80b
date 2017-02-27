@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c050b53_33399fe9",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-02-27T23:12:01Z",
+      "side": 1,
+      "message": "This RegExp change LGTM and works locally for me against the output; not sure what\u0027s going on.",
+      "revId": "48f53d85e56384581d82f44518346819c37ce80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
