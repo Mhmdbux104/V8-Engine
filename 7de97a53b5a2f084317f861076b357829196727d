@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b20a997_cd7f2058",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-27T03:21:41Z",
+      "side": 1,
+      "message": "I find it hard to read all of these changes without squinting, I expect you\u0027ll find this hard to read as well in a few weeks.\n\nMaybe some comments are in order?",
+      "revId": "7de97a53b5a2f084317f861076b357829196727d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10adf8b8_81cb225f",
+        "filename": "test/mjsunit/regress/regress-696251.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-27T03:21:41Z",
+      "side": 1,
+      "message": "Something interesting I\u0027m finding on my local machine is that this crash won\u0027t happen if the array contains 30 elements or less (doesn\u0027t matter if it\u0027s Uint8 elements or Float64 elements).\n\nPossibly caused by https://github.com/llvm-mirror/libcxx/blob/master/include/algorithm#L3893-L3894, or a variant of it?\n\n---\n\nHopefully 1000 elements is a safe-bet to cause problems on all existing implementations.",
+      "revId": "7de97a53b5a2f084317f861076b357829196727d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
