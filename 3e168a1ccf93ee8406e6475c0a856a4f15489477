@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ace3137_37ca467d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-27T08:25:45Z",
+      "side": 0,
+      "message": "I don\u0027t get why this can be removed now... was the comment inaccurate?",
+      "range": {
+        "startLine": 875,
+        "startChar": 8,
+        "endLine": 875,
+        "endChar": 13
+      },
+      "revId": "3e168a1ccf93ee8406e6475c0a856a4f15489477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "658437d9_903c6cc1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-27T08:25:45Z",
+      "side": 1,
+      "message": "Why not:\n\nouter_scope_-\u003escope_calls_eval_ \u003d outer_scope_calls_eval;\n\n(The intention here is to restore exactly what we saved before, right?)",
+      "range": {
+        "startLine": 886,
+        "startChar": 7,
+        "endLine": 886,
+        "endChar": 30
+      },
+      "revId": "a178e69909d24dd9ec636901b092e3338799b444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759e3121_8f964628",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-02-27T08:25:45Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "range": {
+        "startLine": 870,
+        "startChar": 9,
+        "endLine": 870,
+        "endChar": 14
+      },
+      "revId": "a178e69909d24dd9ec636901b092e3338799b444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
