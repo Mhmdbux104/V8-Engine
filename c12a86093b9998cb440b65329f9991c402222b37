@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "635bc3b0_0d4eb2b4",
+        "filename": "src/contexts.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-27T17:13:26Z",
+      "side": 1,
+      "message": "Would it be alright to add an AST node like `CallRuntime(Builtins::kXXX)` kind of thing? Then we could avoid installing all of these internal-only things on the native context, which might be nice.",
+      "revId": "c12a86093b9998cb440b65329f9991c402222b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
