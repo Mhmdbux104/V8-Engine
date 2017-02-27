@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "187e98e6_3b8242d1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-27T16:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f3e5e5_61aa9b90",
+      "range": {
+        "startLine": 2072,
+        "startChar": 2,
+        "endLine": 2072,
+        "endChar": 19
+      },
+      "revId": "e00e7715995b2b2e1356c580149a67499506e560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec07d32f_97aa3f60",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b9a1f977_079a5ac7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-27T16:18:34Z",
+      "side": 1,
+      "message": "OK, separate yield-type it is.",
+      "parentUuid": "ec07d32f_97aa3f60",
+      "range": {
+        "startLine": 2404,
+        "startChar": 4,
+        "endLine": 2404,
+        "endChar": 60
+      },
+      "revId": "e00e7715995b2b2e1356c580149a67499506e560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4b44d9e_469560a6",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2017-02-27T11:30:09Z",
       "side": 1,
       "message": "Please don\u0027t add this special casing for a particular runtime call here. Shouldn\u0027t the Parser insert a return node after this runtime call instead?",
+      "range": {
+        "startLine": 2783,
+        "startChar": 4,
+        "endLine": 2785,
+        "endChar": 5
+      },
+      "revId": "e00e7715995b2b2e1356c580149a67499506e560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e005dfa4_0a1a2b7a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2785,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-02-27T16:18:34Z",
+      "side": 1,
+      "message": "Oop, this was supposed to be removed when the CMD_ASYNC_GENERATOR_RETURN thing was added. Gone now.",
+      "parentUuid": "a4b44d9e_469560a6",
       "range": {
         "startLine": 2783,
         "startChar": 4,
