@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19f3e5e5_61aa9b90",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-27T11:30:09Z",
+      "side": 1,
+      "message": "Could you make this comment descriptive of what the bytecode is meant to do rather than using spec language please?",
+      "range": {
+        "startLine": 2072,
+        "startChar": 2,
+        "endLine": 2072,
+        "endChar": 19
+      },
+      "revId": "e00e7715995b2b2e1356c580149a67499506e560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec07d32f_97aa3f60",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-27T11:30:09Z",
+      "side": 1,
+      "message": "I\u0027m still a bit bothered by this code (following on from the discussion on Rietvelt). It seems like Yield::kAwait is actually Yield::kAwaitAsyncGenerator since it is turned back to kNormal unless we are in a async generator function. I realize that the decision needs to be made somewhere, but I think it should be made as early as possible (i.e., when choosing the yield_type enum when building the AST). Doesn\u0027t the parser know whether it\u0027s in a async generator function when it is parsing? Can\u0027t we use that knowledge to decide what type of yield_type to give the AST node then?",
+      "range": {
+        "startLine": 2404,
+        "startChar": 4,
+        "endLine": 2404,
+        "endChar": 60
+      },
+      "revId": "e00e7715995b2b2e1356c580149a67499506e560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b44d9e_469560a6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2785,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-02-27T11:30:09Z",
+      "side": 1,
+      "message": "Please don\u0027t add this special casing for a particular runtime call here. Shouldn\u0027t the Parser insert a return node after this runtime call instead?",
+      "range": {
+        "startLine": 2783,
+        "startChar": 4,
+        "endLine": 2785,
+        "endChar": 5
+      },
+      "revId": "e00e7715995b2b2e1356c580149a67499506e560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
