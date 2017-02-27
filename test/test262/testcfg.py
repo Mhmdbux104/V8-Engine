@@ -205,7 +205,7 @@ class Test262TestSuite(testsuite.TestSuite):
 
   def _ParseException(self, str):
     # somefile:somelinenumber: someerror[: sometext]
-    match = re.search('^[^: ]*:[0-9]+: ([^ ]+?)($|: )', str, re.MULTILINE)
+    match = re.search('^[^:]*:[0-9]+: ([^: ]+?)($|: )', str, re.MULTILINE)
     return match.group(1)
 
   def IsFailureOutput(self, testcase):
@@ -231,7 +231,13 @@ class Test262TestSuite(testsuite.TestSuite):
   def PrepareSources(self):
     # The archive is created only on swarming. Local checkouts have the
     # data folder.
-    if os.path.exists(ARCHIVE) and not os.path.exists(DATA):
+    if (os.path.exists(ARCHIVE) and
+        # Check for a JS file from the archive if we need to unpack. Some other
+        # files from the archive unfortunately exist due to a bug in the
+        # isolate_processor.
+        # TODO(machenbach): Migrate this to GN to avoid using the faulty
+        # isolate_processor: http://crbug.com/669910
+        not os.path.exists(os.path.join(DATA, 'test', 'harness', 'error.js'))):
       print "Extracting archive..."
       tar = tarfile.open(ARCHIVE)
       tar.extractall(path=os.path.dirname(ARCHIVE))
