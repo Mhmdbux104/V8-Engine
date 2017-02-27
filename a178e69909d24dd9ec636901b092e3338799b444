@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "16f7c66b_b3024bfa",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-02-27T10:21:34Z",
+      "side": 1,
+      "message": "Why not unconditionally set it back to false; discarding whatever we recorded in this snapshot? We already restore outer_scope_-\u003escope_calls_eval_ in the snapshot destructor. That might make it clearer what\u0027s going on (that we\u0027re not trying to restore to before the snapshot happened; but to the state as if the snapshot wasn\u0027t part of the outer scope). Also add a comment.",
+      "parentUuid": "658437d9_903c6cc1",
+      "range": {
+        "startLine": 886,
+        "startChar": 7,
+        "endLine": 886,
+        "endChar": 30
+      },
+      "revId": "a178e69909d24dd9ec636901b092e3338799b444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "759e3121_8f964628",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2

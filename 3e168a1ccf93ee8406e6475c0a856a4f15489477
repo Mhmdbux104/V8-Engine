@@ -22,6 +22,30 @@
       "revId": "3e168a1ccf93ee8406e6475c0a856a4f15489477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e8d75e6_39047c85",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-02-27T10:21:34Z",
+      "side": 0,
+      "message": "Can we turn this into DCHECK_EQ(info-\u003ecalls_eval(), scope-\u003ecalls_eval()); at the end?",
+      "parentUuid": "2ace3137_37ca467d",
+      "range": {
+        "startLine": 875,
+        "startChar": 8,
+        "endLine": 875,
+        "endChar": 13
+      },
+      "revId": "3e168a1ccf93ee8406e6475c0a856a4f15489477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
