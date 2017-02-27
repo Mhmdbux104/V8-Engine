@@ -376,11 +376,13 @@ namespace {
     } else if (x > y) {                                           \
       return false;                                               \
     } else if (x == 0 && x == y) {                                \
-      return std::signbit(static_cast<double>(x)) ? true : false; \
-    } else if (std::isnan(static_cast<double>(x))) {              \
-      return false;                                               \
+      return std::signbit(static_cast<double>(x)) &&              \
+             !std::signbit(static_cast<double>(y));               \
+    } else if (!std::isnan(static_cast<double>(x)) &&             \
+               std::isnan(static_cast<double>(y))) {              \
+      return true;                                                \
     }                                                             \
-    return true;                                                  \
+    return false;                                                 \
   }
 
 TYPED_ARRAYS(TYPED_ARRAY_SORT_COMPAREFN)
@@ -399,7 +401,7 @@ RUNTIME_FUNCTION(Runtime_TypedArraySortFast) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, array, JSTypedArray::Validate(isolate, target_obj, method));
 
-  // This line can be remove when JSTypedArray::Validate throws
+  // This line can be removed when JSTypedArray::Validate throws
   // if array.[[ViewedArrayBuffer]] is neutered(v8:4648)
   if (V8_UNLIKELY(array->WasNeutered())) return *array;
 
