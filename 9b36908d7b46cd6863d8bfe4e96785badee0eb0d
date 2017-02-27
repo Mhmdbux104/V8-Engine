@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85f25f0c_56e62bba",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9146,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-02-27T09:34:54Z",
+      "side": 1,
+      "message": "const char* reason \u003d \"TooManyFastProperties\";",
+      "revId": "9b36908d7b46cd6863d8bfe4e96785badee0eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f81fc7f_9dbfda7b",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-02-27T09:34:54Z",
+      "side": 1,
+      "message": "// Buffer is never freed so the following is correct.\nreason \u003d buffer.start();\n\nAnd just remove the second copy of the code below.\nYou can also consider fixing this memory leak by using std::unique_ptr.",
+      "range": {
+        "startLine": 9152,
+        "startChar": 15,
+        "endLine": 9152,
+        "endChar": 21
+      },
+      "revId": "9b36908d7b46cd6863d8bfe4e96785badee0eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da921bf_eb5317af",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9189,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-02-27T09:34:54Z",
+      "side": 1,
+      "message": "reason",
+      "revId": "9b36908d7b46cd6863d8bfe4e96785badee0eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf84761_093e0480",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9200,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-02-27T09:34:54Z",
+      "side": 1,
+      "message": "reason",
+      "revId": "9b36908d7b46cd6863d8bfe4e96785badee0eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8059864_39d9c388",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9204,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-02-27T09:34:54Z",
+      "side": 1,
+      "message": "reason",
+      "revId": "9b36908d7b46cd6863d8bfe4e96785badee0eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
