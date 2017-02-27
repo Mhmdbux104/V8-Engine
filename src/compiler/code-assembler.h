@@ -456,6 +456,8 @@ class CodeAssemblerLabel {
       : CodeAssemblerLabel(assembler, 1, &merged_variable, type) {}
   ~CodeAssemblerLabel();
 
+  inline bool is_bound() const { return bound_; }
+
  private:
   friend class CodeAssembler;
 

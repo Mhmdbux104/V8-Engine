@@ -1360,6 +1360,54 @@ enum ExternalArrayType {
 // reducing a JSArray method, or a JSTypedArray method.
 enum class ArrayIteratorKind { kArray, kTypedArray };
 
+// Static information used by SuspendGenerator bytecode & GeneratorStore, in
+// order to determine where to store bytecode offset in generator.
+enum class SuspendGeneratorType : uint8_t {
+  kGenerator = 0b00,
+  kAsyncGenerator = 0b01,
+  kGeneratorTypeMask = 0b01,
+
+  kYield = 0b00,
+  kAwait = 0b10,
+  kSuspendTypeMask = 0b10,
+
+  kGeneratorYield = kGenerator | kYield,
+  kGeneratorAwait = kGenerator | kAwait,
+  kAsyncGeneratorYield = kAsyncGenerator | kYield,
+  kAsyncGeneratorAwait = kAsyncGenerator | kAwait
+};
+
+inline constexpr SuspendGeneratorType operator&(SuspendGeneratorType lhs,
+                                                SuspendGeneratorType rhs) {
+  return static_cast<SuspendGeneratorType>(static_cast<uint8_t>(lhs) &
+                                           static_cast<uint8_t>(rhs));
+}
+
+inline constexpr SuspendGeneratorType operator|(SuspendGeneratorType lhs,
+                                                SuspendGeneratorType rhs) {
+  return static_cast<SuspendGeneratorType>(static_cast<uint8_t>(lhs) |
+                                           static_cast<uint8_t>(rhs));
+}
+
+inline SuspendGeneratorType& operator|=(SuspendGeneratorType& lhs,
+                                        SuspendGeneratorType rhs) {
+  lhs = lhs | rhs;
+  return lhs;
+}
+
+inline const char* SuspendTypeFor(SuspendGeneratorType type) {
+  switch ((type & SuspendGeneratorType::kSuspendTypeMask)) {
+    case SuspendGeneratorType::kYield:
+      return "yield";
+    case SuspendGeneratorType::kAwait:
+      return "await";
+    default:
+      break;
+  }
+  UNREACHABLE();
+  return "";
+}
+
 namespace i = v8::internal;
 
 #endif  // V8_GLOBALS_H_
