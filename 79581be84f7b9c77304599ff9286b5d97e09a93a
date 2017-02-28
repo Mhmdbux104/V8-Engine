@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5338b0b0_1ea31446",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-02-28T15:02:28Z",
+      "side": 1,
+      "message": "Please make exit_point the last parameter to be consistent.",
+      "range": {
+        "startLine": 182,
+        "startChar": 51,
+        "endLine": 182,
+        "endChar": 61
+      },
+      "revId": "79581be84f7b9c77304599ff9286b5d97e09a93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6eac3f_c2e723c5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-02-28T15:02:28Z",
+      "side": 1,
+      "message": "Could you please move this block after constant case.",
+      "revId": "79581be84f7b9c77304599ff9286b5d97e09a93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
