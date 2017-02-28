@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e382d127_52d09211",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-02-28T15:23:01Z",
+      "side": 1,
+      "message": "I think we can remove this comment.",
+      "revId": "5e0a54689f93b0a50b146b6fc41bc9bea6814262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00733922_c2a2ef27",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-02-28T15:23:01Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "5e0a54689f93b0a50b146b6fc41bc9bea6814262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
