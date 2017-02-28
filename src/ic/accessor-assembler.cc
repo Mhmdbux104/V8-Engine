@@ -179,10 +179,10 @@ void AccessorAssembler::HandleLoadICHandlerCase(
   }
 }
 
-void AccessorAssembler::HandleLoadField(Node* holder, Node* handler_word,
+void AccessorAssembler::HandleLoadField(ExitPoint* exit_point, Node* holder,
+                                        Node* handler_word,
                                         Variable* var_double_value,
-                                        Label* rebox_double,
-                                        ExitPoint* exit_point) {
+                                        Label* rebox_double) {
   Comment("field_load");
   Node* offset = DecodeWord<LoadHandler::FieldOffsetBits>(handler_word);
 
@@ -281,9 +281,29 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
   Branch(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kForConstants)),
          &constant, &normal);
 
+  Bind(&normal);
+  {
+    Comment("load_normal");
+    Node* properties = LoadProperties(holder);
+    Variable var_name_index(this, MachineType::PointerRepresentation());
+    Label found(this, &var_name_index);
+    NameDictionaryLookup<NameDictionary>(properties, p->name, &found,
+                                         &var_name_index, miss);
+    Bind(&found);
+    {
+      Variable var_details(this, MachineRepresentation::kWord32);
+      Variable var_value(this, MachineRepresentation::kTagged);
+      LoadPropertyFromNameDictionary(properties, var_name_index.value(),
+                                     &var_details, &var_value);
+      Node* value = CallGetterIfAccessor(var_value.value(), var_details.value(),
+                                         p->context, p->receiver, miss);
+      Return(value);
+    }
+  }
+
   Bind(&field);
-  HandleLoadField(holder, handler_word, &var_double_value, &rebox_double,
-                  exit_point);
+  HandleLoadField(exit_point, holder, handler_word, &var_double_value,
+                  &rebox_double);
 
   Bind(&constant);
   {
@@ -309,26 +329,6 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
     Callable callable = CodeFactory::ApiGetter(isolate());
     exit_point->ReturnCallStub(callable, p->context, p->receiver, holder,
                                value);
-  }
-
-  Bind(&normal);
-  {
-    Comment("load_normal");
-    Node* properties = LoadProperties(holder);
-    Variable var_name_index(this, MachineType::PointerRepresentation());
-    Label found(this, &var_name_index);
-    NameDictionaryLookup<NameDictionary>(properties, p->name, &found,
-                                         &var_name_index, miss);
-    Bind(&found);
-    {
-      Variable var_details(this, MachineRepresentation::kWord32);
-      Variable var_value(this, MachineRepresentation::kTagged);
-      LoadPropertyFromNameDictionary(properties, var_name_index.value(),
-                                     &var_details, &var_value);
-      Node* value = CallGetterIfAccessor(var_value.value(), var_details.value(),
-                                         p->context, p->receiver, miss);
-      Return(value);
-    }
   }
 
   Bind(&rebox_double);
@@ -1984,8 +1984,8 @@ void AccessorAssembler::GenerateLoadField() {
 
   Node* smi_handler = Parameter(Descriptor::kSmiHandler);
   Node* handler_word = SmiUntag(smi_handler);
-  HandleLoadField(receiver, handler_word, &var_double_value, &rebox_double,
-                  &direct_exit);
+  HandleLoadField(&direct_exit, receiver, handler_word, &var_double_value,
+                  &rebox_double);
 
   Bind(&rebox_double);
   Return(AllocateHeapNumberWithValue(var_double_value.value()));

@@ -135,9 +135,8 @@ class AccessorAssembler : public CodeStubAssembler {
                                     ExitPoint* exit_point,
                                     bool throw_reference_error_if_nonexistent);
 
-  void HandleLoadField(Node* holder, Node* handler_word,
-                       Variable* var_double_value, Label* rebox_double,
-                       ExitPoint* exit_point);
+  void HandleLoadField(ExitPoint* exit_point, Node* holder, Node* handler_word,
+                       Variable* var_double_value, Label* rebox_double);
 
   Node* EmitLoadICProtoArrayCheck(const LoadICParameters* p, Node* handler,
                                   Node* handler_length, Node* handler_flags,
