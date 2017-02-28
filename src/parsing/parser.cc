@@ -2913,10 +2913,30 @@ Block* Parser::BuildParameterInitializationBlock(
     const ParserFormalParameters& parameters, bool* ok) {
   DCHECK(!parameters.is_simple);
   DCHECK(scope()->is_function_scope());
+  DCHECK(scope() == parameters.scope);
   Block* init_block = factory()->NewBlock(NULL, 1, true, kNoSourcePosition);
   int index = 0;
   for (auto parameter : parameters.params) {
-    if (parameter->is_nondestructuring_rest()) break;
+    if (parameter->is_nondestructuring_rest()) {
+      // We cannot use the duplicate check done by DeclareParameter since it
+      // doesn't do anything in this case - there are no name parameters since
+      // this is a non-simple parameter list.
+      if (parameters.scope->LookupLocal(parameter->name) != nullptr) {
+        *ok = false;
+        // We only have the start position of the parameter. Pretend its length
+        // is 1 so that we highlight at least the first character.
+        Scanner::Location loc(parameter->pattern->position(),
+                              parameter->pattern->position() + 1);
+        ReportMessageAt(loc, MessageTemplate::kParamDupe);
+        return nullptr;
+      }
+      bool is_duplicate;
+      parameters.scope->DeclareParameter(parameter->name, VAR, false,
+                                         parameter->is_rest, &is_duplicate,
+                                         ast_value_factory());
+      DCHECK(!is_duplicate);
+      break;
+    }
     DeclarationDescriptor descriptor;
     descriptor.declaration_kind = DeclarationDescriptor::PARAMETER;
     descriptor.scope = scope();
