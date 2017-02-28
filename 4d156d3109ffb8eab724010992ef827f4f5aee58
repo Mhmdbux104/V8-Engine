@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9811436_84a1e0b1",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-02-28T10:45:20Z",
+      "side": 1,
+      "message": "Leftover",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa2eb74b_fe1b6529",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-02-28T10:45:20Z",
+      "side": 1,
+      "message": "SmiGreaterThan?",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06efe55a_3930d452",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-02-28T10:45:20Z",
+      "side": 1,
+      "message": "Nit: Typo",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5adaceb7_23b145de",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-02-28T10:45:20Z",
+      "side": 1,
+      "message": "Please add {} around the if_notsuspendedawait block.",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346b80d1_412b8fea",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-02-28T10:45:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be nested under if_normal since it\u0027s also called from if_abrupt.",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f068903d_7e8b02bb",
+        "filename": "src/contexts.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-02-28T10:45:20Z",
+      "side": 1,
+      "message": "I think this still needs to be done.",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d41c00_eb54bcc5",
+        "filename": "src/factory.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-02-28T10:45:20Z",
+      "side": 1,
+      "message": "DCHECK(instance_type \u003d\u003d ASYNC_GENERATOR || instance_type \u003d\u003d GENERATOR)",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "889c364a_e2533912",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 12549,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-02-28T10:45:20Z",
+      "side": 1,
+      "message": "Nit: Maybe more readable if we grab function-\u003eshared()-\u003ekind() and the native_context before.",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
