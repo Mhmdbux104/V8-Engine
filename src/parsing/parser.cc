@@ -2916,7 +2916,15 @@ Block* Parser::BuildParameterInitializationBlock(
   Block* init_block = factory()->NewBlock(NULL, 1, true, kNoSourcePosition);
   int index = 0;
   for (auto parameter : parameters.params) {
-    if (parameter->is_nondestructuring_rest()) break;
+    if (parameter->is_nondestructuring_rest()) {
+      bool is_duplicate;
+      parameters.scope->DeclareParameter(parameter->name, VAR, false,
+                                         parameter->is_rest, &is_duplicate,
+                                         ast_value_factory());
+      // Duplicate parameters are checked before.
+      DCHECK(!is_duplicate);
+      break;
+    }
     DeclarationDescriptor descriptor;
     descriptor.declaration_kind = DeclarationDescriptor::PARAMETER;
     descriptor.scope = scope();

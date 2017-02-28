@@ -1080,12 +1080,15 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     if (!is_simple) scope->SetHasNonSimpleParameters();
     for (auto parameter : parameters) {
       bool is_duplicate = false;
-      bool use_name = is_simple || parameter->is_nondestructuring_rest();
       bool is_optional = parameter->initializer != nullptr;
-      scope->DeclareParameter(
-          use_name ? parameter->name : ast_value_factory()->empty_string(),
-          use_name ? VAR : TEMPORARY, is_optional, parameter->is_rest,
-          &is_duplicate, ast_value_factory());
+      if (parameter->is_nondestructuring_rest()) {
+        is_duplicate = scope->IsDeclaredParameter(parameter->name);
+      } else {
+        scope->DeclareParameter(
+            is_simple ? parameter->name : ast_value_factory()->empty_string(),
+            is_simple ? VAR : TEMPORARY, is_optional, parameter->is_rest,
+            &is_duplicate, ast_value_factory());
+      }
       if (is_duplicate &&
           classifier()->is_valid_formal_parameter_list_without_duplicates()) {
         classifier()->RecordDuplicateFormalParameterError(
