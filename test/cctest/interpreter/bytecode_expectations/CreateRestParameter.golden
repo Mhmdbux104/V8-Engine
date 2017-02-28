@@ -36,12 +36,12 @@ parameter count: 2
 bytecode array length: 13
 bytecodes: [
                 B(CreateRestParameter),
-                B(Star), R(0),
-                B(LdaTheHole),
                 B(Star), R(1),
+                B(LdaTheHole),
+                B(Star), R(0),
   /*   10 E> */ B(StackCheck),
-                B(Mov), R(arg0), R(1),
-  /*   29 S> */ B(Ldar), R(0),
+                B(Mov), R(arg0), R(0),
+  /*   29 S> */ B(Ldar), R(1),
   /*   46 S> */ B(Return),
 ]
 constant pool: [
@@ -59,13 +59,13 @@ parameter count: 2
 bytecode array length: 15
 bytecodes: [
                 B(CreateRestParameter),
-                B(Star), R(0),
-                B(LdaTheHole),
                 B(Star), R(1),
+                B(LdaTheHole),
+                B(Star), R(0),
   /*   10 E> */ B(StackCheck),
-                B(Mov), R(arg0), R(1),
+                B(Mov), R(arg0), R(0),
   /*   29 S> */ B(LdaZero),
-  /*   44 E> */ B(LdaKeyedProperty), R(0), U8(2),
+  /*   44 E> */ B(LdaKeyedProperty), R(1), U8(2),
   /*   49 S> */ B(Return),
 ]
 constant pool: [
@@ -85,13 +85,13 @@ bytecodes: [
                 B(CreateUnmappedArguments),
                 B(Star), R(2),
                 B(CreateRestParameter),
-                B(Star), R(0),
-                B(LdaTheHole),
                 B(Star), R(1),
+                B(LdaTheHole),
+                B(Star), R(0),
   /*   10 E> */ B(StackCheck),
-                B(Mov), R(arg0), R(1),
+                B(Mov), R(arg0), R(0),
   /*   29 S> */ B(LdaZero),
-  /*   44 E> */ B(LdaKeyedProperty), R(0), U8(2),
+  /*   44 E> */ B(LdaKeyedProperty), R(1), U8(2),
                 B(Star), R(3),
                 B(LdaZero),
   /*   59 E> */ B(LdaKeyedProperty), R(2), U8(4),
