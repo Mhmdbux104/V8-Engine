@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26f08fe5_b7529627",
+        "filename": "test/mjsunit/regress/regress-696651.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-01T12:22:21Z",
+      "side": 1,
+      "message": "nit: make this an assertFalse. Tests shouldn\u0027t print random stuff to stdout.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "11db9acf224a9def299062d4cf74c1f8dcce102c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
