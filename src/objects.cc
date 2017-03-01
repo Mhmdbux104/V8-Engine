@@ -2462,8 +2462,17 @@ Handle<String> String::SlowFlatten(Handle<ConsString> cons,
                                    PretenureFlag pretenure) {
   DCHECK(cons->second()->length() != 0);
 
-  // TurboFan can create cons strings with empty first parts.
-  if (cons->first()->length() == 0) return handle(cons->second());
+  // TurboFan can create cons strings with empty first parts. We cut away empty
+  // first parts until we get either a cons string with a left part, or we get
+  // a flattened string.
+  while (cons->first()->length() == 0) {
+    if (!cons->second()->IsConsString()) {
+      DCHECK(cons->second()->IsFlat());
+      return handle(cons->second());
+    } else {
+      cons = handle(ConsString::cast(cons->second()));
+    }
+  }
 
   DCHECK(AllowHeapAllocation::IsAllowed());
   Isolate* isolate = cons->GetIsolate();
