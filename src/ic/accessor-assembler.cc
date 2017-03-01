@@ -292,10 +292,9 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
     Node* descriptor = DecodeWord<LoadHandler::DescriptorBits>(handler_word);
     Node* scaled_descriptor =
         IntPtrMul(descriptor, IntPtrConstant(DescriptorArray::kEntrySize));
-    Node* value_index =
-        IntPtrAdd(scaled_descriptor,
-                  IntPtrConstant(DescriptorArray::kFirstIndex +
-                                 DescriptorArray::kEntryValueIndex));
+    Node* value_index = IntPtrAdd(
+        scaled_descriptor, IntPtrConstant(DescriptorArray::kFirstIndex +
+                                          DescriptorArray::kEntryValueIndex));
     CSA_ASSERT(this,
                UintPtrLessThan(descriptor,
                                LoadAndUntagFixedArrayBaseLength(descriptors)));
@@ -328,7 +327,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
                                      &var_details, &var_value);
       Node* value = CallGetterIfAccessor(var_value.value(), var_details.value(),
                                          p->context, p->receiver, miss);
-      exit_point->Return(value);
+      Return(value);
     }
   }
 
@@ -680,15 +679,13 @@ void AccessorAssembler::HandleStoreICProtoHandler(const StoreICParameters* p,
       Node* descriptor = DecodeWord<StoreHandler::DescriptorBits>(handler_word);
       Node* scaled_descriptor =
           IntPtrMul(descriptor, IntPtrConstant(DescriptorArray::kEntrySize));
-      Node* value_index =
-          IntPtrAdd(scaled_descriptor,
-                    IntPtrConstant(DescriptorArray::kFirstIndex +
-                                   DescriptorArray::kEntryValueIndex));
+      Node* value_index = IntPtrAdd(
+          scaled_descriptor, IntPtrConstant(DescriptorArray::kFirstIndex +
+                                            DescriptorArray::kEntryValueIndex));
       Node* descriptors = LoadMapDescriptors(transition);
       CSA_ASSERT(
-          this,
-          UintPtrLessThan(descriptor,
-                          LoadAndUntagFixedArrayBaseLength(descriptors)));
+          this, UintPtrLessThan(descriptor,
+                                LoadAndUntagFixedArrayBaseLength(descriptors)));
 
       Node* constant = LoadFixedArrayElement(descriptors, value_index);
       GotoIf(WordNotEqual(p->value, constant), miss);
@@ -844,10 +841,9 @@ Node* AccessorAssembler::PrepareValueForStore(Node* handler_word, Node* holder,
     Node* descriptor = DecodeWord<StoreHandler::DescriptorBits>(handler_word);
     Node* scaled_descriptor =
         IntPtrMul(descriptor, IntPtrConstant(DescriptorArray::kEntrySize));
-    Node* value_index =
-        IntPtrAdd(scaled_descriptor,
-                  IntPtrConstant(DescriptorArray::kFirstIndex +
-                                 DescriptorArray::kEntryValueIndex));
+    Node* value_index = IntPtrAdd(
+        scaled_descriptor, IntPtrConstant(DescriptorArray::kFirstIndex +
+                                          DescriptorArray::kEntryValueIndex));
     Node* descriptors =
         LoadMapDescriptors(transition ? transition : LoadMap(holder));
     CSA_ASSERT(this,
