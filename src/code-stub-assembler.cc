@@ -6151,8 +6151,9 @@ Node* CodeStubAssembler::EnumLength(Node* map) {
   return SmiTag(enum_length);
 }
 
-void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
-                                       Label* use_runtime) {
+void CodeStubAssembler::CheckPrototypeEnumCache(Node* receiver,
+                                                Label* use_cache,
+                                                Label* use_runtime) {
   Variable current_js_object(this, MachineRepresentation::kTagged, receiver);
 
   Variable current_map(this, MachineRepresentation::kTagged,
@@ -6162,16 +6163,7 @@ void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
   Variable* loop_vars[2] = {&current_js_object, &current_map};
   Label loop(this, 2, loop_vars), next(this);
 
-  // Check if the enum length field is properly initialized, indicating that
-  // there is an enum cache.
-  {
-    Node* invalid_enum_cache_sentinel =
-        SmiConstant(Smi::FromInt(kInvalidEnumCacheSentinel));
-    Node* enum_length = EnumLength(current_map.value());
-    Branch(WordEqual(enum_length, invalid_enum_cache_sentinel), use_runtime,
-           &loop);
-  }
-
+  Goto(&loop);
   // Check that there are no elements. |current_js_object| contains
   // the current JS object we've reached through the prototype chain.
   Bind(&loop);
@@ -6208,6 +6200,45 @@ void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
     Node* enum_length = EnumLength(current_map.value());
     Node* zero_constant = SmiConstant(Smi::kZero);
     Branch(WordEqual(enum_length, zero_constant), &loop, use_runtime);
+  }
+}
+
+void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
+                                       Label* nothing_to_iterate,
+                                       Label* use_runtime) {
+  Variable current_js_object(this, MachineRepresentation::kTagged, receiver);
+
+  Variable current_map(this, MachineRepresentation::kTagged,
+                       LoadMap(current_js_object.value()));
+
+  Label check_empty_prototype(this),
+      check_dict_receiver(this, Label::kDeferred);
+
+  // Check if the enum length field is properly initialized, indicating that
+  // there is an enum cache.
+  {
+    Node* invalid_enum_cache_sentinel =
+        SmiConstant(Smi::FromInt(kInvalidEnumCacheSentinel));
+    Node* enum_length = EnumLength(current_map.value());
+    Branch(WordEqual(enum_length, invalid_enum_cache_sentinel),
+           &check_dict_receiver, &check_empty_prototype);
+  }
+
+  // Check that there are no elements. |current_js_object| contains
+  // the current JS object we've reached through the prototype chain.
+  Bind(&check_empty_prototype);
+  CheckPrototypeEnumCache(receiver, use_cache, use_runtime);
+
+  Label dict_loop(this);
+  Bind(&check_dict_receiver);
+  {
+    // Avoid runtime-call for empty dictionary receivers.
+    GotoIfNot(IsDictionaryMap(current_map.value()), use_runtime);
+    Node* properties = LoadProperties(current_js_object.value());
+    Node* length = LoadFixedArrayElement(
+        properties, NameDictionary::kNumberOfElementsIndex);
+    GotoIfNot(WordEqual(length, SmiConstant(0)), use_runtime);
+    CheckPrototypeEnumCache(receiver, nothing_to_iterate, use_runtime);
   }
 }
 
