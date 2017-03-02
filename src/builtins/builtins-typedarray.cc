@@ -115,15 +115,13 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
     //  - Set the byte_offset.
     //  - Set the byte_length.
     //  - Set InternalFields to 0.
-    StoreObjectFieldNoWriteBarrier(holder, JSTypedArray::kLengthOffset, length);
-    StoreObjectFieldNoWriteBarrier(holder, JSArrayBufferView::kByteOffsetOffset,
-                                   byte_offset);
-    StoreObjectFieldNoWriteBarrier(holder, JSArrayBufferView::kByteLengthOffset,
-                                   byte_length);
+    StoreObjectField(holder, JSTypedArray::kLengthOffset, length);
+    StoreObjectField(holder, JSArrayBufferView::kByteOffsetOffset, byte_offset);
+    StoreObjectField(holder, JSArrayBufferView::kByteLengthOffset, byte_length);
     for (int offset = JSTypedArray::kSize;
          offset < JSTypedArray::kSizeWithInternalFields;
          offset += kPointerSize) {
-      StoreObjectFieldNoWriteBarrier(holder, offset, SmiConstant(Smi::kZero));
+      StoreObjectField(holder, offset, SmiConstant(Smi::kZero));
     }
 
     Branch(IsNull(maybe_buffer), &alloc_array_buffer, &attach_buffer);
@@ -167,8 +165,7 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
       StoreObjectFieldNoWriteBarrier(buffer, offset, SmiConstant(Smi::kZero));
     }
 
-    StoreObjectFieldNoWriteBarrier(holder, JSArrayBufferView::kBufferOffset,
-                                   buffer);
+    StoreObjectField(holder, JSArrayBufferView::kBufferOffset, buffer);
 
     // Check the alignment.
     GotoIf(SmiEqual(SmiMod(element_size.value(), SmiConstant(kObjectAlignment)),
@@ -207,7 +204,7 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
                                    IntPtrConstant(fta_base_data_offset),
                                    MachineType::PointerRepresentation());
 
-    StoreObjectFieldNoWriteBarrier(holder, JSObject::kElementsOffset, elements);
+    StoreObjectField(holder, JSObject::kElementsOffset, elements);
 
     GotoIf(IsFalse(initialize), &done);
     // Initialize the backing store by filling it with 0s.
@@ -224,8 +221,7 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
 
   Bind(&attach_buffer);
   {
-    StoreObjectFieldNoWriteBarrier(holder, JSArrayBufferView::kBufferOffset,
-                                   maybe_buffer);
+    StoreObjectField(holder, JSArrayBufferView::kBufferOffset, maybe_buffer);
 
     Node* elements = Allocate(FixedTypedArrayBase::kHeaderSize);
     StoreMapNoWriteBarrier(elements, fixed_typed_map.value());
@@ -241,7 +237,7 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
         elements, FixedTypedArrayBase::kExternalPointerOffset, external_pointer,
         MachineType::PointerRepresentation());
 
-    StoreObjectFieldNoWriteBarrier(holder, JSObject::kElementsOffset, elements);
+    StoreObjectField(holder, JSObject::kElementsOffset, elements);
 
     Goto(&done);
   }
