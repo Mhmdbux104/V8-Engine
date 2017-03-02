@@ -1124,6 +1124,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // Check the cache validity for |receiver|. Branch to |use_cache| if
   // the cache is valid, otherwise branch to |use_runtime|.
   void CheckEnumCache(Node* receiver, CodeStubAssembler::Label* use_cache,
+                      CodeStubAssembler::Label* nothing_to_iterate,
                       CodeStubAssembler::Label* use_runtime);
 
   // Create a new weak cell with a specified value and install it into a

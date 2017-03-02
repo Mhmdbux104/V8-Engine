@@ -24,7 +24,8 @@ std::tuple<Node*, Node*, Node*> ObjectBuiltinsAssembler::EmitForInPrepare(
   Label use_cache(this);
   CSA_ASSERT(this, IsJSReceiver(object));
 
-  CheckEnumCache(object, &use_cache, call_runtime);
+  CheckEnumCache(object, &use_cache, nothing_to_iterate, call_runtime);
+
   Bind(&use_cache);
   Node* map = LoadMap(object);
   Node* enum_length = EnumLength(map);

@@ -6152,6 +6152,7 @@ Node* CodeStubAssembler::EnumLength(Node* map) {
 }
 
 void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
+                                       Label* nothing_to_iterate,
                                        Label* use_runtime) {
   Variable current_js_object(this, MachineRepresentation::kTagged, receiver);
 
@@ -6160,7 +6161,8 @@ void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
 
   // These variables are updated in the loop below.
   Variable* loop_vars[2] = {&current_js_object, &current_map};
-  Label loop(this, 2, loop_vars), next(this);
+  Label loop(this, 2, loop_vars), next(this),
+      check_dict_receiver(this, Label::kDeferred);
 
   // Check if the enum length field is properly initialized, indicating that
   // there is an enum cache.
@@ -6168,8 +6170,8 @@ void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
     Node* invalid_enum_cache_sentinel =
         SmiConstant(Smi::FromInt(kInvalidEnumCacheSentinel));
     Node* enum_length = EnumLength(current_map.value());
-    Branch(WordEqual(enum_length, invalid_enum_cache_sentinel), use_runtime,
-           &loop);
+    Branch(WordEqual(enum_length, invalid_enum_cache_sentinel),
+           &check_dict_receiver, &loop);
   }
 
   // Check that there are no elements. |current_js_object| contains
@@ -6208,6 +6210,55 @@ void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
     Node* enum_length = EnumLength(current_map.value());
     Node* zero_constant = SmiConstant(Smi::kZero);
     Branch(WordEqual(enum_length, zero_constant), &loop, use_runtime);
+  }
+
+  Label dict_loop(this, 2, loop_vars), dict_next(this);
+  Bind(&check_dict_receiver);
+  {
+    // Avoid runtime-call for empty dictionary receivers.
+    GotoIfNot(IsDictionaryMap(current_map.value()), use_runtime);
+    Node* properties = LoadProperties(current_js_object.value());
+    Node* length = LoadFixedArrayElement(
+        properties, NameDictionary::kNumberOfElementsIndex);
+    GotoIf(WordEqual(length, SmiConstant(0)), &dict_loop);
+    Goto(use_runtime);
+  }
+  // Check that there are no elements. |current_js_object| contains
+  // the current JS object we've reached through the prototype chain.
+  Bind(&dict_loop);
+  {
+    Label if_elements(this), if_no_elements(this);
+    Node* elements = LoadElements(current_js_object.value());
+    Node* empty_fixed_array = LoadRoot(Heap::kEmptyFixedArrayRootIndex);
+    // Check that there are no elements.
+    Branch(WordEqual(elements, empty_fixed_array), &if_no_elements,
+           &if_elements);
+    Bind(&if_elements);
+    {
+      // Second chance, the object may be using the empty slow element
+      // dictionary.
+      Node* slow_empty_dictionary =
+          LoadRoot(Heap::kEmptySlowElementDictionaryRootIndex);
+      Branch(WordNotEqual(elements, slow_empty_dictionary), use_runtime,
+             &if_no_elements);
+    }
+
+    Bind(&if_no_elements);
+    {
+      // Update map prototype.
+      current_js_object.Bind(LoadMapPrototype(current_map.value()));
+      Branch(WordEqual(current_js_object.value(), NullConstant()),
+             nothing_to_iterate, &dict_next);
+    }
+  }
+
+  Bind(&dict_next);
+  {
+    // For all objects but the receiver, check that the cache is empty.
+    current_map.Bind(LoadMap(current_js_object.value()));
+    Node* enum_length = EnumLength(current_map.value());
+    Node* zero_constant = SmiConstant(Smi::kZero);
+    Branch(WordEqual(enum_length, zero_constant), &dict_loop, use_runtime);
   }
 }
 
