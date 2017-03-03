@@ -31,13 +31,16 @@ var __PrettyPrint = function __PrettyPrint(msg) { print(msg); };
     return mockDate
   }
 
-  var origConcat = Array.prototype.concat
   var origDate = Date;
   var constructDate = function(args) {
-    if (args.length > 0) {
-      var result = new (
-          Function.prototype.bind.apply(
-              origDate, origConcat.apply([null], args)));
+    if (args.length == 1) {
+      var result = new origDate(args[0]);
+    } else if (args.length == 2) {
+      var result = new origDate(args[0], args[1]);
+    } else if (args.length == 3) {
+      var result = new origDate(args[0], args[1], args[2]);
+    } else if (args.length == 4) {
+      var result = new origDate(args[0], args[1], args[2], args[3]);
     } else {
       var result = new origDate(mockDateNow());
     }
