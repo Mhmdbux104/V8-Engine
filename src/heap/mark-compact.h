@@ -598,6 +598,11 @@ class MarkCompactCollector {
   static void VerifyMarkbitsAreClean(NewSpace* space);
   void VerifyWeakEmbeddedObjectsInCode();
   void VerifyOmittedMapChecks();
+
+  typedef std::vector<HeapObject*> YounGenerationMarkingVerificationState;
+  YounGenerationMarkingVerificationState MarkYoungGenerationForVerification();
+  void VerifyYoungGenerationMarkbitsUsingForwardingPointers(
+      const YounGenerationMarkingVerificationState& objects);
 #endif
 
  private:
@@ -790,6 +795,10 @@ class MarkCompactCollector {
 
   friend class UnmarkObjectVisitor;
   static void UnmarkObject(HeapObject* obj);
+#endif
+
+#ifdef VERIFY_HEAP
+  std::vector<HeapObject*> GetObjectsInToSpace();
 #endif
 
   Heap* heap_;

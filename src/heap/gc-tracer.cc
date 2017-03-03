@@ -512,7 +512,12 @@ void GCTracer::PrintNVP() const {
           heap_->semi_space_copied_rate_,
           NewSpaceAllocationThroughputInBytesPerMillisecond(),
           ContextDisposalRateInMilliseconds());
+#ifdef VERIFY_HEAP
+      // Fall through to allow printing minor MC numbers in case of verifying.
+      if (!FLAG_verify_minor_mc_marking) break;
+#else
       break;
+#endif  // VERIFY_HEAP
     case Event::MINOR_MARK_COMPACTOR:
       heap_->isolate()->PrintWithTimestamp(
           "pause=%.1f "
