@@ -5542,15 +5542,26 @@ ACCESSORS(PromiseResolveThenableJobInfo, resolve, JSFunction, kResolveOffset)
 ACCESSORS(PromiseResolveThenableJobInfo, reject, JSFunction, kRejectOffset)
 ACCESSORS(PromiseResolveThenableJobInfo, context, Context, kContextOffset);
 
+SMI_ACCESSORS(PromiseReactionJobInfo, status, kStatusOffset);
 ACCESSORS(PromiseReactionJobInfo, value, Object, kValueOffset);
-ACCESSORS(PromiseReactionJobInfo, tasks, Object, kTasksOffset);
-ACCESSORS(PromiseReactionJobInfo, deferred_promise, Object,
-          kDeferredPromiseOffset);
-ACCESSORS(PromiseReactionJobInfo, deferred_on_resolve, Object,
-          kDeferredOnResolveOffset);
-ACCESSORS(PromiseReactionJobInfo, deferred_on_reject, Object,
-          kDeferredOnRejectOffset);
+ACCESSORS(PromiseReactionJobInfo, queue, PromiseReaction, kQueueOffset);
 ACCESSORS(PromiseReactionJobInfo, context, Context, kContextOffset);
+
+ACCESSORS(PromiseReaction, next, HeapObject, kNextOffset)
+ACCESSORS(PromiseReaction, promise_capability, HeapObject,
+          kPromiseCapabilityOffset)
+ACCESSORS(PromiseReaction, fulfill_reaction, HeapObject, kFulfillReactionOffset)
+ACCESSORS(PromiseReaction, reject_reaction, HeapObject, kRejectReactionOffset)
+
+Handle<JSReceiver> PromiseReaction::DeferredPromise() const {
+  if (promise_capability()->IsJSPromise()) {
+    return handle(JSReceiver::cast(promise_capability()));
+  }
+
+  DCHECK(promise_capability()->IsJSPromiseCapability());
+  JSPromiseCapability* cap = JSPromiseCapability::cast(promise_capability());
+  return handle(JSReceiver::cast(cap->promise()));
+}
 
 Map* PrototypeInfo::ObjectCreateMap() {
   return Map::cast(WeakCell::cast(object_create_map())->value());
@@ -6944,11 +6955,8 @@ ACCESSORS(JSPromiseCapability, reject, Object, kRejectOffset)
 
 SMI_ACCESSORS(JSPromise, status, kStatusOffset)
 ACCESSORS(JSPromise, result, Object, kResultOffset)
-ACCESSORS(JSPromise, deferred_promise, Object, kDeferredPromiseOffset)
-ACCESSORS(JSPromise, deferred_on_resolve, Object, kDeferredOnResolveOffset)
-ACCESSORS(JSPromise, deferred_on_reject, Object, kDeferredOnRejectOffset)
-ACCESSORS(JSPromise, fulfill_reactions, Object, kFulfillReactionsOffset)
-ACCESSORS(JSPromise, reject_reactions, Object, kRejectReactionsOffset)
+ACCESSORS(JSPromise, queue, HeapObject, kQueueOffset)
+
 SMI_ACCESSORS(JSPromise, flags, kFlagsOffset)
 BOOL_ACCESSORS(JSPromise, flags, has_handler, kHasHandlerBit)
 BOOL_ACCESSORS(JSPromise, flags, handled_hint, kHandledHintBit)

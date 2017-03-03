@@ -82,6 +82,11 @@ class PromiseBuiltinsAssembler : public CodeStubAssembler {
   Node* NewPromiseCapability(Node* context, Node* constructor,
                              Node* debug_event = nullptr);
 
+  // Exposed for test-code-stub-assembler.cc
+  Node* AllocatePromiseReaction(Node* capability, Node* on_fulfilled,
+                                Node* on_rejected);
+  void AppendPromiseReaction(Node* promise, Node* reaction);
+
  protected:
   void PromiseInit(Node* promise);
 
@@ -103,9 +108,7 @@ class PromiseBuiltinsAssembler : public CodeStubAssembler {
 
   Node* InternalPerformPromiseThen(Node* context, Node* promise,
                                    Node* on_resolve, Node* on_reject,
-                                   Node* deferred_promise,
-                                   Node* deferred_on_resolve,
-                                   Node* deferred_on_reject);
+                                   Node* result_promise_capability);
 
   void InternalResolvePromise(Node* context, Node* promise, Node* result);
 
@@ -136,6 +139,9 @@ class PromiseBuiltinsAssembler : public CodeStubAssembler {
 
   Node* CreateThrowerFunctionContext(Node* reason, Node* native_context);
   Node* CreateThrowerFunction(Node* reason, Node* native_context);
+
+  void DeconstructPromiseCapability(Node* capability, Node** promise,
+                                    Node** resolve, Node** reject);
 
  private:
   Node* AllocateJSPromise(Node* context);

@@ -494,11 +494,7 @@ void JSPromise::JSPromisePrint(std::ostream& os) {  // NOLINT
   JSObjectPrintHeader(os, this, "JSPromise");
   os << "\n - status = " << JSPromise::Status(status());
   os << "\n - result = " << Brief(result());
-  os << "\n - deferred_promise: " << Brief(deferred_promise());
-  os << "\n - deferred_on_resolve: " << Brief(deferred_on_resolve());
-  os << "\n - deferred_on_reject: " << Brief(deferred_on_reject());
-  os << "\n - fulfill_reactions = " << Brief(fulfill_reactions());
-  os << "\n - reject_reactions = " << Brief(reject_reactions());
+  os << "\n - queue: " << Brief(queue());
   os << "\n - has_handler = " << has_handler();
   os << "\n ";
 }
@@ -1212,11 +1208,9 @@ void PromiseResolveThenableJobInfo::PromiseResolveThenableJobInfoPrint(
 void PromiseReactionJobInfo::PromiseReactionJobInfoPrint(
     std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "PromiseReactionJobInfo");
+  os << "\n - status " << JSPromise::Status(status());
   os << "\n - value: " << Brief(value());
-  os << "\n - tasks: " << Brief(tasks());
-  os << "\n - deferred_promise: " << Brief(deferred_promise());
-  os << "\n - deferred_on_resolve: " << Brief(deferred_on_resolve());
-  os << "\n - deferred_on_reject: " << Brief(deferred_on_reject());
+  os << "\n - queue: " << Brief(queue());
   os << "\n - reaction context: " << Brief(context());
   os << "\n";
 }
@@ -1230,6 +1224,15 @@ void ModuleInfoEntry::ModuleInfoEntryPrint(std::ostream& os) {  // NOLINT
   os << "\n - cell_index: " << cell_index();
   os << "\n - beg_pos: " << beg_pos();
   os << "\n - end_pos: " << end_pos();
+  os << "\n";
+}
+
+void PromiseReaction::PromiseReactionPrint(std::ostream& os) {  // NOLINT
+  HeapObject::PrintHeader(os, "PromiseReaction");
+  os << "\n - next: " << Brief(next());
+  os << "\n - promise_capability: " << Brief(promise_capability());
+  os << "\n - fulfill_reaction: " << Brief(fulfill_reaction());
+  os << "\n - reject_reaction: " << Brief(reject_reaction());
   os << "\n";
 }
 
