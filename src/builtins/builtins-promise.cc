@@ -17,6 +17,34 @@ typedef compiler::Node Node;
 typedef CodeStubAssembler::ParameterMode ParameterMode;
 typedef compiler::CodeAssemblerState CodeAssemblerState;
 
+void PromiseBuiltinsAssembler::DeconstructPromiseCapability(Node* capability,
+                                                            Node** promise,
+                                                            Node** resolve,
+                                                            Node** reject) {
+  Variable var_promise(this, MachineRepresentation::kTagged, capability);
+  Variable var_resolve(this, MachineRepresentation::kTagged,
+                       UndefinedConstant());
+  Variable var_reject(this, MachineRepresentation::kTagged,
+                      UndefinedConstant());
+  Label done(this);
+
+  GotoIf(HasInstanceType(capability, JS_PROMISE_TYPE), &done);
+
+  CSA_ASSERT(this, HasInstanceType(capability, JS_PROMISE_CAPABILITY_TYPE));
+  var_promise.Bind(
+      LoadObjectField(capability, JSPromiseCapability::kPromiseOffset));
+  var_resolve.Bind(
+      LoadObjectField(capability, JSPromiseCapability::kResolveOffset));
+  var_reject.Bind(
+      LoadObjectField(capability, JSPromiseCapability::kRejectOffset));
+  Goto(&done);
+
+  Bind(&done);
+  *promise = var_promise.value();
+  *resolve = var_resolve.value();
+  *reject = var_reject.value();
+}
+
 Node* PromiseBuiltinsAssembler::AllocateJSPromise(Node* context) {
   Node* const native_context = LoadNativeContext(context);
   Node* const promise_fun =
@@ -361,8 +389,6 @@ Node* PromiseBuiltinsAssembler::InternalPromiseThen(Node* context,
                                                     Node* promise,
                                                     Node* on_resolve,
                                                     Node* on_reject) {
-  Isolate* isolate = this->isolate();
-
   // 2. If IsPromise(promise) is false, throw a TypeError exception.
   ThrowIfNotInstanceType(context, promise, JS_PROMISE_TYPE,
                          "Promise.prototype.then");
@@ -375,236 +401,164 @@ Node* PromiseBuiltinsAssembler::InternalPromiseThen(Node* context,
   Node* constructor = SpeciesConstructor(context, promise, promise_fun);
 
   // 4. Let resultCapability be ? NewPromiseCapability(C).
-  Callable call_callable = CodeFactory::Call(isolate);
-  Label fast_promise_capability(this), promise_capability(this),
-      perform_promise_then(this);
-  Variable var_deferred_promise(this, MachineRepresentation::kTagged),
-      var_deferred_on_resolve(this, MachineRepresentation::kTagged),
-      var_deferred_on_reject(this, MachineRepresentation::kTagged);
-
-  Branch(WordEqual(promise_fun, constructor), &fast_promise_capability,
-         &promise_capability);
-
-  Bind(&fast_promise_capability);
-  {
-    Node* const deferred_promise = AllocateAndInitJSPromise(context, promise);
-    var_deferred_promise.Bind(deferred_promise);
-    var_deferred_on_resolve.Bind(UndefinedConstant());
-    var_deferred_on_reject.Bind(UndefinedConstant());
-    Goto(&perform_promise_then);
-  }
-
-  Bind(&promise_capability);
-  {
-    Node* const capability = NewPromiseCapability(context, constructor);
-    var_deferred_promise.Bind(
-        LoadObjectField(capability, JSPromiseCapability::kPromiseOffset));
-    var_deferred_on_resolve.Bind(
-        LoadObjectField(capability, JSPromiseCapability::kResolveOffset));
-    var_deferred_on_reject.Bind(
-        LoadObjectField(capability, JSPromiseCapability::kRejectOffset));
-    Goto(&perform_promise_then);
-  }
+  Node* const result_capability =
+      Select(WordEqual(promise_fun, constructor),
+             [=]() { return AllocateAndInitJSPromise(context, promise); },
+             [=]() { return NewPromiseCapability(context, constructor); },
+             MachineRepresentation::kTagged);
 
   // 5. Return PerformPromiseThen(promise, onFulfilled, onRejected,
   //    resultCapability).
-  Bind(&perform_promise_then);
-  Node* const result = InternalPerformPromiseThen(
-      context, promise, on_resolve, on_reject, var_deferred_promise.value(),
-      var_deferred_on_resolve.value(), var_deferred_on_reject.value());
+  Node* const result = InternalPerformPromiseThen(context, promise, on_resolve,
+                                                  on_reject, result_capability);
   return result;
 }
 
-Node* PromiseBuiltinsAssembler::InternalPerformPromiseThen(
-    Node* context, Node* promise, Node* on_resolve, Node* on_reject,
-    Node* deferred_promise, Node* deferred_on_resolve,
-    Node* deferred_on_reject) {
+Node* PromiseBuiltinsAssembler::AllocatePromiseReaction(Node* capability,
+                                                        Node* on_fulfilled,
+                                                        Node* on_rejected) {
+  Node* reaction = Allocate(PromiseReaction::kSize);
+  StoreMapNoWriteBarrier(reaction, Heap::kPromiseReactionMapRootIndex);
+  StoreObjectFieldNoWriteBarrier(reaction, PromiseReaction::kNextOffset,
+                                 UndefinedConstant());
+  StoreObjectFieldNoWriteBarrier(
+      reaction, PromiseReaction::kPromiseCapabilityOffset, capability);
+  StoreObjectFieldNoWriteBarrier(
+      reaction, PromiseReaction::kFulfillReactionOffset, on_fulfilled);
+  StoreObjectFieldNoWriteBarrier(
+      reaction, PromiseReaction::kRejectReactionOffset, on_rejected);
+  return reaction;
+}
 
-  Variable var_on_resolve(this, MachineRepresentation::kTagged),
-      var_on_reject(this, MachineRepresentation::kTagged);
+void PromiseBuiltinsAssembler::AppendPromiseReaction(Node* promise,
+                                                     Node* reaction) {
+  CSA_SLOW_ASSERT(this, HasInstanceType(promise, JS_PROMISE_TYPE));
+  CSA_SLOW_ASSERT(this, HasInstanceType(reaction, PROMISE_REACTION_TYPE));
 
+  Variable var_current(this, MachineRepresentation::kTagged,
+                       LoadObjectField(promise, JSPromise::kQueueOffset));
+  Label if_empty(this), loop(this, &var_current), done(this);
+  Branch(IsUndefined(var_current.value()), &if_empty, &loop);
+
+  Bind(&if_empty);
+  StoreObjectField(promise, JSPromise::kQueueOffset, reaction);
+  Goto(&done);
+
+  Bind(&loop);
+  {
+    Node* const current = var_current.value();
+    Node* const next = LoadObjectField(current, PromiseReaction::kNextOffset);
+    var_current.Bind(next);
+    GotoIfNot(IsUndefined(next), &loop);
+
+    StoreObjectField(current, PromiseReaction::kNextOffset, reaction);
+    Goto(&done);
+  }
+
+  Bind(&done);
+}
+
+Node* PromiseBuiltinsAssembler::InternalPerformPromiseThen(Node* context,
+                                                           Node* promise,
+                                                           Node* on_resolve,
+                                                           Node* on_reject,
+                                                           Node* result) {
+  Isolate* const isolate = this->isolate();
+  CSA_ASSERT(this, HasInstanceType(promise, JS_PROMISE_TYPE));
+
+  Handle<Symbol> default_on_resolve =
+      isolate->factory()->promise_default_resolve_handler_symbol();
+  Handle<Symbol> default_on_reject =
+      isolate->factory()->promise_default_reject_handler_symbol();
+
+  Variable var_on_resolve(this, MachineRepresentation::kTagged,
+                          HeapConstant(default_on_resolve));
+  Variable var_on_reject(this, MachineRepresentation::kTagged,
+                         HeapConstant(default_on_reject));
+
+  Label onrejectcheck(this);
+  Label statuscheck(this);
+  Label if_pending(this);
+  Label if_settled(this);
+  Label return_result(this);
+
+  // If IsCallable(onFulfilled) is false, then let onFulfilled be undefined
+  GotoIf(TaggedIsSmi(on_resolve), &onrejectcheck);
+  GotoIfNot(IsCallable(on_resolve), &onrejectcheck);
   var_on_resolve.Bind(on_resolve);
-  var_on_reject.Bind(on_reject);
+  Goto(&onrejectcheck);
 
-  Label out(this), if_onresolvenotcallable(this), onrejectcheck(this),
-      append_callbacks(this);
-  GotoIf(TaggedIsSmi(on_resolve), &if_onresolvenotcallable);
-
-  Isolate* isolate = this->isolate();
-  Node* const on_resolve_map = LoadMap(on_resolve);
-  Branch(IsCallableMap(on_resolve_map), &onrejectcheck,
-         &if_onresolvenotcallable);
-
-  Bind(&if_onresolvenotcallable);
-  {
-    Node* const default_resolve_handler_symbol = HeapConstant(
-        isolate->factory()->promise_default_resolve_handler_symbol());
-    var_on_resolve.Bind(default_resolve_handler_symbol);
-    Goto(&onrejectcheck);
-  }
-
+  // If IsCallable(onRejected) is false, then let onRejected be undefined
   Bind(&onrejectcheck);
+  GotoIf(TaggedIsSmi(on_reject), &statuscheck);
+  GotoIfNot(IsCallable(on_reject), &statuscheck);
+  var_on_reject.Bind(on_reject);
+  Goto(&statuscheck);
+
+  Bind(&statuscheck);
+
+  // Let reaction be { [[Capability]]: resultCapability,
+  //                   [[ResolveHandler]]: onFulfilled,
+  //                   [[RejectHandler]]: onRejected }.
+  on_resolve = var_on_resolve.value();
+  on_reject = var_on_reject.value();
+  Node* reaction = AllocatePromiseReaction(result, on_resolve, on_reject);
+
+  Node* const status = LoadObjectField(promise, JSPromise::kStatusOffset);
+  Branch(SmiEqual(status, SmiConstant(v8::Promise::kPending)), &if_pending,
+         &if_settled);
+
+  Bind(&if_pending);
   {
-    Label if_onrejectnotcallable(this);
-    GotoIf(TaggedIsSmi(on_reject), &if_onrejectnotcallable);
-
-    Node* const on_reject_map = LoadMap(on_reject);
-    Branch(IsCallableMap(on_reject_map), &append_callbacks,
-           &if_onrejectnotcallable);
-
-    Bind(&if_onrejectnotcallable);
-    {
-      Node* const default_reject_handler_symbol = HeapConstant(
-          isolate->factory()->promise_default_reject_handler_symbol());
-      var_on_reject.Bind(default_reject_handler_symbol);
-      Goto(&append_callbacks);
-    }
+    // If promise.[[PromiseState]] is "pending", then append reaction to queue
+    AppendPromiseReaction(promise, reaction);
+    Goto(&return_result);
   }
 
-  Bind(&append_callbacks);
+  Bind(&if_settled);
   {
-    Label fulfilled_check(this);
-    Node* const status = LoadObjectField(promise, JSPromise::kStatusOffset);
-    GotoIfNot(SmiEqual(status, SmiConstant(v8::Promise::kPending)),
-              &fulfilled_check);
+    // If promise.[[PromiseState]] is "rejected" or "fulfilled", enqueue a
+    // new PromiseReactionJob with reaction.
+    Label enqueue_promise_reaction_job(this);
+    Label if_rejected(this);
+    Node* result_promise = nullptr;
+    Node* result_resolve = nullptr;
+    Node* result_reject = nullptr;
+    DeconstructPromiseCapability(result, &result_promise, &result_resolve,
+                                 &result_reject);
 
-    Node* const existing_deferred_promise =
-        LoadObjectField(promise, JSPromise::kDeferredPromiseOffset);
+    Branch(SmiEqual(status, SmiConstant(v8::Promise::kFulfilled)),
+           &enqueue_promise_reaction_job, &if_rejected);
 
-    Label if_noexistingcallbacks(this), if_existingcallbacks(this);
-    Branch(IsUndefined(existing_deferred_promise), &if_noexistingcallbacks,
-           &if_existingcallbacks);
-
-    Bind(&if_noexistingcallbacks);
+    Bind(&if_rejected);
     {
-      // Store callbacks directly in the slots.
-      StoreObjectField(promise, JSPromise::kDeferredPromiseOffset,
-                       deferred_promise);
-      StoreObjectField(promise, JSPromise::kDeferredOnResolveOffset,
-                       deferred_on_resolve);
-      StoreObjectField(promise, JSPromise::kDeferredOnRejectOffset,
-                       deferred_on_reject);
-      StoreObjectField(promise, JSPromise::kFulfillReactionsOffset,
-                       var_on_resolve.value());
-      StoreObjectField(promise, JSPromise::kRejectReactionsOffset,
-                       var_on_reject.value());
-      Goto(&out);
+      // If promise.[[PromiseState]] is "rejected" and promise is unhandled,
+      // perform HostPromiseRejectionTracker(promise, "handle").
+      CSA_ASSERT(this, SmiEqual(status, SmiConstant(v8::Promise::kRejected)));
+      GotoIf(PromiseHasHandler(promise), &enqueue_promise_reaction_job);
+      CallRuntime(Runtime::kPromiseRevokeReject, context, promise);
+      Goto(&enqueue_promise_reaction_job);
     }
 
-    Bind(&if_existingcallbacks);
-    {
-      Label if_singlecallback(this), if_multiplecallbacks(this);
-      BranchIfJSObject(existing_deferred_promise, &if_singlecallback,
-                       &if_multiplecallbacks);
+    Bind(&enqueue_promise_reaction_job);
+    Node* const value = LoadObjectField(promise, JSPromise::kResultOffset);
+    Node* const info =
+        AllocatePromiseReactionJobInfo(status, value, reaction, context);
 
-      Bind(&if_singlecallback);
-      {
-        // Create new FixedArrays to store callbacks, and migrate
-        // existing callbacks.
-        Node* const deferred_promise_arr =
-            AllocateFixedArray(FAST_ELEMENTS, IntPtrConstant(2));
-        StoreFixedArrayElement(deferred_promise_arr, 0,
-                               existing_deferred_promise);
-        StoreFixedArrayElement(deferred_promise_arr, 1, deferred_promise);
-
-        Node* const deferred_on_resolve_arr =
-            AllocateFixedArray(FAST_ELEMENTS, IntPtrConstant(2));
-        StoreFixedArrayElement(
-            deferred_on_resolve_arr, 0,
-            LoadObjectField(promise, JSPromise::kDeferredOnResolveOffset));
-        StoreFixedArrayElement(deferred_on_resolve_arr, 1, deferred_on_resolve);
-
-        Node* const deferred_on_reject_arr =
-            AllocateFixedArray(FAST_ELEMENTS, IntPtrConstant(2));
-        StoreFixedArrayElement(
-            deferred_on_reject_arr, 0,
-            LoadObjectField(promise, JSPromise::kDeferredOnRejectOffset));
-        StoreFixedArrayElement(deferred_on_reject_arr, 1, deferred_on_reject);
-
-        Node* const fulfill_reactions =
-            AllocateFixedArray(FAST_ELEMENTS, IntPtrConstant(2));
-        StoreFixedArrayElement(
-            fulfill_reactions, 0,
-            LoadObjectField(promise, JSPromise::kFulfillReactionsOffset));
-        StoreFixedArrayElement(fulfill_reactions, 1, var_on_resolve.value());
-
-        Node* const reject_reactions =
-            AllocateFixedArray(FAST_ELEMENTS, IntPtrConstant(2));
-        StoreFixedArrayElement(
-            reject_reactions, 0,
-            LoadObjectField(promise, JSPromise::kRejectReactionsOffset));
-        StoreFixedArrayElement(reject_reactions, 1, var_on_reject.value());
-
-        // Store new FixedArrays in promise.
-        StoreObjectField(promise, JSPromise::kDeferredPromiseOffset,
-                         deferred_promise_arr);
-        StoreObjectField(promise, JSPromise::kDeferredOnResolveOffset,
-                         deferred_on_resolve_arr);
-        StoreObjectField(promise, JSPromise::kDeferredOnRejectOffset,
-                         deferred_on_reject_arr);
-        StoreObjectField(promise, JSPromise::kFulfillReactionsOffset,
-                         fulfill_reactions);
-        StoreObjectField(promise, JSPromise::kRejectReactionsOffset,
-                         reject_reactions);
-        Goto(&out);
-      }
-
-      Bind(&if_multiplecallbacks);
-      {
-        AppendPromiseCallback(JSPromise::kDeferredPromiseOffset, promise,
-                              deferred_promise);
-        AppendPromiseCallback(JSPromise::kDeferredOnResolveOffset, promise,
-                              deferred_on_resolve);
-        AppendPromiseCallback(JSPromise::kDeferredOnRejectOffset, promise,
-                              deferred_on_reject);
-        AppendPromiseCallback(JSPromise::kFulfillReactionsOffset, promise,
-                              var_on_resolve.value());
-        AppendPromiseCallback(JSPromise::kRejectReactionsOffset, promise,
-                              var_on_reject.value());
-        Goto(&out);
-      }
-    }
-
-    Bind(&fulfilled_check);
-    {
-      Label reject(this);
-      Node* const result = LoadObjectField(promise, JSPromise::kResultOffset);
-      GotoIfNot(WordEqual(status, SmiConstant(v8::Promise::kFulfilled)),
-                &reject);
-
-      Node* info = AllocatePromiseReactionJobInfo(
-          result, var_on_resolve.value(), deferred_promise, deferred_on_resolve,
-          deferred_on_reject, context);
-      // TODO(gsathya): Move this to TF
-      CallRuntime(Runtime::kEnqueuePromiseReactionJob, context, info);
-      Goto(&out);
-
-      Bind(&reject);
-      {
-        Node* const has_handler = PromiseHasHandler(promise);
-        Label enqueue(this);
-
-        // TODO(gsathya): Fold these runtime calls and move to TF.
-        GotoIf(has_handler, &enqueue);
-        CallRuntime(Runtime::kPromiseRevokeReject, context, promise);
-        Goto(&enqueue);
-
-        Bind(&enqueue);
-        {
-          Node* info = AllocatePromiseReactionJobInfo(
-              result, var_on_reject.value(), deferred_promise,
-              deferred_on_resolve, deferred_on_reject, context);
-          // TODO(gsathya): Move this to TF
-          CallRuntime(Runtime::kEnqueuePromiseReactionJob, context, info);
-          Goto(&out);
-        }
-      }
-    }
+    // TODO(gsathya): Move this to TF
+    CallRuntime(Runtime::kEnqueuePromiseReactionJob, context, info);
+    Goto(&return_result);
   }
 
-  Bind(&out);
+  Bind(&return_result);
   PromiseSetHasHandler(promise);
-  return deferred_promise;
+  return Select(
+      HasInstanceType(result, JS_PROMISE_TYPE), [=]() { return result; },
+      [=]() {
+        CSA_ASSERT(this, HasInstanceType(result, JS_PROMISE_CAPABILITY_TYPE));
+        return LoadObjectField(result, JSPromiseCapability::kPromiseOffset);
+      },
+      MachineRepresentation::kTagged);
 }
 
 // Promise fast path implementations rely on unmodified JSPromise instances.
@@ -841,50 +795,30 @@ void PromiseBuiltinsAssembler::PromiseFulfill(
     v8::Promise::PromiseState status) {
   Label do_promisereset(this), debug_async_event_enqueue_recurring(this);
 
-  Node* const status_smi = SmiConstant(static_cast<int>(status));
-  Node* const deferred_promise =
-      LoadObjectField(promise, JSPromise::kDeferredPromiseOffset);
+  Node* const reactions = LoadObjectField(promise, JSPromise::kQueueOffset);
+  GotoIf(IsUndefined(reactions), &debug_async_event_enqueue_recurring);
 
-  GotoIf(IsUndefined(deferred_promise), &debug_async_event_enqueue_recurring);
-
-  Node* const tasks =
-      status == v8::Promise::kFulfilled
-          ? LoadObjectField(promise, JSPromise::kFulfillReactionsOffset)
-          : LoadObjectField(promise, JSPromise::kRejectReactionsOffset);
-
-  Node* const deferred_on_resolve =
-      LoadObjectField(promise, JSPromise::kDeferredOnResolveOffset);
-  Node* const deferred_on_reject =
-      LoadObjectField(promise, JSPromise::kDeferredOnRejectOffset);
-
-  Node* const info = AllocatePromiseReactionJobInfo(
-      result, tasks, deferred_promise, deferred_on_resolve, deferred_on_reject,
-      context);
-
+  // Enqueue reactions
+  Node* const info =
+      AllocatePromiseReactionJobInfo(status, result, reactions, context);
   CallRuntime(Runtime::kEnqueuePromiseReactionJob, context, info);
-  Goto(&debug_async_event_enqueue_recurring);
 
+  // Notify debugger
+  Goto(&debug_async_event_enqueue_recurring);
   Bind(&debug_async_event_enqueue_recurring);
   {
     GotoIfNot(IsDebugActive(), &do_promisereset);
     CallRuntime(Runtime::kDebugAsyncEventEnqueueRecurring, context, promise,
-                status_smi);
+                SmiConstant(status));
     Goto(&do_promisereset);
   }
 
+  // Cleanup Promise
   Bind(&do_promisereset);
   {
-    StoreObjectField(promise, JSPromise::kStatusOffset, status_smi);
+    StoreObjectField(promise, JSPromise::kStatusOffset, SmiConstant(status));
     StoreObjectField(promise, JSPromise::kResultOffset, result);
-    StoreObjectFieldRoot(promise, JSPromise::kDeferredPromiseOffset,
-                         Heap::kUndefinedValueRootIndex);
-    StoreObjectFieldRoot(promise, JSPromise::kDeferredOnResolveOffset,
-                         Heap::kUndefinedValueRootIndex);
-    StoreObjectFieldRoot(promise, JSPromise::kDeferredOnRejectOffset,
-                         Heap::kUndefinedValueRootIndex);
-    StoreObjectFieldRoot(promise, JSPromise::kFulfillReactionsOffset,
-                         Heap::kUndefinedValueRootIndex);
-    StoreObjectFieldRoot(promise, JSPromise::kRejectReactionsOffset,
+    StoreObjectFieldRoot(promise, JSPromise::kQueueOffset,
                          Heap::kUndefinedValueRootIndex);
   }
 }
@@ -1240,14 +1174,19 @@ TF_BUILTIN(PromiseHandleReject, PromiseBuiltinsAssembler) {
 
 TF_BUILTIN(PromiseHandle, PromiseBuiltinsAssembler) {
   Node* const value = Parameter(1);
-  Node* const handler = Parameter(2);
-  Node* const deferred_promise = Parameter(3);
-  Node* const deferred_on_resolve = Parameter(4);
-  Node* const deferred_on_reject = Parameter(5);
-  Node* const context = Parameter(8);
+  Node* const reaction = Parameter(2);
+  Node* const capability = Parameter(3);
+  Node* const context = Parameter(6);
+
   Isolate* isolate = this->isolate();
 
   Variable var_reason(this, MachineRepresentation::kTagged);
+
+  Node* deferred_promise = nullptr;
+  Node* deferred_on_resolve = nullptr;
+  Node* deferred_on_reject = nullptr;
+  DeconstructPromiseCapability(capability, &deferred_promise,
+                               &deferred_on_resolve, &deferred_on_reject);
 
   Node* const is_debug_active = IsDebugActive();
   Label run_handler(this), if_rejectpromise(this), promisehook_before(this),
@@ -1270,14 +1209,14 @@ TF_BUILTIN(PromiseHandle, PromiseBuiltinsAssembler) {
         if_internalhandler(this), if_customhandler(this, Label::kDeferred);
     Variable var_result(this, MachineRepresentation::kTagged);
 
-    Branch(IsSymbol(handler), &if_defaulthandler, &if_callablehandler);
+    Branch(IsSymbol(reaction), &if_defaulthandler, &if_callablehandler);
 
     Bind(&if_defaulthandler);
     {
       Label if_resolve(this), if_reject(this);
       Node* const default_resolve_handler_symbol = HeapConstant(
           isolate->factory()->promise_default_resolve_handler_symbol());
-      Branch(WordEqual(default_resolve_handler_symbol, handler), &if_resolve,
+      Branch(WordEqual(default_resolve_handler_symbol, reaction), &if_resolve,
              &if_reject);
 
       Bind(&if_resolve);
@@ -1298,7 +1237,7 @@ TF_BUILTIN(PromiseHandle, PromiseBuiltinsAssembler) {
     {
       Callable call_callable = CodeFactory::Call(isolate);
       Node* const result =
-          CallJS(call_callable, context, handler, UndefinedConstant(), value);
+          CallJS(call_callable, context, reaction, UndefinedConstant(), value);
       var_result.Bind(result);
       GotoIfException(result, &if_rejectpromise, &var_reason);
       Branch(IsUndefined(deferred_on_resolve), &if_internalhandler,
@@ -1642,8 +1581,7 @@ TF_BUILTIN(PromiseThenFinally, PromiseBuiltinsAssembler) {
   // 2.e Return PerformPromiseThen(promise, valueThunk, undefined,
   // promiseCapability).
   InternalPerformPromiseThen(context, promise, value_thunk, UndefinedConstant(),
-                             promise_capability, UndefinedConstant(),
-                             UndefinedConstant());
+                             promise_capability);
   Return(promise_capability);
 }
 
@@ -1703,8 +1641,7 @@ TF_BUILTIN(PromiseCatchFinally, PromiseBuiltinsAssembler) {
   // 2.e Return PerformPromiseThen(promise, thrower, undefined,
   // promiseCapability).
   InternalPerformPromiseThen(context, promise, thrower, UndefinedConstant(),
-                             promise_capability, UndefinedConstant(),
-                             UndefinedConstant());
+                             promise_capability);
   Return(promise_capability);
 }
 
@@ -1757,8 +1694,7 @@ TF_BUILTIN(PromiseFinally, PromiseBuiltinsAssembler) {
   {
     Node* deferred_promise = AllocateAndInitJSPromise(context, promise);
     InternalPerformPromiseThen(context, promise, var_then_finally.value(),
-                               var_catch_finally.value(), deferred_promise,
-                               UndefinedConstant(), UndefinedConstant());
+                               var_catch_finally.value(), deferred_promise);
     Return(deferred_promise);
   }
 

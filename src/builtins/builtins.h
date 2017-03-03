@@ -661,7 +661,7 @@ class Isolate;
   TFJ(PromiseCatch, 1)                                                         \
   TFJ(ResolvePromise, 2)                                                       \
   TFS(PromiseHandleReject, BUILTIN, kNoExtraICState, PromiseHandleReject, 1)   \
-  TFJ(PromiseHandle, 5)                                                        \
+  TFJ(PromiseHandle, 3)                                                        \
   TFJ(PromiseResolve, 1)                                                       \
   TFJ(PromiseReject, 1)                                                        \
   TFJ(InternalPromiseReject, 3)                                                \
