@@ -920,21 +920,9 @@ void JSPromise::JSPromiseVerify() {
   Isolate* isolate = GetIsolate();
   VerifySmiField(kStatusOffset);
   CHECK(result()->IsUndefined(isolate) || result()->IsObject());
-  CHECK(deferred_promise()->IsUndefined(isolate) ||
-        deferred_promise()->IsJSReceiver() ||
-        deferred_promise()->IsFixedArray());
-  CHECK(deferred_on_resolve()->IsUndefined(isolate) ||
-        deferred_on_resolve()->IsCallable() ||
-        deferred_on_resolve()->IsFixedArray());
-  CHECK(deferred_on_reject()->IsUndefined(isolate) ||
-        deferred_on_reject()->IsCallable() ||
-        deferred_on_reject()->IsFixedArray());
-  CHECK(fulfill_reactions()->IsUndefined(isolate) ||
-        fulfill_reactions()->IsCallable() || fulfill_reactions()->IsSymbol() ||
-        fulfill_reactions()->IsFixedArray());
-  CHECK(reject_reactions()->IsUndefined(isolate) ||
-        reject_reactions()->IsSymbol() || reject_reactions()->IsCallable() ||
-        reject_reactions()->IsFixedArray());
+
+  CHECK(queue()->IsUndefined(isolate) || queue()->IsPromiseReaction());
+  VerifyHeapPointer(queue());
 }
 
 void JSRegExp::JSRegExpVerify() {
@@ -1054,18 +1042,11 @@ void PromiseResolveThenableJobInfo::PromiseResolveThenableJobInfoVerify() {
 void PromiseReactionJobInfo::PromiseReactionJobInfoVerify() {
   Isolate* isolate = GetIsolate();
   CHECK(IsPromiseReactionJobInfo());
+  VerifySmiField(kStatusOffset);
+  CHECK(status() == v8::Promise::kFulfilled ||
+        status() == v8::Promise::kRejected);
   CHECK(value()->IsObject());
-  CHECK(tasks()->IsFixedArray() || tasks()->IsCallable() ||
-        tasks()->IsSymbol());
-  CHECK(deferred_promise()->IsUndefined(isolate) ||
-        deferred_promise()->IsJSReceiver() ||
-        deferred_promise()->IsFixedArray());
-  CHECK(deferred_on_resolve()->IsUndefined(isolate) ||
-        deferred_on_resolve()->IsCallable() ||
-        deferred_on_resolve()->IsFixedArray());
-  CHECK(deferred_on_reject()->IsUndefined(isolate) ||
-        deferred_on_reject()->IsCallable() ||
-        deferred_on_reject()->IsFixedArray());
+  CHECK(queue()->IsPromiseReaction());
   CHECK(context()->IsContext());
 }
 
@@ -1090,6 +1071,23 @@ void ModuleInfoEntry::ModuleInfoEntryVerify() {
   CHECK_IMPLIES(import_name()->IsString(), module_request() >= 0);
   CHECK_IMPLIES(export_name()->IsString() && import_name()->IsString(),
                 local_name()->IsUndefined(isolate));
+}
+
+void PromiseReaction::PromiseReactionVerify() {
+  CHECK(IsPromiseReaction());
+  Symbol* default_fulfill = GetHeap()->promise_default_resolve_handler_symbol();
+  Symbol* default_reject = GetHeap()->promise_default_reject_handler_symbol();
+
+  VerifyHeapPointer(next());
+  VerifyHeapPointer(promise_capability());
+  VerifyHeapPointer(fulfill_reaction());
+  VerifyHeapPointer(reject_reaction());
+
+  CHECK(promise_capability()->IsJSPromise() ||
+        promise_capability()->IsJSPromiseCapability());
+  CHECK(fulfill_reaction()->IsCallable() ||
+        fulfill_reaction() == default_fulfill);
+  CHECK(reject_reaction()->IsCallable() || reject_reaction() == default_reject);
 }
 
 void Module::ModuleVerify() {

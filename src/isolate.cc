@@ -1867,33 +1867,30 @@ bool InternalPromiseHasUserDefinedRejectHandler(Isolate* isolate,
     return true;
   }
 
-  Handle<Object> queue(promise->reject_reactions(), isolate);
-  Handle<Object> deferred_promise(promise->deferred_promise(), isolate);
-
+  Handle<Object> queue(promise->queue(), isolate);
   if (queue->IsUndefined(isolate)) {
     return false;
   }
 
-  if (queue->IsCallable()) {
-    return PromiseHandlerCheck(isolate, Handle<JSReceiver>::cast(queue),
-                               Handle<JSReceiver>::cast(deferred_promise));
-  }
+  DCHECK(queue->IsPromiseReaction());
+  Handle<PromiseReaction> current(PromiseReaction::cast(*queue));
 
-  if (queue->IsSymbol()) {
-    return InternalPromiseHasUserDefinedRejectHandler(
-        isolate, Handle<JSPromise>::cast(deferred_promise));
-  }
+  while (true) {
+    Handle<HeapObject> handler(current->reject_reaction());
+    Handle<JSReceiver> deferred_promise = current->DeferredPromise();
 
-  Handle<FixedArray> queue_arr = Handle<FixedArray>::cast(queue);
-  Handle<FixedArray> deferred_promise_arr =
-      Handle<FixedArray>::cast(deferred_promise);
-  for (int i = 0; i < deferred_promise_arr->length(); i++) {
-    Handle<JSReceiver> queue_item(JSReceiver::cast(queue_arr->get(i)));
-    Handle<JSReceiver> deferred_promise_item(
-        JSReceiver::cast(deferred_promise_arr->get(i)));
-    if (PromiseHandlerCheck(isolate, queue_item, deferred_promise_item)) {
+    if (handler->IsSymbol()) {
+      if (InternalPromiseHasUserDefinedRejectHandler(
+              isolate, Handle<JSPromise>::cast(deferred_promise)))
+        return true;
+      continue;
+    } else if (PromiseHandlerCheck(isolate, Handle<JSReceiver>::cast(handler),
+                                   deferred_promise)) {
       return true;
     }
+
+    if (current->next()->IsUndefined(isolate)) break;
+    current = handle(PromiseReaction::cast(current->next()));
   }
 
   return false;
@@ -3333,40 +3330,29 @@ void Isolate::PromiseReactionJob(Handle<PromiseReactionJobInfo> info,
                                  MaybeHandle<Object>* result,
                                  MaybeHandle<Object>* maybe_exception) {
   Handle<Object> value(info->value(), this);
-  Handle<Object> tasks(info->tasks(), this);
   Handle<JSFunction> promise_handle_fn = promise_handle();
   Handle<Object> undefined = factory()->undefined_value();
-  Handle<Object> deferred_promise(info->deferred_promise(), this);
 
-  if (deferred_promise->IsFixedArray()) {
-    DCHECK(tasks->IsFixedArray());
-    Handle<FixedArray> deferred_promise_arr =
-        Handle<FixedArray>::cast(deferred_promise);
-    Handle<FixedArray> deferred_on_resolve_arr(
-        FixedArray::cast(info->deferred_on_resolve()), this);
-    Handle<FixedArray> deferred_on_reject_arr(
-        FixedArray::cast(info->deferred_on_reject()), this);
-    Handle<FixedArray> tasks_arr = Handle<FixedArray>::cast(tasks);
-    for (int i = 0; i < deferred_promise_arr->length(); i++) {
-      Handle<Object> argv[] = {value, handle(tasks_arr->get(i), this),
-                               handle(deferred_promise_arr->get(i), this),
-                               handle(deferred_on_resolve_arr->get(i), this),
-                               handle(deferred_on_reject_arr->get(i), this)};
-      *result = Execution::TryCall(
-          this, promise_handle_fn, undefined, arraysize(argv), argv,
-          Execution::MessageHandling::kReport, maybe_exception);
-      // If execution is terminating, just bail out.
-      if (result->is_null() && maybe_exception->is_null()) {
-        return;
-      }
-    }
-  } else {
-    Handle<Object> argv[] = {value, tasks, deferred_promise,
-                             handle(info->deferred_on_resolve(), this),
-                             handle(info->deferred_on_reject(), this)};
+  DCHECK(info->status() == v8::Promise::kFulfilled ||
+         info->status() == v8::Promise::kRejected);
+
+  Handle<PromiseReaction> queue(info->queue());
+  while (true) {
+    Handle<Object> capability(queue->promise_capability(), this);
+    Handle<Object> reaction(info->status() == v8::Promise::kFulfilled
+                                ? queue->fulfill_reaction()
+                                : queue->reject_reaction(),
+                            this);
+    Handle<Object> argv[] = {value, reaction, capability};
     *result = Execution::TryCall(
         this, promise_handle_fn, undefined, arraysize(argv), argv,
         Execution::MessageHandling::kReport, maybe_exception);
+
+    // If execution is terminating, just bail out.
+    if (result->is_null() && maybe_exception->is_null()) return;
+
+    if (queue->next()->IsUndefined(this)) break;
+    queue = handle(PromiseReaction::cast(queue->next()), this);
   }
 }
 

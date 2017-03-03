@@ -82,8 +82,7 @@ Node* AsyncBuiltinsAssembler::Await(
   Goto(&do_perform_promise_then);
   Bind(&do_perform_promise_then);
   InternalPerformPromiseThen(context, wrapped_value, on_resolve, on_reject,
-                             throwaway_promise, UndefinedConstant(),
-                             UndefinedConstant());
+                             throwaway_promise);
 
   return wrapped_value;
 }

@@ -297,6 +297,7 @@ Type::bitset BitsetType::Lub(i::Map* map) {
     case PROPERTY_CELL_TYPE:
     case MODULE_TYPE:
     case MODULE_INFO_ENTRY_TYPE:
+    case PROMISE_REACTION_TYPE:
       return kOtherInternal;
 
     // Remaining instance types are unsupported for now. If any of them do
