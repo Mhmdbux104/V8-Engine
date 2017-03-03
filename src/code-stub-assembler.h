@@ -576,6 +576,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* AllocateFixedArray(ElementsKind kind, Node* capacity,
                            ParameterMode mode = INTPTR_PARAMETERS,
                            AllocationFlags flags = kNone);
+  Node* AllocateFixedArray(ElementsKind kind, int capacity,
+                           AllocationFlags flags = kNone) {
+    return AllocateFixedArray(kind, IntPtrConstant(capacity), INTPTR_PARAMETERS,
+                              flags);
+  }
 
   // Perform CreateArrayIterator (ES6 #sec-createarrayiterator).
   Node* CreateArrayIterator(Node* array, Node* array_map, Node* array_type,
@@ -1250,10 +1255,18 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // Promise helpers
   Node* IsPromiseHookEnabledOrDebugIsActive();
 
-  Node* AllocatePromiseReactionJobInfo(Node* value, Node* tasks,
-                                       Node* deferred_promise,
-                                       Node* deferred_on_resolve,
-                                       Node* deferred_on_reject, Node* context);
+  // status = v8::Promise::kFulfilled || v8::Promise::kRejected
+  // queue = PromiseReaction instance
+  Node* AllocatePromiseReactionJobInfo(Node* status, Node* value, Node* queue,
+                                       Node* context);
+
+  Node* AllocatePromiseReactionJobInfo(int status, Node* value, Node* queue,
+                                       Node* context) {
+    DCHECK(status == v8::Promise::kFulfilled ||
+           status == v8::Promise::kRejected);
+    return AllocatePromiseReactionJobInfo(SmiConstant(status), value, queue,
+                                          context);
+  }
 
   // Helpers for StackFrame markers.
   Node* MarkerIsFrameType(Node* marker_or_function,
