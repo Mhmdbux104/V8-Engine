@@ -1825,14 +1825,17 @@ TEST(AllocatePromiseReactionJobInfo) {
   PromiseBuiltinsAssembler p(data.state());
 
   Node* const context = m.Parameter(kNumParams + 2);
-  Node* const tasks = m.AllocateFixedArray(FAST_ELEMENTS, m.IntPtrConstant(1));
-  m.StoreFixedArrayElement(tasks, 0, m.UndefinedConstant());
-  Node* const deferred_promise =
-      m.AllocateFixedArray(FAST_ELEMENTS, m.IntPtrConstant(1));
-  m.StoreFixedArrayElement(deferred_promise, 0, m.UndefinedConstant());
+  Node* const promise = p.AllocateAndInitJSPromise(context);
+  Handle<Symbol> resolve =
+      m.factory()->promise_default_resolve_handler_symbol();
+  Handle<Symbol> reject =
+      m.factory()->promise_default_reject_handler_symbol();
+
+  Node* const reaction = p.AllocatePromiseReaction(
+      promise, m.HeapConstant(resolve), m.HeapConstant(reject));
+
   Node* const info = m.AllocatePromiseReactionJobInfo(
-      m.SmiConstant(1), tasks, deferred_promise, m.UndefinedConstant(),
-      m.UndefinedConstant(), context);
+      v8::Promise::kFulfilled, m.SmiConstant(1), reaction, context);
   m.Return(info);
 
   Handle<Code> code = data.GenerateCode();
@@ -1845,10 +1848,11 @@ TEST(AllocatePromiseReactionJobInfo) {
   Handle<PromiseReactionJobInfo> promise_info =
       Handle<PromiseReactionJobInfo>::cast(result);
   CHECK_EQ(Smi::FromInt(1), promise_info->value());
-  CHECK(promise_info->tasks()->IsFixedArray());
-  CHECK(promise_info->deferred_promise()->IsFixedArray());
-  CHECK(promise_info->deferred_on_resolve()->IsUndefined(isolate));
-  CHECK(promise_info->deferred_on_reject()->IsUndefined(isolate));
+
+  Handle<PromiseReaction> queue(PromiseReaction::cast(promise_info->queue()));
+  CHECK(queue->promise_capability()->IsJSPromise());
+  CHECK(queue->next()->IsUndefined(isolate));
+
   CHECK(promise_info->context()->IsContext());
 }
 

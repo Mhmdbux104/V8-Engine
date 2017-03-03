@@ -364,6 +364,7 @@ const int kStubMinorKeyBits = kSmiValueSize - kStubMajorKeyBits - 1;
   V(CONSTANT_ELEMENTS_PAIR_TYPE)                                \
   V(MODULE_TYPE)                                                \
   V(MODULE_INFO_ENTRY_TYPE)                                     \
+  V(PROMISE_REACTION_TYPE)                                      \
   V(FIXED_ARRAY_TYPE)                                           \
   V(TRANSITION_ARRAY_TYPE)                                      \
   V(SHARED_FUNCTION_INFO_TYPE)                                  \
@@ -532,7 +533,8 @@ const int kStubMinorKeyBits = kSmiValueSize - kStubMajorKeyBits - 1;
   V(CONTEXT_EXTENSION, ContextExtension, context_extension)                  \
   V(CONSTANT_ELEMENTS_PAIR, ConstantElementsPair, constant_elements_pair)    \
   V(MODULE, Module, module)                                                  \
-  V(MODULE_INFO_ENTRY, ModuleInfoEntry, module_info_entry)
+  V(MODULE_INFO_ENTRY, ModuleInfoEntry, module_info_entry)                   \
+  V(PROMISE_REACTION, PromiseReaction, promise_reaction)
 
 // We use the full 8 bits of the instance_type field to encode heap object
 // instance types.  The high-order bit (bit 7) is set if the object is not a
@@ -703,6 +705,7 @@ enum InstanceType {
   CONSTANT_ELEMENTS_PAIR_TYPE,
   MODULE_TYPE,
   MODULE_INFO_ENTRY_TYPE,
+  PROMISE_REACTION_TYPE,
   FIXED_ARRAY_TYPE,
   TRANSITION_ARRAY_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
@@ -6402,32 +6405,25 @@ class PromiseResolveThenableJobInfo : public Struct {
   DISALLOW_IMPLICIT_CONSTRUCTORS(PromiseResolveThenableJobInfo);
 };
 
-class JSPromise;
-
+class PromiseReaction;
 // Struct to hold state required for PromiseReactionJob.
 class PromiseReactionJobInfo : public Struct {
  public:
+  // [status] is either v8::Promise::kFulfilled, or v8::Promise::kRejected.
+  DECL_INT_ACCESSORS(status)
+
+  // [value] the settled value of the resolved Promise being reacted to
   DECL_ACCESSORS(value, Object)
-  DECL_ACCESSORS(tasks, Object)
 
-  // Check comment in JSPromise for information on what state these
-  // deferred fields could be in.
-  DECL_ACCESSORS(deferred_promise, Object)
-  DECL_ACCESSORS(deferred_on_resolve, Object)
-  DECL_ACCESSORS(deferred_on_reject, Object)
-
-  DECL_INT_ACCESSORS(debug_id)
+  // [queue] A singly linked list of [PromiseReaction] objects
+  DECL_ACCESSORS(queue, PromiseReaction)
 
   DECL_ACCESSORS(context, Context)
 
-  static const int kValueOffset = Struct::kHeaderSize;
-  static const int kTasksOffset = kValueOffset + kPointerSize;
-  static const int kDeferredPromiseOffset = kTasksOffset + kPointerSize;
-  static const int kDeferredOnResolveOffset =
-      kDeferredPromiseOffset + kPointerSize;
-  static const int kDeferredOnRejectOffset =
-      kDeferredOnResolveOffset + kPointerSize;
-  static const int kContextOffset = kDeferredOnRejectOffset + kPointerSize;
+  static const int kStatusOffset = Struct::kHeaderSize;
+  static const int kValueOffset = kStatusOffset + kPointerSize;
+  static const int kQueueOffset = kValueOffset + kPointerSize;
+  static const int kContextOffset = kQueueOffset + kPointerSize;
   static const int kSize = kContextOffset + kPointerSize;
 
   DECLARE_CAST(PromiseReactionJobInfo)
@@ -8412,29 +8408,39 @@ class JSPromiseCapability : public JSObject {
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSPromiseCapability);
 };
 
+class PromiseReaction : public Struct {
+ public:
+  DECLARE_CAST(PromiseReaction)
+
+  // Dispatched behavior.
+  DECLARE_PRINTER(PromiseReaction)
+  DECLARE_VERIFIER(PromiseReaction)
+
+  DECL_ACCESSORS(next, HeapObject)
+  DECL_ACCESSORS(promise_capability, HeapObject)
+  DECL_ACCESSORS(fulfill_reaction, HeapObject)
+  DECL_ACCESSORS(reject_reaction, HeapObject)
+
+  inline Handle<JSReceiver> DeferredPromise() const;
+
+  static const int kNextOffset = Struct::kHeaderSize;
+  static const int kPromiseCapabilityOffset = kNextOffset + kPointerSize;
+  static const int kFulfillReactionOffset =
+      kPromiseCapabilityOffset + kPointerSize;
+  static const int kRejectReactionOffset =
+      kFulfillReactionOffset + kPointerSize;
+  static const int kSize = kRejectReactionOffset + kPointerSize;
+};
+
 class JSPromise : public JSObject {
  public:
   DECL_INT_ACCESSORS(status)
   DECL_ACCESSORS(result, Object)
 
-  // There are 3 possible states for these fields --
-  // 1) Undefined -- This is the zero state when there is no callback
-  // or deferred fields registered.
-  //
-  // 2) Object -- There is a single callback directly attached to the
-  // fulfill_reactions, reject_reactions and the deferred fields are
-  // directly attached to the slots. In this state, deferred_promise
-  // is a JSReceiver and deferred_on_{resolve, reject} are Callables.
-  //
-  // 3) FixedArray -- There is more than one callback and deferred
-  // fields attached to a FixedArray.
-  //
-  // The callback can be a Callable or a Symbol.
-  DECL_ACCESSORS(deferred_promise, Object)
-  DECL_ACCESSORS(deferred_on_resolve, Object)
-  DECL_ACCESSORS(deferred_on_reject, Object)
-  DECL_ACCESSORS(fulfill_reactions, Object)
-  DECL_ACCESSORS(reject_reactions, Object)
+  // [queue] is a singly-linked list of PromiseReaction objects. It is empty
+  // if it holds the value `undefined`, otherwise it points to the first item
+  // in the list.
+  DECL_ACCESSORS(queue, HeapObject)
 
   DECL_INT_ACCESSORS(flags)
 
@@ -8456,16 +8462,8 @@ class JSPromise : public JSObject {
   // Layout description.
   static const int kStatusOffset = JSObject::kHeaderSize;
   static const int kResultOffset = kStatusOffset + kPointerSize;
-  static const int kDeferredPromiseOffset = kResultOffset + kPointerSize;
-  static const int kDeferredOnResolveOffset =
-      kDeferredPromiseOffset + kPointerSize;
-  static const int kDeferredOnRejectOffset =
-      kDeferredOnResolveOffset + kPointerSize;
-  static const int kFulfillReactionsOffset =
-      kDeferredOnRejectOffset + kPointerSize;
-  static const int kRejectReactionsOffset =
-      kFulfillReactionsOffset + kPointerSize;
-  static const int kFlagsOffset = kRejectReactionsOffset + kPointerSize;
+  static const int kQueueOffset = kResultOffset + kPointerSize;
+  static const int kFlagsOffset = kQueueOffset + kPointerSize;
   static const int kSize = kFlagsOffset + kPointerSize;
 
   // Flags layout.

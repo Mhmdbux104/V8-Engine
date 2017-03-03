@@ -139,9 +139,8 @@ void AsyncFromSyncBuiltinsAssembler::Generate_AsyncFromSyncIteratorMethod(
 
   // Perform ! PerformPromiseThen(valueWrapperCapability.[[Promise]],
   //     onFulfilled, undefined, promiseCapability).
-  Node* const undefined = UndefinedConstant();
-  InternalPerformPromiseThen(context, wrapper, on_fulfilled, undefined, promise,
-                             undefined, undefined);
+  InternalPerformPromiseThen(context, wrapper, on_fulfilled,
+                             UndefinedConstant(), promise);
   Return(promise);
 
   Bind(&reject_promise);
