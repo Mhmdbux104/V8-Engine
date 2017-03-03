@@ -1194,9 +1194,34 @@ ModuleResult DecodeWasmModule(Isolate* isolate, const byte* module_start,
   ModuleDecoder decoder(zone, module_start, module_end, origin);
   ModuleResult result = decoder.DecodeModule(verify_functions);
   // TODO(bradnelson): Improve histogram handling of size_t.
-  // TODO(titzer): this isn't accurate, since it doesn't count the data
-  // allocated on the C++ heap.
-  // https://bugs.chromium.org/p/chromium/issues/detail?id=657320
+  if (result.ok()) {
+    isolate->counters()->wasm_decode_module_peak_memory_bytes()->AddSample(
+        static_cast<int>(result.val->signatures.size() * sizeof(FunctionSig*)));
+
+    isolate->counters()->wasm_decode_module_peak_memory_bytes()->AddSample(
+        static_cast<int>(sizeof(*result.val)));
+
+    isolate->counters()->wasm_decode_module_peak_memory_bytes()->AddSample(
+        static_cast<int>(result.val->functions.size() * sizeof(WasmFunction)));
+
+    isolate->counters()->wasm_decode_module_peak_memory_bytes()->AddSample(
+        static_cast<int>(result.val->data_segments.size() *
+                         sizeof(WasmDataSegment)));
+
+    isolate->counters()->wasm_decode_module_peak_memory_bytes()->AddSample(
+        static_cast<int>(result.val->function_tables.size() *
+                         sizeof(WasmIndirectFunctionTable)));
+
+    isolate->counters()->wasm_decode_module_peak_memory_bytes()->AddSample(
+        static_cast<int>(result.val->import_table.size() * sizeof(WasmImport)));
+
+    isolate->counters()->wasm_decode_module_peak_memory_bytes()->AddSample(
+        static_cast<int>(result.val->export_table.size() * sizeof(WasmExport)));
+
+    isolate->counters()->wasm_decode_module_peak_memory_bytes()->AddSample(
+        static_cast<int>(result.val->table_inits.size() *
+                         sizeof(WasmTableInit)));
+  }
   isolate->counters()->wasm_decode_module_peak_memory_bytes()->AddSample(
       static_cast<int>(zone->allocation_size()));
   return result;
