@@ -12,7 +12,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-BasicBlock::BasicBlock(Zone* zone, Id id)
+BasicBlock::BasicBlock(Zone* zone, Id id, const char* name)
     : loop_number_(-1),
       rpo_number_(-1),
       deferred_(false),
@@ -27,8 +27,13 @@ BasicBlock::BasicBlock(Zone* zone, Id id)
       nodes_(zone),
       successors_(zone),
       predecessors_(zone),
-      id_(id) {}
-
+      id_(id)
+#if DEBUG
+      ,
+      name_(name)
+#endif
+{
+}
 
 bool BasicBlock::LoopContains(BasicBlock* block) const {
   // RPO numbers must be initialized.
@@ -93,6 +98,22 @@ BasicBlock* BasicBlock::GetCommonDominator(BasicBlock* b1, BasicBlock* b2) {
   return b1;
 }
 
+std::ostream& operator<<(std::ostream& os, const BasicBlock* block) {
+  os << "B" << block->id();
+#if DEBUG
+  if (block->name()) {
+    os << " (" << block->name() << ")";
+  }
+  int i = 0;
+  while (block->PredecessorCount() > 0 && i++ < 4) {
+    block = block->predecessors().front();
+    os << " <= "
+       << "B" << block->id();
+    if (block->name()) os << " (" << block->name() << ")";
+  }
+#endif
+  return os;
+}
 
 std::ostream& operator<<(std::ostream& os, const BasicBlock::Control& c) {
   switch (c) {
@@ -161,10 +182,9 @@ bool Schedule::SameBasicBlock(Node* a, Node* b) const {
   return block != nullptr && block == this->block(b);
 }
 
-
-BasicBlock* Schedule::NewBasicBlock() {
+BasicBlock* Schedule::NewBasicBlock(const char* name) {
   BasicBlock* block = new (zone_)
-      BasicBlock(zone_, BasicBlock::Id::FromSize(all_blocks_.size()));
+      BasicBlock(zone_, BasicBlock::Id::FromSize(all_blocks_.size()), name);
   all_blocks_.push_back(block);
   return block;
 }

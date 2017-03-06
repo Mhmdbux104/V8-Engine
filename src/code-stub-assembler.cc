@@ -6167,10 +6167,9 @@ Node* CodeStubAssembler::EnumLength(Node* map) {
 
 void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
                                        Label* use_runtime) {
-  Variable current_js_object(this, MachineRepresentation::kTagged, receiver);
-
-  Variable current_map(this, MachineRepresentation::kTagged,
-                       LoadMap(current_js_object.value()));
+  VARIABLE(current_js_object, MachineRepresentation::kTagged, receiver);
+  VARIABLE(current_map, MachineRepresentation::kTagged,
+           LoadMap(current_js_object.value()));
 
   // These variables are updated in the loop below.
   Variable* loop_vars[2] = {&current_js_object, &current_map};
@@ -6188,7 +6187,7 @@ void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
 
   // Check that there are no elements. |current_js_object| contains
   // the current JS object we've reached through the prototype chain.
-  Bind(&loop);
+  BIND(&loop);
   {
     Label if_elements(this), if_no_elements(this);
     Node* elements = LoadElements(current_js_object.value());
@@ -6196,7 +6195,7 @@ void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
     // Check that there are no elements.
     Branch(WordEqual(elements, empty_fixed_array), &if_no_elements,
            &if_elements);
-    Bind(&if_elements);
+    BIND(&if_elements);
     {
       // Second chance, the object may be using the empty slow element
       // dictionary.
@@ -6206,7 +6205,7 @@ void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
              &if_no_elements);
     }
 
-    Bind(&if_no_elements);
+    BIND(&if_no_elements);
     {
       // Update map prototype.
       current_js_object.Bind(LoadMapPrototype(current_map.value()));
@@ -6215,13 +6214,13 @@ void CodeStubAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
     }
   }
 
-  Bind(&next);
+  BIND(&next);
   {
     // For all objects but the receiver, check that the cache is empty.
     current_map.Bind(LoadMap(current_js_object.value()));
     Node* enum_length = EnumLength(current_map.value());
     Node* zero_constant = SmiConstant(Smi::kZero);
-    Branch(WordEqual(enum_length, zero_constant), &loop, use_runtime);
+    Branch(WordEqual(enum_length, zero_constant), &loop, &foo);
   }
 }
 

@@ -18,9 +18,6 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-#define XSTR(A) #A
-#define STR(A) XSTR(A)
-
 #define UNIQUE_VAR() "var a" STR(__COUNTER__) " = 0;\n"
 
 #define REPEAT_2(...) __VA_ARGS__ __VA_ARGS__

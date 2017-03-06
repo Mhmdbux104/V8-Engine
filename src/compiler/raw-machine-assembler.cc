@@ -279,12 +279,11 @@ Node* RawMachineAssembler::CallCFunction8(
   return AddNode(common()->Call(descriptor), arraysize(args), args);
 }
 
-
-void RawMachineAssembler::Bind(RawMachineLabel* label) {
+void RawMachineAssembler::Bind(RawMachineLabel* label, const char* name) {
   DCHECK(current_block_ == nullptr);
   DCHECK(!label->bound_);
   label->bound_ = true;
-  current_block_ = EnsureBlock(label);
+  current_block_ = EnsureBlock(label, name);
   current_block_->set_deferred(label->deferred_);
 }
 
@@ -294,9 +293,13 @@ BasicBlock* RawMachineAssembler::Use(RawMachineLabel* label) {
   return EnsureBlock(label);
 }
 
-
-BasicBlock* RawMachineAssembler::EnsureBlock(RawMachineLabel* label) {
-  if (label->block_ == nullptr) label->block_ = schedule()->NewBasicBlock();
+BasicBlock* RawMachineAssembler::EnsureBlock(RawMachineLabel* label,
+                                             const char* name) {
+  if (label->block_ == nullptr) {
+    label->block_ = schedule()->NewBasicBlock(name);
+  } else if (name != nullptr) {
+    label->block_->set_name(name);
+  }
   return label->block_;
 }
 
@@ -304,6 +307,10 @@ BasicBlock* RawMachineAssembler::EnsureBlock(RawMachineLabel* label) {
 BasicBlock* RawMachineAssembler::CurrentBlock() {
   DCHECK(current_block_);
   return current_block_;
+}
+
+void RawMachineAssembler::PrintCurrentBlock(std::ostream& os) {
+  os << CurrentBlock();
 }
 
 Node* RawMachineAssembler::Phi(MachineRepresentation rep, int input_count,
