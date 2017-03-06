@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb8f153b_4a1d1fdf",
+        "filename": "src/builtins/builtins-forin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-06T12:31:01Z",
+      "side": 1,
+      "message": "no need to have this Variable.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 10
+      },
+      "revId": "0639b50b75d93151072aa2a7487f40e525da1191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8780ae_91851d6d",
+        "filename": "src/builtins/builtins-forin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-06T12:31:01Z",
+      "side": 1,
+      "message": "no need to have this Variable.",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "0639b50b75d93151072aa2a7487f40e525da1191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03a726f0_c2a5f585",
+        "filename": "src/builtins/builtins-forin.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-06T12:31:01Z",
+      "side": 1,
+      "message": "nit: outdated comment",
+      "range": {
+        "startLine": 152,
+        "startChar": 39,
+        "endLine": 152,
+        "endChar": 67
+      },
+      "revId": "0639b50b75d93151072aa2a7487f40e525da1191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
