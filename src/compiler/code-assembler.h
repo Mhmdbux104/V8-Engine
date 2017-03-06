@@ -238,7 +238,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   void Unreachable();
   void Comment(const char* format, ...);
 
-  void Bind(Label* label);
+  void Bind(Label* label, const char* name = nullptr);
   void Goto(Label* label);
   void GotoIf(Node* condition, Label* true_label);
   void GotoIfNot(Node* condition, Label* false_label);
@@ -419,6 +419,14 @@ class CodeAssemblerVariable {
                                  MachineRepresentation rep);
   CodeAssemblerVariable(CodeAssembler* assembler, MachineRepresentation rep,
                         Node* initial_value);
+#if DEBUG
+  CodeAssemblerVariable(CodeAssembler* assembler, const char* name,
+                        const char* file_position, MachineRepresentation rep);
+  CodeAssemblerVariable(CodeAssembler* assembler, const char* name,
+                        const char* file_position, MachineRepresentation rep,
+                        Node* initial_value);
+#endif  // DEBUG
+
   ~CodeAssemblerVariable();
   void Bind(Node* value);
   Node* value() const;
@@ -426,12 +434,17 @@ class CodeAssemblerVariable {
   bool IsBound() const;
 
  private:
+  class Impl;
   friend class CodeAssemblerLabel;
   friend class CodeAssemblerState;
-  class Impl;
+  friend std::ostream& operator<<(std::ostream&, const Impl*);
+  friend std::ostream& operator<<(std::ostream&, const CodeAssemblerVariable*);
   Impl* impl_;
   CodeAssemblerState* state_;
 };
+
+std::ostream& operator<<(std::ostream&, const CodeAssemblerVariable*);
+std::ostream& operator<<(std::ostream&, const CodeAssemblerVariable::Impl*);
 
 class CodeAssemblerLabel {
  public:
@@ -459,7 +472,7 @@ class CodeAssemblerLabel {
  private:
   friend class CodeAssembler;
 
-  void Bind();
+  void Bind(const char* block_name = nullptr);
   void MergeVariables();
 
   bool bound_;
@@ -492,6 +505,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
 
   const char* name() const { return name_; }
   int parameter_count() const;
+  void PrintCurrentBlock(std::ostream& os);
 
  private:
   friend class CodeAssembler;

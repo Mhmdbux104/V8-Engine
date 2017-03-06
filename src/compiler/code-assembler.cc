@@ -73,11 +73,15 @@ CodeAssemblerState::CodeAssemblerState(Isolate* isolate, Zone* zone,
 
 CodeAssemblerState::~CodeAssemblerState() {}
 
+CodeAssembler::~CodeAssembler() {}
+
 int CodeAssemblerState::parameter_count() const {
   return static_cast<int>(raw_assembler_->call_descriptor()->ParameterCount());
 }
 
-CodeAssembler::~CodeAssembler() {}
+void CodeAssemblerState::PrintCurrentBlock(std::ostream& os) {
+  raw_assembler_->PrintCurrentBlock(os);
+}
 
 class BreakOnNodeDecorator final : public GraphDecorator {
  public:
@@ -304,7 +308,9 @@ void CodeAssembler::Comment(const char* format, ...) {
   raw_assembler()->Comment(copy);
 }
 
-void CodeAssembler::Bind(Label* label) { return label->Bind(); }
+void CodeAssembler::Bind(Label* label, const char* name) {
+  return label->Bind(name);
+}
 
 Node* CodeAssembler::LoadFramePointer() {
   return raw_assembler()->LoadFramePointer();
@@ -708,8 +714,22 @@ RawMachineAssembler* CodeAssembler::raw_assembler() const {
 class CodeAssemblerVariable::Impl : public ZoneObject {
  public:
   explicit Impl(MachineRepresentation rep) : value_(nullptr), rep_(rep) {}
+#if DEBUG
+  explicit Impl(const char* name, const char* file_position,
+                MachineRepresentation rep)
+      : value_(nullptr),
+        rep_(rep),
+        name_(name),
+        file_position_(file_position) {}
+  const char* name() const { return name_; }
+  const char* file_position() const { return file_position_; }
+#endif  // DEBUG
   Node* value_;
   MachineRepresentation rep_;
+#if DEBUG
+  const char* name_;
+  const char* file_position_;
+#endif  // DEBUG
 };
 
 CodeAssemblerVariable::CodeAssemblerVariable(CodeAssembler* assembler,
@@ -725,6 +745,27 @@ CodeAssemblerVariable::CodeAssemblerVariable(CodeAssembler* assembler,
   Bind(initial_value);
 }
 
+#if DEBUG
+
+CodeAssemblerVariable::CodeAssemblerVariable(CodeAssembler* assembler,
+                                             const char* name,
+                                             const char* file_position,
+                                             MachineRepresentation rep)
+    : impl_(new (assembler->zone()) Impl(name, file_position, rep)),
+      state_(assembler->state()) {
+  state_->variables_.insert(impl_);
+}
+
+CodeAssemblerVariable::CodeAssemblerVariable(CodeAssembler* assembler,
+                                             const char* name,
+                                             const char* file_position,
+                                             MachineRepresentation rep,
+                                             Node* initial_value)
+    : CodeAssemblerVariable(assembler, name, file_position, rep) {
+  Bind(initial_value);
+}
+#endif  // DEBUG
+
 CodeAssemblerVariable::~CodeAssemblerVariable() {
   state_->variables_.erase(impl_);
 }
@@ -732,13 +773,38 @@ CodeAssemblerVariable::~CodeAssemblerVariable() {
 void CodeAssemblerVariable::Bind(Node* value) { impl_->value_ = value; }
 
 Node* CodeAssemblerVariable::value() const {
-  DCHECK_NOT_NULL(impl_->value_);
+#if DEBUG
+  if (!IsBound()) {
+    std::stringstream str;
+    str << "Use of unbound variable. \n"
+        << "    Variable:      " << this;
+    if (state_) {
+      str << "\n    Current Block: ";
+      state_->PrintCurrentBlock(str);
+    }
+    FATAL(str.str().c_str());
+  }
+#endif  // DEBUG
   return impl_->value_;
 }
 
 MachineRepresentation CodeAssemblerVariable::rep() const { return impl_->rep_; }
 
 bool CodeAssemblerVariable::IsBound() const { return impl_->value_ != nullptr; }
+
+std::ostream& operator<<(std::ostream& os,
+                         const CodeAssemblerVariable::Impl* impl) {
+#if DEBUG
+  os << impl->name() << " file=" << impl->file_position();
+#endif  // DEBUG
+  return os;
+}
+
+std::ostream& operator<<(std::ostream& os,
+                         const CodeAssemblerVariable* variable) {
+  os << variable->impl_;
+  return os;
+}
 
 CodeAssemblerLabel::CodeAssemblerLabel(CodeAssembler* assembler,
                                        size_t vars_count,
@@ -761,7 +827,7 @@ CodeAssemblerLabel::~CodeAssemblerLabel() { label_->~RawMachineLabel(); }
 
 void CodeAssemblerLabel::MergeVariables() {
   ++merge_count_;
-  for (auto var : state_->variables_) {
+  for (CodeAssemblerVariable::Impl* var : state_->variables_) {
     size_t count = 0;
     Node* node = var->value_;
     if (node != nullptr) {
@@ -796,18 +862,30 @@ void CodeAssemblerLabel::MergeVariables() {
           // the variable after the label bind (it's not possible to add phis to
           // the bound label after the fact, just make sure to list the variable
           // in the label's constructor's list of merged variables).
-          DCHECK(find_if(i->second.begin(), i->second.end(),
-                         [node](Node* e) -> bool { return node != e; }) ==
-                 i->second.end());
+#if DEBUG
+          if (find_if(i->second.begin(), i->second.end(),
+                      [node](Node* e) -> bool { return node != e; }) !=
+              i->second.end()) {
+            std::stringstream str;
+            str << "Unmerged variable found when jumping to block. \n"
+                << "#    Variable:      " << var;
+            if (bound_) {
+              str << "\n#    Target block:  " << label_->block();
+            }
+            str << "\n#    Current Block: ";
+            state_->PrintCurrentBlock(str);
+            FATAL(str.str().c_str());
+          }
+#endif  // DEBUG
         }
       }
     }
   }
 }
 
-void CodeAssemblerLabel::Bind() {
+void CodeAssemblerLabel::Bind(const char* block_name) {
   DCHECK(!bound_);
-  state_->raw_assembler_->Bind(label_);
+  state_->raw_assembler_->Bind(label_, block_name);
 
   // Make sure that all variables that have changed along any path up to this
   // point are marked as merge variables.

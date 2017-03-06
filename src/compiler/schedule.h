@@ -57,9 +57,16 @@ class V8_EXPORT_PRIVATE BasicBlock final
     size_t index_;
   };
 
-  BasicBlock(Zone* zone, Id id);
+  BasicBlock(Zone* zone, Id id, const char* name = nullptr);
 
   Id id() const { return id_; }
+#if DEBUG
+  const char* name() const { return name_; }
+  void set_name(const char* name) { name_ = name; }
+#else
+  const char* name() const { return "" }
+  void set_name(const char* name) {}
+#endif
 
   // Predecessors.
   BasicBlockVector& predecessors() { return predecessors_; }
@@ -168,10 +175,14 @@ class V8_EXPORT_PRIVATE BasicBlock final
   BasicBlockVector successors_;
   BasicBlockVector predecessors_;
   Id id_;
+#if DEBUG
+  const char* name_;
+#endif
 
   DISALLOW_COPY_AND_ASSIGN(BasicBlock);
 };
 
+std::ostream& operator<<(std::ostream&, const BasicBlock*);
 std::ostream& operator<<(std::ostream&, const BasicBlock::Control&);
 std::ostream& operator<<(std::ostream&, const BasicBlock::Id&);
 
@@ -197,7 +208,7 @@ class V8_EXPORT_PRIVATE Schedule final : public NON_EXPORTED_BASE(ZoneObject) {
   bool SameBasicBlock(Node* a, Node* b) const;
 
   // BasicBlock building: create a new block.
-  BasicBlock* NewBasicBlock();
+  BasicBlock* NewBasicBlock(const char* name = nullptr);
 
   // BasicBlock building: records that a node will later be added to a block but
   // doesn't actually add the node to the block.

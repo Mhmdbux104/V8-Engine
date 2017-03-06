@@ -951,7 +951,7 @@ TF_BUILTIN(ForInNext, ObjectBuiltinsAssembler) {
   Node* map = LoadMap(object);
   GotoIfNot(WordEqual(map, cache_type), &filter);
   Return(key);
-  Bind(&filter);
+  BIND(&filter);
   Return(ForInFilter(key, object, context));
 }
 

@@ -25,6 +25,9 @@
 namespace v8 {
 namespace internal {
 
+#define XSTR(A) #A
+#define STR(A) XSTR(A)
+
 // ----------------------------------------------------------------------------
 // General helper functions
 
