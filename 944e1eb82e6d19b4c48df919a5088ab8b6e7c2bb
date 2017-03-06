@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "223c4ab1_6ea2b0ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-06T13:38:21Z",
+      "side": 1,
+      "message": "please spell out \"chromium:678427\"",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "944e1eb82e6d19b4c48df919a5088ab8b6e7c2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a99737_9f44f2f3",
+        "filename": "src/builtins/builtins-forin.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-06T13:38:21Z",
+      "side": 1,
+      "message": "nit: this part is outdated too ;-)",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 149,
+        "endChar": 68
+      },
+      "revId": "944e1eb82e6d19b4c48df919a5088ab8b6e7c2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
