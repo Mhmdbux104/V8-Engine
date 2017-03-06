@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff587970_d282e755",
+        "filename": "tools/foozzie/v8_mock.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-06T09:21:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this last case read \"args.length \u003e\u003d 4\"? That way any argument count gets handled correctly. Otherwise invocations with argc of 5 and above would start misbehaving (even though misbehaving consistently).",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "406093c599a836491258d3cdd24ef29fdc4b5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
