@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc6f2224_b98eb554",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-06T12:59:33Z",
+      "side": 1,
+      "message": "Could you add DCHECKs to the changed functions to check that the Object is actually a HeapObject?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 10
+      },
+      "revId": "f044ef64d74f082cc616a46a4b7455071fc1c67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
