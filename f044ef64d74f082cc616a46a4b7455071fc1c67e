@@ -22,6 +22,30 @@
       "revId": "f044ef64d74f082cc616a46a4b7455071fc1c67e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab382b40_c91518c0",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-06T16:54:44Z",
+      "side": 1,
+      "message": "I think all except target_object_handle below use HeapObject::cast, which does a SLOW_DCHECK for that. I could add a check in target_object_handle as well, but this code is unsafe anyway because of the reinterpret_cast. WDYT?",
+      "parentUuid": "cc6f2224_b98eb554",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 10
+      },
+      "revId": "f044ef64d74f082cc616a46a4b7455071fc1c67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
