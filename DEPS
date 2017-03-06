@@ -48,7 +48,7 @@ deps_os = {
     "v8/third_party/android_tools":
       Var("chromium_url") + "/android_tools.git" + "@" + "b43a6a289a7588b1769814f04dd6c7d7176974cc",
     "v8/third_party/catapult":
-      Var('chromium_url') + "/external/github.com/catapult-project/catapult.git" + "@" + "9b8584120201e28d95740d0777e4f657b2139ff8",
+      Var('chromium_url') + "/external/github.com/catapult-project/catapult.git" + "@" + "61ceb4a8f878ac2ab668e0eaede6755907b6905f",
   },
   "win": {
     "v8/third_party/cygwin":
