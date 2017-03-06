@@ -22,6 +22,30 @@
       "revId": "406093c599a836491258d3cdd24ef29fdc4b5bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3d2604_cb0d10f3",
+        "filename": "tools/foozzie/v8_mock.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-06T09:23:53Z",
+      "side": 1,
+      "message": "Also, the builtin Date constructor is capable of recognizing up to 7 arguments.\n\nhttps://tc39.github.io/ecma262/#sec-date-year-month-date-hours-minutes-seconds-ms",
+      "parentUuid": "ff587970_d282e755",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "406093c599a836491258d3cdd24ef29fdc4b5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
