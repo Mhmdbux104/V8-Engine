@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb15e16b_ee4eff79",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-06T14:12:14Z",
+      "side": 1,
+      "message": "We could probably decrease the size of the static data section of the binary if we store position as a tuple \u003clabel, file, line\u003e. The file values will be unique per file. \nAnd it would probably be enough to have file and line as they already identify the block.",
+      "revId": "6df594d0d9f6c6b316575820e696e0df71617d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d58519b4_0a4a184f",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-06T14:12:14Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6df594d0d9f6c6b316575820e696e0df71617d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1717a912_95b3e5c5",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-06T14:12:14Z",
+      "side": 1,
+      "message": "While you are here you can move this implementation to the header.",
+      "revId": "6df594d0d9f6c6b316575820e696e0df71617d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2a8f7c_ddac0a32",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-06T14:12:14Z",
+      "side": 1,
+      "message": "Just put name_ field before id_.",
+      "revId": "6df594d0d9f6c6b316575820e696e0df71617d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
