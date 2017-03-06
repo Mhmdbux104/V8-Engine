@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2cb1f141_b81f4a78",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-06T17:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9811436_84a1e0b1",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa2eb74b_fe1b6529",
         "filename": "src/builtins/builtins-async-generator.cc",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-28T10:45:20Z",
       "side": 1,
       "message": "SmiGreaterThan?",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdcc70f0_e1e735d0",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-06T17:24:22Z",
+      "side": 1,
+      "message": "It doesn\u0027t really matter which one is used AFAIK, but fair enough. It might as well be SmiNotEqual, TBH",
+      "parentUuid": "aa2eb74b_fe1b6529",
       "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c5a376ec_ab7f3e24",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-06T17:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06efe55a_3930d452",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5adaceb7_23b145de",
         "filename": "src/builtins/builtins-async-generator.cc",
         "patchSetId": 12
@@ -64,6 +118,24 @@
       "writtenOn": "2017-02-28T10:45:20Z",
       "side": 1,
       "message": "Please add {} around the if_notsuspendedawait block.",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28b7f64_610056b9",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-06T17:24:22Z",
+      "side": 1,
+      "message": "How about something like\n\n```\nIf(IsGeneratorSuspendedForAwait(generator), [\u003d]() { Return(UndefinedConstant()); });\n```\n\n? I think that would be a useful pattern for these sorts of 1-line conditionals, maybe more readable. But, maybe less readable also.\n\nI would prefer not to put the rest of the algorithm indented in braces though, since the only alternative branch is an early-return.\n\n---\n\nI\u0027ve added a `ReturnIf()` thing that doesn\u0027t require a lambda --- I think it looks better than having more curly braces",
+      "parentUuid": "5adaceb7_23b145de",
       "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,41 @@
     },
     {
       "key": {
+        "uuid": "551bee44_f518b0a0",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-06T17:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "346b80d1_412b8fea",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a8a893d_4730b265",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-06T17:24:22Z",
+      "side": 1,
+      "message": "I am not super keen on having three separate generator resume stubs. There are other options, like adding a parameter to the stub explaining the reason for resume/resume type, or something.\n\nThoughts?",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f068903d_7e8b02bb",
         "filename": "src/contexts.h",
         "patchSetId": 12
@@ -101,6 +208,24 @@
       "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a678b6_65e3707e",
+        "filename": "src/contexts.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-06T17:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f068903d_7e8b02bb",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "83e51f2d_41653e87",
+        "filename": "src/factory.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-06T17:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d41c00_eb54bcc5",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "889c364a_e2533912",
         "filename": "src/objects.cc",
         "patchSetId": 12
@@ -135,6 +278,24 @@
       "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db7977ee_0f81038a",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 12549,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-06T17:24:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "889c364a_e2533912",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
