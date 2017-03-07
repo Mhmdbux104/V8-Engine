@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18cb1f32_81c49033",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3544,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-07T21:37:29Z",
+      "side": 1,
+      "message": "I don\u0027t know if \"is_promise_rejection\" is right. I suppose it LGTM if the existing async function inspector tests are passing",
+      "revId": "ec0907bb6b8390ca5973383157049959d605a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5f736a_5e3c7241",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6673,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-07T21:37:29Z",
+      "side": 1,
+      "message": "The handlers for each of these all result in promise rejections, so are potentially the same as the other Promise builtins. Again, I don\u0027t know if they interact poorly with inspector for some reason.",
+      "revId": "ec0907bb6b8390ca5973383157049959d605a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
