@@ -6663,3 +6663,17 @@ TEST(DebugCoverage) {
   CHECK_EQ(1, function_data.End().GetColumnNumber());
   CHECK_EQ(2, function_data.Count());
 }
+
+TEST(BuiltinsExceptionPrediction) {
+  i::Builtins* builtins = CcTest::i_isolate()->builtins();
+  bool fail = false;
+  for (int i = 0; i < i::Builtins::builtin_count; i++) {
+    Code* builtin = builtins->builtin(static_cast<i::Builtins::Name>(i));
+    if (i::HandlerTable::cast(builtin->handler_table())->length() > 0 &&
+        !builtin->is_promise_rejection() && !builtin->is_exception_caught()) {
+      fail = true;
+      i::PrintF("%s is missing exception predictions.\n", builtins->name(i));
+    }
+  }
+  CHECK(!fail);
+}
