@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fea8b1cd_361d7bf3",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1162537
+      },
+      "writtenOn": "2017-03-07T07:53:11Z",
+      "side": 1,
+      "message": "Hi  Andreas,\n    Chrome for Android/Content Shell/Android WebView Shell crash after this patch has been applied. Can you fix it as soon as possible?\n    stack trace:\n```\noperator*\nv8/src/handles.h:56\nNewCode\nv8/src/factory.cc:1712\nMakeCodeEpilogue\nv8/src/codegen.cc:132\nGenerateCode\nv8/src/compiler/code-generator.cc:225\nRun\nv8/src/compiler/pipeline.cc:1429\nGenerateCode\nv8/src/compiler/pipeline.cc:1892\nv8::internal::compiler::PipelineWasmCompilationJob::FinalizeJobImpl()\nv8/src/compiler/pipeline.cc:709\nFinalizeJob\nv8/src/compiler.cc:144\nFinishCompilation\nv8/src/compiler/wasm-compiler.cc:4118\nFinishCompilationUnits\nv8/src/wasm/wasm-module.cc:312\nCompileInParallel\nv8/src/wasm/wasm-module.cc:364\nSyncCompile\nv8/src/wasm/wasm-module.cc:2627\nAsyncCompileAndInstantiate\nv8/src/wasm/wasm-module.cc:2689\nWebAssemblyInstantiate\nv8/src/wasm/wasm-js.cc:373\nCall\nv8/src/api-arguments.cc:25\nHandleApiCallHelper\u003cfalse\u003e\nv8/src/builtins/builtins-api.cc:111\nBuiltin_Impl_HandleApiCall\nv8/src/builtins/builtins-api.cc:140\n```",
+      "range": {
+        "startLine": 2038,
+        "startChar": 2,
+        "endLine": 2038,
+        "endChar": 3
+      },
+      "revId": "73d45c9630f4e7561d5c6155cae97bb43dffaa54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
