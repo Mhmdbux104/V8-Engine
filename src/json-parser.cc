@@ -627,7 +627,9 @@ Handle<String> JsonParser<seq_one_byte>::SlowScanJsonString(
 
   while (c0_ != '"') {
     // Check for control character (0x00-0x1f) or unterminated string (<0).
-    if (c0_ < 0x20) return Handle<String>::null();
+    if (c0_ < 0x20) {
+      return Handle<String>::null();
+    }
     if (count >= length) {
       // We need to create a longer sequential string for the result.
       return SlowScanJsonString<StringType, SinkChar>(seq_string, 0, count);
@@ -706,6 +708,34 @@ Handle<String> JsonParser<seq_one_byte>::SlowScanJsonString(
   return SeqString::Truncate(seq_string, count);
 }
 
+namespace {
+
+class VectorInternalizationKey : public HashTableKey {
+ public:
+  explicit VectorInternalizationKey(Vector<const uint8_t> string, uint32_t hash)
+      : string_(string), hash_(hash) {}
+
+  bool IsMatch(Object* other) override {
+    return String::cast(other)->IsOneByteEqualTo(string_);
+  }
+
+  uint32_t Hash() override { return hash_; }
+
+  uint32_t HashForObject(Object* key) override {
+    return String::cast(key)->Hash();
+  }
+
+  Handle<Object> AsHandle(Isolate* isolate) override {
+    return isolate->factory()->NewOneByteInternalizedString(string_, hash_);
+  }
+
+ private:
+  Vector<const uint8_t> string_;
+  uint32_t hash_;
+};
+
+}  // namespace
+
 template <bool seq_one_byte>
 template <bool is_internalized>
 Handle<String> JsonParser<seq_one_byte>::ScanJsonString() {
@@ -716,71 +746,53 @@ Handle<String> JsonParser<seq_one_byte>::ScanJsonString() {
     return factory()->empty_string();
   }
 
+  int beg_pos = position_;
   if (seq_one_byte && is_internalized) {
     // Fast path for existing internalized strings.  If the the string being
     // parsed is not a known internalized string, contains backslashes or
     // unexpectedly reaches the end of string, return with an empty handle.
     uint32_t running_hash = isolate()->heap()->HashSeed();
-    int position = position_;
-    uc32 c0 = c0_;
     do {
-      if (c0 == '\\') {
-        c0_ = c0;
-        int beg_pos = position_;
-        position_ = position;
+      // Check for control character (0x00-0x1f) or unterminated string (<0).
+      if (c0_ < 0x20) return Handle<String>::null();
+      if (c0_ == '\\') {
         return SlowScanJsonString<SeqOneByteString, uint8_t>(source_, beg_pos,
                                                              position_);
       }
-      if (c0 < 0x20) return Handle<String>::null();
       running_hash = StringHasher::AddCharacterCore(running_hash,
-                                                    static_cast<uint16_t>(c0));
-      position++;
-      if (position >= source_length_) return Handle<String>::null();
-      c0 = seq_source_->SeqOneByteStringGet(position);
-    } while (c0 != '"');
-    int length = position - position_;
+                                                    static_cast<uint16_t>(c0_));
+      Advance();
+    } while (c0_ != '"');
+    int length = position_ - beg_pos;
     uint32_t hash = (length <= String::kMaxHashCalcLength)
                         ? StringHasher::GetHashCore(running_hash)
                         : static_cast<uint32_t>(length);
-    Vector<const uint8_t> string_vector(seq_source_->GetChars() + position_,
+    Vector<const uint8_t> string_vector(seq_source_->GetChars() + beg_pos,
                                         length);
-    StringTable* string_table = isolate()->heap()->string_table();
-    uint32_t capacity = string_table->Capacity();
-    uint32_t entry = StringTable::FirstProbe(hash, capacity);
-    uint32_t count = 1;
+    VectorInternalizationKey key(string_vector, hash);
     Handle<String> result;
-    while (true) {
-      Object* element = string_table->KeyAt(entry);
-      if (element->IsUndefined(isolate())) {
-        // Lookup failure.
-        result =
-            factory()->InternalizeOneByteString(seq_source_, position_, length);
-        break;
-      }
-      if (!element->IsTheHole(isolate()) &&
-          String::cast(element)->IsOneByteEqualTo(string_vector)) {
-        result = Handle<String>(String::cast(element), isolate());
+    String* internalized = StringTable::LookupKeyIfExists(isolate_, &key);
+    if (internalized != nullptr) {
+      result = handle(internalized, isolate());
 #ifdef DEBUG
-        uint32_t hash_field =
-            (hash << String::kHashShift) | String::kIsNotArrayIndexMask;
-        DCHECK_EQ(static_cast<int>(result->Hash()),
-                  static_cast<int>(hash_field >> String::kHashShift));
+      Handle<String> expected =
+          factory()->InternalizeOneByteString(string_vector);
+      DCHECK_EQ(*expected, *result);
 #endif
-        break;
-      }
-      entry = StringTable::NextProbe(entry, count++, capacity);
+    } else {
+      result = factory()->InternalizeOneByteString(string_vector);
     }
-    position_ = position;
     // Advance past the last '"'.
     AdvanceSkipWhitespace();
     return result;
   }
 
-  int beg_pos = position_;
   // Fast case for Latin1 only without escape characters.
   do {
     // Check for control character (0x00-0x1f) or unterminated string (<0).
-    if (c0_ < 0x20) return Handle<String>::null();
+    if (c0_ < 0x20) {
+      return Handle<String>::null();
+    }
     if (c0_ != '\\') {
       if (seq_one_byte || c0_ <= String::kMaxOneByteCharCode) {
         Advance();
