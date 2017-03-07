@@ -337,6 +337,46 @@ Node* IntrinsicsHelper::CreateAsyncFromSyncIterator(Node* args_reg,
   return return_value.value();
 }
 
+Node* IntrinsicsHelper::AsyncGeneratorGetAwaitInput(Node* args_reg,
+                                                    Node* arg_count,
+                                                    Node* context) {
+  Node* generator = __ LoadRegister(args_reg);
+  CSA_SLOW_ASSERT(
+      assembler_,
+      __ HasInstanceType(generator, JS_ASYNC_GENERATOR_OBJECT_TYPE));
+
+  Node* const value =
+      __ LoadObjectField(generator, JSAsyncGeneratorObject::kAwaitInputOffset);
+
+  return value;
+}
+
+Node* IntrinsicsHelper::AsyncGeneratorReject(Node* args_reg, Node* arg_count,
+                                             Node* context) {
+  Node* const generator = __ LoadRegister(args_reg);
+  CSA_SLOW_ASSERT(
+      assembler_,
+      __ HasInstanceType(generator, JS_ASYNC_GENERATOR_OBJECT_TYPE));
+
+  Node* const reason = __ LoadRegister(__ NextRegister(args_reg));
+
+  return __ CallStub(CodeFactory::AsyncGeneratorReject(isolate_), context,
+                     generator, reason);
+}
+
+Node* IntrinsicsHelper::AsyncGeneratorReturn(Node* args_reg, Node* arg_count,
+                                             Node* context) {
+  Node* const generator = __ LoadRegister(args_reg);
+  CSA_SLOW_ASSERT(
+      assembler_,
+      __ HasInstanceType(generator, JS_ASYNC_GENERATOR_OBJECT_TYPE));
+
+  Node* const return_value = __ LoadRegister(__ NextRegister(args_reg));
+
+  return __ CallStub(CodeFactory::AsyncGeneratorResolve(isolate_), context,
+                     generator, return_value, __ TrueConstant());
+}
+
 void IntrinsicsHelper::AbortIfArgCountMismatch(int expected, Node* actual) {
   InterpreterAssembler::Label match(assembler_);
   Node* comparison = __ Word32Equal(actual, __ Int32Constant(expected));
