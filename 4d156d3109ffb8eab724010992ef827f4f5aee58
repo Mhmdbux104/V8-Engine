@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "84cbc9f7_29f5379e",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-03-07T08:27:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdcc70f0_e1e735d0",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06efe55a_3930d452",
         "filename": "src/builtins/builtins-async-generator.cc",
         "patchSetId": 12
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "How about something like\n\n```\nIf(IsGeneratorSuspendedForAwait(generator), [\u003d]() { Return(UndefinedConstant()); });\n```\n\n? I think that would be a useful pattern for these sorts of 1-line conditionals, maybe more readable. But, maybe less readable also.\n\nI would prefer not to put the rest of the algorithm indented in braces though, since the only alternative branch is an early-return.\n\n---\n\nI\u0027ve added a `ReturnIf()` thing that doesn\u0027t require a lambda --- I think it looks better than having more curly braces",
       "parentUuid": "5adaceb7_23b145de",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "017b7dc5_19cfe2e8",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-03-07T08:27:50Z",
+      "side": 1,
+      "message": "\u003e ? I think that would be a useful pattern for these sorts of 1-line conditionals, maybe more readable. But, maybe less readable also.\n\nAgreed that this would be useful.\n\n\u003e I\u0027ve added a `ReturnIf()` thing that doesn\u0027t require a lambda --- I think it looks better than having more curly braces\n\nI like the idea! \n\nPersonally I\u0027d love to have something a bit more flexible. ReturnIf(cond, x)  loads x unconditionally, even if the other branch is taken. That may be acceptable for constants but not when x involves calculation. Also, it\u0027d be nice to have a similar construct for other short branch target labels (i.e. not Return(x)).\n\nAnyway, I\u0027m fine landing this as-is.",
+      "parentUuid": "e28b7f64_610056b9",
       "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
