@@ -45,6 +45,30 @@
       "revId": "944e1eb82e6d19b4c48df919a5088ab8b6e7c2bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d4c5ff_fecef7b9",
+        "filename": "src/builtins/builtins-forin.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-03-07T09:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a99737_9f44f2f3",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 149,
+        "endChar": 68
+      },
+      "revId": "944e1eb82e6d19b4c48df919a5088ab8b6e7c2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
