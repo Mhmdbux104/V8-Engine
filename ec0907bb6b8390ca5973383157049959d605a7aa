@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "1e9e5f6f_cc4e0439",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6668,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-03-08T06:34:01Z",
+      "side": 1,
+      "message": "For the no-snapshot build, we need to initialize a context. Otherwise the bootstrapper never ran.\n\nThe somewhat cleaner solution would be to set these flags on the shared function info in i::Builtins::SetUp. Conceptually this makes more sense, since shared function infos are shared between contexts, and we don\u0027t need to set them everytime a context is created in the bootstrapper. Practically, since we only ship with snapshots, this makes no difference.",
+      "range": {
+        "startLine": 6668,
+        "startChar": 5,
+        "endLine": 6668,
+        "endChar": 32
+      },
+      "revId": "ec0907bb6b8390ca5973383157049959d605a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f7a1ef0_39e28de6",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6671,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-03-08T06:34:01Z",
+      "side": 1,
+      "message": "Let\u0027s not use numbers, but constants like i::Builtins::kPromiseThenFinally. Otherwise adding new builtins will cause this test to break.",
+      "range": {
+        "startLine": 6671,
+        "startChar": 6,
+        "endLine": 6671,
+        "endChar": 9
+      },
+      "revId": "ec0907bb6b8390ca5973383157049959d605a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf5f736a_5e3c7241",
         "filename": "test/cctest/test-debug.cc",
         "patchSetId": 5
@@ -30,6 +76,24 @@
       "writtenOn": "2017-03-07T21:37:29Z",
       "side": 1,
       "message": "The handlers for each of these all result in promise rejections, so are potentially the same as the other Promise builtins. Again, I don\u0027t know if they interact poorly with inspector for some reason.",
+      "revId": "ec0907bb6b8390ca5973383157049959d605a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c70c14a_8946aada",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6673,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-03-08T06:34:01Z",
+      "side": 1,
+      "message": "That\u0027s my initial sentiment as well.",
+      "parentUuid": "cf5f736a_5e3c7241",
       "revId": "ec0907bb6b8390ca5973383157049959d605a7aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
