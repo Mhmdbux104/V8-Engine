@@ -1101,6 +1101,8 @@ Handle<Script> Factory::NewScript(Handle<String> source) {
   script->set_eval_from_position(0);
   script->set_shared_function_infos(*empty_fixed_array(), SKIP_WRITE_BARRIER);
   script->set_flags(0);
+  // FIXME(marja): this is probably not right.
+  script->set_preparsed_scope_data(nullptr);
 
   heap->set_script_list(*WeakFixedArray::Add(script_list(), script));
   return script;
