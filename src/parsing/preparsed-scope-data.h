@@ -8,9 +8,13 @@
 #include <vector>
 
 #include "src/globals.h"
+#include "src/objects.h"
 
 namespace v8 {
 namespace internal {
+
+template <typename T>
+class Handle;
 
 class PreParsedScopeData {
  public:
@@ -25,6 +29,15 @@ class PreParsedScopeData {
   // subscopes') variables.
   void RestoreData(Scope* scope, int* index_ptr) const;
 
+  FixedUint32Array* Internalize(Isolate* isolate) const;
+  void Outernalize(FixedUint32Array* array);
+
+  bool Consuming() const { return has_data_; }
+
+  bool Producing() const { return !has_data_; }
+
+  bool FindFunction(int start_pos, int* end_pos) const;
+
  private:
   friend class ScopeTestHelper;
 
@@ -34,6 +47,9 @@ class PreParsedScopeData {
   // TODO(marja): Make the backing store more efficient once we know exactly
   // what data is needed.
   std::vector<byte> backing_store_;
+  std::vector<int> function_index_;
+
+  bool has_data_ = false;
 
   DISALLOW_COPY_AND_ASSIGN(PreParsedScopeData);
 };

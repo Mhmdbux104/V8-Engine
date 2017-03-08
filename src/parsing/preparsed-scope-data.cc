@@ -6,6 +6,7 @@
 
 #include "src/ast/scopes.h"
 #include "src/ast/variables.h"
+#include "src/handles.h"
 #include "src/objects-inl.h"
 
 namespace v8 {
@@ -19,10 +20,18 @@ class VariableMaybeAssignedField
 class VariableContextAllocatedField
     : public BitField16<bool, VariableMaybeAssignedField::kNext, 1> {};
 
+const int kFunctionDataSize = 3;
+
 }  // namespace
 
 void PreParsedScopeData::SaveData(Scope* scope) {
   size_t old_size = backing_store_.size();
+
+  if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
+    function_index_.push_back(scope->start_position());
+    function_index_.push_back(scope->end_position());
+    function_index_.push_back(old_size);
+  }
 
   if (!scope->is_hidden()) {
     for (Variable* var : *scope->locals()) {
@@ -113,6 +122,62 @@ void PreParsedScopeData::RestoreDataForVariable(Variable* var,
   if (VariableContextAllocatedField::decode(variable_data)) {
     var->ForceContextAllocation();
   }
+}
+
+FixedUint32Array* PreParsedScopeData::Internalize(Isolate* isolate) const {
+  // FIXME(marja): save space by not converting char to int32, but storing many
+  // chars in place of int32.
+  Handle<JSTypedArray> js_array = isolate->factory()->NewJSTypedArray(
+      UINT32_ELEMENTS, function_index_.size() + backing_store_.size() + 1);
+  FixedUint32Array* array = FixedUint32Array::cast(js_array->elements());
+
+  array->set(0,
+             static_cast<uint32_t>(function_index_.size() / kFunctionDataSize));
+  size_t i = 0;
+  for (; i < function_index_.size(); ++i) {
+    array->set(i + 1, static_cast<uint32_t>(function_index_[i]));
+  }
+
+  for (size_t j = 0; j < backing_store_.size(); ++j) {
+    array->set(i + j, static_cast<uint32_t>(backing_store_[j]));
+  }
+  return array;
+}
+
+void PreParsedScopeData::Outernalize(FixedUint32Array* array) {
+  DCHECK_NOT_NULL(array);
+  has_data_ = true;
+  if (array->length() == 0) {
+    return;
+  }
+  int function_count = array->get_scalar(0);
+  CHECK(array->length() > function_count * kFunctionDataSize);
+  if (function_count == 0) {
+    return;
+  }
+  function_index_.reserve(function_count * kFunctionDataSize);
+  int i = 1;
+  for (; i < 3 * function_count + 1; ++i) {
+    function_index_.push_back(array->get_scalar(i));
+  }
+  CHECK_EQ(function_index_.size(), function_count * kFunctionDataSize);
+
+  backing_store_.reserve(array->length() - i);
+  for (; i < array->length(); ++i) {
+    backing_store_.push_back(array->get_scalar(i));
+  }
+}
+
+bool PreParsedScopeData::FindFunction(int start_pos, int* end_pos) const {
+  // FIXME(marja): Binary search.
+  CHECK(function_index_.size() % 3 == 0);
+  for (size_t i = 0; i < function_index_.size(); i += 3) {
+    if (function_index_[i] == start_pos) {
+      *end_pos = function_index_[i + 1];
+      return true;
+    }
+  }
+  return false;
 }
 
 }  // namespace internal
