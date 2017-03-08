@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8ae47e35_e341d8d7",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-08T17:04:14Z",
+      "side": 1,
+      "message": "So I did some performance measurements (Kraken) and it looks like this micro-optimizations still make sense. So, I\u0027ll just fix the error reporting issue in this CL.",
+      "parentUuid": "43825f95_8aa56b26",
+      "revId": "446de1de35d6605c47e2edb90a875591075fba27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46a04930_7f09c276",
         "filename": "src/json-parser.cc",
         "patchSetId": 2
