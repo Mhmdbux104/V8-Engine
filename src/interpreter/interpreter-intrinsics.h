@@ -24,6 +24,9 @@ namespace interpreter {
 // List of supported intrisics, with upper case name, lower case name and
 // expected number of arguments (-1 denoting argument count is variable).
 #define INTRINSICS_LIST(V)                                           \
+  V(AsyncGeneratorGetAwaitInput, async_generator_get_await_input, 1) \
+  V(AsyncGeneratorReject, async_generator_reject, 2)                 \
+  V(AsyncGeneratorReturn, async_generator_return, 2)                 \
   V(Call, call, -1)                                                  \
   V(ClassOf, class_of, 1)                                            \
   V(CreateIterResultObject, create_iter_result_object, 2)            \
