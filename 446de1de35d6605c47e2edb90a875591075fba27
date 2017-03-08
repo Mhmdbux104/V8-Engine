@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "43825f95_8aa56b26",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-03-08T06:44:50Z",
+      "side": 1,
+      "message": "I think we mainly did that out of performance concerns. If this does not regress kraken\u0027s JSON.parse benchmark, we would be fine.",
+      "parentUuid": "3ef0c506_de8cb1ef",
+      "revId": "446de1de35d6605c47e2edb90a875591075fba27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46a04930_7f09c276",
         "filename": "src/json-parser.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-07T10:28:27Z",
       "side": 1,
       "message": "... we can simplify the code around by using OneByteStringKey here instead of this custom variant that uses the pre-computed hash.\n\nBTW, this custom hash computation does not handle the ArrayIndexHash case. See StringHasher::GetHashField() for details.",
+      "revId": "446de1de35d6605c47e2edb90a875591075fba27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c93b9770_db22765c",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-03-08T06:44:50Z",
+      "side": 1,
+      "message": "That\u0027s true. But I guess the worst thing that would happen is that we do not find existing internalized strings that are array indices.",
+      "parentUuid": "46a04930_7f09c276",
       "revId": "446de1de35d6605c47e2edb90a875591075fba27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
