@@ -1142,6 +1142,16 @@ DEFINE_BOOL(log_handles, false, "Log global handle events.")
 DEFINE_BOOL(log_suspect, false, "Log suspect operations.")
 DEFINE_BOOL(prof, false,
             "Log statistical profiling information (implies --log-code).")
+DEFINE_INT(
+    prof_sampling_interval,
+#if defined(ANDROID)
+    // Phones and tablets have processors that are much slower than desktop
+    // and laptop computers for which current heuristics are tuned.
+    5000,
+#else
+    1000,
+#endif
+    "Interval for --prof samples (in microseconds).")
 DEFINE_BOOL(prof_cpp, false, "Like --prof, but ignore generated code.")
 DEFINE_IMPLICATION(prof, prof_cpp)
 DEFINE_BOOL(prof_browser_mode, true,
