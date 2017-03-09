@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cdf95c4_f54b98a7",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-09T09:05:35Z",
+      "side": 1,
+      "message": "DCHECK_IMPLIES(new_constness !\u003d details.constness(), FLAG_modify..)",
+      "revId": "c796c36965a1c541cc243285e8d8a753e9e0b645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d185a638_941b6403",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4015,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-09T09:05:35Z",
+      "side": 1,
+      "message": "you don\u0027t need the flag given the above",
+      "revId": "c796c36965a1c541cc243285e8d8a753e9e0b645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
