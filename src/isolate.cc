@@ -1568,10 +1568,7 @@ bool Isolate::ComputeLocationFromStackTrace(MessageLocation* target,
               ->compiled_module());
       int func_index = elements->WasmFunctionIndex(i)->value();
       int code_offset = elements->Offset(i)->value();
-      // TODO(wasm): Clean this up (bug 5007).
-      int pos = code_offset < 0
-                    ? (-1 - code_offset)
-                    : elements->Code(i)->SourcePosition(code_offset);
+      int pos = elements->Code(i)->SourcePosition(code_offset);
       if (elements->IsAsmJsWasmFrame(i)) {
         // For asm.js frames, make an additional translation step to get the
         // asm.js source position.
