@@ -6639,6 +6639,12 @@ class V8_EXPORT Isolate {
   void Dispose();
 
   /**
+   * Performs a lightweight shutodnw of the isolate. The main purpose is to
+   * give V8 a chance to dump internal stats.
+   */
+  void LightweightShutdown();
+
+  /**
    * Discards all V8 thread-specific data for the Isolate. Should be used
    * if a thread is terminating and it has used an Isolate that will outlive
    * the thread -- all thread-specific data for an Isolate is discarded when
