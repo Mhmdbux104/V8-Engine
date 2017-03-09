@@ -71,7 +71,7 @@ BUILTIN(ErrorCaptureStackTrace) {
   Maybe<bool> status = JSReceiver::DefineOwnProperty(
       isolate, object, isolate->factory()->stack_string(), &desc,
       Object::THROW_ON_ERROR);
-  if (!status.IsJust()) return isolate->heap()->exception();
+  if (status.IsNothing()) return isolate->heap()->exception();
   CHECK(status.FromJust());
   return isolate->heap()->undefined_value();
 }

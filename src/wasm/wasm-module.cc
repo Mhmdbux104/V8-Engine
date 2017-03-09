@@ -1904,7 +1904,7 @@ class InstantiationHelper {
       }
       v8::Maybe<bool> status = JSReceiver::DefineOwnProperty(
           isolate_, export_to, name, &desc, Object::THROW_ON_ERROR);
-      if (!status.IsJust()) {
+      if (status.IsNothing()) {
         thrower_->LinkError("export of %.*s failed.", name->length(),
                             name->ToCString().get());
         return;
