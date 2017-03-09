@@ -134,11 +134,6 @@ class WasmTrapHelper : public ZoneObject {
     ConnectTrap(wasm::kTrapUnreachable, position);
   }
 
-  // Always trap with the given reason.
-  void TrapAlways(wasm::TrapReason reason, wasm::WasmCodePosition position) {
-    ConnectTrap(reason, position);
-  }
-
   // Add a check that traps if {node} is equal to {val}.
   Node* TrapIfEq32(wasm::TrapReason reason, Node* node, int32_t val,
                    wasm::WasmCodePosition position) {
@@ -200,62 +195,25 @@ class WasmTrapHelper : public ZoneObject {
     }
   }
 
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_ARM ||      \
-    V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_MIPS || V8_TARGET_ARCH_MIPS64 || \
-    V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_PPC64 || V8_TARGET_ARCH_S390 ||    \
-    V8_TARGET_ARCH_S390X || V8_TARGET_ARCH_X87
-#define WASM_TRAP_IF_SUPPORTED
-#endif
-
   // Add a trap if {cond} is true.
   void AddTrapIfTrue(wasm::TrapReason reason, Node* cond,
                      wasm::WasmCodePosition position) {
-#ifdef WASM_TRAP_IF_SUPPORTED
-    if (FLAG_wasm_trap_if) {
-      int32_t trap_id = GetBuiltinIdForTrap(reason);
-      Node* node = graph()->NewNode(common()->TrapIf(trap_id), cond,
-                                    builder_->Effect(), builder_->Control());
-      *builder_->control_ = node;
-      builder_->SetSourcePosition(node, position);
-      return;
-    }
-#endif  // WASM_TRAP_IF_SUPPORTED
-    BuildTrapIf(reason, cond, true, position);
+    int32_t trap_id = GetBuiltinIdForTrap(reason);
+    Node* node = graph()->NewNode(common()->TrapIf(trap_id), cond,
+                                  builder_->Effect(), builder_->Control());
+    *builder_->control_ = node;
+    builder_->SetSourcePosition(node, position);
   }
 
   // Add a trap if {cond} is false.
   void AddTrapIfFalse(wasm::TrapReason reason, Node* cond,
                       wasm::WasmCodePosition position) {
-#ifdef WASM_TRAP_IF_SUPPORTED
-    if (FLAG_wasm_trap_if) {
-      int32_t trap_id = GetBuiltinIdForTrap(reason);
+    int32_t trap_id = GetBuiltinIdForTrap(reason);
 
-      Node* node = graph()->NewNode(common()->TrapUnless(trap_id), cond,
-                                    builder_->Effect(), builder_->Control());
-      *builder_->control_ = node;
-      builder_->SetSourcePosition(node, position);
-      return;
-    }
-#endif  // WASM_TRAP_IF_SUPPORTED
-
-    BuildTrapIf(reason, cond, false, position);
-  }
-
-  // Add a trap if {cond} is true or false according to {iftrue}.
-  void BuildTrapIf(wasm::TrapReason reason, Node* cond, bool iftrue,
-                   wasm::WasmCodePosition position) {
-    Node** effect_ptr = builder_->effect_;
-    Node** control_ptr = builder_->control_;
-    Node* before = *effect_ptr;
-    BranchHint hint = iftrue ? BranchHint::kFalse : BranchHint::kTrue;
-    Node* branch = graph()->NewNode(common()->Branch(hint), cond, *control_ptr);
-    Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
-    Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
-
-    *control_ptr = iftrue ? if_true : if_false;
-    ConnectTrap(reason, position);
-    *control_ptr = iftrue ? if_false : if_true;
-    *effect_ptr = before;
+    Node* node = graph()->NewNode(common()->TrapUnless(trap_id), cond,
+                                  builder_->Effect(), builder_->Control());
+    *builder_->control_ = node;
+    builder_->SetSourcePosition(node, position);
   }
 
   Node* GetTrapValue(wasm::FunctionSig* sig) {
