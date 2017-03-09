@@ -1141,7 +1141,17 @@ Node* WasmGraphBuilder::Return(unsigned count, Node** vals) {
 Node* WasmGraphBuilder::ReturnVoid() { return Return(0, Buffer(0)); }
 
 Node* WasmGraphBuilder::Unreachable(wasm::WasmCodePosition position) {
-  trap_->Unreachable(position);
+  bool in_cctest = !module_ || module_->instance->context.is_null();
+  // With Builtins::builtin_count we tell the code generator that it should not
+  // generate a runtime call in the test-run-wasm cctests.
+  int32_t trap_id =
+      in_cctest ? Builtins::builtin_count : Builtins::kThrowWasmTrapUnreachable;
+  Node* node = graph()->NewNode(jsgraph()->common()->TrapUnless(trap_id),
+                                Int32Constant(0), Effect(), Control());
+  *control_ = node;
+  SetSourcePosition(node, position);
+  // TurboFan requires a return value.
+  Return(Int32Constant(0));
   return nullptr;
 }
 
