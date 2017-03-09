@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d62678fe_06c00e57",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-09T09:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cdf95c4_f54b98a7",
+      "revId": "c796c36965a1c541cc243285e8d8a753e9e0b645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d185a638_941b6403",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-09T09:05:35Z",
       "side": 1,
       "message": "you don\u0027t need the flag given the above",
+      "revId": "c796c36965a1c541cc243285e8d8a753e9e0b645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94006f7_a7e455c9",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4015,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-09T09:25:55Z",
+      "side": 1,
+      "message": "The FLAG check is here to skip this constness comparison when the FLAG is off. Given that the FLAG is a const value the compiler can optimize the first part of || away.",
+      "parentUuid": "d185a638_941b6403",
       "revId": "c796c36965a1c541cc243285e8d8a753e9e0b645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
