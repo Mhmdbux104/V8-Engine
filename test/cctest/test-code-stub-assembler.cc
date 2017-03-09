@@ -82,6 +82,39 @@ TEST(DecodeWordFromWord32) {
   CHECK_EQ(5, Handle<Smi>::cast(result.ToHandleChecked())->value());
 }
 
+TEST(ToUint32) {
+  const int kNumParams = 1;
+  Isolate* isolate(CcTest::InitIsolateOnce());
+  CodeAssemblerTester data(isolate, kNumParams);
+  CodeStubAssembler m(data.state());
+
+  Node* const input = m.Parameter(0);
+  Node* const context = m.Parameter(kNumParams + 2);
+  m.Return(m.ToUint32(context, input));
+  Handle<Code> code = data.GenerateCode();
+  FunctionTester ft(code, kNumParams);
+
+  Handle<Object> result =
+      ft.Call(isolate->factory()->NewNumber(0x2f)).ToHandleChecked();
+  CHECK_EQ(0x2f, Handle<Smi>::cast(result)->value());
+
+  result = ft.Call(isolate->factory()->NewNumber(-1)).ToHandleChecked();
+  CHECK_EQ(0x0ffffffffull, Handle<HeapNumber>::cast(result)->value());
+
+  result =
+      ft.Call(isolate->factory()->NewNumber(-2147483648)).ToHandleChecked();
+  CHECK_EQ(0x080000000ull, Handle<HeapNumber>::cast(result)->value());
+
+  result = ft.Call(isolate->factory()->NewNumber(
+                       std::numeric_limits<double>::infinity()))
+               .ToHandleChecked();
+  CHECK_EQ(0, Handle<Smi>::cast(result)->value());
+
+  result =
+      ft.Call(isolate->factory()->NewNumber(0x1FFFFffffull)).ToHandleChecked();
+  CHECK_EQ(0x0ffffffffull, Handle<HeapNumber>::cast(result)->value());
+}
+
 TEST(JSFunction) {
   const int kNumParams = 3;  // Receiver, left, right.
   Isolate* isolate(CcTest::InitIsolateOnce());
