@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72bd3924_85ddcde6",
+        "filename": "test/mjsunit/wasm/trap-location-with-trap-if.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-09T15:27:12Z",
+      "side": 0,
+      "message": "Is it ok to just keep this test?",
+      "range": {
+        "startLine": 5,
+        "startChar": 26,
+        "endLine": 5,
+        "endChar": 30
+      },
+      "revId": "38773115e45d4d457245009fbe02dcc33ec3528d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
