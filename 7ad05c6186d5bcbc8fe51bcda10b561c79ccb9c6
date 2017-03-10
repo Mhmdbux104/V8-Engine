@@ -16,6 +16,40 @@
       "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6257a6e9_b89cbddd",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4094,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-03-10T08:48:03Z",
+      "side": 1,
+      "message": "This changes behavior in that ToUint32(negative_smi) now always returns a HeapNumber even though the result may fit into a Smi. Please consider using ChangeUint32ToTagged instead, which already handles normalization and overflow logic.",
+      "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa883a2_174566cf",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-03-10T08:48:03Z",
+      "side": 1,
+      "message": "Thanks, great to have this test.",
+      "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
