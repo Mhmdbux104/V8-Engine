@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01a38ed1_580ab099",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-10T09:44:18Z",
+      "side": 1,
+      "message": "Why two flags? I\u0027d just put the whole feature behind one flag (\"use_parse_tasks\").",
+      "range": {
+        "startLine": 924,
+        "startChar": 12,
+        "endLine": 924,
+        "endChar": 40
+      },
+      "revId": "e021859e03fdf1f5584de23d5af7e4bb9db2421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fd35ccd_28ebe308",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-10T09:44:18Z",
+      "side": 1,
+      "message": "Pls add a FIXME(wiktorg) here to make it clear that this is a feature in progress and this doesn\u0027t do anything meaningful.",
+      "range": {
+        "startLine": 628,
+        "startChar": 15,
+        "endLine": 628,
+        "endChar": 25
+      },
+      "revId": "e021859e03fdf1f5584de23d5af7e4bb9db2421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c2430d4_43562c23",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-10T09:44:18Z",
+      "side": 1,
+      "message": "-\u003e needs  rebase",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 302,
+        "endChar": 11
+      },
+      "revId": "e021859e03fdf1f5584de23d5af7e4bb9db2421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb77592_6f417555",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-10T09:44:18Z",
+      "side": 1,
+      "message": "And I guess the parsing task will be created somewhere around here under some conditions....?\n\n(So we shouldn\u0027t create it if we\u0027re preparsing an inner func, only when we\u0027re top-level-preparsing...)",
+      "range": {
+        "startLine": 252,
+        "startChar": 5,
+        "endLine": 252,
+        "endChar": 13
+      },
+      "revId": "e021859e03fdf1f5584de23d5af7e4bb9db2421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
