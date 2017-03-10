@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9240416a_b60a9943",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1187744
+      },
+      "writtenOn": "2017-03-10T17:17:41Z",
+      "side": 1,
+      "message": "Yes and ChangeUint32ToFloat64 will always expect a 32-bit uint as input so on 64-bit machines you have a mismatch. I would have expected something like TuncateWordToWord32 to be inserted before the ChangeUint32ToFloat64.",
+      "parentUuid": "032af9bc_1570cd82",
+      "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6257a6e9_b89cbddd",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
