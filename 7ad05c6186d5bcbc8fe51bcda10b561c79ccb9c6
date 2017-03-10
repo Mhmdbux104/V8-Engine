@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "964a4005_8fe4d767",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4094,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-03-10T16:00:48Z",
+      "side": 1,
+      "message": "Ah awesome, nice optimization!",
+      "parentUuid": "79986d84_5d91063f",
+      "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aa883a2_174566cf",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 3
