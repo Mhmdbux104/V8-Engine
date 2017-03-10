@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "17c1cf39_263074fb",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1187744
+      },
+      "writtenOn": "2017-03-10T18:32:30Z",
+      "side": 1,
+      "message": "Type correctness does matter, we had a few bugs in the arm64 backend because of that. Imagine you have a SmiUntag followed by Add32 without Truncate64To32 in between. On arm64 the instruction selector will fold the untag operation (a shift) into the add, since the add is 32-bit, the shift becomes 32-bit (and if both inputs are 32-bit that is fine) ignoring anything in the top 32-bit of its input which is where the Smi is stored in 64-bit architecture. The truncate prevent the instruction selector making this mistake. On 32-bit machines the truncate function just returns the node.\n\nThere is a verifier in TF but I don\u0027t believe it is complete when it comes to type \"matching\"",
+      "parentUuid": "29a25b3c_711dcb7b",
+      "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6257a6e9_b89cbddd",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
