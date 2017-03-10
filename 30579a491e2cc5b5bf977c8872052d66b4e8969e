@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "582a45b4_0a712b6f",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-03-10T17:22:35Z",
+      "side": 1,
+      "message": "I can change this after Caitlin lands her CL or she can fix it in her CL",
+      "parentUuid": "dcadc6ba_abc557e0",
+      "revId": "30579a491e2cc5b5bf977c8872052d66b4e8969e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "173149c8_c54f3e56",
         "filename": "test/cctest/test-debug.cc",
         "patchSetId": 6
