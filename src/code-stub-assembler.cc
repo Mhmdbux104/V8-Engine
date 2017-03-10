@@ -767,9 +767,9 @@ Node* CodeStubAssembler::AllocateRawAligned(Node* size_in_bytes,
     Bind(&merge);
   }
 
-  Variable address(
-      this, MachineRepresentation::kTagged,
-      AllocateRawUnaligned(adjusted_size.value(), kNone, top, limit));
+  Variable address(this, MachineRepresentation::kTagged,
+                   AllocateRawUnaligned(adjusted_size.value(), kNone,
+                                        top_address, limit_address));
 
   Label needs_filler(this), doesnt_need_filler(this),
       merge_address(this, &address);
