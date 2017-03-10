@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bd29e4c_6faab838",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "\\o/ super nitpick: also -\u003e Also.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b69f12f4_8f57800e",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "I don\u0027t get this comment. Care to explain?",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "623033d5_750fcb51",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "Thank you!",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f41fdb2_ac197388",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "Why 3? Should this be kFunctionDataSize?",
+      "range": {
+        "startLine": 59,
+        "startChar": 58,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55eb24b5_31e73075",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "super nitpick: It looks like old_size is used only to fill the the slot you\u0027re reserving here, so I find the placement a bit odd. Maybe:\n\nsize_t data_end_index \u003d backing_store_.size();\nbacking_store_.push_back(-1);\n\n....\n\nbacking_store_[data_end_index] \u003d backing_store_.size();",
+      "range": {
+        "startLine": 77,
+        "startChar": 17,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcad0ca3_de2a9e89",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "This looks funny... Why the double-check w/ #ifdef DEBUG and DCHECK_*?",
+      "range": {
+        "startLine": 136,
+        "startChar": 27,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7156b30_4dd85267",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "Not sure if worthwhile, but maybe have a unit test (now or later) that checks that Outernalize + Internalize produces the same FixedUint32Array.",
+      "range": {
+        "startLine": 178,
+        "startChar": 25,
+        "endLine": 178,
+        "endChar": 36
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e90943_74019b46",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "3 -\u003e kFunctionDataSize ? (Also below.)",
+      "range": {
+        "startLine": 290,
+        "startChar": 33,
+        "endLine": 290,
+        "endChar": 34
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19fb123b_9b6106bd",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "If you plan to binary search this later on, maybe include a DCHECK for sorted-ness. E.g.\nDCHECK_IMPLIES(i \u003e 0, function_index_[i - kFunctionDataSize] \u003c function_index_[i]);",
+      "range": {
+        "startLine": 291,
+        "startChar": 41,
+        "endLine": 291,
+        "endChar": 45
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8020b49a_02b73e15",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "Not sure if this is at all performance critical (per your FIXME), but if so, a super easy improvement is to check for \u003e\u003d and abort if you\u0027re \u0027past\u0027 the element you\u0027re looking for.",
+      "range": {
+        "startLine": 292,
+        "startChar": 29,
+        "endLine": 292,
+        "endChar": 30
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5940624c_ff276bca",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "nitpick: Why? It seems this header really only needs \u003cvector\u003e, and can forward-declare nearly anything else.",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903b9670_74322e66",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "This comment block explains a lot... Thank you. :-)",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b6f76e_5df673f9",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "nitpick: I find the name odd. Why is this internalization? We\u0027re just serializing the data so we can store it in a FixedArray?\n\nI assume this is only necessary because we want to keep this in a SharedFunctionInfo. Can we maybe instead wrap the C++ pointer in an \u0027external reference\u0027, and avoid the copy entirely?",
+      "range": {
+        "startLine": 71,
+        "startChar": 20,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26bbbdbe_75743134",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-10T12:54:41Z",
+      "side": 1,
+      "message": "Why is FindFunctionData public?",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
