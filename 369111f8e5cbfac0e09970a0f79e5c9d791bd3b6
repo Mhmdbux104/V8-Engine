@@ -48,6 +48,91 @@
     },
     {
       "key": {
+        "uuid": "5815e94d_cca59fdd",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-10T14:13:48Z",
+      "side": 1,
+      "message": "Why is this recursion necessary?",
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d61678_f94522a7",
+        "filename": "src/compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-10T14:13:48Z",
+      "side": 1,
+      "message": "It would be nice to introduce some helpers here like script-\u003eHasPreparsedScopeData() and -\u003eGetPreparsedScopeData()",
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210a2839_e587a447",
+        "filename": "src/compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-10T14:13:48Z",
+      "side": 1,
+      "message": "Externalize is the name we typically use.\nDeserialize makes sense to me too.",
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d3fe3b_18623f9e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2754,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-10T14:13:48Z",
+      "side": 1,
+      "message": "As discussed offline, given that the data will stored in the same order as you parse, this could just be an iterator that you advance whenever you deal with a function. That way you don\u0027t need to search; just DCHECK that the expected function position matches the current position.",
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6fa02a_3b58e0da",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2758,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-10T14:13:48Z",
+      "side": 1,
+      "message": "What about just using the data if we have it, rather than marking scopes outwards?",
+      "revId": "369111f8e5cbfac0e09970a0f79e5c9d791bd3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "623033d5_750fcb51",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 13
