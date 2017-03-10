@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fce32e26_e0d54fa8",
+        "filename": "src/log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-10T15:39:46Z",
+      "side": 1,
+      "message": "nit - could you rename this interval_microseconds_",
+      "range": {
+        "startLine": 535,
+        "startChar": 56,
+        "endLine": 535,
+        "endChar": 65
+      },
+      "revId": "a4d354e5aa541f5af9b801c3038dba7eb241d026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
