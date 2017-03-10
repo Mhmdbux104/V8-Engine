@@ -920,6 +920,11 @@ DEFINE_BOOL(trace_for_in_enumerate, false, "Trace for-in enumerate slow-paths")
 DEFINE_BOOL(trace_maps, false, "trace map creation")
 #endif
 
+// preparser.cc
+DEFINE_BOOL(save_preparsed_function_data, false,
+            "save info about preparsed functions")
+DEFINE_BOOL(use_parse_tasks, false, "use parse tasks")
+
 // parser.cc
 DEFINE_BOOL(allow_natives_syntax, false, "allow natives syntax")
 DEFINE_BOOL(trace_parse, false, "trace parsing and preparsing")

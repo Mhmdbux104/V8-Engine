@@ -85,6 +85,33 @@ PreParserIdentifier PreParser::GetSymbol() const {
   return symbol;
 }
 
+PreParser::PreParseResult PreParser::PreParseProgram(bool is_module) {
+  DCHECK_NULL(scope_);
+  DeclarationScope* scope = NewScriptScope();
+#ifdef DEBUG
+  scope->set_is_being_lazily_parsed(true);
+#endif
+
+  // ModuleDeclarationInstantiation for Source Text Module Records creates a
+  // new Module Environment Record whose outer lexical environment record is
+  // the global scope.
+  if (is_module) scope = NewModuleScope(scope);
+
+  FunctionState top_scope(&function_state_, &scope_, scope);
+  bool ok = true;
+  int start_position = scanner()->peek_location().beg_pos;
+  parsing_module_ = is_module;
+  PreParserStatementList body;
+  ParseStatementList(body, Token::EOS, &ok);
+  if (stack_overflow()) return kPreParseStackOverflow;
+  if (!ok) {
+    ReportUnexpectedToken(scanner()->current_token());
+  } else if (is_strict(this->scope()->language_mode())) {
+    CheckStrictOctalLiteral(start_position, scanner()->location().end_pos, &ok);
+  }
+  return kPreParseSuccess;
+}
+
 PreParser::PreParseResult PreParser::PreParseFunction(
     FunctionKind kind, DeclarationScope* function_scope, bool parsing_module,
     bool is_inner_function, bool may_abort, int* use_counts) {
@@ -238,7 +265,7 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   FunctionState function_state(&function_state_, &scope_, function_scope);
   DuplicateFinder duplicate_finder;
   ExpressionClassifier formals_classifier(this, &duplicate_finder);
-  GetNextFunctionLiteralId();
+  int func_id = GetNextFunctionLiteralId();
 
   Expect(Token::LPAREN, CHECK_OK);
   int start_position = scanner()->location().beg_pos;
@@ -278,6 +305,19 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   int end_position = scanner()->location().end_pos;
   if (is_strict(language_mode)) {
     CheckStrictOctalLiteral(start_position, end_position, CHECK_OK);
+  }
+
+  if (FLAG_save_preparsed_function_data) {
+    // TODO(wiktorg) really save stuff here
+    PrintF("Saving function at %d to %d with:\n", start_position, end_position);
+    PrintF("\t- %d inner-funcs\n", GetLastFunctionLiteralId() - func_id);
+    PrintF("\t- %d params\n", formals.num_parameters());
+    PrintF("\t- %d function length\n", formals.function_length);
+    PrintF(
+        "\t- %s duplicate parameters\n",
+        formals_classifier.is_valid_formal_parameter_list_without_duplicates()
+            ? "NO"
+            : "SOME");
   }
 
   if (FLAG_trace_preparse) {
