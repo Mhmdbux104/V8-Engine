@@ -1119,6 +1119,17 @@ MaybeHandle<Code> GetLazyCode(Handle<JSFunction> function) {
   ParseInfo parse_info(handle(function->shared()));
   Zone compile_zone(isolate->allocator(), ZONE_NAME);
   CompilationInfo info(&compile_zone, &parse_info, function);
+  if (FLAG_preparser_scope_analysis) {
+    Handle<SharedFunctionInfo> shared(function->shared());
+    Handle<Script> script(Script::cast(function->shared()->script()));
+    Handle<FixedTypedArrayBase> preparsed_scope_data_base(
+        script->preparsed_scope_data());
+    if (preparsed_scope_data_base->length() > 0) {
+      Handle<FixedUint32Array> preparsed_scope_data =
+          Handle<FixedUint32Array>::cast(preparsed_scope_data_base);
+      parse_info.preparsed_scope_data()->Outernalize(preparsed_scope_data);
+    }
+  }
   Handle<Code> result;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result, GetUnoptimizedCode(&info, Compiler::CONCURRENT), Code);
@@ -1205,8 +1216,13 @@ Handle<SharedFunctionInfo> CompileToplevel(CompilationInfo* info) {
     PROFILE(isolate, CodeCreateEvent(log_tag, result->abstract_code(), *result,
                                      *script_name));
 
-    if (!script.is_null())
+    if (!script.is_null()) {
       script->set_compilation_state(Script::COMPILATION_STATE_COMPILED);
+      if (FLAG_preparser_scope_analysis) {
+        script->set_preparsed_scope_data(
+            parse_info->preparsed_scope_data()->Internalize(isolate));
+      }
+    }
   }
 
   return result;
