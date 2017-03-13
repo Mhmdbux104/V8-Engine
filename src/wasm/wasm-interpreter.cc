@@ -1010,6 +1010,8 @@ class ThreadImpl {
     return stack_[index];
   }
 
+  TrapReason GetTrapReason() { return trap_reason_; }
+
   pc_t GetBreakpointPc() { return break_pc_; }
 
   bool PossibleNondeterminism() { return possible_nondeterminism_; }
@@ -1418,6 +1420,7 @@ class ThreadImpl {
         case kExprCallFunction: {
           CallFunctionOperand operand(&decoder, code->at(pc));
           if (operand.index < codemap()->module_->num_imported_functions) {
+            CommitPc(pc);
             CallImportedFunction(operand.index);
             PAUSE_IF_BREAK_FLAG(AfterCall);
             len = 1 + operand.length;
@@ -1879,6 +1882,9 @@ InterpretedFrame WasmInterpreter::Thread::GetMutableFrame(int index) {
 }
 WasmVal WasmInterpreter::Thread::GetReturnValue(int index) {
   return ToImpl(this)->GetReturnValue(index);
+}
+TrapReason WasmInterpreter::Thread::GetTrapReason() {
+  return ToImpl(this)->GetTrapReason();
 }
 bool WasmInterpreter::Thread::PossibleNondeterminism() {
   return ToImpl(this)->PossibleNondeterminism();

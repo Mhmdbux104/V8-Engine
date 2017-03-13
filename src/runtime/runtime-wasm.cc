@@ -189,7 +189,11 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
   DCHECK_NULL(isolate->context());
   isolate->set_context(instance->compiled_module()->ptr_to_native_context());
 
-  instance->debug_info()->RunInterpreter(func_index, arg_buffer);
+  bool success = instance->debug_info()->RunInterpreter(func_index, arg_buffer);
+  if (!success) {
+    DCHECK(isolate->has_pending_exception());
+    return isolate->heap()->exception();
+  }
   return isolate->heap()->undefined_value();
 }
 
