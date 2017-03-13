@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6414dc8b_d3c1932e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-13T14:17:18Z",
+      "side": 1,
+      "message": "This code looks exactly like the AddTrapIfTrue / AddTrapIfFalse code. You could just call one of these and then just add the Return(Int32Constant(0)) afterwards.",
+      "revId": "38773115e45d4d457245009fbe02dcc33ec3528d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
