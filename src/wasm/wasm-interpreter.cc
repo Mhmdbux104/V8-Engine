@@ -1022,6 +1022,21 @@ class ThreadImpl {
 
   void ClearBreakFlags() { break_flags_ = WasmInterpreter::BreakFlag::None; }
 
+  // Handle a thrown exception. Returns whether the exception was handled inside
+  // wasm. Unwinds the interpreted stack accordingly.
+  bool HandleException(Isolate* isolate) {
+    DCHECK(isolate->has_pending_exception());
+    // TODO(wasm): Add wasm exception handling.
+    USE(isolate->pending_exception());
+    TRACE("----- UNWIND -----\n");
+    // TODO(clemensh): Only clear the portion of the stack belonging to the
+    // current activation of the interpreter.
+    stack_.clear();
+    frames_.clear();
+    state_ = WasmInterpreter::UNWOUND;
+    return false;
+  }
+
  private:
   // Entries on the stack of functions being evaluated.
   struct Frame {
@@ -1863,6 +1878,9 @@ WasmInterpreter::State WasmInterpreter::Thread::Step() {
 }
 void WasmInterpreter::Thread::Pause() { return ToImpl(this)->Pause(); }
 void WasmInterpreter::Thread::Reset() { return ToImpl(this)->Reset(); }
+bool WasmInterpreter::Thread::HandleException(Isolate* isolate) {
+  return ToImpl(this)->HandleException(isolate);
+}
 pc_t WasmInterpreter::Thread::GetBreakpointPc() {
   return ToImpl(this)->GetBreakpointPc();
 }
