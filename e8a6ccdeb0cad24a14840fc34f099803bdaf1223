@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c424cd2d_70f4c767",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-13T14:25:01Z",
+      "side": 1,
+      "message": "I am wondering if it\u0027s worth having this separate method. It just saves passing a 0 constant to TrapIfEq32.",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 19
+      },
+      "revId": "e8a6ccdeb0cad24a14840fc34f099803bdaf1223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e93f3e_28364827",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-13T14:25:01Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 19
+      },
+      "revId": "e8a6ccdeb0cad24a14840fc34f099803bdaf1223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
