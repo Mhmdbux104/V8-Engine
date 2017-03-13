@@ -41,17 +41,24 @@ typedef ZoneMap<pc_t, pcdiff_t> ControlTransferMap;
 
 // Representation of values within the interpreter.
 struct WasmVal {
-  ValueType type;
+#ifdef DEBUG
+  ValueType type = kWasmStmt;
+#endif
   union {
 #define DECLARE_FIELD(field, localtype, ctype) ctype field;
     FOREACH_UNION_MEMBER(DECLARE_FIELD)
 #undef DECLARE_FIELD
   } val;
 
-  WasmVal() : type(kWasmStmt) {}
+  WasmVal() {}
 
+#ifdef DEBUG
 #define DECLARE_CONSTRUCTOR(field, localtype, ctype) \
   explicit WasmVal(ctype v) : type(localtype) { val.field = v; }
+#else
+#define DECLARE_CONSTRUCTOR(field, localtype, ctype) \
+  explicit WasmVal(ctype v) { val.field = v; }
+#endif
   FOREACH_UNION_MEMBER(DECLARE_CONSTRUCTOR)
 #undef DECLARE_CONSTRUCTOR
 
@@ -73,7 +80,7 @@ struct WasmVal {
   }                                           \
   template <>                                 \
   inline ctype WasmVal::to() {                \
-    CHECK_EQ(localtype, type);                \
+    DCHECK_EQ(localtype, type);               \
     return val.field;                         \
   }
 FOREACH_UNION_MEMBER(DECLARE_CAST)

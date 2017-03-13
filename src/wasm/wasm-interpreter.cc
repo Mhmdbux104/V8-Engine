@@ -1942,16 +1942,12 @@ int InterpretedFrame::GetParameterCount() const {
 WasmVal InterpretedFrame::GetLocalVal(int index) const {
   CHECK_GE(index, 0);
   UNIMPLEMENTED();
-  WasmVal none;
-  none.type = kWasmStmt;
-  return none;
+  return WasmVal{};
 }
 
 WasmVal InterpretedFrame::GetExprVal(int pc) const {
   UNIMPLEMENTED();
-  WasmVal none;
-  none.type = kWasmStmt;
-  return none;
+  return WasmVal{};
 }
 
 void InterpretedFrame::SetLocalVal(int index, WasmVal val) { UNIMPLEMENTED(); }
