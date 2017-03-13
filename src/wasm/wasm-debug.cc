@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <unordered_map>
+
 #include "src/assembler-inl.h"
 #include "src/assert-scope.h"
 #include "src/compiler/wasm-compiler.h"
@@ -52,6 +54,21 @@ class InterpreterHandle {
   StepAction next_step_action_ = StepNone;
   int last_step_stack_depth_ = 0;
   DeferredHandles* import_handles_ = nullptr;
+  std::unordered_map<Address, uint32_t> activations_;
+
+  std::pair<uint32_t, uint32_t> GetActivationFrameRange(
+      WasmInterpreter::Thread* thread, Address frame_pointer) {
+    DCHECK_EQ(1, activations_.count(frame_pointer));
+    uint32_t activation_id = activations_.find(frame_pointer)->second;
+    uint32_t num_activations = activations_.size() - 1;
+    uint32_t frame_base = thread->ActivationFrameBase(activation_id);
+    uint32_t frame_limit = activation_id == num_activations
+                               ? thread->GetFrameCount()
+                               : thread->ActivationFrameBase(activation_id + 1);
+    DCHECK_LE(frame_base, frame_limit);
+    DCHECK_LE(frame_limit, thread->GetFrameCount());
+    return {frame_base, frame_limit};
+  }
 
  public:
   // Initialize in the right order, using helper methods to make this possible.
@@ -89,6 +106,7 @@ class InterpreterHandle {
   }
 
   ~InterpreterHandle() {
+    DCHECK_EQ(0, activations_.size());
     delete import_handles_;  // might be nullptr, which is ok.
   }
 
@@ -117,7 +135,8 @@ class InterpreterHandle {
     return interpreter()->GetThread(0)->GetFrameCount();
   }
 
-  bool Execute(uint32_t func_index, uint8_t* arg_buffer) {
+  bool Execute(Address frame_pointer, uint32_t func_index,
+               uint8_t* arg_buffer) {
     DCHECK_GE(module()->functions.size(), func_index);
     FunctionSig* sig = module()->functions[func_index].sig;
     DCHECK_GE(kMaxInt, sig->parameter_count());
@@ -144,10 +163,10 @@ class InterpreterHandle {
     }
 
     WasmInterpreter::Thread* thread = interpreter_.GetThread(0);
-    // We do not support reentering an already running interpreter at the moment
-    // (like INTERPRETER -> JS -> WASM -> INTERPRETER).
-    DCHECK_EQ(0, thread->GetFrameCount());
-    thread->Reset();
+    uint32_t activation_id = thread->StartActivation();
+    DCHECK_EQ(0, activations_.count(frame_pointer));
+    activations_.insert(std::make_pair(frame_pointer, activation_id));
+
     thread->InitFrame(&module()->functions[func_index], wasm_args.start());
     bool finished = false;
     while (!finished) {
@@ -167,8 +186,8 @@ class InterpreterHandle {
           Handle<Object> exception = isolate_->factory()->NewWasmRuntimeError(
               static_cast<MessageTemplate::Template>(message_id));
           isolate_->Throw(*exception);
-          // And hard exit the execution.
-          return false;
+          // Unwind the stack, then exit.
+          return thread->HandleException(isolate_);
         } break;
         case WasmInterpreter::State::UNWOUND:
           return false;
@@ -201,6 +220,11 @@ class InterpreterHandle {
           UNREACHABLE();
       }
     }
+
+    thread->FinishActivation(activation_id);
+    DCHECK_EQ(1, activations_.count(frame_pointer));
+    activations_.erase(frame_pointer);
+
     return true;
   }
 
@@ -297,38 +321,49 @@ class InterpreterHandle {
 
   std::vector<std::pair<uint32_t, int>> GetInterpretedStack(
       Address frame_pointer) {
-    // TODO(clemensh): Use frame_pointer.
-    USE(frame_pointer);
-
     DCHECK_EQ(1, interpreter()->GetThreadCount());
     WasmInterpreter::Thread* thread = interpreter()->GetThread(0);
-    std::vector<std::pair<uint32_t, int>> stack(thread->GetFrameCount());
-    for (int i = 0, e = thread->GetFrameCount(); i < e; ++i) {
-      wasm::InterpretedFrame frame = thread->GetFrame(i);
-      stack[i] = {frame.function()->func_index, frame.pc()};
+
+    std::pair<uint32_t, uint32_t> frame_range =
+        GetActivationFrameRange(thread, frame_pointer);
+
+    std::vector<std::pair<uint32_t, int>> stack;
+    stack.reserve(frame_range.second - frame_range.first);
+    for (uint32_t fp = frame_range.first; fp < frame_range.second; ++fp) {
+      wasm::InterpretedFrame frame = thread->GetFrame(fp);
+      stack.emplace_back(frame.function()->func_index, frame.pc());
     }
     return stack;
   }
 
   std::unique_ptr<wasm::InterpretedFrame> GetInterpretedFrame(
       Address frame_pointer, int idx) {
-    // TODO(clemensh): Use frame_pointer.
-    USE(frame_pointer);
-
     DCHECK_EQ(1, interpreter()->GetThreadCount());
     WasmInterpreter::Thread* thread = interpreter()->GetThread(0);
-    return std::unique_ptr<wasm::InterpretedFrame>(
-        new wasm::InterpretedFrame(thread->GetMutableFrame(idx)));
+
+    std::pair<uint32_t, uint32_t> frame_range =
+        GetActivationFrameRange(thread, frame_pointer);
+    DCHECK_LE(frame_range.first, idx);
+    DCHECK_LT(idx, frame_range.second);
+
+    return std::unique_ptr<wasm::InterpretedFrame>(new wasm::InterpretedFrame(
+        thread->GetMutableFrame(frame_range.first + idx)));
   }
 
   void Unwind(Address frame_pointer) {
-    // TODO(clemensh): Use frame_pointer.
-    USE(frame_pointer);
+    WasmInterpreter::Thread* thread = interpreter()->GetThread(0);
+    if (thread->state() != WasmInterpreter::UNWOUND) {
+      bool caught_in_wasm = thread->HandleException(isolate_);
+      // TODO(wasm): Handle exceptions caught in wasm land.
+      CHECK(!caught_in_wasm);
+    }
 
-    bool caught_in_wasm =
-        interpreter()->GetThread(0)->HandleException(isolate_);
-    // TODO(wasm): Handle exceptions caught in wasm land.
-    CHECK(!caught_in_wasm);
+    // Finish the current activation.
+    // Activations must be properly stacked:
+    DCHECK_EQ(1, activations_.count(frame_pointer));
+    DCHECK_EQ(activations_.size() - 1, activations_[frame_pointer]);
+    thread->FinishActivation(activations_.size() - 1);
+    activations_.erase(frame_pointer);
   }
 
   uint64_t NumInterpretedCalls() {
@@ -483,10 +518,11 @@ void WasmDebugInfo::PrepareStep(StepAction step_action) {
   GetInterpreterHandle(this)->PrepareStep(step_action);
 }
 
-bool WasmDebugInfo::RunInterpreter(int func_index, uint8_t* arg_buffer) {
+bool WasmDebugInfo::RunInterpreter(Address frame_pointer, int func_index,
+                                   uint8_t* arg_buffer) {
   DCHECK_LE(0, func_index);
-  return GetInterpreterHandle(this)->Execute(static_cast<uint32_t>(func_index),
-                                             arg_buffer);
+  return GetInterpreterHandle(this)->Execute(
+      frame_pointer, static_cast<uint32_t>(func_index), arg_buffer);
 }
 
 std::vector<std::pair<uint32_t, int>> WasmDebugInfo::GetInterpretedStack(

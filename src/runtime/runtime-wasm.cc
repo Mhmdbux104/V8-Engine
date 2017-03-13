@@ -189,7 +189,20 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
   DCHECK_NULL(isolate->context());
   isolate->set_context(instance->compiled_module()->ptr_to_native_context());
 
-  bool success = instance->debug_info()->RunInterpreter(func_index, arg_buffer);
+  // Find the frame pointer of the interpreter entry.
+  Address frame_pointer = 0;
+  {
+    StackFrameIterator it(isolate, isolate->thread_local_top());
+    // On top: C entry stub.
+    DCHECK_EQ(StackFrame::EXIT, it.frame()->type());
+    it.Advance();
+    // Next: the wasm interpreter entry.
+    DCHECK_EQ(StackFrame::WASM_INTERPRETER_ENTRY, it.frame()->type());
+    frame_pointer = it.frame()->fp();
+  }
+
+  bool success = instance->debug_info()->RunInterpreter(frame_pointer,
+                                                        func_index, arg_buffer);
   if (!success) {
     DCHECK(isolate->has_pending_exception());
     return isolate->heap()->exception();
