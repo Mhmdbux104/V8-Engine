@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcb11065_f861549f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-13T20:15:58Z",
+      "side": 1,
+      "message": "pls fix the commit message",
+      "revId": "1a5a5e066d3f982a61bb344242c84ecf6962daac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee936f4_5a569a95",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-13T20:15:58Z",
+      "side": 1,
+      "message": "grammar nit: trace parse task creation",
+      "range": {
+        "startLine": 925,
+        "startChar": 45,
+        "endLine": 925,
+        "endChar": 50
+      },
+      "revId": "1a5a5e066d3f982a61bb344242c84ecf6962daac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ac0a06_53414892",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-13T20:15:58Z",
+      "side": 1,
+      "message": "The comment is no longer true, pls update it. It\u0027s stale even in the current code, since original_scope_ is used for other purposes too.\n\nAfaics, it\u0027s the scope where the parsing started, so, either the script scope or the function scope of a lazy function we\u0027re parsing now. (Or is it the function scope itself or its outer scope?) Or the eval scope.\n\nCould you also add a DCHECK checking the scope type of original_scope_ to a suitable place?",
+      "range": {
+        "startLine": 1395,
+        "startChar": 47,
+        "endLine": 1395,
+        "endChar": 59
+      },
+      "revId": "1a5a5e066d3f982a61bb344242c84ecf6962daac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b37da6e7_70fd9a6b",
+        "filename": "src/parsing/preparse-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-13T20:15:58Z",
+      "side": 1,
+      "message": "This constructor is weird since it doesn\u0027t initialize all fields, leading to undeterministic behavior (on some platforms) if they\u0027re accidentally accessed.",
+      "range": {
+        "startLine": 127,
+        "startChar": 35,
+        "endLine": 127,
+        "endChar": 36
+      },
+      "revId": "1a5a5e066d3f982a61bb344242c84ecf6962daac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
