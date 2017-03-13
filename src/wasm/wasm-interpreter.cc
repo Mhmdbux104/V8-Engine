@@ -843,9 +843,13 @@ class CodeMap {
   Zone* zone_;
   const WasmModule* module_;
   ZoneVector<InterpreterCode> interpreter_code_;
+  ZoneVector<Handle<HeapObject>> imported_functions_;  // callable objects
 
   CodeMap(const WasmModule* module, const uint8_t* module_start, Zone* zone)
-      : zone_(zone), module_(module), interpreter_code_(zone) {
+      : zone_(zone),
+        module_(module),
+        interpreter_code_(zone),
+        imported_functions_(zone) {
     if (module == nullptr) return;
     for (size_t i = module_->num_imported_functions;
          i < module->functions.size(); ++i) {
@@ -854,6 +858,18 @@ class CodeMap {
       const byte* code_end = module_start + function->code_end_offset;
       AddFunction(function, code_start, code_end);
     }
+    imported_functions_.reserve(module_->num_imported_functions);
+  }
+
+  void AddImportedFunction(Handle<HeapObject> function) {
+    DCHECK_GT(module_->num_imported_functions, imported_functions_.size());
+    imported_functions_.emplace_back(function);
+  }
+
+  Handle<HeapObject> GetImportedFunction(uint32_t function_index) {
+    DCHECK_GT(module_->num_imported_functions, function_index);
+    DCHECK_EQ(module_->num_imported_functions, imported_functions_.size());
+    return imported_functions_[function_index];
   }
 
   InterpreterCode* GetCode(const WasmFunction* function) {
@@ -1402,19 +1418,22 @@ class ThreadImpl {
         case kExprCallFunction: {
           CallFunctionOperand operand(&decoder, code->at(pc));
           if (operand.index < codemap()->module_->num_imported_functions) {
-            // TODO(clemensh): Call imported function.
-            UNREACHABLE();
+            CallImportedFunction(operand.index);
+            PAUSE_IF_BREAK_FLAG(AfterCall);
+            len = 1 + operand.length;
+            break;  // bump pc
           }
           code = codemap()->GetCode(operand.index);
           DoCall(&decoder, code, &pc, &limit);
           PAUSE_IF_BREAK_FLAG(AfterCall);
-          continue;
+          continue;  // don't bump pc
         }
         case kExprCallIndirect: {
           CallIndirectOperand operand(&decoder, code->at(pc));
           uint32_t entry_index = Pop().to<uint32_t>();
           // Assume only one table for now.
           DCHECK_LE(module()->function_tables.size(), 1u);
+          // TODO(clemensh): Handle calling imported functions.
           InterpreterCode* target = codemap()->GetIndirectCode(0, entry_index);
           if (target == nullptr) {
             return DoTrap(kTrapFuncInvalid, pc);
@@ -1749,6 +1768,63 @@ class ThreadImpl {
     }
 #endif  // DEBUG
   }
+
+  void CallImportedFunction(uint32_t function_index) {
+    Handle<HeapObject> target = codemap()->GetImportedFunction(function_index);
+    const WasmFunction* called_fun =
+        &codemap()->module_->functions[function_index];
+    int num_args = base::checked_cast<int>(called_fun->sig->parameter_count());
+    DCHECK(!instance()->context.is_null());
+    Isolate* isolate = instance()->context->GetIsolate();
+
+    // Get all arguments as JS values.
+    std::vector<Handle<Object>> args;
+    args.reserve(num_args);
+    WasmVal* wasm_args = stack_.data() + (stack_.size() - num_args);
+    for (int i = 0; i < num_args; ++i) {
+      if (called_fun->sig->GetParam(i) == kWasmI32) {
+        args.push_back(
+            isolate->factory()->NewNumberFromInt(wasm_args[i].to<int32_t>()));
+      } else if (called_fun->sig->GetParam(i) == kWasmI64) {
+        // I64 cannot be passed to imported function. Throw type error.
+        // TODO(clemensh): throw type error.
+        UNIMPLEMENTED();
+      } else if (called_fun->sig->GetParam(i) == kWasmF32) {
+        args.push_back(isolate->factory()->NewNumber(wasm_args[i].to<float>()));
+      } else if (called_fun->sig->GetParam(i) == kWasmF64) {
+        args.push_back(
+            isolate->factory()->NewNumber(wasm_args[i].to<double>()));
+      } else {
+        // TODO(wasm): Implement simd.
+        UNIMPLEMENTED();
+      }
+    }
+    MaybeHandle<Object> maybe_retval = Execution::Call(
+        isolate, target, isolate->global_proxy(), num_args, args.data());
+    if (maybe_retval.is_null()) {
+      // TODO(clemensh): Exception handling here.
+      UNIMPLEMENTED();
+    }
+    Handle<Object> retval = maybe_retval.ToHandleChecked();
+    // TODO(clemensh): Call ToNumber on retval.
+    // Pop arguments of the stack.
+    stack_.resize(stack_.size() - num_args);
+    if (called_fun->sig->parameter_count() > 0) {
+      // TODO(wasm): Handle multiple returns.
+      DCHECK_EQ(1, called_fun->sig->parameter_count());
+      if (called_fun->sig->GetReturn(0) == kWasmI32) {
+        stack_.emplace_back(static_cast<int32_t>(retval->Number()));
+      } else if (called_fun->sig->GetReturn(0) == kWasmI64) {
+        // I64 cannot be returned from imported function. Throw type error.
+        // TODO(clemensh): throw type error.
+        UNIMPLEMENTED();
+      } else if (called_fun->sig->GetReturn(0) == kWasmF32) {
+        stack_.emplace_back(static_cast<float>(retval->Number()));
+      } else if (called_fun->sig->GetReturn(0) == kWasmF64) {
+        stack_.emplace_back(retval->Number());
+      }
+    }
+  }
 };
 
 // Converters between WasmInterpreter::Thread and WasmInterpreter::ThreadImpl.
@@ -1889,6 +1965,10 @@ bool WasmInterpreter::GetBreakpoint(const WasmFunction* function, pc_t pc) {
 bool WasmInterpreter::SetTracing(const WasmFunction* function, bool enabled) {
   UNIMPLEMENTED();
   return false;
+}
+
+void WasmInterpreter::AddImportedFunction(Handle<HeapObject> code) {
+  internals_->codemap_.AddImportedFunction(code);
 }
 
 int WasmInterpreter::GetThreadCount() {
