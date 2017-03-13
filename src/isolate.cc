@@ -1216,51 +1216,31 @@ Object* Isolate::UnwindAndFindHandler() {
 
   // Compute handler and stack unwinding information by performing a full walk
   // over the stack and dispatching according to the frame type.
-  for (StackFrameIterator iter(this); !iter.done(); iter.Advance()) {
+  for (StackFrameIterator iter(this); !iter.done() && !handler_sp;
+       iter.Advance()) {
     StackFrame* frame = iter.frame();
 
-    // For JSEntryStub frames we always have a handler.
-    if (frame->is_entry() || frame->is_entry_construct()) {
-      StackHandler* handler = frame->top_handler();
+    switch (frame->type()) {
+      case StackFrame::ENTRY:
+      case StackFrame::ENTRY_CONSTRUCT: {
+        // For JSEntryStub frames we always have a handler.
+        StackHandler* handler = frame->top_handler();
 
-      // Restore the next handler.
-      thread_local_top()->handler_ = handler->next()->address();
+        // Restore the next handler.
+        thread_local_top()->handler_ = handler->next()->address();
 
-      // Gather information from the handler.
-      code = frame->LookupCode();
-      handler_sp = handler->address() + StackHandlerConstants::kSize;
-      offset = Smi::cast(code->handler_table()->get(0))->value();
-      break;
-    }
+        // Gather information from the handler.
+        code = frame->LookupCode();
+        handler_sp = handler->address() + StackHandlerConstants::kSize;
+        offset = Smi::cast(code->handler_table()->get(0))->value();
+      } break;
 
-    if (FLAG_wasm_eh_prototype) {
-      if (frame->is_wasm() && is_catchable_by_wasm(exception)) {
+      case StackFrame::WASM_COMPILED: {
+        if (!FLAG_wasm_eh_prototype || !is_catchable_by_wasm(exception)) break;
         int stack_slots = 0;  // Will contain stack slot count of frame.
         WasmCompiledFrame* wasm_frame = static_cast<WasmCompiledFrame*>(frame);
         offset = wasm_frame->LookupExceptionHandlerInTable(&stack_slots);
-        if (offset >= 0) {
-          // Compute the stack pointer from the frame pointer. This ensures that
-          // argument slots on the stack are dropped as returning would.
-          Address return_sp = frame->fp() +
-                              StandardFrameConstants::kFixedFrameSizeAboveFp -
-                              stack_slots * kPointerSize;
-
-          // Gather information from the frame.
-          code = frame->LookupCode();
-
-          handler_sp = return_sp;
-          handler_fp = frame->fp();
-          break;
-        }
-      }
-    }
-
-    // For optimized frames we perform a lookup in the handler table.
-    if (frame->is_optimized() && catchable_by_js) {
-      OptimizedFrame* js_frame = static_cast<OptimizedFrame*>(frame);
-      int stack_slots = 0;  // Will contain stack slot count of frame.
-      offset = js_frame->LookupExceptionHandlerInTable(&stack_slots, nullptr);
-      if (offset >= 0) {
+        if (offset < 0) break;
         // Compute the stack pointer from the frame pointer. This ensures that
         // argument slots on the stack are dropped as returning would.
         Address return_sp = frame->fp() +
@@ -1270,29 +1250,59 @@ Object* Isolate::UnwindAndFindHandler() {
         // Gather information from the frame.
         code = frame->LookupCode();
 
-        // TODO(bmeurer): Turbofanned BUILTIN frames appear as OPTIMIZED, but
-        // do not have a code kind of OPTIMIZED_FUNCTION.
-        if (code->kind() == Code::OPTIMIZED_FUNCTION &&
-            code->marked_for_deoptimization()) {
-          // If the target code is lazy deoptimized, we jump to the original
-          // return address, but we make a note that we are throwing, so that
-          // the deoptimizer can do the right thing.
-          offset = static_cast<int>(frame->pc() - code->entry());
-          set_deoptimizer_lazy_throw(true);
-        }
         handler_sp = return_sp;
         handler_fp = frame->fp();
-        break;
-      }
-    }
+      } break;
 
-    // For interpreted frame we perform a range lookup in the handler table.
-    if (frame->is_interpreted() && catchable_by_js) {
-      InterpretedFrame* js_frame = static_cast<InterpretedFrame*>(frame);
-      int register_slots = js_frame->GetBytecodeArray()->register_count();
-      int context_reg = 0;  // Will contain register index holding context.
-      offset = js_frame->LookupExceptionHandlerInTable(&context_reg, nullptr);
-      if (offset >= 0) {
+      case StackFrame::OPTIMIZED: {
+        // For optimized frames we perform a lookup in the handler table.
+        if (catchable_by_js) {
+          OptimizedFrame* js_frame = static_cast<OptimizedFrame*>(frame);
+          int stack_slots = 0;  // Will contain stack slot count of frame.
+          offset =
+              js_frame->LookupExceptionHandlerInTable(&stack_slots, nullptr);
+          if (offset >= 0) {
+            // Compute the stack pointer from the frame pointer. This ensures
+            // that argument slots on the stack are dropped as returning would.
+            Address return_sp = frame->fp() +
+                                StandardFrameConstants::kFixedFrameSizeAboveFp -
+                                stack_slots * kPointerSize;
+
+            // Gather information from the frame.
+            code = frame->LookupCode();
+
+            // TODO(bmeurer): Turbofanned BUILTIN frames appear as OPTIMIZED,
+            // but do not have a code kind of OPTIMIZED_FUNCTION.
+            if (code->kind() == Code::OPTIMIZED_FUNCTION &&
+                code->marked_for_deoptimization()) {
+              // If the target code is lazy deoptimized, we jump to the original
+              // return address, but we make a note that we are throwing, so
+              // that the deoptimizer can do the right thing.
+              offset = static_cast<int>(frame->pc() - code->entry());
+              set_deoptimizer_lazy_throw(true);
+            }
+            handler_sp = return_sp;
+            handler_fp = frame->fp();
+          }
+        }
+
+        // Remove per-frame stored materialized objects.
+        bool removed = materialized_object_store_->Remove(frame->fp());
+        USE(removed);
+        // If there were any materialized objects, the code should be
+        // marked for deopt.
+        DCHECK_IMPLIES(removed,
+                       frame->LookupCode()->marked_for_deoptimization());
+      } break;
+
+      case StackFrame::INTERPRETED: {
+        // For interpreted frame we perform a range lookup in the handler table.
+        if (!catchable_by_js) break;
+        InterpretedFrame* js_frame = static_cast<InterpretedFrame*>(frame);
+        int register_slots = js_frame->GetBytecodeArray()->register_count();
+        int context_reg = 0;  // Will contain register index holding context.
+        offset = js_frame->LookupExceptionHandlerInTable(&context_reg, nullptr);
+        if (offset < 0) break;
         // Compute the stack pointer from the frame pointer. This ensures that
         // argument slots on the stack are dropped as returning would.
         // Note: This is only needed for interpreted frames that have been
@@ -1314,21 +1324,27 @@ Object* Isolate::UnwindAndFindHandler() {
         code = *builtins()->InterpreterEnterBytecodeDispatch();
         handler_sp = return_sp;
         handler_fp = frame->fp();
+      } break;
+
+      case StackFrame::JAVA_SCRIPT:
+      case StackFrame::BUILTIN:
+        // For JavaScript frames we are guaranteed not to find a handler.
+        if (catchable_by_js) {
+          CHECK_EQ(-1,
+                   JavaScriptFrame::cast(frame)->LookupExceptionHandlerInTable(
+                       nullptr, nullptr));
+        }
         break;
-      }
+
+      case StackFrame::WASM_INTERPRETER_ENTRY:
+        // TODO(clemensh): Handle unwinding interpreted wasm frames (stored in
+        // the WasmInterpreter C++ object).
+        break;
+
+      default:
+        // All other types can not handle exception.
+        break;
     }
-
-    // For JavaScript frames we are guaranteed not to find a handler.
-    if (frame->is_java_script() && catchable_by_js) {
-      JavaScriptFrame* js_frame = static_cast<JavaScriptFrame*>(frame);
-      offset = js_frame->LookupExceptionHandlerInTable(nullptr, nullptr);
-      CHECK_EQ(-1, offset);
-    }
-
-    // TODO(clemensh): Handle unwinding interpreted wasm frames (stored in the
-    // WasmInterpreter C++ object).
-
-    RemoveMaterializedObjectsOnUnwind(frame);
   }
 
   // Handler must exist.
@@ -1432,18 +1448,6 @@ Isolate::CatchType Isolate::PredictExceptionCatcher() {
   // Handler not found.
   return NOT_CAUGHT;
 }
-
-
-void Isolate::RemoveMaterializedObjectsOnUnwind(StackFrame* frame) {
-  if (frame->is_optimized()) {
-    bool removed = materialized_object_store_->Remove(frame->fp());
-    USE(removed);
-    // If there were any materialized objects, the code should be
-    // marked for deopt.
-    DCHECK(!removed || frame->LookupCode()->marked_for_deoptimization());
-  }
-}
-
 
 Object* Isolate::ThrowIllegalOperation() {
   if (FLAG_stack_trace_on_illegal) PrintStack(stdout);
