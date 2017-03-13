@@ -70,6 +70,30 @@
       "revId": "3585a38969353c1ee93784e9b79cb572a9e88536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2a8863_9e9b6864",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-03-13T17:21:04Z",
+      "side": 1,
+      "message": "So, to be consistent with previous no-variants, I\u0027d suggest one word \"nooptimization\" or even shorter \"noopt\"? What do you prefer? The word ignition wouldn\u0027t be present anymore then.",
+      "parentUuid": "46dcbe38_d52e97f1",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 66
+      },
+      "revId": "3585a38969353c1ee93784e9b79cb572a9e88536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
