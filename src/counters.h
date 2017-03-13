@@ -787,6 +787,8 @@ class RuntimeCallTimer final {
   V(LoadIC_LoadField)                            \
   V(LoadIC_LoadGlobal)                           \
   V(LoadIC_LoadInterceptor)                      \
+  V(LoadIC_LoadInterceptorDH)                    \
+  V(LoadIC_LoadInterceptorFromPrototypeDH)       \
   V(LoadIC_LoadNonexistentDH)                    \
   V(LoadIC_LoadNonexistent)                      \
   V(LoadIC_LoadNormalDH)                         \
