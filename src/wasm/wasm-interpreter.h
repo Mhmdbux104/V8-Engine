@@ -120,12 +120,13 @@ class V8_EXPORT_PRIVATE WasmInterpreter {
   //                       +---------------Run()-----------+
   //                       V                               |
   // STOPPED ---Run()-->  RUNNING  ------Pause()-----+-> PAUSED  <------+
-  //                       | | |                    /      |            |
-  //                       | | +---- Breakpoint ---+       +-- Step() --+
-  //                       | |
-  //                       | +------------ Trap --------------> TRAPPED
-  //                       +------------- Finish -------------> FINISHED
-  enum State { STOPPED, RUNNING, PAUSED, FINISHED, TRAPPED };
+  //                      | | | |                   /      |            |
+  //                      | | | +--- Breakpoint ---+       +-- Step() --+
+  //                      | | |
+  //                      | | +---------- Trap --------------> TRAPPED
+  //                      | +----------- Finish -------------> FINISHED
+  //                      +--------- HandleException --------> UNWOUND
+  enum State { STOPPED, RUNNING, PAUSED, FINISHED, TRAPPED, UNWOUND };
 
   // Tells a thread to pause after certain instructions.
   enum BreakFlag : uint8_t {
@@ -148,6 +149,9 @@ class V8_EXPORT_PRIVATE WasmInterpreter {
     State Step();
     void Pause();
     void Reset();
+    // Handle the pending exception in the passed isolate. Unwind the stack
+    // accordingly. Return whether the exception was handled inside wasm.
+    bool HandleException(Isolate* isolate);
 
     // Stack inspection and modification.
     pc_t GetBreakpointPc();
