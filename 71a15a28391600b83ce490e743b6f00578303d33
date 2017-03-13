@@ -16,6 +16,24 @@
       "revId": "71a15a28391600b83ce490e743b6f00578303d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67809f22_493c4315",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10073,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-13T17:55:17Z",
+      "side": 1,
+      "message": "Nope, we don\u0027t have that here. We just get passed the FrameArray, which is a FixedArray.",
+      "parentUuid": "3e28a553_db62a1a2",
+      "revId": "71a15a28391600b83ce490e743b6f00578303d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
