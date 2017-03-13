@@ -39,6 +39,13 @@
 }],  # 'stress == True'
 
 ##############################################################################
+['variant == noturbofan_stress', {
+  # TODO(jarin/mstarzinger/yangguo): Same as above, strangly also failing
+  # without turbofan and stress.
+  'debug/debug-evaluate-locals': [FAIL],
+}],  # 'noturbofan_stress == True'
+
+##############################################################################
 ['gc_stress == True', {
   # Skip tests not suitable for GC stress.
   # Tests taking too long
