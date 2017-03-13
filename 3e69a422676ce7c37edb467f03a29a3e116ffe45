@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "122316f1_09ede59c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-13T15:10:59Z",
+      "side": 1,
+      "message": "supported",
+      "range": {
+        "startLine": 1031,
+        "startChar": 32,
+        "endLine": 1031,
+        "endChar": 39
+      },
+      "revId": "3e69a422676ce7c37edb467f03a29a3e116ffe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e13910e_aab9c56d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-13T15:10:59Z",
+      "side": 1,
+      "message": "TRACE_HANDLER_STATS(isolate(), LoadIC_LoadNonMaskingInterceptorFromPrototypeDH);",
+      "revId": "3e69a422676ce7c37edb467f03a29a3e116ffe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7680711_35dd21a4",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-13T15:10:59Z",
+      "side": 1,
+      "message": "Please add a comment about what is actual_holder.",
+      "range": {
+        "startLine": 325,
+        "startChar": 46,
+        "endLine": 325,
+        "endChar": 59
+      },
+      "revId": "3e69a422676ce7c37edb467f03a29a3e116ffe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
