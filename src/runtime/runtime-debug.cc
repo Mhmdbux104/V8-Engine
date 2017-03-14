@@ -1310,13 +1310,15 @@ RUNTIME_FUNCTION(Runtime_DebugReferencedBy) {
   {
     HeapIterator iterator(heap, HeapIterator::kFilterUnreachable);
     // Get the constructor function for context extension and arguments array.
-    Object* arguments_fun = isolate->sloppy_arguments_map()->GetConstructor();
+    Object* arguments_fun =
+        isolate->sloppy_arguments_map()->GetConstructorOrFunctionTemplateInfo();
     HeapObject* heap_obj;
     while ((heap_obj = iterator.next())) {
       if (!heap_obj->IsJSObject()) continue;
       JSObject* obj = JSObject::cast(heap_obj);
       if (obj->IsJSContextExtensionObject()) continue;
-      if (obj->map()->GetConstructor() == arguments_fun) continue;
+      if (obj->map()->GetConstructorOrFunctionTemplateInfo() == arguments_fun)
+        continue;
       if (!obj->ReferencesObject(*target)) continue;
       // Check filter if supplied. This is normally used to avoid
       // references from mirror objects.
@@ -1368,7 +1370,8 @@ RUNTIME_FUNCTION(Runtime_DebugConstructedBy) {
     while ((heap_obj = iterator.next())) {
       if (!heap_obj->IsJSObject()) continue;
       JSObject* obj = JSObject::cast(heap_obj);
-      if (obj->map()->GetConstructor() != *constructor) continue;
+      if (obj->map()->GetConstructorOrFunctionTemplateInfo() != *constructor)
+        continue;
       instances.Add(Handle<JSObject>(obj));
       if (instances.length() == max_references) break;
     }

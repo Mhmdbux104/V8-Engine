@@ -1294,14 +1294,25 @@ void V8HeapExplorer::ExtractMapReferences(int entry, Map* map) {
                          Map::kLayoutDescriptorOffset);
   }
 #endif
-  Object* constructor_or_backpointer = map->constructor_or_backpointer();
-  if (constructor_or_backpointer->IsMap()) {
-    TagObject(constructor_or_backpointer, "(back pointer)");
-    SetInternalReference(map, entry, "back_pointer", constructor_or_backpointer,
-                         Map::kConstructorOrBackPointerOffset);
+  Object* constructor_or_fti_or_backpointer =
+      map->constructor_or_fti_or_backpointer();
+  if (constructor_or_fti_or_backpointer->IsMap()) {
+    TagObject(constructor_or_fti_or_backpointer, "(back pointer)");
+    SetInternalReference(
+        map, entry, "back_pointer", constructor_or_fti_or_backpointer,
+        Map::kConstructorOrFunctionTemplateInfoOrBackPointerOffset);
+  } else if (constructor_or_fti_or_backpointer->IsFunctionTemplateInfo()) {
+    TagObject(constructor_or_fti_or_backpointer, "(constructor function data)");
+    SetInternalReference(
+        map, entry, "constructor_function_data",
+        constructor_or_fti_or_backpointer,
+        Map::kConstructorOrFunctionTemplateInfoOrBackPointerOffset);
   } else {
-    SetInternalReference(map, entry, "constructor", constructor_or_backpointer,
-                         Map::kConstructorOrBackPointerOffset);
+    DCHECK(constructor_or_fti_or_backpointer->IsJSFunction() ||
+           constructor_or_fti_or_backpointer->IsNull(map->GetIsolate()));
+    SetInternalReference(
+        map, entry, "constructor", constructor_or_fti_or_backpointer,
+        Map::kConstructorOrFunctionTemplateInfoOrBackPointerOffset);
   }
   TagObject(map->dependent_code(), "(dependent code)");
   SetInternalReference(map, entry, "dependent_code", map->dependent_code(),

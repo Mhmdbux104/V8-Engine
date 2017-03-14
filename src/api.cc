@@ -3442,7 +3442,7 @@ bool Value::IsWebAssemblyCompiledModule() const {
   if (!obj->IsJSObject()) return false;
   i::Handle<i::JSObject> js_obj = i::Handle<i::JSObject>::cast(obj);
   return js_obj->GetIsolate()->native_context()->wasm_module_constructor() ==
-         js_obj->map()->GetConstructor();
+         js_obj->map()->GetConstructorOrFunctionTemplateInfo();
 }
 
 #define VALUE_IS_SPECIFIC_TYPE(Type, Class)                            \

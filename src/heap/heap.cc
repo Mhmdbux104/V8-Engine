@@ -2127,7 +2127,7 @@ AllocationResult Heap::AllocateMap(InstanceType instance_type,
   Map* map = Map::cast(result);
   map->set_instance_type(instance_type);
   map->set_prototype(null_value(), SKIP_WRITE_BARRIER);
-  map->set_constructor_or_backpointer(null_value(), SKIP_WRITE_BARRIER);
+  map->set_constructor_or_fti_or_backpointer(null_value(), SKIP_WRITE_BARRIER);
   map->set_instance_size(instance_size);
   map->clear_unused();
   map->set_inobject_properties_or_constructor_function_index(0);
@@ -2212,7 +2212,7 @@ void FinalizePartialMap(Heap* heap, Map* map) {
     map->set_layout_descriptor(LayoutDescriptor::FastPointerLayout());
   }
   map->set_prototype(heap->null_value());
-  map->set_constructor_or_backpointer(heap->null_value());
+  map->set_constructor_or_fti_or_backpointer(heap->null_value());
 }
 
 }  // namespace
@@ -2949,8 +2949,10 @@ bool Heap::IsUnmodifiedHeapObject(Object** p) {
   if (!object->IsJSObject()) return false;
   JSObject* js_object = JSObject::cast(object);
   if (!js_object->WasConstructedFromApiFunction()) return false;
-  JSFunction* constructor =
-      JSFunction::cast(js_object->map()->GetConstructor());
+  Object* maybe_constructor =
+      js_object->map()->GetConstructorOrFunctionTemplateInfo();
+  if (!maybe_constructor->IsJSFunction()) return false;
+  JSFunction* constructor = JSFunction::cast(maybe_constructor);
 
   return constructor->initial_map() == heap_object->map();
 }

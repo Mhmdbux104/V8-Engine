@@ -362,7 +362,7 @@ bool NodeProperties::InferReceiverMaps(Node* receiver, Node* effect,
                 Handle<JSFunction>::cast(mnewtarget.Value());
             if (original_constructor->has_initial_map()) {
               Handle<Map> initial_map(original_constructor->initial_map());
-              if (initial_map->constructor_or_backpointer() ==
+              if (initial_map->constructor_or_fti_or_backpointer() ==
                   *mtarget.Value()) {
                 *maps_return = ZoneHandleSet<Map>(initial_map);
                 return true;

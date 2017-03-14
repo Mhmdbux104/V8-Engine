@@ -121,7 +121,8 @@ bool IsAllocationInlineable(Handle<JSFunction> target,
                             Handle<JSFunction> new_target) {
   return new_target->has_initial_map() &&
          !new_target->initial_map()->is_dictionary_map() &&
-         new_target->initial_map()->constructor_or_backpointer() == *target;
+         new_target->initial_map()->constructor_or_fti_or_backpointer() ==
+             *target;
 }
 
 // When initializing arrays, we'll unfold the loop if the number of
