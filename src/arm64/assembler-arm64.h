@@ -10,6 +10,7 @@
 #include <map>
 #include <vector>
 
+#include "src/arm64/constants-arm64.h"
 #include "src/arm64/instructions-arm64.h"
 #include "src/assembler.h"
 #include "src/globals.h"
@@ -64,6 +65,7 @@ namespace internal {
 // clang-format on
 
 constexpr int kRegListSizeInBits = sizeof(RegList) * kBitsPerByte;
+static const int kNoCodeAgeSequenceLength = 5 * kInstructionSize;
 
 // Some CPURegister methods can return Register and FPRegister types, so we
 // need to declare them in advance.
@@ -1990,7 +1992,6 @@ class Assembler : public AssemblerBase {
   void EmitData(void const * data, unsigned size) {
     DCHECK(sizeof(*pc_) == 1);
     DCHECK((pc_ + size) <= (buffer_ + buffer_size_));
-
     // TODO(all): Somehow register we have some data here. Then we can
     // disassemble it correctly.
     memcpy(pc_, data, size);
@@ -2192,6 +2193,8 @@ class EnsureSpace BASE_EMBEDDED {
     assembler->CheckBufferSpace();
   }
 };
+
+bool CpuFeatures::SupportsSimd128() { return false; }
 
 }  // namespace internal
 }  // namespace v8

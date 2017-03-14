@@ -3219,7 +3219,6 @@ void PatchingAssembler::PatchAdrFar(int64_t target_offset) {
   add(rd, rd, scratch);
 }
 
-
 }  // namespace internal
 }  // namespace v8
 

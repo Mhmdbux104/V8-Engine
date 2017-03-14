@@ -4,6 +4,7 @@
 
 #include "src/full-codegen/full-codegen.h"
 
+#include "src/arm64/macro-assembler-arm64-inl.h"
 #include "src/ast/ast-numbering.h"
 #include "src/ast/ast.h"
 #include "src/ast/prettyprinter.h"

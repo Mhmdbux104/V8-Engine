@@ -7,6 +7,7 @@
 #include <sstream>
 
 #include "src/arguments.h"
+#include "src/assembler-inl.h"
 #include "src/ast/ast.h"
 #include "src/bootstrapper.h"
 #include "src/code-factory.h"
@@ -72,6 +73,9 @@ void CodeStubDescriptor::Initialize(Register stack_parameter_count,
   stack_parameter_count_ = stack_parameter_count;
 }
 
+bool CodeStubDescriptor::PassesArgumentsToDeoptimizationHandler() const {
+  return stack_parameter_count_.is_valid();
+}
 
 bool CodeStub::FindCodeInCache(Code** code_out) {
   UnseededNumberDictionary* stubs = isolate()->heap()->code_stubs();
@@ -2321,6 +2325,18 @@ ArrayConstructorStub::ArrayConstructorStub(Isolate* isolate)
 
 InternalArrayConstructorStub::InternalArrayConstructorStub(Isolate* isolate)
     : PlatformCodeStub(isolate) {}
+
+DoubleToIStub::DoubleToIStub(Isolate* isolate, Register source,
+                             Register destination, int offset,
+                             bool is_truncating, bool skip_fastpath)
+    : PlatformCodeStub(isolate) {
+  minor_key_ = SourceRegisterBits::encode(source.code()) |
+               DestinationRegisterBits::encode(destination.code()) |
+               OffsetBits::encode(offset) |
+               IsTruncatingBits::encode(is_truncating) |
+               SkipFastPathBits::encode(skip_fastpath) |
+               SSE3Bits::encode(CpuFeatures::IsSupported(SSE3) ? 1 : 0);
+}
 
 }  // namespace internal
 }  // namespace v8

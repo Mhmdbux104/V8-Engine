@@ -477,9 +477,7 @@ class CodeStubDescriptor {
   Address deoptimization_handler() const { return deoptimization_handler_; }
 
  private:
-  bool PassesArgumentsToDeoptimizationHandler() const {
-    return stack_parameter_count_.is_valid();
-  }
+  bool PassesArgumentsToDeoptimizationHandler() const;
 
   Isolate* isolate_;
   CallInterfaceDescriptor call_descriptor_;
@@ -1389,15 +1387,7 @@ class CallICTrampolineStub : public TurboFanCodeStub {
 class DoubleToIStub : public PlatformCodeStub {
  public:
   DoubleToIStub(Isolate* isolate, Register source, Register destination,
-                int offset, bool is_truncating, bool skip_fastpath = false)
-      : PlatformCodeStub(isolate) {
-    minor_key_ = SourceRegisterBits::encode(source.code()) |
-                 DestinationRegisterBits::encode(destination.code()) |
-                 OffsetBits::encode(offset) |
-                 IsTruncatingBits::encode(is_truncating) |
-                 SkipFastPathBits::encode(skip_fastpath) |
-                 SSE3Bits::encode(CpuFeatures::IsSupported(SSE3) ? 1 : 0);
-  }
+                int offset, bool is_truncating, bool skip_fastpath = false);
 
   bool SometimesSetsUpAFrame() override { return false; }
 

@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "src/accessors.h"
+#include "src/assembler-inl.h"
 #include "src/ast/prettyprinter.h"
 #include "src/codegen.h"
 #include "src/disasm.h"
@@ -17,7 +18,6 @@
 #include "src/macro-assembler.h"
 #include "src/tracing/trace-event.h"
 #include "src/v8.h"
-
 
 namespace v8 {
 namespace internal {
