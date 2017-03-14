@@ -297,7 +297,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
   }
 
   Label constant(this), field(this), normal(this, Label::kDeferred),
-      interceptor(this, Label::kDeferred), nonexistent(this);
+      interceptor(this, Label::kDeferred), nonexistent(this),
+      global(this, Label::kDeferred);
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)), &field);
 
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kConstant)),
@@ -306,7 +307,10 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNonExistent)),
          &nonexistent);
 
-  Branch(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNormal)), &normal,
+  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNormal)),
+         &normal);
+
+  Branch(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kGlobal)), &global,
          &interceptor);
 
   Bind(&field);
@@ -367,6 +371,20 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
                                          p->context, p->receiver, miss);
       exit_point->Return(value);
     }
+  }
+
+  Bind(&global);
+  {
+    CSA_ASSERT(this,
+               WordEqual(LoadMap(holder),
+                         LoadRoot(Heap::kGlobalPropertyCellMapRootIndex)));
+    // Ensure the property cell doesn't contain the hole.
+    Node* value = LoadObjectField(holder, PropertyCell::kValueOffset);
+    Node* details = LoadObjectField(holder, PropertyCell::kDetailsOffset);
+    GotoIf(WordEqual(value, LoadRoot(Heap::kTheHoleValueRootIndex)), miss);
+
+    exit_point->Return(
+        CallGetterIfAccessor(value, details, p->context, p->receiver, miss));
   }
 
   Bind(&interceptor);
