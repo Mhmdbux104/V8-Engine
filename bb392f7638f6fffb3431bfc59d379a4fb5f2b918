@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "1e0e4b91_16fe1346",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-14T16:40:44Z",
+      "side": 1,
+      "message": "We could just set must_use_preparsed_scope_data_ to true of scope_info_ is not null ;)",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa14ec7_58ded50a",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-14T16:40:44Z",
+      "side": 1,
+      "message": "Given that we don\u0027t technically need this (seems like it\u0027s only used for debug mode?), what about only writing it in debug mode?\n\nWe could even just write a special marker at the end and check we found it :)",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a60b9cd_af62ae9d",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-14T16:40:44Z",
+      "side": 1,
+      "message": "Why not just use a typed array that\u0027s byte-sized?",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbfbaad3_b1ebadbb",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 17
@@ -19,6 +70,57 @@
         "endLine": 158,
         "endChar": 11
       },
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8046ef72_18611da2",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-14T16:40:44Z",
+      "side": 1,
+      "message": "You probably want to reduce this to the needed number of bits exactly rather than writing a full byte/int...",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b83156d_f8bf3aa3",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-14T16:40:44Z",
+      "side": 1,
+      "message": "IsDeclaredVariableMode(var-\u003emode())",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f5412c_483b5724",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-14T16:40:44Z",
+      "side": 1,
+      "message": "We should probably have an iterator for scopes ... :)",
       "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
