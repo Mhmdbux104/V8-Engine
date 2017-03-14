@@ -205,11 +205,10 @@ namespace interpreter {
     OperandType::kIdx)                                                         \
   V(TestInstanceOf, AccumulatorUse::kReadWrite, OperandType::kReg)             \
   V(TestIn, AccumulatorUse::kReadWrite, OperandType::kReg)                     \
-                                                                               \
-  /* TestEqual with Null or Undefined */                                       \
   V(TestUndetectable, AccumulatorUse::kWrite, OperandType::kReg)               \
   V(TestNull, AccumulatorUse::kWrite, OperandType::kReg)                       \
   V(TestUndefined, AccumulatorUse::kWrite, OperandType::kReg)                  \
+  V(TestTypeOf, AccumulatorUse::kReadWrite, OperandType::kFlag8)               \
                                                                                \
   /* Cast operators */                                                         \
   V(ToName, AccumulatorUse::kRead, OperandType::kRegOut)                       \
