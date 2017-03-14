@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a764613e_ae2db53b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-14T19:10:07Z",
+      "side": 1,
+      "message": "I wonder if it should be called EmplaceImportedFunction. I guess  it makes no difference though because the parameter is only a handle.",
+      "range": {
+        "startLine": 864,
+        "startChar": 7,
+        "endLine": 864,
+        "endChar": 26
+      },
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe0d8c2_715517cb",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-14T19:10:07Z",
+      "side": 1,
+      "message": "Can the imported function not also be a WebAssembly function?",
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54c4f1c_201adebe",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-14T19:10:07Z",
+      "side": 1,
+      "message": "Should this be the return count?",
+      "range": {
+        "startLine": 1812,
+        "startChar": 25,
+        "endLine": 1812,
+        "endChar": 40
+      },
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e63baddf_1d3b3c2f",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-14T19:10:07Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1814,
+        "startChar": 36,
+        "endLine": 1814,
+        "endChar": 51
+      },
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a69f74_7f190e8a",
+        "filename": "test/mjsunit/wasm/interpreter.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-14T19:10:07Z",
+      "side": 1,
+      "message": "Can you also add tests where you pass parameters, and where you check the return value?",
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
