@@ -22,6 +22,30 @@
       "revId": "225f987918051258ebfcaad91c6d2c41b6e3f5f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b51bbfbc_db5e14c6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2788,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-14T09:14:24Z",
+      "side": 1,
+      "message": ".... aaand this commit was confused; we already have the top level parsing (PreParseProgram does it.)",
+      "parentUuid": "dc1bda49_e0f2fa39",
+      "range": {
+        "startLine": 2788,
+        "startChar": 6,
+        "endLine": 2788,
+        "endChar": 24
+      },
+      "revId": "225f987918051258ebfcaad91c6d2c41b6e3f5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
