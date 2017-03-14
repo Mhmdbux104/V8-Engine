@@ -1007,6 +1007,25 @@ TEST(Typeof) {
                      LoadGolden("Typeof.golden")));
 }
 
+TEST(CompareTypeof) {
+  InitializedIgnitionHandleScope scope;
+  BytecodeExpectationsPrinter printer(CcTest::isolate());
+
+  const char* snippets[] = {
+      " return typeof(1) == 'number'"
+
+      " return 'string' == typeof('foo');"
+
+      " return typeof(true) == 'boolean'"
+
+      " return 'string' == typeof(undefined);"
+
+      " return 'unknown' == typeof(undefined);"};
+
+  CHECK(CompareTexts(BuildActual(printer, snippets),
+                     LoadGolden("CompareTypeof.golden")));
+}
+
 TEST(Delete) {
   InitializedIgnitionHandleScope scope;
   BytecodeExpectationsPrinter printer(CcTest::isolate());

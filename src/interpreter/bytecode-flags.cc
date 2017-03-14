@@ -4,6 +4,8 @@
 
 #include "src/interpreter/bytecode-flags.h"
 
+#include "src/ast/ast-value-factory.h"
+#include "src/ast/ast.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/code-stubs.h"
 #include "src/objects-inl.h"
@@ -46,6 +48,35 @@ uint8_t CreateClosureFlags::Encode(bool pretenure, bool is_function_scope) {
     result |= FastNewClosureBit::encode(true);
   }
   return result;
+}
+
+// static
+uint8_t TestTypeofFlags::Encode(const AstStringConstants* ast_constants,
+                                Literal* literal) {
+  const AstRawString* raw_literal = literal->raw_value()->AsString();
+  if (raw_literal == ast_constants->number_string()) {
+    return static_cast<uint8_t>(LiteralFlag::kNumber);
+  } else if (raw_literal == ast_constants->string_string()) {
+    return static_cast<uint8_t>(LiteralFlag::kString);
+  } else if (raw_literal == ast_constants->symbol_string()) {
+    return static_cast<uint8_t>(LiteralFlag::kSymbol);
+  } else if (raw_literal == ast_constants->boolean_string()) {
+    return static_cast<uint8_t>(LiteralFlag::kBoolean);
+  } else if (raw_literal == ast_constants->undefined_string()) {
+    return static_cast<uint8_t>(LiteralFlag::kUndefined);
+  } else if (raw_literal == ast_constants->function_string()) {
+    return static_cast<uint8_t>(LiteralFlag::kFunction);
+  } else if (raw_literal == ast_constants->object_string()) {
+    return static_cast<uint8_t>(LiteralFlag::kObject);
+  } else {
+    return static_cast<uint8_t>(LiteralFlag::kOther);
+  }
+}
+
+// static
+TestTypeofFlags::LiteralFlag TestTypeofFlags::Decode(uint8_t raw_flag) {
+  DCHECK_LE(raw_flag, static_cast<uint8_t>(LiteralFlag::kOther));
+  return static_cast<LiteralFlag>(raw_flag);
 }
 
 }  // namespace interpreter

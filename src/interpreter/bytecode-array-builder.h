@@ -306,6 +306,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   // Tests.
   BytecodeArrayBuilder& CompareOperation(Token::Value op, Register reg,
                                          int feedback_slot = kNoFeedbackSlot);
+  BytecodeArrayBuilder& CompareTypeof(uint8_t literal_flag);
 
   // Converts accumulator and stores result in register |out|.
   BytecodeArrayBuilder& ConvertAccumulatorToObject(Register out);
