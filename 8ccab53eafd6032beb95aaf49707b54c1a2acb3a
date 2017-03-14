@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33e19016_50925f31",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-03-14T08:58:46Z",
+      "side": 1,
+      "message": "Don\u0027t offer osr_ast_id and osr_frame in the function signature because they don\u0027t make sense in the concurrent case (the only one we have so far...).",
+      "revId": "8ccab53eafd6032beb95aaf49707b54c1a2acb3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f970f108_9696e33b",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-03-14T08:58:46Z",
+      "side": 1,
+      "message": "Just accept the defaults for the last two parameters of GetOptimizedCode()...",
+      "revId": "8ccab53eafd6032beb95aaf49707b54c1a2acb3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
