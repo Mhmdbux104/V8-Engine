@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43221037_3fb2b1f9",
+        "filename": "test/intl/intl.status",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-03-14T09:26:38Z",
+      "side": 0,
+      "message": "Aggressive cleanup: I assume this is wrong ATM anyways as it was for the old ignition with optimization variant. Maybe that\u0027s the reason for the purpleness, I\u0027ll investigate later and maybe bring those back with the correct variants.\n\nhttps://build.chromium.org/p/client.v8.ports/builders/V8%20Linux%20-%20arm64%20-%20sim%20-%20debug/builds/5241",
+      "revId": "8e4be1a2e3bcf92a8064c3cee71542c37cca832e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
