@@ -135,6 +135,30 @@
     },
     {
       "key": {
+        "uuid": "4066c9b4_1caa3524",
+        "filename": "src/parsing/preparse-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-03-14T09:01:30Z",
+      "side": 1,
+      "message": "It sets the minimum so that is_valid returns false.\nThought it\u0027s fine since it\u0027s the accessors responsibility to check if the data is valid.",
+      "parentUuid": "b37da6e7_70fd9a6b",
+      "range": {
+        "startLine": 127,
+        "startChar": 35,
+        "endLine": 127,
+        "endChar": 36
+      },
+      "revId": "1a5a5e066d3f982a61bb344242c84ecf6962daac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35b0eed9_3dc7a545",
         "filename": "src/parsing/preparser.cc",
         "patchSetId": 4
@@ -146,6 +170,30 @@
       "writtenOn": "2017-03-14T06:45:51Z",
       "side": 1,
       "message": "Since there\u0027s no locking in preparse_data_, we cannot start the parse job for the top level until the top level preparsing has finished. Is this by design?\n\n(But it\u0027s good enough for the first version, I think.)",
+      "range": {
+        "startLine": 316,
+        "startChar": 20,
+        "endLine": 316,
+        "endChar": 43
+      },
+      "revId": "1a5a5e066d3f982a61bb344242c84ecf6962daac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759cf128_85c95f2f",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-03-14T09:01:30Z",
+      "side": 1,
+      "message": "It\u0027s by design.\nI think in the usual case (not a lot of top-level code), we should be busy parsing IIFEs while still preparsing.\nAlso given the assumption later top level parsing should be pretty fast.\nAnd we don\u0027t add locking overhead + it\u0027s simpler.",
+      "parentUuid": "35b0eed9_3dc7a545",
       "range": {
         "startLine": 316,
         "startChar": 20,
