@@ -621,7 +621,7 @@ bool ShouldRetainMap(Map* map, int age) {
     // The map has aged. Do not retain this map.
     return false;
   }
-  Object* constructor = map->GetConstructor();
+  Object* constructor = map->GetConstructorOrFunctionTemplateInfo();
   if (!constructor->IsHeapObject() ||
       ObjectMarking::IsWhite(HeapObject::cast(constructor))) {
     // The constructor is dead, no new objects with this map can

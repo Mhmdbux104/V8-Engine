@@ -59,7 +59,7 @@ class TypeFeedbackOracle: public ZoneObject {
   void CollectReceiverTypes(FeedbackNexus* nexus, SmallMapList* types);
 
   static bool IsRelevantFeedback(Map* map, Context* native_context) {
-    Object* constructor = map->GetConstructor();
+    Object* constructor = map->GetConstructorOrFunctionTemplateInfo();
     return !constructor->IsJSFunction() ||
            JSFunction::cast(constructor)->context()->native_context() ==
                native_context;

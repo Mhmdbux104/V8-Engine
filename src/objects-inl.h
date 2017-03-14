@@ -1941,18 +1941,14 @@ InterceptorInfo* JSObject::GetNamedInterceptor() {
 
 InterceptorInfo* Map::GetNamedInterceptor() {
   DCHECK(has_named_interceptor());
-  JSFunction* constructor = JSFunction::cast(GetConstructor());
-  DCHECK(constructor->shared()->IsApiFunction());
-  return InterceptorInfo::cast(
-      constructor->shared()->get_api_func_data()->named_property_handler());
+  FunctionTemplateInfo* info = GetFunctionTemplateInfo();
+  return InterceptorInfo::cast(info->named_property_handler());
 }
 
 InterceptorInfo* Map::GetIndexedInterceptor() {
   DCHECK(has_indexed_interceptor());
-  JSFunction* constructor = JSFunction::cast(GetConstructor());
-  DCHECK(constructor->shared()->IsApiFunction());
-  return InterceptorInfo::cast(
-      constructor->shared()->get_api_func_data()->indexed_property_handler());
+  FunctionTemplateInfo* info = GetFunctionTemplateInfo();
+  return InterceptorInfo::cast(info->indexed_property_handler());
 }
 
 double Oddball::to_number_raw() const {
@@ -5445,7 +5441,7 @@ void Map::AppendDescriptor(Descriptor* desc) {
 
 
 Object* Map::GetBackPointer() {
-  Object* object = constructor_or_backpointer();
+  Object* object = constructor_or_fti_or_backpointer();
   if (object->IsMap()) {
     return object;
   }
@@ -5481,32 +5477,41 @@ void Map::SetBackPointer(Object* value, WriteBarrierMode mode) {
   DCHECK(value->IsMap());
   DCHECK(GetBackPointer()->IsUndefined(GetIsolate()));
   DCHECK(!value->IsMap() ||
-         Map::cast(value)->GetConstructor() == constructor_or_backpointer());
-  set_constructor_or_backpointer(value, mode);
+         Map::cast(value)->GetConstructorOrFunctionTemplateInfo() ==
+             constructor_or_fti_or_backpointer());
+  set_constructor_or_fti_or_backpointer(value, mode);
 }
 
 ACCESSORS(Map, code_cache, FixedArray, kCodeCacheOffset)
 ACCESSORS(Map, dependent_code, DependentCode, kDependentCodeOffset)
 ACCESSORS(Map, weak_cell_cache, Object, kWeakCellCacheOffset)
-ACCESSORS(Map, constructor_or_backpointer, Object,
-          kConstructorOrBackPointerOffset)
+ACCESSORS(Map, constructor_or_fti_or_backpointer, Object,
+          kConstructorOrFunctionTemplateInfoOrBackPointerOffset)
 
-
-Object* Map::GetConstructor() const {
-  Object* maybe_constructor = constructor_or_backpointer();
+Object* Map::GetConstructorOrFunctionTemplateInfo() const {
+  Object* maybe_constructor = constructor_or_fti_or_backpointer();
   // Follow any back pointers.
   while (maybe_constructor->IsMap()) {
     maybe_constructor =
-        Map::cast(maybe_constructor)->constructor_or_backpointer();
+        Map::cast(maybe_constructor)->constructor_or_fti_or_backpointer();
   }
   return maybe_constructor;
 }
 
+FunctionTemplateInfo* Map::GetFunctionTemplateInfo() const {
+  Object* constructor = GetConstructorOrFunctionTemplateInfo();
+  if (constructor->IsJSFunction()) {
+    DCHECK(JSFunction::cast(constructor)->shared()->IsApiFunction());
+    return JSFunction::cast(constructor)->shared()->get_api_func_data();
+  }
+  DCHECK(constructor->IsFunctionTemplateInfo());
+  return FunctionTemplateInfo::cast(constructor);
+}
 
 void Map::SetConstructor(Object* constructor, WriteBarrierMode mode) {
   // Never overwrite a back pointer with a constructor.
-  DCHECK(!constructor_or_backpointer()->IsMap());
-  set_constructor_or_backpointer(constructor, mode);
+  DCHECK(!constructor_or_fti_or_backpointer()->IsMap());
+  set_constructor_or_fti_or_backpointer(constructor, mode);
 }
 
 
@@ -6531,9 +6536,10 @@ Object* JSFunction::prototype() {
   // If the function's prototype property has been set to a non-JSObject
   // value, that value is stored in the constructor field of the map.
   if (map()->has_non_instance_prototype()) {
-    Object* prototype = map()->GetConstructor();
+    Object* prototype = map()->GetConstructorOrFunctionTemplateInfo();
     // The map must have a prototype in that field, not a back pointer.
     DCHECK(!prototype->IsMap());
+    DCHECK(!prototype->IsFunctionTemplateInfo());
     return prototype;
   }
   return instance_prototype();
