@@ -22,6 +22,30 @@
       "revId": "120b2f797bb71410885967f12ba33be968c0d80e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c41174_1eee8318",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-14T10:47:37Z",
+      "side": 1,
+      "message": "Ack.\nThanks for the explanation. We already have code-\u003efunction-\u003eimported, so I think an additional flag on {InterpreterCode} is not needed.",
+      "parentUuid": "62f58bed_c72689be",
+      "range": {
+        "startLine": 850,
+        "startChar": 4,
+        "endLine": 850,
+        "endChar": 7
+      },
+      "revId": "120b2f797bb71410885967f12ba33be968c0d80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
