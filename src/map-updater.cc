@@ -224,7 +224,9 @@ MapUpdater::State MapUpdater::FindRootMap() {
   if (root_map_->is_deprecated()) {
     state_ = kEnd;
     result_map_ = handle(
-        JSFunction::cast(root_map_->GetConstructor())->initial_map(), isolate_);
+        JSFunction::cast(root_map_->GetConstructorOrFunctionTemplateInfo())
+            ->initial_map(),
+        isolate_);
     if (from_kind != to_kind) {
       result_map_ = Map::AsElementsKind(result_map_, to_kind);
     }

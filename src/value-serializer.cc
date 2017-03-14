@@ -438,7 +438,7 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
       Handle<JSObject> js_object = Handle<JSObject>::cast(receiver);
       Map* map = js_object->map();
       if (!FLAG_wasm_disable_structured_cloning &&
-          map->GetConstructor() ==
+          map->GetConstructorOrFunctionTemplateInfo() ==
               isolate_->native_context()->wasm_module_constructor()) {
         return WriteWasmModule(js_object);
       } else if (JSObject::GetInternalFieldCount(map)) {

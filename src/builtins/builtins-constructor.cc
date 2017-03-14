@@ -232,8 +232,8 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewObject(
 
   // Fall back to runtime if the target differs from the new target's
   // initial map constructor.
-  Node* new_target_constructor =
-      LoadObjectField(initial_map, Map::kConstructorOrBackPointerOffset);
+  Node* new_target_constructor = LoadObjectField(
+      initial_map, Map::kConstructorOrFunctionTemplateInfoOrBackPointerOffset);
   GotoIf(WordNotEqual(target, new_target_constructor), call_runtime);
 
   Variable properties(this, MachineRepresentation::kTagged);
