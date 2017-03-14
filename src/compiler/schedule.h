@@ -60,6 +60,21 @@ class V8_EXPORT_PRIVATE BasicBlock final
   BasicBlock(Zone* zone, Id id);
 
   Id id() const { return id_; }
+#if DEBUG
+  const char* name() const { return name_; }
+  const char* file() const { return file_; }
+  int line() const { return line_; }
+  void set_debug_info(const char* name, const char* file, int line) {
+    name_ = name;
+    file_ = file;
+    line_ = line;
+  }
+#else
+  const char* name() const { return ""; }
+  const char* file() const { return ""; }
+  int line() const { return -1; }
+  void set_debug_info(const char* name, const char* file, int line) {}
+#endif
 
   // Predecessors.
   BasicBlockVector& predecessors() { return predecessors_; }
@@ -167,11 +182,17 @@ class V8_EXPORT_PRIVATE BasicBlock final
 
   BasicBlockVector successors_;
   BasicBlockVector predecessors_;
+#if DEBUG
+  const char* name_;
+  const char* file_;
+  int line_;
+#endif
   Id id_;
 
   DISALLOW_COPY_AND_ASSIGN(BasicBlock);
 };
 
+std::ostream& operator<<(std::ostream&, const BasicBlock*);
 std::ostream& operator<<(std::ostream&, const BasicBlock::Control&);
 std::ostream& operator<<(std::ostream&, const BasicBlock::Id&);
 
@@ -197,7 +218,8 @@ class V8_EXPORT_PRIVATE Schedule final : public NON_EXPORTED_BASE(ZoneObject) {
   bool SameBasicBlock(Node* a, Node* b) const;
 
   // BasicBlock building: create a new block.
-  BasicBlock* NewBasicBlock();
+  BasicBlock* NewBasicBlock(const char* name = nullptr,
+                            const char* file = nullptr, int line = 0);
 
   // BasicBlock building: records that a node will later be added to a block but
   // doesn't actually add the node to the block.
