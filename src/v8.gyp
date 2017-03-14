@@ -1072,6 +1072,7 @@
         'map-updater.cc',
         'map-updater.h',
         'macro-assembler.h',
+        'macro-assembler-inl.h',
         'machine-type.cc',
         'machine-type.h',
         'managed.h',
