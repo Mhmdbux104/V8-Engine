@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c5b902af_3ae2710c",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-14T11:41:06Z",
+      "side": 1,
+      "message": "Yeah, I would prefer to avoid the extra state, because then that state is exposed and starts complicating the interface. AFAICT, the only place where a client of the interface really wants to know if the stack was unwound is in the HandleException call--after that happens the interpreter should be \"ready\" by being in one of the \"ready\" states.",
+      "parentUuid": "5696d056_a498aef8",
+      "revId": "9ffc5bf239bddf463425679440967f1ec5784fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b860a7c8_a4975139",
         "filename": "src/wasm/wasm-interpreter.h",
         "patchSetId": 3
