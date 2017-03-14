@@ -2752,8 +2752,10 @@ Parser::LazyParsingResult Parser::SkipFunction(
   // Inner functions are not part of the cached data.
   if (!is_inner_function && consume_cached_parse_data() &&
       !cached_parse_data_->rejected()) {
+    int end_pos = kNoSourcePosition;
     // If we have cached data, we use it to skip parsing the function. The data
     // contains the information we need to construct the lazy function.
+    function_scope->set_end_position(end_pos);
     FunctionEntry entry =
         cached_parse_data_->GetFunctionEntry(function_scope->start_position());
     // Check that cached data is valid. If not, mark it as invalid (the embedder
@@ -2764,6 +2766,7 @@ Parser::LazyParsingResult Parser::SkipFunction(
       total_preparse_skipped_ += entry.end_pos() - position();
       function_scope->set_end_position(entry.end_pos());
       scanner()->SeekForward(entry.end_pos() - 1);
+      Expect(Token::RBRACE, CHECK_OK_VALUE(kLazyParsingComplete));
       Expect(Token::RBRACE, CHECK_OK_VALUE(kLazyParsingComplete));
       *num_parameters = entry.num_parameters();
       *function_length = entry.function_length();
@@ -2777,6 +2780,22 @@ Parser::LazyParsingResult Parser::SkipFunction(
       return kLazyParsingComplete;
     }
     cached_parse_data_->Reject();
+  }
+
+  if (preparsed_scope_data_->Consuming()) {
+    DCHECK(FLAG_preparser_scope_analysis);
+    int end_pos = kNoSourcePosition;
+    if (preparsed_scope_data_->FindFunctionEnd(function_scope->start_position(),
+                                               &end_pos)) {
+      function_scope->set_end_position(end_pos);
+      function_scope->set_is_skipped_function(true);
+      function_scope->outer_scope()->SetMustUsePreParsedScopeData();
+      scanner()->SeekForward(end_pos - 1);
+      Expect(Token::RBRACE, CHECK_OK_VALUE(kLazyParsingComplete));
+      // FIXME(marja): SkipFunctionLiterals, RecordSuperPropertyUsage still
+      // needed.
+      return kLazyParsingComplete;
+    }
   }
 
   // With no cached data, we partially parse the function, without building an
