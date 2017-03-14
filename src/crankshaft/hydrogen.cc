@@ -7509,8 +7509,8 @@ HValue* HOptimizedGraphBuilder::BuildNamedAccess(
   // Check for special case: Access via a single map to the global proxy
   // can also be handled monomorphically.
   if (maps->length() > 0) {
-    Handle<Object> map_constructor =
-        handle(maps->first()->GetConstructor(), isolate());
+    Handle<Object> map_constructor = handle(
+        maps->first()->GetConstructorOrFunctionTemplateInfo(), isolate());
     if (map_constructor->IsJSFunction()) {
       Handle<Context> map_context =
           handle(Handle<JSFunction>::cast(map_constructor)->context());

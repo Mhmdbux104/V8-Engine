@@ -1113,10 +1113,12 @@ Node* CodeStubAssembler::LoadMapConstructorFunctionIndex(Node* map) {
       MachineType::Uint8()));
 }
 
-Node* CodeStubAssembler::LoadMapConstructor(Node* map) {
+Node* CodeStubAssembler::LoadMapConstructorOrFunctionTemplateInfo(Node* map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
-  Variable result(this, MachineRepresentation::kTagged,
-                  LoadObjectField(map, Map::kConstructorOrBackPointerOffset));
+  Variable result(
+      this, MachineRepresentation::kTagged,
+      LoadObjectField(
+          map, Map::kConstructorOrFunctionTemplateInfoOrBackPointerOffset));
 
   Label done(this), loop(this, &result);
   Goto(&loop);
@@ -1126,8 +1128,9 @@ Node* CodeStubAssembler::LoadMapConstructor(Node* map) {
     Node* is_map_type =
         Word32Equal(LoadInstanceType(result.value()), Int32Constant(MAP_TYPE));
     GotoIfNot(is_map_type, &done);
-    result.Bind(
-        LoadObjectField(result.value(), Map::kConstructorOrBackPointerOffset));
+    result.Bind(LoadObjectField(
+        result.value(),
+        Map::kConstructorOrFunctionTemplateInfoOrBackPointerOffset));
     Goto(&loop);
   }
   Bind(&done);
@@ -7636,7 +7639,9 @@ Node* CodeStubAssembler::HasProperty(
 
 Node* CodeStubAssembler::ClassOf(Node* value) {
   Variable var_result(this, MachineRepresentation::kTaggedPointer);
-  Label if_function(this, Label::kDeferred), if_object(this, Label::kDeferred),
+  Label if_remote_object(this, Label::kDeferred),
+      if_no_class_name(this, Label::kDeferred),
+      if_function(this, Label::kDeferred), if_object(this, Label::kDeferred),
       if_primitive(this, Label::kDeferred), return_result(this);
 
   // Check if {value} is a Smi.
@@ -7658,7 +7663,9 @@ Node* CodeStubAssembler::ClassOf(Node* value) {
          &if_primitive);
 
   // Load the {value}s constructor, and check that it's a JSFunction.
-  Node* constructor = LoadMapConstructor(value_map);
+  Node* constructor = LoadMapConstructorOrFunctionTemplateInfo(value_map);
+  GotoIf(HasInstanceType(constructor, FUNCTION_TEMPLATE_INFO_TYPE),
+         &if_remote_object);
   GotoIfNot(IsJSFunction(constructor), &if_object);
 
   // Return the instance class name for the {constructor}.
@@ -7667,6 +7674,17 @@ Node* CodeStubAssembler::ClassOf(Node* value) {
   Node* instance_class_name = LoadObjectField(
       shared_info, SharedFunctionInfo::kInstanceClassNameOffset);
   var_result.Bind(instance_class_name);
+  Goto(&return_result);
+
+  Bind(&if_remote_object);
+  Node* class_name =
+      LoadObjectField(constructor, FunctionTemplateInfo::kClassNameOffset);
+  GotoIf(IsUndefined(class_name), &if_no_class_name);
+  var_result.Bind(class_name);
+  Goto(&return_result);
+
+  Bind(&if_no_class_name);
+  var_result.Bind(LoadRoot(Heap::kempty_stringRootIndex));
   Goto(&return_result);
 
   Bind(&if_function);

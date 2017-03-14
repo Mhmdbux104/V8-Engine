@@ -1212,15 +1212,21 @@ bool FunctionTemplateInfo::IsTemplateFor(Map* map) {
   // There is a constraint on the object; check.
   if (!map->IsJSObjectMap()) return false;
   // Fetch the constructor function of the object.
-  Object* cons_obj = map->GetConstructor();
-  if (!cons_obj->IsJSFunction()) return false;
-  JSFunction* fun = JSFunction::cast(cons_obj);
+  Object* cons_obj = map->GetConstructorOrFunctionTemplateInfo();
+  Object* type;
+  if (cons_obj->IsJSFunction()) {
+    JSFunction* fun = JSFunction::cast(cons_obj);
+    type = fun->shared()->function_data();
+  } else if (cons_obj->IsFunctionTemplateInfo()) {
+    type = FunctionTemplateInfo::cast(cons_obj);
+  } else {
+    return false;
+  }
   // Iterate through the chain of inheriting function templates to
   // see if the required one occurs.
-  for (Object* type = fun->shared()->function_data();
-       type->IsFunctionTemplateInfo();
-       type = FunctionTemplateInfo::cast(type)->parent_template()) {
+  while (type->IsFunctionTemplateInfo()) {
     if (type == this) return true;
+    type = FunctionTemplateInfo::cast(type)->parent_template();
   }
   // Didn't find the required type in the inheritance chain.
   return false;
@@ -2744,7 +2750,7 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
     default: {
       Map* map_of_this = map();
       Heap* heap = GetHeap();
-      Object* constructor = map_of_this->GetConstructor();
+      Object* constructor = map_of_this->GetConstructorOrFunctionTemplateInfo();
       bool printed = false;
       if (constructor->IsHeapObject() &&
           !heap->Contains(HeapObject::cast(constructor))) {
@@ -2770,6 +2776,10 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
               }
             }
           }
+        } else if (constructor->IsFunctionTemplateInfo()) {
+          accumulator->Add(global_object ? "<RemoteContext>"
+                                         : "<RemoteObject>");
+          printed = true;
         }
         if (!printed) {
           accumulator->Add("<JS%sObject", global_object ? "Global " : "");
@@ -3133,11 +3143,16 @@ String* JSReceiver::class_name() {
   if (IsFunction()) {
     return GetHeap()->Function_string();
   }
-  Object* maybe_constructor = map()->GetConstructor();
+  Object* maybe_constructor = map()->GetConstructorOrFunctionTemplateInfo();
   if (maybe_constructor->IsJSFunction()) {
     JSFunction* constructor = JSFunction::cast(maybe_constructor);
     return String::cast(constructor->shared()->instance_class_name());
+  } else if (maybe_constructor->IsFunctionTemplateInfo()) {
+    FunctionTemplateInfo* info = FunctionTemplateInfo::cast(maybe_constructor);
+    return info->class_name()->IsString() ? String::cast(info->class_name())
+                                          : GetHeap()->empty_string();
   }
+
   // If the constructor is not present, return "Object".
   return GetHeap()->Object_string();
 }
@@ -3153,7 +3168,8 @@ Handle<String> JSReceiver::GetConstructorName(Handle<JSReceiver> receiver) {
   // reclaimed and replaced by Object in OptimizeAsPrototype.
   if (!receiver->IsJSProxy() && receiver->map()->new_target_is_base() &&
       !receiver->map()->is_prototype_map()) {
-    Object* maybe_constructor = receiver->map()->GetConstructor();
+    Object* maybe_constructor =
+        receiver->map()->GetConstructorOrFunctionTemplateInfo();
     if (maybe_constructor->IsJSFunction()) {
       JSFunction* constructor = JSFunction::cast(maybe_constructor);
       String* name = String::cast(constructor->shared()->name());
@@ -3161,6 +3177,12 @@ Handle<String> JSReceiver::GetConstructorName(Handle<JSReceiver> receiver) {
       if (name->length() != 0 &&
           !name->Equals(isolate->heap()->Object_string())) {
         return handle(name, isolate);
+      }
+    } else if (maybe_constructor->IsFunctionTemplateInfo()) {
+      FunctionTemplateInfo* info =
+          FunctionTemplateInfo::cast(maybe_constructor);
+      if (info->class_name()->IsString()) {
+        return handle(String::cast(info->class_name()), isolate);
       }
     }
   }
@@ -3193,10 +3215,13 @@ Handle<Context> JSReceiver::GetCreationContext() {
   while (receiver->IsJSBoundFunction()) {
     receiver = JSBoundFunction::cast(receiver)->bound_target_function();
   }
-  Object* constructor = receiver->map()->GetConstructor();
+  Object* constructor = receiver->map()->GetConstructorOrFunctionTemplateInfo();
   JSFunction* function;
   if (constructor->IsJSFunction()) {
     function = JSFunction::cast(constructor);
+  } else if (constructor->IsFunctionTemplateInfo()) {
+    // Remote objects don't have a creation context.
+    return Handle<Context>::null();
   } else {
     // Functions have null as a constructor,
     // but any JSFunction knows its context immediately.
@@ -3898,6 +3923,7 @@ void Map::DeprecateTransitionTree() {
   for (int i = 0; i < num_transitions; ++i) {
     TransitionArray::GetTarget(transitions, i)->DeprecateTransitionTree();
   }
+  DCHECK(!constructor_or_fti_or_backpointer()->IsFunctionTemplateInfo());
   deprecate();
   dependent_code()->DeoptimizeDependentCodeGroup(
       GetIsolate(), DependentCode::kTransitionGroup);
@@ -4145,7 +4171,8 @@ MaybeHandle<Map> Map::TryUpdate(Handle<Map> old_map) {
   // Check the state of the root map.
   Map* root_map = old_map->FindRootMap();
   if (root_map->is_deprecated()) {
-    JSFunction* constructor = JSFunction::cast(root_map->GetConstructor());
+    JSFunction* constructor =
+        JSFunction::cast(root_map->GetConstructorOrFunctionTemplateInfo());
     DCHECK(constructor->has_initial_map());
     DCHECK(constructor->initial_map()->is_dictionary_map());
     if (constructor->initial_map()->elements_kind() !=
@@ -7237,7 +7264,7 @@ bool JSObject::ReferencesObject(Object* obj) {
   DisallowHeapAllocation no_allocation;
 
   // Is the object the constructor for this object?
-  if (map_of_this->GetConstructor() == obj) {
+  if (map_of_this->GetConstructorOrFunctionTemplateInfo() == obj) {
     return true;
   }
 
@@ -7305,7 +7332,7 @@ bool JSObject::ReferencesObject(Object* obj) {
     Map* arguments_map =
         heap->isolate()->context()->native_context()->sloppy_arguments_map();
     JSFunction* arguments_function =
-        JSFunction::cast(arguments_map->GetConstructor());
+        JSFunction::cast(arguments_map->GetConstructorOrFunctionTemplateInfo());
 
     // Get the context and don't check if it is the native context.
     JSFunction* f = JSFunction::cast(this);
@@ -7320,7 +7347,8 @@ bool JSObject::ReferencesObject(Object* obj) {
       if (context->get(i)->IsJSObject()) {
         JSObject* ctxobj = JSObject::cast(context->get(i));
         // If it is an arguments array check the content.
-        if (ctxobj->map()->GetConstructor() == arguments_function) {
+        if (ctxobj->map()->GetConstructorOrFunctionTemplateInfo() ==
+            arguments_function) {
           if (ctxobj->ReferencesObject(obj)) {
             return true;
           }
@@ -8528,7 +8556,8 @@ Handle<Map> Map::RawCopy(Handle<Map> map, int instance_size) {
       isolate->factory()->NewMap(map->instance_type(), instance_size);
   Handle<Object> prototype(map->prototype(), isolate);
   Map::SetPrototype(result, prototype);
-  result->set_constructor_or_backpointer(map->GetConstructor());
+  result->set_constructor_or_fti_or_backpointer(
+      map->GetConstructorOrFunctionTemplateInfo());
   result->set_bit_field(map->bit_field());
   result->set_bit_field2(map->bit_field2());
   int new_bit_field3 = map->bit_field3();
@@ -8656,7 +8685,7 @@ Handle<Map> Map::CopyInitialMap(Handle<Map> map, int instance_size,
   // Strict function maps have Function as a constructor but the
   // Function's initial map is a sloppy function map. Same holds for
   // GeneratorFunction / AsyncFunction and its initial map.
-  Object* constructor = map->GetConstructor();
+  Object* constructor = map->GetConstructorOrFunctionTemplateInfo();
   DCHECK(constructor->IsJSFunction());
   DCHECK(*map == JSFunction::cast(constructor)->initial_map() ||
          *map == *isolate->strict_function_map() ||
@@ -8991,7 +9020,7 @@ Handle<Map> Map::AsLanguageMode(Handle<Map> initial_map,
       Map::CopyInitialMap(function_map, initial_map->instance_size(),
                           initial_map->GetInObjectProperties(),
                           initial_map->unused_property_fields());
-  map->SetConstructor(initial_map->GetConstructor());
+  map->SetConstructor(initial_map->GetConstructorOrFunctionTemplateInfo());
   map->set_prototype(initial_map->prototype());
 
   if (TransitionArray::CanHaveMoreTransitions(initial_map)) {
@@ -9217,7 +9246,8 @@ Handle<Map> Map::TransitionToDataProperty(Handle<Map> map, Handle<Name> name,
       reason = buffer->start();
     }
 #endif
-    Handle<Object> maybe_constructor(map->GetConstructor(), isolate);
+    Handle<Object> maybe_constructor(
+        map->GetConstructorOrFunctionTemplateInfo(), isolate);
     if (FLAG_feedback_normalization && map->new_target_is_base() &&
         maybe_constructor->IsJSFunction() &&
         !JSFunction::cast(*maybe_constructor)->shared()->native()) {
@@ -11845,7 +11875,8 @@ int Map::Hash() {
   // addresses.
 
   // Shift away the tag.
-  int hash = ObjectAddressForHashing(GetConstructor()) >> 2;
+  int hash =
+      ObjectAddressForHashing(GetConstructorOrFunctionTemplateInfo()) >> 2;
 
   // XOR-ing the prototype and constructor directly yields too many zero bits
   // when the two pointers are close (which is fairly common).
@@ -11859,7 +11890,8 @@ int Map::Hash() {
 namespace {
 
 bool CheckEquivalent(Map* first, Map* second) {
-  return first->GetConstructor() == second->GetConstructor() &&
+  return first->GetConstructorOrFunctionTemplateInfo() ==
+             second->GetConstructorOrFunctionTemplateInfo() &&
          first->prototype() == second->prototype() &&
          first->instance_type() == second->instance_type() &&
          first->bit_field() == second->bit_field() &&
@@ -12206,7 +12238,8 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
     // Replace the pointer to the exact constructor with the Object function
     // from the same context if undetectable from JS. This is to avoid keeping
     // memory alive unnecessarily.
-    Object* maybe_constructor = object->map()->GetConstructor();
+    Object* maybe_constructor =
+        object->map()->GetConstructorOrFunctionTemplateInfo();
     if (maybe_constructor->IsJSFunction()) {
       JSFunction* constructor = JSFunction::cast(maybe_constructor);
       Isolate* isolate = object->GetIsolate();
@@ -12441,13 +12474,18 @@ void Map::SetPrototype(Handle<Map> map, Handle<Object> prototype,
     Handle<JSObject> prototype_jsobj = Handle<JSObject>::cast(prototype);
     JSObject::OptimizeAsPrototype(prototype_jsobj, proto_mode);
 
-    Object* maybe_constructor = prototype_jsobj->map()->GetConstructor();
+    Object* maybe_constructor =
+        prototype_jsobj->map()->GetConstructorOrFunctionTemplateInfo();
     if (maybe_constructor->IsJSFunction()) {
       JSFunction* constructor = JSFunction::cast(maybe_constructor);
       Object* data = constructor->shared()->function_data();
       is_hidden = (data->IsFunctionTemplateInfo() &&
                    FunctionTemplateInfo::cast(data)->hidden_prototype()) ||
                   prototype->IsJSGlobalObject();
+    } else if (maybe_constructor->IsFunctionTemplateInfo()) {
+      is_hidden =
+          FunctionTemplateInfo::cast(maybe_constructor)->hidden_prototype() ||
+          prototype->IsJSGlobalObject();
     }
   }
   map->set_has_hidden_prototype(is_hidden);
@@ -12751,7 +12789,8 @@ MaybeHandle<Map> JSFunction::GetDerivedMap(Isolate* isolate,
     // Check that |function|'s initial map still in sync with the |constructor|,
     // otherwise we must create a new initial map for |function|.
     if (function->has_initial_map() &&
-        function->initial_map()->GetConstructor() == *constructor) {
+        function->initial_map()->GetConstructorOrFunctionTemplateInfo() ==
+            *constructor) {
       return handle(function->initial_map(), isolate);
     }
 
@@ -15845,13 +15884,18 @@ bool JSObject::WasConstructedFromApiFunction() {
                        instance_type == JS_SPECIAL_API_OBJECT_TYPE;
 #ifdef ENABLE_SLOW_DCHECKS
   if (FLAG_enable_slow_asserts) {
-    Object* maybe_constructor = map()->GetConstructor();
-    if (!maybe_constructor->IsJSFunction()) return false;
-    JSFunction* constructor = JSFunction::cast(maybe_constructor);
-    if (constructor->shared()->IsApiFunction()) {
+    Object* maybe_constructor = map()->GetConstructorOrFunctionTemplateInfo();
+    if (maybe_constructor->IsJSFunction()) {
+      JSFunction* constructor = JSFunction::cast(maybe_constructor);
+      if (constructor->shared()->IsApiFunction()) {
+        DCHECK(is_api_object);
+      } else {
+        DCHECK(!is_api_object);
+      }
+    } else if (maybe_constructor->IsFunctionTemplateInfo()) {
       DCHECK(is_api_object);
     } else {
-      DCHECK(!is_api_object);
+      return false;
     }
   }
 #endif
@@ -16157,7 +16201,7 @@ MaybeHandle<JSRegExp> JSRegExp::Initialize(Handle<JSRegExp> regexp,
   regexp->set_flags(Smi::FromInt(flags));
 
   Map* map = regexp->map();
-  Object* constructor = map->GetConstructor();
+  Object* constructor = map->GetConstructorOrFunctionTemplateInfo();
   if (constructor->IsJSFunction() &&
       JSFunction::cast(constructor)->initial_map() == map) {
     // If we still have the original map, set in-object properties directly.
@@ -19535,7 +19579,14 @@ AccessCheckInfo* AccessCheckInfo::Get(Isolate* isolate,
                                       Handle<JSObject> receiver) {
   DisallowHeapAllocation no_gc;
   DCHECK(receiver->map()->is_access_check_needed());
-  Object* maybe_constructor = receiver->map()->GetConstructor();
+  Object* maybe_constructor =
+      receiver->map()->GetConstructorOrFunctionTemplateInfo();
+  if (maybe_constructor->IsFunctionTemplateInfo()) {
+    Object* data_obj =
+        FunctionTemplateInfo::cast(maybe_constructor)->access_check_info();
+    if (data_obj->IsUndefined(isolate)) return nullptr;
+    return AccessCheckInfo::cast(data_obj);
+  }
   // Might happen for a detached context.
   if (!maybe_constructor->IsJSFunction()) return nullptr;
   JSFunction* constructor = JSFunction::cast(maybe_constructor);

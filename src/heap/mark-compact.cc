@@ -2556,7 +2556,7 @@ void MarkCompactCollector::ClearSimpleMapTransitions(
     WeakCell* weak_cell = WeakCell::cast(weak_cell_obj);
     Map* map = Map::cast(weak_cell->value());
     DCHECK(ObjectMarking::IsWhite(map));
-    Object* potential_parent = map->constructor_or_backpointer();
+    Object* potential_parent = map->constructor_or_fti_or_backpointer();
     if (potential_parent->IsMap()) {
       Map* parent = Map::cast(potential_parent);
       if (ObjectMarking::IsBlackOrGrey(parent) &&
@@ -2597,7 +2597,7 @@ void MarkCompactCollector::ClearFullMapTransitions() {
     DCHECK_EQ(TransitionArray::NumberOfTransitions(array), num_transitions);
     if (num_transitions > 0) {
       Map* map = array->GetTarget(0);
-      Map* parent = Map::cast(map->constructor_or_backpointer());
+      Map* parent = Map::cast(map->constructor_or_fti_or_backpointer());
       bool parent_is_alive = ObjectMarking::IsBlackOrGrey(parent);
       DescriptorArray* descriptors =
           parent_is_alive ? parent->instance_descriptors() : nullptr;
@@ -2622,7 +2622,7 @@ bool MarkCompactCollector::CompactTransitionArray(
   // Compact all live transitions to the left.
   for (int i = 0; i < num_transitions; ++i) {
     Map* target = transitions->GetTarget(i);
-    DCHECK_EQ(target->constructor_or_backpointer(), map);
+    DCHECK_EQ(target->constructor_or_fti_or_backpointer(), map);
     if (ObjectMarking::IsWhite(target)) {
       if (descriptors != nullptr &&
           target->instance_descriptors() == descriptors) {

@@ -570,7 +570,7 @@ void Map::MapPrint(std::ostream& os) {  // NOLINT
     TransitionArray::PrintTransitions(os, raw_transitions(), false);
   }
   os << "\n - prototype: " << Brief(prototype());
-  os << "\n - constructor: " << Brief(GetConstructor());
+  os << "\n - constructor: " << Brief(GetConstructorOrFunctionTemplateInfo());
   os << "\n - code cache: " << Brief(code_cache());
   os << "\n - dependent code: " << Brief(dependent_code());
   os << "\n - construction counter: " << construction_counter();

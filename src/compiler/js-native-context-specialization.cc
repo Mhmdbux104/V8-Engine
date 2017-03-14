@@ -586,7 +586,8 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
   if (receiver_maps.length() == 1) {
     Handle<Map> receiver_map = receiver_maps.first();
     if (receiver_map->IsJSGlobalProxyMap()) {
-      Object* maybe_constructor = receiver_map->GetConstructor();
+      Object* maybe_constructor =
+          receiver_map->GetConstructorOrFunctionTemplateInfo();
       // Detached global proxies have |null| as their constructor.
       if (maybe_constructor->IsJSFunction() &&
           JSFunction::cast(maybe_constructor)->native_context() ==
@@ -2295,7 +2296,8 @@ MaybeHandle<Map> JSNativeContextSpecialization::InferReceiverRootMap(
           Handle<JSFunction>::cast(mtarget.Value());
       if (constructor->has_initial_map()) {
         Handle<Map> initial_map(constructor->initial_map(), isolate());
-        if (initial_map->constructor_or_backpointer() == *mnewtarget.Value()) {
+        if (initial_map->constructor_or_fti_or_backpointer() ==
+            *mnewtarget.Value()) {
           DCHECK_EQ(*initial_map, initial_map->FindRootMap());
           return initial_map;
         }
