@@ -364,6 +364,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CompareOperation(
   return *this;
 }
 
+BytecodeArrayBuilder& BytecodeArrayBuilder::CompareTypeOf(
+    uint8_t literal_flag) {
+  OutputTestTypeOf(literal_flag);
+  return *this;
+}
+
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadConstantPoolEntry(
     size_t entry) {
   OutputLdaConstant(entry);
