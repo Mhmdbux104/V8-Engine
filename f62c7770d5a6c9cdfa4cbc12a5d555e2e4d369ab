@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "377aa2c4_c6c37d5c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-14T10:52:19Z",
+      "side": 1,
+      "message": "You can just check the function\u0027s imported bit here.",
+      "revId": "f62c7770d5a6c9cdfa4cbc12a5d555e2e4d369ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
