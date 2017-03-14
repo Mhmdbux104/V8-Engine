@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5696d056_a498aef8",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-14T11:23:20Z",
+      "side": 1,
+      "message": "That would complicate things a bit in ThreadImpl::Run. There is a do {Execute(...)} while (state_ \u003d\u003d STOPPED) loop. We would have to additionally check whether the frame count is greater than 0.\nWould you prefer that to the additional UNWOUND State?",
+      "parentUuid": "5af58d07_f806d770",
+      "revId": "9ffc5bf239bddf463425679440967f1ec5784fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b860a7c8_a4975139",
         "filename": "src/wasm/wasm-interpreter.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "9ffc5bf239bddf463425679440967f1ec5784fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48d9bcc4_a67850be",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-14T11:23:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b860a7c8_a4975139",
+      "revId": "9ffc5bf239bddf463425679440967f1ec5784fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
