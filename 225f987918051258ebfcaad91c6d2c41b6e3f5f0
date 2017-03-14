@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc1bda49_e0f2fa39",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2788,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-14T06:49:49Z",
+      "side": 1,
+      "message": "This CL only makes sense once the top level parsing task is created, right? So this will allow that parsing task skip over functions and only parse the top level code...",
+      "range": {
+        "startLine": 2788,
+        "startChar": 6,
+        "endLine": 2788,
+        "endChar": 24
+      },
+      "revId": "225f987918051258ebfcaad91c6d2c41b6e3f5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
