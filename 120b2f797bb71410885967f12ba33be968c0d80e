@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62f58bed_c72689be",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-14T10:07:12Z",
+      "side": 1,
+      "message": "I think we should keep the (empty) entries for imported functions, but just make them so either their {orig_start} is {nullptr}, or the whole {InterpreterCode*} entry points {nullptr}. The reasoning behind that is then we don\u0027t have to do indexing trickery for code accesses that is really only valid because of the layout of imported function indices. Even better if we put {InterpreterCode*} entries that are specially marked at those indices, so that DoCall() only has to check an attribute on that {InterpreterCode*} to know if it\u0027s imported.",
+      "range": {
+        "startLine": 850,
+        "startChar": 4,
+        "endLine": 850,
+        "endChar": 7
+      },
+      "revId": "120b2f797bb71410885967f12ba33be968c0d80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
