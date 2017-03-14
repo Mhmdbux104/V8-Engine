@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5af58d07_f806d770",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-14T09:58:58Z",
+      "side": 1,
+      "message": "It seems like we don\u0027t need a new state for the interpreter here. Instead I think HandleException() should go back to the STOPPED state if the activation stack is empty and to RUNNING if the activation stack is non-empty after unwinding. (currently we have a 1-element activation stack.) That leaves the interpreter in the proper state to be reused properly at the next entrance into WASM.",
+      "revId": "9ffc5bf239bddf463425679440967f1ec5784fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b860a7c8_a4975139",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-14T09:58:58Z",
+      "side": 1,
+      "message": "Let\u0027s return an enum here to indicate whether the interpreter caught the exception or unwound.\n\nWhen we generalize the interpreter to be interpreted, I think we will still want to report unwound here (and unwind a single \"activation\" on the internal stack).",
+      "revId": "9ffc5bf239bddf463425679440967f1ec5784fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
