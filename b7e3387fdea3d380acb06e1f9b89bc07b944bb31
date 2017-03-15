@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b8b79e_03ad39ca",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2780,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-15T12:18:59Z",
+      "side": 1,
+      "message": "RemoteGlobal",
+      "revId": "b7e3387fdea3d380acb06e1f9b89bc07b944bb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
