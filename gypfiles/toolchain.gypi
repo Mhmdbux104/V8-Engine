@@ -57,9 +57,6 @@
     # Similar to the ARM hard float ABI but on MIPS.
     'v8_use_mips_abi_hardfloat%': 'true',
 
-    # Print to stdout on Android.
-    'v8_android_log_stdout%': 0,
-
     # Force disable libstdc++ debug mode.
     'disable_glibcxx_debug%': 0,
 
@@ -105,7 +102,7 @@
       # are using a custom toolchain and need to control -B in ldflags.
       # Do not use 32-bit gold on 32-bit hosts as it runs out address space
       # for component=static_library builds.
-      ['((OS=="linux" or OS=="android") and (target_arch=="x64" or target_arch=="arm" or (target_arch=="ia32" and host_arch=="x64"))) or (OS=="linux" and target_arch=="mipsel")', {
+      ['(OS=="linux" and (target_arch=="x64" or target_arch=="arm" or (target_arch=="ia32" and host_arch=="x64"))) or (OS=="linux" and target_arch=="mipsel")', {
         'linux_use_bundled_gold%': 1,
       }, {
         'linux_use_bundled_gold%': 0,
@@ -1010,7 +1007,7 @@
         },
       }],
       ['(OS=="linux" or OS=="freebsd" or OS=="openbsd" or OS=="solaris" \
-         or OS=="netbsd" or OS=="mac" or OS=="android" or OS=="qnx") and \
+         or OS=="netbsd" or OS=="mac" or OS=="qnx") and \
         v8_target_arch=="ia32"', {
         'cflags': [
           '-msse2',
@@ -1019,7 +1016,7 @@
         ],
       }],
       ['(OS=="linux" or OS=="freebsd" or OS=="openbsd" or OS=="solaris" \
-         or OS=="netbsd" or OS=="mac" or OS=="android" or OS=="qnx") and \
+         or OS=="netbsd" or OS=="mac" or OS=="qnx") and \
         (v8_target_arch=="arm" or v8_target_arch=="ia32" or \
          v8_target_arch=="x87" or v8_target_arch=="mips" or \
          v8_target_arch=="mipsel" or v8_target_arch=="ppc" or \
@@ -1063,7 +1060,7 @@
           }],
         ],
       }],
-      ['(OS=="linux" or OS=="android") and \
+      ['OS=="linux" and \
         (v8_target_arch=="x64" or v8_target_arch=="arm64" or \
          v8_target_arch=="ppc64" or v8_target_arch=="s390x")', {
         'target_conditions': [
@@ -1084,11 +1081,6 @@
              ]
            }],
          ],
-      }],
-      ['OS=="android" and v8_android_log_stdout==1', {
-        'defines': [
-          'V8_ANDROID_LOG_STDOUT',
-        ],
       }],
       ['OS=="linux" or OS=="freebsd" or OS=="openbsd" or OS=="solaris" \
          or OS=="netbsd" or OS=="qnx" or OS=="aix"', {
@@ -1270,21 +1262,6 @@
               }],
             ],
           }],
-          ['OS=="android"', {
-            'variables': {
-              'android_full_debug%': 1,
-            },
-            'conditions': [
-              ['android_full_debug==0', {
-                # Disable full debug if we want a faster v8 in a debug build.
-                # TODO(2304): pass DISABLE_DEBUG_ASSERT instead of hiding DEBUG.
-                'defines!': [
-                  'DEBUG',
-                  'ENABLE_SLOW_DCHECKS',
-                ],
-              }],
-            ],
-          }],
           # TODO(pcc): Re-enable in LTO builds once we've fixed the intermittent
           # link failures (crbug.com/513074).
           ['linux_use_gold_flags==1 and use_lto==0', {
@@ -1340,17 +1317,6 @@
                 'cflags': ['-O2'],
                 'cflags!': ['-O3'],
               }],
-            ],
-          }],
-          ['OS=="android"', {
-            'cflags!': [
-              '-O3',
-              '-Os',
-            ],
-            'cflags': [
-              '-fdata-sections',
-              '-ffunction-sections',
-              '-O2',
             ],
           }],
           ['OS=="mac"', {

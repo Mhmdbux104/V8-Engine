@@ -177,7 +177,7 @@
         # are using a custom toolchain and need to control -B in ldflags.
         # Do not use 32-bit gold on 32-bit hosts as it runs out address space
         # for component=static_library builds.
-        ['((OS=="linux" or OS=="android") and (target_arch=="x64" or target_arch=="arm" or (target_arch=="ia32" and host_arch=="x64"))) or (OS=="linux" and target_arch=="mipsel")', {
+        ['(OS=="linux" and (target_arch=="x64" or target_arch=="arm" or (target_arch=="ia32" and host_arch=="x64"))) or (OS=="linux" and target_arch=="mipsel")', {
           'linux_use_bundled_gold%': 1,
         }, {
           'linux_use_bundled_gold%': 0,
@@ -252,7 +252,7 @@
         (v8_target_arch=="mipsel" and host_arch!="mipsel") or \
         (v8_target_arch=="mips64el" and host_arch!="mips64el") or \
         (v8_target_arch=="x64" and host_arch!="x64") or \
-        (OS=="android" or OS=="qnx")', {
+        OS=="qnx"', {
         'want_separate_host_toolset': 1,
       }, {
         'want_separate_host_toolset': 0,
@@ -264,7 +264,7 @@
         (v8_target_arch=="mips" and host_arch!="mips") or \
         (v8_target_arch=="mips64" and host_arch!="mips64") or \
         (v8_target_arch=="x64" and host_arch!="x64") or \
-        (OS=="android" or OS=="qnx")', {
+        OS=="qnx"', {
         'want_separate_host_toolset_mkpeephole': 1,
       }, {
         'want_separate_host_toolset_mkpeephole': 0,
@@ -311,123 +311,7 @@
       ['cfi_vptr==1', {
         'use_lto%': 1,
       }],
-      ['OS=="android"', {
-        # Location of Android NDK.
-        'variables': {
-          'variables': {
-            # The Android toolchain needs to use the absolute path to the NDK
-            # because it is used at different levels in the GYP files.
-            'android_ndk_root%': '<(base_dir)/third_party/android_tools/ndk/',
-            'android_host_arch%': "<!(uname -m | sed -e 's/i[3456]86/x86/')",
-            # Version of the NDK. Used to ensure full rebuilds on NDK rolls.
-            'android_ndk_version%': 'r12b',
-            'host_os%': "<!(uname -s | sed -e 's/Linux/linux/;s/Darwin/mac/')",
-            'os_folder_name%': "<!(uname -s | sed -e 's/Linux/linux/;s/Darwin/darwin/')",
-          },
-
-          # Copy conditionally-set variables out one scope.
-          'android_ndk_root%': '<(android_ndk_root)',
-          'android_ndk_version%': '<(android_ndk_version)',
-          'host_os%': '<(host_os)',
-          'os_folder_name%': '<(os_folder_name)',
-
-          'conditions': [
-            ['target_arch == "ia32"', {
-              'android_toolchain%': '<(android_ndk_root)/toolchains/x86-4.9/prebuilt/<(os_folder_name)-<(android_host_arch)/bin',
-              'android_target_arch%': 'x86',
-              'android_target_platform%': '16',
-              'arm_version%': 'default',
-            }],
-            ['target_arch == "x64"', {
-              'android_toolchain%': '<(android_ndk_root)/toolchains/x86_64-4.9/prebuilt/<(os_folder_name)-<(android_host_arch)/bin',
-              'android_target_arch%': 'x86_64',
-              'android_target_platform%': '21',
-              'arm_version%': 'default',
-            }],
-            ['target_arch=="arm"', {
-              'android_toolchain%': '<(android_ndk_root)/toolchains/arm-linux-androideabi-4.9/prebuilt/<(os_folder_name)-<(android_host_arch)/bin',
-              'android_target_arch%': 'arm',
-              'android_target_platform%': '16',
-              'arm_version%': 7,
-            }],
-            ['target_arch == "arm64"', {
-              'android_toolchain%': '<(android_ndk_root)/toolchains/aarch64-linux-android-4.9/prebuilt/<(os_folder_name)-<(android_host_arch)/bin',
-              'android_target_arch%': 'arm64',
-              'android_target_platform%': '21',
-              'arm_version%': 'default',
-            }],
-            ['target_arch == "mipsel"', {
-              'android_toolchain%': '<(android_ndk_root)/toolchains/mipsel-linux-android-4.9/prebuilt/<(os_folder_name)-<(android_host_arch)/bin',
-              'android_target_arch%': 'mips',
-              'android_target_platform%': '16',
-              'arm_version%': 'default',
-            }],
-            ['target_arch == "mips64el"', {
-              'android_toolchain%': '<(android_ndk_root)/toolchains/mips64el-linux-android-4.9/prebuilt/<(os_folder_name)-<(android_host_arch)/bin',
-              'android_target_arch%': 'mips64',
-              'android_target_platform%': '21',
-              'arm_version%': 'default',
-            }],
-          ],
-        },
-
-        # Copy conditionally-set variables out one scope.
-        'android_ndk_version%': '<(android_ndk_version)',
-        'android_target_arch%': '<(android_target_arch)',
-        'android_target_platform%': '<(android_target_platform)',
-        'android_toolchain%': '<(android_toolchain)',
-        'arm_version%': '<(arm_version)',
-        'host_os%': '<(host_os)',
-
-        # Print to stdout on Android.
-        'v8_android_log_stdout%': 1,
-
-        'conditions': [
-          ['android_ndk_root==""', {
-            'variables': {
-              'android_sysroot': '<(android_toolchain)/sysroot/',
-              'android_stl': '<(android_toolchain)/sources/cxx-stl/',
-            },
-            'conditions': [
-              ['target_arch=="x64"', {
-                'android_lib': '<(android_sysroot)/usr/lib64',
-              }, {
-                'android_lib': '<(android_sysroot)/usr/lib',
-              }],
-            ],
-            'android_libcpp_include': '<(android_stl)/llvm-libc++/libcxx/include',
-            'android_libcpp_abi_include': '<(android_stl)/llvm-libc++abi/libcxxabi/include',
-            'android_libcpp_libs': '<(android_stl)/llvm-libc++/libs',
-            'android_support_include': '<(android_toolchain)/sources/android/support/include',
-            'android_sysroot': '<(android_sysroot)',
-          }, {
-            'variables': {
-              'android_sysroot': '<(android_ndk_root)/platforms/android-<(android_target_platform)/arch-<(android_target_arch)',
-              'android_stl': '<(android_ndk_root)/sources/cxx-stl/',
-            },
-            'conditions': [
-              ['target_arch=="x64"', {
-                'android_lib': '<(android_sysroot)/usr/lib64',
-              }, {
-                'android_lib': '<(android_sysroot)/usr/lib',
-              }],
-            ],
-            'android_libcpp_include': '<(android_stl)/llvm-libc++/libcxx/include',
-            'android_libcpp_abi_include': '<(android_stl)/llvm-libc++abi/libcxxabi/include',
-            'android_libcpp_libs': '<(android_stl)/llvm-libc++/libs',
-            'android_support_include': '<(android_ndk_root)/sources/android/support/include',
-            'android_sysroot': '<(android_sysroot)',
-          }],
-        ],
-        'android_libcpp_library': 'c++_static',
-      }],  # OS=="android"
       ['host_clang==1', {
-        'conditions':[
-          ['OS=="android"', {
-            'host_ld': '<!(which ld)',
-            'host_ranlib': '<!(which ranlib)',
-          }],
-        ],
         'host_cc': '<(clang_dir)/bin/clang',
         'host_cxx': '<(clang_dir)/bin/clang++',
       }, {
@@ -460,11 +344,6 @@
         '-Wno-undefined-var-template',
         # TODO(yangguo): issue 5258
         '-Wno-nonportable-include-path',
-      ],
-      'conditions':[
-        ['OS=="android"', {
-          'host_os%': '<(host_os)',
-        }],
       ],
     },
     'includes': [ 'set_clang_warning_flags.gypi', ],
@@ -1121,206 +1000,6 @@
         ],  # target_conditions
       },  # target_defaults
     }],  # OS=="mac"
-    ['OS=="android"', {
-      'target_defaults': {
-        'defines': [
-          'ANDROID',
-        ],
-        'configurations': {
-          'Release': {
-            'cflags': [
-              '-fomit-frame-pointer',
-            ],
-          },  # Release
-        },  # configurations
-        'cflags': [ '-Wno-abi', '-Wall', '-W', '-Wno-unused-parameter'],
-        'cflags_cc': [ '-Wnon-virtual-dtor', '-fno-rtti', '-fno-exceptions',
-                       '-std=gnu++11' ],
-        'target_conditions': [
-          ['_toolset=="target"', {
-            'cflags!': [
-              '-pthread',  # Not supported by Android toolchain.
-            ],
-            'cflags': [
-              '-ffunction-sections',
-              '-funwind-tables',
-              '-fstack-protector',
-              '-fno-short-enums',
-              '-finline-limit=64',
-              '-Wa,--noexecstack',
-              '--sysroot=<(android_sysroot)',
-            ],
-            'cflags_cc': [
-              '-isystem<(android_libcpp_include)',
-              '-isystem<(android_libcpp_abi_include)',
-              '-isystem<(android_support_include)',
-            ],
-            'defines': [
-              'ANDROID',
-              #'__GNU_SOURCE=1',  # Necessary for clone()
-              'HAVE_OFF64_T',
-              'HAVE_SYS_UIO_H',
-              'ANDROID_BINSIZE_HACK', # Enable temporary hacks to reduce binsize.
-              'ANDROID_NDK_VERSION=<(android_ndk_version)',
-            ],
-            'ldflags!': [
-              '-pthread',  # Not supported by Android toolchain.
-            ],
-            'ldflags': [
-              '-Wl,--no-undefined',
-              '--sysroot=<(android_sysroot)',
-              '-nostdlib',
-            ],
-            'libraries!': [
-                '-lrt',  # librt is built into Bionic.
-                # Not supported by Android toolchain.
-                # Where do these come from?  Can't find references in
-                # any Chromium gyp or gypi file.  Maybe they come from
-                # gyp itself?
-                '-lpthread', '-lnss3', '-lnssutil3', '-lsmime3', '-lplds4', '-lplc4', '-lnspr4',
-              ],
-              'libraries': [
-                '-l<(android_libcpp_library)',
-                '-latomic',
-                # Manually link the libgcc.a that the cross compiler uses.
-                '<!(<(android_toolchain)/*-gcc -print-libgcc-file-name)',
-                '-lc',
-                '-ldl',
-                '-lm',
-            ],
-            'conditions': [
-              ['target_arch == "arm"', {
-                'ldflags': [
-                  # Enable identical code folding to reduce size.
-                  '-Wl,--icf=safe',
-                ],
-              }],
-              ['target_arch=="arm" and arm_version==7', {
-                'cflags': [
-                  '-march=armv7-a',
-                  '-mtune=cortex-a8',
-                  '-mfpu=vfp3',
-                ],
-                'ldflags': [
-                  '-L<(android_libcpp_libs)/armeabi-v7a',
-                ],
-              }],
-              ['target_arch=="arm" and arm_version < 7', {
-                'ldflags': [
-                  '-L<(android_libcpp_libs)/armeabi',
-                ],
-              }],
-              ['target_arch=="x64"', {
-                'ldflags': [
-                  '-L<(android_libcpp_libs)/x86_64',
-                ],
-              }],
-              ['target_arch=="arm64"', {
-                'ldflags': [
-                  '-L<(android_libcpp_libs)/arm64-v8a',
-                ],
-              }],
-              ['target_arch=="ia32" or target_arch=="x87"', {
-                # The x86 toolchain currently has problems with stack-protector.
-                'cflags!': [
-                  '-fstack-protector',
-                ],
-                'cflags': [
-                  '-fno-stack-protector',
-                ],
-                'ldflags': [
-                  '-L<(android_libcpp_libs)/x86',
-                ],
-              }],
-              ['target_arch=="mipsel"', {
-                # The mips toolchain currently has problems with stack-protector.
-                'cflags!': [
-                  '-fstack-protector',
-                  '-U__linux__'
-                ],
-                'cflags': [
-                  '-fno-stack-protector',
-                ],
-                'ldflags': [
-                  '-L<(android_libcpp_libs)/mips',
-                ],
-              }],
-              ['(target_arch=="arm" or target_arch=="arm64" or target_arch=="x64" or target_arch=="ia32") and component!="shared_library"', {
-                'cflags': [
-                  '-fPIE',
-                ],
-                'ldflags': [
-                  '-pie',
-                ],
-              }],
-            ],
-            'target_conditions': [
-              ['_type=="executable"', {
-                'conditions': [
-                  ['target_arch=="arm64" or target_arch=="x64"', {
-                    'ldflags': [
-                      '-Wl,-dynamic-linker,/system/bin/linker64',
-                    ],
-                  }, {
-                    'ldflags': [
-                      '-Wl,-dynamic-linker,/system/bin/linker',
-                    ],
-                  }]
-                ],
-                'ldflags': [
-                  '-Bdynamic',
-                  '-Wl,-z,nocopyreloc',
-                  # crtbegin_dynamic.o should be the last item in ldflags.
-                  '<(android_lib)/crtbegin_dynamic.o',
-                ],
-                'libraries': [
-                  # crtend_android.o needs to be the last item in libraries.
-                  # Do not add any libraries after this!
-                  '<(android_lib)/crtend_android.o',
-                ],
-              }],
-              ['_type=="shared_library"', {
-                'ldflags': [
-                  '-Wl,-shared,-Bsymbolic',
-                  '<(android_lib)/crtbegin_so.o',
-                ],
-              }],
-              ['_type=="static_library"', {
-                'ldflags': [
-                  # Don't export symbols from statically linked libraries.
-                  '-Wl,--exclude-libs=ALL',
-                ],
-              }],
-            ],
-          }],  # _toolset=="target"
-          # Settings for building host targets using the system toolchain.
-          ['_toolset=="host"', {
-            'cflags': [ '-pthread' ],
-            'ldflags': [ '-pthread' ],
-            'ldflags!': [
-              '-Wl,-z,noexecstack',
-              '-Wl,--gc-sections',
-              '-Wl,-O1',
-              '-Wl,--as-needed',
-            ],
-          }],
-        ],  # target_conditions
-      },  # target_defaults
-    }],  # OS=="android"
-    ['OS=="android" and clang==0', {
-      # Hardcode the compiler names in the Makefile so that
-      # it won't depend on the environment at make time.
-      'make_global_settings': [
-        ['LD', '<!(/bin/echo -n <(android_toolchain)/../*/bin/ld)'],
-        ['RANLIB', '<!(/bin/echo -n <(android_toolchain)/../*/bin/ranlib)'],
-        ['CC', '<!(/bin/echo -n <(android_toolchain)/*-gcc)'],
-        ['CXX', '<!(/bin/echo -n <(android_toolchain)/*-g++)'],
-        ['LD.host', '<(host_ld)'],
-        ['RANLIB.host', '<(host_ranlib)'],
-        ['CC.host', '<(host_cc)'],
-        ['CXX.host', '<(host_cxx)'],
-      ],
-    }],
     ['clang!=1 and host_clang==1 and target_arch!="ia32" and target_arch!="x64"', {
       'make_global_settings': [
         ['CC.host', '<(clang_dir)/bin/clang'],
