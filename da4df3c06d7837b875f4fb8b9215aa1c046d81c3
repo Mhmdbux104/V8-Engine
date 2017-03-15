@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f48d07b5_70b8e031",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-15T14:11:21Z",
+      "side": 1,
+      "message": "This will remove materilized objects from the current frame, even if the current frame contains a handler. I don\u0027t think this is correct.",
+      "range": {
+        "startLine": 1275,
+        "startChar": 23,
+        "endLine": 1275,
+        "endChar": 49
+      },
+      "revId": "da4df3c06d7837b875f4fb8b9215aa1c046d81c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6fd820b_17103551",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-15T14:11:21Z",
+      "side": 1,
+      "message": "See this comment!",
+      "range": {
+        "startLine": 1304,
+        "startChar": 18,
+        "endLine": 1304,
+        "endChar": 21
+      },
+      "revId": "da4df3c06d7837b875f4fb8b9215aa1c046d81c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
