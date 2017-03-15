@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "47b0238b_1db074a8",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T14:00:18Z",
+      "side": 1,
+      "message": "In the latest CL I add them as code objects to the interpreter, but calling them is not implemented yet. I suppose its not that easy to do this right.",
+      "parentUuid": "4ec257ae_a481156d",
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e54c4f1c_201adebe",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
