@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0535a948_e54686c5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-15T13:43:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c9a96c9_9f18b38c",
+      "range": {
+        "startLine": 864,
+        "startChar": 7,
+        "endLine": 864,
+        "endChar": 26
+      },
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe0d8c2_715517cb",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "Uh, that\u0027s right. So I need a way to call wasm functions from C++. Argh.\nDropping a TODO for now.",
       "parentUuid": "dbe0d8c2_715517cb",
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec257ae_a481156d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-15T13:43:35Z",
+      "side": 1,
+      "message": "Could you also call the wasm function in the interpreter? (Not in this CL though)",
+      "parentUuid": "fa274d9c_21dcf08a",
       "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
