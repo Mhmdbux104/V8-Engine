@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c3c9a71_146a7c5e",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-15T15:06:29Z",
+      "side": 1,
+      "message": "What is this supposed to be a handle to? The JSFunction for a WASM-\u003eJS wrapper, or the WASM code for a JS-\u003eWASM wrapper?",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "3caa6d2f496217a684d9e28de0a4b59f06a317c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a330070_b9b04ec0",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-15T15:06:29Z",
+      "side": 1,
+      "message": "I\u0027d rather not DCHECK this here, since that would imply that the instance was somehow broken, and this isn\u0027t the right place to enforce these invariants.\n\n(in order for this check to fail, the compiled module\u0027s reference to the code table would have to have been somehow out of sync with the underlying module that you get from model hanging off the instance). If that happens there\u0027s a larger problem that I don\u0027t think this DCHECK is going to be much help diagnosing.",
+      "revId": "3caa6d2f496217a684d9e28de0a4b59f06a317c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7013d2_7b02f53d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-15T15:06:29Z",
+      "side": 1,
+      "message": "Probably best to pull out a helper routine for this one.",
+      "range": {
+        "startLine": 1805,
+        "startChar": 14,
+        "endLine": 1805,
+        "endChar": 24
+      },
+      "revId": "3caa6d2f496217a684d9e28de0a4b59f06a317c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
