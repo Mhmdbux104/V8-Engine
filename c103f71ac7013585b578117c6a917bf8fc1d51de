@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24130b69_964055cd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-03-15T12:28:25Z",
+      "side": 1,
+      "message": "neis@, This is the change I mentioned to you offline. Would it be ok to replace equality with a strict equality check?",
+      "range": {
+        "startLine": 823,
+        "startChar": 9,
+        "endLine": 823,
+        "endChar": 25
+      },
+      "revId": "c103f71ac7013585b578117c6a917bf8fc1d51de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
