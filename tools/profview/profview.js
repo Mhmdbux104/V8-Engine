@@ -65,6 +65,7 @@ function setCallTreeState(state, callTreeState) {
 
 let main = {
   currentState : emptyState(),
+  renderPending : false,
 
   setMode(mode) {
     if (mode != main.currentState.mode) {
@@ -161,7 +162,8 @@ let main = {
 
   onResize() {
     main.setTimeLineDimensions(
-      window.innerWidth - 20, window.innerHeight / 5);
+      Math.round(window.innerWidth - 20),
+      Math.round(window.innerHeight / 5));
   },
 
   onLoad() {
@@ -189,8 +191,12 @@ let main = {
     main.onResize();
   },
 
-  delayRender()  {
+  delayRender() {
+    if (main.renderPending) return;
+    main.renderPending = true;
+
     Promise.resolve().then(() => {
+      main.renderPending = false;
       for (let c of components) {
         c.render(main.currentState);
       }
@@ -236,6 +242,14 @@ let bucketDescriptors =
         backgroundColor : "#e0e0e0",
         text : "Unknown" }
     ];
+
+let kindToBucketDescriptor = {}
+for (let i = 0; i < bucketDescriptors.length; i++) {
+  let bucket = bucketDescriptors[i];
+  for (let j = 0; j < bucket.kinds.length; j++) {
+    kindToBucketDescriptor[bucket.kinds[j]] = bucket;
+  }
+}
 
 function bucketFromKind(kind) {
   for (let i = 0; i < bucketDescriptors.length; i++) {
@@ -651,8 +665,8 @@ class TimelineView {
     this.selecting = false;
 
     this.fontSize = 12;
-    this.imageOffset = this.fontSize * 1.2;
-    this.functionTimelineHeight = 12;
+    this.imageOffset = Math.round(this.fontSize * 1.2);
+    this.functionTimelineHeight = 16;
 
     this.currentState = null;
   }
@@ -679,7 +693,7 @@ class TimelineView {
         this.selectionStart = null;
         this.selectionEnd = null;
         let ctx = this.canvas.getContext("2d");
-        ctx.drawImage(this.buffer, 0, 0);
+        ctx.drawImage(this.buffer, 0, this.imageOffset);
       } else {
         this.selectionEnd = x;
         this.drawSelection();
@@ -856,17 +870,19 @@ class TimelineView {
     }
 
     // Draw the graph into the buffer.
-    let bucketWidth = width / bucketCount;
+    let bucketWidth = width / (bucketsGraph.length - 1);
     let ctx = buffer.getContext('2d');
     for (let i = 0; i < bucketsGraph.length - 1; i++) {
       let bucketData = bucketsGraph[i];
       let nextBucketData = bucketsGraph[i + 1];
       for (let j = 0; j < bucketData.length; j++) {
+        let x1 = Math.round(i * bucketWidth);
+        let x2 = Math.round((i + 1) * bucketWidth);
         ctx.beginPath();
-        ctx.moveTo(i * bucketWidth, j && bucketData[j - 1]);
-        ctx.lineTo((i + 1) * bucketWidth, j && nextBucketData[j - 1]);
-        ctx.lineTo((i + 1) * bucketWidth, nextBucketData[j]);
-        ctx.lineTo(i * bucketWidth, bucketData[j]);
+        ctx.moveTo(x1, Math.round(j && bucketData[j - 1]));
+        ctx.lineTo(x2, Math.round(j && nextBucketData[j - 1]));
+        ctx.lineTo(x2, Math.round(nextBucketData[j]));
+        ctx.lineTo(x1, Math.round(bucketData[j]));
         ctx.closePath();
         ctx.fillStyle = bucketDescriptors[j].color;
         ctx.fill();
@@ -883,13 +899,26 @@ class TimelineView {
       functionTimelineHeight);
     for (let i = 0; i < codeIdProcessor.blocks.length; i++) {
       let block = codeIdProcessor.blocks[i];
-      ctx.fillStyle = "#000000";
+      let bucket = kindToBucketDescriptor[block.kind];
+      ctx.fillStyle = bucket.color;
       ctx.fillRect(
         Math.round((block.start - firstTime) * timestampScaler),
         functionTimelineYOffset,
         Math.max(1, Math.round((block.end - block.start) * timestampScaler)),
         block.topOfStack ? functionTimelineHeight : functionTimelineHeight / 2);
     }
+    ctx.strokeStyle = "black";
+    ctx.lineWidth = "1";
+    ctx.beginPath();
+    ctx.moveTo(0, functionTimelineYOffset + 0.5);
+    ctx.lineTo(buffer.width, functionTimelineYOffset + 0.5);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(0,0,0,0.2)";
+    ctx.lineWidth = "1";
+    ctx.beginPath();
+    ctx.moveTo(0, functionTimelineYOffset + functionTimelineHeight / 2 - 0.5);
+    ctx.lineTo(buffer.width, functionTimelineYOffset + functionTimelineHeight / 2 - 0.5);
+    ctx.stroke();
 
     // Remember stuff for later.
     this.buffer = buffer;
@@ -925,9 +954,7 @@ class TimelineView {
     }
     if (currentCodeId) {
       let currentCode = file.code[currentCodeId];
-      this.currentCode.appendChild(createTypeDiv(resolveCodeKind(currentCode)));
       this.currentCode.appendChild(document.createTextNode(currentCode.name));
-
     } else {
       this.currentCode.appendChild(document.createTextNode("<none>"));
     }
