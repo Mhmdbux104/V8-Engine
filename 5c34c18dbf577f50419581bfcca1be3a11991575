@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dd71a77_334f52dc",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-15T12:07:40Z",
+      "side": 1,
+      "message": "I actually think the early returns are less readable and more dangerous than the if-cascaes. Especially in this case where some cases uses early returns (like this one) and other cases (like OPTIMIZED) do not. Could we go back to an if-cascade for INTERPRETED and WASM_COMPILED?",
+      "range": {
+        "startLine": 1308,
+        "startChar": 13,
+        "endLine": 1308,
+        "endChar": 28
+      },
+      "revId": "5c34c18dbf577f50419581bfcca1be3a11991575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
