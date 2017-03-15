@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dd5b630_1e5d5e4f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-15T08:23:17Z",
+      "side": 1,
+      "message": "Could you please introduce CSA::IsPropertyCell(object) and use it here an in another similar place?\nFeel free to extend HEAP_CONSTANT_LIST macro in CSA.",
+      "revId": "92870fa5007cb7dcd6e2c890803f0f06f28aa571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "226a15b0_31e5e104",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-15T08:23:17Z",
+      "side": 1,
+      "message": "GotoIf(IsTheHoleValue(value), miss);\nand please also update the AA::CheckPrototype()",
+      "revId": "92870fa5007cb7dcd6e2c890803f0f06f28aa571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
