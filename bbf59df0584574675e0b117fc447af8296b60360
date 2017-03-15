@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a31b2b8_b1b3a70e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-15T17:19:22Z",
+      "side": 1,
+      "message": "// If we are creating a handler for [Load/Store]GlobalIC then we need to check that the property did not appear in the global object.",
+      "revId": "bbf59df0584574675e0b117fc447af8296b60360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ca4a16_5af398d6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-15T17:19:22Z",
+      "side": 1,
+      "message": "Please add a comment about why this is necessary.",
+      "range": {
+        "startLine": 1294,
+        "startChar": 36,
+        "endLine": 1294,
+        "endChar": 63
+      },
+      "revId": "bbf59df0584574675e0b117fc447af8296b60360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
