@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "90af389d_c935fada",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T14:01:31Z",
+      "side": 1,
+      "message": "You are referring to {PredictExceptionCatcher}, right? I changed that as well. It is not handling wasm frames at all currently. Is this something to be changed?",
+      "parentUuid": "9f8e754b_97db8e71",
+      "range": {
+        "startLine": 1204,
+        "startChar": 17,
+        "endLine": 1204,
+        "endChar": 37
+      },
+      "revId": "5c34c18dbf577f50419581bfcca1be3a11991575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dd71a77_334f52dc",
         "filename": "src/isolate.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-15T12:07:40Z",
       "side": 1,
       "message": "I actually think the early returns are less readable and more dangerous than the if-cascaes. Especially in this case where some cases uses early returns (like this one) and other cases (like OPTIMIZED) do not. Could we go back to an if-cascade for INTERPRETED and WASM_COMPILED?",
+      "range": {
+        "startLine": 1308,
+        "startChar": 13,
+        "endLine": 1308,
+        "endChar": 28
+      },
+      "revId": "5c34c18dbf577f50419581bfcca1be3a11991575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d808027e_48b3eec2",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T14:01:31Z",
+      "side": 1,
+      "message": "Looking at it again, I saw that we can really use early exits for all cases. All paths now terminate in a FoundHandler() call, or break before that.\nCan you have another look to check whether you still find this less readable or more dangerous?\nIf so, I will change it back to an if-cascade of course.",
+      "parentUuid": "0dd71a77_334f52dc",
       "range": {
         "startLine": 1308,
         "startChar": 13,
