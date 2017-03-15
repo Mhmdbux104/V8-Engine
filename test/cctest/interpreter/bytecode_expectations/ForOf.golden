@@ -11,7 +11,7 @@ snippet: "
 "
 frame size: 15
 parameter count: 1
-bytecode array length: 270
+bytecode array length: 269
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(LdaZero),
@@ -120,8 +120,8 @@ bytecodes: [
                 B(Ldar), R(11),
                 B(SetPendingMessage),
                 B(LdaZero),
-                B(TestEqualStrict), R(9), U8(0),
-                B(JumpIfTrue), U8(4),
+                B(TestEqualStrictNoFeedback), R(9),
+                B(JumpIfToBooleanTrue), U8(4),
                 B(Jump), U8(5),
                 B(Ldar), R(10),
                 B(ReThrow),
@@ -154,7 +154,7 @@ snippet: "
 "
 frame size: 16
 parameter count: 1
-bytecode array length: 284
+bytecode array length: 282
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(LdaConstant), U8(0),
@@ -265,11 +265,11 @@ bytecodes: [
                 B(Ldar), R(12),
                 B(SetPendingMessage),
                 B(LdaZero),
-                B(TestEqualStrict), R(10), U8(0),
-                B(JumpIfTrue), U8(11),
+                B(TestEqualStrictNoFeedback), R(10),
+                B(JumpIfToBooleanTrue), U8(10),
                 B(LdaSmi), I8(1),
-                B(TestEqualStrict), R(10), U8(0),
-                B(JumpIfTrue), U8(7),
+                B(TestEqualStrictNoFeedback), R(10),
+                B(JumpIfToBooleanTrue), U8(7),
                 B(Jump), U8(8),
                 B(Ldar), R(11),
   /*   85 S> */ B(Return),
@@ -306,7 +306,7 @@ snippet: "
 "
 frame size: 15
 parameter count: 1
-bytecode array length: 288
+bytecode array length: 287
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(LdaZero),
@@ -423,8 +423,8 @@ bytecodes: [
                 B(Ldar), R(11),
                 B(SetPendingMessage),
                 B(LdaZero),
-                B(TestEqualStrict), R(9), U8(0),
-                B(JumpIfTrue), U8(4),
+                B(TestEqualStrictNoFeedback), R(9),
+                B(JumpIfToBooleanTrue), U8(4),
                 B(Jump), U8(5),
                 B(Ldar), R(10),
                 B(ReThrow),
@@ -457,7 +457,7 @@ snippet: "
 "
 frame size: 14
 parameter count: 1
-bytecode array length: 295
+bytecode array length: 293
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(CreateObjectLiteral), U8(0), U8(2), U8(1), R(8),
@@ -571,11 +571,11 @@ bytecodes: [
                 B(Ldar), R(10),
                 B(SetPendingMessage),
                 B(LdaZero),
-                B(TestEqualStrict), R(8), U8(0),
-                B(JumpIfTrue), U8(11),
+                B(TestEqualStrictNoFeedback), R(8),
+                B(JumpIfToBooleanTrue), U8(10),
                 B(LdaSmi), I8(1),
-                B(TestEqualStrict), R(8), U8(0),
-                B(JumpIfTrue), U8(7),
+                B(TestEqualStrictNoFeedback), R(8),
+                B(JumpIfToBooleanTrue), U8(7),
                 B(Jump), U8(8),
                 B(Ldar), R(9),
   /*  105 S> */ B(Return),

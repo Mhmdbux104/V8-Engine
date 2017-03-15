@@ -333,12 +333,19 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::GetSuperConstructor(Register out) {
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CompareOperation(
     Token::Value op, Register reg, int feedback_slot) {
+  DCHECK(feedback_slot != kNoFeedbackSlot ||
+         (op == Token::Value::EQ_STRICT || op == Token::Value::IN ||
+          op == Token::Value::INSTANCEOF));
   switch (op) {
     case Token::Value::EQ:
       OutputTestEqual(reg, feedback_slot);
       break;
     case Token::Value::EQ_STRICT:
-      OutputTestEqualStrict(reg, feedback_slot);
+      if (feedback_slot == kNoFeedbackSlot) {
+        OutputTestEqualStrictNoFeedback(reg);
+      } else {
+        OutputTestEqualStrict(reg, feedback_slot);
+      }
       break;
     case Token::Value::LT:
       OutputTestLessThan(reg, feedback_slot);
