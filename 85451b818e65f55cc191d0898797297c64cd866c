@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06062f61_a9b12dfd",
+        "filename": "test/cctest/test-code-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-15T15:56:25Z",
+      "side": 1,
+      "message": "I think you can keep it as bad_flags, just add non-zero extra IC state and keep the rest of the test as is.",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "85451b818e65f55cc191d0898797297c64cd866c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
