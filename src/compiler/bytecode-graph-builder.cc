@@ -1838,14 +1838,13 @@ void BytecodeGraphBuilder::VisitGetSuperConstructor() {
                               Environment::kAttachFrameState);
 }
 
-void BytecodeGraphBuilder::BuildCompareOp(const Operator* op) {
+void BytecodeGraphBuilder::BuildCompareOp(const Operator* op, int slot_index) {
   PrepareEagerCheckpoint();
   Node* left =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   Node* right = environment()->LookupAccumulator();
 
   Node* node = nullptr;
-  int slot_index = bytecode_iterator().GetIndexOperand(1);
   if (slot_index != 0) {
     FeedbackSlot slot = feedback_vector()->ToSlot(slot_index);
     if (Node* simplified = TryBuildSimplifiedBinaryOp(op, left, right, slot)) {
@@ -1861,27 +1860,41 @@ void BytecodeGraphBuilder::BuildCompareOp(const Operator* op) {
 }
 
 void BytecodeGraphBuilder::VisitTestEqual() {
-  BuildCompareOp(javascript()->Equal(GetCompareOperationHint()));
+  int slot_index = bytecode_iterator().GetIndexOperand(1);
+  BuildCompareOp(javascript()->Equal(GetCompareOperationHint()), slot_index);
 }
 
 void BytecodeGraphBuilder::VisitTestEqualStrict() {
-  BuildCompareOp(javascript()->StrictEqual(GetCompareOperationHint()));
+  int slot_index = bytecode_iterator().GetIndexOperand(1);
+  BuildCompareOp(javascript()->StrictEqual(GetCompareOperationHint()),
+                 slot_index);
+}
+
+void BytecodeGraphBuilder::VisitTestEqualStrictNoFeedback() {
+  BuildCompareOp(javascript()->StrictEqual(CompareOperationHint::kAny), 0);
 }
 
 void BytecodeGraphBuilder::VisitTestLessThan() {
-  BuildCompareOp(javascript()->LessThan(GetCompareOperationHint()));
+  int slot_index = bytecode_iterator().GetIndexOperand(1);
+  BuildCompareOp(javascript()->LessThan(GetCompareOperationHint()), slot_index);
 }
 
 void BytecodeGraphBuilder::VisitTestGreaterThan() {
-  BuildCompareOp(javascript()->GreaterThan(GetCompareOperationHint()));
+  int slot_index = bytecode_iterator().GetIndexOperand(1);
+  BuildCompareOp(javascript()->GreaterThan(GetCompareOperationHint()),
+                 slot_index);
 }
 
 void BytecodeGraphBuilder::VisitTestLessThanOrEqual() {
-  BuildCompareOp(javascript()->LessThanOrEqual(GetCompareOperationHint()));
+  int slot_index = bytecode_iterator().GetIndexOperand(1);
+  BuildCompareOp(javascript()->LessThanOrEqual(GetCompareOperationHint()),
+                 slot_index);
 }
 
 void BytecodeGraphBuilder::VisitTestGreaterThanOrEqual() {
-  BuildCompareOp(javascript()->GreaterThanOrEqual(GetCompareOperationHint()));
+  int slot_index = bytecode_iterator().GetIndexOperand(1);
+  BuildCompareOp(javascript()->GreaterThanOrEqual(GetCompareOperationHint()),
+                 slot_index);
 }
 
 void BytecodeGraphBuilder::BuildTestingOp(const Operator* op) {
