@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c9a96c9_9f18b38c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T13:19:40Z",
+      "side": 1,
+      "message": "I think emplace vs add/push is just an implementation detail. In consequence, a new element is added.",
+      "parentUuid": "a764613e_ae2db53b",
+      "range": {
+        "startLine": 864,
+        "startChar": 7,
+        "endLine": 864,
+        "endChar": 26
+      },
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbe0d8c2_715517cb",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-03-14T19:10:07Z",
       "side": 1,
       "message": "Can the imported function not also be a WebAssembly function?",
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa274d9c_21dcf08a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T13:19:40Z",
+      "side": 1,
+      "message": "Uh, that\u0027s right. So I need a way to call wasm functions from C++. Argh.\nDropping a TODO for now.",
+      "parentUuid": "dbe0d8c2_715517cb",
       "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "642c3da7_8b90f883",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T13:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54c4f1c_201adebe",
+      "range": {
+        "startLine": 1812,
+        "startChar": 25,
+        "endLine": 1812,
+        "endChar": 40
+      },
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e63baddf_1d3b3c2f",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "109edff8_3c34626e",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T13:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e63baddf_1d3b3c2f",
+      "range": {
+        "startLine": 1814,
+        "startChar": 36,
+        "endLine": 1814,
+        "endChar": 51
+      },
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56a69f74_7f190e8a",
         "filename": "test/mjsunit/wasm/interpreter.js",
         "patchSetId": 2
@@ -102,6 +192,24 @@
       "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c66660_9273317c",
+        "filename": "test/mjsunit/wasm/interpreter.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T13:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a69f74_7f190e8a",
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
