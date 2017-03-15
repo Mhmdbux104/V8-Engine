@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbe7247f_b1f3859e",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T15:26:57Z",
+      "side": 1,
+      "message": "Added documentation.",
+      "parentUuid": "7c3c9a71_146a7c5e",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "3caa6d2f496217a684d9e28de0a4b59f06a317c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a330070_b9b04ec0",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 7
@@ -36,6 +60,24 @@
       "writtenOn": "2017-03-15T15:06:29Z",
       "side": 1,
       "message": "I\u0027d rather not DCHECK this here, since that would imply that the instance was somehow broken, and this isn\u0027t the right place to enforce these invariants.\n\n(in order for this check to fail, the compiled module\u0027s reference to the code table would have to have been somehow out of sync with the underlying module that you get from model hanging off the instance). If that happens there\u0027s a larger problem that I don\u0027t think this DCHECK is going to be much help diagnosing.",
+      "revId": "3caa6d2f496217a684d9e28de0a4b59f06a317c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb894a87_2d82af72",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T15:26:57Z",
+      "side": 1,
+      "message": "Ack. Removed it. I often use DCHECKs just to document assumptions I have in my head while coding.",
+      "parentUuid": "7a330070_b9b04ec0",
       "revId": "3caa6d2f496217a684d9e28de0a4b59f06a317c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -62,6 +104,30 @@
       "revId": "3caa6d2f496217a684d9e28de0a4b59f06a317c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a70ba5a_02962f77",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T15:26:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a7013d2_7b02f53d",
+      "range": {
+        "startLine": 1805,
+        "startChar": 14,
+        "endLine": 1805,
+        "endChar": 24
+      },
+      "revId": "3caa6d2f496217a684d9e28de0a4b59f06a317c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
