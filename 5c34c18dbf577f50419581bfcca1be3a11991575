@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9f8e754b_97db8e71",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-15T12:10:38Z",
+      "side": 1,
+      "message": "It is important to keep this method in sync with {PredictException} could we change {PredictException} to be a switch over the frame type as well as well?",
+      "range": {
+        "startLine": 1204,
+        "startChar": 17,
+        "endLine": 1204,
+        "endChar": 37
+      },
+      "revId": "5c34c18dbf577f50419581bfcca1be3a11991575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dd71a77_334f52dc",
         "filename": "src/isolate.cc",
         "patchSetId": 5
