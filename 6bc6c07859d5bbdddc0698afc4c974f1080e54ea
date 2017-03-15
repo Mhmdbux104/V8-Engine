@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "47839f38_22513d87",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-15T08:03:36Z",
+      "side": 1,
+      "message": "nit: How about just introducing one struct with these fields instead of passing around and storing three parameters together?",
+      "revId": "6bc6c07859d5bbdddc0698afc4c974f1080e54ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71b9ff36_4ec3b5dc",
         "filename": "src/compiler/raw-machine-assembler.h",
         "patchSetId": 3
