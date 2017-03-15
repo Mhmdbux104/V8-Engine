@@ -22,6 +22,30 @@
       "revId": "c103f71ac7013585b578117c6a917bf8fc1d51de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3b98790_c3319241",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-15T12:30:28Z",
+      "side": 1,
+      "message": "Yes, I was actually surprised that it wasn\u0027t strict.",
+      "parentUuid": "24130b69_964055cd",
+      "range": {
+        "startLine": 823,
+        "startChar": 9,
+        "endLine": 823,
+        "endChar": 25
+      },
+      "revId": "c103f71ac7013585b578117c6a917bf8fc1d51de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
