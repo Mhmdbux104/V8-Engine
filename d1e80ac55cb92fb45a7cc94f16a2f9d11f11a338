@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "ea61d135_2db9a349",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-03-15T14:39:54Z",
+      "side": 1,
+      "message": "If you add them as JSFunctions, it should be possible to also call imported WebAssembly functions, though that will mean they go through the wrappers.",
+      "parentUuid": "47b0238b_1db074a8",
+      "revId": "d1e80ac55cb92fb45a7cc94f16a2f9d11f11a338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e54c4f1c_201adebe",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
