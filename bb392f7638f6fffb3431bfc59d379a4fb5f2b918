@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cc41ebb7_021b148d",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-15T12:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e0e4b91_16fe1346",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efa14ec7_58ded50a",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 17
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "52980aaa_1aab803c",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-15T12:01:02Z",
+      "side": 1,
+      "message": "It is needed. It\u0027s used in RestoreData:\n\n  if (IsSkippedFunctionScope(scope)) {\n    // This scope is a function scope representing a function we want to\n    // skip. So just skip over its data.\n    DCHECK(!scope-\u003emust_use_preparsed_scope_data());\n    index \u003d backing_store_[index + 2]; \u003c\u003c here\n    return;\n  }\n\nAdded a comment.",
+      "parentUuid": "efa14ec7_58ded50a",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a60b9cd_af62ae9d",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 17
@@ -47,6 +83,24 @@
       "writtenOn": "2017-03-14T16:40:44Z",
       "side": 1,
       "message": "Why not just use a typed array that\u0027s byte-sized?",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8998d5f4_48e0bcfe",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-15T12:01:02Z",
+      "side": 1,
+      "message": "Yeah, I should just use a byte array and convert function_index_, not the other way around. But I didn\u0027t want to it in this CL, as I still need to modify function_index_ (it doesn\u0027t have the right kind of data yet). Updated the comment.",
+      "parentUuid": "6a60b9cd_af62ae9d",
       "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "ba7b331d_d4fbc57e",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-15T12:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfbaad3_b1ebadbb",
+      "range": {
+        "startLine": 158,
+        "startChar": 7,
+        "endLine": 158,
+        "endChar": 11
+      },
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8046ef72_18611da2",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 17
@@ -87,6 +165,24 @@
       "writtenOn": "2017-03-14T16:40:44Z",
       "side": 1,
       "message": "You probably want to reduce this to the needed number of bits exactly rather than writing a full byte/int...",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87b589e_6dc1e2b4",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-15T12:01:02Z",
+      "side": 1,
+      "message": "Planning to do that in a followup; added a comment here.",
+      "parentUuid": "8046ef72_18611da2",
       "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "63881bfa_fbf260c0",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-15T12:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b83156d_f8bf3aa3",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7f5412c_483b5724",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 17
@@ -124,6 +238,24 @@
       "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cde166b_14ffafd0",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-15T12:01:02Z",
+      "side": 1,
+      "message": "Ack - otoh I don\u0027t find this pattern particularly bad...",
+      "parentUuid": "a7f5412c_483b5724",
+      "revId": "bb392f7638f6fffb3431bfc59d379a4fb5f2b918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
