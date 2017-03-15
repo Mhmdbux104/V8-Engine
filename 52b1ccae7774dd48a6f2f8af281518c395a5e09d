@@ -16,6 +16,24 @@
       "revId": "52b1ccae7774dd48a6f2f8af281518c395a5e09d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de2668f_be0edcd1",
+        "filename": "test/mjsunit/wasm/interpreter.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-15T14:31:13Z",
+      "side": 1,
+      "message": "Partyly, yes. The new tests are more specific, as they e.g. test that the correct number of functions was executed in the interpreter.\nAt the same time they are less exhaustive. I only want to check that it\u0027s working in general.\nAt some point we might have a --wasm-interpret-all variant, then all the tests are covered by the interpreter anyway.",
+      "parentUuid": "ec378fb6_b1b0d84d",
+      "revId": "52b1ccae7774dd48a6f2f8af281518c395a5e09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
