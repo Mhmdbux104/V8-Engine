@@ -16,6 +16,24 @@
       "revId": "1347ac7d48d5392e06b5c2a866bc5886a208e93b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866d662f_4c89a4d3",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-15T15:09:57Z",
+      "side": 1,
+      "message": "Yes we were thinking of making a SmiEqual bytecode (see https://bugs.chromium.org/p/v8/issues/detail?id\u003d5310). The reason we\u0027ve not done it in this CL is that there is also a String comparison done without type feedback, so we either also need a similar StringEqual without feedback comparison bytecode (although this is probably not useful since we currently only need it for the static property check in VisitClassLiteralProperties) or change ClassLiteralProperties to add a feedback slot for that compare operation (again probably not useful since it will seldom be used).\n\nThis was a compromise to unblock Mythri\u0027sCompareOp optimization work before we sort out either of those options.",
+      "parentUuid": "f4daf4d4_55f424f8",
+      "revId": "1347ac7d48d5392e06b5c2a866bc5886a208e93b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
