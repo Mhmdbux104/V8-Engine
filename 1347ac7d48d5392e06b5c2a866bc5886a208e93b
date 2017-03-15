@@ -34,6 +34,24 @@
       "revId": "1347ac7d48d5392e06b5c2a866bc5886a208e93b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3586e8d0_aeb9b9a1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-03-15T17:44:57Z",
+      "side": 1,
+      "message": "I see. Can we leave a TODO, that we nuke the string equal and just use SmiEqual (and lower that to SpeculativeNumberEqual[kSignedSmall] in the bytecode graph builder)?",
+      "parentUuid": "866d662f_4c89a4d3",
+      "revId": "1347ac7d48d5392e06b5c2a866bc5886a208e93b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
