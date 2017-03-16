@@ -22,6 +22,30 @@
       "revId": "fedd930022ea0fd3d2d4e59beb5563a6c214d8bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6fb858_91b31e34",
+        "filename": "src/messages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-03-16T09:48:44Z",
+      "side": 1,
+      "message": "it mirrors what FormatMessage in line 1208 does, but it\u0027s not really required indeed.\n\nV8 objects in general support Is$TYPE() to check whether the object is of the given type.\n\nFurthermore, there are some globally unique objects such as undefined or null. To avoid having to actually look up the type of the object, we just pass in the Isolate pointer and get the globally unique object from there and compare it by pointer.\n\nLast but not least, we also have some special globally unique objects that aren\u0027t exposed to javascript, one of them being \"the hole\" which can be used as a placeholder to denote the absence of an actual value :)",
+      "parentUuid": "9a36fe6e_028e1c69",
+      "range": {
+        "startLine": 1022,
+        "startChar": 4,
+        "endLine": 1022,
+        "endChar": 10
+      },
+      "revId": "fedd930022ea0fd3d2d4e59beb5563a6c214d8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
