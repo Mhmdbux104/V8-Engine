@@ -463,8 +463,8 @@ TF_BUILTIN(ArraySome, ArrayBuiltinCodeStubAssembler) {
 }
 
 TF_BUILTIN(ArrayIsArray, CodeStubAssembler) {
-  Node* object = Parameter(1);
-  Node* context = Parameter(4);
+  Node* object = Parameter(Descriptor::kArg);
+  Node* context = Parameter(Descriptor::kContext);
 
   Label call_runtime(this), return_true(this), return_false(this);
 

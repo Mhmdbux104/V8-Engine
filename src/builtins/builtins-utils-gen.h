@@ -5,12 +5,39 @@
 #ifndef V8_BUILTINS_BUILTINS_UTILS_GEN_H_
 #define V8_BUILTINS_BUILTINS_UTILS_GEN_H_
 
+#include "src/builtins/builtins.h"
+#include "src/interface-descriptors.h"
+
 namespace v8 {
 namespace internal {
 
 namespace compiler {
 class CodeAssemblerState;
 }  // namespace compiler
+
+// Define interface descriptors for builtins with JS linkage.
+#define DEFINE_TFJ_INTERFACE_DESCRIPTOR(Name, Argc, ...) \
+  struct Builtin_##Name##_InterfaceDescriptor {          \
+    enum ParameterIndices {                              \
+      kReceiver,                                         \
+      ##__VA_ARGS__,                                     \
+      kNewTarget,                                        \
+      kActualArgumentsCount,                             \
+      kContext,                                          \
+      kParameterCount,                                   \
+    };                                                   \
+  };
+
+// Define interface descriptors for builtins with StubCall linkage.
+#define DEFINE_TFS_INTERFACE_DESCRIPTOR(Name, Kind, Extra,                \
+                                        InterfaceDescriptor, result_size) \
+  typedef InterfaceDescriptor##Descriptor Builtin_##Name##_InterfaceDescriptor;
+
+BUILTIN_LIST(IGNORE_BUILTIN, IGNORE_BUILTIN, DEFINE_TFJ_INTERFACE_DESCRIPTOR,
+             DEFINE_TFS_INTERFACE_DESCRIPTOR, IGNORE_BUILTIN, IGNORE_BUILTIN,
+             IGNORE_BUILTIN)
+
+#undef DEFINE_TFJ_INTERFACE_DESCRIPTOR
 
 // ----------------------------------------------------------------------------
 // Support macro for defining builtins with Turbofan.
@@ -27,6 +54,8 @@ class CodeAssemblerState;
 #define TF_BUILTIN(Name, AssemblerBase)                                 \
   class Name##Assembler : public AssemblerBase {                        \
    public:                                                              \
+    typedef Builtin_##Name##_InterfaceDescriptor Descriptor;            \
+                                                                        \
     explicit Name##Assembler(compiler::CodeAssemblerState* state)       \
         : AssemblerBase(state) {}                                       \
     void Generate##Name##Impl();                                        \
