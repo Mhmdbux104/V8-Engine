@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a36fe6e_028e1c69",
+        "filename": "src/messages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2017-03-16T09:44:27Z",
+      "side": 1,
+      "message": "Does this DCHECK make sense? It looks like clear_pending_exception (https://cs.chromium.org/chromium/src/v8/src/isolate-inl.h?type\u003dcs\u0026q\u003dclear_pending_exception+package:%5Echromium$\u0026l\u003d39) does similar stuff except of |pending_exception_-\u003eIsTheHole(this)| call. Though I haven\u0027t got yet what \"IsTheHole\" means :)",
+      "range": {
+        "startLine": 1022,
+        "startChar": 4,
+        "endLine": 1022,
+        "endChar": 10
+      },
+      "revId": "fedd930022ea0fd3d2d4e59beb5563a6c214d8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
