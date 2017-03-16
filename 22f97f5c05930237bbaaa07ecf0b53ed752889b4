@@ -22,6 +22,47 @@
       "revId": "22f97f5c05930237bbaaa07ecf0b53ed752889b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c49a0d80_74a43460",
+        "filename": "src/signature.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-16T10:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec28709d_fd5a37fc",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "22f97f5c05930237bbaaa07ecf0b53ed752889b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "002f3d8f_7fe122e0",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-16T10:38:36Z",
+      "side": 1,
+      "message": "This is much shorter now, with the sig-\u003eall() iterator.",
+      "revId": "22f97f5c05930237bbaaa07ecf0b53ed752889b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
