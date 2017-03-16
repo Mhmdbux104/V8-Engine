@@ -332,6 +332,80 @@
       "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cf40379_956010c7",
+        "filename": "test/mjsunit/harmony/async-generators-basic.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-16T16:33:16Z",
+      "side": 1,
+      "message": "Please add a test where the function body is empty.",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb4dc85_231488dc",
+        "filename": "test/mjsunit/harmony/async-generators-basic.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-16T16:33:16Z",
+      "side": 1,
+      "message": "In these tests, please also add a yield of a promise (eg \"yield Resolver(4)\").",
+      "range": {
+        "startLine": 317,
+        "startChar": 26,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95cf952e_e0c619c1",
+        "filename": "test/mjsunit/harmony/async-generators-basic.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-16T16:33:16Z",
+      "side": 1,
+      "message": "Can you remove the it.throw around the await? It doesn\u0027t serve a purpose iiuc.",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f096e36_487fa715",
+        "filename": "test/mjsunit/harmony/async-generators-basic.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-16T16:33:16Z",
+      "side": 1,
+      "message": "You defined AbortUnreachable somewhere.",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

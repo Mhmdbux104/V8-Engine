@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02c98955_8b62bae5",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-16T16:33:16Z",
+      "side": 1,
+      "message": "Please clarify this. I suppose you mean that this implementation does not follow the recursive presentation in the spec but uses a loop instead? At least you need to make the connection to the spec.",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a4ccce_57bdb95f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-16T16:33:16Z",
+      "side": 1,
+      "message": "Can we eliminate this flag on ReturnStatement and just look at the function kind directly? You\u0027re doing that anyway in the new code below. This comment is related to the one about Yield in the parsing CL.",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73cd92a1_7904be48",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-16T16:33:16Z",
+      "side": 1,
+      "message": "Please move the LoadLiteral and SuspendGenerator out of the conditional, maybe the Return too.",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea749a6_c320d06f",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3377,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-16T16:33:16Z",
+      "side": 1,
+      "message": "So here (not async_generator_await) means (ordinary_yield)? What about the other cases?  I still don\u0027t understand this aspect of your approach.",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c75cf31_9fb5bbf9",
+        "filename": "src/objects.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 7765,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-16T16:33:16Z",
+      "side": 1,
+      "message": "Can you name this await_input_or_debug_pos, to be consistent with GeneratorObject?",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
