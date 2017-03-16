@@ -311,6 +311,10 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationSpace space,
   isolate_->counters()->objs_since_last_young()->Increment();
 #endif
 
+  if (mark_compact_collector()->sweeper().AreSweeperTasksRunning()) {
+    mark_compact_collector()->EnsureSweepingCompleted();
+  }
+
   bool large_object = size_in_bytes > kMaxRegularHeapObjectSize;
   HeapObject* object = nullptr;
   AllocationResult allocation;
