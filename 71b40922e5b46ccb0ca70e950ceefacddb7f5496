@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01f96984_91182957",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-03-16T22:10:42Z",
+      "side": 1,
+      "message": "I\u0027d rather not change these, since these do come directly from the spec, and you can at least identify them there. If they are called something different, then if they are not descriptive enough, you won\u0027t even be able to map them to the spec.",
+      "parentUuid": "7d0c0630_d1e33eed",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe150808_65f1881d",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-16T21:11:24Z",
       "side": 1,
       "message": "How about initialIndex?",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3411c89f_dc038a9c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-03-16T22:10:42Z",
+      "side": 1,
+      "message": "Actually, I\u0027d prefer not do rename these. As you may notice, I literally pasted the spec text in as comments next to the code (see below). Renaming these variables would make the code _less_ readable in my opinion, since their current names do respect the spec as closely as possible... and if you don\u0027t have the spec in front of you when you\u0027re reading/modifying this code, you actually probably should ;-)",
+      "parentUuid": "fe150808_65f1881d",
       "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0f012b5b_19229411",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-03-16T22:10:42Z",
+      "side": 1,
+      "message": "As stated above, I\u0027d really rather not change these, since the variables then don\u0027t match the spec at all. In this case, a is either an array, accumulator, or boolean return value, depending on which array function is being implemented. The spec is consistent for all implementations in using \"a\", but I don\u0027t think it\u0027s very helpful and wouldn\u0027t make much sense to call this variable \"array_or_accumulator_or_boolean_return_value\".",
+      "parentUuid": "783ffb4c_8604e167",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e1b6ad_7808b0c9",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2017-03-16T21:11:24Z",
       "side": 1,
       "message": "I think the HashPropertyStub directly supports direct index lookups?",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5053c528_a3c62df2",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-03-16T22:10:42Z",
+      "side": 1,
+      "message": "Did you mean HasPropertyStub?\n\nI am a bit uncertain if your suggestion is correct. What happens in k is an object with a toString (which it can be if there is a getter installed on the array for the length property, or the receiver is not an array at all and length property simply contains an object)? If you elide the ToString here, you\u0027d probably at least miss an observable side-effect (calling toString) and also likely simply get the wrong answer.\n\nI\u0027ve been _very_ careful here to follow the spec exactly, and since this is the slow case, I\u0027d rather continue to do so. This is exactly the sort of super-subtle bug that is easy to introduce if the code doesn\u0027t follow the spec exactly.",
+      "parentUuid": "03e1b6ad_7808b0c9",
       "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
