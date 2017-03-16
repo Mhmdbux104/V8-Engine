@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1f02274_05ece1e3",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-03-16T17:00:42Z",
+      "side": 1,
+      "message": "Did these tests break for you with the trap handler enabled? I recently landed a change that should let this work: https://chromium-review.googlesource.com/c/455318/",
+      "range": {
+        "startLine": 1066,
+        "startChar": 45,
+        "endLine": 1066,
+        "endChar": 0
+      },
+      "revId": "72523c3b4147433665e8b876d9627d09631b85ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
