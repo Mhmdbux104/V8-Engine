@@ -139,6 +139,24 @@
       "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68728e83_283de93e",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-03-16T22:13:27Z",
+      "side": 1,
+      "message": "Let me revise that: I think you\u0027re right in this case, I don\u0027t think k can ever be assigned a non-integer value. However, my argumentation still holds. I\u0027d prefer to match the spec 1:1 in this slow case just it\u0027s \"readably\" correct.",
+      "parentUuid": "5053c528_a3c62df2",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
