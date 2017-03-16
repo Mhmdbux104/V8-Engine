@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2f6ce565_5d69dfcf",
+        "filename": "src/builtins/builtins-async-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-16T17:12:16Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "02c98955_8b62bae5",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93a4ccce_57bdb95f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 21
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-16T16:33:16Z",
       "side": 1,
       "message": "Can we eliminate this flag on ReturnStatement and just look at the function kind directly? You\u0027re doing that anyway in the new code below. This comment is related to the one about Yield in the parsing CL.",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86d3bd3a_88ccf582",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-16T17:12:16Z",
+      "side": 1,
+      "message": "both types of return are used, unfortunately. this is a side effect of desugaring the try/catch block in the parser. When returning promise after rethrowing, we do \u0027return (non-async) do { RejectPromise(exception); promise; }\u0027\n\nso, some flag is needed to know whether to do that or not. We can get rid of it with the approach from january, where the implicit try/catch is not in the AST",
+      "parentUuid": "93a4ccce_57bdb95f",
       "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "63af499d_e234f9b1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-16T17:12:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "73cd92a1_7904be48",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ea749a6_c320d06f",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 21
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "bd7ecd16_5cf9cdb5",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3377,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-16T17:12:16Z",
+      "side": 1,
+      "message": "async-generator await is currently the only case that needs to write to a different field ([await_input] rather than [input_or_debug_pos]). This is done to avoid clobbering function.sent, which is observable in Yield*.",
+      "parentUuid": "1ea749a6_c320d06f",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c75cf31_9fb5bbf9",
         "filename": "src/objects.h",
         "patchSetId": 21
@@ -81,6 +153,24 @@
       "writtenOn": "2017-03-16T16:33:16Z",
       "side": 1,
       "message": "Can you name this await_input_or_debug_pos, to be consistent with GeneratorObject?",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6540a55_42f1655f",
+        "filename": "src/objects.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 7765,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-16T17:12:16Z",
+      "side": 1,
+      "message": "it seems really wordy, but ok",
+      "parentUuid": "0c75cf31_9fb5bbf9",
       "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
