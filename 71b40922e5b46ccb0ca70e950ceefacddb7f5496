@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d0c0630_d1e33eed",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-03-16T21:11:24Z",
+      "side": 1,
+      "message": "Could you use longer variable names? Makes the code quite hard to read without the spec text next to it :)",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe150808_65f1881d",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-03-16T21:11:24Z",
+      "side": 1,
+      "message": "How about initialIndex?",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783ffb4c_8604e167",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-03-16T21:11:24Z",
+      "side": 1,
+      "message": "index, array?",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e1b6ad_7808b0c9",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-03-16T21:11:24Z",
+      "side": 1,
+      "message": "I think the HashPropertyStub directly supports direct index lookups?",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
