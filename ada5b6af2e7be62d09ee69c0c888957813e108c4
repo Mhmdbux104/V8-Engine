@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb613aea_14d5be4c",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-03-16T12:28:04Z",
+      "side": 1,
+      "message": "As discussed offline, please negate the condition.",
+      "range": {
+        "startLine": 314,
+        "startChar": 42,
+        "endLine": 314,
+        "endChar": 64
+      },
+      "revId": "ada5b6af2e7be62d09ee69c0c888957813e108c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df529c04_da32cbdf",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-03-16T12:28:04Z",
+      "side": 1,
+      "message": "I would move it to SlowAllocateRaw unless it is critical to check for every runtime allocation.",
+      "range": {
+        "startLine": 315,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 26
+      },
+      "revId": "ada5b6af2e7be62d09ee69c0c888957813e108c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
