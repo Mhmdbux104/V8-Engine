@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53b60a2a_8c8547a5",
+        "filename": "tools/profview/profile-utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-03-16T10:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc31e3d_f86b3ed4",
+      "range": {
+        "startLine": 75,
+        "startChar": 54,
+        "endLine": 75,
+        "endChar": 59
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e2eb7ce_0544a7b5",
         "filename": "tools/profview/profile-utils.js",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7e92e797_fd2bf130",
+        "filename": "tools/profview/profile-utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-03-16T10:43:51Z",
+      "side": 1,
+      "message": "Interestingly, no, since we want to finish the current block and start the next one on the same timestamp. I\u0027m assuming that the block end are exclusive -- they represent timestamps in the range [start, end) -- so that two blocks on successive ticks blocks touch.",
+      "parentUuid": "9e2eb7ce_0544a7b5",
+      "range": {
+        "startLine": 432,
+        "startChar": 8,
+        "endLine": 432,
+        "endChar": 42
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98ccd33e_dce6964d",
         "filename": "tools/profview/profview.js",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-16T06:11:58Z",
       "side": 1,
       "message": "Is the renderPending flag really useful?\n\nThe render methods should have a fast path for the nothing-changed case.",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 30
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6f4906_47ee4702",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-03-16T10:43:51Z",
+      "side": 1,
+      "message": "I was using it at one point to be able to perform onResize at the same time as other sets, for example to change width when the scroll bar might appear/disappear. I removed those calls to simplify this CL, but it\u0027s definitely not harmful to keep the flag. WDYT?",
+      "parentUuid": "98ccd33e_dce6964d",
       "range": {
         "startLine": 196,
         "startChar": 4,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "962c95de_57dd2f14",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-03-16T10:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ec9d0a7_0b764aa6",
+      "range": {
+        "startLine": 882,
+        "startChar": 22,
+        "endLine": 882,
+        "endChar": 33
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e484aa54_dc7d1f59",
         "filename": "tools/profview/profview.js",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e998f8a_bea34ad9",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-03-16T10:43:51Z",
+      "side": 1,
+      "message": "Done. I\u0027m too used to clang-format doing this all for me...",
+      "parentUuid": "e484aa54_dc7d1f59",
+      "range": {
+        "startLine": 920,
+        "startChar": 4,
+        "endLine": 920,
+        "endChar": 89
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
