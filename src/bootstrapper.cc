@@ -3704,6 +3704,16 @@ void Genesis::InitializeGlobal_enable_fast_array_builtins() {
   Handle<JSFunction>::cast(some_function)
       ->shared()
       ->set_code(isolate->builtins()->builtin(Builtins::kArraySome));
+
+  LookupIterator it6(array_prototype,
+                     factory->NewStringFromAsciiChecked("reduce"),
+                     LookupIterator::OWN_SKIP_INTERCEPTOR);
+  Handle<Object> reduce_function = Object::GetProperty(&it6).ToHandleChecked();
+  Handle<JSFunction>::cast(reduce_function)
+      ->set_code(isolate->builtins()->builtin(Builtins::kArrayReduce));
+  Handle<JSFunction>::cast(reduce_function)
+      ->shared()
+      ->set_code(isolate->builtins()->builtin(Builtins::kArrayReduce));
 }
 
 void Genesis::InitializeGlobal_harmony_sharedarraybuffer() {

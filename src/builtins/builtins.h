@@ -280,9 +280,11 @@ class Isolate;
   TFJ(ArrayForEachLoopContinuation, 6)                                         \
   TFJ(ArrayEveryLoopContinuation, 6)                                           \
   TFJ(ArraySomeLoopContinuation, 6)                                            \
+  TFJ(ArrayReduceLoopContinuation, 6)                                          \
   TFJ(ArrayForEach, 2)                                                         \
   TFJ(ArrayEvery, 2)                                                           \
   TFJ(ArraySome, 2)                                                            \
+  TFJ(ArrayReduce, 2)                                                          \
   /* ES6 #sec-array.prototype.entries */                                       \
   TFJ(ArrayPrototypeEntries, 0)                                                \
   /* ES6 #sec-array.prototype.keys */                                          \
