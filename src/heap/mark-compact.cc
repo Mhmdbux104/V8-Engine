@@ -532,10 +532,6 @@ void MarkCompactCollector::EnsureSweepingCompleted() {
 
 bool MarkCompactCollector::Sweeper::AreSweeperTasksRunning() {
   DCHECK(FLAG_concurrent_sweeping);
-  while (pending_sweeper_tasks_semaphore_.WaitFor(
-      base::TimeDelta::FromSeconds(0))) {
-    num_sweeping_tasks_.Increment(-1);
-  }
   return num_sweeping_tasks_.Value() != 0;
 }
 
