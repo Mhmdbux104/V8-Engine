@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dc31e3d_f86b3ed4",
+        "filename": "tools/profview/profile-utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-03-16T06:11:58Z",
+      "side": 1,
+      "message": "Spaces around \u003d.",
+      "range": {
+        "startLine": 75,
+        "startChar": 54,
+        "endLine": 75,
+        "endChar": 59
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e2eb7ce_0544a7b5",
+        "filename": "tools/profview/profile-utils.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-03-16T06:11:58Z",
+      "side": 1,
+      "message": "Should not this be moved just before the return statement in the if below?",
+      "range": {
+        "startLine": 432,
+        "startChar": 8,
+        "endLine": 432,
+        "endChar": 42
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ccd33e_dce6964d",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-03-16T06:11:58Z",
+      "side": 1,
+      "message": "Is the renderPending flag really useful?\n\nThe render methods should have a fast path for the nothing-changed case.",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 30
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec9d0a7_0b764aa6",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-03-16T06:11:58Z",
+      "side": 1,
+      "message": "You should do the rounding in insertion to bucketData, then you would need to do it just once.",
+      "range": {
+        "startLine": 882,
+        "startChar": 22,
+        "endLine": 882,
+        "endChar": 33
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e484aa54_dc7d1f59",
+        "filename": "tools/profview/profview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-03-16T06:11:58Z",
+      "side": 1,
+      "message": "Split line.",
+      "range": {
+        "startLine": 920,
+        "startChar": 4,
+        "endLine": 920,
+        "endChar": 89
+      },
+      "revId": "36f4396608491504fc35d2adf2a556f5b28a4add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
