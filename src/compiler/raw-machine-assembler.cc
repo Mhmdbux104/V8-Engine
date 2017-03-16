@@ -176,6 +176,12 @@ void RawMachineAssembler::Comment(const char* msg) {
   AddNode(machine()->Comment(msg));
 }
 
+void RawMachineAssembler::SetInitialDebugInformation(const char* msg,
+                                                     const char* file,
+                                                     int line) {
+  CurrentBlock()->set_debug_info(msg, file, line);
+}
+
 Node* RawMachineAssembler::CallN(CallDescriptor* desc, int input_count,
                                  Node* const* inputs) {
   DCHECK(!desc->NeedsFrameState());
@@ -279,12 +285,12 @@ Node* RawMachineAssembler::CallCFunction8(
   return AddNode(common()->Call(descriptor), arraysize(args), args);
 }
 
-
-void RawMachineAssembler::Bind(RawMachineLabel* label) {
+void RawMachineAssembler::Bind(RawMachineLabel* label, const char* name,
+                               const char* file, int line) {
   DCHECK(current_block_ == nullptr);
   DCHECK(!label->bound_);
   label->bound_ = true;
-  current_block_ = EnsureBlock(label);
+  current_block_ = EnsureBlock(label, name, file, line);
   current_block_->set_deferred(label->deferred_);
 }
 
@@ -294,16 +300,27 @@ BasicBlock* RawMachineAssembler::Use(RawMachineLabel* label) {
   return EnsureBlock(label);
 }
 
-
-BasicBlock* RawMachineAssembler::EnsureBlock(RawMachineLabel* label) {
-  if (label->block_ == nullptr) label->block_ = schedule()->NewBasicBlock();
+BasicBlock* RawMachineAssembler::EnsureBlock(RawMachineLabel* label,
+                                             const char* name, const char* file,
+                                             int line) {
+  if (label->block_ == nullptr) {
+    label->block_ = schedule()->NewBasicBlock();
+#if DEBUG
+    label->block_->set_debug_info(name, file, line);
+#endif
+  } else if (name != nullptr) {
+    label->block_->set_debug_info(name, file, line);
+  }
   return label->block_;
 }
-
 
 BasicBlock* RawMachineAssembler::CurrentBlock() {
   DCHECK(current_block_);
   return current_block_;
+}
+
+void RawMachineAssembler::PrintCurrentBlock(std::ostream& os) {
+  os << CurrentBlock();
 }
 
 Node* RawMachineAssembler::Phi(MachineRepresentation rep, int input_count,

@@ -770,11 +770,13 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   void PopAndReturn(Node* pop, Node* value);
   void PopAndReturn(Node* pop, Node* v1, Node* v2);
   void PopAndReturn(Node* pop, Node* v1, Node* v2, Node* v3);
-  void Bind(RawMachineLabel* label);
+  void Bind(RawMachineLabel* label, const char* name = nullptr,
+            const char* file = nullptr, int line = 0);
   void Deoptimize(Node* state);
   void DebugBreak();
   void Unreachable();
   void Comment(const char* msg);
+  void SetInitialDebugInformation(const char* msg, const char* file, int line);
 
   // Add success / exception successor blocks and ends the current block ending
   // in a potentially throwing call node.
@@ -811,10 +813,14 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(op, sizeof...(args) + 1, buffer);
   }
 
+  void PrintCurrentBlock(std::ostream& os);
+  void UpdateSourcePosition(const char* file, int line);
+
  private:
   Node* MakeNode(const Operator* op, int input_count, Node* const* inputs);
   BasicBlock* Use(RawMachineLabel* label);
-  BasicBlock* EnsureBlock(RawMachineLabel* label);
+  BasicBlock* EnsureBlock(RawMachineLabel* label, const char* name = nullptr,
+                          const char* file = nullptr, int line = 0);
   BasicBlock* CurrentBlock();
 
   Schedule* schedule() { return schedule_; }
@@ -839,6 +845,8 @@ class V8_EXPORT_PRIVATE RawMachineLabel final {
   explicit RawMachineLabel(Type type = kNonDeferred)
       : deferred_(type == kDeferred) {}
   ~RawMachineLabel();
+
+  BasicBlock* block() const { return block_; }
 
  private:
   BasicBlock* block_ = nullptr;
