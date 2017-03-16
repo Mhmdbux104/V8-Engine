@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f757d7d7_96e12167",
+        "filename": "test/mjsunit/duplicate-parameters.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-16T17:02:02Z",
+      "side": 1,
+      "message": "nitpick: whitespace around \":\" ?",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "80577f49fc01a2fff6256d3e1116f521264b471e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6608fd7_8221f4e9",
+        "filename": "test/mjsunit/duplicate-parameters.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-16T17:02:02Z",
+      "side": 1,
+      "message": "[here \u0026 below:] assertUnreachable()  instead assertTrue(false) ?",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "80577f49fc01a2fff6256d3e1116f521264b471e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a2f635_41ce3e06",
+        "filename": "test/mjsunit/duplicate-parameters.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-16T17:02:02Z",
+      "side": 1,
+      "message": "I tried to come up with ways to simplify this test, and largely failed. One - maybe, maybe - suggestion:\n\nsimple really appears to be a function of duplicate_params_strings. You could test whether the strings contain anything other than a var names and commas, and drop one param from the function. Like so:\n\n  let simple \u003d /^[a-z, ]*$/.test(duplicate_params_string);\n\nNot sure that\u0027s really an improvement though, so... your call. :)",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "80577f49fc01a2fff6256d3e1116f521264b471e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
