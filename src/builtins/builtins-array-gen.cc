@@ -14,13 +14,19 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
   explicit ArrayBuiltinCodeStubAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
-  typedef std::function<Node*(Node* o, Node* len)> BuiltinResultGenerator;
-  typedef std::function<void(Node* a, Node* pK, Node* value)>
+  typedef std::function<std::pair<Node*, Node*>(Node* this_arg, Node* o,
+                                                Node* len)>
+      BuiltinResultGenerator;
+
+  typedef std::function<Node*(Node* context, Node* callbackfn, Node* this_arg,
+                              Node* k_value, Node* k, Node* o, Node* a)>
       CallResultProcessor;
+
+  typedef std::function<void(Node* context, Node* a)> PostLoopAction;
 
   void GenerateIteratingArrayBuiltinBody(
       const char* name, const BuiltinResultGenerator& generator,
-      const CallResultProcessor& processor,
+      const CallResultProcessor& processor, const PostLoopAction& action,
       const Callable& slow_case_continuation) {
     Node* receiver = Parameter(IteratingArrayBuiltinDescriptor::kReceiver);
     Node* callbackfn = Parameter(IteratingArrayBuiltinDescriptor::kCallback);
@@ -29,7 +35,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     Node* new_target = Parameter(IteratingArrayBuiltinDescriptor::kNewTarget);
 
     Variable k(this, MachineRepresentation::kTagged, SmiConstant(0));
-    Label non_array(this), slow(this, &k), array_changes(this, &k);
+    Variable a(this, MachineRepresentation::kTagged, UndefinedConstant());
+    Label non_array(this), slow(this, {&k, &a}), array_changes(this, {&k, &a});
 
     // TODO(danno): Seriously? Do we really need to throw the exact error
     // message on null and undefined so that the webkit tests pass?
@@ -53,8 +60,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     merged_length.Bind(LoadJSArrayLength(o));
     Goto(&has_length);
     Bind(&not_js_array);
-    Node* len_property =
-        GetProperty(context, o, isolate()->factory()->length_string());
+    Node* len_property = GetProperty(
+        context, o, HeapConstant(isolate()->factory()->length_string()));
     merged_length.Bind(
         CallStub(CodeFactory::ToLength(isolate()), context, len_property));
     Goto(&has_length);
@@ -85,16 +92,19 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
 
     Bind(&done);
 
-    Node* a = generator(o, len);
+    Node* initial_a;
+    Node* initial_k;
+    std::tie(initial_a, initial_k) = generator(this_arg, o, len);
 
     // 6. If thisArg was supplied, let T be thisArg; else let T be undefined.
     // [Already done by the arguments adapter]
 
-    HandleFastElements(context, this_arg, o, len, callbackfn, processor, a, k,
-                       &slow);
-
     // 7. Let k be 0.
-    // Already done above in initialization of the Variable k
+    k.Bind(initial_k);
+    a.Bind(initial_a);
+
+    HandleFastElements(context, this_arg, o, len, callbackfn, processor, action,
+                       a, k, &slow);
 
     Bind(&slow);
 
@@ -103,16 +113,16 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     TailCallStub(
         slow_case_continuation, context, target, new_target,
         Int32Constant(IteratingArrayBuiltinLoopContinuationDescriptor::kArity),
-        receiver, callbackfn, this_arg, a, o, k.value(), len);
+        receiver, callbackfn, this_arg, a.value(), o, k.value(), len);
   }
 
   void GenerateIteratingArrayBuiltinLoopContinuation(
-      const CallResultProcessor& processor) {
+      const CallResultProcessor& processor, const PostLoopAction& action) {
     Node* callbackfn =
         Parameter(IteratingArrayBuiltinLoopContinuationDescriptor::kCallback);
     Node* this_arg =
         Parameter(IteratingArrayBuiltinLoopContinuationDescriptor::kThisArg);
-    Node* a =
+    Node* initial_a =
         Parameter(IteratingArrayBuiltinLoopContinuationDescriptor::kArray);
     Node* o =
         Parameter(IteratingArrayBuiltinLoopContinuationDescriptor::kObject);
@@ -125,7 +135,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
 
     // 8. Repeat, while k < len
     Variable k(this, MachineRepresentation::kTagged, initial_k);
-    Label loop(this, &k);
+    Variable a(this, MachineRepresentation::kTagged, initial_a);
+    Label loop(this, {&k, &a});
     Label after_loop(this);
     Goto(&loop);
     Bind(&loop);
@@ -138,7 +149,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
 
       // b. Let kPresent be HasProperty(O, Pk).
       // c. ReturnIfAbrupt(kPresent).
-      Node* k_present = HasProperty(o, p_k, context);
+      Node* k_present =
+          CallStub(CodeFactory::HasProperty(isolate()), context, p_k, o);
 
       // d. If kPresent is true, then
       GotoIf(WordNotEqual(k_present, TrueConstant()), &done_element);
@@ -149,10 +161,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
 
       // iii. Let funcResult be Call(callbackfn, T, «kValue, k, O»).
       // iv. ReturnIfAbrupt(funcResult).
-      Node* result = CallJS(CodeFactory::Call(isolate()), context, callbackfn,
-                            this_arg, k_value, k.value(), o);
-
-      processor(a, p_k, result);
+      a.Bind(processor(context, callbackfn, this_arg, k_value, k.value(), o,
+                       a.value()));
       Goto(&done_element);
       Bind(&done_element);
 
@@ -161,25 +171,67 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
       Goto(&loop);
     }
     Bind(&after_loop);
-    Return(a);
+
+    action(context, a.value());
+
+    Return(a.value());
   }
 
-  void ForEachProcessor(Node* a, Node* p_k, Node* value) {}
+  Node* ForEachProcessor(Node* context, Node* callbackfn, Node* this_arg,
+                         Node* k_value, Node* k, Node* o, Node* a) {
+    CallJS(CodeFactory::Call(isolate()), context, callbackfn, this_arg, k_value,
+           k, o);
+    return a;
+  }
 
-  void SomeProcessor(Node* a, Node* p_k, Node* value) {
+  Node* SomeProcessor(Node* context, Node* callbackfn, Node* this_arg,
+                      Node* k_value, Node* k, Node* o, Node* a) {
+    Node* value = CallJS(CodeFactory::Call(isolate()), context, callbackfn,
+                         this_arg, k_value, k, o);
     Label false_continue(this), return_true(this);
     BranchIfToBooleanIsTrue(value, &return_true, &false_continue);
     Bind(&return_true);
     Return(TrueConstant());
     Bind(&false_continue);
+    return a;
   }
 
-  void EveryProcessor(Node* a, Node* p_k, Node* value) {
+  Node* EveryProcessor(Node* context, Node* callbackfn, Node* this_arg,
+                       Node* k_value, Node* k, Node* o, Node* a) {
+    Node* value = CallJS(CodeFactory::Call(isolate()), context, callbackfn,
+                         this_arg, k_value, k, o);
     Label true_continue(this), return_false(this);
     BranchIfToBooleanIsTrue(value, &true_continue, &return_false);
     Bind(&return_false);
     Return(FalseConstant());
     Bind(&true_continue);
+    return a;
+  }
+
+  Node* ReduceProcessor(Node* context, Node* callbackfn, Node* this_arg,
+                        Node* k_value, Node* k, Node* o, Node* a) {
+    Variable result(this, MachineRepresentation::kTagged);
+    Label done(this, {&result}), initial(this);
+    GotoIf(WordEqual(a, TheHoleConstant()), &initial);
+    result.Bind(CallJS(CodeFactory::Call(isolate()), context, callbackfn,
+                       UndefinedConstant(), a, k_value, k, o));
+    Goto(&done);
+
+    Bind(&initial);
+    result.Bind(k_value);
+    Goto(&done);
+
+    Bind(&done);
+    return result.value();
+  }
+
+  void ReducePostLoopAction(Node* context, Node* a) {
+    Label ok(this);
+    GotoIf(WordNotEqual(a, TheHoleConstant()), &ok);
+    CallRuntime(Runtime::kThrowTypeError, context,
+                SmiConstant(MessageTemplate::kReduceNoInitial));
+    Unreachable();
+    Bind(&ok);
   }
 
  private:
@@ -187,16 +239,16 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
                                     Node* this_arg, Node* o, Node* len,
                                     Node* callbackfn,
                                     const CallResultProcessor& processor,
-                                    Node* a, Label* array_changed,
+                                    Variable& a, Label* array_changed,
                                     ParameterMode mode) {
     Comment("begin VisitAllFastElementsOneKind");
     Variable original_map(this, MachineRepresentation::kTagged);
     original_map.Bind(LoadMap(o));
-    VariableList list({&original_map}, zone());
+    VariableList list({&original_map, &a}, zone());
     Node* last_index = nullptr;
     BuildFastLoop(
         list, IntPtrOrSmiConstant(0, mode), TaggedToParameter(len, mode),
-        [=, &original_map, &last_index](Node* index) {
+        [=, &a, &original_map, &last_index](Node* index) {
           last_index = index;
           Label one_element_done(this), hole_element(this);
 
@@ -231,9 +283,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
                 LoadDoubleWithHoleCheck(elements, offset, &hole_element);
             value = AllocateHeapNumberWithValue(double_value);
           }
-          Node* result = CallJS(CodeFactory::Call(isolate()), context,
-                                callbackfn, this_arg, value, tagged_index, o);
-          processor(a, tagged_index, result);
+          a.Bind(processor(context, callbackfn, this_arg, value, tagged_index,
+                           o, a.value()));
           Goto(&one_element_done);
 
           Bind(&hole_element);
@@ -250,8 +301,10 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
   }
 
   void HandleFastElements(Node* context, Node* this_arg, Node* o, Node* len,
-                          Node* callbackfn, CallResultProcessor processor,
-                          Node* a, Variable& k, Label* slow) {
+                          Node* callbackfn,
+                          const CallResultProcessor& processor,
+                          const PostLoopAction& action, Variable& a,
+                          Variable& k, Label* slow) {
     Label switch_on_elements_kind(this), fast_elements(this),
         maybe_double_elements(this), fast_double_elements(this);
 
@@ -279,8 +332,10 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
           context, FAST_ELEMENTS, this_arg, o, len, callbackfn, processor, a,
           &array_changed, mode);
 
+      action(context, a.value());
+
       // No exception, return success
-      Return(a);
+      Return(a.value());
 
       Bind(&array_changed);
       k.Bind(ParameterToTagged(last_index, mode));
@@ -298,8 +353,10 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
           context, FAST_DOUBLE_ELEMENTS, this_arg, o, len, callbackfn,
           processor, a, &array_changed, mode);
 
+      action(context, a.value());
+
       // No exception, return success
-      Return(a);
+      Return(a.value());
 
       Bind(&array_changed);
       k.Bind(ParameterToTagged(last_index, mode));
@@ -464,49 +521,124 @@ TF_BUILTIN(FastArrayPush, CodeStubAssembler) {
 
 TF_BUILTIN(ArrayForEachLoopContinuation, ArrayBuiltinCodeStubAssembler) {
   GenerateIteratingArrayBuiltinLoopContinuation(
-      [this](Node* a, Node* p_k, Node* value) {
-        ForEachProcessor(a, p_k, value);
-      });
+      [this](Node* context, Node* callbackfn, Node* this_arg, Node* k_value,
+             Node* k, Node* o, Node* a) {
+        return ForEachProcessor(context, callbackfn, this_arg, k_value, k, o,
+                                a);
+      },
+      [](Node*, Node*) {});
 }
 
 TF_BUILTIN(ArrayForEach, ArrayBuiltinCodeStubAssembler) {
   GenerateIteratingArrayBuiltinBody(
       "Array.prototype.forEach",
-      [=](Node*, Node*) { return UndefinedConstant(); },
-      [this](Node* a, Node* p_k, Node* value) {
-        ForEachProcessor(a, p_k, value);
+      [=](Node*, Node*, Node*) {
+        return std::make_pair(UndefinedConstant(), SmiConstant(0));
       },
+      [this](Node* context, Node* callbackfn, Node* this_arg, Node* k_value,
+             Node* k, Node* o, Node* a) {
+        return ForEachProcessor(context, callbackfn, this_arg, k_value, k, o,
+                                a);
+      },
+      [](Node*, Node*) {},
       CodeFactory::ArrayForEachLoopContinuation(isolate()));
 }
 
 TF_BUILTIN(ArraySomeLoopContinuation, ArrayBuiltinCodeStubAssembler) {
   GenerateIteratingArrayBuiltinLoopContinuation(
-      [this](Node* a, Node* p_k, Node* value) {
-        SomeProcessor(a, p_k, value);
-      });
+      [this](Node* context, Node* callbackfn, Node* this_arg, Node* k_value,
+             Node* k, Node* o, Node* a) {
+        return SomeProcessor(context, callbackfn, this_arg, k_value, k, o, a);
+      },
+      [](Node*, Node*) {});
 }
 
 TF_BUILTIN(ArraySome, ArrayBuiltinCodeStubAssembler) {
   GenerateIteratingArrayBuiltinBody(
-      "Array.prototype.some", [=](Node*, Node*) { return FalseConstant(); },
-      [this](Node* a, Node* p_k, Node* value) { SomeProcessor(a, p_k, value); },
-      CodeFactory::ArraySomeLoopContinuation(isolate()));
+      "Array.prototype.some",
+      [=](Node*, Node*, Node*) {
+        return std::make_pair(FalseConstant(), SmiConstant(0));
+      },
+      [this](Node* context, Node* callbackfn, Node* this_arg, Node* k_value,
+             Node* k, Node* o, Node* a) {
+        return SomeProcessor(context, callbackfn, this_arg, k_value, k, o, a);
+      },
+      [](Node*, Node*) {}, CodeFactory::ArraySomeLoopContinuation(isolate()));
 }
 
 TF_BUILTIN(ArrayEveryLoopContinuation, ArrayBuiltinCodeStubAssembler) {
   GenerateIteratingArrayBuiltinLoopContinuation(
-      [this](Node* a, Node* p_k, Node* value) {
-        EveryProcessor(a, p_k, value);
-      });
+      [this](Node* context, Node* callbackfn, Node* this_arg, Node* k_value,
+             Node* k, Node* o, Node* a) {
+        return EveryProcessor(context, callbackfn, this_arg, k_value, k, o, a);
+      },
+      [](Node*, Node*) {});
 }
 
 TF_BUILTIN(ArrayEvery, ArrayBuiltinCodeStubAssembler) {
   GenerateIteratingArrayBuiltinBody(
-      "Array.prototype.every", [=](Node*, Node*) { return TrueConstant(); },
-      [this](Node* a, Node* p_k, Node* value) {
-        EveryProcessor(a, p_k, value);
+      "Array.prototype.every",
+      [=](Node*, Node*, Node*) {
+        return std::make_pair(TrueConstant(), SmiConstant(0));
       },
-      CodeFactory::ArrayEveryLoopContinuation(isolate()));
+      [this](Node* context, Node* callbackfn, Node* this_arg, Node* k_value,
+             Node* k, Node* o, Node* a) {
+        return EveryProcessor(context, callbackfn, this_arg, k_value, k, o, a);
+      },
+      [](Node*, Node*) {}, CodeFactory::ArrayEveryLoopContinuation(isolate()));
+}
+
+TF_BUILTIN(ArrayReduceLoopContinuation, ArrayBuiltinCodeStubAssembler) {
+  GenerateIteratingArrayBuiltinLoopContinuation(
+      [this](Node* context, Node* callbackfn, Node* this_arg, Node* k_value,
+             Node* k, Node* o, Node* a) {
+        return ReduceProcessor(context, callbackfn, this_arg, k_value, k, o, a);
+      },
+      [this](Node* context, Node* a) { ReducePostLoopAction(context, a); });
+}
+
+TF_BUILTIN(ArrayReduce, ArrayBuiltinCodeStubAssembler) {
+  GenerateIteratingArrayBuiltinBody(
+      "Array.prototype.reduce",
+      [=](Node* initialValue, Node*, Node* len) {
+        Variable a(this, MachineRepresentation::kTagged, UndefinedConstant());
+        Label no_initial_value(this), done(this, {&a});
+
+        // 8. If initialValue is present, then
+        Node* parent_frame_ptr = LoadParentFramePointer();
+        Node* marker_or_function = LoadBufferObject(
+            parent_frame_ptr, CommonFrameConstants::kContextOrFrameTypeOffset);
+        GotoIf(MarkerIsFrameType(marker_or_function,
+                                 StackFrame::ARGUMENTS_ADAPTOR),
+               &no_initial_value);
+
+        // Has arguments adapter, check count.
+        Node* adapted_parameter_count = LoadBufferObject(
+            parent_frame_ptr, ArgumentsAdaptorFrameConstants::kLengthOffset);
+        GotoIf(
+            SmiLessThan(adapted_parameter_count,
+                        SmiConstant(IteratingArrayBuiltinDescriptor::kThisArg)),
+            &no_initial_value);
+
+        // a. Set accumulator to initialValue.
+        a.Bind(initialValue);
+        Goto(&done);
+
+        // 9. Else initialValue is not present,
+        Bind(&no_initial_value);
+
+        // a. Let kPresent be false.
+        a.Bind(TheHoleConstant());
+        Goto(&done);
+        Bind(&done);
+        return std::make_pair(a.value(), SmiConstant(0));
+      },
+      [this](Node* context, Node* callbackfn, Node* this_arg, Node* k_value,
+             Node* k, Node* o, Node* a) {
+        return ReduceProcessor(context, callbackfn, this_arg, k_value, k, o, a);
+      },
+      [this](Node* context, Node* a) { ReducePostLoopAction(context, a); },
+      CodeFactory::ArrayReduceLoopContinuation(isolate()));
 }
 
 TF_BUILTIN(ArrayIsArray, CodeStubAssembler) {
