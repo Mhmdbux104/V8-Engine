@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1538955a_120212b6",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-17T12:13:37Z",
+      "side": 1,
+      "message": "Just to offer a random flag name: --trace-opt-map would be my first thought.",
+      "parentUuid": "86290c3c_9bca9c5d",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 689,
+        "endChar": 20
+      },
+      "revId": "004a4aa7cd065853e420b38b7e68943975032da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a88b0d67_85d6098e",
         "filename": "src/compiler.cc",
         "patchSetId": 2
