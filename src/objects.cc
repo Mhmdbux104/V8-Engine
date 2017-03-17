@@ -12015,6 +12015,13 @@ void SharedFunctionInfo::AddToOptimizedCodeMap(
     if (entry >= kEntriesStart) {
       // Just set the code of the entry.
       Handle<WeakCell> code_cell = isolate->factory()->NewWeakCell(code);
+      if (FLAG_trace_opt) {
+        PrintF("[setting %d in optimized code map for", entry);
+        shared->ShortPrint();
+        PrintF(" to ");
+        code->ShortPrint();
+        PrintF("]\n");
+      }
       old_code_map->set(entry + kCachedCodeOffset, *code_cell);
       return;
     }
@@ -12068,6 +12075,11 @@ void SharedFunctionInfo::AddToOptimizedCodeMap(
 
 
 void SharedFunctionInfo::ClearOptimizedCodeMap() {
+  if (FLAG_trace_opt) {
+    PrintF("[clearing optimized code map for");
+    ShortPrint();
+    PrintF("]\n");
+  }
   FixedArray* empty_fixed_array = GetHeap()->empty_fixed_array();
   set_optimized_code_map(empty_fixed_array, SKIP_WRITE_BARRIER);
 }
@@ -12090,7 +12102,7 @@ void SharedFunctionInfo::EvictFromOptimizedCodeMap(Code* optimized_code,
               optimized_code;
       if (found) {
         if (FLAG_trace_opt) {
-          PrintF("[evicting entry from optimizing code map (%s) for ", reason);
+          PrintF("[evicting entry from optimized code map (%s) for ", reason);
           ShortPrint();
           PrintF("]\n");
         }
@@ -13705,6 +13717,11 @@ int SharedFunctionInfo::SearchOptimizedCodeMapEntry(Context* native_context) {
 
 void SharedFunctionInfo::ClearCodeFromOptimizedCodeMap() {
   if (!OptimizedCodeMapIsCleared()) {
+    if (FLAG_trace_opt) {
+      PrintF("[clearing code from optimized code map for");
+      ShortPrint();
+      PrintF("]\n");
+    }
     FixedArray* optimized_code_map = this->optimized_code_map();
     int length = optimized_code_map->length();
     WeakCell* empty_weak_cell = GetHeap()->empty_weak_cell();
@@ -13728,6 +13745,13 @@ Code* SharedFunctionInfo::SearchOptimizedCodeMap(Context* native_context,
     FixedArray* code_map = optimized_code_map();
     DCHECK_LE(entry + kEntryLength, code_map->length());
     WeakCell* cell = WeakCell::cast(code_map->get(entry + kCachedCodeOffset));
+    if (FLAG_trace_opt) {
+      if (cell->cleared()) {
+        PrintF("[found matching entry %d in optimized code map of ", entry);
+        ShortPrint();
+        PrintF(" but cell is cleared]\n");
+      }
+    }
     result = cell->cleared() ? nullptr : Code::cast(cell->value());
   }
   return result;

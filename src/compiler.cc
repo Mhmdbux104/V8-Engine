@@ -685,6 +685,13 @@ MUST_USE_RESULT MaybeHandle<Code> GetCodeFromOptimizedCodeMap(
       &RuntimeCallStats::CompileGetFromOptimizedCodeMap);
   Handle<SharedFunctionInfo> shared(function->shared());
   DisallowHeapAllocation no_gc;
+
+  if (FLAG_trace_opt) {
+    PrintF("[searching optimized code map of ");
+    function->ShortPrint();
+    PrintF("]\n");
+  }
+
   Code* code = shared->SearchOptimizedCodeMap(
       function->context()->native_context(), osr_ast_id);
   if (code != nullptr) {
@@ -702,7 +709,16 @@ void InsertCodeIntoOptimizedCodeMap(CompilationInfo* info) {
 
   // Function context specialization folds-in the function context,
   // so no sharing can occur.
-  if (info->is_function_context_specializing()) return;
+  if (info->is_function_context_specializing()) {
+    if (FLAG_trace_opt) {
+      PrintF("[not inserting ");
+      code->ShortPrint();
+      PrintF(" into optimized code map of ");
+      info->closure()->shared()->ShortPrint();
+      PrintF(" because it is function context specialized]\n");
+    }
+    return;
+  }
   // Frame specialization implies function context specialization.
   DCHECK(!info->is_frame_specializing());
 
@@ -714,6 +730,13 @@ void InsertCodeIntoOptimizedCodeMap(CompilationInfo* info) {
   Handle<JSFunction> function = info->closure();
   Handle<SharedFunctionInfo> shared(function->shared());
   Handle<Context> native_context(function->context()->native_context());
+  if (FLAG_trace_opt) {
+    PrintF("[inserting ");
+    code->ShortPrint();
+    PrintF(" into optimized code map of ");
+    shared->ShortPrint();
+    PrintF("]\n");
+  }
   SharedFunctionInfo::AddToOptimizedCodeMap(shared, native_context, code,
                                             info->osr_ast_id());
 }
