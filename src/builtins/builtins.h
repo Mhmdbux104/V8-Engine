@@ -41,7 +41,7 @@ class Isolate;
 // API: Builtin in C++ for API callbacks. Entered via EXIT frame.
 //      Args: name
 // TFJ: Builtin in Turbofan, with JS linkage (callable as Javascript function).
-//      Args: name, arguments count
+//      Args: name, arguments count, explicit argument names...
 // TFS: Builtin in Turbofan, with CodeStub linkage.
 //      Args: name, code kind, extra IC state, interface descriptor, return_size
 // ASM: Builtin in platform-dependent assembly.
@@ -265,8 +265,8 @@ class Isolate;
   ASM(ArrayCode)                                                               \
   ASM(InternalArrayCode)                                                       \
   CPP(ArrayConcat)                                                             \
-  /* ES6 section 22.1.2.2 Array.isArray */                                     \
-  TFJ(ArrayIsArray, 1)                                                         \
+  /* ES6 #sec-array.isarray */                                                 \
+  TFJ(ArrayIsArray, 1, kArg)                                                   \
   /* ES7 #sec-array.prototype.includes */                                      \
   TFJ(ArrayIncludes, 2)                                                        \
   TFJ(ArrayIndexOf, 2)                                                         \
