@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0643cb07_1e00dbd1",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-17T14:31:33Z",
+      "side": 1,
+      "message": "Could you move this logic to BytecodeFlags and have encode / decode logic for use here and in the bytecode-graph-builder.",
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60f5f0f_d24fdb12",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2396,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-17T14:31:33Z",
+      "side": 1,
+      "message": "Could you add a test or two in test-bytecode-generator for async generators please",
+      "range": {
+        "startLine": 2396,
+        "startChar": 2,
+        "endLine": 2396,
+        "endChar": 45
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e397295_db82544a",
+        "filename": "src/interpreter/interpreter-intrinsics.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-17T14:31:33Z",
+      "side": 1,
+      "message": "Can you just use IntrinsicAsStubCall here?",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 40
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a122fc42_1d14d5f2",
+        "filename": "src/interpreter/interpreter-intrinsics.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-17T14:31:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 63
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f61dfc_333cf33b",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3585,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-17T14:31:33Z",
+      "side": 1,
+      "message": "Unfinished comment?",
+      "range": {
+        "startLine": 3585,
+        "startChar": 2,
+        "endLine": 3585,
+        "endChar": 26
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d2cccec_7875fa38",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3588,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-17T14:31:33Z",
+      "side": 1,
+      "message": "This should also use the flags defined in BytecodeFlags (see previous comment).",
+      "range": {
+        "startLine": 3588,
+        "startChar": 32,
+        "endLine": 3588,
+        "endChar": 74
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3fbb5b_04533a74",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3595,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-17T14:31:33Z",
+      "side": 1,
+      "message": "Pull offset calculation and tagging out of the if / else",
+      "range": {
+        "startLine": 3595,
+        "startChar": 3,
+        "endLine": 3595,
+        "endChar": 50
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
