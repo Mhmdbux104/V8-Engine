@@ -738,7 +738,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(const StoreICParameters* p,
 
   Variable var_transition(this, MachineRepresentation::kTagged);
   Label if_transition(this), if_transition_to_constant(this),
-      if_store_normal(this);
+      if_store_normal(this), if_store_global(this);
   Bind(&tuple_handler);
   {
     Node* transition = LoadWeakCellValue(maybe_transition_cell, miss);
@@ -770,9 +770,12 @@ void AccessorAssembler::HandleStoreICProtoHandler(const StoreICParameters* p,
     Node* transition = var_transition.value();
     Node* handler_word = SmiUntag(smi_handler);
 
+    Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
+    GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kStoreGlobal)),
+           &if_store_global);
+
     GotoIf(IsDeprecatedMap(transition), miss);
 
-    Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
     GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kStoreNormal)),
            &if_store_normal);
     GotoIf(WordEqual(handler_kind,
@@ -839,6 +842,65 @@ void AccessorAssembler::HandleStoreICProtoHandler(const StoreICParameters* p,
         Bind(&slow);
         TailCallRuntime(Runtime::kAddDictionaryProperty, p->context,
                         p->receiver, p->name, p->value);
+      }
+    }
+
+    Bind(&if_store_global);
+    {
+      Node* cell = transition;
+      CSA_ASSERT(this, IsPropertyCell(cell));
+
+      // Load the payload of the global parameter cell. A hole indicates that
+      // the cell has been invalidated and that the store must be handled by the
+      // runtime.
+      Node* cell_contents = LoadObjectField(cell, PropertyCell::kValueOffset);
+      Node* details = LoadObjectField(cell, PropertyCell::kDetailsOffset);
+      Node* type = DecodeWord<PropertyDetails::PropertyCellTypeField>(details);
+
+      Label constant(this), store(this), not_smi(this);
+
+      GotoIf(WordEqual(
+                 type,
+                 IntPtrConstant(static_cast<int>(PropertyCellType::kConstant))),
+             &constant);
+
+      GotoIf(IsTheHole(cell_contents), miss);
+
+      GotoIf(WordEqual(
+                 type,
+                 IntPtrConstant(static_cast<int>(PropertyCellType::kMutable))),
+             &store);
+      CSA_ASSERT(this,
+                 Word32Or(WordEqual(type,
+                                    IntPtrConstant(static_cast<int>(
+                                        PropertyCellType::kConstantType))),
+                          WordEqual(type,
+                                    IntPtrConstant(static_cast<int>(
+                                        PropertyCellType::kUndefined)))));
+
+      GotoIfNot(TaggedIsSmi(cell_contents), &not_smi);
+      GotoIfNot(TaggedIsSmi(p->value), miss);
+      Goto(&store);
+
+      Bind(&not_smi);
+      {
+        GotoIf(TaggedIsSmi(p->value), miss);
+        Node* expected_map = LoadMap(cell_contents);
+        Node* map = LoadMap(p->value);
+        GotoIfNot(WordEqual(expected_map, map), miss);
+        Goto(&store);
+      }
+
+      Bind(&store);
+      {
+        StoreObjectField(cell, PropertyCell::kValueOffset, p->value);
+        Return(p->value);
+      }
+
+      Bind(&constant);
+      {
+        GotoIfNot(WordEqual(cell_contents, p->value), miss);
+        Return(p->value);
       }
     }
   }
