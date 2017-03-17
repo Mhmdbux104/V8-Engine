@@ -150,6 +150,10 @@ void AstNumberingVisitor::VisitNativeFunctionLiteral(
   DisableOptimization(kNativeFunctionLiteral);
   node->set_base_id(ReserveIdRange(NativeFunctionLiteral::num_ids()));
   ReserveFeedbackSlots(node);
+  if (eager_literals_) {
+    eager_literals_->Add(new (zone())
+                             ThreadedListZoneEntry<FunctionLiteral*>(node));
+  }
 }
 
 

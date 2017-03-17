@@ -542,7 +542,14 @@ bool CompileUnoptimizedInnerFunctions(
                                      &RuntimeCallStats::CompileInnerFunction);
 
   for (auto it : *literals) {
-    FunctionLiteral* literal = it->value();
+    if (it->value()->IsNativeFunctionLiteral()) {
+      NativeFunctionLiteral* literal = it->value->AsNativeFunctionLiteral();
+      Compiler::GetSharedFunctionInfoForNative(literal->extension(),
+                                               literal->name());
+      continue;
+    }
+    DCHECK(it->value()->IsFunctionLiteral());
+    FunctionLiteral* literal = it->value()->AsFunctionLiteral();
     Handle<SharedFunctionInfo> shared =
         Compiler::GetSharedFunctionInfo(literal, script, outer_info);
     if (shared->is_compiled()) continue;
@@ -591,7 +598,8 @@ bool CompileUnoptimizedInnerFunctions(
 bool InnerFunctionIsAsmModule(
     ThreadedList<ThreadedListZoneEntry<FunctionLiteral*>>* literals) {
   for (auto it : *literals) {
-    FunctionLiteral* literal = it->value();
+    if (!it->value()->IsFunctionLiteral()) continue;
+    FunctionLiteral* literal = it->value()->AsFunctionLiteral();
     if (literal->scope()->IsAsmModule()) return true;
   }
   return false;

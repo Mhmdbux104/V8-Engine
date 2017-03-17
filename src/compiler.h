@@ -67,7 +67,7 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   // offer this chance, optimized closure instantiation will not call this.
   static void PostInstantiation(Handle<JSFunction> function, PretenureFlag);
 
-  typedef ThreadedList<ThreadedListZoneEntry<FunctionLiteral*>>
+  typedef ThreadedList<ThreadedListZoneEntry<Expression*>>
       EagerInnerFunctionLiterals;
 
   // Parser::Parse, then Compiler::Analyze.
