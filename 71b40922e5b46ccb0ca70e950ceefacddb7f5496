@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa0802e3_8b494950",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3707,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-03-17T08:10:08Z",
+      "side": 1,
+      "message": "I think by now it makes sense to have a helper function to do this.",
+      "range": {
+        "startLine": 3707,
+        "startChar": 30,
+        "endLine": 3707,
+        "endChar": 55
+      },
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d0c0630_d1e33eed",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 1
