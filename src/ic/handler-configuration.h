@@ -19,10 +19,8 @@ class LoadHandler {
   enum Kind {
     kElement,
     kNormal,
-    kGlobal,
     kField,
     kConstant,
-    kAccessor,
     kInterceptor,
     kNonExistent
   };
@@ -93,9 +91,6 @@ class LoadHandler {
   // Creates a Smi-handler for loading a property from a slow object.
   static inline Handle<Smi> LoadNormal(Isolate* isolate);
 
-  // Creates a Smi-handler for loading a property from a global object.
-  static inline Handle<Smi> LoadGlobal(Isolate* isolate);
-
   // Creates a Smi-handler for loading a property from an object with an
   // interceptor.
   static inline Handle<Smi> LoadInterceptor(Isolate* isolate);
@@ -105,9 +100,6 @@ class LoadHandler {
 
   // Creates a Smi-handler for loading a constant from fast object.
   static inline Handle<Smi> LoadConstant(Isolate* isolate, int descriptor);
-
-  // Creates a Smi-handler for calling a getter on a fast object.
-  static inline Handle<Smi> LoadAccessor(Isolate* isolate, int descriptor);
 
   // Creates a Smi-handler for loading an Api getter property from fast object.
   static inline Handle<Smi> LoadApiGetter(Isolate* isolate, int descriptor);

@@ -5187,15 +5187,18 @@ Address Code::constant_pool() {
   return constant_pool;
 }
 
-Code::Flags Code::ComputeFlags(Kind kind, ExtraICState extra_ic_state) {
+Code::Flags Code::ComputeFlags(Kind kind, ExtraICState extra_ic_state,
+                               CacheHolderFlag holder) {
   // Compute the bit mask.
-  unsigned int bits =
-      KindField::encode(kind) | ExtraICStateField::encode(extra_ic_state);
+  unsigned int bits = KindField::encode(kind) |
+                      ExtraICStateField::encode(extra_ic_state) |
+                      CacheHolderField::encode(holder);
   return static_cast<Flags>(bits);
 }
 
-Code::Flags Code::ComputeHandlerFlags(Kind handler_kind) {
-  return ComputeFlags(Code::HANDLER, handler_kind);
+Code::Flags Code::ComputeHandlerFlags(Kind handler_kind,
+                                      CacheHolderFlag holder) {
+  return ComputeFlags(Code::HANDLER, handler_kind, holder);
 }
 
 
@@ -5208,6 +5211,14 @@ ExtraICState Code::ExtractExtraICStateFromFlags(Flags flags) {
   return ExtraICStateField::decode(flags);
 }
 
+CacheHolderFlag Code::ExtractCacheHolderFromFlags(Flags flags) {
+  return CacheHolderField::decode(flags);
+}
+
+Code::Flags Code::RemoveHolderFromFlags(Flags flags) {
+  int bits = flags & ~CacheHolderField::kMask;
+  return static_cast<Flags>(bits);
+}
 
 Code* Code::GetCodeFromTargetAddress(Address address) {
   HeapObject* code = HeapObject::FromAddress(address - Code::kHeaderSize);
