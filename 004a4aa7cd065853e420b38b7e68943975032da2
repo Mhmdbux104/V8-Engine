@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1b41adec_a066192f",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-17T12:26:29Z",
+      "side": 1,
+      "message": "I would still be slightly in favor of adding a separate flag. I have been toying with this idea for a while. We did a similar thing for the tracing in the runtime profiler when it became too verbose and added --trace-opt-verbose for that purpose.\n\nThe main motivation for this comment is that --trace-opt is used by many people who don\u0027t work on the compilation pipeline just to see if a particular function is potentially being being executed via optimized code (being sure is of course more tricky due to deopt, multiple closures and such).\n\nJust to offer one random data-point: The following tracing was considered too verbose by many people and we agreed to remove it: https://codereview.chromium.org/1904433002\n\nThat being said, my opinion here is not all too strong and I am totally fine with landing as it is. Just wanted to offer food for thought. :)",
+      "parentUuid": "ba436fb6_a727142c",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 689,
+        "endChar": 20
+      },
+      "revId": "004a4aa7cd065853e420b38b7e68943975032da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a88b0d67_85d6098e",
         "filename": "src/compiler.cc",
         "patchSetId": 2
