@@ -1001,6 +1001,7 @@ class MacroAssembler : public Assembler {
   // Abort execution if argument is not a JSGeneratorObject,
   // enabled via --debug-code.
   void AssertGeneratorObject(Register object);
+  void AssertAsyncGeneratorObject(Register object);
 
   // Abort execution if argument is not a JSBoundFunction,
   // enabled via --debug-code.
