@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "86290c3c_9bca9c5d",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-17T12:11:46Z",
+      "side": 1,
+      "message": "This increases the output of the --trace-opt flag significantly I assume. How would you feel about having a separate tracing flag for the optimized code map altogether? WDYT?",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 689,
+        "endChar": 20
+      },
+      "revId": "004a4aa7cd065853e420b38b7e68943975032da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a88b0d67_85d6098e",
         "filename": "src/compiler.cc",
         "patchSetId": 2
