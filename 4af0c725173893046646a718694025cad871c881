@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c62699e_cff855ea",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-17T15:04:35Z",
+      "side": 1,
+      "message": "Could you add a comment which explains \"\u0026\u0026 !frames_.empty()\"?",
+      "revId": "4af0c725173893046646a718694025cad871c881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
