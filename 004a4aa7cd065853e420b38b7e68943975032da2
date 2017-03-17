@@ -22,6 +22,30 @@
       "revId": "004a4aa7cd065853e420b38b7e68943975032da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe9735ff_b004a7bf",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-03-17T12:10:00Z",
+      "side": 1,
+      "message": "We already do, in GetLazyCode and GetOptimizedCode. This is just tracing to indicate that we are at least trying a search -- maybe it\u0027s too verbose/misleading given that most of the time we do the search in the builtin?",
+      "parentUuid": "a88b0d67_85d6098e",
+      "range": {
+        "startLine": 693,
+        "startChar": 3,
+        "endLine": 693,
+        "endChar": 0
+      },
+      "revId": "004a4aa7cd065853e420b38b7e68943975032da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
