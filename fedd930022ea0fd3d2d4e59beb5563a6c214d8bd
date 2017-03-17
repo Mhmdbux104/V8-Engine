@@ -46,6 +46,30 @@
       "revId": "fedd930022ea0fd3d2d4e59beb5563a6c214d8bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d989f73_0a37b58a",
+        "filename": "src/messages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1149974
+      },
+      "writtenOn": "2017-03-17T08:44:02Z",
+      "side": 1,
+      "message": "Cool, thanks for the explanation!",
+      "parentUuid": "5f6fb858_91b31e34",
+      "range": {
+        "startLine": 1022,
+        "startChar": 4,
+        "endLine": 1022,
+        "endChar": 10
+      },
+      "revId": "fedd930022ea0fd3d2d4e59beb5563a6c214d8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
