@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dec68766_38b8fbee",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-17T12:02:05Z",
+      "side": 0,
+      "message": "Revert this change please :)",
+      "range": {
+        "startLine": 273,
+        "startChar": 7,
+        "endLine": 273,
+        "endChar": 12
+      },
+      "revId": "b3507ff022d26a3c90fb3b8e987d2c805aded722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
