@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba762c12_c513aefe",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-19T15:12:18Z",
+      "side": 1,
+      "message": "LoadAndUntagToWord32ObjectField",
+      "revId": "bda7d59f763a0b6adbc2428b09bae3ec05098de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc378a95_206f4c2e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-19T15:12:18Z",
+      "side": 1,
+      "message": "DecodeWord32",
+      "range": {
+        "startLine": 702,
+        "startChar": 17,
+        "endLine": 702,
+        "endChar": 27
+      },
+      "revId": "bda7d59f763a0b6adbc2428b09bae3ec05098de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93736a85_1af85437",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-19T15:12:18Z",
+      "side": 1,
+      "message": "Word32Equal here and s/Ptr/32/ below...",
+      "range": {
+        "startLine": 706,
+        "startChar": 11,
+        "endLine": 706,
+        "endChar": 20
+      },
+      "revId": "bda7d59f763a0b6adbc2428b09bae3ec05098de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf42a43_3ceed149",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-19T15:12:18Z",
+      "side": 1,
+      "message": "Spurious change?",
+      "revId": "bda7d59f763a0b6adbc2428b09bae3ec05098de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
