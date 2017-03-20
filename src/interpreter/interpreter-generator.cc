@@ -3368,6 +3368,7 @@ void InterpreterGenerator::DoNop(InterpreterAssembler* assembler) {
 // offset (for debugging purposes) into the generator.
 void InterpreterGenerator::DoSuspendGenerator(InterpreterAssembler* assembler) {
   Node* generator_reg = __ BytecodeOperandReg(0);
+  Node* flags = __ BytecodeOperandFlag(1);
   Node* generator = __ LoadRegister(generator_reg);
 
   Label if_stepping(assembler, Label::kDeferred), ok(assembler);
@@ -3389,10 +3390,41 @@ void InterpreterGenerator::DoSuspendGenerator(InterpreterAssembler* assembler) {
   __ StoreObjectField(generator, JSGeneratorObject::kContextOffset, context);
   __ StoreObjectField(generator, JSGeneratorObject::kContinuationOffset, state);
 
-  Node* offset = __ SmiTag(__ BytecodeOffset());
-  __ StoreObjectField(generator, JSGeneratorObject::kInputOrDebugPosOffset,
-                      offset);
+  Label if_async_generator_await(assembler), if_ordinary_yield(assembler),
+      merge(assembler);
 
+  // Calculate bytecode offset to store in the [input_or_debug_pos] or
+  // [await_input_or_debug_pos] fields, to be used by the inspector.
+  Node* offset = __ SmiTag(__ BytecodeOffset());
+
+  // Local type-aliases for readability
+  using Flags = SuspendGeneratorType;
+  using FlagBits = SuspendGeneratorFlags::SuspendGeneratorTypeBits;
+  Node* raw_flags = __ DecodeWordFromWord32<FlagBits>(flags);
+  __ Branch(__ WordNotEqual(raw_flags, __ IntPtrConstant(static_cast<intptr_t>(
+                                           Flags::kAsyncGeneratorAwait))),
+            &if_ordinary_yield, &if_async_generator_await);
+
+  __ Bind(&if_ordinary_yield);
+  {
+    // Normally, it is safe to write over the [input_or_debug_pos] field
+    __ StoreObjectField(generator, JSGeneratorObject::kInputOrDebugPosOffset,
+                        offset);
+    __ Goto(&merge);
+  }
+
+  __ Bind(&if_async_generator_await);
+  {
+    // An AwaitExpression in an Async Generator requires writing to the
+    // [await_input_or_debug_pos] field
+    CSA_ASSERT(assembler,
+               __ HasInstanceType(generator, JS_ASYNC_GENERATOR_OBJECT_TYPE));
+    __ StoreObjectField(
+        generator, JSAsyncGeneratorObject::kAwaitInputOrDebugPosOffset, offset);
+    __ Goto(&merge);
+  }
+
+  __ Bind(&merge);
   __ Dispatch();
 
   __ Bind(&if_stepping);
