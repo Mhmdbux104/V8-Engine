@@ -16,6 +16,24 @@
       "revId": "a23bc8528618c27a93e8564c12051547e9555fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a699ecf9_4286724f",
+        "filename": "test/inspector/cpu-profiler/coverage.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-03-20T14:20:53Z",
+      "side": 1,
+      "message": "this is intentional.",
+      "parentUuid": "d46e6b37_af8bab86",
+      "revId": "a23bc8528618c27a93e8564c12051547e9555fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
