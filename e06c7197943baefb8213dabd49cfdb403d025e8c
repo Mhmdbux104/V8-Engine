@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9339f044_f021d231",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-20T13:21:22Z",
+      "side": 0,
+      "message": "This code is duplicated at 1346 and below.",
+      "revId": "e06c7197943baefb8213dabd49cfdb403d025e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
