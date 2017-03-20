@@ -78,6 +78,20 @@ class TestTypeOfFlags {
   DISALLOW_IMPLICIT_CONSTRUCTORS(TestTypeOfFlags);
 };
 
+class SuspendGeneratorFlags {
+ public:
+  class IsAwaitBit : public BitField8<bool, 0, 1> {};
+  class IsAsyncGeneratorBit : public BitField8<bool, IsAwaitBit::kNext, 1> {};
+  class SuspendGeneratorTypeBits
+      : public BitField8<SuspendGeneratorType, 0, 2> {};
+
+  static uint8_t Encode(bool is_await, bool is_async_generator);
+  static SuspendGeneratorType Decode(uint8_t flags);
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(SuspendGeneratorFlags);
+};
+
 }  // namespace interpreter
 }  // namespace internal
 }  // namespace v8
