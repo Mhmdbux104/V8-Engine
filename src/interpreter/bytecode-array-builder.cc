@@ -973,8 +973,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadModuleVariable(int cell_index,
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::SuspendGenerator(
-    Register generator) {
-  OutputSuspendGenerator(generator);
+    Register generator, Yield::YieldType type) {
+  OutputSuspendGenerator(
+      generator, SuspendGeneratorFlags::Encode(type & Yield::kAwait,
+                                               type & Yield::kAsyncGenerator));
   return *this;
 }
 
