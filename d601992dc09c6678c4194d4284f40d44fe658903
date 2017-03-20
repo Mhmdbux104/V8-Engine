@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "73e5d585_7367036b",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-20T18:40:26Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "0643cb07_1e00dbd1",
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e60f5f0f_d24fdb12",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 26
@@ -62,6 +80,30 @@
       "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31bda01f_cdfa8c13",
+        "filename": "src/interpreter/interpreter-intrinsics.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-20T18:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e397295_db82544a",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 40
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -136,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "11172d45_83d6fbf0",
+        "filename": "src/interpreter/interpreter-intrinsics.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-20T18:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "247eb839_34465df8",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 63
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59f61dfc_333cf33b",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 26
@@ -147,6 +213,30 @@
       "writtenOn": "2017-03-17T14:31:33Z",
       "side": 1,
       "message": "Unfinished comment?",
+      "range": {
+        "startLine": 3585,
+        "startChar": 2,
+        "endLine": 3585,
+        "endChar": 26
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47cf7a0e_725262ca",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3585,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-20T18:40:26Z",
+      "side": 1,
+      "message": "I\u0027ve filled this in, I think",
+      "parentUuid": "59f61dfc_333cf33b",
       "range": {
         "startLine": 3585,
         "startChar": 2,
@@ -182,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "5036d1c8_129f05b1",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3588,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-20T18:40:26Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to use BytecodeFlags stuff instead",
+      "parentUuid": "9d2cccec_7875fa38",
+      "range": {
+        "startLine": 3588,
+        "startChar": 32,
+        "endLine": 3588,
+        "endChar": 74
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de3fbb5b_04533a74",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 26
@@ -193,6 +307,30 @@
       "writtenOn": "2017-03-17T14:31:33Z",
       "side": 1,
       "message": "Pull offset calculation and tagging out of the if / else",
+      "range": {
+        "startLine": 3595,
+        "startChar": 3,
+        "endLine": 3595,
+        "endChar": 50
+      },
+      "revId": "d601992dc09c6678c4194d4284f40d44fe658903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b65e667_625373cd",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3595,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-20T18:40:26Z",
+      "side": 1,
+      "message": "Oops, this change wasn\u0027t included in the last patch set.. Will add this soon.",
+      "parentUuid": "de3fbb5b_04533a74",
       "range": {
         "startLine": 3595,
         "startChar": 3,
