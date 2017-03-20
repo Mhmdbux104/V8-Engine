@@ -270,6 +270,8 @@ TF_BUILTIN(FastArrayPush, CodeStubAssembler) {
   Label double_transition(this);
   Label runtime(this, Label::kDeferred);
 
+  // TODO(ishell): use constants from Descriptor once the JSFunction linkage
+  // arguments are reordered.
   Node* argc = Parameter(BuiltinDescriptor::kArgumentsCount);
   Node* context = Parameter(BuiltinDescriptor::kContext);
   Node* new_target = Parameter(BuiltinDescriptor::kNewTarget);
@@ -415,6 +417,8 @@ TF_BUILTIN(FastArrayPush, CodeStubAssembler) {
 }
 
 TF_BUILTIN(ArrayForEach, ArrayBuiltinCodeStubAssembler) {
+  // TODO(ishell): use constants from Descriptor once the JSFunction linkage
+  // arguments are reordered.
   Node* receiver = Parameter(ForEachDescriptor::kReceiver);
   Node* callbackfn = Parameter(ForEachDescriptor::kCallback);
   Node* this_arg = Parameter(ForEachDescriptor::kThisArg);
@@ -427,6 +431,8 @@ TF_BUILTIN(ArrayForEach, ArrayBuiltinCodeStubAssembler) {
 }
 
 TF_BUILTIN(ArrayEvery, ArrayBuiltinCodeStubAssembler) {
+  // TODO(ishell): use constants from Descriptor once the JSFunction linkage
+  // arguments are reordered.
   Node* receiver = Parameter(ForEachDescriptor::kReceiver);
   Node* callbackfn = Parameter(ForEachDescriptor::kCallback);
   Node* this_arg = Parameter(ForEachDescriptor::kThisArg);
@@ -445,6 +451,8 @@ TF_BUILTIN(ArrayEvery, ArrayBuiltinCodeStubAssembler) {
 }
 
 TF_BUILTIN(ArraySome, ArrayBuiltinCodeStubAssembler) {
+  // TODO(ishell): use constants from Descriptor once the JSFunction linkage
+  // arguments are reordered.
   Node* receiver = Parameter(ForEachDescriptor::kReceiver);
   Node* callbackfn = Parameter(ForEachDescriptor::kCallback);
   Node* this_arg = Parameter(ForEachDescriptor::kThisArg);
@@ -463,8 +471,8 @@ TF_BUILTIN(ArraySome, ArrayBuiltinCodeStubAssembler) {
 }
 
 TF_BUILTIN(ArrayIsArray, CodeStubAssembler) {
-  Node* object = Parameter(1);
-  Node* context = Parameter(4);
+  Node* object = Parameter(Descriptor::kArg);
+  Node* context = Parameter(Descriptor::kContext);
 
   Label call_runtime(this), return_true(this), return_false(this);
 
@@ -489,10 +497,10 @@ TF_BUILTIN(ArrayIsArray, CodeStubAssembler) {
 }
 
 TF_BUILTIN(ArrayIncludes, CodeStubAssembler) {
-  Node* const array = Parameter(0);
-  Node* const search_element = Parameter(1);
-  Node* const start_from = Parameter(2);
-  Node* const context = Parameter(3 + 2);
+  Node* const array = Parameter(Descriptor::kReceiver);
+  Node* const search_element = Parameter(Descriptor::kSearchElement);
+  Node* const start_from = Parameter(Descriptor::kFromIndex);
+  Node* const context = Parameter(Descriptor::kContext);
 
   Variable index_var(this, MachineType::PointerRepresentation());
 
@@ -778,10 +786,10 @@ TF_BUILTIN(ArrayIncludes, CodeStubAssembler) {
 }
 
 TF_BUILTIN(ArrayIndexOf, CodeStubAssembler) {
-  Node* array = Parameter(0);
-  Node* search_element = Parameter(1);
-  Node* start_from = Parameter(2);
-  Node* context = Parameter(3 + 2);
+  Node* array = Parameter(Descriptor::kReceiver);
+  Node* search_element = Parameter(Descriptor::kSearchElement);
+  Node* start_from = Parameter(Descriptor::kFromIndex);
+  Node* context = Parameter(Descriptor::kContext);
 
   Node* intptr_zero = IntPtrConstant(0);
   Node* intptr_one = IntPtrConstant(1);
@@ -1048,10 +1056,8 @@ class ArrayPrototypeIterationAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
  protected:
-  void Generate_ArrayPrototypeIterationMethod(IterationKind iteration_kind) {
-    Node* receiver = Parameter(0);
-    Node* context = Parameter(3);
-
+  void Generate_ArrayPrototypeIterationMethod(IterationKind iteration_kind,
+                                              Node* receiver, Node* context) {
     Variable var_array(this, MachineRepresentation::kTagged);
     Variable var_map(this, MachineRepresentation::kTagged);
     Variable var_type(this, MachineRepresentation::kWord32);
@@ -1083,23 +1089,32 @@ class ArrayPrototypeIterationAssembler : public CodeStubAssembler {
 };
 
 TF_BUILTIN(ArrayPrototypeValues, ArrayPrototypeIterationAssembler) {
-  Generate_ArrayPrototypeIterationMethod(IterationKind::kValues);
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* context = Parameter(Descriptor::kContext);
+  Generate_ArrayPrototypeIterationMethod(IterationKind::kValues, receiver,
+                                         context);
 }
 
 TF_BUILTIN(ArrayPrototypeEntries, ArrayPrototypeIterationAssembler) {
-  Generate_ArrayPrototypeIterationMethod(IterationKind::kEntries);
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* context = Parameter(Descriptor::kContext);
+  Generate_ArrayPrototypeIterationMethod(IterationKind::kEntries, receiver,
+                                         context);
 }
 
 TF_BUILTIN(ArrayPrototypeKeys, ArrayPrototypeIterationAssembler) {
-  Generate_ArrayPrototypeIterationMethod(IterationKind::kKeys);
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* context = Parameter(Descriptor::kContext);
+  Generate_ArrayPrototypeIterationMethod(IterationKind::kKeys, receiver,
+                                         context);
 }
 
 TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   Handle<String> operation = factory()->NewStringFromAsciiChecked(
       "Array Iterator.prototype.next", TENURED);
 
-  Node* iterator = Parameter(0);
-  Node* context = Parameter(3);
+  Node* iterator = Parameter(Descriptor::kReceiver);
+  Node* context = Parameter(Descriptor::kContext);
 
   Variable var_value(this, MachineRepresentation::kTagged);
   Variable var_done(this, MachineRepresentation::kTagged);
