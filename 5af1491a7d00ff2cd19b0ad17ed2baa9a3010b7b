@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5d539be_9a53f44f",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-20T15:20:39Z",
+      "side": 1,
+      "message": "Good catch. The DCHECKs are actually wrong. idx must be in [0, range.second - range.first].\nThis is not covered by tests apparently. I will add more tests once we have reasonable stack inspection (with variables and stuff).",
+      "parentUuid": "6414d44e_24e066a5",
+      "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4af956e_9c2e5a9f",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073ffad9_f110c4ac",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-20T15:20:39Z",
+      "side": 1,
+      "message": "Yes, it happens if the activation to be unwound here is the top-most activation. Before throwing an exception, it unwinds the activation first to see if there is a catch-handler inside wasm (this is not implemented in the interpreter yet, but everything is prepared for this).",
+      "parentUuid": "b4af956e_9c2e5a9f",
+      "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a745138b_b99d45d6",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-20T15:20:39Z",
+      "side": 1,
+      "message": "Hm, it only happens two times, but why not :)\n--\u003e Done.",
+      "parentUuid": "bf9ff7a8_3286a3f9",
+      "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09ef6c5a_ac7756f3",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0470c74_b668409b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-20T15:20:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09ef6c5a_ac7756f3",
+      "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "18d6582a_c26c32f9",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-20T15:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b517af2_b3c20362",
+      "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5baece3c_8b7feaf3",
         "filename": "src/wasm/wasm-interpreter.h",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a52db1_0f886c7d",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-20T15:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5baece3c_8b7feaf3",
+      "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "64b09aa3_f834459c",
+        "filename": "test/mjsunit/wasm/interpreter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-20T15:20:39Z",
+      "side": 1,
+      "message": "This already generates three activations of wasm.",
+      "parentUuid": "0387b9e0_eb9ec266",
+      "range": {
+        "startLine": 148,
+        "startChar": 12,
+        "endLine": 148,
+        "endChar": 13
+      },
+      "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7966aeaa_8cc917a9",
         "filename": "test/mjsunit/wasm/interpreter.js",
         "patchSetId": 3
@@ -141,6 +273,24 @@
       "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7703131_5ca2f59b",
+        "filename": "test/mjsunit/wasm/interpreter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-20T15:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7966aeaa_8cc917a9",
+      "revId": "5af1491a7d00ff2cd19b0ad17ed2baa9a3010b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
