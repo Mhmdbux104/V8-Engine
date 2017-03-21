@@ -46,6 +46,30 @@
       "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c087b899_eb21ea64",
+        "filename": "src/interpreter/bytecode-flags.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T15:09:22Z",
+      "side": 1,
+      "message": "I mean FlagBits uses the same bits (0 and 1), as the AwaitBit and the AsyncGeneratorBit bit fields. We don\u0027t do this in other code AFAIK since it could get confusing (e.g., if you try and encode something which has FlagBits.encode(...) | AwaitBit.encode(...)).\n\nIf you want to use this to avoid two Decode calls then maybe removing the AwaitBit and AsyncGeneratorBit would be easier (since they only seem to be used for encoding, but you could just directly encode Flags into FlagBits instead).",
+      "parentUuid": "a0598926_9b94a1fa",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
