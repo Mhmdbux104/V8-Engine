@@ -107,7 +107,7 @@
       'devtools-reviews@chromium.org',
     ],
     'wasm': [
-      'wasm-v8@google.com',
+      'wasm-v8@googlegroups.com',
     ],
   },
 }

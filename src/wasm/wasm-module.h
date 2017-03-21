@@ -40,7 +40,7 @@ enum WasmExternalKind {
   kExternalGlobal = 3
 };
 
-// Representation of an initializer expression.
+// Representation of an initializer expression...
 struct WasmInitExpr {
   enum WasmInitKind {
     kNone,
