@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "703038cd_b779af67",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-21T15:47:40Z",
+      "side": 1,
+      "message": "I think you can now remove it in favor of HandlePolymorphicCase() :)",
+      "revId": "a557eebbfc997a3ae235672e6a795784eee09c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb97adc8_256ed1f6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-21T15:47:40Z",
+      "side": 1,
+      "message": "CSA_ASSERT(this, TaggedIsSmi(smi_handler));",
+      "revId": "a557eebbfc997a3ae235672e6a795784eee09c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
