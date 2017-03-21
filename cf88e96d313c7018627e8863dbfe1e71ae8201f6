@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "047756f6_21233a01",
+        "filename": "src/interpreter/bytecode-flags.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T14:53:01Z",
+      "side": 1,
+      "message": "This is still overlapping the bitfields below. None of the other classes here do this, their FlagBits are the bits used to pass runtime flags to the runtime calls, with the other bits being seperate bits only used by the interpreter, they don\u0027t overlap like here.",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
