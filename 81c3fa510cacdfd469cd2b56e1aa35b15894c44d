@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1593268_b081b7ef",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T15:27:34Z",
+      "side": 1,
+      "message": "I\u0027d actually just inline the StrictEqual node building into this function and modify BuildCompareOp to only deal with slot_index !\u003d 0 cases, since this bytecode will go away eventully anyway.",
+      "range": {
+        "startLine": 1878,
+        "startChar": 2,
+        "endLine": 1878,
+        "endChar": 74
+      },
+      "revId": "81c3fa510cacdfd469cd2b56e1aa35b15894c44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0604e30_cfcf618f",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T15:27:34Z",
+      "side": 1,
+      "message": "Please make this a separate BytecodeArrayBuilder function that doesn\u0027t take a feedback slot and dcheck the feedback slot is valid in this function.",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 45
+      },
+      "revId": "81c3fa510cacdfd469cd2b56e1aa35b15894c44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6233e4a5_bce8b67f",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T15:27:34Z",
+      "side": 1,
+      "message": "5310 ?",
+      "range": {
+        "startLine": 2458,
+        "startChar": 10,
+        "endLine": 2458,
+        "endChar": 17
+      },
+      "revId": "81c3fa510cacdfd469cd2b56e1aa35b15894c44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
