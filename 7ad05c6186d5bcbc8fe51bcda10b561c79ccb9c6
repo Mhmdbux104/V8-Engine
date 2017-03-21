@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "cedc3c13_fd76f620",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-03-21T04:53:14Z",
+      "side": 1,
+      "message": "Rodolph is right. You cannot mix word32 and word64 operations, you\u0027ll need to properly convert between the representations (most of these conversions turn into nops later).",
+      "parentUuid": "17c1cf39_263074fb",
+      "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6257a6e9_b89cbddd",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
