@@ -70,6 +70,30 @@
       "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a2d87f_a253582b",
+        "filename": "src/interpreter/bytecode-flags.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T15:22:56Z",
+      "side": 1,
+      "message": "It could get confusing, but it also serves several purposes (distinguishing between them has been helpful when looking at generated IR and also helpful with --trace-ignition, for example), and I think that confusion can be mitigated with documentation/comments.\n\nWhat if I rename \"FlagsBits\" to \"AllFlagsBits\" or something, and clearly explain why it\u0027s there? It would be the first class here to do it, but I think there\u0027s a good reason for it.\n\nAnother alternative is to add a 3rd bit to the field which combines both \"IsAwait\" and \"IsAsyncGenerator\", but this just seems wasteful to me",
+      "parentUuid": "c087b899_eb21ea64",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
