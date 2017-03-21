@@ -470,6 +470,24 @@
     },
     {
       "key": {
+        "uuid": "dab3ce55_3118887f",
+        "filename": "test/mjsunit/harmony/async-generators-basic.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T18:04:06Z",
+      "side": 1,
+      "message": "Right, not sure why the await is there. That\u0027s a mistake",
+      "parentUuid": "caae1bd9_0195f055",
+      "revId": "4d156d3109ffb8eab724010992ef827f4f5aee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f096e36_487fa715",
         "filename": "test/mjsunit/harmony/async-generators-basic.js",
         "patchSetId": 12
