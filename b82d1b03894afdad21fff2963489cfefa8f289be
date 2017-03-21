@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d37ea66_9877280e",
+        "filename": "src/interpreter/bytecode-flags.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T12:33:42Z",
+      "side": 1,
+      "message": "Please don\u0027t overlap bitfields like this, it is confusing to work out which Bit / Bits can be set and which will override other bit fields. I think you can drop SuspendGeneratorTypeBits (see comment in interpreter below).",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8afb324d_29ed372b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T12:33:42Z",
+      "side": 1,
+      "message": "nit - fullstop",
+      "range": {
+        "startLine": 2408,
+        "startChar": 80,
+        "endLine": 2408,
+        "endChar": 0
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "865f4b47_9ab8257c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T12:33:42Z",
+      "side": 1,
+      "message": "nit - fullstop",
+      "range": {
+        "startLine": 2467,
+        "startChar": 63,
+        "endLine": 2467,
+        "endChar": 0
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f72859ce_7a6efa2e",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 3405,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T12:33:42Z",
+      "side": 1,
+      "message": "This is not valid - you are comparing the SuspendGeneratorTypeBits to SuspendGeneratorType, but there is no relation between these when encoding SuspendGeneratorFlags. Please compare against the IsAwait and IsAsyncGenerator bits in SuspendGeneratorFlags.",
+      "range": {
+        "startLine": 3404,
+        "startChar": 2,
+        "endLine": 3405,
+        "endChar": 73
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff717965_8f1d6f01",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 3410,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T12:33:42Z",
+      "side": 1,
+      "message": "nit - fullstops (thoughout). Also \"Normally, it\" -\u003e \"For ordinary yields it\"",
+      "range": {
+        "startLine": 3410,
+        "startChar": 7,
+        "endLine": 3410,
+        "endChar": 15
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
