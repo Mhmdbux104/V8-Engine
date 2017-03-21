@@ -84,6 +84,23 @@ TestTypeOfFlags::LiteralFlag TestTypeOfFlags::Decode(uint8_t raw_flag) {
   return static_cast<LiteralFlag>(raw_flag);
 }
 
+// static
+uint8_t SuspendGeneratorFlags::Encode(bool await, bool async_generator) {
+  return AwaitBit::encode(await) | AsyncGeneratorBit::encode(async_generator);
+}
+
+// static
+SuspendGeneratorType SuspendGeneratorFlags::Decode(uint8_t flags) {
+  SuspendGeneratorType suspend_type = SuspendGeneratorType::kGeneratorYield;
+  if (AwaitBit::decode(flags)) {
+    suspend_type = suspend_type | SuspendGeneratorType::kAwait;
+  }
+  if (AsyncGeneratorBit::decode(flags)) {
+    suspend_type = suspend_type | SuspendGeneratorType::kAsyncGenerator;
+  }
+  return suspend_type;
+}
+
 }  // namespace interpreter
 }  // namespace internal
 }  // namespace v8
