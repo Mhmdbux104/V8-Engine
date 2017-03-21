@@ -356,7 +356,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   BytecodeArrayBuilder& ForInStep(Register index);
 
   // Generators.
-  BytecodeArrayBuilder& SuspendGenerator(Register generator);
+  BytecodeArrayBuilder& SuspendGenerator(Register generator,
+                                         SuspendGeneratorFlags flags);
   BytecodeArrayBuilder& ResumeGenerator(Register generator);
 
   // Exception handling.
