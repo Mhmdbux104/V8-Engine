@@ -2543,6 +2543,11 @@ class Yield final : public Expression {
   bool is_async_generator() const {
     return (yield_type() & kAsyncGenerator) == kAsyncGenerator;
   }
+  inline bool IsNonInitialAsyncGeneratorYield() const {
+    // Return true if is_async_generator() && !is_await() && yield_id() > 0
+    return yield_id() > 0 &&
+           (yield_type() & kAsyncGeneratorAwait) == kAsyncGeneratorNormal;
+  }
 
   void set_generator_object(Expression* e) { generator_object_ = e; }
   void set_expression(Expression* e) { expression_ = e; }
