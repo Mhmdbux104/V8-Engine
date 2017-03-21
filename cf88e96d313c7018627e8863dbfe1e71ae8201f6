@@ -94,6 +94,30 @@
       "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6aaf456_9edf8c12",
+        "filename": "src/interpreter/bytecode-flags.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-21T15:47:55Z",
+      "side": 1,
+      "message": "I understand the advantage to having bits for await and async generator, but I don\u0027t understand what the advantage of the additional AwaitBit and AsyncGeneratorBit classes is given that the enum flags clearly defines what bits are set for each type.\n\nGiven that SuspendGeneratorType fits within a byte how about just encoding that directly in the flags, then it is valid to do the comparison SuspendGeneratorType in Interpreter, i.e.:\n\nclass FlagsBits : public BitField8\u003cint, 0, 3\u003e {};\n...\nuint8_t SuspendGeneratorFlags::Encode(SuspendGeneratorType type) {\n  return FlagBits::encode(static_cast\u003cuint8_t\u003e(type));\n}\n\nSuspendGeneratorType SuspendGeneratorFlags::Decode(uint8_t flags) {\n  return static_cast\u003cSuspendGeneratorType\u003e(FlagBits::decode(flags);\n}",
+      "parentUuid": "56a2d87f_a253582b",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
