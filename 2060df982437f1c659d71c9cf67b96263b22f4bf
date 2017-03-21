@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "522e719f_88435e94",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3377,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-21T18:01:00Z",
+      "side": 1,
+      "message": "Do I understand correctly that you actually mean \"if_not_async_generator_await\" rather than \"if_ordinary_yield\" (it might also be a non-async await for instance).",
+      "parentUuid": "bd7ecd16_5cf9cdb5",
+      "revId": "2060df982437f1c659d71c9cf67b96263b22f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c75cf31_9fb5bbf9",
         "filename": "src/objects.h",
         "patchSetId": 21
