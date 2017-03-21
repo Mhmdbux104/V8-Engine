@@ -22,6 +22,30 @@
       "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca27567d_938769e8",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T18:28:15Z",
+      "side": 1,
+      "message": "The only thing that would get in the way of that is that ast.h may not be included everywhere that needs it, but globals.h generally is. Otherwise, I don\u0027t see why not.",
+      "parentUuid": "79cd213e_42af352e",
+      "range": {
+        "startLine": 977,
+        "startChar": 2,
+        "endLine": 977,
+        "endChar": 22
+      },
+      "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
