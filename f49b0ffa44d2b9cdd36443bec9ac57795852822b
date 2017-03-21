@@ -46,6 +46,30 @@
       "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8c5195_bbffa090",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T21:40:23Z",
+      "side": 1,
+      "message": "Yeah, this doesn\u0027t work without including ast.h in a few src/compiler files, which seems to go against the spirit of the \"IWYU\" commits.\n\nI think the flags in globals.h are going to stay",
+      "parentUuid": "ca27567d_938769e8",
+      "range": {
+        "startLine": 977,
+        "startChar": 2,
+        "endLine": 977,
+        "endChar": 22
+      },
+      "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
