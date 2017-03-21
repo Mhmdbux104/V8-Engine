@@ -118,6 +118,30 @@
       "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "422ca50e_49d65c30",
+        "filename": "src/interpreter/bytecode-flags.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T16:32:50Z",
+      "side": 1,
+      "message": "Ok, done. Seems fine",
+      "parentUuid": "a6aaf456_9edf8c12",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
