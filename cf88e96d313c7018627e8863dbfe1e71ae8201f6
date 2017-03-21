@@ -22,6 +22,30 @@
       "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0598926_9b94a1fa",
+        "filename": "src/interpreter/bytecode-flags.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T14:58:33Z",
+      "side": 1,
+      "message": "I guess I don\u0027t know what you mean by overlapping. I thought you were saying \"don\u0027t use values from SuspendGeneratorType\".\n\nthe `FlagsBits` thing is so that we can avoid doing 2 \"Decode\" calls (word \u0026 1 \u003d\u003d\u003d 1 \u0026\u0026 word \u0026 2 \u003d\u003d\u003d 2), when really we want to just do \"word \u003d\u003d\u003d 3\" or \"((word \u0026 3) \u003e\u003e 0) \u003d\u003d\u003d 3\".",
+      "parentUuid": "047756f6_21233a01",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "cf88e96d313c7018627e8863dbfe1e71ae8201f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
