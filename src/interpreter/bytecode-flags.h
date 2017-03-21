@@ -78,6 +78,17 @@ class TestTypeOfFlags {
   DISALLOW_IMPLICIT_CONSTRUCTORS(TestTypeOfFlags);
 };
 
+class SuspendGeneratorFlags {
+ public:
+  class FlagsBits : public BitField8<int, 0, 3> {};
+
+  static uint8_t Encode(SuspendGeneratorType suspend_type);
+  static SuspendGeneratorType Decode(uint8_t flags);
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(SuspendGeneratorFlags);
+};
+
 }  // namespace interpreter
 }  // namespace internal
 }  // namespace v8

@@ -83,6 +83,16 @@ TestTypeOfFlags::LiteralFlag TestTypeOfFlags::Decode(uint8_t raw_flag) {
   return static_cast<LiteralFlag>(raw_flag);
 }
 
+// static
+uint8_t SuspendGeneratorFlags::Encode(SuspendGeneratorType suspend_type) {
+  return FlagsBits::encode(static_cast<int>(suspend_type));
+}
+
+// static
+SuspendGeneratorType SuspendGeneratorFlags::Decode(uint8_t flags) {
+  return static_cast<SuspendGeneratorType>(FlagsBits::decode(flags));
+}
+
 }  // namespace interpreter
 }  // namespace internal
 }  // namespace v8
