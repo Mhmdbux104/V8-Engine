@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a8ffacc_3d32228d",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-03-21T14:13:08Z",
+      "side": 1,
+      "message": "Does that correspond to \"#define DEBUG\"?",
+      "range": {
+        "startLine": 394,
+        "startChar": 6,
+        "endLine": 394,
+        "endChar": 14
+      },
+      "revId": "5ab16f053f396c242651a2d65e963a78a2f52e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
