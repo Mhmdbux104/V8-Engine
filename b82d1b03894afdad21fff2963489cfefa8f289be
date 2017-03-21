@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41a05ef5_66e19f2d",
+        "filename": "src/interpreter/bytecode-flags.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T14:36:06Z",
+      "side": 1,
+      "message": "I\u0027ve renamed SuspendGeneratorTypeBits to FlagsBits (as in other classes), and changed its type to an `int`, and added a nested enum to SuspendGeneratorFlags which represents the fields it defines.",
+      "parentUuid": "9d37ea66_9877280e",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8afb324d_29ed372b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 32
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-21T12:33:42Z",
       "side": 1,
       "message": "nit - fullstop",
+      "range": {
+        "startLine": 2408,
+        "startChar": 80,
+        "endLine": 2408,
+        "endChar": 0
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdaf9e82_94c6d0a0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T14:36:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8afb324d_29ed372b",
       "range": {
         "startLine": 2408,
         "startChar": 80,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c955eb14_70d36d0a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T14:36:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "865f4b47_9ab8257c",
+      "range": {
+        "startLine": 2467,
+        "startChar": 63,
+        "endLine": 2467,
+        "endChar": 0
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f72859ce_7a6efa2e",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 32
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7dd31828_6da36018",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 3405,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T14:36:06Z",
+      "side": 1,
+      "message": "Re-did this a bit. This is also now using DecodeWord32, since I expect this to produce a slightly smaller instruction on x64, but I haven\u0027t verified it.",
+      "parentUuid": "f72859ce_7a6efa2e",
+      "range": {
+        "startLine": 3404,
+        "startChar": 2,
+        "endLine": 3405,
+        "endChar": 73
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff717965_8f1d6f01",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 32
@@ -105,6 +201,30 @@
       "writtenOn": "2017-03-21T12:33:42Z",
       "side": 1,
       "message": "nit - fullstops (thoughout). Also \"Normally, it\" -\u003e \"For ordinary yields it\"",
+      "range": {
+        "startLine": 3410,
+        "startChar": 7,
+        "endLine": 3410,
+        "endChar": 15
+      },
+      "revId": "b82d1b03894afdad21fff2963489cfefa8f289be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76ce15f_5ee0c67d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 3410,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-21T14:36:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff717965_8f1d6f01",
       "range": {
         "startLine": 3410,
         "startChar": 7,
