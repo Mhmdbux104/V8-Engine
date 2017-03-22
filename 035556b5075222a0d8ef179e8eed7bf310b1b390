@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c047fa_b60fc766",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-22T13:27:29Z",
+      "side": 1,
+      "message": "s/dividend/lhs/, or Node* dividend \u003d lhs;",
+      "range": {
+        "startLine": 1040,
+        "startChar": 21,
+        "endLine": 1040,
+        "endChar": 29
+      },
+      "revId": "035556b5075222a0d8ef179e8eed7bf310b1b390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b2b006_835557db",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-22T13:27:29Z",
+      "side": 1,
+      "message": "s/divisor/rhs/, or Node* divisor \u003d rhs;",
+      "range": {
+        "startLine": 1045,
+        "startChar": 23,
+        "endLine": 1045,
+        "endChar": 30
+      },
+      "revId": "035556b5075222a0d8ef179e8eed7bf310b1b390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda9aea3_424a3f0e",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-22T13:27:29Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1232,
+        "startChar": 21,
+        "endLine": 1232,
+        "endChar": 29
+      },
+      "revId": "035556b5075222a0d8ef179e8eed7bf310b1b390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0f07e6_97f5bbc5",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-03-22T13:27:29Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1237,
+        "startChar": 23,
+        "endLine": 1237,
+        "endChar": 30
+      },
+      "revId": "035556b5075222a0d8ef179e8eed7bf310b1b390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
