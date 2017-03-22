@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a800ac64_622cd7e2",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-03-22T10:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1593268_b081b7ef",
+      "range": {
+        "startLine": 1878,
+        "startChar": 2,
+        "endLine": 1878,
+        "endChar": 74
+      },
+      "revId": "81c3fa510cacdfd469cd2b56e1aa35b15894c44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0604e30_cfcf618f",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2af6bed9_f7c8e7f0",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-03-22T10:13:37Z",
+      "side": 1,
+      "message": "Done. I moved instanceof and in also into the new function that does not take feedback slot.",
+      "parentUuid": "e0604e30_cfcf618f",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 45
+      },
+      "revId": "81c3fa510cacdfd469cd2b56e1aa35b15894c44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6233e4a5_bce8b67f",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "81c3fa510cacdfd469cd2b56e1aa35b15894c44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8728e3cf_ebc16561",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-03-22T10:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6233e4a5_bce8b67f",
+      "range": {
+        "startLine": 2458,
+        "startChar": 10,
+        "endLine": 2458,
+        "endChar": 17
+      },
+      "revId": "81c3fa510cacdfd469cd2b56e1aa35b15894c44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
