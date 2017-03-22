@@ -14,6 +14,7 @@
 #include "src/code-factory.h"
 #include "src/factory.h"
 #include "src/ic/accessor-assembler.h"
+#include "src/ic/binary-op-assembler.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter-assembler.h"
@@ -39,9 +40,14 @@ class InterpreterGenerator {
 #undef DECLARE_BYTECODE_HANDLER_GENERATOR
 
  private:
+  typedef Node* (BinaryOpAssembler::*BinaryOpGenerator)(Node* context,
+                                                        Node* left, Node* right,
+                                                        Node* slot,
+                                                        Node* vector);
+
   // Generates code to perform the binary operation via |Generator|.
-  template <class Generator>
-  void DoBinaryOpWithFeedback(InterpreterAssembler* assembler);
+  void DoBinaryOpWithFeedback(InterpreterAssembler* assembler,
+                              BinaryOpGenerator generator);
 
   // Generates code to perform the comparison via |Generator| while gathering
   // type feedback.
@@ -963,17 +969,18 @@ void InterpreterGenerator::DoCompareOp(Token::Value compare_op,
   __ Dispatch();
 }
 
-template <class Generator>
 void InterpreterGenerator::DoBinaryOpWithFeedback(
-    InterpreterAssembler* assembler) {
+    InterpreterAssembler* assembler, BinaryOpGenerator generator) {
   Node* reg_index = __ BytecodeOperandReg(0);
   Node* lhs = __ LoadRegister(reg_index);
   Node* rhs = __ GetAccumulator();
   Node* context = __ GetContext();
   Node* slot_index = __ BytecodeOperandIdx(1);
   Node* feedback_vector = __ LoadFeedbackVector();
-  Node* result = Generator::Generate(assembler, lhs, rhs, slot_index,
-                                     feedback_vector, context);
+
+  BinaryOpAssembler binop_asm(assembler->state());
+  Node* result =
+      (binop_asm.*generator)(context, lhs, rhs, slot_index, feedback_vector);
   __ SetAccumulator(result);
   __ Dispatch();
 }
@@ -1171,35 +1178,40 @@ void InterpreterGenerator::DoCompareOpWithFeedback(
 //
 // Add register <src> to accumulator.
 void InterpreterGenerator::DoAdd(InterpreterAssembler* assembler) {
-  DoBinaryOpWithFeedback<AddWithFeedbackStub>(assembler);
+  DoBinaryOpWithFeedback(assembler,
+                         &BinaryOpAssembler::Generate_AddWithFeedback);
 }
 
 // Sub <src>
 //
 // Subtract register <src> from accumulator.
 void InterpreterGenerator::DoSub(InterpreterAssembler* assembler) {
-  DoBinaryOpWithFeedback<SubtractWithFeedbackStub>(assembler);
+  DoBinaryOpWithFeedback(assembler,
+                         &BinaryOpAssembler::Generate_SubtractWithFeedback);
 }
 
 // Mul <src>
 //
 // Multiply accumulator by register <src>.
 void InterpreterGenerator::DoMul(InterpreterAssembler* assembler) {
-  DoBinaryOpWithFeedback<MultiplyWithFeedbackStub>(assembler);
+  DoBinaryOpWithFeedback(assembler,
+                         &BinaryOpAssembler::Generate_MultiplyWithFeedback);
 }
 
 // Div <src>
 //
 // Divide register <src> by accumulator.
 void InterpreterGenerator::DoDiv(InterpreterAssembler* assembler) {
-  DoBinaryOpWithFeedback<DivideWithFeedbackStub>(assembler);
+  DoBinaryOpWithFeedback(assembler,
+                         &BinaryOpAssembler::Generate_DivideWithFeedback);
 }
 
 // Mod <src>
 //
 // Modulo register <src> by accumulator.
 void InterpreterGenerator::DoMod(InterpreterAssembler* assembler) {
-  DoBinaryOpWithFeedback<ModulusWithFeedbackStub>(assembler);
+  DoBinaryOpWithFeedback(assembler,
+                         &BinaryOpAssembler::Generate_ModulusWithFeedback);
 }
 
 void InterpreterGenerator::DoBitwiseBinaryOp(Token::Value bitwise_op,
