@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d78d4b9b_8b940dff",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-22T10:43:16Z",
+      "side": 1,
+      "message": "Nit: Could the error say \"invalid table(\"+array+\"): entries have to be numbers\"?",
+      "revId": "4ec2ff45fe18d3c66276a202ab1d8ce2f241a67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
