@@ -1346,6 +1346,8 @@ enum ExternalArrayType {
   kExternalUint8ClampedArray,
 };
 
+// Static information used by SuspendGenerator bytecode & GeneratorStore, in
+// order to determine where to store bytecode offset in generator.
 enum class SuspendGeneratorFlags {
   kYield = 0,
   kYieldStar = 1,
@@ -1357,6 +1359,14 @@ enum class SuspendGeneratorFlags {
   kGeneratorTypeMask = 1 << 2,
 
   kBitWidth = 3,
+
+  // Aliases
+  kGeneratorYield = kGenerator | kYield,
+  kGeneratorYieldStar = kGenerator | kYieldStar,
+  kGeneratorAwait = kGenerator | kAwait,
+  kAsyncGeneratorYield = kAsyncGenerator | kYield,
+  kAsyncGeneratorYieldStar = kAsyncGenerator | kYieldStar,
+  kAsyncGeneratorAwait = kAsyncGenerator | kAwait
 };
 
 inline constexpr SuspendGeneratorFlags operator&(SuspendGeneratorFlags lhs,

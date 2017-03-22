@@ -4003,8 +4003,8 @@ Expression* Parser::RewriteAwaitExpression(Expression* value, int await_pos) {
   Expression* do_expr =
       factory()->NewDoExpression(do_block, PromiseVariable(), nopos);
 
-  return BuildSuspend(generator_object, do_expr, nopos,
-                      Suspend::kOnExceptionRethrow, Suspend::kAwait);
+  return factory()->NewSuspend(generator_object, do_expr, nopos,
+                               Suspend::kOnExceptionRethrow, Suspend::kAwait);
 }
 
 class NonPatternRewriter : public AstExpressionRewriter {
