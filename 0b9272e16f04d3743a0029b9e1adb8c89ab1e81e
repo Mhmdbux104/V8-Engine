@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "643c3e03_757aac33",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-22T10:41:50Z",
+      "side": 1,
+      "message": "I updated the builtin definition macro.",
+      "revId": "0b9272e16f04d3743a0029b9e1adb8c89ab1e81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21bd63a1_ede38e15",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-22T10:41:50Z",
+      "side": 1,
+      "message": "See comment below.",
+      "revId": "0b9272e16f04d3743a0029b9e1adb8c89ab1e81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
