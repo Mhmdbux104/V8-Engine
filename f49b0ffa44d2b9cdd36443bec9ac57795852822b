@@ -70,6 +70,30 @@
       "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89d8e49b_1b978916",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-22T08:39:54Z",
+      "side": 1,
+      "message": "Any reason we can\u0027t have the SuspendType enum defined in globals.h instead of ast.h? Seems like we have this for some other enums (e.g., VariableKind).",
+      "parentUuid": "cf8c5195_bbffa090",
+      "range": {
+        "startLine": 977,
+        "startChar": 2,
+        "endLine": 977,
+        "endChar": 22
+      },
+      "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
