@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19eef3c6_00b74d44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-22T15:39:24Z",
+      "side": 1,
+      "message": "1) This is \"what\" but not \"why\", pls add a 1 sentence description for \"why\"\n\n2) BUG\u003dv8:...",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "9af9b3882116ce424ff328725cc1b4fc02a73340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
