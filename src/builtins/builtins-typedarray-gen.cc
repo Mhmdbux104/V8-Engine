@@ -31,9 +31,14 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
   void CalculateExternalPointer(Node* const backing_store,
                                 Node* const byte_offset,
                                 Variable* external_pointer);
-  void DoInitialize(Node* const holder, Node* length, Node* const maybe_buffer,
-                    Node* const byte_offset, Node* byte_length,
-                    Node* const initialize, Node* const context);
+  void TypedArrayInitialize(Node* const holder, Node* length,
+                            Node* const maybe_buffer, Node* const byte_offset,
+                            Node* byte_length, Node* const initialize,
+                            Node* const context);
+
+  void DoConstructByArrayLike(Node* const holder, Node* const array_like,
+                              Node* length, Node* const element_size,
+                              Node* const context);
 };
 
 void TypedArrayBuiltinsAssembler::LoadMapAndElementsSize(Node* const array,
@@ -111,12 +116,10 @@ void TypedArrayBuiltinsAssembler::CalculateExternalPointer(
   Bind(&done);
 }
 
-void TypedArrayBuiltinsAssembler::DoInitialize(Node* const holder, Node* length,
-                                               Node* const maybe_buffer,
-                                               Node* const byte_offset,
-                                               Node* byte_length,
-                                               Node* const initialize,
-                                               Node* const context) {
+void TypedArrayBuiltinsAssembler::TypedArrayInitialize(
+    Node* const holder, Node* length, Node* const maybe_buffer,
+    Node* const byte_offset, Node* byte_length, Node* const initialize,
+    Node* const context) {
   static const int32_t fta_base_data_offset =
       FixedTypedArrayBase::kDataOffset - kHeapObjectTag;
 
@@ -280,20 +283,6 @@ void TypedArrayBuiltinsAssembler::DoInitialize(Node* const holder, Node* length,
   Bind(&done);
 }
 
-TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
-  Node* const holder = Parameter(Descriptor::kHolder);
-  Node* length = Parameter(Descriptor::kLength);
-  Node* const maybe_buffer = Parameter(Descriptor::kBuffer);
-  Node* const byte_offset = Parameter(Descriptor::kByteOffset);
-  Node* byte_length = Parameter(Descriptor::kByteLength);
-  Node* const initialize = Parameter(Descriptor::kInitialize);
-  Node* const context = Parameter(Descriptor::kContext);
-
-  DoInitialize(holder, length, maybe_buffer, byte_offset, byte_length,
-               initialize, context);
-  Return(UndefinedConstant());
-}
-
 // ES6 #sec-typedarray-length
 TF_BUILTIN(TypedArrayConstructByLength, TypedArrayBuiltinsAssembler) {
   // We know that holder cannot be an object if this builtin was called.
@@ -335,8 +324,8 @@ TF_BUILTIN(TypedArrayConstructByLength, TypedArrayBuiltinsAssembler) {
 
   Bind(&call_init);
   {
-    DoInitialize(holder, length, maybe_buffer.value(), byte_offset, byte_length,
-                 initialize, context);
+    TypedArrayInitialize(holder, length, maybe_buffer.value(), byte_offset,
+                         byte_length, initialize, context);
     Return(UndefinedConstant());
   }
 
@@ -447,8 +436,8 @@ TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
     // Force the result into a Smi, or throw a range error if it doesn't fit.
     new_length = ToSmiIndex(new_length, context, &invalid_length);
 
-    DoInitialize(holder, new_length, buffer, offset.value(),
-                 new_byte_length.value(), initialize, context);
+    TypedArrayInitialize(holder, new_length, buffer, offset.value(),
+                         new_byte_length.value(), initialize, context);
     Return(UndefinedConstant());
   }
 
@@ -489,16 +478,11 @@ TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
   }
 }
 
-TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
-  Node* const holder = Parameter(Descriptor::kHolder);
-  Node* const array_like = Parameter(Descriptor::kArrayLike);
-  Node* length = Parameter(Descriptor::kLength);
-  Node* const element_size = Parameter(Descriptor::kElementSize);
-  CSA_ASSERT(this, TaggedIsSmi(element_size));
-  Node* const context = Parameter(Descriptor::kContext);
-
+void TypedArrayBuiltinsAssembler::DoConstructByArrayLike(
+    Node* const holder, Node* const array_like, Node* length,
+    Node* const element_size, Node* const context) {
   Label call_init(this), call_runtime(this), copy_elements(this),
-      invalid_length(this);
+      invalid_length(this), done(this);
 
   // The caller has looked up length on the holder, which is observable.
   length = ToSmiLength(length, context, &invalid_length);
@@ -513,8 +497,8 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
 
   Bind(&call_init);
   {
-    DoInitialize(holder, length, NullConstant(), SmiConstant(0), byte_length,
-                 BooleanConstant(false), context);
+    TypedArrayInitialize(holder, length, NullConstant(), SmiConstant(0),
+                         byte_length, BooleanConstant(false), context);
     Goto(&copy_elements);
   }
 
@@ -524,8 +508,7 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
     Node* elements_copied =
         CallRuntime(Runtime::kTypedArrayInitializeFromArrayLike, context,
                     holder, array_like, length);
-    GotoIf(IsFalse(elements_copied), &copy_elements);
-    Return(UndefinedConstant());
+    Branch(IsFalse(elements_copied), &copy_elements, &done);
   }
 
   // If the new array wasn't initialized, then call to runtime to fill it.
@@ -533,7 +516,7 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
   {
     CallRuntime(Runtime::kTypedArrayCopyElements, context, holder, array_like,
                 length);
-    Return(UndefinedConstant());
+    Goto(&done);
   }
 
   Bind(&invalid_length);
@@ -542,6 +525,54 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
                 SmiConstant(MessageTemplate::kInvalidTypedArrayLength));
     Unreachable();
   }
+
+  Bind(&done);
+}
+
+TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
+  Node* const holder = Parameter(Descriptor::kHolder);
+  Node* const array_like = Parameter(Descriptor::kArrayLike);
+  Node* length = Parameter(Descriptor::kLength);
+  Node* const element_size = Parameter(Descriptor::kElementSize);
+  CSA_ASSERT(this, TaggedIsSmi(element_size));
+  Node* const context = Parameter(Descriptor::kContext);
+
+  DoConstructByArrayLike(holder, array_like, length, element_size, context);
+  Return(UndefinedConstant());
+}
+
+TF_BUILTIN(TypedArrayConstructByTypedArray, TypedArrayBuiltinsAssembler) {
+  Node* const holder = Parameter(Descriptor::kHolder);
+  Node* const typed_array = Parameter(Descriptor::kTypedArray);
+  Node* const element_size = Parameter(Descriptor::kElementSize);
+  CSA_ASSERT(this, TaggedIsSmi(element_size));
+  Node* const context = Parameter(Descriptor::kContext);
+
+  Node* const src_data =
+      LoadObjectField(typed_array, JSArrayBufferView::kBufferOffset);
+  // TODO(petermarshall): Check if src_data is detached.
+
+  Node* const length =
+      LoadObjectField(typed_array, JSTypedArray::kLengthOffset);
+
+  DoConstructByArrayLike(holder, typed_array, length, element_size, context);
+
+  Node* const native_context = LoadNativeContext(context);
+  Node* const array_buffer =
+      LoadContextElement(native_context, Context::ARRAY_BUFFER_FUN_INDEX);
+
+  Node* const buffer_constructor =
+      SpeciesConstructor(context, src_data, array_buffer);
+
+  Node* const prototype = GetProperty(context, buffer_constructor,
+                                      isolate()->factory()->prototype_string());
+
+  Node* const holder_buffer =
+      LoadObjectField(holder, JSArrayBufferView::kBufferOffset);
+  CallRuntime(Runtime::kInternalSetPrototype, context, holder_buffer,
+              prototype);
+
+  Return(UndefinedConstant());
 }
 
 void TypedArrayBuiltinsAssembler::GenerateTypedArrayPrototypeGetter(
