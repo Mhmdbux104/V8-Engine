@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b6111dfd_2effea71",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-23T16:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ea62fe_8b37fe58",
+      "range": {
+        "startLine": 159,
+        "startChar": 61,
+        "endLine": 159,
+        "endChar": 65
+      },
+      "revId": "2240d5a257c91c844832d7de66c17afe13f6ce89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2d5dde0_4d34e841",
         "filename": "src/parsing/func-name-inferrer.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-23T15:30:51Z",
       "side": 1,
       "message": "Why do we need to construct the string in the reverse order? Isn\u0027t it just an artifact of the previous implementation?",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "2240d5a257c91c844832d7de66c17afe13f6ce89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d63c9fe9_cc740a5e",
+        "filename": "src/parsing/func-name-inferrer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-23T16:06:10Z",
+      "side": 1,
+      "message": "Removed.\n\nI thought I had a really good reason, but.. I don\u0027t. :-)",
+      "parentUuid": "b2d5dde0_4d34e841",
       "range": {
         "startLine": 74,
         "startChar": 10,
