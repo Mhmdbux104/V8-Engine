@@ -2520,15 +2520,19 @@ class Suspend final : public Expression {
   }
 
   int suspend_id() const { return suspend_id_; }
-  Flags suspend_type() const {
-    return static_cast<Flags>(FlagsField::decode(bit_field_) &
-                              Flags::kSuspendTypeMask);
-  }
+  Flags flags() const { return FlagsField::decode(bit_field_); }
+  Flags suspend_type() const { return flags() & Flags::kSuspendTypeMask; }
+  Flags generator_type() const { return flags() & Flags::kGeneratorTypeMask; }
   bool is_yield() const { return suspend_type() == Flags::kYield; }
   bool is_yield_star() const { return suspend_type() == Flags::kYieldStar; }
   bool is_await() const { return suspend_type() == Flags::kAwait; }
   bool is_async_generator() const {
-    return (suspend_type() & Flags::kGeneratorTypeMask) == kAsyncGenerator;
+    return generator_type() == kAsyncGenerator;
+  }
+  inline bool IsNonInitialAsyncGeneratorYield() const {
+    // Return true if is_async_generator() && !is_await() && yield_id() > 0
+    return suspend_id() > 0 &&
+           (flags() & Flags::kAsyncGeneratorAwait) == Flags::kAsyncGenerator;
   }
 
   void set_generator_object(Expression* e) { generator_object_ = e; }
@@ -2558,9 +2562,8 @@ class Suspend final : public Expression {
 
   class OnExceptionField
       : public BitField<OnException, Expression::kNextBitFieldIndex, 1> {};
-  static constexpr int kFlagsBitWidth = static_cast<int>(Flags::kBitWidth);
-  class FlagsField
-      : public BitField<Flags, OnExceptionField::kNext, kFlagsBitWidth> {};
+  class FlagsField : public BitField<Flags, OnExceptionField::kNext,
+                                     static_cast<int>(Flags::kBitWidth)> {};
 };
 
 

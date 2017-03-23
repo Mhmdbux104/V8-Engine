@@ -78,6 +78,19 @@ class TestTypeOfFlags {
   DISALLOW_IMPLICIT_CONSTRUCTORS(TestTypeOfFlags);
 };
 
+class SuspendGeneratorBytecodeFlags {
+ public:
+  class FlagsBits
+      : public BitField8<SuspendGeneratorFlags, 0,
+                         static_cast<int>(SuspendGeneratorFlags::kBitWidth)> {};
+
+  static uint8_t Encode(SuspendGeneratorFlags suspend_type);
+  static SuspendGeneratorFlags Decode(uint8_t flags);
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(SuspendGeneratorBytecodeFlags);
+};
+
 }  // namespace interpreter
 }  // namespace internal
 }  // namespace v8
