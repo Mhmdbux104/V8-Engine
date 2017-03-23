@@ -10,8 +10,8 @@
 namespace v8 {
 namespace internal {
 
+class AstConsString;
 class AstRawString;
-class AstString;
 class AstValueFactory;
 class FunctionLiteral;
 
@@ -105,11 +105,11 @@ class FuncNameInferrer : public ZoneObject {
   Zone* zone() const { return zone_; }
 
   // Constructs a full name in dotted notation from gathered names.
-  const AstString* MakeNameFromStack();
+  const AstConsString* MakeNameFromStack();
 
   // A helper function for MakeNameFromStack.
-  const AstString* MakeNameFromStackHelper(int pos,
-                                               const AstString* prev);
+  const AstConsString* MakeNameFromStackHelper(int pos,
+                                               const AstConsString* prev);
 
   // Performs name inferring for added functions.
   void InferFunctionsNames();

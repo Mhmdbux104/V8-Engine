@@ -53,35 +53,30 @@ void FuncNameInferrer::RemoveAsyncKeywordFromEnd() {
   }
 }
 
-const AstString* FuncNameInferrer::MakeNameFromStack() {
-  return MakeNameFromStackHelper(0, ast_value_factory_->empty_string());
-}
-
-const AstString* FuncNameInferrer::MakeNameFromStackHelper(
-    int pos, const AstString* prev) {
-  if (pos >= names_stack_.length()) return prev;
-  if (pos < names_stack_.length() - 1 &&
-      names_stack_.at(pos).type == kVariableName &&
-      names_stack_.at(pos + 1).type == kVariableName) {
+const AstConsString* FuncNameInferrer::MakeNameFromStack() {
+  // We'll iterate backwards over the 'stack', because we need to keep
+  // the last name in a sequence of variable names. We'll then reverse the
+  // result string at the end to get the correct sequence.
+  AstConsString* result = ast_value_factory_->NewConsString();
+  for (int pos = names_stack_.length() - 1; pos >= 0; pos--) {
     // Skip consecutive variable declarations.
-    return MakeNameFromStackHelper(pos + 1, prev);
-  } else {
-    if (prev->length() > 0) {
-      const AstRawString* name = names_stack_.at(pos).name;
-      if (prev->length() + name->length() + 1 > String::kMaxLength) return prev;
-      const AstConsString* curr = ast_value_factory_->NewConsString(
-          ast_value_factory_->dot_string(), name);
-      curr = ast_value_factory_->NewConsString(prev, curr);
-      return MakeNameFromStackHelper(pos + 1, curr);
-    } else {
-      return MakeNameFromStackHelper(pos + 1, names_stack_.at(pos).name);
+    if (pos < names_stack_.length() - 1 &&
+        names_stack_.at(pos).type == kVariableName &&
+        names_stack_.at(pos + 1).type == kVariableName) {
+      continue;
     }
+    // Add name. Seperate names with ".".
+    if (!result->IsEmpty()) {
+      result->AddString(ast_value_factory_->dot_string());
+    }
+    result->AddString(names_stack_.at(pos).name);
   }
+  result->Reverse();
+  return result;
 }
-
 
 void FuncNameInferrer::InferFunctionsNames() {
-  const AstString* func_name = MakeNameFromStack();
+  const AstConsString* func_name = MakeNameFromStack();
   for (int i = 0; i < funcs_to_infer_.length(); ++i) {
     funcs_to_infer_[i]->set_raw_inferred_name(func_name);
   }
