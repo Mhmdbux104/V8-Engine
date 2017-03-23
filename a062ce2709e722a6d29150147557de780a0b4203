@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc19994b_b0806fd3",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-23T17:26:49Z",
+      "side": 1,
+      "message": "The reason is Parser::AddAccessorPrefixToFunctionName, which creates a Function \u0027raw name\u0027 by concatenating two strings.\n\nI could also implement some simple string arithmetic on AstRawStrings, so that I can generate an AstRawString to capture the addition of two other AstRawStrings. But that seemed a bit silly given that we have a cons string to avoid exactly that. Would you prefer that?",
+      "parentUuid": "ecef6d92_e8f5d137",
+      "range": {
+        "startLine": 2753,
+        "startChar": 8,
+        "endLine": 2753,
+        "endChar": 21
+      },
+      "revId": "a062ce2709e722a6d29150147557de780a0b4203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "324a0b1c_c9cf167b",
         "filename": "src/parsing/func-name-inferrer.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "614d43dd_2cf7abfa",
+        "filename": "src/parsing/func-name-inferrer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-23T17:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "324a0b1c_c9cf167b",
+      "range": {
+        "startLine": 111,
+        "startChar": 23,
+        "endLine": 111,
+        "endChar": 46
+      },
+      "revId": "a062ce2709e722a6d29150147557de780a0b4203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99438b93_2894c57d",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-23T17:02:16Z",
       "side": 1,
       "message": "Here and below you artificially create a cons string even though it should be just the raw string.",
+      "range": {
+        "startLine": 3263,
+        "startChar": 32,
+        "endLine": 3263,
+        "endChar": 49
+      },
+      "revId": "a062ce2709e722a6d29150147557de780a0b4203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d2eeab_90803bd8",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3263,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-23T17:26:49Z",
+      "side": 1,
+      "message": "That would depend on whether we stick with raw_name being an AstConsString or not.",
+      "parentUuid": "99438b93_2894c57d",
       "range": {
         "startLine": 3263,
         "startChar": 32,
