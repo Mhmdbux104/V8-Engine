@@ -56,34 +56,36 @@ function assertAsyncDone(iteration) {
 })();
 
 // resolve/finally/then
-(function() {
+testAsync(t => {
+  t.plan(1);
   Promise.resolve(3).finally().then(
     x => {
-      assertEqualsAsync(3, x);
+      t.assertEquals(3, x);
     },
-    assertUnreachable
+    t.assertUnreachable
   );
-  assertAsyncRan();
-})();
+});
 
 // reject/finally/then
-(function() {
-  Promise.reject(3).finally().then(assertUnreachable, x => {
-    assertEqualsAsync(3, x);
-  });
-  assertAsyncRan();
-})();
+testAsync(t => {
+  t.plan(1);
+  Promise.reject(3).finally().then(
+    t.assertUnreachable,
+    x => {
+      t.assertEquals(3, x);
+    });
+});
 
 // resolve/finally-return-notcallable/then
-(function() {
+testAsync(t => {
+  t.plan(1);
   Promise.resolve(3).finally(2).then(
     x => {
-      assertEqualsAsync(3, x);
+      t.assertEquals(3, x);
     },
-    assertUnreachable
+    t.assertUnreachable
   );
-  assertAsyncRan();
-})();
+});
 
 // reject/finally-return-notcallable/then
 (function() {
