@@ -94,6 +94,30 @@
       "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a95767d9_d227dfbe",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-23T18:08:47Z",
+      "side": 1,
+      "message": "There are a few uses in src/compiler that don\u0027t include ast.h. It may be possible to get rid of them, I dunno. I\u0027d like to look at that in a later cleanup.",
+      "parentUuid": "89d8e49b_1b978916",
+      "range": {
+        "startLine": 977,
+        "startChar": 2,
+        "endLine": 977,
+        "endChar": 22
+      },
+      "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
