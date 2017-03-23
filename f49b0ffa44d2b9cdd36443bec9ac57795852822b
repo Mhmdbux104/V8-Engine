@@ -118,6 +118,30 @@
       "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e2d051_78ad0fc9",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-23T18:12:30Z",
+      "side": 1,
+      "message": "My suggestion was to move SuspendType (previously YieldType before the rename) out of ast.H and into globals.h so it could be used everywhere instead of having a seperate SuspendGeneratorType.",
+      "parentUuid": "a95767d9_d227dfbe",
+      "range": {
+        "startLine": 977,
+        "startChar": 2,
+        "endLine": 977,
+        "endChar": 22
+      },
+      "revId": "f49b0ffa44d2b9cdd36443bec9ac57795852822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
