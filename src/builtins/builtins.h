@@ -246,6 +246,7 @@ class Isolate;
   TFS(LoadIC_Miss, BUILTIN, kNoExtraICState, LoadWithVector, 1)                \
   TFS(LoadIC_Slow, HANDLER, Code::LOAD_IC, LoadWithVector, 1)                  \
   TFS(LoadIC_Uninitialized, BUILTIN, kNoExtraICState, LoadWithVector, 1)       \
+  TFS(StoreGlobalIC_Slow, HANDLER, Code::STORE_GLOBAL_IC, StoreWithVector, 1)  \
   TFS(StoreIC_Miss, BUILTIN, kNoExtraICState, StoreWithVector, 1)              \
   ASH(StoreIC_Setter_ForDeopt, BUILTIN, kNoExtraICState)                       \
   TFS(StoreIC_Uninitialized, BUILTIN, kNoExtraICState, StoreWithVector, 1)     \
