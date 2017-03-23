@@ -212,10 +212,8 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
     frame_pointer = it.frame()->fp();
   }
 
-  trap_handler::ClearThreadInWasm();
   bool success = instance->debug_info()->RunInterpreter(frame_pointer,
                                                         func_index, arg_buffer);
-  trap_handler::SetThreadInWasm();
 
   if (!success) {
     DCHECK(isolate->has_pending_exception());
@@ -227,6 +225,8 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
 RUNTIME_FUNCTION(Runtime_WasmStackGuard) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
+  DCHECK(trap_handler::IsThreadInWasm());
+  trap_handler::SetAndRestoreThreadInWasm restore_thread_in_wasm(false);
 
   // Set the current isolate's context.
   DCHECK_NULL(isolate->context());
