@@ -59,16 +59,23 @@ function testGrowMemoryReadWrite32() {
     assertTraps(kTrapMemOutOfBounds, peek);
   }
 
+  print("b");
+
   assertEquals(1, growMem(3));
+
+  print("b.1");
 
   for (offset = kPageSize; offset <= 4*kPageSize -4; offset+=4) {
     poke(20);
     assertEquals(20, peek());
   }
+  print("b.2");
   for (offset = 4*kPageSize - 3; offset < 4*kPageSize + 4; offset++) {
     assertTraps(kTrapMemOutOfBounds, poke);
     assertTraps(kTrapMemOutOfBounds, peek);
   }
+
+  print("d");
 
   assertEquals(4, growMem(15));
 
@@ -84,8 +91,10 @@ function testGrowMemoryReadWrite32() {
     assertTraps(kTrapMemOutOfBounds, poke);
     assertTraps(kTrapMemOutOfBounds, peek);
   }
+  print("e");
 }
 
+print("testGrowMemoryReadWrite32");
 testGrowMemoryReadWrite32();
 
 function testGrowMemoryReadWrite16() {
@@ -133,6 +142,7 @@ function testGrowMemoryReadWrite16() {
   }
 }
 
+print("testGrowMemoryReadWrite16");
 testGrowMemoryReadWrite16();
 
 function testGrowMemoryReadWrite8() {
@@ -180,6 +190,7 @@ function testGrowMemoryReadWrite8() {
   }
 }
 
+print("testGrowMemoryReadWrite8");
 testGrowMemoryReadWrite8();
 
 function testGrowMemoryZeroInitialSize() {
@@ -214,6 +225,7 @@ function testGrowMemoryZeroInitialSize() {
   assertEquals(20, peek());
 }
 
+print("testGrowMemoryZeroInitialSize");
 testGrowMemoryZeroInitialSize();
 
 function testGrowMemoryZeroInitialSize32() {
@@ -240,6 +252,7 @@ function testGrowMemoryZeroInitialSize32() {
   }
 }
 
+print("testGrowMemoryZeroInitialSize32");
 testGrowMemoryZeroInitialSize32();
 
 function testGrowMemoryZeroInitialSize16() {
@@ -266,6 +279,7 @@ function testGrowMemoryZeroInitialSize16() {
   }
 }
 
+print("testGrowMemoryZeroInitialSize16");
 testGrowMemoryZeroInitialSize16();
 
 function testGrowMemoryZeroInitialSize8() {
@@ -292,6 +306,7 @@ function testGrowMemoryZeroInitialSize8() {
   }
 }
 
+print("testGrowMemoryZeroInitialSize8");
 testGrowMemoryZeroInitialSize8();
 
 function testGrowMemoryTrapMaxPagesZeroInitialMemory() {
@@ -303,6 +318,7 @@ function testGrowMemoryTrapMaxPagesZeroInitialMemory() {
   assertEquals(-1, growMem(maxPages));
 }
 
+print("testGrowMemoryTrapMaxPagesZeroInitialMemory");
 testGrowMemoryTrapMaxPagesZeroInitialMemory();
 
 function testGrowMemoryTrapMaxPages() {
@@ -314,6 +330,7 @@ function testGrowMemoryTrapMaxPages() {
   assertEquals(-1, growMem(maxPages));
 }
 
+print("testGrowMemoryTrapMaxPages");
 testGrowMemoryTrapMaxPages();
 
 function testGrowMemoryTrapsWithNonSmiInput() {
@@ -326,6 +343,7 @@ function testGrowMemoryTrapsWithNonSmiInput() {
   assertEquals(-1, growMem(-1));
 };
 
+print("testGrowMemoryTrapsWithNonSmiInput");
 testGrowMemoryTrapsWithNonSmiInput();
 
 function testGrowMemoryCurrentMemory() {

@@ -28,6 +28,7 @@
 #include <atomic>
 #include <limits>
 
+#include "src/base/logging.h"
 #include "src/trap-handler/trap-handler-internal.h"
 #include "src/trap-handler/trap-handler.h"
 
@@ -81,6 +82,7 @@ int RegisterHandlerData(void* base, size_t size,
                         size_t num_protected_instructions,
                         ProtectedInstructionData* protected_instructions) {
   // TODO(eholk): in debug builds, make sure this data isn't already registered.
+  DCHECK(!IsThreadInWasm());
 
   CodeProtectionInfo* data = CreateHandlerData(
       base, size, num_protected_instructions, protected_instructions);
@@ -150,17 +152,24 @@ int RegisterHandlerData(void* base, size_t size,
 }
 
 void ReleaseHandlerData(int index) {
+  DCHECK(!IsThreadInWasm());
+  CHECK_GE(index, 0);
+
+  size_t raw_index = index;
+
   // Remove the data from the global list if it's there.
   CodeProtectionInfo* data = nullptr;
   {
     MetadataLock lock;
 
-    data = gCodeObjects[index].code_info;
-    gCodeObjects[index].code_info = nullptr;
+    CHECK_LT(raw_index, gNumCodeObjects);
+
+    data = gCodeObjects[raw_index].code_info;
+    gCodeObjects[raw_index].code_info = nullptr;
 
     // +1 because we reserve {next_entry == 0} to indicate a fresh list entry.
-    gCodeObjects[index].next_free = gNextCodeObject + 1;
-    gNextCodeObject = index;
+    gCodeObjects[raw_index].next_free = gNextCodeObject + 1;
+    gNextCodeObject = raw_index;
   }
   // TODO(eholk): on debug builds, ensure there are no more copies in
   // the list.
