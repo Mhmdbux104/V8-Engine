@@ -65,12 +65,53 @@ void MergeControlToEnd(JSGraph* jsgraph, Node* node) {
   }
 }
 
+Node* BuildModifyThreadInWasmFlag(bool new_value, JSGraph* jsgraph,
+                                  Node** effect_ptr, Node* control) {
+  // TODO(eholk): generate code to modify the thread-local storage directly,
+  // rather than calling the runtime.
+  if (!trap_handler::UseTrapHandler()) {
+    return *effect_ptr;
+  }
+
+  const Runtime::FunctionId f =
+      new_value ? Runtime::kSetThreadInWasm : Runtime::kClearThreadInWasm;
+  const Runtime::Function* fun = Runtime::FunctionForId(f);
+  DCHECK_EQ(0, fun->nargs);
+  const CallDescriptor* desc = Linkage::GetRuntimeCallDescriptor(
+      jsgraph->zone(), f, fun->nargs, Operator::kNoProperties,
+      CallDescriptor::kNoFlags);
+  // CEntryStubConstant nodes have to be created and cached in the main
+  // thread. At the moment this is only done for CEntryStubConstant(1).
+  DCHECK_EQ(1, fun->result_size);
+  // At the moment we only allow 3 parameters. If more parameters are needed,
+  // increase this constant accordingly.
+  Node* inputs[] = {jsgraph->CEntryStubConstant(fun->result_size),
+                    jsgraph->ExternalConstant(
+                        ExternalReference(f, jsgraph->isolate())),  // ref
+                    jsgraph->Int32Constant(fun->nargs),             // arity
+                    jsgraph->NoContextConstant(),
+                    *effect_ptr,
+                    control};
+
+  Node* node = jsgraph->graph()->NewNode(jsgraph->common()->Call(desc),
+                                         arraysize(inputs), inputs);
+  *effect_ptr = node;
+  return node;
+}
+
 // Only call this function for code which is not reused across instantiations,
 // as we do not patch the embedded context.
 Node* BuildCallToRuntimeWithContext(Runtime::FunctionId f, JSGraph* jsgraph,
                                     Node* context, Node** parameters,
                                     int parameter_count, Node** effect_ptr,
                                     Node* control) {
+  // Setting and clearing the thread-in-wasm flag should not be done as a normal
+  // runtime call.
+  DCHECK(f != Runtime::kSetThreadInWasm);
+  DCHECK(f != Runtime::kClearThreadInWasm);
+  // We're leaving Wasm code, so clear the flag.
+  BuildModifyThreadInWasmFlag(false, jsgraph, effect_ptr, control);
+
   const Runtime::Function* fun = Runtime::FunctionForId(f);
   CallDescriptor* desc = Linkage::GetRuntimeCallDescriptor(
       jsgraph->zone(), f, fun->nargs, Operator::kNoProperties,
@@ -98,6 +139,10 @@ Node* BuildCallToRuntimeWithContext(Runtime::FunctionId f, JSGraph* jsgraph,
   Node* node =
       jsgraph->graph()->NewNode(jsgraph->common()->Call(desc), count, inputs);
   *effect_ptr = node;
+
+  // Restore the thread-in-wasm flag, since we have returned to Wasm.
+  BuildModifyThreadInWasmFlag(true, jsgraph, effect_ptr, control);
+
   return node;
 }
 
@@ -1661,7 +1706,7 @@ Node* WasmGraphBuilder::GrowMemory(Node* input) {
 
   result = check_input_range.Phi(MachineRepresentation::kWord32, result,
                                  jsgraph()->Int32Constant(-1));
-  *effect_ = graph()->NewNode(jsgraph()->common()->EffectPhi(2), call,
+  *effect_ = graph()->NewNode(jsgraph()->common()->EffectPhi(2), *effect_,
                               old_effect, check_input_range.merge);
   *control_ = check_input_range.merge;
   return result;
@@ -2579,13 +2624,7 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
   }
 
   // Set the ThreadInWasm flag before we do the actual call.
-  if (trap_handler::UseTrapHandler()) {
-    // TODO(eholk): Set the flag directly without a runtime call. We should be
-    // able to store directly to a location in the isolate (later TLS) that sets
-    // the g_thread_in_wasm_code flag.
-    BuildCallToRuntime(Runtime::kSetThreadInWasm, jsgraph(), nullptr, 0,
-                       effect_, *control_);
-  }
+  BuildModifyThreadInWasmFlag(true, jsgraph(), effect_, *control_);
 
   args[pos++] = *effect_;
   args[pos++] = *control_;
@@ -2598,13 +2637,7 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
   *effect_ = call;
 
   // Clear the ThreadInWasmFlag
-  if (trap_handler::UseTrapHandler()) {
-    // TODO(eholk): Set the flag directly without a runtime call. We should be
-    // able to store directly to a location in the isolate (later TLS) that sets
-    // the g_thread_in_wasm_code flag.
-    BuildCallToRuntime(Runtime::kClearThreadInWasm, jsgraph(), nullptr, 0,
-                       effect_, *control_);
-  }
+  BuildModifyThreadInWasmFlag(false, jsgraph(), effect_, *control_);
 
   Node* retval = call;
   Node* jsval = ToJS(
@@ -2653,10 +2686,7 @@ void WasmGraphBuilder::BuildWasmToJSWrapper(Handle<JSReceiver> target,
 
   Node* call = nullptr;
 
-  if (trap_handler::UseTrapHandler()) {
-    BuildCallToRuntime(Runtime::kClearThreadInWasm, jsgraph(), nullptr, 0,
-                       effect_, *control_);
-  }
+  BuildModifyThreadInWasmFlag(false, jsgraph(), effect_, *control_);
 
   if (target->IsJSFunction()) {
     Handle<JSFunction> function = Handle<JSFunction>::cast(target);
@@ -2721,10 +2751,7 @@ void WasmGraphBuilder::BuildWasmToJSWrapper(Handle<JSReceiver> target,
   *effect_ = call;
   SetSourcePosition(call, 0);
 
-  if (trap_handler::UseTrapHandler()) {
-    BuildCallToRuntime(Runtime::kSetThreadInWasm, jsgraph(), nullptr, 0,
-                       effect_, *control_);
-  }
+  BuildModifyThreadInWasmFlag(true, jsgraph(), effect_, *control_);
 
   // Convert the return value back.
   Node* val = sig->return_count() == 0
@@ -2857,26 +2884,9 @@ Node* WasmGraphBuilder::CurrentMemoryPages() {
   DCHECK_EQ(wasm::kWasmOrigin, module_->module->origin);
   DCHECK_NOT_NULL(module_);
   DCHECK_NOT_NULL(module_->instance);
-
-  Runtime::FunctionId function_id = Runtime::kWasmMemorySize;
-  const Runtime::Function* function = Runtime::FunctionForId(function_id);
-  CallDescriptor* desc = Linkage::GetRuntimeCallDescriptor(
-      jsgraph()->zone(), function_id, function->nargs, Operator::kNoThrow,
-      CallDescriptor::kNoFlags);
-  Node* inputs[] = {
-      jsgraph()->CEntryStubConstant(function->result_size),  // C entry
-      jsgraph()->ExternalConstant(
-          ExternalReference(function_id, jsgraph()->isolate())),  // ref
-      jsgraph()->Int32Constant(function->nargs),                  // arity
-      jsgraph()->HeapConstant(module_->instance->context),        // context
-      *effect_,
-      *control_};
-  Node* call = graph()->NewNode(jsgraph()->common()->Call(desc),
-                                static_cast<int>(arraysize(inputs)), inputs);
-
+  Node* call = BuildCallToRuntime(Runtime::kWasmMemorySize, jsgraph(), nullptr,
+                                  0, effect_, *control_);
   Node* result = BuildChangeSmiToInt32(call);
-
-  *effect_ = call;
   return result;
 }
 

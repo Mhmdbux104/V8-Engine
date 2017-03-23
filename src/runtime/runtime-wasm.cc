@@ -170,11 +170,13 @@ RUNTIME_FUNCTION(Runtime_WasmGetCaughtExceptionValue) {
 }
 
 RUNTIME_FUNCTION(Runtime_SetThreadInWasm) {
+  // fprintf(stderr, "Runtime_SetThreadInWasm\n");
   trap_handler::SetThreadInWasm();
   return isolate->heap()->undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_ClearThreadInWasm) {
+  // fprintf(stderr, "Runtime_ClearThreadInWasm\n");
   trap_handler::ClearThreadInWasm();
   return isolate->heap()->undefined_value();
 }
@@ -227,6 +229,8 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
 RUNTIME_FUNCTION(Runtime_WasmStackGuard) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
+  DCHECK(trap_handler::IsThreadInWasm());
+  trap_handler::SetAndRestoreThreadInWasm restore_thread_in_wasm(false);
 
   // Set the current isolate's context.
   DCHECK_NULL(isolate->context());

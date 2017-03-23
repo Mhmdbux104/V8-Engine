@@ -75,12 +75,33 @@ inline void SetThreadInWasm() {
     g_thread_in_wasm_code = true;
   }
 }
+
 inline void ClearThreadInWasm() {
   if (UseTrapHandler()) {
     DCHECK(IsThreadInWasm());
     g_thread_in_wasm_code = false;
   }
 }
+
+// This class is used when we need to temporarily change and then restore the
+// {g_thread_in_wasm_code} flag, such as when calling runtime functions.
+class SetAndRestoreThreadInWasm final {
+  bool thread_in_wasm_;
+
+ public:
+  explicit SetAndRestoreThreadInWasm(bool new_value)
+      : thread_in_wasm_(g_thread_in_wasm_code) {
+    if (UseTrapHandler()) {
+      g_thread_in_wasm_code = new_value;
+    }
+  }
+
+  ~SetAndRestoreThreadInWasm() {
+    if (UseTrapHandler()) {
+      g_thread_in_wasm_code = thread_in_wasm_;
+    }
+  }
+};
 
 bool RegisterDefaultSignalHandler();
 
