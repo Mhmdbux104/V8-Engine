@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17826323_67845186",
+        "filename": "src/builtins/builtins-handler-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-23T15:15:49Z",
+      "side": 1,
+      "message": "This stub doesn\u0027t really seem necessary?",
+      "revId": "11a8b455e64fd37b95f701dc71b35cfd73e0f325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7284bf_8b564ecc",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-23T15:15:49Z",
+      "side": 1,
+      "message": "Not necessary I guess if we don\u0027t introduce the new global slow case.",
+      "revId": "11a8b455e64fd37b95f701dc71b35cfd73e0f325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
