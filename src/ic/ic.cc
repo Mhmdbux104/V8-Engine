@@ -1149,7 +1149,8 @@ Handle<Object> LoadIC::GetMapIndependentHandler(LookupIterator* lookup) {
 
         Handle<Object> getter(AccessorPair::cast(*accessors)->getter(),
                               isolate());
-        if (!getter->IsJSFunction() && !getter->IsFunctionTemplateInfo()) {
+        if (getter->IsFunctionTemplateInfo()) break;
+        if (!getter->IsJSFunction()) {
           TRACE_HANDLER_STATS(isolate(), LoadIC_SlowStub);
           return slow_stub();
         }
@@ -1167,12 +1168,12 @@ Handle<Object> LoadIC::GetMapIndependentHandler(LookupIterator* lookup) {
               LoadHandler::LoadAccessor(isolate(), lookup->GetAccessorIndex());
 
           if (receiver_is_holder) return smi_handler;
-        } else if (receiver_is_holder && !holder->IsJSGlobalObject()) {
-          TRACE_HANDLER_STATS(isolate(), LoadIC_LoadNormalDH);
-          return LoadHandler::LoadNormal(isolate());
         } else if (holder->IsJSGlobalObject()) {
           TRACE_HANDLER_STATS(isolate(), LoadIC_LoadGlobalFromPrototypeDH);
           smi_handler = LoadHandler::LoadGlobal(isolate());
+        } else if (receiver_is_holder) {
+          TRACE_HANDLER_STATS(isolate(), LoadIC_LoadNormalDH);
+          return LoadHandler::LoadNormal(isolate());
         } else {
           TRACE_HANDLER_STATS(isolate(), LoadIC_LoadNormalFromPrototypeDH);
           smi_handler = LoadHandler::LoadNormal(isolate());
