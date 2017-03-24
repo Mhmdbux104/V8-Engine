@@ -1118,6 +1118,7 @@
         'objects.cc',
         'objects.h',
         'objects/descriptor-array.h',
+        'objects/frame-array.h',
         'objects/literal-objects.cc',
         'objects/literal-objects.h',
         'objects/module-info.h',
