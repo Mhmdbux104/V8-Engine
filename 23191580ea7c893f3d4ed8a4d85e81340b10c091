@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43a5d761_fafd05c3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-24T23:56:22Z",
+      "side": 1,
+      "message": "This portion should be a DCHECK_EQ; other this variables need no hole checks.",
+      "range": {
+        "startLine": 2077,
+        "startChar": 29,
+        "endLine": 2077,
+        "endChar": 54
+      },
+      "revId": "23191580ea7c893f3d4ed8a4d85e81340b10c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cbe66f3_bfaff1f1",
+        "filename": "src/messages.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-24T23:56:22Z",
+      "side": 1,
+      "message": "I think this can be even more helpful, something like \"Cannot access \u0027this\u0027 before calling super constructor\".",
+      "revId": "23191580ea7c893f3d4ed8a4d85e81340b10c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
