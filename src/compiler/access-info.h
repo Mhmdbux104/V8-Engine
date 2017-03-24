@@ -64,6 +64,7 @@ class PropertyAccessInfo final {
     kDataField,
     kDataConstantField,
     kAccessorConstant,
+    kNormal,
     kGeneric
   };
 
@@ -81,6 +82,7 @@ class PropertyAccessInfo final {
   static PropertyAccessInfo AccessorConstant(MapList const& receiver_maps,
                                              Handle<Object> constant,
                                              MaybeHandle<JSObject> holder);
+  static PropertyAccessInfo Normal(MapList const& receiver_maps);
   static PropertyAccessInfo Generic(MapList const& receiver_maps);
 
   PropertyAccessInfo();
@@ -94,6 +96,7 @@ class PropertyAccessInfo final {
   // is done.
   bool IsDataConstantField() const { return kind() == kDataConstantField; }
   bool IsAccessorConstant() const { return kind() == kAccessorConstant; }
+  bool IsNormal() const { return kind() == kNormal; }
   bool IsGeneric() const { return kind() == kGeneric; }
 
   bool HasTransitionMap() const { return !transition_map().is_null(); }

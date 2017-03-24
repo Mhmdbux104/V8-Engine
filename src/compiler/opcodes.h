@@ -347,6 +347,7 @@
   V(ArrayBufferWasNeutered)         \
   V(EnsureWritableFastElements)     \
   V(MaybeGrowFastElements)          \
+  V(MaybeLoadFastNormal)            \
   V(TransitionElementsKind)
 
 #define SIMPLIFIED_OP_LIST(V)                 \

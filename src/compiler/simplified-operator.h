@@ -439,6 +439,9 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   // maybe-grow-fast-elements object, elements, index, length
   const Operator* MaybeGrowFastElements(GrowFastElementsFlags flags);
 
+  // maybe-load-fast-normal object, name
+  const Operator* MaybeLoadFastNormal();
+
   // transition-elements-kind object, from-map, to-map
   const Operator* TransitionElementsKind(ElementsTransition transition);
 

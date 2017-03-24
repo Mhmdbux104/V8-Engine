@@ -169,6 +169,19 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
   NamedAccess const& p = NamedAccessOf(node->op());
   Callable callable = CodeFactory::LoadICInOptimizedCode(isolate());
+#if 0
+  LoadICNexus nexus(p.feedback().vector(), p.feedback().slot());
+  OFStream os(stdout);
+  // os << "STATE: " << nexus.ic_state() << std::endl;
+  if (nexus.ic_state() == MONOMORPHIC) {
+    os << "*** " << Brief(*p.name()) << std::endl;
+    MapHandleList maps;
+    nexus.ExtractMaps(&maps);
+    for (int i = 0; i < maps.length(); ++i) {
+      maps[i]->Print();
+    }
+  }
+#endif
   Node* vector = jsgraph()->HeapConstant(p.feedback().vector());
   node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.name()));
   node->InsertInput(zone(), 2, jsgraph()->SmiConstant(p.feedback().index()));

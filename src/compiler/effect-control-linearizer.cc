@@ -788,6 +788,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kMaybeGrowFastElements:
       result = LowerMaybeGrowFastElements(node, frame_state);
       break;
+    case IrOpcode::kMaybeLoadFastNormal:
+      result = LowerMaybeLoadFastNormal(node, frame_state);
+      break;
     case IrOpcode::kTransitionElementsKind:
       LowerTransitionElementsKind(node);
       break;
@@ -2511,6 +2514,28 @@ Node* EffectControlLinearizer::LowerMaybeGrowFastElements(Node* node,
   }
   __ Bind(&done);
   return done.PhiAt(0);
+}
+
+Node* EffectControlLinearizer::LowerMaybeLoadFastNormal(Node* node,
+                                                        Node* frame_state) {
+  Node* object = node->InputAt(0);
+  Node* name = node->InputAt(1);
+
+  // Load the property with the given {name} from the normalized {object}.
+  Operator::Properties properties = Operator::kEliminatable;
+  Callable callable = CodeFactory::LoadFastNormal(isolate());
+  CallDescriptor::Flags flags = CallDescriptor::kNoFlags;
+  CallDescriptor const* const desc = Linkage::GetStubCallDescriptor(
+      isolate(), graph()->zone(), callable.descriptor(), 0, flags, properties);
+  Node* value = __ Call(desc, __ HeapConstant(callable.code()), object, name,
+                        __ NoContextConstant());
+
+  // Ensure that we were able to succeed the load.
+  // TODO(turbofan): We use kHole here; come up with a better reason.
+  Node* check = __ WordEqual(value, __ TheHoleConstant());
+  __ DeoptimizeIf(DeoptimizeReason::kHole, check, frame_state);
+
+  return value;
 }
 
 void EffectControlLinearizer::LowerTransitionElementsKind(Node* node) {

@@ -1322,6 +1322,11 @@ JSNativeContextSpecialization::BuildPropertyAccess(
   if (access_info.IsNotFound()) {
     DCHECK_EQ(AccessMode::kLoad, access_mode);
     value = jsgraph()->UndefinedConstant();
+  } else if (access_info.IsNormal()) {
+    DCHECK_EQ(AccessMode::kLoad, access_mode);
+    value = effect =
+        graph()->NewNode(simplified()->MaybeLoadFastNormal(), receiver,
+                         jsgraph()->HeapConstant(name), effect, control);
   } else if (access_info.IsDataConstant()) {
     DCHECK(!FLAG_track_constant_fields);
     Node* constant_value = jsgraph()->Constant(access_info.constant());

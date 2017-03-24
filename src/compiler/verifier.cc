@@ -1014,6 +1014,11 @@ void Verifier::Visitor::Check(Node* node) {
       CheckValueInputIs(node, 3, Type::Unsigned31());
       CheckTypeIs(node, Type::Internal());
       break;
+    case IrOpcode::kMaybeLoadFastNormal:
+      CheckValueInputIs(node, 0, Type::Any());
+      CheckValueInputIs(node, 1, Type::UniqueName());
+      CheckTypeIs(node, Type::NonInternal());
+      break;
     case IrOpcode::kTransitionElementsKind:
       CheckValueInputIs(node, 0, Type::Any());
       CheckNotTyped(node);

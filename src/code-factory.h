@@ -152,6 +152,8 @@ class V8_EXPORT_PRIVATE CodeFactory final {
   static Callable GrowFastDoubleElements(Isolate* isolate);
   static Callable GrowFastSmiOrObjectElements(Isolate* isolate);
 
+  static Callable LoadFastNormal(Isolate* isolate);
+
   static Callable NewUnmappedArgumentsElements(Isolate* isolate);
 
   static Callable AllocateHeapNumber(Isolate* isolate);

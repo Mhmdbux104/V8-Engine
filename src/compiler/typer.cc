@@ -817,6 +817,10 @@ Type* Typer::Visitor::TypeMaybeGrowFastElements(Node* node) {
   return Operand(node, 1);
 }
 
+Type* Typer::Visitor::TypeMaybeLoadFastNormal(Node* node) {
+  return Type::NonInternal();
+}
+
 Type* Typer::Visitor::TypeTransitionElementsKind(Node* node) {
   UNREACHABLE();
   return nullptr;

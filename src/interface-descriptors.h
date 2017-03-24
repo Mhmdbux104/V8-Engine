@@ -89,6 +89,7 @@ class PlatformInterfaceDescriptor;
   V(MathPowTagged)                         \
   V(MathPowInteger)                        \
   V(GrowArrayElements)                     \
+  V(LoadFastNormal)                        \
   V(NewArgumentsElements)                  \
   V(InterpreterDispatch)                   \
   V(InterpreterPushArgsAndCall)            \
@@ -915,6 +916,12 @@ class GrowArrayElementsDescriptor : public CallInterfaceDescriptor {
 
   static const Register ObjectRegister();
   static const Register KeyRegister();
+};
+
+class LoadFastNormalDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kObject, kName)
+  DECLARE_DESCRIPTOR(LoadFastNormalDescriptor, CallInterfaceDescriptor)
 };
 
 class NewArgumentsElementsDescriptor final : public CallInterfaceDescriptor {

@@ -809,6 +809,14 @@ const Operator* SimplifiedOperatorBuilder::MaybeGrowFastElements(
       flags);                                            // parameter
 }
 
+const Operator* SimplifiedOperatorBuilder::MaybeLoadFastNormal() {
+  return new (zone()) Operator(                 // --
+      IrOpcode::kMaybeLoadFastNormal,           // opcode
+      Operator::kNoThrow | Operator::kNoWrite,  // flags
+      "MaybeLoadFastNormal",                    // name
+      2, 1, 1, 1, 1, 0);                        // counts
+}
+
 const Operator* SimplifiedOperatorBuilder::TransitionElementsKind(
     ElementsTransition transition) {
   return new (zone()) Operator1<ElementsTransition>(  // --

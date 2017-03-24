@@ -110,6 +110,7 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
   Node* LowerPlainPrimitiveToFloat64(Node* node);
   Node* LowerEnsureWritableFastElements(Node* node);
   Node* LowerMaybeGrowFastElements(Node* node, Node* frame_state);
+  Node* LowerMaybeLoadFastNormal(Node* node, Node* frame_state);
   void LowerTransitionElementsKind(Node* node);
   Node* LowerLoadTypedElement(Node* node);
   void LowerStoreTypedElement(Node* node);

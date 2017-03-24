@@ -91,6 +91,32 @@ TF_BUILTIN(GrowFastSmiOrObjectElements, CodeStubAssembler) {
   TailCallRuntime(Runtime::kGrowArrayElements, context, object, key);
 }
 
+TF_BUILTIN(LoadFastNormal, CodeStubAssembler) {
+  Node* object = Parameter(Descriptor::kObject);
+  Node* name = Parameter(Descriptor::kName);
+
+  Label found(this), return_hole(this, Label::kDeferred);
+
+  Node* properties = LoadProperties(object);
+  Variable var_name_index(this, MachineType::PointerRepresentation());
+  NameDictionaryLookup<NameDictionary>(properties, name, &found,
+                                       &var_name_index, &return_hole);
+
+  Bind(&found);
+  {
+    Variable var_details(this, MachineRepresentation::kWord32);
+    Variable var_value(this, MachineRepresentation::kTagged);
+    LoadPropertyFromNameDictionary(properties, var_name_index.value(),
+                                   &var_details, &var_value);
+    Node* kind = DecodeWord32<PropertyDetails::KindField>(var_details.value());
+    GotoIfNot(Word32Equal(kind, Int32Constant(kData)), &return_hole);
+    Return(var_value.value());
+  }
+
+  Bind(&return_hole);
+  Return(TheHoleConstant());
+}
+
 TF_BUILTIN(NewUnmappedArgumentsElements, CodeStubAssembler) {
   Node* frame = Parameter(Descriptor::kFrame);
   Node* length = SmiToWord(Parameter(Descriptor::kLength));

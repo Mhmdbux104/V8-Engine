@@ -194,6 +194,7 @@ class Isolate;
   TFS(GrowFastDoubleElements, BUILTIN, kNoExtraICState, GrowArrayElements, 1)  \
   TFS(GrowFastSmiOrObjectElements, BUILTIN, kNoExtraICState,                   \
       GrowArrayElements, 1)                                                    \
+  TFS(LoadFastNormal, BUILTIN, kNoExtraICState, LoadFastNormal, 1)             \
   TFS(NewUnmappedArgumentsElements, BUILTIN, kNoExtraICState,                  \
       NewArgumentsElements, 1)                                                 \
                                                                                \

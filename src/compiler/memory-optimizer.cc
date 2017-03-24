@@ -92,6 +92,7 @@ void MemoryOptimizer::VisitNode(Node* node, AllocationState const* state) {
     case IrOpcode::kDeoptimizeUnless:
     case IrOpcode::kIfException:
     case IrOpcode::kLoad:
+    case IrOpcode::kMaybeLoadFastNormal:
     case IrOpcode::kProtectedLoad:
     case IrOpcode::kStore:
     case IrOpcode::kProtectedStore:

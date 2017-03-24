@@ -2707,6 +2707,10 @@ class RepresentationSelector {
         SetOutput(node, MachineRepresentation::kTaggedPointer);
         return;
       }
+      case IrOpcode::kMaybeLoadFastNormal: {
+        VisitInputs(node);
+        return SetOutput(node, MachineRepresentation::kTagged);
+      }
 
       case IrOpcode::kNumberSilenceNaN:
         VisitUnop(node, UseInfo::TruncatingFloat64(),

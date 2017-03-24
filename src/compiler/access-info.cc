@@ -98,6 +98,12 @@ PropertyAccessInfo PropertyAccessInfo::AccessorConstant(
 }
 
 // static
+PropertyAccessInfo PropertyAccessInfo::Normal(MapList const& receiver_maps) {
+  return PropertyAccessInfo(kNormal, MaybeHandle<JSObject>(), Handle<Object>(),
+                            receiver_maps);
+}
+
+// static
 PropertyAccessInfo PropertyAccessInfo::Generic(MapList const& receiver_maps) {
   return PropertyAccessInfo(kGeneric, MaybeHandle<JSObject>(), Handle<Object>(),
                             receiver_maps);
@@ -178,6 +184,7 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that) {
     }
 
     case kNotFound:
+    case kNormal:
     case kGeneric: {
       this->receiver_maps_.insert(this->receiver_maps_.end(),
                                   that->receiver_maps_.begin(),
@@ -265,6 +272,12 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
 bool AccessInfoFactory::ComputePropertyAccessInfo(
     Handle<Map> map, Handle<Name> name, AccessMode access_mode,
     PropertyAccessInfo* access_info) {
+  // TODO(bmeurer): Allow access to dictionary objects.
+  if (access_mode == AccessMode::kLoad && map->is_dictionary_map()) {
+    *access_info = PropertyAccessInfo::Normal({map});
+    return true;
+  }
+
   // Check if it is safe to inline property access for the {map}.
   if (!CanInlinePropertyAccess(map)) return false;
 
