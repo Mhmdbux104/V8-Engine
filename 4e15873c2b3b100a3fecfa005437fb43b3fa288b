@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48ec3d06_159c7392",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-03-24T20:05:16Z",
+      "side": 1,
+      "message": "Removed the description since it was just describing the code.",
+      "parentUuid": "1177901a_2b93c58a",
+      "range": {
+        "startLine": 12,
+        "startChar": 65,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "4e15873c2b3b100a3fecfa005437fb43b3fa288b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6066b61_5365898f",
         "filename": "test/mjsunit/regress/regress-6142.js",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "4e15873c2b3b100a3fecfa005437fb43b3fa288b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3249cee8_f1bbe870",
+        "filename": "test/mjsunit/regress/regress-6142.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-03-24T20:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6066b61_5365898f",
+      "revId": "4e15873c2b3b100a3fecfa005437fb43b3fa288b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
