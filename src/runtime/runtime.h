@@ -799,10 +799,8 @@ class Runtime : public AllStatic {
                                    ElementsKind* fixed_elements_kind,
                                    size_t* element_size);
 
-  static const char* ElementsKindToType(ElementsKind fixed_elements_kind);
-
-  static MaybeHandle<JSArray> GetInternalProperties(Isolate* isolate,
-                                                    Handle<Object>);
+  MUST_USE_RESULT static MaybeHandle<JSArray> GetInternalProperties(
+      Isolate* isolate, Handle<Object>);
 };
 
 

@@ -61,21 +61,6 @@ void Runtime::ArrayIdToTypeAndSize(int arrayId, ExternalArrayType* array_type,
   }
 }
 
-const char* Runtime::ElementsKindToType(ElementsKind fixed_elements_kind) {
-  switch (fixed_elements_kind) {
-#define ELEMENTS_KIND_CASE(Type, type, TYPE, ctype, size) \
-  case TYPE##_ELEMENTS:                                   \
-    return #Type "Array";
-
-    TYPED_ARRAYS(ELEMENTS_KIND_CASE)
-#undef ELEMENTS_KIND_CASE
-
-    default:
-      UNREACHABLE();
-      return "";
-  }
-}
-
 // Initializes a typed array from an array-like object.
 // If an array-like object happens to be a typed array of the same type,
 // initializes backing store using memove.
