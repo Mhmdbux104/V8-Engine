@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd251456_e77686d4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-24T09:57:31Z",
+      "side": 1,
+      "message": "You can use DCHECK_NE here.",
+      "revId": "3e9c3d28f2786426c3e0fe030cfcfeac20c1711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee88554d_870709aa",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-24T09:57:31Z",
+      "side": 1,
+      "message": "Do we actually need to store the old value? Is there any case where we don\u0027t know whether we came from wasm?",
+      "revId": "3e9c3d28f2786426c3e0fe030cfcfeac20c1711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
