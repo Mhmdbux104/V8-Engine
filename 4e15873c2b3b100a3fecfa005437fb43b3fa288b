@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1177901a_2b93c58a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-24T10:53:18Z",
+      "side": 1,
+      "message": "By undefined label you just mean that no label was given, right? I think you can omit that case from the description.",
+      "range": {
+        "startLine": 12,
+        "startChar": 65,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "4e15873c2b3b100a3fecfa005437fb43b3fa288b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6066b61_5365898f",
+        "filename": "test/mjsunit/regress/regress-6142.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-03-24T10:53:18Z",
+      "side": 1,
+      "message": "We can improve this further by extending the error message as follows:\n\nIllegal continue statement: target is not an iteration statement.\n\nThat would make sense even if no label is given, but maybe we should distinguish that case and report something else there (e.g. \"Illegal continue statement: no surrounding iteration statement\").",
+      "revId": "4e15873c2b3b100a3fecfa005437fb43b3fa288b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
