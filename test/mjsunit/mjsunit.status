@@ -664,14 +664,28 @@
   # need to re-enable these for the "new" validator.
   'code-coverage-precise': [SKIP],
   'object-freeze': [SKIP],
+  'asm/asm-validation': [SKIP],
+  'asm/infinite-loops': [SKIP],
   'es6/completion': [SKIP],
   'es6/function-length-configurable': [SKIP],
   'es6/object-assign': [SKIP],
   'es6/proxies-cross-realm-exception': [SKIP],
   'harmony/function-tostring': [SKIP],
+  'compiler/regress-445859': [SKIP],
+  'compiler/regress-452427': [SKIP],
+  'regress/regress-353058': [SKIP],
+  'regress/regress-458987': [SKIP],
   'regress/regress-599068-func-bindings': [SKIP],
+  'regress/regress-599719': [SKIP],
+  'regress/regress-618608': [SKIP],
   'regress/regress-619382': [SKIP],
   'regress/regress-632289': [SKIP],
+  'regress/regress-670808': [SKIP],
+  'regress/regress-crbug-530598': [SKIP],
+  'wasm/asm-wasm': [SKIP],
+  'wasm/asm-wasm-exception-in-tonumber': [SKIP],
+  'wasm/asm-wasm-stack': [SKIP],
+  'wasm/errors': [SKIP],
 }],  # variant == asm_wasm
 
 ['variant == wasm_traps', {
