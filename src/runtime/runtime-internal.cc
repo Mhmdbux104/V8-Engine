@@ -451,6 +451,13 @@ RUNTIME_FUNCTION(Runtime_ThrowUndefinedOrNullToObject) {
       isolate, NewTypeError(MessageTemplate::kUndefinedOrNullToObject, name));
 }
 
+RUNTIME_FUNCTION(Runtime_ThrowSuperNotCalled) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  THROW_NEW_ERROR_RETURN_FAILURE(
+      isolate, NewTypeError(MessageTemplate::kSuperNotCalled));
+}
+
 // ES6 section 7.3.17 CreateListFromArrayLike (obj)
 RUNTIME_FUNCTION(Runtime_CreateListFromArrayLike) {
   HandleScope scope(isolate);
