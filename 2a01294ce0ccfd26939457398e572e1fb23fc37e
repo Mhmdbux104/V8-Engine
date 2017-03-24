@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac782c38_29bc962a",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-24T17:38:54Z",
+      "side": 1,
+      "message": "Could you just add the logic into a single check (i.e., if (!function-\u003eIsOptimizing() \u0026\u0026 !is_bytecode_osr)). It looks like this is also related to OSR from the comment below anyway.",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 35
+      },
+      "revId": "2a01294ce0ccfd26939457398e572e1fb23fc37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
