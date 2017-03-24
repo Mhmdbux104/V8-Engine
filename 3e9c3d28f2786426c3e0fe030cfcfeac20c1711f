@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63dd2420_99e2196f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-03-24T17:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd251456_e77686d4",
+      "revId": "3e9c3d28f2786426c3e0fe030cfcfeac20c1711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee88554d_870709aa",
         "filename": "src/trap-handler/trap-handler.h",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-24T09:57:31Z",
       "side": 1,
       "message": "Do we actually need to store the old value? Is there any case where we don\u0027t know whether we came from wasm?",
+      "revId": "3e9c3d28f2786426c3e0fe030cfcfeac20c1711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a5682d_ffb35dc2",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-03-24T17:21:31Z",
+      "side": 1,
+      "message": "Right now no, but I think in the long run it is better to.\n\nCurrently this is only used by Runtime_WasmStackGuard, and there it is guarded by a check of IsThreadInWasm(), so we always know we came from Wasm.\n\nIf we go with your other suggestion of setting the flag in the runtime functions, then I think we will need to save this. The reason is that some runtime functions could potentially be called from both Wasm or JS. For example, I think GrowMemory is one of these.",
+      "parentUuid": "ee88554d_870709aa",
       "revId": "3e9c3d28f2786426c3e0fe030cfcfeac20c1711f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
