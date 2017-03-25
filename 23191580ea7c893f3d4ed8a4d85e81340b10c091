@@ -39,6 +39,24 @@
       "revId": "23191580ea7c893f3d4ed8a4d85e81340b10c091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b5a6f3c_a2755040",
+        "filename": "src/messages.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-25T00:01:11Z",
+      "side": 1,
+      "message": "Maybe even more:\n\n\"Must call super constructor in derived class before accessing \u0027this\u0027 or returning from derived constructor\"",
+      "parentUuid": "6cbe66f3_bfaff1f1",
+      "revId": "23191580ea7c893f3d4ed8a4d85e81340b10c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
