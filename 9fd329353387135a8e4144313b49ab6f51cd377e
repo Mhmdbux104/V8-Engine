@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "4469d4a3_31ea7b98",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T18:39:52Z",
+      "side": 1,
+      "message": "Yeah I think there should be a general item for \"reduce hole checks\". I don\u0027t really think there\u0027s much more we can do in the parser, though; this might be a work item for TF rather than Ignition.",
+      "parentUuid": "1143a8f4_bbe749af",
+      "range": {
+        "startLine": 2075,
+        "startChar": 24,
+        "endLine": 2076,
+        "endChar": 15
+      },
+      "revId": "9fd329353387135a8e4144313b49ab6f51cd377e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "305cfbc0_3eaf038a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
