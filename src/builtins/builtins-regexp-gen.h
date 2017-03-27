@@ -53,10 +53,6 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
   Node* RegExpPrototypeExecBody(Node* const context, Node* const regexp,
                                 Node* const string, const bool is_fastpath);
 
-  Node* ThrowIfNotJSReceiver(Node* context, Node* maybe_receiver,
-                             MessageTemplate::Template msg_template,
-                             char const* method_name);
-
   // Analogous to BranchIfFastRegExp, for use in asserts.
   Node* IsFastRegExpMap(Node* const context, Node* const map);
 
