@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a431760_1d036ba2",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-03-27T21:47:44Z",
+      "side": 1,
+      "message": "can we move this to the .cc file, even if for now?",
+      "revId": "17b7c2aa31e23130a340de6ccce9b572db5df3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
