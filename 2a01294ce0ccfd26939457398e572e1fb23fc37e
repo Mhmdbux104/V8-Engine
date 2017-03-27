@@ -22,6 +22,30 @@
       "revId": "2a01294ce0ccfd26939457398e572e1fb23fc37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f36afa_2b14a8aa",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-03-27T15:25:53Z",
+      "side": 1,
+      "message": "I had kept them separate because the latter is a legacy FCG-\u003eCS check, and though it does the same thing it does it for a very different reason. This way we know we can easily remove the else branch when CS is dead. WDYT?",
+      "parentUuid": "ac782c38_29bc962a",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 35
+      },
+      "revId": "2a01294ce0ccfd26939457398e572e1fb23fc37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
