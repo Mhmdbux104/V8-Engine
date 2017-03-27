@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1143a8f4_bbe749af",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-27T09:26:22Z",
+      "side": 1,
+      "message": "I think the parser tries to reduce the number of checks, if we can do even more that would be great, but I don\u0027t know details - Adam, should we put this on the backlog?",
+      "range": {
+        "startLine": 2075,
+        "startChar": 24,
+        "endLine": 2076,
+        "endChar": 15
+      },
+      "revId": "9fd329353387135a8e4144313b49ab6f51cd377e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34a0863d_09bea71b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-27T09:26:22Z",
+      "side": 1,
+      "message": "We\u0027ve tried this in the past but it is complicated due to deopting. We should try it again at some point if this is an issue in real-world code though.",
+      "range": {
+        "startLine": 2076,
+        "startChar": 16,
+        "endLine": 2076,
+        "endChar": 57
+      },
+      "revId": "9fd329353387135a8e4144313b49ab6f51cd377e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305cfbc0_3eaf038a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-27T09:26:22Z",
+      "side": 1,
+      "message": "Please do the check and label bind outside the if(is_this)",
+      "range": {
+        "startLine": 2081,
+        "startChar": 10,
+        "endLine": 2081,
+        "endChar": 23
+      },
+      "revId": "9fd329353387135a8e4144313b49ab6f51cd377e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
