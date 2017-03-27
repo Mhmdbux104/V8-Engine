@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e77886_2132af79",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "Can\u0027t you do the CompareRoot before the JumpIfSmi, as discussed previously?",
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d213f3a7_278a29fd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "Why do you need this since there\u0027s already code emitted for this below?",
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e23229_346323ad",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "Why !check_return_construct?",
+      "range": {
+        "startLine": 268,
+        "startChar": 35,
+        "endLine": 268,
+        "endChar": 57
+      },
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cffd76e9_e34389bc",
+        "filename": "test/mjsunit/regress/regress-5536.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to use the \"regress\" naming for this, it\u0027s really a spec difference. How about putting this under mjsunit/es8/constructor-returning-primitive or similar?",
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "326a5be9_40134f7b",
+        "filename": "test/mjsunit/regress/regress-5536.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "You should be able to use\n\nassertThrows(() \u003d\u003e ..., TypeError, \u0027Constructors may only return object or undefined\u0027)\n\ninstead of doing the try/catch yourself.",
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fa9b84e_16e7baad",
+        "filename": "test/mjsunit/regress/regress-5536.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "A few more cases:\n\n- number with a decimal point\n- string\n- Symbol\n- null",
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d978e6c4_1e7b8ddb",
+        "filename": "test/mjsunit/regress/regress-5536.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "This should be tightened up to show identity. That is, return a known object and use assertSame() to test against it (assertEquals does structual equality on objects).",
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8692a696_5344317e",
+        "filename": "test/mjsunit/regress/regress-5536.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "Also add a case with an empty constructor (which should be the same).",
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e882ee0d_303da1fb",
+        "filename": "test/mjsunit/regress/regress-5536.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "I think what you actually want to test here is that the result is an instanceof the class.",
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ba12ed_eed6f35a",
+        "filename": "test/mjsunit/regress/regress-5536.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-27T22:38:16Z",
+      "side": 1,
+      "message": "Same additional test cases down here. You could make an array of primitives and make the tests data-driven.\n\nAlso, for completeness, could you have this test test the derived case with all those same primitives?",
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
