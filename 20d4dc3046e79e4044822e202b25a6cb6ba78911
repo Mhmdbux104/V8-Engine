@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54a4ad87_11c22f71",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-27T10:59:48Z",
+      "side": 1,
+      "message": "Added per-bool comments.\n\n(Btw... The last \u0027true\u0027 (for string content matches) matches current behaviour , but I have no idea whether that it intentional.)",
+      "parentUuid": "23a31ba6_e15ab9fc",
+      "range": {
+        "startLine": 1603,
+        "startChar": 53,
+        "endLine": 1603,
+        "endChar": 57
+      },
+      "revId": "20d4dc3046e79e4044822e202b25a6cb6ba78911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e44b5a6a_3b9af380",
         "filename": "src/parsing/preparser.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-24T14:51:34Z",
       "side": 1,
       "message": "Why 2 switches? Is the reason that these 3 are allowed to contain escapes, and the ones below not? Maybe add a comment?",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "20d4dc3046e79e4044822e202b25a6cb6ba78911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35c4f264_2d6e5d6f",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-27T10:59:48Z",
+      "side": 1,
+      "message": "Yes. Added comment.\n\n(An alternative would have been to check for escapes in each affected case-branch, but that seemed more repetitive. I don\u0027t feel strongly either way.)",
+      "parentUuid": "e44b5a6a_3b9af380",
       "range": {
         "startLine": 62,
         "startChar": 17,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bcae6340_740b4d85",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-27T10:59:48Z",
+      "side": 1,
+      "message": "Hmm.... The idea was to have one low-level implementation function that would do the work, and I think this is where the comment should go. WIth the (public) [Current|Next]Matches I was admittedly lazy, and just export that interface. If this isn\u0027t very readable, maybe I should instead just have \"nice\" matcher functions for all the parameter combinations we actually use. Like: MatchContextualUnescaped, etc.\n\n\"is_contextual\" inferred from token: That\u0027s a pretty good question. Here, I just refactor the original code, and emulate the existing behaviour. E.g., in the part in parser-base you asked about, I suspect the \"maybe_string\" part to not be necessary, but it matches what the current code actually does. I\u0027d prefer to separate the refactoring from actually changing the parsing; but am not sure.\n\nWhat do you think?",
+      "parentUuid": "4456452c_9c6f4622",
+      "range": {
+        "startLine": 540,
+        "startChar": 22,
+        "endLine": 540,
+        "endChar": 23
+      },
+      "revId": "20d4dc3046e79e4044822e202b25a6cb6ba78911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c12b0811_06e8a2ee",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-24T14:51:34Z",
       "side": 1,
       "message": "Humm, it\u0027s not clear what \u0026\u0026 associates to without staring at this for a long time... could you rewrite it? Afaics it\u0027s a top level thing and always needs to be true...\n\nif (!maybe_escaped \u0026\u0026 LiteralContains...) return false;\n\nMaybe?",
+      "range": {
+        "startLine": 551,
+        "startChar": 71,
+        "endLine": 551,
+        "endChar": 72
+      },
+      "revId": "20d4dc3046e79e4044822e202b25a6cb6ba78911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ab23a1_2de20d35",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-27T10:59:48Z",
+      "side": 1,
+      "message": "Hmm. Slightly rewrote it. Is this better?\n\n(My hunch is that the other conditions are quicker to evaluate (bool + integer compares), which this last one calls a function. With C++ short-circuit evaluation, I\u0027d want to put the \"slow\" condition at the end. Admittedly, I have no idea whether this makes a real difference...)",
+      "parentUuid": "c12b0811_06e8a2ee",
       "range": {
         "startLine": 551,
         "startChar": 71,
