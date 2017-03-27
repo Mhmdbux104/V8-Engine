@@ -205,6 +205,10 @@ class Scanner {
   Token::Value PeekAhead();
   // Returns the current token again.
   Token::Value current_token() { return current_.token; }
+
+  Token::Value current_contextual_token() { return current_.contextual_token; }
+  Token::Value next_contextual_token() { return next_.contextual_token; }
+
   // Returns the location information for the current token
   // (the token last returned by Next()).
   Location location() const { return current_.location; }
@@ -236,16 +240,6 @@ class Scanner {
   bool literal_contains_escapes() const {
     return LiteralContainsEscapes(current_);
   }
-  bool is_literal_contextual_keyword(Vector<const char> keyword) {
-    DCHECK(current_.token == Token::IDENTIFIER ||
-           current_.token == Token::ESCAPED_STRICT_RESERVED_WORD);
-    DCHECK_NOT_NULL(current_.literal_chars);
-    return current_.literal_chars->is_contextual_keyword(keyword);
-  }
-  bool is_next_contextual_keyword(Vector<const char> keyword) {
-    DCHECK_NOT_NULL(next_.literal_chars);
-    return next_.literal_chars->is_contextual_keyword(keyword);
-  }
 
   const AstRawString* CurrentSymbol(AstValueFactory* ast_value_factory) const;
   const AstRawString* NextSymbol(AstValueFactory* ast_value_factory) const;
@@ -254,32 +248,27 @@ class Scanner {
 
   double DoubleValue();
   bool ContainsDot();
-  bool LiteralMatches(const char* data, int length, bool allow_escapes = true) {
-    if (!current_.literal_chars) {
-      return !strncmp(Token::Name(current_.token), data, length);
-    } else if (is_literal_one_byte() && literal_length() == length &&
-               (allow_escapes || !literal_contains_escapes())) {
-      const char* token =
-          reinterpret_cast<const char*>(literal_one_byte_string().start());
-      return !strncmp(token, data, length);
-    }
-    return false;
+
+  inline bool CurrentMatches(Token::Value token, bool maybe_contextual,
+                             bool maybe_escaped, bool maybe_string) const {
+    return TokenDescMatches(current_, token, maybe_contextual, maybe_escaped,
+                            maybe_string);
   }
-  inline bool UnescapedLiteralMatches(const char* data, int length) {
-    return LiteralMatches(data, length, false);
+  inline bool NextMatches(Token::Value token, bool maybe_contextual,
+                          bool maybe_escaped, bool maybe_string) const {
+    return TokenDescMatches(next_, token, maybe_contextual, maybe_escaped,
+                            maybe_string);
   }
 
-  bool IsGetOrSet(bool* is_get, bool* is_set) {
-    if (is_literal_one_byte() &&
-        literal_length() == 3 &&
-        !literal_contains_escapes()) {
-      const char* token =
-          reinterpret_cast<const char*>(literal_one_byte_string().start());
-      *is_get = strncmp(token, "get", 3) == 0;
-      *is_set = !*is_get && strncmp(token, "set", 3) == 0;
-      return *is_get || *is_set;
-    }
-    return false;
+  bool IsUseStrict() const {
+    return current_.token == Token::STRING &&
+           current_.literal_chars->is_contextual_keyword(
+               Vector<const char>("use strict", strlen("use strict")));
+  }
+  bool IsGetOrSet(bool* is_get, bool* is_set) const {
+    *is_get = CurrentMatches(Token::GET, true, false, false);
+    *is_set = CurrentMatches(Token::SET, true, false, false);
+    return *is_get || *is_set;
   }
 
   // Check whether the CurrentSymbol() has already been seen.
@@ -455,6 +444,7 @@ class Scanner {
     Token::Value token;
     MessageTemplate::Template invalid_template_escape_message;
     Location invalid_template_escape_location;
+    Token::Value contextual_token;
   };
 
   static const int kCharacterLookaheadBufferSize = 1;
@@ -471,14 +461,17 @@ class Scanner {
     Advance();
     // Initialize current_ to not refer to a literal.
     current_.token = Token::UNINITIALIZED;
+    current_.contextual_token = Token::UNINITIALIZED;
     current_.literal_chars = NULL;
     current_.raw_literal_chars = NULL;
     current_.invalid_template_escape_message = MessageTemplate::kNone;
     next_.token = Token::UNINITIALIZED;
+    next_.contextual_token = Token::UNINITIALIZED;
     next_.literal_chars = NULL;
     next_.raw_literal_chars = NULL;
     next_.invalid_template_escape_message = MessageTemplate::kNone;
     next_next_.token = Token::UNINITIALIZED;
+    next_next_.contextual_token = Token::UNINITIALIZED;
     next_next_.literal_chars = NULL;
     next_next_.raw_literal_chars = NULL;
     next_next_.invalid_template_escape_message = MessageTemplate::kNone;
@@ -542,6 +535,23 @@ class Scanner {
   INLINE(void ReduceRawLiteralLength(int delta)) {
     DCHECK_NOT_NULL(next_.raw_literal_chars);
     next_.raw_literal_chars->ReduceLength(delta);
+  }
+
+  // Match the current token, and handle the funky edge cases:
+  // - maybe_contextual: Also match 'contextual' tokens.
+  // - maybe_escaped: Also match keywords with escaped characters.
+  // - maybe_string: Also match against 'string' content.
+  bool TokenDescMatches(const TokenDesc& current, Token::Value token,
+                        bool maybe_contextual, bool maybe_escaped,
+                        bool maybe_string) const {
+    bool matches =
+        (current.token == token ||
+         (maybe_contextual && current.contextual_token == token) ||
+         (maybe_string && current.literal_chars &&
+          current.literal_chars->is_contextual_keyword(Vector<const char>(
+              Token::String(token), Token::StringLength(token)))));
+    matches = matches && (maybe_escaped || !LiteralContainsEscapes(current));
+    return matches;
   }
 
   // Stops scanning of a literal and drop the collected characters,
@@ -609,7 +619,6 @@ class Scanner {
       return else_;
     }
   }
-
   // Returns the literal string, if any, for the current token (the
   // token last returned by Next()). The string is 0-terminated.
   // Literal strings are collected for identifiers, strings, numbers as well
