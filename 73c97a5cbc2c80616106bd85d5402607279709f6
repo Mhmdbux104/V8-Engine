@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "216ab69a_1c9cca01",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10442,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-03-28T12:55:46Z",
+      "side": 1,
+      "message": "technically, the backing store pointer is always allocated externally (through the embedder provided ArrayBufferAllocator). is_external \u003d\u003d true indicates that the embedder is in charge of freeing the memory block, while is_external \u003d\u003d false means that v8 will free the memory block once all ArrayBuffers referencing it where collected by the GC",
+      "revId": "73c97a5cbc2c80616106bd85d5402607279709f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
