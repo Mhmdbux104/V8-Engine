@@ -120,7 +120,8 @@ void AsyncFromSyncBuiltinsAssembler::Generate_AsyncFromSyncIteratorMethod(
 
   // Perform ! Call(valueWrapperCapability.[[Resolve]], undefined, «
   // throwValue »).
-  InternalResolvePromise(context, wrapper, value);
+  CallStub(CodeFactory::ResolveNativePromise(isolate()), context, wrapper,
+           value);
 
   // Let onFulfilled be a new built-in function object as defined in
   // Async Iterator Value Unwrap Functions.
@@ -129,16 +130,14 @@ void AsyncFromSyncBuiltinsAssembler::Generate_AsyncFromSyncIteratorMethod(
 
   // Perform ! PerformPromiseThen(valueWrapperCapability.[[Promise]],
   //     onFulfilled, undefined, promiseCapability).
-  Node* const undefined = UndefinedConstant();
-  InternalPerformPromiseThen(context, wrapper, on_fulfilled, undefined, promise,
-                             undefined, undefined);
-  Return(promise);
+  Return(CallStub(CodeFactory::PerformNativePromiseThen(isolate()), context,
+                  wrapper, on_fulfilled, UndefinedConstant(), promise));
 
   Bind(&reject_promise);
   {
     Node* const exception = var_exception.value();
-    InternalPromiseReject(context, promise, exception, TrueConstant());
-
+    CallStub(CodeFactory::RejectNativePromise(isolate()), context, promise,
+             exception, TrueConstant());
     Return(promise);
   }
 }

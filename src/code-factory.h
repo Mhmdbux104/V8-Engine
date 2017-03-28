@@ -199,6 +199,10 @@ class V8_EXPORT_PRIVATE CodeFactory final {
   static Callable AsyncGeneratorResolve(Isolate* isolate);
   static Callable AsyncGeneratorReject(Isolate* isolate);
   static Callable AsyncGeneratorResumeNext(Isolate* isolate);
+
+  static Callable ResolveNativePromise(Isolate* isolate);
+  static Callable RejectNativePromise(Isolate* isolate);
+  static Callable PerformNativePromiseThen(Isolate* isolate);
 };
 
 }  // namespace internal

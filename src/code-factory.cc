@@ -308,6 +308,9 @@ TFS_BUILTIN(StringGreaterThanOrEqual)
 TFS_BUILTIN(AsyncGeneratorResolve)
 TFS_BUILTIN(AsyncGeneratorReject)
 TFS_BUILTIN(AsyncGeneratorResumeNext)
+TFS_BUILTIN(ResolveNativePromise)
+TFS_BUILTIN(RejectNativePromise)
+TFS_BUILTIN(PerformNativePromiseThen)
 
 #undef TFS_BUILTIN
 
