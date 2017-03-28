@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee1e2d13_afa9f206",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-03-28T06:35:24Z",
+      "side": 1,
+      "message": "Please add a helper method LoadFixedArrayBaseLength(Node* array, ParameterMode mode);",
+      "revId": "67b5cda0364feec9c4c01a330e081dc36b4f8e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
