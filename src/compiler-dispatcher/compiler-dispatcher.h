@@ -16,6 +16,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/semaphore.h"
 #include "src/globals.h"
+#include "src/identity-map.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"
 
 namespace v8 {
@@ -65,6 +66,8 @@ class Handle;
 // thread.
 class V8_EXPORT_PRIVATE CompilerDispatcher {
  public:
+  typedef int JobId;
+
   enum class BlockingBehavior { kBlock, kDontBlock };
 
   CompilerDispatcher(Isolate* isolate, Platform* platform,
@@ -73,6 +76,8 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
 
   // Returns true if the compiler dispatcher is enabled.
   bool IsEnabled() const;
+
+  JobId Enqueue(std::unique_ptr<CompilerDispatcherJob> job);
 
   // Enqueue a job for parse and compile. Returns true if a job was enqueued.
   bool Enqueue(Handle<SharedFunctionInfo> function);
@@ -129,9 +134,8 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
   FRIEND_TEST(CompilerDispatcherTest, FinishNowDuringAbortAll);
   FRIEND_TEST(CompilerDispatcherTest, CompileMultipleOnBackgroundThread);
 
-  typedef std::multimap<std::pair<int, int>,
-                        std::unique_ptr<CompilerDispatcherJob>>
-      JobMap;
+  typedef std::map<JobId, std::unique_ptr<CompilerDispatcherJob>> JobMap;
+  typedef IdentityMap<JobId, FreeStoreAllocationPolicy> SharedToJobIdMap;
   class AbortTask;
   class BackgroundTask;
   class IdleTask;
@@ -159,9 +163,14 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
 
   std::unique_ptr<CancelableTaskManager> task_manager_;
 
-  // Mapping from (script id, function literal id) to job. We use a multimap,
-  // as script id is not necessarily unique.
+  // Maximum job id in the system
+  JobId cur_job_id_;
+
+  // Mapping from job_id to job.
   JobMap jobs_;
+
+  // Mapping from SharedFunctionInfo to corresponding JobId;
+  SharedToJobIdMap shared_to_job_id_;
 
   base::AtomicValue<v8::MemoryPressureLevel> memory_pressure_level_;
 
