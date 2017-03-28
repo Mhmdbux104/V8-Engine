@@ -7784,12 +7784,6 @@ Handle<Object> NameDictionaryShape::AsHandle(Isolate* isolate,
 }
 
 
-Handle<FixedArray> NameDictionary::DoGenerateNewEnumerationIndices(
-    Handle<NameDictionary> dictionary) {
-  return DerivedDictionary::GenerateNewEnumerationIndices(dictionary);
-}
-
-
 template <typename Dictionary>
 PropertyDetails GlobalDictionaryShape::DetailsAt(Dictionary* dict, int entry) {
   DCHECK(entry >= 0);  // Not found is -1, which is not caught by get().

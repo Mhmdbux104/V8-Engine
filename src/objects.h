@@ -3500,9 +3500,6 @@ class NameDictionary
  public:
   DECLARE_CAST(NameDictionary)
 
-  inline static Handle<FixedArray> DoGenerateNewEnumerationIndices(
-      Handle<NameDictionary> dictionary);
-
   static const int kEntryValueIndex = 1;
   static const int kEntryDetailsIndex = 2;
   static const int kInitialCapacity = 2;
