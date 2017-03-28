@@ -16,6 +16,24 @@
       "revId": "67b5cda0364feec9c4c01a330e081dc36b4f8e0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab596e2_746f48fe",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-03-28T06:45:27Z",
+      "side": 1,
+      "message": "Sorry, missed that one on Gerrit. I\u0027ll leave as a TODO for the interested reader :-)",
+      "parentUuid": "ee1e2d13_afa9f206",
+      "revId": "67b5cda0364feec9c4c01a330e081dc36b4f8e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
