@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58583cf7_ef72729f",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-28T10:54:33Z",
+      "side": 1,
+      "message": "Sentence verbed. ALL the best sentences verb.",
+      "parentUuid": "6e2283d3_14b086dd",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "624a5ed3_278d7b42",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-28T07:55:01Z",
       "side": 1,
       "message": "This change is surprising! Why in this CL? Is this a fix to some bug?",
+      "range": {
+        "startLine": 1519,
+        "startChar": 38,
+        "endLine": 1519,
+        "endChar": 39
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb4717b_723940a3",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-28T10:54:33Z",
+      "side": 1,
+      "message": "This accomodates the __proto__ contextual token. WIthout this, __proto__ would never even be looked up in the table.\n\nI could\n1, Not handle __proto__ in the keyword table, and just special case it afterwards,\n2, not handle __proto__ as a speical token at all, and go back to checking for a string,\n3, do this.\n\nMy order of preference is 3, 1, 2.",
+      "parentUuid": "624a5ed3_278d7b42",
       "range": {
         "startLine": 1519,
         "startChar": 38,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7e1052af_5cc74aa6",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-28T10:54:33Z",
+      "side": 1,
+      "message": "Because let is not a \"contextual token\", and I want to call this function from IsLet. (I could also duplicate it.) (Also, see comment below.)",
+      "parentUuid": "f99a36fa_5c1a5057",
+      "range": {
+        "startLine": 264,
+        "startChar": 57,
+        "endLine": 264,
+        "endChar": 62
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13716188_14f6d5a4",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 9
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-28T07:55:01Z",
       "side": 1,
       "message": "Nit: This function name is slightly weird: it\u0027s not a contextual keyword, it\u0027s a string constant. But above this function is used for really checking contextual keywords.. hmm, what would be a good name? literal_chars-\u003eContentsMatch?",
+      "range": {
+        "startLine": 278,
+        "startChar": 35,
+        "endLine": 278,
+        "endChar": 56
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "053b4226_741b15b6",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-28T10:54:33Z",
+      "side": 1,
+      "message": "Renamed to Equals.",
+      "parentUuid": "13716188_14f6d5a4",
       "range": {
         "startLine": 278,
         "startChar": 35,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "705d6fef_26de2393",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-28T10:54:33Z",
+      "side": 1,
+      "message": "The parser already uses LET as a regular keyword. Note that I didn\u0027t have to add it to Tokens; it was already there.\n\nMaybe the previous use of regular keyword + still checking the literals could have been refactored, but I think that\u0027s outside the scope of this CL.",
+      "parentUuid": "84179713_a5bc9746",
+      "range": {
+        "startLine": 286,
+        "startChar": 7,
+        "endLine": 286,
+        "endChar": 12
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c81044e_cec88832",
         "filename": "src/parsing/token.cc",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f203ee_8796d90c",
+        "filename": "src/parsing/token.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-28T10:54:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c81044e_cec88832",
+      "range": {
+        "startLine": 13,
+        "startChar": 57,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a9a8bac4_647c6cab",
+        "filename": "src/parsing/token.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-28T10:54:33Z",
+      "side": 1,
+      "message": "Ack.\n\nI tried to have a straight-forward extension of the extension mechanism. I\u0027m happy for any suggestions for simplification.",
+      "parentUuid": "c40ad0b2_3a563945",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de8ef13d_a1996336",
         "filename": "test/cctest/parsing/test-scanner.cc",
         "patchSetId": 9
@@ -174,6 +342,30 @@
       "writtenOn": "2017-03-28T07:55:01Z",
       "side": 1,
       "message": "Why this change? I think it\u0027s misleading.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f692ef8_fb2c589d",
+        "filename": "test/cctest/parsing/test-scanner.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-03-28T10:54:33Z",
+      "side": 1,
+      "message": "Fixed.\n\nThat wasn\u0027t misleading, that was broken. The thing with using DCHECKs in unit tests is that the tests no longer test anything in release build tests, and that wasn\u0027t the intention. So I meant to change everything over to real CHECKs, but forgot to change the one instance that actually (D)CHECKs anything. :-]",
+      "parentUuid": "de8ef13d_a1996336",
       "range": {
         "startLine": 50,
         "startChar": 8,
