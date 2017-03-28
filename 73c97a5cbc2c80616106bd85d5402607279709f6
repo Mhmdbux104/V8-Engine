@@ -16,6 +16,24 @@
       "revId": "73c97a5cbc2c80616106bd85d5402607279709f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4db699_937d2954",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10442,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-03-28T13:03:53Z",
+      "side": 1,
+      "message": "Ah I see, I copied some/most of that into the comment.",
+      "parentUuid": "216ab69a_1c9cca01",
+      "revId": "73c97a5cbc2c80616106bd85d5402607279709f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
