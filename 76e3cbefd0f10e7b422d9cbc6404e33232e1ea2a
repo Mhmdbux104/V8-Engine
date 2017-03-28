@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e2283d3_14b086dd",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-28T07:55:01Z",
+      "side": 1,
+      "message": "Nit: You could a verb to this sentence.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "624a5ed3_278d7b42",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-28T07:55:01Z",
+      "side": 1,
+      "message": "This change is surprising! Why in this CL? Is this a fix to some bug?",
+      "range": {
+        "startLine": 1519,
+        "startChar": 38,
+        "endLine": 1519,
+        "endChar": 39
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99a36fa_5c1a5057",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-28T07:55:01Z",
+      "side": 1,
+      "message": "Why is let a special case here?",
+      "range": {
+        "startLine": 264,
+        "startChar": 57,
+        "endLine": 264,
+        "endChar": 62
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13716188_14f6d5a4",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-28T07:55:01Z",
+      "side": 1,
+      "message": "Nit: This function name is slightly weird: it\u0027s not a contextual keyword, it\u0027s a string constant. But above this function is used for really checking contextual keywords.. hmm, what would be a good name? literal_chars-\u003eContentsMatch?",
+      "range": {
+        "startLine": 278,
+        "startChar": 35,
+        "endLine": 278,
+        "endChar": 56
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84179713_a5bc9746",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-28T07:55:01Z",
+      "side": 1,
+      "message": "And here too... is let somehow different from other keywords?",
+      "range": {
+        "startLine": 286,
+        "startChar": 7,
+        "endLine": 286,
+        "endChar": 12
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c81044e_cec88832",
+        "filename": "src/parsing/token.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-28T07:55:01Z",
+      "side": 1,
+      "message": "Part of the confusion was that here we use T, T, T (which has no relation to the T in the #define). But no need to fix that in this CL!",
+      "range": {
+        "startLine": 13,
+        "startChar": 57,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40ad0b2_3a563945",
+        "filename": "src/parsing/token.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-28T07:55:01Z",
+      "side": 1,
+      "message": "Ha, I was confused about this change on multiple levels but now I think I got it. First I was confused why the 3rd thing is always 0 (it isn\u0027t, but those lines aren\u0027t shown), then I thought the 3 things on each line somehow correspond to T, K and C in the signature, then I noticed the don\u0027t. Now I got it, yay!",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de8ef13d_a1996336",
+        "filename": "test/cctest/parsing/test-scanner.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-03-28T07:55:01Z",
+      "side": 1,
+      "message": "Why this change? I think it\u0027s misleading.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "76e3cbefd0f10e7b422d9cbc6404e33232e1ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
