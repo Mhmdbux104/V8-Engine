@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a78da0e1_6907fb2a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-28T00:47:50Z",
+      "side": 1,
+      "message": "Maybe rename this label to make it clear that this label uses the return value?",
+      "range": {
+        "startLine": 203,
+        "startChar": 26,
+        "endLine": 203,
+        "endChar": 30
+      },
+      "revId": "d00832c4f9387a73c7a09a6831525d4da659abca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64844ef0_29163b4f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-28T00:47:50Z",
+      "side": 1,
+      "message": "Please add a comment here explaining what\u0027s going on (especially since it seems to contradict the comment directly above)",
+      "revId": "d00832c4f9387a73c7a09a6831525d4da659abca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a727ae6_d1de3a01",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-28T00:47:50Z",
+      "side": 1,
+      "message": "This block seems like it only applies to the derived class, so we shouldn\u0027t generate it for the base class case.",
+      "range": {
+        "startLine": 244,
+        "startChar": 6,
+        "endLine": 244,
+        "endChar": 28
+      },
+      "revId": "d00832c4f9387a73c7a09a6831525d4da659abca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2fb6f2_55c45528",
+        "filename": "test/mjsunit/es8/constructor-returning-primitive.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-28T00:47:50Z",
+      "side": 1,
+      "message": "What were your thoughts on making this data-driven? I think it\u0027d make it much easier to verify that the test handles all appropriate cases (and would as a side benefit make it much shorter).",
+      "revId": "d00832c4f9387a73c7a09a6831525d4da659abca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde36152_4d248b99",
+        "filename": "test/mjsunit/es8/constructor-returning-primitive.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-28T00:47:50Z",
+      "side": 1,
+      "message": "Did you mean to have some assertions here?",
+      "revId": "d00832c4f9387a73c7a09a6831525d4da659abca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaed9a90_640ad501",
+        "filename": "test/mjsunit/es8/constructor-returning-primitive.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-03-28T00:47:50Z",
+      "side": 1,
+      "message": "This looks like a dup of line 191, unless I\u0027m missing something.",
+      "revId": "d00832c4f9387a73c7a09a6831525d4da659abca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
