@@ -234,6 +234,11 @@ class Isolate;
   TFH(StoreIC_Uninitialized, BUILTIN, kNoExtraICState, StoreWithVector)        \
   TFH(StoreICStrict_Uninitialized, BUILTIN, kNoExtraICState, StoreWithVector)  \
                                                                                \
+  TFS(ResolveNativePromise, BUILTIN, kNoExtraICState, ResolveNativePromise, 1) \
+  TFS(RejectNativePromise, BUILTIN, kNoExtraICState, RejectNativePromise, 1)   \
+  TFS(PerformNativePromiseThen, BUILTIN, kNoExtraICState,                      \
+      PerformNativePromiseThen, 1)                                             \
+                                                                               \
   /* Built-in functions for Javascript */                                      \
   /* Special internal builtins */                                              \
   CPP(EmptyFunction)                                                           \

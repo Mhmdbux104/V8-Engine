@@ -27,7 +27,8 @@ Node* AsyncBuiltinsAssembler::Await(
   Node* const wrapped_value = AllocateAndInitJSPromise(context);
 
   // Perform ! Call(promiseCapability.[[Resolve]], undefined, « promise »).
-  InternalResolvePromise(context, wrapped_value, value);
+  CallStub(CodeFactory::ResolveNativePromise(isolate()), context, wrapped_value,
+           value);
 
   Node* const native_context = LoadNativeContext(context);
 
@@ -88,9 +89,8 @@ Node* AsyncBuiltinsAssembler::Await(
 
   Goto(&do_perform_promise_then);
   Bind(&do_perform_promise_then);
-  InternalPerformPromiseThen(context, wrapped_value, on_resolve, on_reject,
-                             throwaway_promise, UndefinedConstant(),
-                             UndefinedConstant());
+  CallStub(CodeFactory::PerformNativePromiseThen(isolate()), context,
+           wrapped_value, on_resolve, on_reject, throwaway_promise);
 
   return wrapped_value;
 }
