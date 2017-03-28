@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "527876e4_a5743a4c",
+        "filename": "test/mjsunit/harmony/promise-prototype-finally.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-03-28T01:55:34Z",
+      "side": 1,
+      "message": "I like this style, but I might word it slightly differently:\n\n```\nassert \u003d\u003e {\n  assert.plan(1);\n  assert.equals(3, x);\n  assert.unreachable;\n}\n```\n\nsimilar to test262 and the WPT assertions.\n\nLooks good with or without that style change though",
+      "revId": "0c6879287e101e32c29ccea4129309fcd8f9b489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
