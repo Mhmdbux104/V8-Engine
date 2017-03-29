@@ -335,8 +335,7 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
         !formals_classifier.is_valid_formal_parameter_list_without_duplicates();
     preparse_data_->AddTopLevelFunctionData(PreParseData::FunctionData(
         start_position, end_position, formals.num_parameters(),
-        formals.function_length, has_duplicate_parameters,
-        function_state_->expected_property_count(),
+        formals.function_length, function_state_->expected_property_count(),
         GetLastFunctionLiteralId() - func_id, language_mode,
         function_scope->uses_super_property(), function_scope->calls_eval()));
     // TODO(wiktorg) spin-off a parse task
@@ -375,10 +374,9 @@ PreParser::LazyParsingResult PreParser::ParseStatementListAndLogFunction(
   DCHECK_EQ(Token::RBRACE, scanner()->peek());
   int body_end = scanner()->peek_location().end_pos;
   DCHECK_EQ(this->scope()->is_function_scope(), formals->is_simple);
-  log_.LogFunction(body_end, formals->num_parameters(),
-                   formals->function_length, has_duplicate_parameters,
-                   function_state_->expected_property_count(),
-                   GetLastFunctionLiteralId());
+  log_.LogFunction(
+      body_end, formals->num_parameters(), formals->function_length,
+      function_state_->expected_property_count(), GetLastFunctionLiteralId());
   return kLazyParsingComplete;
 }
 
