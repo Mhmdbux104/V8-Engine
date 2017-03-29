@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da635317_7d9fab6b",
+        "filename": "gypfiles/standalone.gypi",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-03-29T14:00:18Z",
+      "side": 0,
+      "message": "Looks like dead code. First: doesn\u0027t show up on codesearch, second: the path is wrong.",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 62
+      },
+      "revId": "1cbda2356587bf68d2f3bef89f4db1de1504d923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
