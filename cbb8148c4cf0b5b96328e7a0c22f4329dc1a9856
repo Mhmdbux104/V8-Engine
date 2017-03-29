@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "259eaffe_dec21944",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-03-29T07:20:29Z",
+      "side": 1,
+      "message": "What about CallBuiltin(Builtins::kResolveNativePromise, ...)? Here and all other call sites.",
+      "revId": "cbb8148c4cf0b5b96328e7a0c22f4329dc1a9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8fa3a8_53146e35",
+        "filename": "src/code-factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-03-29T07:20:29Z",
+      "side": 1,
+      "message": "This can be removed if you use CallBuiltin.",
+      "revId": "cbb8148c4cf0b5b96328e7a0c22f4329dc1a9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391b8f07_3bee4f3a",
+        "filename": "src/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-03-29T07:20:29Z",
+      "side": 1,
+      "message": "What about adding this to the conditions in line 1311 above?",
+      "revId": "cbb8148c4cf0b5b96328e7a0c22f4329dc1a9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4995f49a_19827af5",
+        "filename": "src/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-03-29T07:20:29Z",
+      "side": 1,
+      "message": "Let\u0027s extract to StubFrame::LookupExceptionHandlerInTable. We could also check against code-\u003eis_turbofanned() in there.",
+      "revId": "cbb8148c4cf0b5b96328e7a0c22f4329dc1a9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
