@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab50f2fe_5a73694f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-29T12:02:56Z",
+      "side": 1,
+      "message": "Can you make clear already in the title that this is just the debug name?",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "ccdc7f20ef2153dc08eb7fcd8dec1f455860786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a134c15_dab4ea89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-29T12:02:56Z",
+      "side": 1,
+      "message": "replace by \"debug\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "ccdc7f20ef2153dc08eb7fcd8dec1f455860786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f2de164_908c7f0c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3898,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-29T12:02:56Z",
+      "side": 1,
+      "message": "constexpr int kBufferLength?",
+      "revId": "ccdc7f20ef2153dc08eb7fcd8dec1f455860786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1bbbed_eac23d6f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3900,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-29T12:02:56Z",
+      "side": 1,
+      "message": "I think it would be nicer to first print to an EmbeddedVector\u003cchar, kBufferLength\u003e, and then allocate in the zone just the number of bytes we actually need.\nFor the first part, see e.g. CompileWasmInterpreterEntry for the combination of EmbeddedVector and SNPrintF. SNPrintF returns the number of characters written.",
+      "revId": "ccdc7f20ef2153dc08eb7fcd8dec1f455860786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
