@@ -3890,6 +3890,18 @@ SourcePositionTable* WasmCompilationUnit::BuildGraphForWasmFunction(
   return source_position_table;
 }
 
+namespace {
+Vector<const char> GetDebugName(Zone* zone, wasm::WasmName name, int index) {
+  if (!name.is_empty()) {
+    return name;
+  }
+  int buffer_length = 15;
+  char* index_name = zone->NewArray<char>(buffer_length);
+  snprintf(index_name, buffer_length, "wasm#%d", index);
+  return Vector<const char>(index_name, buffer_length);
+}
+}  // namespace
+
 WasmCompilationUnit::WasmCompilationUnit(Isolate* isolate,
                                          wasm::ModuleBytesEnv* module_env,
                                          const wasm::WasmFunction* function)
@@ -3920,8 +3932,8 @@ WasmCompilationUnit::WasmCompilationUnit(Isolate* isolate,
               InstructionSelector::SupportedMachineOperatorFlags(),
               InstructionSelector::AlignmentRequirements()))),
       compilation_zone_(isolate->allocator(), ZONE_NAME),
-      info_(name, isolate, &compilation_zone_,
-            Code::ComputeFlags(Code::WASM_FUNCTION)),
+      info_(GetDebugName(&compilation_zone_, name, index), isolate,
+            &compilation_zone_, Code::ComputeFlags(Code::WASM_FUNCTION)),
       func_index_(index),
       protected_instructions_(&compilation_zone_) {
   // Create and cache this node in the main thread.
