@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d019b092_741d8676",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-03-29T17:17:41Z",
+      "side": 1,
+      "message": "To answer this question more in depth: The deoptimizer can materialize construct frames when constructor calls are being inlined. This happens in js-inlining.cc where we create an artificial FrameState for the constructor frame.\n\nIn the deoptimizer we then pick one of these JSConstructStub builtins (namely Builtins::kJSConstructStubGeneric one) and create a frame with a PC pointing to one of these to deopt-PC-offsets. This happens in Deoptimizer::DoComputeConstructStubFrame.\n\nThis means it is important that the offsets are only stored away for the generic stub created by Generate_JSConstructStubGeneric and that we only inline constructor calls which stick to the semantics hard-coded in that stub.\n\nThis leads me to believe that there is some sort of bailout missing in js-inlininig.cc which prevents inlining of construct calls to such a \"base\" constructor. The behavior of the construct stub is mirrored by the inliner around here:\n\nhttps://cs.chromium.org/chromium/src/v8/src/compiler/js-inlining.cc?l\u003d641",
+      "parentUuid": "2b6956b9_e1f2f9e9",
+      "range": {
+        "startLine": 268,
+        "startChar": 35,
+        "endLine": 268,
+        "endChar": 57
+      },
+      "revId": "0570097d9aadbd1391a1d3ae06147453631f6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cffd76e9_e34389bc",
         "filename": "test/mjsunit/regress/regress-5536.js",
         "patchSetId": 2
