@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d472d689_61269fc8",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13707,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-03-29T10:55:35Z",
+      "side": 1,
+      "message": "What about DCHECKing that it\u0027s compiled in the getter?",
+      "revId": "abda703ca4252b9af2d28de490ae9416118b09ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
