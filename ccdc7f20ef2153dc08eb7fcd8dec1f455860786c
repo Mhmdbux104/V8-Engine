@@ -163,6 +163,24 @@
       "revId": "ccdc7f20ef2153dc08eb7fcd8dec1f455860786c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd53d236_9311ab71",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3900,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-29T13:01:39Z",
+      "side": 1,
+      "message": "True, it\u0027s not that much memory. On the other hand, we also need to copy only a few bytes...",
+      "parentUuid": "d72873bb_6595a276",
+      "revId": "ccdc7f20ef2153dc08eb7fcd8dec1f455860786c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
