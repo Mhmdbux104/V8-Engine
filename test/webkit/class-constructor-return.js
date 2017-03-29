@@ -62,15 +62,11 @@ shouldBeTrue('typeof (new BaseReturnObject) === "object"');
 shouldBeFalse('(new BaseReturnObject2) instanceof BaseReturnObject');
 shouldBeTrue('(new BaseReturnObject2) === globalVariable');
 
-// Base - return non-Object => return this.
-shouldBeTrue('(new BaseReturnString) instanceof BaseReturnString');
-shouldBeTrue('typeof (new BaseReturnString) !== "string"');
-shouldBeTrue('(new BaseReturnNumber) instanceof BaseReturnNumber');
-shouldBeTrue('typeof (new BaseReturnNumber) !== "number"');
-shouldBeTrue('(new BaseReturnNull) instanceof BaseReturnNull');
-shouldBeTrue('(new BaseReturnNull) !== null');
-shouldBeTrue('(new BaseReturnSymbol) instanceof BaseReturnSymbol');
-shouldBeTrue('(new BaseReturnSymbol) !== globalSymbol');
+// Base - return non-Object => throw
+shouldThrow('new BaseReturnString', '"TypeError: Constructors may only return object or undefined"');
+shouldThrow('new BaseReturnNumber', '"TypeError: Constructors may only return object or undefined"');
+shouldThrow('new BaseReturnNull', '"TypeError: Constructors may only return object or undefined"');
+shouldThrow('new BaseReturnSymbol', '"TypeError: Constructors may only return object or undefined"');
 
 // Base - throw => throw
 shouldThrow('(new BaseThrow)');
@@ -206,10 +202,12 @@ shouldBeTrue('typeof (new DerivedDefaultConstructorWithBaseReturnObject) === "ob
 shouldBeFalse('(new DerivedDefaultConstructorWithBaseReturnObject2) instanceof DerivedDefaultConstructorWithBaseReturnObject2');
 shouldBeTrue('(new DerivedDefaultConstructorWithBaseReturnObject2) === globalVariable');
 shouldBeTrue('(new DerivedDefaultConstructorWithBaseReturnThis) instanceof DerivedDefaultConstructorWithBaseReturnThis');
-shouldBeTrue('(new DerivedDefaultConstructorWithBaseReturnString) instanceof DerivedDefaultConstructorWithBaseReturnString');
-shouldBeTrue('(new DerivedDefaultConstructorWithBaseReturnNumber) instanceof DerivedDefaultConstructorWithBaseReturnNumber');
-shouldBeTrue('(new DerivedDefaultConstructorWithBaseReturnNull) instanceof DerivedDefaultConstructorWithBaseReturnNull');
-shouldBeTrue('(new DerivedDefaultConstructorWithBaseReturnSymbol) instanceof DerivedDefaultConstructorWithBaseReturnSymbol');
+
+// Derived default constructor - implicit "super(...arguments)" should throw on returning non promitive result of base.
+shouldThrow('new DerivedDefaultConstructorWithBaseReturnString', '"TypeError: Constructors may only return object or undefined"');
+shouldThrow('new DerivedDefaultConstructorWithBaseReturnNumber',  '"TypeError: Constructors may only return object or undefined"');
+shouldThrow('new DerivedDefaultConstructorWithBaseReturnNull', '"TypeError: Constructors may only return object or undefined"');
+shouldThrow('new DerivedDefaultConstructorWithBaseReturnSymbol', '"TypeError: Constructors may only return object or undefined"');
 shouldThrow('(new DerivedDefaultConstructorWithBaseThrow)');
 
 var successfullyParsed = true;

@@ -99,6 +99,7 @@ class Isolate;
   ASM(JSConstructStubApi)                                                      \
   ASM(JSConstructStubGeneric)                                                  \
   ASM(JSBuiltinsConstructStub)                                                 \
+  ASM(JSBuiltinsConstructStubForBase)                                          \
   ASM(JSBuiltinsConstructStubForDerived)                                       \
   TFS(FastNewClosure, FastNewClosure, 1)                                       \
   TFS(FastNewFunctionContextEval, FastNewFunctionContext, 1)                   \
