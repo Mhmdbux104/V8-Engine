@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ded76316_bca62d99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-03-29T06:46:45Z",
+      "side": 1,
+      "message": "please add a sentence that describes what users should do instead (if anything)\n\nyou could probably do an heap snapshot using the inspector or something..",
+      "revId": "c7821343f738972203b881adf2b360dec18985a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
