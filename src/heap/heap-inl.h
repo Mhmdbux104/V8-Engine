@@ -22,6 +22,7 @@
 #include "src/log.h"
 #include "src/msan.h"
 #include "src/objects-inl.h"
+#include "src/objects/dictionary.h"
 #include "src/objects/scope-info.h"
 
 namespace v8 {
@@ -690,6 +691,10 @@ Isolate* Heap::isolate() {
   return reinterpret_cast<Isolate*>(
       reinterpret_cast<intptr_t>(this) -
       reinterpret_cast<size_t>(reinterpret_cast<Isolate*>(16)->heap()) + 16);
+}
+
+void Heap::SetRootCodeStubs(UnseededNumberDictionary* value) {
+  roots_[kCodeStubsRootIndex] = value;
 }
 
 void Heap::ExternalStringTable::PromoteAllNewSpaceStrings() {
