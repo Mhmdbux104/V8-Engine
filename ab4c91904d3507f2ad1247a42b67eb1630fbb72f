@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ec09d28_2f66b39a",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-03-29T20:34:35Z",
+      "side": 1,
+      "message": "If we gate out all the messages, won\u0027t that mean we don\u0027t have test coverage of the shipping config where we do have messages?\nWould it be worth considering adding --suppress-asm-messages to just the message tests?",
+      "revId": "ab4c91904d3507f2ad1247a42b67eb1630fbb72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
