@@ -149,6 +149,66 @@ var isCrankshafted;
 // Returns true if given function is compiled by TurboFan.
 var isTurboFanned;
 
+class AsyncAssertion {
+  constructor(test) {
+    this._expectedAsserts = -1;
+    this._actualAsserts = 0;
+    this._test = test;
+  }
+
+  plan(expectedAsserts) {
+    this._expectedAsserts = expectedAsserts;
+  }
+
+  fail(expectedText, found) {
+    var message = "Failure";
+    var foundText = PrettyPrint(found);
+    if (expectedText.length <= 40 && foundText.length <= 40) {
+      message += ": expected <" + expectedText + "> found <" + foundText + ">";
+    } else {
+      message += ":\nexpected:\n" + expectedText + "\nfound:\n" + foundText;
+    }
+
+    message += "in test:\n" + Function.prototype.toString.apply(this._test);
+    %AbortJS(message);
+  }
+
+  assertEquals(expected, found, name_opt) {
+    this._actualAsserts++;
+    if (!deepEquals(found, expected)) {
+      fail(PrettyPrint(expected), found, name_opt);
+    }
+  }
+
+  assertUnreachable() {
+    var message = "Failure: unreachable in test:\n";
+    message += Function.prototype.toString.apply(this._test);
+    %AbortJS(message);
+  }
+
+  checkDone() {
+    if (this._expectedAsserts === -1) {
+      let message = "Please call t.plan(count) to initialize test harness " +
+        "with correct assert count";
+      %AbortJS(message);
+    }
+
+    if (this._expectedAsserts != this._actualAsserts) {
+      let message = "Expected asserts: " + this._expectedAsserts;
+      message += ", Actual asserts: " + this._actualAsserts;
+      message += "\nin test:\n" + Function.prototype.toString.apply(this._test);
+      %AbortJS(message);
+    }
+  }
+}
+
+function testAsync(test) {
+  let assert = new AsyncAssertion(test);
+  test(assert);
+  %RunMicrotasks();
+  assert.checkDone();
+}
+
 // Monkey-patchable all-purpose failure handler.
 var failWithMessage;
 
