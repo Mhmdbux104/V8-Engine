@@ -16,6 +16,24 @@
       "revId": "ab4c91904d3507f2ad1247a42b67eb1630fbb72f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0cdcd5_1272f5db",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-03-30T06:32:41Z",
+      "side": 1,
+      "message": "message, webkit and maybe inspector I assume? It could be added to their testcfg.py files...",
+      "parentUuid": "6ec09d28_2f66b39a",
+      "revId": "ab4c91904d3507f2ad1247a42b67eb1630fbb72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
