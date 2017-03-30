@@ -15,9 +15,6 @@
 namespace v8 {
 namespace internal {
 
-// -----------------------------------------------------------------------------
-// ES6 section 19.1 Object Objects
-
 // ES6 19.1.2.1 Object.assign
 BUILTIN(ObjectAssign) {
   HandleScope scope(isolate);
