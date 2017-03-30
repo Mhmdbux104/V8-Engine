@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85e7491a_9e18fbee",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-30T14:52:34Z",
+      "side": 1,
+      "message": "I renamed it to result.",
+      "parentUuid": "7d82ee4e_d149491e",
+      "range": {
+        "startLine": 509,
+        "startChar": 6,
+        "endLine": 509,
+        "endChar": 12
+      },
+      "revId": "6f05b7be002eaf507c150467e84f7d89383bcee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a97acceb_0eaab170",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-30T14:08:07Z",
       "side": 1,
       "message": "This might also be something different than an exception.",
+      "range": {
+        "startLine": 513,
+        "startChar": 6,
+        "endLine": 513,
+        "endChar": 8
+      },
+      "revId": "6f05b7be002eaf507c150467e84f7d89383bcee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c031b9_785bebf6",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-30T14:52:34Z",
+      "side": 1,
+      "message": "I renamed it to result.",
+      "parentUuid": "a97acceb_0eaab170",
       "range": {
         "startLine": 513,
         "startChar": 6,
