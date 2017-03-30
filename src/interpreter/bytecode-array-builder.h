@@ -238,12 +238,13 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   BytecodeArrayBuilder& PopContext(Register context);
 
   // Call a JS function. The JSFunction or Callable to be called should be in
-  // |callable|. The arguments should be in |args|, with the receiver in
-  // |args[0]|. The call type of the expression is in |call_type|. Type feedback
-  // is recorded in the |feedback_slot| in the type feedback vector.
+  // |callable|. The arguments should be in |args|, with the receiver possibly
+  // in |args[0]|, depending on the |receiver_mode|. The call type of the
+  // expression is in |call_type|. Type feedback is recorded in the
+  // |feedback_slot| in the type feedback vector.
   BytecodeArrayBuilder& Call(
       Register callable, RegisterList args, int feedback_slot,
-      Call::CallType call_type,
+      Call::CallType call_type, BytecodeReceiverMode receiver_mode,
       TailCallMode tail_call_mode = TailCallMode::kDisallow);
 
   // Call a JS function. The JSFunction or Callable to be called should be in

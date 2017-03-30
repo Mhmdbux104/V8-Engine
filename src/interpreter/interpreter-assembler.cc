@@ -555,11 +555,12 @@ Node* InterpreterAssembler::IncrementCallCount(Node* feedback_vector,
                                 SKIP_WRITE_BARRIER);
 }
 
-Node* InterpreterAssembler::CallJSWithFeedback(Node* function, Node* context,
-                                               Node* first_arg, Node* arg_count,
-                                               Node* slot_id,
-                                               Node* feedback_vector,
-                                               TailCallMode tail_call_mode) {
+Node* InterpreterAssembler::CallJSWithFeedback(
+    compiler::Node* function, compiler::Node* context,
+    compiler::Node* first_arg, compiler::Node* arg_count,
+    BytecodeReceiverMode bytecode_receiver_mode, compiler::Node* slot_id,
+    compiler::Node* feedback_vector, ConvertReceiverMode convert_receiver_hint,
+    TailCallMode tail_call_mode) {
   // Static checks to assert it is safe to examine the type feedback element.
   // We don't know that we have a weak cell. We might have a private symbol
   // or an AllocationSite, but the memory is safe to examine.
@@ -572,6 +573,8 @@ Node* InterpreterAssembler::CallJSWithFeedback(Node* function, Node* context,
   // to be a pointer.
   DCHECK(Bytecodes::MakesCallAlongCriticalPath(bytecode_));
   DCHECK(Bytecodes::IsCallOrConstruct(bytecode_));
+  DCHECK_EQ(Bytecodes::GetReceiverMode(bytecode_), bytecode_receiver_mode);
+
   STATIC_ASSERT(WeakCell::kSize >= kPointerSize);
   STATIC_ASSERT(AllocationSite::kTransitionInfoOffset ==
                     WeakCell::kValueOffset &&
@@ -599,7 +602,8 @@ Node* InterpreterAssembler::CallJSWithFeedback(Node* function, Node* context,
 
     // Call using call function builtin.
     Callable callable = CodeFactory::InterpreterPushArgsAndCall(
-        isolate(), tail_call_mode, InterpreterPushArgsMode::kJSFunction);
+        isolate(), bytecode_receiver_mode, convert_receiver_hint,
+        tail_call_mode, InterpreterPushArgsMode::kJSFunction);
     Node* code_target = HeapConstant(callable.code());
     Node* ret_value = CallStub(callable.descriptor(), code_target, context,
                                arg_count, first_arg, function);
@@ -633,8 +637,8 @@ Node* InterpreterAssembler::CallJSWithFeedback(Node* function, Node* context,
     IncrementCallCount(feedback_vector, slot_id);
 
     // Call ArrayConstructorStub.
-    Callable callable_call =
-        CodeFactory::InterpreterPushArgsAndConstructArray(isolate());
+    Callable callable_call = CodeFactory::InterpreterPushArgsAndConstructArray(
+        isolate(), bytecode_receiver_mode);
     Node* code_target_call = HeapConstant(callable_call.code());
     Node* ret_value =
         CallStub(callable_call.descriptor(), code_target_call, context,
@@ -714,7 +718,8 @@ Node* InterpreterAssembler::CallJSWithFeedback(Node* function, Node* context,
 
     // Call using call builtin.
     Callable callable_call = CodeFactory::InterpreterPushArgsAndCall(
-        isolate(), tail_call_mode, InterpreterPushArgsMode::kOther);
+        isolate(), bytecode_receiver_mode, convert_receiver_hint,
+        tail_call_mode, InterpreterPushArgsMode::kOther);
     Node* code_target_call = HeapConstant(callable_call.code());
     Node* ret_value = CallStub(callable_call.descriptor(), code_target_call,
                                context, arg_count, first_arg, function);
@@ -731,8 +736,11 @@ Node* InterpreterAssembler::CallJS(Node* function, Node* context,
                                    TailCallMode tail_call_mode) {
   DCHECK(Bytecodes::MakesCallAlongCriticalPath(bytecode_));
   DCHECK(Bytecodes::IsCallOrConstruct(bytecode_));
+  DCHECK_EQ(Bytecodes::GetReceiverMode(bytecode_),
+            BytecodeReceiverMode::kExplicit);
   Callable callable = CodeFactory::InterpreterPushArgsAndCall(
-      isolate(), tail_call_mode, InterpreterPushArgsMode::kOther);
+      isolate(), BytecodeReceiverMode::kExplicit, ConvertReceiverMode::kAny,
+      tail_call_mode, InterpreterPushArgsMode::kOther);
   Node* code_target = HeapConstant(callable.code());
 
   return CallStub(callable.descriptor(), code_target, context, arg_count,
@@ -742,9 +750,11 @@ Node* InterpreterAssembler::CallJS(Node* function, Node* context,
 Node* InterpreterAssembler::CallJSWithSpread(Node* function, Node* context,
                                              Node* first_arg, Node* arg_count) {
   DCHECK(Bytecodes::MakesCallAlongCriticalPath(bytecode_));
+  DCHECK_EQ(Bytecodes::GetReceiverMode(bytecode_),
+            BytecodeReceiverMode::kExplicit);
   Callable callable = CodeFactory::InterpreterPushArgsAndCall(
-      isolate(), TailCallMode::kDisallow,
-      InterpreterPushArgsMode::kWithFinalSpread);
+      isolate(), BytecodeReceiverMode::kExplicit, ConvertReceiverMode::kAny,
+      TailCallMode::kDisallow, InterpreterPushArgsMode::kWithFinalSpread);
   Node* code_target = HeapConstant(callable.code());
 
   return CallStub(callable.descriptor(), code_target, context, arg_count,

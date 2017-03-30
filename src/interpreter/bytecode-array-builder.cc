@@ -1022,14 +1022,14 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::MarkTryEnd(int handler_id) {
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::Call(Register callable,
-                                                 RegisterList args,
-                                                 int feedback_slot,
-                                                 Call::CallType call_type,
-                                                 TailCallMode tail_call_mode) {
+BytecodeArrayBuilder& BytecodeArrayBuilder::Call(
+    Register callable, RegisterList args, int feedback_slot,
+    Call::CallType call_type, BytecodeReceiverMode receiver_mode,
+    TailCallMode tail_call_mode) {
   if (tail_call_mode == TailCallMode::kDisallow) {
     if (call_type == Call::NAMED_PROPERTY_CALL ||
         call_type == Call::KEYED_PROPERTY_CALL) {
+      DCHECK_EQ(receiver_mode, BytecodeReceiverMode::kExplicit);
       if (args.register_count() == 1) {
         OutputCallProperty0(callable, args[0], feedback_slot);
       } else if (args.register_count() == 2) {
@@ -1040,19 +1040,23 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Call(Register callable,
         OutputCallProperty(callable, args, args.register_count(),
                            feedback_slot);
       }
-    } else {
-      if (args.register_count() == 1) {
-        OutputCall0(callable, args[0], feedback_slot);
+    } else if (receiver_mode == BytecodeReceiverMode::kImplicitUndefined) {
+      if (args.register_count() == 0) {
+        OutputCallWithUndefined0(callable, feedback_slot);
+      } else if (args.register_count() == 1) {
+        OutputCallWithUndefined1(callable, args[0], feedback_slot);
       } else if (args.register_count() == 2) {
-        OutputCall1(callable, args[0], args[1], feedback_slot);
-      } else if (args.register_count() == 3) {
-        OutputCall2(callable, args[0], args[1], args[2], feedback_slot);
+        OutputCallWithUndefined2(callable, args[0], args[1], feedback_slot);
       } else {
-        OutputCall(callable, args, args.register_count(), feedback_slot);
+        OutputCallWithUndefined(callable, args, args.register_count(),
+                                feedback_slot);
       }
+    } else {
+      OutputCall(callable, args, args.register_count(), feedback_slot);
     }
   } else {
-    DCHECK(tail_call_mode == TailCallMode::kAllow);
+    DCHECK_EQ(tail_call_mode, TailCallMode::kAllow);
+    DCHECK_EQ(receiver_mode, BytecodeReceiverMode::kExplicit);
     OutputTailCall(callable, args, args.register_count(), feedback_slot);
   }
   return *this;

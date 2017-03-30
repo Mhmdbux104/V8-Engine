@@ -156,12 +156,6 @@ namespace interpreter {
   /* Call operations */                                                        \
   V(Call, AccumulatorUse::kWrite, OperandType::kReg, OperandType::kRegList,    \
     OperandType::kRegCount, OperandType::kIdx)                                 \
-  V(Call0, AccumulatorUse::kWrite, OperandType::kReg, OperandType::kReg,       \
-    OperandType::kIdx)                                                         \
-  V(Call1, AccumulatorUse::kWrite, OperandType::kReg, OperandType::kReg,       \
-    OperandType::kReg, OperandType::kIdx)                                      \
-  V(Call2, AccumulatorUse::kWrite, OperandType::kReg, OperandType::kReg,       \
-    OperandType::kReg, OperandType::kReg, OperandType::kIdx)                   \
   V(CallProperty, AccumulatorUse::kWrite, OperandType::kReg,                   \
     OperandType::kRegList, OperandType::kRegCount, OperandType::kIdx)          \
   V(CallProperty0, AccumulatorUse::kWrite, OperandType::kReg,                  \
@@ -171,6 +165,14 @@ namespace interpreter {
   V(CallProperty2, AccumulatorUse::kWrite, OperandType::kReg,                  \
     OperandType::kReg, OperandType::kReg, OperandType::kReg,                   \
     OperandType::kIdx)                                                         \
+  V(CallWithUndefined, AccumulatorUse::kWrite, OperandType::kReg,              \
+    OperandType::kRegList, OperandType::kRegCount, OperandType::kIdx)          \
+  V(CallWithUndefined0, AccumulatorUse::kWrite, OperandType::kReg,             \
+    OperandType::kIdx)                                                         \
+  V(CallWithUndefined1, AccumulatorUse::kWrite, OperandType::kReg,             \
+    OperandType::kReg, OperandType::kIdx)                                      \
+  V(CallWithUndefined2, AccumulatorUse::kWrite, OperandType::kReg,             \
+    OperandType::kReg, OperandType::kReg, OperandType::kIdx)                   \
   V(CallWithSpread, AccumulatorUse::kWrite, OperandType::kReg,                 \
     OperandType::kRegList, OperandType::kRegCount)                             \
   V(TailCall, AccumulatorUse::kWrite, OperandType::kReg,                       \
@@ -419,7 +421,7 @@ enum class Bytecode : uint8_t {
 
 class V8_EXPORT_PRIVATE Bytecodes final {
  public:
-  //  The maximum number of operands a bytecode may have.
+  // The maximum number of operands a bytecode may have.
   static const int kMaxOperands = 5;
 
   // Returns string representation of |bytecode|.
@@ -635,12 +637,13 @@ class V8_EXPORT_PRIVATE Bytecodes final {
   // Returns true if the bytecode is a call or a constructor call.
   static constexpr bool IsCallOrConstruct(Bytecode bytecode) {
     return bytecode == Bytecode::kCall || bytecode == Bytecode::kCallProperty ||
-           bytecode == Bytecode::kCall0 ||
            bytecode == Bytecode::kCallProperty0 ||
-           bytecode == Bytecode::kCall1 ||
            bytecode == Bytecode::kCallProperty1 ||
-           bytecode == Bytecode::kCall2 ||
            bytecode == Bytecode::kCallProperty2 ||
+           bytecode == Bytecode::kCallWithUndefined ||
+           bytecode == Bytecode::kCallWithUndefined0 ||
+           bytecode == Bytecode::kCallWithUndefined1 ||
+           bytecode == Bytecode::kCallWithUndefined2 ||
            bytecode == Bytecode::kTailCall ||
            bytecode == Bytecode::kConstruct ||
            bytecode == Bytecode::kCallWithSpread ||
@@ -754,6 +757,24 @@ class V8_EXPORT_PRIVATE Bytecodes final {
   // Returns true if there is a call in the most-frequently executed path
   // through the bytecode's handler.
   static bool MakesCallAlongCriticalPath(Bytecode bytecode);
+
+  // Returns the receiver mode of the given call bytecode.
+  static BytecodeReceiverMode GetReceiverMode(Bytecode bytecode) {
+    DCHECK(IsCallOrConstruct(bytecode));
+    if (bytecode == Bytecode::kCallWithUndefined ||
+        bytecode == Bytecode::kCallWithUndefined0 ||
+        bytecode == Bytecode::kCallWithUndefined1 ||
+        bytecode == Bytecode::kCallWithUndefined2)
+      return BytecodeReceiverMode::kImplicitUndefined;
+    return BytecodeReceiverMode::kExplicit;
+  }
+
+  // Get the number of receiver arguments in the argument list of a bytecode,
+  // given |receiver_mode|. For implicit receivers, this will be 0.
+  static constexpr int NumberOfReceiverArgumentsFor(
+      BytecodeReceiverMode receiver_mode) {
+    return receiver_mode == BytecodeReceiverMode::kExplicit ? 1 : 0;
+  }
 
   // Returns true if the bytecode is a debug break.
   static bool IsDebugBreak(Bytecode bytecode);

@@ -842,6 +842,30 @@ inline std::ostream& operator<<(std::ostream& os, TailCallMode mode) {
   return os;
 }
 
+// How a call bytecode represents the receiver of the call.
+enum class BytecodeReceiverMode : unsigned {
+  // The receiver is explicitly listed as the first argument in the argument
+  // list.
+  kExplicit,
+  // The receiver is implicitly undefined, and is not in the argument list.
+  kImplicitUndefined
+};
+
+inline size_t hash_value(BytecodeReceiverMode mode) {
+  return bit_cast<unsigned>(mode);
+}
+
+inline std::ostream& operator<<(std::ostream& os, BytecodeReceiverMode mode) {
+  switch (mode) {
+    case BytecodeReceiverMode::kExplicit:
+      return os << "EXPLICIT";
+    case BytecodeReceiverMode::kImplicitUndefined:
+      return os << "IMPLICIT_UNDEFINED";
+  }
+  UNREACHABLE();
+  return os;
+}
+
 // Valid hints for the abstract operation OrdinaryToPrimitive,
 // implemented according to ES6, section 7.1.1.
 enum class OrdinaryToPrimitiveHint { kNumber, kString };

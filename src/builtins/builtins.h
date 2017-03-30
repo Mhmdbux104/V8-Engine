@@ -152,12 +152,15 @@ class Isolate;
   ASM(InterpreterEntryTrampoline)                                              \
   ASM(InterpreterPushArgsAndCall)                                              \
   ASM(InterpreterPushArgsAndCallFunction)                                      \
+  ASM(InterpreterPushUndefinedPushArgsAndCall)                                 \
+  ASM(InterpreterPushUndefinedPushArgsAndCallFunction)                         \
   ASM(InterpreterPushArgsAndCallWithFinalSpread)                               \
   ASM(InterpreterPushArgsAndTailCall)                                          \
   ASM(InterpreterPushArgsAndTailCallFunction)                                  \
   ASM(InterpreterPushArgsAndConstruct)                                         \
   ASM(InterpreterPushArgsAndConstructFunction)                                 \
   ASM(InterpreterPushArgsAndConstructArray)                                    \
+  ASM(InterpreterPushUndefinedPushArgsAndConstructArray)                       \
   ASM(InterpreterPushArgsAndConstructWithFinalSpread)                          \
   ASM(InterpreterEnterBytecodeAdvance)                                         \
   ASM(InterpreterEnterBytecodeDispatch)                                        \
@@ -1038,9 +1041,13 @@ class Builtins {
   Handle<Code> NonPrimitiveToPrimitive(
       ToPrimitiveHint hint = ToPrimitiveHint::kDefault);
   Handle<Code> OrdinaryToPrimitive(OrdinaryToPrimitiveHint hint);
-  Handle<Code> InterpreterPushArgsAndCall(TailCallMode tail_call_mode,
-                                          InterpreterPushArgsMode mode);
+  Handle<Code> InterpreterPushArgsAndCall(
+      BytecodeReceiverMode bytecode_receiver_mode,
+      ConvertReceiverMode convert_receiver_hint, TailCallMode tail_call_mode,
+      InterpreterPushArgsMode mode);
   Handle<Code> InterpreterPushArgsAndConstruct(InterpreterPushArgsMode mode);
+  Handle<Code> InterpreterPushArgsAndConstructArray(
+      BytecodeReceiverMode bytecode_receiver_mode);
   Handle<Code> NewFunctionContext(ScopeType scope_type);
   Handle<Code> NewCloneShallowArray(AllocationSiteMode allocation_mode);
   Handle<Code> NewCloneShallowObject(int length);
@@ -1098,11 +1105,15 @@ class Builtins {
                                           Handle<Code> code);
 
   static void Generate_InterpreterPushArgsAndCallImpl(
-      MacroAssembler* masm, TailCallMode tail_call_mode,
+      MacroAssembler* masm, BytecodeReceiverMode bytecode_receiver_mode,
+      ConvertReceiverMode convert_receiver_hint, TailCallMode tail_call_mode,
       InterpreterPushArgsMode mode);
 
   static void Generate_InterpreterPushArgsAndConstructImpl(
       MacroAssembler* masm, InterpreterPushArgsMode mode);
+
+  static void Generate_InterpreterPushArgsAndConstructArrayImpl(
+      MacroAssembler* masm, BytecodeReceiverMode bytecode_receiver_mode);
 
 #define DECLARE_ASM(Name, ...) \
   static void Generate_##Name(MacroAssembler* masm);

@@ -461,11 +461,13 @@ Callable CodeFactory::ConstructFunction(Isolate* isolate) {
 }
 
 // static
-Callable CodeFactory::InterpreterPushArgsAndCall(Isolate* isolate,
-                                                 TailCallMode tail_call_mode,
-                                                 InterpreterPushArgsMode mode) {
+Callable CodeFactory::InterpreterPushArgsAndCall(
+    Isolate* isolate, BytecodeReceiverMode bytecode_receiver_mode,
+    ConvertReceiverMode convert_receiver_hint, TailCallMode tail_call_mode,
+    InterpreterPushArgsMode mode) {
   return Callable(
-      isolate->builtins()->InterpreterPushArgsAndCall(tail_call_mode, mode),
+      isolate->builtins()->InterpreterPushArgsAndCall(
+          bytecode_receiver_mode, convert_receiver_hint, tail_call_mode, mode),
       InterpreterPushArgsAndCallDescriptor(isolate));
 }
 
@@ -477,8 +479,10 @@ Callable CodeFactory::InterpreterPushArgsAndConstruct(
 }
 
 // static
-Callable CodeFactory::InterpreterPushArgsAndConstructArray(Isolate* isolate) {
-  return Callable(isolate->builtins()->InterpreterPushArgsAndConstructArray(),
+Callable CodeFactory::InterpreterPushArgsAndConstructArray(
+    Isolate* isolate, BytecodeReceiverMode bytecode_receiver_mode) {
+  return Callable(isolate->builtins()->InterpreterPushArgsAndConstructArray(
+                      bytecode_receiver_mode),
                   InterpreterPushArgsAndConstructArrayDescriptor(isolate));
 }
 

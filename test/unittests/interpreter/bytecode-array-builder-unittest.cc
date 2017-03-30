@@ -143,16 +143,26 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   builder.CreateObjectLiteral(0, 0, 0, reg);
 
   // Call operations.
-  builder.Call(reg, reg_list, 1, Call::GLOBAL_CALL)
-      .Call(reg, single, 1, Call::GLOBAL_CALL)
-      .Call(reg, pair, 1, Call::GLOBAL_CALL)
-      .Call(reg, triple, 1, Call::GLOBAL_CALL)
+  builder
+      .Call(reg, reg_list, 1, Call::WITH_CALL, BytecodeReceiverMode::kExplicit)
       .Call(reg, reg_list, 1, Call::NAMED_PROPERTY_CALL,
-            TailCallMode::kDisallow)
-      .Call(reg, single, 1, Call::NAMED_PROPERTY_CALL)
-      .Call(reg, pair, 1, Call::NAMED_PROPERTY_CALL)
-      .Call(reg, triple, 1, Call::NAMED_PROPERTY_CALL)
-      .Call(reg, reg_list, 1, Call::GLOBAL_CALL, TailCallMode::kAllow)
+            BytecodeReceiverMode::kExplicit, TailCallMode::kDisallow)
+      .Call(reg, single, 1, Call::NAMED_PROPERTY_CALL,
+            BytecodeReceiverMode::kExplicit)
+      .Call(reg, pair, 1, Call::NAMED_PROPERTY_CALL,
+            BytecodeReceiverMode::kExplicit)
+      .Call(reg, triple, 1, Call::NAMED_PROPERTY_CALL,
+            BytecodeReceiverMode::kExplicit)
+      .Call(reg, reg_list, 1, Call::GLOBAL_CALL,
+            BytecodeReceiverMode::kImplicitUndefined, TailCallMode::kDisallow)
+      .Call(reg, single, 1, Call::GLOBAL_CALL,
+            BytecodeReceiverMode::kImplicitUndefined)
+      .Call(reg, pair, 1, Call::GLOBAL_CALL,
+            BytecodeReceiverMode::kImplicitUndefined)
+      .Call(reg, triple, 1, Call::GLOBAL_CALL,
+            BytecodeReceiverMode::kImplicitUndefined)
+      .Call(reg, reg_list, 1, Call::GLOBAL_CALL,
+            BytecodeReceiverMode::kExplicit, TailCallMode::kAllow)
       .CallRuntime(Runtime::kIsArray, reg)
       .CallRuntimeForPair(Runtime::kLoadLookupSlotForCall, reg_list, pair)
       .CallJSRuntime(Context::SPREAD_ITERABLE_INDEX, reg_list)

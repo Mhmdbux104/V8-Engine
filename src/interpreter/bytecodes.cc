@@ -240,6 +240,13 @@ bool Bytecodes::IsStarLookahead(Bytecode bytecode, OperandScale operand_scale) {
       case Bytecode::kTypeOf:
       case Bytecode::kCall:
       case Bytecode::kCallProperty:
+      case Bytecode::kCallProperty0:
+      case Bytecode::kCallProperty1:
+      case Bytecode::kCallProperty2:
+      case Bytecode::kCallWithUndefined:
+      case Bytecode::kCallWithUndefined0:
+      case Bytecode::kCallWithUndefined1:
+      case Bytecode::kCallWithUndefined2:
       case Bytecode::kConstruct:
       case Bytecode::kConstructWithSpread:
         return true;

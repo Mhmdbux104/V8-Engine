@@ -2522,6 +2522,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
   // registers keeping objects alive.
   Register callee = register_allocator()->NewRegister();
   RegisterList args = register_allocator()->NewGrowableRegisterList();
+  BytecodeReceiverMode receiver_mode = BytecodeReceiverMode::kExplicit;
 
   // TODO(petermarshall): We have a lot of call bytecodes that are very similar,
   // see if we can reduce the number by adding a separate argument which
@@ -2539,7 +2540,14 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     }
     case Call::GLOBAL_CALL: {
       // Receiver is undefined for global calls.
-      BuildPushUndefinedIntoRegisterList(&args);
+      // TODO(leszeks): There's no special bytecode for tail calls or spread
+      // calls with an undefined receiver, so just push undefined ourselves.
+      if (expr->tail_call_mode() == TailCallMode::kDisallow &&
+          !expr->only_last_arg_is_spread()) {
+        receiver_mode = BytecodeReceiverMode::kImplicitUndefined;
+      } else {
+        BuildPushUndefinedIntoRegisterList(&args);
+      }
       // Load callee as a global variable.
       VariableProxy* proxy = callee_expr->AsVariableProxy();
       BuildVariableLoadForAccumulatorValue(proxy->var(),
@@ -2559,6 +2567,7 @@ void BytecodeGenerator::VisitCall(Call* expr) {
         DCHECK(Register::AreContiguous(callee, receiver));
         RegisterList result_pair(callee.index(), 2);
         USE(receiver);
+
         Variable* variable = callee_expr->AsVariableProxy()->var();
         builder()
             ->LoadLiteral(variable->raw_name())
@@ -2569,7 +2578,15 @@ void BytecodeGenerator::VisitCall(Call* expr) {
       break;
     }
     case Call::OTHER_CALL: {
-      BuildPushUndefinedIntoRegisterList(&args);
+      // Receiver is undefined for global calls.
+      // TODO(leszeks): There's no special bytecode for tail calls or spread
+      // calls with an undefined receiver, so just push undefined ourselves.
+      if (expr->tail_call_mode() == TailCallMode::kDisallow &&
+          !expr->only_last_arg_is_spread()) {
+        receiver_mode = BytecodeReceiverMode::kImplicitUndefined;
+      } else {
+        BuildPushUndefinedIntoRegisterList(&args);
+      }
       VisitForRegisterValue(callee_expr, callee);
       break;
     }
@@ -2595,7 +2612,9 @@ void BytecodeGenerator::VisitCall(Call* expr) {
   // Evaluate all arguments to the function call and store in sequential args
   // registers.
   VisitArguments(expr->arguments(), &args);
-  CHECK_EQ(expr->arguments()->length() + 1, args.register_count());
+  CHECK_EQ(Bytecodes::NumberOfReceiverArgumentsFor(receiver_mode) +
+               expr->arguments()->length(),
+           args.register_count());
 
   // Resolve callee for a potential direct eval call. This block will mutate the
   // callee value.
@@ -2604,10 +2623,12 @@ void BytecodeGenerator::VisitCall(Call* expr) {
     // Set up arguments for ResolvePossiblyDirectEval by copying callee, source
     // strings and function closure, and loading language and
     // position.
+    Register first_arg =
+        args[Bytecodes::NumberOfReceiverArgumentsFor(receiver_mode)];
     RegisterList runtime_call_args = register_allocator()->NewRegisterList(6);
     builder()
         ->MoveRegister(callee, runtime_call_args[0])
-        .MoveRegister(args[1], runtime_call_args[1])
+        .MoveRegister(first_arg, runtime_call_args[1])
         .MoveRegister(Register::function_closure(), runtime_call_args[2])
         .LoadLiteral(Smi::FromInt(language_mode()))
         .StoreAccumulatorInRegister(runtime_call_args[3])
@@ -2628,10 +2649,11 @@ void BytecodeGenerator::VisitCall(Call* expr) {
   // exactly one spread, and it is the last argument.
   if (expr->only_last_arg_is_spread()) {
     DCHECK_EQ(TailCallMode::kDisallow, expr->tail_call_mode());
+    DCHECK_EQ(BytecodeReceiverMode::kExplicit, receiver_mode);
     builder()->CallWithSpread(callee, args);
   } else {
     int const feedback_slot_index = feedback_index(expr->CallFeedbackICSlot());
-    builder()->Call(callee, args, feedback_slot_index, call_type,
+    builder()->Call(callee, args, feedback_slot_index, call_type, receiver_mode,
                     expr->tail_call_mode());
   }
 }
@@ -2694,6 +2716,8 @@ void BytecodeGenerator::VisitCallRuntime(CallRuntime* expr) {
   if (expr->is_jsruntime()) {
     RegisterList args = register_allocator()->NewGrowableRegisterList();
     // Allocate a register for the receiver and load it with undefined.
+    // TODO(leszeks): If CallJSRuntime always has an undefined receiver, use the
+    // same mechanism as CallWithUndefined.
     BuildPushUndefinedIntoRegisterList(&args);
     VisitArguments(expr->arguments(), &args);
     builder()->CallJSRuntime(expr->context_index(), args);
@@ -3037,7 +3061,7 @@ void BytecodeGenerator::VisitGetIterator(GetIterator* expr) {
     // Let iterator be Call(method, obj)
     builder()->StoreAccumulatorInRegister(method).Call(
         method, args, feedback_index(async_call_slot),
-        Call::NAMED_PROPERTY_CALL);
+        Call::NAMED_PROPERTY_CALL, BytecodeReceiverMode::kExplicit);
 
     // If Type(iterator) is not Object, throw a TypeError exception.
     builder()->JumpIfJSReceiver(&done);
@@ -3053,7 +3077,7 @@ void BytecodeGenerator::VisitGetIterator(GetIterator* expr) {
 
     //     Let syncIterator be Call(syncMethod, obj)
     builder()->Call(method, args, feedback_index(call_slot),
-                    Call::NAMED_PROPERTY_CALL);
+                    Call::NAMED_PROPERTY_CALL, BytecodeReceiverMode::kExplicit);
 
     // Return CreateAsyncFromSyncIterator(syncIterator)
     // alias `method` register as it's no longer used
@@ -3071,7 +3095,7 @@ void BytecodeGenerator::VisitGetIterator(GetIterator* expr) {
 
     // Let iterator be Call(method, obj).
     builder()->Call(method, args, feedback_index(call_slot),
-                    Call::NAMED_PROPERTY_CALL);
+                    Call::NAMED_PROPERTY_CALL, BytecodeReceiverMode::kExplicit);
 
     // If Type(iterator) is not Object, throw a TypeError exception.
     BytecodeLabel no_type_error;

@@ -118,17 +118,17 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   compiler::Node* IncrementCallCount(compiler::Node* feedback_vector,
                                      compiler::Node* slot_id);
 
-  // Call JSFunction or Callable |function| with |arg_count|
-  // arguments (not including receiver) and the first argument
-  // located at |first_arg|. Type feedback is collected in the
-  // slot at index |slot_id|.
-  compiler::Node* CallJSWithFeedback(compiler::Node* function,
-                                     compiler::Node* context,
-                                     compiler::Node* first_arg,
-                                     compiler::Node* arg_count,
-                                     compiler::Node* slot_id,
-                                     compiler::Node* feedback_vector,
-                                     TailCallMode tail_call_mode);
+  // Call JSFunction or Callable |function| with |arg_count| arguments (not
+  // including receiver) and the first argument located at |first_arg|, possibly
+  // including the receiver as defined by |bytecode_receiver_mode|. The receiver
+  // is converted according to |convert_receiver_hint|. Type
+  // feedback is collected in the slot at index |slot_id|.
+  compiler::Node* CallJSWithFeedback(
+      compiler::Node* function, compiler::Node* context,
+      compiler::Node* first_arg, compiler::Node* arg_count,
+      BytecodeReceiverMode bytecode_receiver_mode, compiler::Node* slot_id,
+      compiler::Node* feedback_vector,
+      ConvertReceiverMode convert_receiver_hint, TailCallMode tail_call_mode);
 
   // Call JSFunction or Callable |function| with |arg_count|
   // arguments (not including receiver) and the first argument

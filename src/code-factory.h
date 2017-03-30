@@ -173,12 +173,14 @@ class V8_EXPORT_PRIVATE CodeFactory final {
   static Callable HasProperty(Isolate* isolate);
   static Callable ForInFilter(Isolate* isolate);
 
-  static Callable InterpreterPushArgsAndCall(Isolate* isolate,
-                                             TailCallMode tail_call_mode,
-                                             InterpreterPushArgsMode mode);
+  static Callable InterpreterPushArgsAndCall(
+      Isolate* isolate, BytecodeReceiverMode bytecode_receiver_mode,
+      ConvertReceiverMode convert_receiver_hint, TailCallMode tail_call_mode,
+      InterpreterPushArgsMode mode);
   static Callable InterpreterPushArgsAndConstruct(Isolate* isolate,
                                                   InterpreterPushArgsMode mode);
-  static Callable InterpreterPushArgsAndConstructArray(Isolate* isolate);
+  static Callable InterpreterPushArgsAndConstructArray(
+      Isolate* isolate, BytecodeReceiverMode bytecode_receiver_mode);
   static Callable InterpreterCEntry(Isolate* isolate, int result_size = 1);
   static Callable InterpreterOnStackReplacement(Isolate* isolate);
 

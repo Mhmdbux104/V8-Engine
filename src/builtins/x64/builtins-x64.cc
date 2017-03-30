@@ -775,10 +775,15 @@ static void Generate_StackOverflowCheck(
   __ j(less_equal, stack_overflow, stack_overflow_distance);
 }
 
-static void Generate_InterpreterPushArgs(MacroAssembler* masm,
-                                         Register num_args,
-                                         Register start_address,
-                                         Register scratch) {
+static void Generate_InterpreterPushArgs(
+    MacroAssembler* masm, Register num_args, Register start_address,
+    Register scratch, BytecodeReceiverMode bytecode_receiver_mode) {
+  // Push "undefined" as the receiver arg if we need to.
+  if (bytecode_receiver_mode == BytecodeReceiverMode::kImplicitUndefined) {
+    __ PushRoot(Heap::kUndefinedValueRootIndex);
+    __ subp(num_args, Immediate(1));  // Subtract one for receiver.
+  }
+
   // Find the address of the last argument.
   __ Move(scratch, num_args);
   __ shlp(scratch, Immediate(kPointerSizeLog2));
@@ -798,7 +803,8 @@ static void Generate_InterpreterPushArgs(MacroAssembler* masm,
 
 // static
 void Builtins::Generate_InterpreterPushArgsAndCallImpl(
-    MacroAssembler* masm, TailCallMode tail_call_mode,
+    MacroAssembler* masm, BytecodeReceiverMode bytecode_receiver_mode,
+    ConvertReceiverMode convert_receiver_hint, TailCallMode tail_call_mode,
     InterpreterPushArgsMode mode) {
   // ----------- S t a t e -------------
   //  -- rax : the number of arguments (not including the receiver)
@@ -820,20 +826,20 @@ void Builtins::Generate_InterpreterPushArgsAndCallImpl(
   __ PopReturnAddressTo(kScratchRegister);
 
   // rbx and rdx will be modified.
-  Generate_InterpreterPushArgs(masm, rcx, rbx, rdx);
+  Generate_InterpreterPushArgs(masm, rcx, rbx, rdx, bytecode_receiver_mode);
 
   // Call the target.
   __ PushReturnAddressFrom(kScratchRegister);  // Re-push return address.
 
   if (mode == InterpreterPushArgsMode::kJSFunction) {
-    __ Jump(masm->isolate()->builtins()->CallFunction(ConvertReceiverMode::kAny,
+    __ Jump(masm->isolate()->builtins()->CallFunction(convert_receiver_hint,
                                                       tail_call_mode),
             RelocInfo::CODE_TARGET);
   } else if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
     __ Jump(masm->isolate()->builtins()->CallWithSpread(),
             RelocInfo::CODE_TARGET);
   } else {
-    __ Jump(masm->isolate()->builtins()->Call(ConvertReceiverMode::kAny,
+    __ Jump(masm->isolate()->builtins()->Call(convert_receiver_hint,
                                               tail_call_mode),
             RelocInfo::CODE_TARGET);
   }
@@ -872,7 +878,8 @@ void Builtins::Generate_InterpreterPushArgsAndConstructImpl(
   __ Push(Immediate(0));
 
   // rcx and r8 will be modified.
-  Generate_InterpreterPushArgs(masm, rax, rcx, r8);
+  Generate_InterpreterPushArgs(masm, rax, rcx, r8,
+                               BytecodeReceiverMode::kExplicit);
 
   // Push return address in preparation for the tail-call.
   __ PushReturnAddressFrom(kScratchRegister);
@@ -908,8 +915,8 @@ void Builtins::Generate_InterpreterPushArgsAndConstructImpl(
 }
 
 // static
-void Builtins::Generate_InterpreterPushArgsAndConstructArray(
-    MacroAssembler* masm) {
+void Builtins::Generate_InterpreterPushArgsAndConstructArrayImpl(
+    MacroAssembler* masm, BytecodeReceiverMode bytecode_receiver_mode) {
   // ----------- S t a t e -------------
   //  -- rax : the number of arguments (not including the receiver)
   //  -- rdx : the target to call checked to be Array function.
@@ -931,7 +938,7 @@ void Builtins::Generate_InterpreterPushArgsAndConstructArray(
   __ PopReturnAddressTo(kScratchRegister);
 
   // rcx and rdi will be modified.
-  Generate_InterpreterPushArgs(masm, r8, rcx, rdi);
+  Generate_InterpreterPushArgs(masm, r8, rcx, rdi, bytecode_receiver_mode);
 
   // Push return address in preparation for the tail-call.
   __ PushReturnAddressFrom(kScratchRegister);

@@ -113,22 +113,24 @@ class BytecodeGraphBuilder {
 
   Node* const* GetCallArgumentsFromRegister(Node* callee,
                                             interpreter::Register first_arg,
-                                            size_t arity);
+                                            int arg_count,
+                                            BytecodeReceiverMode receiver_mode,
+                                            int* call_arg_count);
   Node* ProcessCallArguments(const Operator* call_op, Node* const* args,
-                             size_t arg_count);
+                             int arg_count);
   Node* ProcessCallArguments(const Operator* call_op, Node* callee,
-                             interpreter::Register receiver, size_t arity);
+                             interpreter::Register first_arg, int arg_count);
   Node* ProcessConstructArguments(const Operator* call_new_op, Node* callee,
                                   Node* new_target,
                                   interpreter::Register first_arg,
-                                  size_t arity);
+                                  int arg_count);
   Node* ProcessConstructWithSpreadArguments(const Operator* op, Node* callee,
                                             Node* new_target,
                                             interpreter::Register first_arg,
-                                            size_t arity);
+                                            int arg_count);
   Node* ProcessCallRuntimeArguments(const Operator* call_runtime_op,
                                     interpreter::Register first_arg,
-                                    size_t arity);
+                                    int arg_count);
 
   // Prepare information for eager deoptimization. This information is carried
   // by dedicated {Checkpoint} nodes that are wired into the effect chain.
@@ -158,7 +160,8 @@ class BytecodeGraphBuilder {
   void BuildLdaLookupGlobalSlot(TypeofMode typeof_mode);
   void BuildStaLookupSlot(LanguageMode language_mode);
   void BuildCallVarArgs(TailCallMode tail_call_mode,
-                        ConvertReceiverMode receiver_hint);
+                        BytecodeReceiverMode bytecode_receiver_mode,
+                        ConvertReceiverMode convert_receiver_hint);
   void BuildCall(TailCallMode tail_call_mode, ConvertReceiverMode receiver_hint,
                  Node* const* args, size_t arg_count, int slot_id);
   void BuildCall(TailCallMode tail_call_mode, ConvertReceiverMode receiver_hint,
