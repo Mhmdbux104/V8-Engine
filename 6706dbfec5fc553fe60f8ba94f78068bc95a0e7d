@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "40615c21_0f4970e6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-03-30T20:25:45Z",
+      "side": 1,
+      "message": "So, this is a little weird here because when we grow the memory a new buffer is attached to the memory object and the old one is neutered. This is done to maintain spec. consistency here as well. i.e. Even when Memory.Grow is called with pages \u003d 0, the buffer  needs to be neutered, but the memory object still needs to be consistent.\nMore here -  https://github.com/WebAssembly/design/issues/966",
+      "range": {
+        "startLine": 473,
+        "startChar": 30,
+        "endLine": 473,
+        "endChar": 0
+      },
+      "revId": "6706dbfec5fc553fe60f8ba94f78068bc95a0e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7240bcf1_38013d97",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 3
