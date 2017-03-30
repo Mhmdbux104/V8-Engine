@@ -120,6 +120,10 @@ var assertContains;
 // Assert that a string matches a given regex.
 var assertMatches;
 
+// Assert that a promise is resolved.
+var initAssertAsync;
+var assertAsync;
+
 // These bits must be in sync with bits defined in Runtime_GetOptimizationStatus
 var V8OptimizationStatus = {
   kIsFunction: 1 << 0,
@@ -488,6 +492,31 @@ var failWithMessage;
     if (!str.match(regexp)) {
       fail("should match '" + regexp + "'", str, name_opt);
     }
+  };
+
+  // This function should be called as initAssertAsync(msg => %AbortJS(msg))
+  // before assertAsync is called. The reason is that assertion failures
+  // just throw exceptions which are swallowed in a then clause of a promise.
+  initAssertAsync = function(fail) {
+    failWithMessage = fail;
+  }
+
+  // Before using this function one should call
+  // initAssertAsync(msg => %AbortJS(msg)), because normal assertion failures
+  // just throw exceptions which are swallowed in a then clause. For %AbortJS
+  // the --allow-natives-syntax parameter is required.
+  assertAsync = function(promise, success, fail) {
+    %IncrementWaitCount();
+    promise.then(
+      module => {
+        %DecrementWaitCount();
+        success(module);
+      },
+      ex => {
+        %DecrementWaitCount();
+        fail(ex);
+      }
+    );
   };
 
   var OptimizationStatusImpl = undefined;
