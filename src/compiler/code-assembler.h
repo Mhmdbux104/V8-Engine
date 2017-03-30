@@ -195,7 +195,6 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   ~CodeAssembler();
 
   static Handle<Code> GenerateCode(CodeAssemblerState* state);
-
   bool Is64() const;
   bool IsFloat64RoundUpSupported() const;
   bool IsFloat64RoundDownSupported() const;
@@ -244,6 +243,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   void Comment(const char* format, ...);
 
   void Bind(Label* label);
+  void Bind(Label* label, const char* name, const char* file, int line);
   void Goto(Label* label);
   void GotoIf(Node* condition, Label* true_label);
   void GotoIfNot(Node* condition, Label* false_label);
@@ -435,6 +435,14 @@ class CodeAssemblerVariable {
                                  MachineRepresentation rep);
   CodeAssemblerVariable(CodeAssembler* assembler, MachineRepresentation rep,
                         Node* initial_value);
+#if DEBUG
+  CodeAssemblerVariable(CodeAssembler* assembler, const char* name,
+                        const char* file_position, MachineRepresentation rep);
+  CodeAssemblerVariable(CodeAssembler* assembler, const char* name,
+                        const char* file_position, MachineRepresentation rep,
+                        Node* initial_value);
+#endif  // DEBUG
+
   ~CodeAssemblerVariable();
   void Bind(Node* value);
   Node* value() const;
@@ -442,12 +450,17 @@ class CodeAssemblerVariable {
   bool IsBound() const;
 
  private:
+  class Impl;
   friend class CodeAssemblerLabel;
   friend class CodeAssemblerState;
-  class Impl;
+  friend std::ostream& operator<<(std::ostream&, const Impl&);
+  friend std::ostream& operator<<(std::ostream&, const CodeAssemblerVariable&);
   Impl* impl_;
   CodeAssemblerState* state_;
 };
+
+std::ostream& operator<<(std::ostream&, const CodeAssemblerVariable&);
+std::ostream& operator<<(std::ostream&, const CodeAssemblerVariable::Impl&);
 
 class CodeAssemblerLabel {
  public:
@@ -484,6 +497,8 @@ class CodeAssemblerLabel {
   friend class CodeAssembler;
 
   void Bind();
+  void Bind(AssemblerDebugInfo debug_info);
+  void UpdateVariablesAfterBind();
   void MergeVariables();
 
   bool bound_;
@@ -516,6 +531,8 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
 
   const char* name() const { return name_; }
   int parameter_count() const;
+  void PrintCurrentBlock(std::ostream& os);
+  void SetInitialDebugInformation(const char* msg, const char* file, int line);
 
  private:
   friend class CodeAssembler;
