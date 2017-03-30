@@ -120,6 +120,9 @@ var assertContains;
 // Assert that a string matches a given regex.
 var assertMatches;
 
+// Assert that a promise is resolved.
+var assertAsync;
+
 // These bits must be in sync with bits defined in Runtime_GetOptimizationStatus
 var V8OptimizationStatus = {
   kIsFunction: 1 << 0,
@@ -488,6 +491,30 @@ var failWithMessage;
     if (!str.match(regexp)) {
       fail("should match '" + regexp + "'", str, name_opt);
     }
+  };
+
+  assertAsync = function(promise, success, fail) {
+    // Use --allow-natives-syntax to use this function.
+
+    // We have to patch mjsunit because normal assertion failures just throw
+    // exceptions which are swallowed in a then clause.
+    let backup = failWithMessage;
+    failWithMessage = (msg) => %AbortJS(msg);
+
+    %IncrementWaitCount();
+    promise.then(
+      (module) => {
+        print(" promise resolved: " + module);
+        success(module);
+        %DecrementWaitCount();
+      },
+      (ex) => {
+        print(" promise rejected: " + ex);
+        fail(ex);
+        %DecrementWaitCount();
+      }
+    );
+    failWithMessage = backup;
   };
 
   var OptimizationStatusImpl = undefined;
