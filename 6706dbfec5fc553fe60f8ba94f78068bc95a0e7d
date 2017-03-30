@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7240bcf1_38013d97",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-30T17:49:31Z",
+      "side": 1,
+      "message": "When you don\u0027t write the isolate everywhere else, you can also remove it here.",
+      "range": {
+        "startLine": 159,
+        "startChar": 37,
+        "endLine": 159,
+        "endChar": 44
+      },
+      "revId": "6706dbfec5fc553fe60f8ba94f78068bc95a0e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
