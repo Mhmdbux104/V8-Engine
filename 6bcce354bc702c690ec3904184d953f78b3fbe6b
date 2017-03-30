@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb869548_77368482",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-03-30T12:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b363e9f2_50d2438e",
+      "revId": "6bcce354bc702c690ec3904184d953f78b3fbe6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5a125a0_075269b1",
         "filename": "tools/grokdump.py",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "efc854ca_ddffe7bb",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-03-30T12:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5a125a0_075269b1",
+      "revId": "6bcce354bc702c690ec3904184d953f78b3fbe6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8caab29_07aaf580",
         "filename": "tools/grokdump.py",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2017-03-30T09:17:53Z",
       "side": 1,
       "message": "Why not just support aligned all ExceptionStackAddresses and drop the limit below?",
+      "revId": "6bcce354bc702c690ec3904184d953f78b3fbe6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f862f5_a5b80056",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-03-30T12:27:48Z",
+      "side": 1,
+      "message": "might also work just outside the stack (albeit limited usage there)",
+      "parentUuid": "d8caab29_07aaf580",
       "revId": "6bcce354bc702c690ec3904184d953f78b3fbe6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
