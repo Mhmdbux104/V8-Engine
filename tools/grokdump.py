@@ -179,6 +179,27 @@ def FullDump(reader, heap):
 INSTANCE_TYPES = v8heapconst.INSTANCE_TYPES
 KNOWN_MAPS = v8heapconst.KNOWN_MAPS
 KNOWN_OBJECTS = v8heapconst.KNOWN_OBJECTS
+FRAME_MARKERS = (
+  "ENTRY",
+  "ENTRY_CONSTRUCT",
+  "EXIT",
+  "JAVA_SCRIPT",
+  "OPTIMIZED",
+  "WASM_COMPILED",
+  "WASM_TO_JS",
+  "JS_TO_WASM",
+  "WASM_INTERPRETER_ENTRY",
+  "INTERPRETED",
+  "STUB",
+  "STUB_FAILURE_TRAMPOLINE",
+  "INTERNAL",
+  "CONSTRUCT",
+  "ARGUMENTS_ADAPTOR",
+  "BUILTIN",
+  "BUILTIN_EXIT"
+)
+if hasattr(v8heapconst, 'FRAME_MARKERS'):
+  FRAME_MARKERS = v8heapconst.FRAME_MARKERS
 
 # Set of structures and constants that describe the layout of minidump
 # files. Based on MSDN and Google Breakpad.
@@ -687,6 +708,23 @@ class MinidumpReader(object):
   def IsValidAddress(self, address):
     return self.FindLocation(address) is not None
 
+  def IsExceptionStackAddress(self, address):
+    return self.StackTop() <= address <= self.StackBottom()
+
+  def IsValidExceptionStackAddress(self, address):
+    if not self.IsValidAddress(address): return False
+    return self.isExceptionStackAddress(address)
+
+  def IsModuleAddress(self, address):
+    return self.GetModuleForAddress(address) != None
+
+  def GetModuleForAddress(self, address):
+    for module in self.module_list.modules:
+      start = module.base_of_image
+      end = start + module.size_of_image
+      if start <= address < end: return module
+    return None
+
   def ReadU8(self, address):
     location = self.FindLocation(address)
     return ctypes.c_uint8.from_buffer(self.minidump, location).value
@@ -889,6 +927,17 @@ class MinidumpReader(object):
       return self.exception_context.fp
     elif self.arch == MD_CPU_ARCHITECTURE_X86:
       return self.exception_context.ebp
+
+  def ExceptionThread(self):
+    return self.thread_map[self.exception.thread_id]
+
+  def StackTop(self):
+    return self.ExceptionSP()
+
+  def StackBottom(self):
+    exception_thread = self.ExceptionThread()
+    return exception_thread.stack.start + \
+        exception_thread.stack.memory.data_size
 
   def FormatIntPtr(self, value):
     if self.Is64():
@@ -1633,7 +1682,7 @@ class V8Heap(object):
   def FindObject(self, tagged_address):
     if tagged_address in self.objects:
       return self.objects[tagged_address]
-    if (tagged_address & self.ObjectAlignmentMask()) != 1: return None
+    if not self.IsTaggedObjectAddress(tagged_address): return None
     address = tagged_address - 1
     if not self.reader.IsValidAddress(address): return None
     map_tagged_address = self.reader.ReadUIntPtr(address)
@@ -1670,6 +1719,12 @@ class V8Heap(object):
   def ObjectAlignmentMask(self):
     return self.PointerSize() - 1
 
+  def IsAlignedAddress(self, address):
+    return (address & self.ObjectAlignmentMask()) == 0
+
+  def IsTaggedObjectAddress(self, address):
+    return (address & self.ObjectAlignmentMask()) == 1
+
   def MapAlignmentMask(self):
     if self.reader.arch == MD_CPU_ARCHITECTURE_AMD64:
       return (1 << 4) - 1
@@ -1683,6 +1738,9 @@ class V8Heap(object):
   def PageAlignmentMask(self):
     return (1 << 19) - 1
 
+  def IsTaggedAddress(self, address):
+    return (address & 1) == 1
+
   def IsSmi(self, tagged_address):
     if self.reader.Is64():
       return (tagged_address & 0xFFFFFFFF) == 0
@@ -1691,6 +1749,24 @@ class V8Heap(object):
   def SmiUntag(self, tagged_address):
     if self.reader.Is64(): return tagged_address >> 32
     return tagged_address >> 1
+
+  def AddressTypeMarker(self, address):
+    if not self.reader.IsValidAddress(address): return " "
+    if self.reader.IsExceptionStackAddress(address): return "S"
+    if self.IsTaggedAddress(address): return "T"
+    if self.reader.IsModuleAddress(address): return "C"
+    return "*"
+
+  def RelativeOffset(self, slot, address):
+    if not self.reader.IsValidAddress(slot): return ""
+    if not self.IsAlignedAddress(slot): return ""
+    if not self.reader.IsValidAddress(address): return ""
+    if not self.IsAlignedAddress(address): return ""
+    offset = (address - slot) / self.PointerSize()
+    if offset > 128: return ""
+    target_address = self.reader.ReadUIntPtr(address)
+    return "[%+d]=%s %s" % (offset, self.reader.FormatIntPtr(target_address),
+                             self.AddressTypeMarker(target_address))
 
 
 class KnownObject(HeapObject):
@@ -1816,12 +1892,26 @@ class InspectionPadawan(object):
     if page_address == self.known_first_old_page: return "OLD_SPACE"
     return None
 
-  def FormatSmi(self, tagged_address):
-    return "Smi(%d)" % self.SmiUntag(tagged_address)
+  def FrameMarkerName(self, address, slot):
+    if not slot: return ""
+    if not self.heap.IsSmi(address): return ""
+    value = self.heap.SmiUntag(address) - 1
+    if 0 <= value < len(FRAME_MARKERS):
+      return "Possible %s frame marker" % FRAME_MARKERS[value]
+    return ""
 
-  def SenseObject(self, tagged_address):
-    if self.heap.IsSmi(tagged_address):
-      return self.FormatSmi(tagged_address)
+  def FormatSmi(self, address, slot=None):
+    marker = self.FrameMarkerName(address, slot)
+    value = self.heap.SmiUntag(address)
+    # On 32-bit systems almost everything looks like a SMI.
+    if not self.reader.Is64() or value == 0: return marker
+    return "Smi(%d), %s" % (value, marker)
+
+  def SenseObject(self, address, slot=None):
+    if self.heap.IsSmi(address):
+      return self.FormatSmi(address, slot)
+    if not self.heap.IsTaggedAddress(address): return None
+    tagged_address = address
     if self.IsInKnownOldSpace(tagged_address):
       offset = self.GetPageOffset(tagged_address)
       lookup_key = (self.ContainingKnownOldSpaceName(tagged_address), offset)
@@ -2962,13 +3052,35 @@ class InspectionShell(cmd.Cmd):
       sign = -1
     maybe_addr = expr[0]
     if maybe_addr[0] == "$":
-      # Referring to a register
-      address = self.reader.Register(maybe_addr[1:])
+      try:
+        # Referring to a register
+        address = self.reader.Register(maybe_addr[1:])
+      except:
+        print("**** Register %s does not exist." %  maybe_addr)
+        return 0
     else:
-      address = int(maybe_addr, 16)
+      try:
+        address = int(maybe_addr, 16)
+      except:
+        print("**** Invalid address: %s" % maybe_addr)
+        return 0
     if len(expr) > 1:
-      address += sign * int(expr[1], 16)
+      try:
+        address += sign * int(expr[1], 16)
+      except:
+        print("*** Invalid offset: %s" % expr[1])
+        return 0
     return address
+
+  def ConvertAddressToString(self, address):
+    length = 8 if self.reader.Is64() else 4
+    result = ['.'] * length
+    for i in range(0, length):
+      code = address & 0xFF
+      if 32 <= code < 127:
+        result[i] = chr(code) or "."
+      address = address > 8
+    return ''.join(result)
 
 
   def do_dd(self, args):
@@ -2985,7 +3097,7 @@ class InspectionShell(cmd.Cmd):
       self.dd_num = int(args[1], 16) if len(args) > 1 else 0x10
     else:
       self.dd_start += self.dd_num * self.reader.PointerSize()
-    if (self.dd_start & self.heap.ObjectAlignmentMask()) != 0:
+    if not self.heap.IsAlignedAddress(self.dd_start):
       print "Warning: Dumping un-aligned memory, is this what you had in mind?"
     for i in xrange(0,
                     self.reader.PointerSize() * self.dd_num,
@@ -2995,12 +3107,14 @@ class InspectionShell(cmd.Cmd):
         print "Address is not contained within the minidump!"
         return
       maybe_address = self.reader.ReadUIntPtr(slot)
-      heap_object = self.padawan.SenseObject(maybe_address)
-      valid_address = "*" if self.reader.IsValidAddress(maybe_address) else " "
-      print "%s: %s %s %s" % (self.reader.FormatIntPtr(slot),
+      heap_object = self.padawan.SenseObject(maybe_address, slot)
+      address_type_marker = self.heap.AddressTypeMarker(maybe_address)
+      string_value = self.ConvertAddressToString(maybe_address)
+      print "%s: %s %s %s %s %s" % (self.reader.FormatIntPtr(slot),
                            self.reader.FormatIntPtr(maybe_address),
-                           valid_address,
-                           heap_object or '')
+                           address_type_marker,
+                           string_value, heap_object or '',
+                                    self.heap.RelativeOffset(slot, maybe_address))
 
   def do_do(self, address):
     """
@@ -3009,9 +3123,9 @@ class InspectionShell(cmd.Cmd):
      addresses.
     """
     address = self.ParseAddressExpr(address)
-    if (address & self.heap.ObjectAlignmentMask()) == 0:
+    if self.IsAlignedAddress(address):
       address = address + 1
-    elif (address & self.heap.ObjectAlignmentMask()) != 1:
+    elif not self.IsTaggedObjectAddress(address):
       print "Address doesn't look like a valid pointer!"
       return
     heap_object = self.padawan.SenseObject(address)
@@ -3201,20 +3315,37 @@ def PrintModuleDetails(reader, module):
 def AnalyzeMinidump(options, minidump_name):
   reader = MinidumpReader(options, minidump_name)
   heap = None
+
+  stack_top = reader.ExceptionSP()
+  stack_bottom = reader.StackBottom()
+  stack_map = {reader.ExceptionIP(): -1}
+  for slot in xrange(stack_top, stack_bottom, reader.PointerSize()):
+    maybe_address = reader.ReadUIntPtr(slot)
+    if not maybe_address in stack_map:
+      stack_map[maybe_address] = slot
+  heap = V8Heap(reader, stack_map)
+
   DebugPrint("========================================")
   if reader.exception is None:
     print "Minidump has no exception info"
   else:
+    print "Address markers:"
+    print "  T = valid tagged pointer in the minidump"
+    print "  S = address on the exception stack"
+    print "  C = address in loaded C/C++ module"
+    print "  * = address in the minidump"
     print "Exception info:"
-    exception_thread = reader.thread_map[reader.exception.thread_id]
+    exception_thread = reader.ExceptionThread()
     print "  thread id: %d" % exception_thread.id
-    print "  code: %08X" % reader.exception.exception.code
+    print "  code:      %08X" % reader.exception.exception.code
     print "  context:"
     context = CONTEXT_FOR_ARCH[reader.arch]
     maxWidth = max(map(lambda s: len(s), context))
     for r in context:
-      print "    %s: %s" % (r.rjust(maxWidth),
-                            reader.FormatIntPtr(reader.Register(r)))
+      register_value = reader.Register(r)
+      print "    %s: %s %s" % (r.rjust(maxWidth),
+                            reader.FormatIntPtr(register_value ),
+                            heap.AddressTypeMarker(register_value))
     # TODO(vitalyr): decode eflags.
     if reader.arch in [MD_CPU_ARCHITECTURE_ARM, MD_CPU_ARCHITECTURE_ARM64]:
       print "    cpsr: %s" % bin(reader.exception_context.cpsr)[2:]
@@ -3229,16 +3360,6 @@ def AnalyzeMinidump(options, minidump_name):
         print "    %s at %08X" % (name, module.base_of_image)
         reader.TryLoadSymbolsFor(name, module)
     print
-
-    stack_top = reader.ExceptionSP()
-    stack_bottom = exception_thread.stack.start + \
-        exception_thread.stack.memory.data_size
-    stack_map = {reader.ExceptionIP(): -1}
-    for slot in xrange(stack_top, stack_bottom, reader.PointerSize()):
-      maybe_address = reader.ReadUIntPtr(slot)
-      if not maybe_address in stack_map:
-        stack_map[maybe_address] = slot
-    heap = V8Heap(reader, stack_map)
 
     print "Disassembly around exception.eip:"
     eip_symbol = reader.FindSymbol(reader.ExceptionIP())
