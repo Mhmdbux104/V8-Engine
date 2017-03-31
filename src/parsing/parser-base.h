@@ -2711,6 +2711,8 @@ ParserBase<Impl>::ParseAssignmentExpression(bool accept_IN, bool* ok) {
       this, classifier()->duplicate_finder());
 
   Scope::Snapshot scope_snapshot(scope());
+  int rewritable_length =
+      function_state_->destructuring_assignments_to_rewrite().length();
 
   bool is_async = peek() == Token::ASYNC &&
                   !scanner()->HasAnyLineTerminatorAfterNext() &&
@@ -2762,6 +2764,11 @@ ParserBase<Impl>::ParseAssignmentExpression(bool accept_IN, bool* ok) {
     // Because the arrow's parameters were parsed in the outer scope,
     // we need to fix up the scope chain appropriately.
     scope_snapshot.Reparent(scope);
+    const auto& rewritable =
+        function_state_->destructuring_assignments_to_rewrite();
+    for (int i = rewritable_length; i < rewritable.length(); ++i) {
+      rewritable[i].scope = scope;
+    }
 
     FormalParametersT parameters(scope);
     if (!classifier()->is_simple_parameter_list()) {
