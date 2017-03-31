@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ebfb57c_258d79cb",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-31T06:53:18Z",
+      "side": 1,
+      "message": "I would expect from DoStackCheck that a return value of true means that the stack check was successful, and that there was no stack overflow.",
+      "range": {
+        "startLine": 1481,
+        "startChar": 7,
+        "endLine": 1481,
+        "endChar": 19
+      },
+      "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db201796_3e600e2c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-31T06:53:18Z",
+      "side": 1,
+      "message": "Could you not use V8_LIKELY and compare with \u003c\u003d?",
+      "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fb3c17a_1959a9a2",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-31T06:53:18Z",
+      "side": 1,
+      "message": "// Only test can get here. \n\n\"For testing\" suggests to me that this code was added to test something, not that it can be reached only within tests.",
+      "range": {
+        "startLine": 1487,
+        "startChar": 9,
+        "endLine": 1487,
+        "endChar": 20
+      },
+      "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "645aefa1_62fb40ef",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-31T06:53:18Z",
+      "side": 1,
+      "message": "To do the same as for compiled code a stack check should happen at the beginning of a  function, and at the beginning of a loop.",
+      "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
