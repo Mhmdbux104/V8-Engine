@@ -4000,7 +4000,7 @@ Handle<Code> WasmCompilationUnit::FinishCompilation(
     if (graph_construction_result_.failed()) {
       // Add the function as another context for the exception
       ScopedVector<char> buffer(128);
-      if (func_name_.start() == nullptr) {
+      if (func_name_.start() != nullptr) {
         SNPrintF(buffer,
                  "Compiling WASM function #%d:%.*s failed:", func_index_,
                  func_name_.length(), func_name_.start());
