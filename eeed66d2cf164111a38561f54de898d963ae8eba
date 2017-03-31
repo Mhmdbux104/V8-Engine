@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc11efc1_f4a8059e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4003,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-03-31T15:23:55Z",
+      "side": 1,
+      "message": "I\u0027d move this change out. This looks like the type of innocuous change that then trips the perf bots, so it\u0027d be easier to bisect with it by its own.",
+      "range": {
+        "startLine": 4003,
+        "startChar": 29,
+        "endLine": 4003,
+        "endChar": 30
+      },
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
