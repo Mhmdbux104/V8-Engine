@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa4a84ad_787c8640",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-31T08:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ebfb57c_258d79cb",
+      "range": {
+        "startLine": 1481,
+        "startChar": 7,
+        "endLine": 1481,
+        "endChar": 19
+      },
+      "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db201796_3e600e2c",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aaca4d6_cfafb068",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-31T08:21:10Z",
+      "side": 1,
+      "message": "Oh, I did not know that we also have V8_LIKELY :)\nDone.",
+      "parentUuid": "db201796_3e600e2c",
+      "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "9f121387_0d391063",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-31T08:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb3c17a_1959a9a2",
+      "range": {
+        "startLine": 1487,
+        "startChar": 9,
+        "endLine": 1487,
+        "endChar": 20
+      },
+      "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "645aefa1_62fb40ef",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f49ac155_d90c0fcf",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-03-31T08:21:10Z",
+      "side": 1,
+      "message": "As discussed offline: Moved it to *after* pushing a new frame, such that the same position will be reported than in compiled code.\nFor loops, we don\u0027t need this check, as it only stacks for call stack overflows.",
+      "parentUuid": "645aefa1_62fb40ef",
+      "revId": "94b37a2242038f662bf2d4c85af04ffa1e09e5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
