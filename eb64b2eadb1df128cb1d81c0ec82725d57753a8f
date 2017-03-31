@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b28805_97cf544d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2605,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-31T12:54:43Z",
+      "side": 1,
+      "message": "I reintroduced the isolate here to resolve a merge conflict. The isolate is needed in the CHECK_IMPLIES below.",
+      "range": {
+        "startLine": 2605,
+        "startChar": 19,
+        "endLine": 2605,
+        "endChar": 35
+      },
+      "revId": "eb64b2eadb1df128cb1d81c0ec82725d57753a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d84203dd_abda6b0c",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-31T12:54:43Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 2614,
+        "startChar": 20,
+        "endLine": 2614,
+        "endChar": 36
+      },
+      "revId": "eb64b2eadb1df128cb1d81c0ec82725d57753a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9faca1c4_35687ece",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-03-31T12:54:43Z",
+      "side": 1,
+      "message": "This code is new, originally we overwrote the already filled code table here with Illegal code-stubs, which caused crashes in some tests.",
+      "range": {
+        "startLine": 2911,
+        "startChar": 0,
+        "endLine": 2915,
+        "endChar": 5
+      },
+      "revId": "eb64b2eadb1df128cb1d81c0ec82725d57753a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
