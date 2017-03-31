@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d87d0372_00a001bf",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "nit \u003d PushUndefinedRecieverAndArgsThenCall (and rename other similarly)",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28f270ff_ef73adc6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Personally I think we should just pass the BytecodeReceiverMode to this function and use that to infer what the ConvertReceiverMode is (adding another enum to BytecodeReceiverMode to distinguish the state of ConvertReceiverMode::kNotNullOrUndefined and ConvertReceiverMode::kAny)",
+      "range": {
+        "startLine": 807,
+        "startChar": 4,
+        "endLine": 807,
+        "endChar": 23
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46645b98_3a2ab3ea",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Why do we need a hash_value?",
+      "range": {
+        "startLine": 854,
+        "startChar": 14,
+        "endLine": 854,
+        "endChar": 24
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbded6ab_e9667204",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Can you add make this also take SUPER_PROPERTY_CALLs too (in a different CL if you prefer) - they should also go through CallProperty.",
+      "range": {
+        "startLine": 1031,
+        "startChar": 27,
+        "endLine": 1031,
+        "endChar": 46
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b30f96c_8a703cbd",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Just use call_type here, it should give you all the info you need (e.g., it it\u0027s a GLOBAL or OTHER call then it is undefined).",
+      "range": {
+        "startLine": 1043,
+        "startChar": 15,
+        "endLine": 1043,
+        "endChar": 72
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752e18c7_dfd7d169",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Can you rename Call to CallWith and add a DCHECK that this is the only call type which reaches this bytecode.",
+      "range": {
+        "startLine": 1055,
+        "startChar": 6,
+        "endLine": 1055,
+        "endChar": 16
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02e6a2e_e2d1cd5f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2546,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Could you have bool variables for the call being a tail call or a spread at the top of the function and use them throughout for these decisions?",
+      "range": {
+        "startLine": 2545,
+        "startChar": 10,
+        "endLine": 2546,
+        "endChar": 42
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9787fda5_3e4dffd5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Let\u0027s separate out the TailCall as a separate bytecode array function so that it is easier to remove later.",
+      "range": {
+        "startLine": 2656,
+        "startChar": 15,
+        "endLine": 2656,
+        "endChar": 19
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd5bcb5_bc223e79",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Looks like it does always have an undefined receiver, so we should probably just do this? (Can be a followup CL)",
+      "range": {
+        "startLine": 2719,
+        "startChar": 7,
+        "endLine": 2720,
+        "endChar": 42
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f05b9441_dc23618b",
+        "filename": "src/interpreter/bytecodes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Thanks for fixing this.",
+      "range": {
+        "startLine": 249,
+        "startChar": 21,
+        "endLine": 249,
+        "endChar": 40
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db029f1_b7f106d5",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "CallUndefinedReciever ?",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 21
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3de4dfd_f2b32a32",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "I just chatted with Benedikt, we don\u0027t care about collecting array feedback for cases property calls to the Array constructor, so let\u0027s just only collect this for non-property calls (which means we don\u0027t need the new InterpreterPushArgsAndConstructArray.\n\nAs discussed separately, we might want to try getting rid of collection of the callee from callProperty entirely, since it can be inferred from the LoadProperty bytecode (we should do this in a different CL though).",
+      "range": {
+        "startLine": 641,
+        "startChar": 19,
+        "endLine": 641,
+        "endChar": 41
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28dfd958_5d38f1cc",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "As discussed above, maybe just pass BytecodeReceiverMode to this and infer ConvertReceiverMode if needed",
+      "range": {
+        "startLine": 1985,
+        "startChar": 31,
+        "endLine": 1985,
+        "endChar": 68
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b1e95c_fbc3d73f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "nit - could you make avoid duplicating the for loop (e.g., have a variable to specify how many arguments to copy which is reduced by one if  bytecode_receiver_mode \u003d\u003d BytecodeReceiverMode::kImplicitUndefined).",
+      "range": {
+        "startLine": 2042,
+        "startChar": 4,
+        "endLine": 2042,
+        "endChar": 37
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2319e39_c9e7aee0",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-03-31T13:31:08Z",
+      "side": 1,
+      "message": "Could you add a TODO to return true for LdaImmutable[Current]ConstextSlot",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
