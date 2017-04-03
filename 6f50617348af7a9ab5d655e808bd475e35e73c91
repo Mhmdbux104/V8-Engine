@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4668c7ef_74a197d7",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-04-03T14:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57effdad_cf447ade",
+      "range": {
+        "startLine": 969,
+        "startChar": 30,
+        "endLine": 969,
+        "endChar": 40
+      },
+      "revId": "6f50617348af7a9ab5d655e808bd475e35e73c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58cf1444_0b022e8d",
         "filename": "src/feedback-vector.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-03T10:42:26Z",
       "side": 1,
       "message": "I don\u0027t think this is adding an entry to the Map. You are adding a number property to the Map object. I don\u0027t think we need a JSMap in the first place though.",
+      "range": {
+        "startLine": 973,
+        "startChar": 16,
+        "endLine": 973,
+        "endChar": 30
+      },
+      "revId": "6f50617348af7a9ab5d655e808bd475e35e73c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e2815e_060576ce",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-04-03T14:09:28Z",
+      "side": 1,
+      "message": "Done, changed to JSObject.",
+      "parentUuid": "58cf1444_0b022e8d",
       "range": {
         "startLine": 973,
         "startChar": 16,
@@ -68,6 +116,30 @@
       "revId": "6f50617348af7a9ab5d655e808bd475e35e73c91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e24f35_79a44349",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-04-03T14:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad411ed9_690f2838",
+      "range": {
+        "startLine": 213,
+        "startChar": 17,
+        "endLine": 213,
+        "endChar": 41
+      },
+      "revId": "6f50617348af7a9ab5d655e808bd475e35e73c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
