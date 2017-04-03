@@ -16,6 +16,24 @@
       "revId": "e3367afbae349cb3932c4e76cc69226098897639",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f65a6e1_788526fb",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-03T11:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc82fff_40e2b30f",
+      "revId": "e3367afbae349cb3932c4e76cc69226098897639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
