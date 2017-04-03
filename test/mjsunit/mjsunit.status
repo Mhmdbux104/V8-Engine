@@ -661,7 +661,6 @@
   # need to re-enable these for the "new" validator.
   'regress/regress-618608': [SKIP],
   'wasm/asm-wasm-exception-in-tonumber': [SKIP],
-  'wasm/asm-wasm-stack': [SKIP],
 }],  # variant == asm_wasm
 
 ['variant == wasm_traps', {
