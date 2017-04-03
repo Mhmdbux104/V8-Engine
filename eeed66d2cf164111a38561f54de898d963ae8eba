@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee28c8a5_5e6d1977",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4003,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-03T09:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc11efc1_f4a8059e",
+      "range": {
+        "startLine": 4003,
+        "startChar": 29,
+        "endLine": 4003,
+        "endChar": 30
+      },
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cda5d16c_eccd9b62",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "14ff2a14_b883c191",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2797,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-03T09:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cda5d16c_eccd9b62",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b7618a3_8ef58c04",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 4
@@ -53,6 +95,24 @@
       "writtenOn": "2017-04-03T07:17:43Z",
       "side": 1,
       "message": "Maybe explicitly DisallowHandleAllocation after this Detach?",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa636352_655b5bdc",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2806,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-03T09:43:44Z",
+      "side": 1,
+      "message": "Handles are actually allocated below, so I extended the DeferredHandleScope now.",
+      "parentUuid": "8b7618a3_8ef58c04",
       "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "8e5c8bf2_aeb680c4",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2919,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-03T09:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1eece96_2dfb9262",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e8d0cfb_7feadce8",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 4
@@ -87,6 +165,24 @@
       "writtenOn": "2017-04-03T07:17:43Z",
       "side": 1,
       "message": "Did you try introducing a SealHandleScope here? Any problems?\nIt should have caught the \"leaking\" handles above.",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dcda240_571ff6e5",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-03T09:43:44Z",
+      "side": 1,
+      "message": "The SealHandleScope manipulates the isolate. This function is called on the background thread, and the background thread must not manipulate the isolate, so we cannot use the SealHandleScope here. I added \nDisallowHandleAllocation no_handle;\nDisallowHeapAllocation no_allocation;\nfor async tasks now, and a handle scope for all sync tasks which allocate handles.",
+      "parentUuid": "0e8d0cfb_7feadce8",
       "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "20253563_15b5991b",
+        "filename": "test/mjsunit/wasm/instantiate-module-basic.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-03T09:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9899a8b4_fba4dc29",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c440ccb_cf7768ef",
         "filename": "test/mjsunit/wasm/js-api.js",
         "patchSetId": 4
@@ -130,6 +250,24 @@
       "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce04ab3b_d66eb322",
+        "filename": "test/mjsunit/wasm/js-api.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-03T09:43:44Z",
+      "side": 1,
+      "message": "Sorry about that. The changes I made was to use assertPromiseResult whenever the result of a promise was checked.",
+      "parentUuid": "3c440ccb_cf7768ef",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
