@@ -50,6 +50,24 @@
       "revId": "9e28cf1318c9ff274ef7599127f7af4cb51b42b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "238bc204_d90c1a64",
+        "filename": "test/mjsunit/es6/typedarray-fill.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1154620
+      },
+      "writtenOn": "2017-04-03T09:36:35Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "0c343cf1_2c027571",
+      "revId": "9e28cf1318c9ff274ef7599127f7af4cb51b42b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
