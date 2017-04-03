@@ -25,7 +25,12 @@ RUNTIME_FUNCTION(Runtime_ArrayBufferGetByteLength) {
 RUNTIME_FUNCTION(Runtime_ArrayBufferNeuter) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSArrayBuffer, array_buffer, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, arg1, 0);
+  // This runtime function is exposed in ClusterFuzz and as such has to
+  // support arbitrary arguments.
+  if (!arg1->IsJSTypedArray()) return isolate->heap()->undefined_value();
+  Handle<JSArrayBuffer> array_buffer = Handle<JSArrayBuffer>::cast(arg1);
+
   if (array_buffer->backing_store() == NULL) {
     CHECK(Smi::kZero == array_buffer->byte_length());
     return isolate->heap()->undefined_value();
