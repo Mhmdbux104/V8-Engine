@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7ed2cd6_57dd2faa",
+        "filename": "src/messages.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-03T12:37:36Z",
+      "side": 1,
+      "message": "I\u0027m wondering about the wording. From the point of view of normal programmers, you\u0027d never want to return undefined from a constructor; you either return an object, or you return \"nothing\". What if, instead, the message were something like,\n\n\"Constructor % must return an object to override the value created by new; instead, returned primitive %\"",
+      "revId": "b019d859ccaf693ca0e6eec80ac0d6c934686da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd360ab_0e1a6768",
+        "filename": "test/mjsunit/es8/constructor-returning-primitive.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-03T12:37:36Z",
+      "side": 1,
+      "message": "Looks like there are no tests proposed for test262 upstream yet. Would it work to put these in test262 local-tests?",
+      "revId": "b019d859ccaf693ca0e6eec80ac0d6c934686da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
