@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af6a87c4_83f124fb",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-03T07:17:43Z",
+      "side": 0,
+      "message": "Wasn\u0027t this the anonymous namespace you wanted to re-introduce?",
+      "revId": "cc047635ff54ce19b12cc91978971795f670767d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f65b0c_c0a3501b",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-03T07:17:43Z",
+      "side": 0,
+      "message": "Aha, so you were also wondering whether this change was intentional ;)",
+      "revId": "cc047635ff54ce19b12cc91978971795f670767d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

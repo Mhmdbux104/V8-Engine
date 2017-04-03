@@ -22,6 +22,114 @@
       "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda5d16c_eccd9b62",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2797,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-03T07:17:43Z",
+      "side": 1,
+      "message": "Can you drop a TODO here that we should fix this for lazy compilation?",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b7618a3_8ef58c04",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2806,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-03T07:17:43Z",
+      "side": 1,
+      "message": "Maybe explicitly DisallowHandleAllocation after this Detach?",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1eece96_2dfb9262",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2919,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-03T07:17:43Z",
+      "side": 1,
+      "message": "Hm, we create some handles here without allocating a HandleScope. Where do these live?\nI think we should introduce a simple HandleScope at the beginning of this function.",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e8d0cfb_7feadce8",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-03T07:17:43Z",
+      "side": 1,
+      "message": "Did you try introducing a SealHandleScope here? Any problems?\nIt should have caught the \"leaking\" handles above.",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9899a8b4_fba4dc29",
+        "filename": "test/mjsunit/wasm/instantiate-module-basic.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-03T07:17:43Z",
+      "side": 1,
+      "message": "Please add a semicolon at the end of this line. Otherwise clang-format goes crazy (see below).",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c440ccb_cf7768ef",
+        "filename": "test/mjsunit/wasm/js-api.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-03T07:17:43Z",
+      "side": 1,
+      "message": "I am not sure if clang-formatting the whole file is a good idea. It hides the changes you did, and makes git blame show weird results in the future.\nBut undoing this is probably hard without risking undoing intential changes...",
+      "revId": "eeed66d2cf164111a38561f54de898d963ae8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
