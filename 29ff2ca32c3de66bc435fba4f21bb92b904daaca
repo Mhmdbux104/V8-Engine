@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bad70baf_66924809",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-04T11:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e6c1e22_b809348b",
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6beef8d5_bf234613",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a3e42d2_f0574a6e",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-04T11:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6beef8d5_bf234613",
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8ace0de9_3b383a04",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-04T11:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef7989c_1ea7c17b",
+      "range": {
+        "startLine": 541,
+        "startChar": 6,
+        "endLine": 541,
+        "endChar": 8
+      },
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f704aba_a7df6342",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.h",
         "patchSetId": 2
@@ -70,6 +130,30 @@
       "writtenOn": "2017-04-04T10:55:15Z",
       "side": 1,
       "message": "Can this overflow? For something long-running, like node...? (The previous thing overflowed when we reach 2 ^ 31 scripts, but this overflows faster.) Jochen, what\u0027s your take, from the compiler dispatcher point of view? I guess this also works even if it overflows, assuming the number of jobs at any given point in time is less than 2 ^ 31.",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa482b1_286f265b",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-04T11:45:14Z",
+      "side": 1,
+      "message": "Changed to uintptr_t, which should less likely overflow (at least on 64-bit platforms) and does not introduce undefined behavior on overflow",
+      "parentUuid": "4f704aba_a7df6342",
       "range": {
         "startLine": 69,
         "startChar": 14,
