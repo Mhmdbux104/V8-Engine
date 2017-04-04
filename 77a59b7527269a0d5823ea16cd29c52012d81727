@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "cbdd3138_d4cf4443",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-04-04T10:55:02Z",
+      "side": 1,
+      "message": "No, length() is the capacity, Length() is the number we store as the first entry. I know, it\u0027s confusing. That\u0027s why I thought I should write it down. Added a sentence that length and Length are not the same thing.",
+      "parentUuid": "e5b7886e_233413b4",
+      "range": {
+        "startLine": 2970,
+        "startChar": 29,
+        "endLine": 2970,
+        "endChar": 30
+      },
+      "revId": "77a59b7527269a0d5823ea16cd29c52012d81727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70d7666a_1626df0b",
         "filename": "src/objects.h",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2017-04-04T10:43:33Z",
       "side": 1,
       "message": "What does that mean?",
+      "range": {
+        "startLine": 2984,
+        "startChar": 5,
+        "endLine": 2984,
+        "endChar": 26
+      },
+      "revId": "77a59b7527269a0d5823ea16cd29c52012d81727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d467eaf2_ce47dd20",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2984,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-04-04T10:55:02Z",
+      "side": 1,
+      "message": "That the number returned form Length() is stored in the first entry. Edited.",
+      "parentUuid": "70d7666a_1626df0b",
       "range": {
         "startLine": 2984,
         "startChar": 5,
