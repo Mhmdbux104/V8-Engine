@@ -13579,6 +13579,7 @@ void JSFunction::CalculateInstanceSize(InstanceType instance_type,
                                        int requested_embedder_fields,
                                        int* instance_size,
                                        int* in_object_properties) {
+  DCHECK(shared()->is_compiled());
   CalculateInstanceSizeHelper(instance_type, requested_embedder_fields,
                               shared()->expected_nof_properties(),
                               instance_size, in_object_properties);
@@ -13594,7 +13595,14 @@ void JSFunction::CalculateInstanceSizeForDerivedClass(
     JSReceiver* current = iter.GetCurrent<JSReceiver>();
     if (!current->IsJSFunction()) break;
     JSFunction* func = JSFunction::cast(current);
+    // The super constructor should be compiled for the number of expected
+    // properties to be available.
     SharedFunctionInfo* shared = func->shared();
+    if (!shared->is_compiled()) {
+      Handle<JSFunction> function(func);
+      Compiler::Compile(function, Compiler::CLEAR_EXCEPTION);
+    }
+    DCHECK(shared->is_compiled());
     expected_nof_properties += shared->expected_nof_properties();
     if (!IsDerivedConstructor(shared->kind())) {
       break;
@@ -13695,26 +13703,6 @@ void SharedFunctionInfo::DisableOptimization(BailoutReason reason) {
   }
 }
 
-namespace {
-
-// Sets the expected number of properties based on estimate from parser.
-void SetExpectedNofPropertiesFromEstimate(Handle<SharedFunctionInfo> shared,
-                                          FunctionLiteral* literal) {
-  int estimate = literal->expected_property_count();
-
-  // If no properties are added in the constructor, they are more likely
-  // to be added later.
-  if (estimate == 0) estimate = 2;
-
-  // Inobject slack tracking will reclaim redundant inobject space later,
-  // so we can afford to adjust the estimate generously.
-  estimate += 8;
-
-  shared->set_expected_nof_properties(estimate);
-}
-
-}  // namespace
-
 void SharedFunctionInfo::InitFromFunctionLiteral(
     Handle<SharedFunctionInfo> shared_info, FunctionLiteral* lit) {
   // When adding fields here, make sure DeclarationScope::AnalyzePartially is
@@ -13739,7 +13727,6 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
   shared_info->set_needs_home_object(lit->scope()->NeedsHomeObject());
   shared_info->set_asm_function(lit->scope()->asm_function());
   shared_info->set_function_literal_id(lit->function_literal_id());
-  SetExpectedNofPropertiesFromEstimate(shared_info, lit);
 
   // For lazy parsed functions, the following flags will be inaccurate since we
   // don't have the information yet. They're set later in
@@ -13747,9 +13734,24 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
   // really parsed and compiled.
   if (lit->body() != nullptr) {
     shared_info->set_has_duplicate_parameters(lit->has_duplicate_parameters());
+    shared_info->SetExpectedNofPropertiesFromEstimate(lit);
   }
 }
 
+void SharedFunctionInfo::SetExpectedNofPropertiesFromEstimate(
+    FunctionLiteral* literal) {
+  int estimate = literal->expected_property_count();
+
+  // If no properties are added in the constructor, they are more likely
+  // to be added later.
+  if (estimate == 0) estimate = 2;
+
+  // Inobject slack tracking will reclaim redundant inobject space later,
+  // so we can afford to adjust the estimate generously.
+  estimate += 8;
+
+  set_expected_nof_properties(estimate);
+}
 
 bool SharedFunctionInfo::VerifyBailoutId(BailoutId id) {
   DCHECK(!id.IsNone());
