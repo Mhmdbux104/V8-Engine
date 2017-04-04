@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ef7989c_1ea7c17b",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-04T10:55:15Z",
+      "side": 1,
+      "message": "Code clarity nit: Since you used auto above, it\u0027s not clear here what type \"it\" is and what the conversion-to-bool will do. The reader has to go and check the type of shared_to_job_id_ and the return value of Find. (E.g., it could theoretically be some kind of iterator.)",
+      "range": {
+        "startLine": 541,
+        "startChar": 6,
+        "endLine": 541,
+        "endChar": 8
+      },
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f704aba_a7df6342",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-04T10:55:15Z",
+      "side": 1,
+      "message": "Can this overflow? For something long-running, like node...? (The previous thing overflowed when we reach 2 ^ 31 scripts, but this overflows faster.) Jochen, what\u0027s your take, from the compiler dispatcher point of view? I guess this also works even if it overflows, assuming the number of jobs at any given point in time is less than 2 ^ 31.",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098b995a_3b4c5b40",
+        "filename": "src/identity-map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-04T10:55:15Z",
+      "side": 1,
+      "message": "Why are you changing this?",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
