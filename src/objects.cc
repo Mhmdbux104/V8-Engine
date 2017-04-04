@@ -9843,8 +9843,8 @@ void FixedArray::Shrink(int new_length) {
   }
 }
 
-
-void FixedArray::CopyTo(int pos, FixedArray* dest, int dest_pos, int len) {
+void FixedArray::CopyTo(int pos, FixedArray* dest, int dest_pos,
+                        int len) const {
   DisallowHeapAllocation no_gc;
   WriteBarrierMode mode = dest->GetWriteBarrierMode(no_gc);
   for (int index = 0; index < len; index++) {
@@ -10039,7 +10039,7 @@ Handle<ArrayList> ArrayList::New(Isolate* isolate, int size) {
   return result;
 }
 
-Handle<FixedArray> ArrayList::Elements() {
+Handle<FixedArray> ArrayList::Elements() const {
   Handle<FixedArray> result = GetIsolate()->factory()->NewFixedArray(Length());
   // Do not copy the first entry, i.e., the length.
   CopyTo(kFirstIndex, *result, 0, Length());
