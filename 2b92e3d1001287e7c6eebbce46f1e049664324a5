@@ -16,6 +16,24 @@
       "revId": "2b92e3d1001287e7c6eebbce46f1e049664324a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5569bc1_5e999f9c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-04T10:17:00Z",
+      "side": 1,
+      "message": "The same code is used for the DoMul bytecode, so I\u0027d prefer to keep the type feedback collection common to both paths.",
+      "parentUuid": "9165f1ff_a45864a6",
+      "revId": "2b92e3d1001287e7c6eebbce46f1e049664324a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
