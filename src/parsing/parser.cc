@@ -14,6 +14,7 @@
 #include "src/bailout-reason.h"
 #include "src/base/platform/platform.h"
 #include "src/char-predicates-inl.h"
+#include "src/compiler-dispatcher/compiler-dispatcher.h"
 #include "src/messages.h"
 #include "src/objects-inl.h"
 #include "src/parsing/duplicate-finder.h"
@@ -620,24 +621,22 @@ FunctionLiteral* Parser::ParseProgram(Isolate* isolate, ParseInfo* info) {
 
   source = String::Flatten(source);
   FunctionLiteral* result;
+  // TODO(wiktorg) make preparser/parse_tasks work also with modules
+  bool use_parse_tasks = FLAG_use_parse_tasks && !info->is_module();
 
   {
     std::unique_ptr<Utf16CharacterStream> stream(ScannerStream::For(source));
-    if (FLAG_use_parse_tasks) {
-      // FIXME(wiktorg) make it useful for something
-      // TODO(wiktorg) make preparser work also with modules
-      if (!info->is_module()) {
-        scanner_.Initialize(stream.get());
-        // NOTE: Some features will be double counted - once here and one more
-        //  time while being fully parsed by a parse task.
-        PreParser::PreParseResult result =
-            reusable_preparser()->PreParseProgram(false, use_counts_);
-        if (result == PreParser::kPreParseStackOverflow) {
-          set_stack_overflow();
-          return nullptr;
-        }
-        stream->Seek(0);
+    if (use_parse_tasks) {
+      scanner_.Initialize(stream.get());
+      // NOTE: Some features will be double counted - once here and one more
+      //  time while being fully parsed by a parse task.
+      PreParser::PreParseResult result = reusable_preparser()->PreParseProgram(
+          false, use_counts_, source, isolate->compiler_dispatcher(), info);
+      if (result == PreParser::kPreParseStackOverflow) {
+        set_stack_overflow();
+        return nullptr;
       }
+      stream->Seek(0);
     }
     scanner_.Initialize(stream.get());
     result = DoParseProgram(info);
@@ -646,6 +645,11 @@ FunctionLiteral* Parser::ParseProgram(Isolate* isolate, ParseInfo* info) {
     DCHECK_EQ(scanner_.peek_location().beg_pos, source->length());
   }
   HandleSourceURLComments(isolate, info->script());
+
+  if (use_parse_tasks) {
+    isolate->compiler_dispatcher()->FinishNow();
+    StitchAst(info, isolate);
+  }
 
   if (FLAG_trace_parse && result != nullptr) {
     double ms = timer.Elapsed().InMillisecondsF();
@@ -2657,6 +2661,8 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   int function_length = -1;
   bool has_duplicate_parameters = false;
   int function_literal_id = GetNextFunctionLiteralId();
+  bool do_parse_body = true;
+  PreParseData::FunctionData preparse_data;
 
   Zone* outer_zone = zone();
   DeclarationScope* scope;
@@ -2699,6 +2705,8 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
           kind, scope, &num_parameters, &function_length,
           is_lazy_inner_function, is_lazy_top_level_function, CHECK_OK);
 
+      do_parse_body = (result != kLazyParsingComplete);
+
       if (result == kLazyParsingAborted) {
         DCHECK(is_lazy_top_level_function);
         bookmark.Apply();
@@ -2716,7 +2724,37 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
       }
     }
 
-    if (!is_lazy_top_level_function && !is_lazy_inner_function) {
+    if (FLAG_use_parse_tasks && reusable_preparser()->preparse_data() &&
+        !is_lazy_inner_function) {
+      preparse_data = reusable_preparser()->preparse_data()->GetFunctionData(
+          scope->start_position());
+    }
+
+    if (FLAG_use_parse_tasks && do_parse_body && preparse_data.is_valid()) {
+      // All top-level functions are already preparsed and parser tasks for
+      // eager functions are already created. Use data gathered during the
+      // preparse step to skip the function.
+      if (FLAG_trace_parse_tasks) {
+        PrintF("Skipping top level func @ %d : %d using preparse data\n",
+               scope->start_position(), preparse_data.end);
+      }
+      scope->set_end_position(preparse_data.end);
+      SetLanguageMode(scope, preparse_data.language_mode);
+      if (preparse_data.uses_super_property) {
+        scope->RecordSuperPropertyUsage();
+      }
+      if (preparse_data.calls_eval) {
+        scope->RecordEvalCall();
+      }
+      scanner()->SeekForward(preparse_data.end - 1);
+      Expect(Token::RBRACE, CHECK_OK);
+      SkipFunctionLiterals(preparse_data.num_inner_functions);
+      num_parameters = preparse_data.num_parameters;
+      function_length = preparse_data.function_length;
+      do_parse_body = false;
+    }
+
+    if (do_parse_body) {
       body = ParseFunction(function_name, pos, kind, function_type, scope,
                            &num_parameters, &function_length,
                            &has_duplicate_parameters, &expected_property_count,
@@ -2779,6 +2817,9 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
       function_name, scope, body, expected_property_count, num_parameters,
       function_length, duplicate_parameters, function_type, eager_compile_hint,
       pos, true, function_literal_id);
+  if (preparse_data.is_valid() && !do_parse_body) {
+    literals_to_stitch_.emplace_back(function_literal);
+  }
   function_literal->set_function_token_position(function_token_pos);
   if (should_be_used_once_hint)
     function_literal->set_should_be_used_once_hint();
@@ -2826,36 +2867,6 @@ Parser::LazyParsingResult Parser::SkipFunction(
       return kLazyParsingComplete;
     }
     cached_parse_data_->Reject();
-  }
-
-  if (FLAG_use_parse_tasks && !is_inner_function &&
-      reusable_preparser()->preparse_data()) {
-    // All top-level functions are already preparsed and parser tasks for eager
-    // functions are already created. Use data gathered during the preparse step
-    // to skip the function.
-    PreParseData::FunctionData data =
-        reusable_preparser()->preparse_data()->GetFunctionData(
-            function_scope->start_position());
-    if (data.is_valid()) {
-      if (FLAG_trace_parse_tasks) {
-        PrintF("Skipping top level func @ %d : %d using preparse data\n",
-               function_scope->start_position(), data.end);
-      }
-      function_scope->set_end_position(data.end);
-      scanner()->SeekForward(data.end - 1);
-      Expect(Token::RBRACE, CHECK_OK_VALUE(kLazyParsingComplete));
-      *num_parameters = data.num_parameters;
-      *function_length = data.function_length;
-      SetLanguageMode(function_scope, data.language_mode);
-      if (data.uses_super_property) {
-        function_scope->RecordSuperPropertyUsage();
-      }
-      if (data.calls_eval) {
-        function_scope->RecordEvalCall();
-      }
-      SkipFunctionLiterals(data.num_inner_functions);
-      return kLazyParsingComplete;
-    }
   }
 
   // FIXME(marja): There are 3 ways to skip functions now. Unify them.
@@ -5189,6 +5200,28 @@ Statement* Parser::FinalizeForOfStatement(ForOfStatement* loop,
   }
 
   return final_loop;
+}
+
+void Parser::StitchAst(ParseInfo* top_level_parse_info, Isolate* isolate) {
+  if (literals_to_stitch_.empty()) return;
+  auto* child_infos = top_level_parse_info->child_infos();
+  DCHECK_NOT_NULL(child_infos);
+  auto it = child_infos->end();
+  for (FunctionLiteral* literal : literals_to_stitch_) {
+    DCHECK_NOT_NULL(literal);
+    if (it != child_infos->end()) {
+      ++it;
+    }
+    if (it == child_infos->end() || it->first != literal->start_position()) {
+      it = child_infos->find(literal->start_position());
+    }
+    DCHECK(it != child_infos->end());
+    ParseInfo* result = it->second.get();
+    DCHECK_NOT_NULL(result);
+    DCHECK_NOT_NULL(result->literal());
+    result->ast_value_factory()->Internalize(isolate);
+    literal->ReplaceBodyAndScope(result->literal());
+  }
 }
 
 #undef CHECK_OK

@@ -6,11 +6,13 @@
 
 #include "src/allocation.h"
 #include "src/base/logging.h"
+#include "src/compiler-dispatcher/compiler-dispatcher.h"
 #include "src/conversions-inl.h"
 #include "src/conversions.h"
 #include "src/globals.h"
 #include "src/list.h"
 #include "src/parsing/duplicate-finder.h"
+#include "src/parsing/parse-info.h"
 #include "src/parsing/parser-base.h"
 #include "src/parsing/preparse-data-format.h"
 #include "src/parsing/preparse-data.h"
@@ -100,10 +102,36 @@ PreParserIdentifier PreParser::GetSymbol() const {
   return symbol;
 }
 
-PreParser::PreParseResult PreParser::PreParseProgram(bool is_module,
-                                                     int* use_counts) {
+template <typename T>
+class ValScope {
+ public:
+  ValScope(T& ref, const T& set, T reset = T()) : ref(ref), reset(reset) {
+    ref = set;
+  }
+  ValScope(const ValScope& other) = delete;
+  ValScope(ValScope&& other) = default;
+  ~ValScope() { ref = reset; }
+
+ private:
+  T& ref;
+  T reset;
+};
+
+template <typename T>
+ValScope<T> make_valscope(T& ref, const T& set, T reset = T()) {
+  return ValScope<T>(ref, set, reset);
+}
+
+#define SCOPED_SET_FIELD(name) auto name##_scope = make_valscope(name##_, name)
+
+PreParser::PreParseResult PreParser::PreParseProgram(
+    bool is_module, int* use_counts, Handle<String> source,
+    CompilerDispatcher* compiler_dispatcher, ParseInfo* parent_parse_info) {
   DCHECK_NULL(scope_);
-  use_counts_ = use_counts;
+  SCOPED_SET_FIELD(use_counts);
+  SCOPED_SET_FIELD(source);
+  SCOPED_SET_FIELD(compiler_dispatcher);
+  SCOPED_SET_FIELD(parent_parse_info);
   DeclarationScope* scope = NewScriptScope();
 #ifdef DEBUG
   scope->set_is_being_lazily_parsed(true);
@@ -115,14 +143,12 @@ PreParser::PreParseResult PreParser::PreParseProgram(bool is_module,
   if (is_module) scope = NewModuleScope(scope);
 
   FunctionState top_scope(&function_state_, &scope_, scope);
-  original_scope_ = scope_;
+  auto original_scope_scope = make_valscope(original_scope_, scope_);
   bool ok = true;
   int start_position = scanner()->peek_location().beg_pos;
   parsing_module_ = is_module;
   PreParserStatementList body;
   ParseStatementList(body, Token::EOS, &ok);
-  original_scope_ = nullptr;
-  use_counts_ = nullptr;
   if (stack_overflow()) return kPreParseStackOverflow;
   if (!ok) {
     ReportUnexpectedToken(scanner()->current_token());
@@ -279,6 +305,8 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   bool is_top_level =
       scope()->AllowsLazyParsingWithoutUnresolvedVariables(original_scope_);
 
+  bool is_eager = function_state_->next_function_is_likely_called();
+
   DeclarationScope* function_scope = NewFunctionScope(kind);
   function_scope->SetLanguageMode(language_mode);
   FunctionState function_state(&function_state_, &scope_, function_scope);
@@ -303,6 +331,7 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   PreParserStatementList body;
   int pos = function_token_pos == kNoSourcePosition ? peek_position()
                                                     : function_token_pos;
+
   ParseFunctionBody(body, function_name, pos, formals, kind, function_type,
                     CHECK_OK);
 
@@ -327,6 +356,15 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   }
 
   if (FLAG_use_parse_tasks && is_top_level && preparse_data_) {
+    if (is_eager && (source_->IsExternalTwoByteString() ||
+                     source_->IsExternalOneByteString())) {
+      compiler_dispatcher_->Enqueue(
+          source_, start_position, end_position, language_mode, func_id,
+          allow_natives(), parsing_module_,
+          false /* FIXME(wiktorg) is_named_expression */,
+          function_scope->calls_eval(), 0 /* FIXME (wiktorg) compiler_hints */,
+          parent_parse_info_);
+    }
     preparse_data_->AddFunctionData(
         start_position,
         PreParseData::FunctionData(
@@ -334,7 +372,6 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
             GetLastFunctionLiteralId() - func_id, language_mode,
             function_scope->uses_super_property(),
             function_scope->calls_eval()));
-    // TODO(wiktorg) spin-off a parse task
     if (FLAG_trace_parse_tasks) {
       PrintF("Saved function at %d to %d with:\n", start_position,
              end_position);
