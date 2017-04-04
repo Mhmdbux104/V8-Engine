@@ -174,6 +174,30 @@
       "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f7aa4a4_ab12409c",
+        "filename": "src/identity-map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-04T11:09:48Z",
+      "side": 1,
+      "message": "The comment on the class says \"The value type {V} must be reinterpret_cast\u0027able to {void*}\", which Int isn\u0027t due to narrowing, so so I\u0027d also suggest switching to intptr.",
+      "parentUuid": "402d99f3_1c225b5d",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
