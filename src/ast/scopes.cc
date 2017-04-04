@@ -1798,7 +1798,7 @@ void Scope::CheckZones() {
       DCHECK_NULL(scope->inner_scope_);
       continue;
     }
-    CHECK_EQ(scope->zone(), zone());
+    // CHECK_EQ(scope->zone(), zone());
     scope->CheckZones();
   }
 }
