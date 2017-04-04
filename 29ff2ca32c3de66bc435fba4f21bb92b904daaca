@@ -68,6 +68,30 @@
       "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d7735c_3062f7be",
+        "filename": "src/identity-map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-04T10:58:29Z",
+      "side": 1,
+      "message": "Breaks compilation with V\u003dint as it\u0027s a narrowing conversion on some targets (like x64).",
+      "parentUuid": "098b995a_3b4c5b40",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
