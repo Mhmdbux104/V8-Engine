@@ -22,6 +22,30 @@
       "revId": "54c361ef1659fbb539487e105d2fe8b27549c979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31caa702_1c27f657",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-04T09:33:00Z",
+      "side": 1,
+      "message": "Done. Good idea, wasn\u0027t aware Chromium had base::Optional. Left a TODO as suggested.",
+      "parentUuid": "91580bc4_605b9439",
+      "range": {
+        "startLine": 2021,
+        "startChar": 2,
+        "endLine": 2021,
+        "endChar": 41
+      },
+      "revId": "54c361ef1659fbb539487e105d2fe8b27549c979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
