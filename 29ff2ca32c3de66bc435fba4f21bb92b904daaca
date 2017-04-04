@@ -150,6 +150,30 @@
       "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "402d99f3_1c225b5d",
+        "filename": "src/identity-map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-04T11:05:47Z",
+      "side": 1,
+      "message": "That would also do it and make it less probable to overflow on 64-bit platforms.\nHowever this change also makes sense:\nIn Set void** is casted to V*, dereferenced and assigned to. This is just the reverse.",
+      "parentUuid": "f752aade_7689ced5",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
