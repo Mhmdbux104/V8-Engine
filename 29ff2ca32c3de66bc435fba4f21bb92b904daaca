@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e6c1e22_b809348b",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-04-04T11:05:28Z",
+      "side": 1,
+      "message": "maybe DCHECK something about the job\u0027s status, not yet done or failed for example",
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6beef8d5_bf234613",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-04-04T11:05:28Z",
+      "side": 1,
+      "message": "or schedule a idle task if it has to run on the foreground thread?",
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ef7989c_1ea7c17b",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 2
