@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bcf5576_a619fc72",
+        "filename": "tools/release/test_update_node.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-04-04T13:47:26Z",
+      "side": 1,
+      "message": "is foo ok or do we want to call this v8_tmp or v8_with_patch?",
+      "revId": "014d33a8f45eab45c46016e3bc84e86194f06ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
