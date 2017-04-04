@@ -198,6 +198,30 @@
       "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "815b1c6c_5f8db018",
+        "filename": "src/identity-map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-04T11:13:16Z",
+      "side": 1,
+      "message": "but int is reinterpret_cast\u0027able to void*, the other way around isn\u0027t true :)",
+      "parentUuid": "3f7aa4a4_ab12409c",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "29ff2ca32c3de66bc435fba4f21bb92b904daaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
