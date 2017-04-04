@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9165f1ff_a45864a6",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-04-04T08:40:42Z",
+      "side": 1,
+      "message": "Is MultiplyWithFeeedback stub used at other places also? I was just wondering if it is only needed for this, would it better to collect the feedback and call the normal multiply stub?",
+      "revId": "2b92e3d1001287e7c6eebbce46f1e049664324a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
