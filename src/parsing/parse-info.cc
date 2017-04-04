@@ -164,6 +164,16 @@ void ParseInfo::InitFromIsolate(Isolate* isolate) {
   set_ast_string_constants(isolate->ast_string_constants());
 }
 
+void ParseInfo::ParseFinished(std::unique_ptr<ParseInfo> info) {
+  if (!child_infos_) {
+    child_infos_.reset(new std::map<int, std::unique_ptr<ParseInfo>>());
+  }
+  if (info->literal()) {
+    int start_position = info->literal()->start_position();
+    child_infos_->insert(std::make_pair(start_position, std::move(info)));
+  }
+}
+
 #ifdef DEBUG
 bool ParseInfo::script_is_native() const {
   return script_->type() == Script::TYPE_NATIVE;
