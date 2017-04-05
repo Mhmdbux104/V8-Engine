@@ -14,7 +14,6 @@
 
 namespace v8 {
 namespace internal {
-
 // -----------------------------------------------------------------------------
 // ES6 section 19.1 Object Objects
 
