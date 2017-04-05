@@ -16,6 +16,24 @@
       "revId": "0d34c5d0ccf3e8bb300a8263ddc341627bcc3ad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe75e9bc_8405acba",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-05T11:15:43Z",
+      "side": 1,
+      "message": "Unfortunately (as I stated in the CL description) the {fround} case cannot really be tested (and hence not really be observed I think), because the asm.js spec disallows imported function to have a return type of \"float\". In essence I think this means we can choose an arbitrary position in this case (as long as we set a reasonable value that doesn\u0027t mess with the position table encoding) here.\n\nHappy to pick any other value here. Unfortunately I don\u0027t think I can test it with pure JavaScript.",
+      "parentUuid": "fedd9649_cd1f15fd",
+      "revId": "0d34c5d0ccf3e8bb300a8263ddc341627bcc3ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
