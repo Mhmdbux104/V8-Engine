@@ -1525,6 +1525,20 @@ class Heap {
       GarbageCollectionReason gc_reason);
 
  private:
+  using for_runtime =
+      std::integral_constant<FindMementoMode, FindMementoMode::kForRuntime>;
+  using for_gc =
+      std::integral_constant<FindMementoMode, FindMementoMode::kForGC>;
+
+  AllocationMemento* UpdateMementoCandidate(
+      AllocationMemento* memento_candidate, Address memento_address,
+      for_runtime);
+
+  AllocationMemento* UpdateMementoCandidate(
+      AllocationMemento* memento_candidate, Address memento_address, for_gc) {
+    return memento_candidate;
+  }
+
   class SkipStoreBufferScope;
   class PretenuringScope;
 

@@ -250,6 +250,22 @@ size_t Heap::Available() {
   return total;
 }
 
+AllocationMemento* Heap::UpdateMementoCandidate(
+    AllocationMemento* memento_candidate, Address memento_address,
+    for_runtime) {
+  if (memento_candidate == nullptr) return nullptr;
+  // Either the object is the last object in the new space, or there is
+  // another object of at least word size (the header map word) following
+  // it, so suffices to compare ptr and top here.
+  Address top = NewSpaceTop();
+  DCHECK(memento_address == top ||
+         memento_address + HeapObject::kHeaderSize <= top ||
+         !Page::OnSamePage(memento_address, top - 1));
+  if ((memento_address != top) && memento_candidate->IsValid()) {
+    return memento_candidate;
+  }
+  return nullptr;
+}
 
 bool Heap::HasBeenSetUp() {
   return old_space_ != NULL && code_space_ != NULL && map_space_ != NULL &&
