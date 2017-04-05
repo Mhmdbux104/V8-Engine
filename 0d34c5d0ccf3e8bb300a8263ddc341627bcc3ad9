@@ -52,6 +52,24 @@
       "revId": "0d34c5d0ccf3e8bb300a8263ddc341627bcc3ad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a9eed8_e9dda02c",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-05T11:45:11Z",
+      "side": 1,
+      "message": "Done. Yep, agreed, definitely needs a comment.",
+      "parentUuid": "8ae4811a_facb4b5e",
+      "revId": "0d34c5d0ccf3e8bb300a8263ddc341627bcc3ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
