@@ -135,18 +135,30 @@ class UnsignedOperandHelper {
   }
 
  private:
+  static bool IsValid(
+      size_t value,
+      std::integral_constant<OperandTypeInfo,
+                             OperandTypeInfo::kFixedUnsignedByte>) {
+    return value <= kMaxUInt8;
+  }
+
+  static bool IsValid(
+      size_t value,
+      std::integral_constant<OperandTypeInfo,
+                             OperandTypeInfo::kFixedUnsignedShort>) {
+    return value <= kMaxUInt16;
+  }
+
+  static bool IsValid(
+      size_t value,
+      std::integral_constant<OperandTypeInfo,
+                             OperandTypeInfo::kScalableUnsignedByte>) {
+    return value <= kMaxUInt32;
+  }
   static bool IsValid(size_t value) {
-    switch (type_info) {
-      case OperandTypeInfo::kFixedUnsignedByte:
-        return value <= kMaxUInt8;
-      case OperandTypeInfo::kFixedUnsignedShort:
-        return value <= kMaxUInt16;
-      case OperandTypeInfo::kScalableUnsignedByte:
-        return value <= kMaxUInt32;
-      default:
-        UNREACHABLE();
-        return false;
-    }
+    return IsValid(
+        value,
+        typename std::integral_constant<OperandTypeInfo, type_info>::type());
   }
 };
 
