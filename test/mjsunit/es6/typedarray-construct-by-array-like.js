@@ -60,12 +60,39 @@ function TestConstructFromTypedArray(constr) {
   }
 }
 
+function TestUint8ClampedIsNotBitCopied(constr) {
+  // This is converted to -1, 0, 1, -1, 0
+  var arr = new Int8Array([-1.0, 0, 1.1, 255, 256]);
+  var expected = new Uint8ClampedArray([0, 0, 1, 0, 0]);
+
+  var converted = new Uint8ClampedArray(arr);
+  for (var i = 0; i < 5; i++) {
+    assertEquals(expected[i], converted[i]);
+  }
+}
+
 function TestLengthIsMaxSmi(constr) {
   var myObject = { 0: 5, 1: 6, length: %_MaxSmi() + 1 };
 
   assertThrows(function() {
     new constr(myObject);
   }, RangeError);
+}
+
+function TestProxyHoleConverted(constr) {
+  var source = {0: 0, 2: 2, length: 3};
+  var proxy = new Proxy(source, {});
+
+  var arr = new Uint8Array(proxy);
+
+  assertEquals(0, arr[1]);
+}
+
+function TestObjectValueOfCalled(constr) {
+  var thingo = { valueOf: function() { throw new TypeError(); } };
+
+  var obj = {0: 0, 1: thingo, length: 2};
+  assertThrows(() => new Uint8Array(obj), TypeError);
 }
 
 function TestOffsetIsUsedRunner(constr, n) {
@@ -99,7 +126,10 @@ Test(TestConstructSmallObject);
 Test(TestConstructLargeObject);
 Test(TestConstructFromArray);
 Test(TestConstructFromTypedArray);
+Test(TestUint8ClampedIsNotBitCopied);
 Test(TestLengthIsMaxSmi);
+Test(TestProxyHoleConverted);
+Test(TestObjectValueOfCalled);
 Test(TestOffsetIsUsed);
 
 function Test(func) {

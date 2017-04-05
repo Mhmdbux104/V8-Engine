@@ -1020,6 +1020,18 @@ class ElementsAccessorBase : public ElementsAccessor {
                                kPackedSizeNotKnown, size);
   }
 
+  Object* CopyElements(Handle<JSReceiver> source, Handle<JSObject> destination,
+                       size_t length) final {
+    return Subclass::CopyElementsHandleImpl(source, destination, length);
+  }
+
+  static Object* CopyElementsHandleImpl(Handle<JSReceiver> source,
+                                        Handle<JSObject> destination,
+                                        size_t length) {
+    UNREACHABLE();
+    return *source;
+  }
+
   Handle<SeededNumberDictionary> Normalize(Handle<JSObject> object) final {
     return Subclass::NormalizeImpl(object, handle(object->elements()));
   }
@@ -3105,6 +3117,98 @@ class TypedElementsAccessor
       result_accessor->Set(result_array, i, *elem);
     }
     return result_array;
+  }
+
+  static bool HasSimpleRepresentation(InstanceType type) {
+    return !(type == FIXED_FLOAT32_ARRAY_TYPE ||
+             type == FIXED_FLOAT64_ARRAY_TYPE ||
+             type == FIXED_UINT8_CLAMPED_ARRAY_TYPE);
+  }
+
+  static Object* CopyElementsHandleImpl(Handle<JSReceiver> source,
+                                        Handle<JSObject> destination,
+                                        size_t length) {
+    DCHECK(destination->IsJSTypedArray());
+    Handle<BackingStore> destination_elements(
+        BackingStore::cast(destination->elements()));
+
+    if (source->IsJSTypedArray()) {
+      Handle<JSTypedArray> source_ta = Handle<JSTypedArray>::cast(source);
+      Handle<JSTypedArray> destination_ta =
+          Handle<JSTypedArray>::cast(destination);
+
+      DCHECK_EQ(source_ta->length(), destination_ta->length());
+      DCHECK(source_ta->length()->IsSmi());
+      DCHECK_EQ(Smi::FromInt(length), source_ta->length());
+
+      InstanceType source_type = source_ta->elements()->map()->instance_type();
+      InstanceType destination_type =
+          destination_ta->elements()->map()->instance_type();
+
+      Handle<FixedTypedArrayBase> source_elements(
+          FixedTypedArrayBase::cast(source_ta->elements()));
+
+      bool same_type = source_type == destination_type;
+      bool same_size = FixedTypedArrayBase::ElementSize(source_type) ==
+                       FixedTypedArrayBase::ElementSize(destination_type);
+      bool both_are_simple = HasSimpleRepresentation(source_type) &&
+                             HasSimpleRepresentation(destination_type);
+
+      // We can simply copy the backing store if the types are the same, or if
+      // we are converting e.g. Uint8 <-> Int8, as the binary representation
+      // will be the same. This is not the case for floats or clamped Uint8,
+      // which have special conversion operations.
+      if (same_type || (same_size && both_are_simple)) {
+        int element_size = FixedTypedArrayBase::ElementSize(source_type);
+
+        uint8_t* source_data =
+            static_cast<uint8_t*>(source_elements->DataPtr());
+        uint8_t* destination_data =
+            static_cast<uint8_t*>(destination_elements->DataPtr());
+        std::memcpy(destination_data, source_data, length * element_size);
+      } else {
+        // The source is a typed array, so we know we don't need to do ToNumber
+        // side-effects, as elem will always be a number or undefined.
+        ElementsAccessor* source_accessor = source_ta->GetElementsAccessor();
+        for (uint32_t i = 0; i < length; i++) {
+          Handle<Object> elem = source_accessor->Get(source_ta, i);
+          destination_elements->SetValue(i, *elem);
+        }
+      }
+      return Smi::FromInt(0);
+    }
+
+    if (source->IsJSObject()) {
+      DCHECK(!source->IsJSTypedArray());
+      // TODO(petermarshall): Add a fastpath for packed smi/double, as we don't
+      // need to do ToNumber for them.
+      Handle<JSObject> source_object = Handle<JSObject>::cast(source);
+      ElementsAccessor* source_accessor = source_object->GetElementsAccessor();
+      for (uint32_t i = 0; i < length; i++) {
+        Isolate* isolate = source->GetIsolate();
+        Handle<Object> elem = source_accessor->Get(source_object, i);
+        if (!elem->IsNumber() && !elem->IsUndefined(isolate)) {
+          ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
+                                             Object::ToNumber(elem));
+          // We don't need to check for buffer neutering here, because the
+          // source cannot be a TypedArray.
+          // TODO(petermarshall): Do we need to check for array length changes?
+        }
+        destination_elements->SetValue(i, *elem);
+      }
+    } else {
+      DCHECK(source->IsJSProxy());
+      Handle<JSProxy> source_proxy = Handle<JSProxy>::cast(source);
+      for (uint32_t i = 0; i < length; i++) {
+        Isolate* isolate = source->GetIsolate();
+        LookupIterator it(isolate, source_proxy, i, source_proxy);
+        Handle<Object> elem = Object::GetProperty(&it).ToHandleChecked();
+        // Elem can't be the hole here, because we do a proper lookup which will
+        // return undefined.
+        destination_elements->SetValue(i, *elem);
+      }
+    }
+    return Smi::FromInt(0);
   }
 };
 
