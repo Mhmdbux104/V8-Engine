@@ -22,6 +22,30 @@
       "revId": "b74c139d8e511caa3960ebff2f817ca5a7478147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec57b91_aa373d51",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-05T13:22:56Z",
+      "side": 1,
+      "message": "As far as I can tell, PredictExceptionCatcher() will already work correctly with this, as this doesn\u0027t change the way BUILTIN code kinds are treated (this is checked on line 1311 below)",
+      "parentUuid": "91fcaeb7_557387cd",
+      "range": {
+        "startLine": 1306,
+        "startChar": 11,
+        "endLine": 1306,
+        "endChar": 27
+      },
+      "revId": "b74c139d8e511caa3960ebff2f817ca5a7478147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
