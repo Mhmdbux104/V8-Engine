@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12e11a88_a0b82c49",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-05T11:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db02eb0c_4518909f",
+      "range": {
+        "startLine": 2765,
+        "startChar": 2,
+        "endLine": 2765,
+        "endChar": 3
+      },
+      "revId": "fbaba2553a8df14ba30114a88a93d215cd932e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01da96ef_59dbf4bd",
         "filename": "src/objects.cc",
         "patchSetId": 5
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c6b6837b_cd346ede",
+        "filename": "src/objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7880,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-05T11:11:08Z",
+      "side": 1,
+      "message": "As discussed offline -\u003e I\u0027m now calling Compile in this function and that can cause GC, so I need to handlify everything, including the pointer to the JSFunction we\u0027re modifying.",
+      "parentUuid": "49daa9a7_ba0db458",
+      "range": {
+        "startLine": 7879,
+        "startChar": 1,
+        "endLine": 7880,
+        "endChar": 33
+      },
+      "revId": "fbaba2553a8df14ba30114a88a93d215cd932e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fe874ae_1dac8f9b",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 5
@@ -106,6 +154,30 @@
       "writtenOn": "2017-04-05T10:56:39Z",
       "side": 1,
       "message": "Please move the declaration down to just before it\u0027s first used.",
+      "range": {
+        "startLine": 2652,
+        "startChar": 6,
+        "endLine": 2652,
+        "endChar": 29
+      },
+      "revId": "fbaba2553a8df14ba30114a88a93d215cd932e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8d985b_3b23b2c1",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-05T11:11:08Z",
+      "side": 1,
+      "message": "Can\u0027t move it out of this block; inside the { (just below) it\u0027s set the first time, but it\u0027s needed after the closing }.",
+      "parentUuid": "7fe874ae_1dac8f9b",
       "range": {
         "startLine": 2652,
         "startChar": 6,
