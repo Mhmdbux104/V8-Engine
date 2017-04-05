@@ -15,9 +15,16 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-class BytecodeRegisterOptimizerTest : public BytecodePipelineStage,
-                                      public TestWithIsolateAndZone {
+class BytecodeRegisterOptimizerTest
+    : public BytecodeRegisterOptimizer::BytecodeWriter,
+      public TestWithIsolateAndZone {
  public:
+  struct RegisterTransfer {
+    Bytecode bytecode;
+    Register input;
+    Register output;
+  };
+
   BytecodeRegisterOptimizerTest() {}
   ~BytecodeRegisterOptimizerTest() override { delete register_allocator_; }
 
@@ -28,16 +35,14 @@ class BytecodeRegisterOptimizerTest : public BytecodePipelineStage,
                                   number_of_parameters, this);
   }
 
-  void Write(BytecodeNode* node) override { output_.push_back(*node); }
-  void WriteJump(BytecodeNode* node, BytecodeLabel* label) override {
-    output_.push_back(*node);
+  void EmitLdar(Register input) override {
+    output_.push_back({Bytecode::kLdar, input, Register()});
   }
-  void BindLabel(BytecodeLabel* label) override {}
-  void BindLabel(const BytecodeLabel& target, BytecodeLabel* label) override {}
-  Handle<BytecodeArray> ToBytecodeArray(
-      Isolate* isolate, int fixed_register_count, int parameter_count,
-      Handle<FixedArray> handle_table) override {
-    return Handle<BytecodeArray>();
+  void EmitStar(Register output) override {
+    output_.push_back({Bytecode::kStar, Register(), output});
+  }
+  void EmitMov(Register input, Register output) override {
+    output_.push_back({Bytecode::kMov, input, output});
   }
 
   BytecodeRegisterAllocator* allocator() { return register_allocator_; }
@@ -50,14 +55,14 @@ class BytecodeRegisterOptimizerTest : public BytecodePipelineStage,
   }
 
   size_t write_count() const { return output_.size(); }
-  const BytecodeNode& last_written() const { return output_.back(); }
-  const std::vector<BytecodeNode>* output() { return &output_; }
+  const RegisterTransfer& last_written() const { return output_.back(); }
+  const std::vector<RegisterTransfer>* output() { return &output_; }
 
  private:
   BytecodeRegisterAllocator* register_allocator_;
   BytecodeRegisterOptimizer* register_optimizer_;
 
-  std::vector<BytecodeNode> output_;
+  std::vector<RegisterTransfer> output_;
 };
 
 // Sanity tests.
@@ -69,8 +74,8 @@ TEST_F(BytecodeRegisterOptimizerTest, TemporaryMaterializedForFlush) {
   CHECK_EQ(write_count(), 0u);
   optimizer()->Flush();
   CHECK_EQ(write_count(), 1u);
-  CHECK_EQ(output()->at(0).bytecode(), Bytecode::kStar);
-  CHECK_EQ(output()->at(0).operand(0), static_cast<uint32_t>(temp.ToOperand()));
+  CHECK_EQ(output()->at(0).bytecode, Bytecode::kStar);
+  CHECK_EQ(output()->at(0).output.index(), temp.index());
 }
 
 TEST_F(BytecodeRegisterOptimizerTest, TemporaryMaterializedForJump) {
@@ -80,8 +85,8 @@ TEST_F(BytecodeRegisterOptimizerTest, TemporaryMaterializedForJump) {
   CHECK_EQ(write_count(), 0u);
   optimizer()->PrepareForBytecode<Bytecode::kJump, AccumulatorUse::kNone>();
   CHECK_EQ(write_count(), 1u);
-  CHECK_EQ(output()->at(0).bytecode(), Bytecode::kStar);
-  CHECK_EQ(output()->at(0).operand(0), static_cast<uint32_t>(temp.ToOperand()));
+  CHECK_EQ(output()->at(0).bytecode, Bytecode::kStar);
+  CHECK_EQ(output()->at(0).output.index(), temp.index());
 }
 
 // Basic Register Optimizations
@@ -97,9 +102,8 @@ TEST_F(BytecodeRegisterOptimizerTest, TemporaryNotEmitted) {
   ReleaseTemporaries(temp);
   CHECK_EQ(write_count(), 0u);
   optimizer()->PrepareForBytecode<Bytecode::kReturn, AccumulatorUse::kRead>();
-  CHECK_EQ(output()->at(0).bytecode(), Bytecode::kLdar);
-  CHECK_EQ(output()->at(0).operand(0),
-           static_cast<uint32_t>(parameter.ToOperand()));
+  CHECK_EQ(output()->at(0).bytecode, Bytecode::kLdar);
+  CHECK_EQ(output()->at(0).input.index(), parameter.index());
 }
 
 TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterUsed) {
@@ -111,9 +115,8 @@ TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterUsed) {
   CHECK_EQ(write_count(), 0u);
   optimizer()->PrepareForBytecode<Bytecode::kLdaSmi, AccumulatorUse::kWrite>();
   CHECK_EQ(write_count(), 1u);
-  CHECK_EQ(output()->at(0).bytecode(), Bytecode::kStar);
-  CHECK_EQ(output()->at(0).operand(0),
-           static_cast<uint32_t>(temp1.ToOperand()));
+  CHECK_EQ(output()->at(0).bytecode, Bytecode::kStar);
+  CHECK_EQ(output()->at(0).output.index(), temp1.index());
   optimizer()->DoMov(temp1, temp0, BytecodeSourceInfo());
   CHECK_EQ(write_count(), 1u);
   ReleaseTemporaries(temp1);
@@ -122,9 +125,8 @@ TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterUsed) {
   CHECK_EQ(write_count(), 1u);
   optimizer()->PrepareForBytecode<Bytecode::kReturn, AccumulatorUse::kRead>();
   CHECK_EQ(write_count(), 2u);
-  CHECK_EQ(output()->at(1).bytecode(), Bytecode::kLdar);
-  CHECK_EQ(output()->at(1).operand(0),
-           static_cast<uint32_t>(temp1.ToOperand()));
+  CHECK_EQ(output()->at(1).bytecode, Bytecode::kLdar);
+  CHECK_EQ(output()->at(1).input.index(), temp1.index());
 }
 
 TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterNotFlushed) {
@@ -139,9 +141,8 @@ TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterNotFlushed) {
   ReleaseTemporaries(temp1);
   optimizer()->Flush();
   CHECK_EQ(write_count(), 1u);
-  CHECK_EQ(output()->at(0).bytecode(), Bytecode::kStar);
-  CHECK_EQ(output()->at(0).operand(0),
-           static_cast<uint32_t>(temp0.ToOperand()));
+  CHECK_EQ(output()->at(0).bytecode, Bytecode::kStar);
+  CHECK_EQ(output()->at(0).output.index(), temp0.index());
 }
 
 TEST_F(BytecodeRegisterOptimizerTest, StoresToLocalsImmediate) {
@@ -152,17 +153,14 @@ TEST_F(BytecodeRegisterOptimizerTest, StoresToLocalsImmediate) {
   Register local = Register(0);
   optimizer()->DoStar(local, BytecodeSourceInfo());
   CHECK_EQ(write_count(), 1u);
-  CHECK_EQ(output()->at(0).bytecode(), Bytecode::kMov);
-  CHECK_EQ(output()->at(0).operand(0),
-           static_cast<uint32_t>(parameter.ToOperand()));
-  CHECK_EQ(output()->at(0).operand(1),
-           static_cast<uint32_t>(local.ToOperand()));
+  CHECK_EQ(output()->at(0).bytecode, Bytecode::kMov);
+  CHECK_EQ(output()->at(0).input.index(), parameter.index());
+  CHECK_EQ(output()->at(0).output.index(), local.index());
 
   optimizer()->PrepareForBytecode<Bytecode::kReturn, AccumulatorUse::kRead>();
   CHECK_EQ(write_count(), 2u);
-  CHECK_EQ(output()->at(1).bytecode(), Bytecode::kLdar);
-  CHECK_EQ(output()->at(1).operand(0),
-           static_cast<uint32_t>(local.ToOperand()));
+  CHECK_EQ(output()->at(1).bytecode, Bytecode::kLdar);
+  CHECK_EQ(output()->at(1).input.index(), local.index());
 }
 
 TEST_F(BytecodeRegisterOptimizerTest, SingleTemporaryNotMaterializedForInput) {
@@ -200,14 +198,11 @@ TEST_F(BytecodeRegisterOptimizerTest, RangeOfTemporariesMaterializedForInput) {
   CHECK_EQ(temp0.index(), reg_list.first_register().index());
   CHECK_EQ(2, reg_list.register_count());
   CHECK_EQ(write_count(), 2u);
-  CHECK_EQ(output()->at(0).bytecode(), Bytecode::kStar);
-  CHECK_EQ(output()->at(0).operand(0),
-           static_cast<uint32_t>(temp0.ToOperand()));
-  CHECK_EQ(output()->at(1).bytecode(), Bytecode::kMov);
-  CHECK_EQ(output()->at(1).operand(0),
-           static_cast<uint32_t>(parameter.ToOperand()));
-  CHECK_EQ(output()->at(1).operand(1),
-           static_cast<uint32_t>(temp1.ToOperand()));
+  CHECK_EQ(output()->at(0).bytecode, Bytecode::kStar);
+  CHECK_EQ(output()->at(0).output.index(), temp0.index());
+  CHECK_EQ(output()->at(1).bytecode, Bytecode::kMov);
+  CHECK_EQ(output()->at(1).input.index(), parameter.index());
+  CHECK_EQ(output()->at(1).output.index(), temp1.index());
 }
 
 }  // namespace interpreter
