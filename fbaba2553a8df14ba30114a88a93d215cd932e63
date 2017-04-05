@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ca8c25a3_bb80830a",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13604,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-05T11:16:27Z",
+      "side": 1,
+      "message": "Ahh... so, we\u0027re passing Compiler::CLEAR_EXCEPTION, so, we\u0027ll just fail silently. The DCHECK below will be false though, so I\u0027ll need to remove it.\n\nThis is also what we do in JSFunction::EnsureHasInitialMap.\n\n... or I can restructure the code to keep the DCHECK in...",
+      "parentUuid": "01da96ef_59dbf4bd",
+      "range": {
+        "startLine": 13604,
+        "startChar": 6,
+        "endLine": 13604,
+        "endChar": 14
+      },
+      "revId": "fbaba2553a8df14ba30114a88a93d215cd932e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49daa9a7_ba0db458",
         "filename": "src/objects.h",
         "patchSetId": 5
