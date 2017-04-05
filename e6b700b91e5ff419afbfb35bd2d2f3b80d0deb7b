@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51f428e9_c1f4c317",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-04-05T09:23:03Z",
+      "side": 1,
+      "message": "I kinda disagree. Due to handle zapping, you\u0027d crash immediately, and as I mentioned, deferring all handles will potentially keep a lot of memory alive.",
+      "revId": "e6b700b91e5ff419afbfb35bd2d2f3b80d0deb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
