@@ -21,10 +21,29 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
     : public NON_EXPORTED_BASE(BytecodeRegisterAllocator::Observer),
       public NON_EXPORTED_BASE(ZoneObject) {
  public:
+  class BytecodeWriter {
+   public:
+    BytecodeWriter() {}
+    virtual ~BytecodeWriter() {}
+
+    // Called to emit a register transfer bytecode with the given |source_info|.
+    virtual void EmitLdar(Register input, BytecodeSourceInfo source_info) = 0;
+    virtual void EmitStar(Register output, BytecodeSourceInfo source_info) = 0;
+    virtual void EmitMov(Register input, Register output,
+                         BytecodeSourceInfo source_info) = 0;
+
+    // Called when BytecodeRegisterOptimizer elided a transfer with
+    // |source_info|.
+    virtual void ElidedTransfer(BytecodeSourceInfo source_info) = 0;
+
+   private:
+    DISALLOW_COPY_AND_ASSIGN(BytecodeWriter);
+  };
+
   BytecodeRegisterOptimizer(Zone* zone,
                             BytecodeRegisterAllocator* register_allocator,
                             int fixed_registers_count, int parameter_count,
-                            BytecodePipelineStage* next_stage);
+                            BytecodeWriter* bytecode_writer);
   virtual ~BytecodeRegisterOptimizer() {}
 
   // Perform explicit register transfer operations.
@@ -109,10 +128,6 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
       RegisterInfo* input, RegisterInfo* output,
       BytecodeSourceInfo source_info = BytecodeSourceInfo());
 
-  // Emits a Nop to preserve source position information in the
-  // bytecode pipeline.
-  void EmitNopForSourceInfo(BytecodeSourceInfo source_info) const;
-
   void CreateMaterializedEquivalent(RegisterInfo* info);
   RegisterInfo* GetMaterializedEquivalent(RegisterInfo* info);
   RegisterInfo* GetMaterializedEquivalentNotAccumulator(RegisterInfo* info);
@@ -181,7 +196,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   // Counter for equivalence sets identifiers.
   int equivalence_id_;
 
-  BytecodePipelineStage* next_stage_;
+  BytecodeWriter* bytecode_writer_;
   bool flush_required_;
   Zone* zone_;
 

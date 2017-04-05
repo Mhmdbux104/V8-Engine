@@ -430,6 +430,23 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   uint32_t GetInputRegisterListOperand(RegisterList reg_list);
   uint32_t GetOutputRegisterListOperand(RegisterList reg_list);
 
+  // Outputs raw register transfer bytecodes without going through the register
+  // optimizer.
+  void OutputLdarRaw(Register reg, BytecodeSourceInfo source_info);
+  void OutputStarRaw(Register reg, BytecodeSourceInfo source_info);
+  void OutputMovRaw(Register src, Register dest,
+                    BytecodeSourceInfo source_info);
+
+  // Sets a deferred source info which should be emitted before any future
+  // source info (either attached to a following bytecode or as a nop).
+  void SetDeferredSourceInfo(BytecodeSourceInfo source_info);
+  // Either attach deferred source info to node, or emit it as a nop bytecode
+  // if node already has valid source info.
+  void AttachOrEmitDeferredSourceInfo(BytecodeNode* node);
+  // Attach deferred source info to node if it doesn't already has valid source
+  // info.
+  void MaybeAttachDeferredSourceInfo(BytecodeNode* node);
+
   // Accessors
   BytecodeRegisterAllocator* register_allocator() {
     return &register_allocator_;
@@ -505,6 +522,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   BytecodePipelineStage* pipeline_;
   BytecodeRegisterOptimizer* register_optimizer_;
   BytecodeSourceInfo latest_source_info_;
+  BytecodeSourceInfo deferred_source_info_;
 
   static int const kNoFeedbackSlot = 0;
 

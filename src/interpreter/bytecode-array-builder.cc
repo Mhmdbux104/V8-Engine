@@ -17,6 +17,36 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
+class RegisterTransferWriter final
+    : public NON_EXPORTED_BASE(BytecodeRegisterOptimizer::BytecodeWriter),
+      public NON_EXPORTED_BASE(ZoneObject) {
+ public:
+  RegisterTransferWriter(BytecodeArrayBuilder* builder) : builder_(builder) {}
+  ~RegisterTransferWriter() override {}
+
+  void EmitLdar(Register input, BytecodeSourceInfo source_info) override {
+    builder_->OutputLdarRaw(input, source_info);
+  }
+
+  void EmitStar(Register output, BytecodeSourceInfo source_info) override {
+    builder_->OutputStarRaw(output, source_info);
+  }
+
+  void EmitMov(Register input, Register output,
+               BytecodeSourceInfo source_info) override {
+    builder_->OutputMovRaw(input, output, source_info);
+  }
+
+  void ElidedTransfer(BytecodeSourceInfo source_info) override {
+    if (source_info.is_valid()) {
+      builder_->SetDeferredSourceInfo(source_info);
+    }
+  }
+
+ private:
+  BytecodeArrayBuilder* builder_;
+};
+
 BytecodeArrayBuilder::BytecodeArrayBuilder(
     Isolate* isolate, Zone* zone, int parameter_count, int context_count,
     int locals_count, FunctionLiteral* literal,
@@ -50,7 +80,7 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
   if (FLAG_ignition_reo) {
     register_optimizer_ = new (zone) BytecodeRegisterOptimizer(
         zone, &register_allocator_, fixed_register_count(), parameter_count,
-        pipeline_);
+        new (zone) RegisterTransferWriter(this));
   }
 
   return_position_ = literal ? literal->return_position() : kNoSourcePosition;
@@ -117,6 +147,66 @@ BytecodeSourceInfo BytecodeArrayBuilder::CurrentSourcePosition(
     }
   }
   return source_position;
+}
+
+void BytecodeArrayBuilder::SetDeferredSourceInfo(
+    BytecodeSourceInfo source_info) {
+  if (deferred_source_info_.is_valid()) {
+    // Emit any previous deferred source info now as a nop.
+    BytecodeNode node = BytecodeNode::Nop(deferred_source_info_);
+    pipeline()->Write(&node);
+  }
+  deferred_source_info_ = source_info;
+}
+
+void BytecodeArrayBuilder::AttachOrEmitDeferredSourceInfo(BytecodeNode* node) {
+  DCHECK(deferred_source_info_.is_valid());
+  if (!node->source_info().is_valid()) {
+    node->set_source_info(deferred_source_info_);
+  } else {
+    BytecodeNode node = BytecodeNode::Nop(deferred_source_info_);
+    pipeline()->Write(&node);
+  }
+  deferred_source_info_.set_invalid();
+}
+
+void BytecodeArrayBuilder::MaybeAttachDeferredSourceInfo(BytecodeNode* node) {
+  DCHECK(deferred_source_info_.is_valid());
+  if (!node->source_info().is_valid()) {
+    node->set_source_info(deferred_source_info_);
+    deferred_source_info_.set_invalid();
+  }
+}
+
+void BytecodeArrayBuilder::OutputLdarRaw(Register reg,
+                                         BytecodeSourceInfo source_info) {
+  uint32_t operand = static_cast<uint32_t>(reg.ToOperand());
+  BytecodeNode node = BytecodeNode::Ldar(source_info, operand);
+  if (deferred_source_info_.is_valid()) {
+    MaybeAttachDeferredSourceInfo(&node);
+  }
+  pipeline()->Write(&node);
+}
+
+void BytecodeArrayBuilder::OutputStarRaw(Register reg,
+                                         BytecodeSourceInfo source_info) {
+  uint32_t operand = static_cast<uint32_t>(reg.ToOperand());
+  BytecodeNode node = BytecodeNode::Star(source_info, operand);
+  if (deferred_source_info_.is_valid()) {
+    MaybeAttachDeferredSourceInfo(&node);
+  }
+  pipeline()->Write(&node);
+}
+
+void BytecodeArrayBuilder::OutputMovRaw(Register src, Register dest,
+                                        BytecodeSourceInfo source_info) {
+  uint32_t operand0 = static_cast<uint32_t>(src.ToOperand());
+  uint32_t operand1 = static_cast<uint32_t>(dest.ToOperand());
+  BytecodeNode node = BytecodeNode::Mov(source_info, operand0, operand1);
+  if (deferred_source_info_.is_valid()) {
+    MaybeAttachDeferredSourceInfo(&node);
+  }
+  pipeline()->Write(&node);
 }
 
 namespace {
@@ -257,6 +347,9 @@ class BytecodeNodeBuilder {
         BytecodeNodeBuilder<Bytecode::k##name, __VA_ARGS__>::Make<       \
             Operands...>(this, CurrentSourcePosition(Bytecode::k##name), \
                          operands...));                                  \
+    if (deferred_source_info_.is_valid()) {                              \
+      AttachOrEmitDeferredSourceInfo(&node);                             \
+    }                                                                    \
     pipeline()->Write(&node);                                            \
   }                                                                      \
                                                                          \
@@ -268,6 +361,9 @@ class BytecodeNodeBuilder {
         BytecodeNodeBuilder<Bytecode::k##name, __VA_ARGS__>::Make<       \
             Operands...>(this, CurrentSourcePosition(Bytecode::k##name), \
                          operands...));                                  \
+    if (deferred_source_info_.is_valid()) {                              \
+      AttachOrEmitDeferredSourceInfo(&node);                             \
+    }                                                                    \
     pipeline()->WriteJump(&node, label);                                 \
     LeaveBasicBlock();                                                   \
   }
