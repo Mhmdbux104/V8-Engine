@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a21da09_e67e48bf",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13582,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-05T10:05:04Z",
+      "side": 1,
+      "message": "suggestion: I love this DCHECK. I also understand that moving the DCHECK into the accessor would be impractical. Bout could we add a comment into objects.h to the {expected_nof_properties} accessor that warns about the value only being reliable if the functions is compiled?",
+      "range": {
+        "startLine": 13582,
+        "startChar": 2,
+        "endLine": 13582,
+        "endChar": 8
+      },
+      "revId": "d5e87e4d4cd3fbfd49527dbbfa5edf7729ebb0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
