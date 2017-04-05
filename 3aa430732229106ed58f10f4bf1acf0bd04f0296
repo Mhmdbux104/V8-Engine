@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "843a64aa_b89ca84e",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-05T14:39:18Z",
+      "side": 1,
+      "message": "nit: The {UpdateSourcePosition} declaration seems to be a left-over. Can we drop it?",
+      "range": {
+        "startLine": 826,
+        "startChar": 7,
+        "endLine": 826,
+        "endChar": 27
+      },
+      "revId": "3aa430732229106ed58f10f4bf1acf0bd04f0296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
