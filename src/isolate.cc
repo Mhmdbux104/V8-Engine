@@ -322,6 +322,14 @@ void Isolate::PushStackTraceAndDie(unsigned int magic, void* ptr1, void* ptr2,
   // TODO(dcarney): convert buffer to utf8?
   base::OS::PrintError("Stacktrace (%x-%x) %p %p: %s\n", magic, magic2, ptr1,
                        ptr2, reinterpret_cast<char*>(buffer));
+  // Keep the top raw code object pointers on the stack in the hope that the
+  // corresponding pages end up more frequently in the minidump.
+  const int kMaxCodeObjects = 16;
+  Code* code_objects[kMaxCodeObjects];
+  StackFrameIterator it(this);
+  for (int i = 0; !it.done() && i < kMaxCodeObjects; it.Advance()) {
+    code_objects[i++] = it.frame()->unchecked_code();
+  }
   base::OS::Abort();
 }
 
@@ -763,7 +771,6 @@ static void PrintFrames(Isolate* isolate,
     it.frame()->Print(accumulator, mode, i++);
   }
 }
-
 
 void Isolate::PrintStack(StringStream* accumulator, PrintStackMode mode) {
   // The MentionedObjectCache is not GC-proof at the moment.
