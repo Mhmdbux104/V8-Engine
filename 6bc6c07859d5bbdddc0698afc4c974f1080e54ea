@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c558b5f5_2fd843cf",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-05T17:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47839f38_22513d87",
+      "revId": "6bc6c07859d5bbdddc0698afc4c974f1080e54ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71b9ff36_4ec3b5dc",
         "filename": "src/compiler/raw-machine-assembler.h",
         "patchSetId": 3

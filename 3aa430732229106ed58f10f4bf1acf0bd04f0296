@@ -22,6 +22,30 @@
       "revId": "3aa430732229106ed58f10f4bf1acf0bd04f0296",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16abeaa5_451ab6e2",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-05T17:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "843a64aa_b89ca84e",
+      "range": {
+        "startLine": 826,
+        "startChar": 7,
+        "endLine": 826,
+        "endChar": 27
+      },
+      "revId": "3aa430732229106ed58f10f4bf1acf0bd04f0296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
