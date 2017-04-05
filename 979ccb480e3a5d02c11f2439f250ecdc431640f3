@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "9af7d123_72ff44c1",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-05T15:20:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "573fdd21_76d89427",
+      "range": {
+        "startLine": 1031,
+        "startChar": 27,
+        "endLine": 1031,
+        "endChar": 46
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b30f96c_8a703cbd",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 2
@@ -153,6 +177,30 @@
       "side": 1,
       "message": "I had this here to keep the receiver decision (implied or explicit) close to where the receiver is set on the arguments (i.e. in BytecodeGenerator::VisitCall). If I wanted to dispatch based on the call_type, then I think it\u0027d be neater to split this function up into CallProperty, CallWithUndefined, Call and TailCall. WDYT?",
       "parentUuid": "2b30f96c_8a703cbd",
+      "range": {
+        "startLine": 1043,
+        "startChar": 15,
+        "endLine": 1043,
+        "endChar": 72
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619e9fde_a28d2ef5",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-05T15:20:37Z",
+      "side": 1,
+      "message": "SGTM, with Call-\u003eCallUnknownReciever",
+      "parentUuid": "6a811727_63344972",
       "range": {
         "startLine": 1043,
         "startChar": 15,
@@ -212,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f3d04535_30ec2bea",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-05T15:20:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1027da47_bc5ca781",
+      "range": {
+        "startLine": 1055,
+        "startChar": 6,
+        "endLine": 1055,
+        "endChar": 16
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e02e6a2e_e2d1cd5f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -256,6 +328,30 @@
       "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7780ff73_42d9a1a2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2546,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-05T15:20:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e6688a9_bd38fc36",
+      "range": {
+        "startLine": 2545,
+        "startChar": 10,
+        "endLine": 2546,
+        "endChar": 42
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
