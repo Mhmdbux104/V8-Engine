@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91ff7cf6_03a9e178",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-05T16:06:07Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure there is no such guarantee, but an artifact of the current implementation which was discovered and is being relied on. That\u0027s pretty much the exact opposite of \"guarantee\".",
+      "range": {
+        "startLine": 13,
+        "startChar": 22,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8447d59a_2511bd36",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13742,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-05T16:06:07Z",
+      "side": 1,
+      "message": "Related to my CL description comment: If I get this right, this elevates an implementation artifact (reading length compiles the function) into a correctness requirement (because otherwise the length property will not be spec compliant), without any hints or checks. (At least, without any hints at whatever other code it is that actually enacts this.) That\u0027s quite a maintenance hazard.\n\nWe should have\n1, some DCHECK that assures that -1 won\u0027t make it into JS land, and \n2, a unit test that sets up a SharedFunctionInfo, ensures length from C++ is -1, and then gets the length via JavaScript and checks for the correct value.",
+      "range": {
+        "startLine": 13740,
+        "startChar": 4,
+        "endLine": 13742,
+        "endChar": 20
+      },
+      "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
