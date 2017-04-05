@@ -1130,6 +1130,8 @@ class StubFrame : public StandardFrame {
   // Determine the code for the frame.
   Code* unchecked_code() const override;
 
+  int LookupExceptionHandlerInTable(int* data);
+
  protected:
   inline explicit StubFrame(StackFrameIteratorBase* iterator);
 
