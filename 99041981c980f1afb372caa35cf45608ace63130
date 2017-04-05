@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a521d167_767153ef",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-05T15:46:15Z",
+      "side": 1,
+      "message": "nit: It is kind of weird that the JSSetIterator is hiding here with the hash tables used as backing stores. This is a JSObject exposed to JavaScript and I would rather move it into the same file that JSSet is eventually move. Would it be feasible to leave this class and the \"OrderedHashTableIterator\" in objects.h for now?",
+      "range": {
+        "startLine": 632,
+        "startChar": 6,
+        "endLine": 632,
+        "endChar": 19
+      },
+      "revId": "99041981c980f1afb372caa35cf45608ace63130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "893a2cba_00bca0fc",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-05T15:46:15Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 649,
+        "startChar": 6,
+        "endLine": 649,
+        "endChar": 19
+      },
+      "revId": "99041981c980f1afb372caa35cf45608ace63130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
