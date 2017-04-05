@@ -4184,7 +4184,6 @@ class DummyVisitor : public ObjectVisitor {
   void VisitPointers(Object** start, Object** end) override {}
 };
 
-
 TEST(DeferredHandles) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -4205,6 +4204,42 @@ TEST(DeferredHandles) {
   delete deferred.Detach();
 }
 
+TEST(TopLevelDeferredHandleScope) {
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+
+  DeferredHandleScope deferred(isolate);
+  {
+    DummyVisitor visitor;
+    isolate->handle_scope_implementer()->Iterate(&visitor);
+  }
+  DeferredHandles* tmp = deferred.Detach();
+
+  {
+    DummyVisitor visitor;
+    isolate->handle_scope_implementer()->Iterate(&visitor);
+  }
+  delete tmp;
+}
+
+TEST(DeferredHandleScopeWithEmptySurroundingHandleScope) {
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope scope(reinterpret_cast<v8::Isolate*>(isolate));
+
+  DeferredHandleScope deferred(isolate);
+  {
+    DummyVisitor visitor;
+    isolate->handle_scope_implementer()->Iterate(&visitor);
+  }
+  DeferredHandles* tmp = deferred.Detach();
+
+  {
+    DummyVisitor visitor;
+    isolate->handle_scope_implementer()->Iterate(&visitor);
+  }
+  delete tmp;
+}
 
 TEST(IncrementalMarkingStepMakesBigProgressWithLargeObjects) {
   if (!FLAG_incremental_marking) return;

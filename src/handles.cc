@@ -167,7 +167,10 @@ DeferredHandleScope::DeferredHandleScope(Isolate* isolate)
   HandleScopeData* data = impl_->isolate()->handle_scope_data();
   Object** new_next = impl_->GetSpareOrNewBlock();
   Object** new_limit = &new_next[kHandleBlockSize];
-  DCHECK(data->limit == &impl_->blocks()->last()[kHandleBlockSize]);
+  // Check that either there is no HandleScope already, or the HandleScope is
+  // not sealed.
+  DCHECK(impl_->blocks()->is_empty() ||
+         data->limit == &impl_->blocks()->last()[kHandleBlockSize]);
   impl_->blocks()->Add(new_next);
 
 #ifdef DEBUG

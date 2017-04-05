@@ -10268,10 +10268,11 @@ DeferredHandles* HandleScopeImplementer::Detach(Object** prev_limit) {
   // HandleScope stack since BeginDeferredScope was called, but in
   // reverse order.
 
+  // Either the DeferredHandleScope is the first handle scope, or
+  // last_handle_before_deferred_block is set.
   DCHECK(prev_limit == NULL || !blocks_.is_empty());
-
-  DCHECK(!blocks_.is_empty() && prev_limit != NULL);
-  DCHECK(last_handle_before_deferred_block_ != NULL);
+  DCHECK_IMPLIES(!blocks_.is_empty(),
+                 last_handle_before_deferred_block_ != NULL);
   last_handle_before_deferred_block_ = NULL;
   return deferred;
 }
@@ -10279,7 +10280,9 @@ DeferredHandles* HandleScopeImplementer::Detach(Object** prev_limit) {
 
 void HandleScopeImplementer::BeginDeferredScope() {
   DCHECK(last_handle_before_deferred_block_ == NULL);
-  last_handle_before_deferred_block_ = isolate()->handle_scope_data()->next;
+  if (!blocks_.is_empty()) {
+    last_handle_before_deferred_block_ = isolate()->handle_scope_data()->next;
+  }
 }
 
 

@@ -369,7 +369,7 @@ class V8_EXPORT_PRIVATE DeferredHandleScope final {
   HandleScopeImplementer* impl_;
 
 #ifdef DEBUG
-  bool handles_detached_;
+  bool handles_detached_ = false;
   int prev_level_;
 #endif
 
