@@ -6817,7 +6817,8 @@ class SharedFunctionInfo: public HeapObject {
   inline bool is_compiled() const;
 
   // [length]: The function length - usually the number of declared parameters.
-  // Use up to 2^30 parameters.
+  // Use up to 2^30 parameters. The value is only reliable when the function has
+  // been compiled.
   inline int length() const;
   inline void set_length(int value);
 
