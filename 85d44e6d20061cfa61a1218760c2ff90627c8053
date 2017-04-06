@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e45bc979_520d48b9",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-06T14:25:20Z",
+      "side": 1,
+      "message": "As discussed offline, this might be a future refactoring opportunity. Instead of installing a builtin on the native_context we could use a runtime function...",
+      "revId": "85d44e6d20061cfa61a1218760c2ff90627c8053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
