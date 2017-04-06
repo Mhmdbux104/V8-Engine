@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "31a9b477_13114e96",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d87d0372_00a001bf",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28f270ff_ef73adc6",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "583e8979_72fe9735",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "Removed BytecodeReceiverMode entirely, since it felt redundant.",
+      "parentUuid": "28f270ff_ef73adc6",
+      "range": {
+        "startLine": 807,
+        "startChar": 4,
+        "endLine": 807,
+        "endChar": 23
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46645b98_3a2ab3ea",
         "filename": "src/globals.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c73ba3_59162d1b",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "I had it here for completeness, but the entire class is removed now.",
+      "parentUuid": "46645b98_3a2ab3ea",
+      "range": {
+        "startLine": 854,
+        "startChar": 14,
+        "endLine": 854,
+        "endChar": 24
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +282,30 @@
       "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d39575e5_49555cbc",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "619e9fde_a28d2ef5",
+      "range": {
+        "startLine": 1043,
+        "startChar": 15,
+        "endLine": 1043,
+        "endChar": 72
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -378,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "bf4c481a_e766d541",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9787fda5_3e4dffd5",
+      "range": {
+        "startLine": 2656,
+        "startChar": 15,
+        "endLine": 2656,
+        "endChar": 19
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dd5bcb5_bc223e79",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -398,6 +518,30 @@
       "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a1bf41_111947e1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4dd5bcb5_bc223e79",
+      "range": {
+        "startLine": 2719,
+        "startChar": 7,
+        "endLine": 2720,
+        "endChar": 42
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -424,6 +568,30 @@
     },
     {
       "key": {
+        "uuid": "08ecb5c8_051951fa",
+        "filename": "src/interpreter/bytecodes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "f05b9441_dc23618b",
+      "range": {
+        "startLine": 249,
+        "startChar": 21,
+        "endLine": 249,
+        "endChar": 40
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3db029f1_b7f106d5",
         "filename": "src/interpreter/bytecodes.h",
         "patchSetId": 2
@@ -444,6 +612,30 @@
       "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6167ec6d_080f4099",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db029f1_b7f106d5",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 21
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -470,6 +662,30 @@
     },
     {
       "key": {
+        "uuid": "f6660d7b_6ba433aa",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "Done and Ack.",
+      "parentUuid": "e3de4dfd_f2b32a32",
+      "range": {
+        "startLine": 641,
+        "startChar": 19,
+        "endLine": 641,
+        "endChar": 41
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28dfd958_5d38f1cc",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 2
@@ -490,6 +706,30 @@
       "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e867083_ae88567d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "As above, removed BytecodeReceiverMode and using ConvertReceiverMode.",
+      "parentUuid": "28dfd958_5d38f1cc",
+      "range": {
+        "startLine": 1985,
+        "startChar": 31,
+        "endLine": 1985,
+        "endChar": 68
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -516,6 +756,30 @@
     },
     {
       "key": {
+        "uuid": "f0e80e78_a47f85db",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b1e95c_fbc3d73f",
+      "range": {
+        "startLine": 2042,
+        "startChar": 4,
+        "endLine": 2042,
+        "endChar": 37
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2319e39_c9e7aee0",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 2
@@ -536,6 +800,30 @@
       "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8113c367_b098f205",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T13:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2319e39_c9e7aee0",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "979ccb480e3a5d02c11f2439f250ecdc431640f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
