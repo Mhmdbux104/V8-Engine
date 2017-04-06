@@ -114,18 +114,22 @@ class BuiltinArguments : public Arguments {
   }                                                                         \
   Handle<Type> name = Handle<Type>::cast(args.receiver())
 
+#define CHECK_OBJECT_COERCIBLE(object, method)                                 \
+  do {                                                                         \
+    if (object->IsNullOrUndefined(isolate)) {                                  \
+      THROW_NEW_ERROR_RETURN_FAILURE(                                          \
+          isolate, NewTypeError(MessageTemplate::kCalledOnNullOrUndefined,     \
+                                isolate->factory()->NewStringFromAsciiChecked( \
+                                    method)));                                 \
+    }                                                                          \
+  } while (false)
 // Throws a TypeError for {method} if the receiver is not coercible to Object,
 // or converts the receiver to a String otherwise and assigns it to a new var
 // with the given {name}.
-#define TO_THIS_STRING(name, method)                                          \
-  if (args.receiver()->IsNullOrUndefined(isolate)) {                          \
-    THROW_NEW_ERROR_RETURN_FAILURE(                                           \
-        isolate,                                                              \
-        NewTypeError(MessageTemplate::kCalledOnNullOrUndefined,               \
-                     isolate->factory()->NewStringFromAsciiChecked(method))); \
-  }                                                                           \
-  Handle<String> name;                                                        \
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                                         \
+#define TO_THIS_STRING(name, method)               \
+  CHECK_OBJECT_COERCIBLE(args.receiver(), method); \
+  Handle<String> name;                             \
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(              \
       isolate, name, Object::ToString(isolate, args.receiver()))
 
 }  // namespace internal
