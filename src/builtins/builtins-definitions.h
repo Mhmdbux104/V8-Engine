@@ -131,15 +131,17 @@ namespace internal {
                                                                                \
   /* Interpreter */                                                            \
   ASM(InterpreterEntryTrampoline)                                              \
-  ASM(InterpreterPushArgsAndCall)                                              \
-  ASM(InterpreterPushArgsAndCallFunction)                                      \
-  ASM(InterpreterPushArgsAndCallWithFinalSpread)                               \
-  ASM(InterpreterPushArgsAndTailCall)                                          \
-  ASM(InterpreterPushArgsAndTailCallFunction)                                  \
-  ASM(InterpreterPushArgsAndConstruct)                                         \
-  ASM(InterpreterPushArgsAndConstructFunction)                                 \
-  ASM(InterpreterPushArgsAndConstructArray)                                    \
-  ASM(InterpreterPushArgsAndConstructWithFinalSpread)                          \
+  ASM(InterpreterPushArgsThenCall)                                             \
+  ASM(InterpreterPushUndefinedAndArgsThenCall)                                 \
+  ASM(InterpreterPushArgsThenCallFunction)                                     \
+  ASM(InterpreterPushUndefinedAndArgsThenCallFunction)                         \
+  ASM(InterpreterPushArgsThenCallWithFinalSpread)                              \
+  ASM(InterpreterPushArgsThenTailCall)                                         \
+  ASM(InterpreterPushArgsThenTailCallFunction)                                 \
+  ASM(InterpreterPushArgsThenConstruct)                                        \
+  ASM(InterpreterPushArgsThenConstructFunction)                                \
+  ASM(InterpreterPushUndefinedAndArgsThenConstructArray)                       \
+  ASM(InterpreterPushArgsThenConstructWithFinalSpread)                         \
   ASM(InterpreterEnterBytecodeAdvance)                                         \
   ASM(InterpreterEnterBytecodeDispatch)                                        \
   ASM(InterpreterOnStackReplacement)                                           \
