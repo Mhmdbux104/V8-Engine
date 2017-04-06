@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b6bb512_22fc7d80",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForIn.golden",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-06T15:08:44Z",
+      "side": 1,
+      "message": "Should we add a check for \"is a load from a register we just stored\"?",
+      "range": {
+        "startLine": 167,
+        "startChar": 16,
+        "endLine": 167,
+        "endChar": 30
+      },
+      "revId": "d7532b8ccfcabedf0d94be39a7f07db46cce13f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
