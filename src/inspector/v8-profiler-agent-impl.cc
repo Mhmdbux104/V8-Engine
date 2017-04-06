@@ -353,6 +353,23 @@ Response V8ProfilerAgentImpl::takePreciseCoverage(
   return coverageToProtocol(m_isolate, coverage, out_result);
 }
 
+namespace {
+Response typeProfileToProtocol(
+    v8::Isolate* isolate, const v8::debug::TypeProfile& typeProfile,
+    std::unique_ptr<protocol::Array<protocol::Profiler::TypeProfile>>*
+        out_result) {
+  //  std::unique_ptr<protocol::Array<protocol::Profiler::TypeProfile>> result =
+  //      protocol::Array<protocol::Profiler::TypeProfile>::create();
+  //
+  //    result->addItem(protocol::Profiler::TypeProfile::create()
+  //                        .setSourcePosition(String16::fromInteger(42))
+  //                        .build());
+  //  }
+  //  *out_result = std::move(result);
+  return Response::OK();
+}
+}  // anonymous namespace
+
 Response V8ProfilerAgentImpl::getBestEffortCoverage(
     std::unique_ptr<protocol::Array<protocol::Profiler::ScriptCoverage>>*
         out_result) {
@@ -360,6 +377,15 @@ Response V8ProfilerAgentImpl::getBestEffortCoverage(
   v8::debug::Coverage coverage =
       v8::debug::Coverage::CollectBestEffort(m_isolate);
   return coverageToProtocol(m_isolate, coverage, out_result);
+}
+
+Response V8ProfilerAgentImpl::takeTypeProfile(
+    std::unique_ptr<protocol::Array<protocol::Profiler::TypeProfile>>*
+        out_result) {
+  v8::HandleScope handle_scope(m_isolate);
+  v8::debug::TypeProfile typeProfile =
+      v8::debug::TypeProfile::Collect(m_isolate);
+  return typeProfileToProtocol(m_isolate, typeProfile, out_result);
 }
 
 String16 V8ProfilerAgentImpl::nextProfileId() {

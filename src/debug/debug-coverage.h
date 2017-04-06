@@ -55,6 +55,13 @@ class Coverage : public std::vector<CoverageScript> {
   Coverage() {}
 };
 
+class TypeProfile {
+ public:
+  static TypeProfile* Collect(Isolate* isolate);
+
+  TypeProfile() {}
+};
+
 }  // namespace internal
 }  // namespace v8
 

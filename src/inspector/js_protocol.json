@@ -875,6 +875,16 @@
                     { "name": "functions", "type": "array", "items": { "$ref": "FunctionCoverage" }, "description": "Functions contained in the script that has coverage data." }
                 ],
                 "experimental": true
+            },
+            {
+                "id": "TypeProfile",
+                "type": "object",
+                "description": "Type profile data for a JavaScript function.",
+                "properties": [
+                    { "name": "functionName", "type": "string", "description": "JavaScript function name." },
+                    { "name": "sourcePositions", "type": "integer", "description": "Source positions in the function that have type profile data" }
+                ],
+                "experimental": true
             }
         ],
         "commands": [
@@ -927,6 +937,14 @@
                     { "name": "result", "type": "array", "items": { "$ref": "ScriptCoverage" }, "description": "Coverage data for the current isolate." }
                 ],
                 "description": "Collect coverage data for the current isolate. The coverage data may be incomplete due to garbage collection.",
+                "experimental": true
+            },
+            {
+                "name": "takeTypeProfile",
+                "returns": [
+                    { "name": "result", "type":  "array", "items": { "$ref": "TypeProfile" }, "description": "Type profile for the function since startTypeProfile() was turned on." }
+                ],
+                "description": "Collect type profile for a function.",
                 "experimental": true
             }
         ],

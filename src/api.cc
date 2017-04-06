@@ -9641,6 +9641,7 @@ debug::Coverage::FunctionData debug::Coverage::ScriptData::GetFunctionData(
 }
 
 debug::Coverage::~Coverage() { delete coverage_; }
+debug::TypeProfile::~TypeProfile() { delete type_profile_; }
 
 size_t debug::Coverage::ScriptCount() const { return coverage_->size(); }
 
@@ -9660,6 +9661,11 @@ debug::Coverage debug::Coverage::CollectBestEffort(Isolate* isolate) {
 
 void debug::Coverage::SelectMode(Isolate* isolate, debug::Coverage::Mode mode) {
   i::Coverage::SelectMode(reinterpret_cast<i::Isolate*>(isolate), mode);
+}
+
+debug::TypeProfile debug::TypeProfile::Collect(Isolate* isolate) {
+  return TypeProfile(
+      i::TypeProfile::Collect(reinterpret_cast<i::Isolate*>(isolate)));
 }
 
 const char* CpuProfileNode::GetFunctionNameStr() const {

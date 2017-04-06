@@ -21,6 +21,7 @@ struct CoverageFunction;
 struct CoverageScript;
 class Coverage;
 class Script;
+class TypeProfile;
 }
 
 namespace debug {
@@ -284,6 +285,23 @@ class V8_EXPORT_PRIVATE Coverage {
  private:
   explicit Coverage(i::Coverage* coverage) : coverage_(coverage) {}
   i::Coverage* coverage_;
+};
+
+/*
+ * Provide API layer between inspector and code coverage.
+ */
+class V8_EXPORT_PRIVATE TypeProfile {
+ public:
+  static TypeProfile Collect(Isolate* isolate);
+
+  bool IsEmpty() const { return type_profile_ == nullptr; }
+
+  ~TypeProfile();
+
+ private:
+  explicit TypeProfile(i::TypeProfile* type_profile)
+      : type_profile_(type_profile) {}
+  i::TypeProfile* type_profile_;
 };
 }  // namespace debug
 }  // namespace v8

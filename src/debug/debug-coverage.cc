@@ -215,5 +215,33 @@ void Coverage::SelectMode(Isolate* isolate, debug::Coverage::Mode mode) {
   isolate->set_code_coverage_mode(mode);
 }
 
+TypeProfile* TypeProfile::Collect(Isolate* isolate) {
+  Script::Iterator scripts(isolate);
+  TypeProfile* result = new TypeProfile();
+
+  //  while (Script* script = scripts.Next()) {
+  //    if (!script->IsUserJavaScript()) continue;
+  //
+  //    // Create and add new script data.
+  //    Handle<Script> script_handle(script, isolate);
+  //    result->emplace_back(script_handle);
+  //    std::vector<CoverageFunction>* functions = &result->back().functions;
+  //
+  //    {
+  //      SharedFunctionInfo::ScriptIterator infos(script_handle);
+  //      while (SharedFunctionInfo* info = infos.Next()) {
+  //        if (info->feedback_metadata()->HasTypeProfileSlot()) {
+  //          FeedbackSlot slot =
+  //          info->feedback_metadata()->HasTypeProfileSlot();
+  //          CollectTypeProfileNexus nexus(vector, slot);
+  //          return nexus.GetTypeProfile();
+  //        }
+  //      }
+  //      return *isolate->factory()->NewJSObject(isolate->object_function());
+  //    }
+  //  }
+  return result;
+}
+
 }  // namespace internal
 }  // namespace v8
