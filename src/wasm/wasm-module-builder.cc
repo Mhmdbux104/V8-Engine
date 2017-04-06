@@ -34,7 +34,7 @@ namespace wasm {
 
 // Emit a section code and the size as a padded varint that can be patched
 // later.
-size_t EmitSection(WasmSectionCode code, ZoneBuffer& buffer) {
+size_t EmitSection(SectionCode code, ZoneBuffer& buffer) {
   // Emit the section code.
   buffer.write_u8(code);
 
@@ -206,8 +206,7 @@ void WasmFunctionBuilder::WriteExports(ZoneBuffer& buffer) const {
     buffer.write_size(name.size());
     buffer.write(reinterpret_cast<const byte*>(name.data()), name.size());
     buffer.write_u8(kExternalFunction);
-    buffer.write_u32v(func_index_ + static_cast<uint32_t>(
-                                        builder_->function_imports_.size()));
+    buffer.write_size(func_index_ + builder_->function_imports_.size());
   }
 }
 
@@ -391,14 +390,14 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer& buffer) const {
   }
 
   // == Emit function signatures ===============================================
-  bool has_names = false;
+  uint32_t num_function_names = 0;
   if (functions_.size() > 0) {
     size_t start = EmitSection(kFunctionSectionCode, buffer);
     buffer.write_size(functions_.size());
     for (auto function : functions_) {
       function->WriteSignature(buffer);
       exports += static_cast<uint32_t>(function->exported_names_.size());
-      if (function->name_.size() > 0) has_names = true;
+      if (!function->name_.empty()) ++num_function_names;
     }
     FixupSection(buffer, start);
   }
@@ -557,7 +556,7 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer& buffer) const {
   }
 
   // == Emit names =============================================================
-  if (has_names) {
+  if (num_function_names > 0) {
     // Emit the section code.
     buffer.write_u8(kUnknownSectionCode);
     // Emit a placeholder for the length.
@@ -565,19 +564,22 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer& buffer) const {
     // Emit the section string.
     buffer.write_size(4);
     buffer.write(reinterpret_cast<const byte*>("name"), 4);
-    // Emit the names.
-    size_t count = functions_.size() + function_imports_.size();
-    buffer.write_size(count);
-    for (size_t i = 0; i < function_imports_.size(); i++) {
-      buffer.write_u8(0);  // empty name for import
-      buffer.write_u8(0);  // no local variables
-    }
+    // Emit a subsection for the function names.
+    buffer.write_u8(NameSectionType::kFunction);
+    // Emit a placeholder for the subsection length.
+    size_t functions_start = buffer.reserve_u32v();
+    // Emit the function names.
+    buffer.write_size(num_function_names);
     for (auto function : functions_) {
+      if (function->name_.empty()) continue;
+      buffer.write_size(function->func_index() + function_imports_.size());
       buffer.write_size(function->name_.size());
       buffer.write(reinterpret_cast<const byte*>(function->name_.data()),
                    function->name_.size());
-      buffer.write_u8(0);
+      --num_function_names;
     }
+    DCHECK_EQ(0, num_function_names);
+    FixupSection(buffer, functions_start);
     FixupSection(buffer, start);
   }
 }
