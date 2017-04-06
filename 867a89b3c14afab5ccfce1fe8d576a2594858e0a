@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e43a2e4c_8c7963bc",
+        "filename": "src/builtins/builtins-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-06T22:51:07Z",
+      "side": 1,
+      "message": "If we\u0027re going to use this outside of src/builtins/, I don\u0027t think builtins-utils.h is the right file for it. And also if you want to use it outside of builtins, it should take an \"isolate\" argument (so it can be used somewhere where such a variable does not exist).",
+      "revId": "867a89b3c14afab5ccfce1fe8d576a2594858e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c41b0db_4027cbe1",
+        "filename": "src/builtins/builtins-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-06T22:51:07Z",
+      "side": 1,
+      "message": "Please leave a blank line after this line.",
+      "revId": "867a89b3c14afab5ccfce1fe8d576a2594858e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

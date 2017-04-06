@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75f96cc6_3c7611ab",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-06T22:51:07Z",
+      "side": 0,
+      "message": "This check can just be removed, it\u0027s not in the spec (the ToObject call below will already throw). I think that takes care of the TODO as well.",
+      "revId": "61df2d90a952066cec6eb20fc0602b5fae749874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c339508_980005da",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-06T22:51:07Z",
+      "side": 0,
+      "message": "Again, this can just be removed, ToObject below will throw.",
+      "revId": "61df2d90a952066cec6eb20fc0602b5fae749874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
