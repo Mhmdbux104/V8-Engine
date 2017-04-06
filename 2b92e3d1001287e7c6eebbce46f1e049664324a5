@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8b3d12b8_d77615f6",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-06T14:49:02Z",
+      "side": 1,
+      "message": "IsCommutativeOperationWithSmiLiteral SGTM, done.",
+      "parentUuid": "19cfc0d0_84a3793a",
+      "range": {
+        "startLine": 887,
+        "startChar": 12,
+        "endLine": 887,
+        "endChar": 34
+      },
+      "revId": "2b92e3d1001287e7c6eebbce46f1e049664324a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9165f1ff_a45864a6",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 4
