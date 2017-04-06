@@ -45,6 +45,29 @@
       "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7db5ac04_878194b5",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6822,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-06T10:51:29Z",
+      "side": 1,
+      "message": "suggestion: It would really be nice to have accessors (i.e. getters) which guard this assumption. How do you feel about introducing a {SFI::GetLength} method that includes the DCHECK? Thereby it would be easy to see statically which accesses are safe. Eventually we could even go as far as making the raw {length} accessor private. We are following a similar approach with {set_code} vs. {ReplaceCode}. WDYT?",
+      "range": {
+        "startLine": 6822,
+        "startChar": 13,
+        "endLine": 6822,
+        "endChar": 19
+      },
+      "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
