@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "cbe521d8_1e2c6390",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13743,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-06T10:57:47Z",
+      "side": 1,
+      "message": "nit: Magic minus one is being magic. Can we introduce SFI::kInvalidLength or similar? Then SetSharedFunctionFlagsFromLiteral could check exactly against that and DCHECK that no other negative value sneaks in.",
+      "range": {
+        "startLine": 13743,
+        "startChar": 28,
+        "endLine": 13743,
+        "endChar": 30
+      },
+      "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7db5ac04_878194b5",
         "filename": "src/objects.h",
         "patchSetId": 2
