@@ -1342,37 +1342,65 @@ void BytecodeGraphBuilder::VisitCreateObjectLiteral() {
 }
 
 Node* const* BytecodeGraphBuilder::GetCallArgumentsFromRegister(
-    Node* callee, interpreter::Register receiver, size_t arity) {
-  Node** all = local_zone()->NewArray<Node*>(static_cast<int>(arity));
-  all[0] = callee;
-  all[1] = environment()->LookupRegister(receiver);
-  int receiver_index = receiver.index();
-  for (int i = 2; i < static_cast<int>(arity); ++i) {
-    all[i] = environment()->LookupRegister(
-        interpreter::Register(receiver_index + i - 1));
+    Node* callee, interpreter::Register first_arg, int arg_count,
+    ConvertReceiverMode receiver_mode, int* call_arg_count) {
+  // The arity of the Call node -- includes the callee, receiver and function
+  // arguments.
+  int arity = 1 + arg_count;
+  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
+    // The receiver is implicit in the bytecode, so it is not included in the
+    // register count.
+    arity += 1;
   }
+  // Arity must be at least two, for the callee and receiver.
+  DCHECK_GE(arity, 2);
+
+  Node** all = local_zone()->NewArray<Node*>(arity);
+  int call_argument_index = 0;
+
+  all[call_argument_index++] = callee;
+  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
+    // A known-undefined receiver is implicit in the bytecode, so we have to
+    // manually add it.
+    all[call_argument_index++] = jsgraph()->UndefinedConstant();
+  }
+
+  // The remaining arguments (possibly including the receiver) are in
+  // consecutive registers.
+  int register_index = first_arg.index();
+  while (call_argument_index < arity) {
+    all[call_argument_index++] =
+        environment()->LookupRegister(interpreter::Register(register_index++));
+  }
+  // Make sure that we have copied exactly all the registers.
+  DCHECK_EQ(register_index - first_arg.index(), arg_count);
+
+  *call_arg_count = arity;
   return all;
 }
 
 Node* BytecodeGraphBuilder::ProcessCallArguments(const Operator* call_op,
                                                  Node* const* args,
-                                                 size_t arg_count) {
-  return MakeNode(call_op, static_cast<int>(arg_count), args, false);
+                                                 int arg_count) {
+  return MakeNode(call_op, arg_count, args, false);
 }
 
-Node* BytecodeGraphBuilder::ProcessCallArguments(const Operator* call_op,
-                                                 Node* callee,
-                                                 interpreter::Register receiver,
-                                                 size_t arg_count) {
-  return ProcessCallArguments(
-      call_op, GetCallArgumentsFromRegister(callee, receiver, arg_count),
-      arg_count);
+Node* BytecodeGraphBuilder::ProcessCallArguments(
+    const Operator* call_op, Node* callee, interpreter::Register first_arg,
+    int arg_count) {
+  int call_arg_count;
+  Node* const* call_args = GetCallArgumentsFromRegister(
+      callee, first_arg, arg_count, ConvertReceiverMode::kAny, &call_arg_count);
+  return ProcessCallArguments(call_op, call_args, call_arg_count);
 }
 
 void BytecodeGraphBuilder::BuildCall(TailCallMode tail_call_mode,
-                                     ConvertReceiverMode receiver_hint,
+                                     ConvertReceiverMode receiver_mode,
                                      Node* const* args, size_t arg_count,
                                      int slot_id) {
+  DCHECK_EQ(interpreter::Bytecodes::GetReceiverMode(
+                bytecode_iterator().current_bytecode()),
+            receiver_mode);
   PrepareEagerCheckpoint();
 
   // Slot index of 0 is used indicate no feedback slot is available. Assert
@@ -1382,61 +1410,30 @@ void BytecodeGraphBuilder::BuildCall(TailCallMode tail_call_mode,
 
   float const frequency = ComputeCallFrequency(slot_id);
   const Operator* call = javascript()->Call(arg_count, frequency, feedback,
-                                            receiver_hint, tail_call_mode);
+                                            receiver_mode, tail_call_mode);
   Node* value = ProcessCallArguments(call, args, arg_count);
   environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::BuildCallVarArgs(TailCallMode tail_call_mode,
-                                            ConvertReceiverMode receiver_hint) {
+                                            ConvertReceiverMode receiver_mode) {
+  DCHECK_EQ(interpreter::Bytecodes::GetReceiverMode(
+                bytecode_iterator().current_bytecode()),
+            receiver_mode);
   Node* callee =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
-  interpreter::Register receiver = bytecode_iterator().GetRegisterOperand(1);
+  interpreter::Register first_arg = bytecode_iterator().GetRegisterOperand(1);
   size_t arg_count = bytecode_iterator().GetRegisterCountOperand(2);
   int const slot_id = bytecode_iterator().GetIndexOperand(3);
-  BuildCall(tail_call_mode, receiver_hint,
-            GetCallArgumentsFromRegister(callee, receiver, arg_count + 1),
-            arg_count + 1, slot_id);
+
+  int call_arg_count;
+  Node* const* call_args = GetCallArgumentsFromRegister(
+      callee, first_arg, arg_count, receiver_mode, &call_arg_count);
+  BuildCall(tail_call_mode, receiver_mode, call_args, call_arg_count, slot_id);
 }
 
-void BytecodeGraphBuilder::VisitCall() {
+void BytecodeGraphBuilder::VisitCallAnyReceiver() {
   BuildCallVarArgs(TailCallMode::kDisallow, ConvertReceiverMode::kAny);
-}
-
-void BytecodeGraphBuilder::VisitCall0() {
-  Node* callee =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
-  Node* receiver =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
-  int const slot_id = bytecode_iterator().GetIndexOperand(2);
-  BuildCall(TailCallMode::kDisallow, ConvertReceiverMode::kAny,
-            {callee, receiver}, slot_id);
-}
-
-void BytecodeGraphBuilder::VisitCall1() {
-  Node* callee =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
-  Node* receiver =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
-  Node* arg0 =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(2));
-  int const slot_id = bytecode_iterator().GetIndexOperand(3);
-  BuildCall(TailCallMode::kDisallow, ConvertReceiverMode::kAny,
-            {callee, receiver, arg0}, slot_id);
-}
-
-void BytecodeGraphBuilder::VisitCall2() {
-  Node* callee =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
-  Node* receiver =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
-  Node* arg0 =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(2));
-  Node* arg1 =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(3));
-  int const slot_id = bytecode_iterator().GetIndexOperand(4);
-  BuildCall(TailCallMode::kDisallow, ConvertReceiverMode::kAny,
-            {callee, receiver, arg0, arg1}, slot_id);
 }
 
 void BytecodeGraphBuilder::VisitCallProperty() {
@@ -1480,16 +1477,54 @@ void BytecodeGraphBuilder::VisitCallProperty2() {
             {callee, receiver, arg0, arg1}, slot_id);
 }
 
+void BytecodeGraphBuilder::VisitCallUndefinedReceiver() {
+  BuildCallVarArgs(TailCallMode::kDisallow,
+                   ConvertReceiverMode::kNullOrUndefined);
+}
+
+void BytecodeGraphBuilder::VisitCallUndefinedReceiver0() {
+  Node* callee =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  Node* receiver = jsgraph()->UndefinedConstant();
+  int const slot_id = bytecode_iterator().GetIndexOperand(1);
+  BuildCall(TailCallMode::kDisallow, ConvertReceiverMode::kNullOrUndefined,
+            {callee, receiver}, slot_id);
+}
+
+void BytecodeGraphBuilder::VisitCallUndefinedReceiver1() {
+  Node* callee =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  Node* receiver = jsgraph()->UndefinedConstant();
+  Node* arg0 =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
+  int const slot_id = bytecode_iterator().GetIndexOperand(2);
+  BuildCall(TailCallMode::kDisallow, ConvertReceiverMode::kNullOrUndefined,
+            {callee, receiver, arg0}, slot_id);
+}
+
+void BytecodeGraphBuilder::VisitCallUndefinedReceiver2() {
+  Node* callee =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  Node* receiver = jsgraph()->UndefinedConstant();
+  Node* arg0 =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
+  Node* arg1 =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(2));
+  int const slot_id = bytecode_iterator().GetIndexOperand(3);
+  BuildCall(TailCallMode::kDisallow, ConvertReceiverMode::kNullOrUndefined,
+            {callee, receiver, arg0, arg1}, slot_id);
+}
+
 void BytecodeGraphBuilder::VisitCallWithSpread() {
   PrepareEagerCheckpoint();
   Node* callee =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
-  interpreter::Register receiver = bytecode_iterator().GetRegisterOperand(1);
+  interpreter::Register first_arg = bytecode_iterator().GetRegisterOperand(1);
   size_t arg_count = bytecode_iterator().GetRegisterCountOperand(2);
   const Operator* call =
       javascript()->CallWithSpread(static_cast<int>(arg_count + 1));
 
-  Node* value = ProcessCallArguments(call, callee, receiver, arg_count + 1);
+  Node* value = ProcessCallArguments(call, callee, first_arg, arg_count);
   environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 
@@ -1505,25 +1540,25 @@ void BytecodeGraphBuilder::VisitCallJSRuntime() {
   PrepareEagerCheckpoint();
   Node* callee =
       BuildLoadNativeContextField(bytecode_iterator().GetIndexOperand(0));
-  interpreter::Register receiver = bytecode_iterator().GetRegisterOperand(1);
+  interpreter::Register first_arg = bytecode_iterator().GetRegisterOperand(1);
   size_t arg_count = bytecode_iterator().GetRegisterCountOperand(2);
 
   // Create node to perform the JS runtime call.
   const Operator* call = javascript()->Call(arg_count + 1);
-  Node* value = ProcessCallArguments(call, callee, receiver, arg_count + 1);
+  Node* value = ProcessCallArguments(call, callee, first_arg, arg_count);
   environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 
 Node* BytecodeGraphBuilder::ProcessCallRuntimeArguments(
     const Operator* call_runtime_op, interpreter::Register first_arg,
-    size_t arity) {
-  Node** all = local_zone()->NewArray<Node*>(arity);
+    int arg_count) {
+  Node** all = local_zone()->NewArray<Node*>(arg_count);
   int first_arg_index = first_arg.index();
-  for (int i = 0; i < static_cast<int>(arity); ++i) {
+  for (int i = 0; i < arg_count; ++i) {
     all[i] = environment()->LookupRegister(
         interpreter::Register(first_arg_index + i));
   }
-  Node* value = MakeNode(call_runtime_op, static_cast<int>(arity), all, false);
+  Node* value = MakeNode(call_runtime_op, arg_count, all, false);
   return value;
 }
 
@@ -1556,16 +1591,18 @@ void BytecodeGraphBuilder::VisitCallRuntimeForPair() {
 
 Node* BytecodeGraphBuilder::ProcessConstructWithSpreadArguments(
     const Operator* op, Node* callee, Node* new_target,
-    interpreter::Register first_arg, size_t arity) {
-  Node** all = local_zone()->NewArray<Node*>(arity);
+    interpreter::Register first_arg, int arg_count) {
+  // arity is args + callee and new target.
+  int arity = arg_count + 2;
+  Node** all = local_zone()->NewArray<Node*>(arg_count);
   all[0] = callee;
   int first_arg_index = first_arg.index();
-  for (int i = 1; i < static_cast<int>(arity) - 1; ++i) {
-    all[i] = environment()->LookupRegister(
-        interpreter::Register(first_arg_index + i - 1));
+  for (int i = 0; i < arg_count; ++i) {
+    all[1 + i] = environment()->LookupRegister(
+        interpreter::Register(first_arg_index + i));
   }
   all[arity - 1] = new_target;
-  Node* value = MakeNode(op, static_cast<int>(arity), all, false);
+  Node* value = MakeNode(op, arity, all, false);
   return value;
 }
 
@@ -1578,10 +1615,9 @@ void BytecodeGraphBuilder::VisitConstructWithSpread() {
   Node* new_target = environment()->LookupAccumulator();
   Node* callee = environment()->LookupRegister(callee_reg);
 
-  const Operator* op =
-      javascript()->ConstructWithSpread(static_cast<int>(arg_count) + 2);
+  const Operator* op = javascript()->ConstructWithSpread(arg_count + 2);
   Node* value = ProcessConstructWithSpreadArguments(op, callee, new_target,
-                                                    first_arg, arg_count + 2);
+                                                    first_arg, arg_count);
   environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 
@@ -1600,16 +1636,18 @@ void BytecodeGraphBuilder::VisitInvokeIntrinsic() {
 
 Node* BytecodeGraphBuilder::ProcessConstructArguments(
     const Operator* call_new_op, Node* callee, Node* new_target,
-    interpreter::Register first_arg, size_t arity) {
+    interpreter::Register first_arg, int arg_count) {
+  // arity is args + callee and new target.
+  int arity = arg_count + 2;
   Node** all = local_zone()->NewArray<Node*>(arity);
   all[0] = callee;
   int first_arg_index = first_arg.index();
-  for (int i = 1; i < static_cast<int>(arity) - 1; ++i) {
-    all[i] = environment()->LookupRegister(
-        interpreter::Register(first_arg_index + i - 1));
+  for (int i = 0; i < static_cast<int>(arg_count); ++i) {
+    all[1 + i] = environment()->LookupRegister(
+        interpreter::Register(first_arg_index + i));
   }
   all[arity - 1] = new_target;
-  Node* value = MakeNode(call_new_op, static_cast<int>(arity), all, false);
+  Node* value = MakeNode(call_new_op, arity, all, false);
   return value;
 }
 
@@ -1628,10 +1666,10 @@ void BytecodeGraphBuilder::VisitConstruct() {
   Node* callee = environment()->LookupRegister(callee_reg);
 
   float const frequency = ComputeCallFrequency(slot_id);
-  const Operator* call = javascript()->Construct(
-      static_cast<int>(arg_count) + 2, frequency, feedback);
-  Node* value = ProcessConstructArguments(call, callee, new_target, first_arg,
-                                          arg_count + 2);
+  const Operator* call =
+      javascript()->Construct(arg_count + 2, frequency, feedback);
+  Node* value =
+      ProcessConstructArguments(call, callee, new_target, first_arg, arg_count);
   environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 

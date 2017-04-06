@@ -1296,7 +1296,11 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
         .StoreAccumulatorInRegister(reg)
         .MoveRegister(builder.Receiver(), args[0]);
 
-    builder.Call(reg, args, call_slot_index, Call::GLOBAL_CALL, tail_call_mode);
+    if (tail_call_mode == TailCallMode::kAllow) {
+      builder.TailCall(reg, args, call_slot_index);
+    } else {
+      builder.CallProperty(reg, args, call_slot_index);
+    }
 
     builder.Return();
     ast_factory.Internalize(isolate);
@@ -1319,7 +1323,11 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
     builder.LoadNamedProperty(builder.Receiver(), name, slot_index)
         .StoreAccumulatorInRegister(reg)
         .MoveRegister(builder.Receiver(), args[0]);
-    builder.Call(reg, args, call_slot_index, Call::GLOBAL_CALL, tail_call_mode);
+    if (tail_call_mode == TailCallMode::kAllow) {
+      builder.TailCall(reg, args, call_slot_index);
+    } else {
+      builder.CallProperty(reg, args, call_slot_index);
+    }
     builder.Return();
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -1351,7 +1359,11 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
         .LoadLiteral(Smi::FromInt(11))
         .StoreAccumulatorInRegister(args[2]);
 
-    builder.Call(reg, args, call_slot_index, Call::GLOBAL_CALL, tail_call_mode);
+    if (tail_call_mode == TailCallMode::kAllow) {
+      builder.TailCall(reg, args, call_slot_index);
+    } else {
+      builder.CallProperty(reg, args, call_slot_index);
+    }
 
     builder.Return();
 
@@ -1400,7 +1412,11 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
         .LoadLiteral(ast_factory.NewString(ast_factory.GetOneByteString("j")))
         .StoreAccumulatorInRegister(args[10]);
 
-    builder.Call(reg, args, call_slot_index, Call::GLOBAL_CALL, tail_call_mode);
+    if (tail_call_mode == TailCallMode::kAllow) {
+      builder.TailCall(reg, args, call_slot_index);
+    } else {
+      builder.CallProperty(reg, args, call_slot_index);
+    }
 
     builder.Return();
 

@@ -16,91 +16,91 @@ namespace internal {
 
 class PlatformInterfaceDescriptor;
 
-#define INTERFACE_DESCRIPTOR_LIST(V)       \
-  V(Void)                                  \
-  V(ContextOnly)                           \
-  V(Load)                                  \
-  V(LoadWithVector)                        \
-  V(LoadField)                             \
-  V(LoadICProtoArray)                      \
-  V(LoadGlobal)                            \
-  V(LoadGlobalWithVector)                  \
-  V(Store)                                 \
-  V(StoreWithVector)                       \
-  V(StoreNamedTransition)                  \
-  V(StoreTransition)                       \
-  V(VarArgFunction)                        \
-  V(FastNewClosure)                        \
-  V(FastNewFunctionContext)                \
-  V(FastNewObject)                         \
-  V(FastNewArguments)                      \
-  V(TypeConversion)                        \
-  V(Typeof)                                \
-  V(FastCloneRegExp)                       \
-  V(FastCloneShallowArray)                 \
-  V(FastCloneShallowObject)                \
-  V(CreateAllocationSite)                  \
-  V(CreateWeakCell)                        \
-  V(CallFunction)                          \
-  V(CallIC)                                \
-  V(CallICTrampoline)                      \
-  V(CallForwardVarargs)                    \
-  V(CallConstruct)                         \
-  V(CallTrampoline)                        \
-  V(ConstructStub)                         \
-  V(ConstructTrampoline)                   \
-  V(RegExpExec)                            \
-  V(RegExpPrototypeExecSlow)               \
-  V(RegExpReplace)                         \
-  V(RegExpSplit)                           \
-  V(CopyFastSmiOrObjectElements)           \
-  V(TransitionElementsKind)                \
-  V(AllocateHeapNumber)                    \
-  V(Builtin)                               \
-  V(ArrayConstructor)                      \
-  V(IteratingArrayBuiltin)                 \
-  V(IteratingArrayBuiltinLoopContinuation) \
-  V(ArrayNoArgumentConstructor)            \
-  V(ArraySingleArgumentConstructor)        \
-  V(ArrayNArgumentsConstructor)            \
-  V(Compare)                               \
-  V(BinaryOp)                              \
-  V(BinaryOpWithAllocationSite)            \
-  V(BinaryOpWithVector)                    \
-  V(CountOp)                               \
-  V(StringAdd)                             \
-  V(StringCharAt)                          \
-  V(StringCharCodeAt)                      \
-  V(StringCompare)                         \
-  V(StringIndexOf)                         \
-  V(SubString)                             \
-  V(Keyed)                                 \
-  V(Named)                                 \
-  V(CreateIterResultObject)                \
-  V(HasProperty)                           \
-  V(ForInFilter)                           \
-  V(ForInNext)                             \
-  V(ForInPrepare)                          \
-  V(GetProperty)                           \
-  V(CallHandler)                           \
-  V(ArgumentAdaptor)                       \
-  V(ApiCallback)                           \
-  V(ApiGetter)                             \
-  V(MathPowTagged)                         \
-  V(MathPowInteger)                        \
-  V(GrowArrayElements)                     \
-  V(NewArgumentsElements)                  \
-  V(InterpreterDispatch)                   \
-  V(InterpreterPushArgsAndCall)            \
-  V(InterpreterPushArgsAndConstruct)       \
-  V(InterpreterPushArgsAndConstructArray)  \
-  V(InterpreterCEntry)                     \
-  V(ResumeGenerator)                       \
-  V(FrameDropperTrampoline)                \
-  V(PromiseHandleReject)                   \
-  V(AsyncGeneratorResolve)                 \
-  V(AsyncGeneratorReject)                  \
-  V(AsyncGeneratorResumeNext)              \
+#define INTERFACE_DESCRIPTOR_LIST(V)                   \
+  V(Void)                                              \
+  V(ContextOnly)                                       \
+  V(Load)                                              \
+  V(LoadWithVector)                                    \
+  V(LoadField)                                         \
+  V(LoadICProtoArray)                                  \
+  V(LoadGlobal)                                        \
+  V(LoadGlobalWithVector)                              \
+  V(Store)                                             \
+  V(StoreWithVector)                                   \
+  V(StoreNamedTransition)                              \
+  V(StoreTransition)                                   \
+  V(VarArgFunction)                                    \
+  V(FastNewClosure)                                    \
+  V(FastNewFunctionContext)                            \
+  V(FastNewObject)                                     \
+  V(FastNewArguments)                                  \
+  V(TypeConversion)                                    \
+  V(Typeof)                                            \
+  V(FastCloneRegExp)                                   \
+  V(FastCloneShallowArray)                             \
+  V(FastCloneShallowObject)                            \
+  V(CreateAllocationSite)                              \
+  V(CreateWeakCell)                                    \
+  V(CallFunction)                                      \
+  V(CallIC)                                            \
+  V(CallICTrampoline)                                  \
+  V(CallForwardVarargs)                                \
+  V(CallConstruct)                                     \
+  V(CallTrampoline)                                    \
+  V(ConstructStub)                                     \
+  V(ConstructTrampoline)                               \
+  V(RegExpExec)                                        \
+  V(RegExpPrototypeExecSlow)                           \
+  V(RegExpReplace)                                     \
+  V(RegExpSplit)                                       \
+  V(CopyFastSmiOrObjectElements)                       \
+  V(TransitionElementsKind)                            \
+  V(AllocateHeapNumber)                                \
+  V(Builtin)                                           \
+  V(ArrayConstructor)                                  \
+  V(IteratingArrayBuiltin)                             \
+  V(IteratingArrayBuiltinLoopContinuation)             \
+  V(ArrayNoArgumentConstructor)                        \
+  V(ArraySingleArgumentConstructor)                    \
+  V(ArrayNArgumentsConstructor)                        \
+  V(Compare)                                           \
+  V(BinaryOp)                                          \
+  V(BinaryOpWithAllocationSite)                        \
+  V(BinaryOpWithVector)                                \
+  V(CountOp)                                           \
+  V(StringAdd)                                         \
+  V(StringCharAt)                                      \
+  V(StringCharCodeAt)                                  \
+  V(StringCompare)                                     \
+  V(StringIndexOf)                                     \
+  V(SubString)                                         \
+  V(Keyed)                                             \
+  V(Named)                                             \
+  V(CreateIterResultObject)                            \
+  V(HasProperty)                                       \
+  V(ForInFilter)                                       \
+  V(ForInNext)                                         \
+  V(ForInPrepare)                                      \
+  V(GetProperty)                                       \
+  V(CallHandler)                                       \
+  V(ArgumentAdaptor)                                   \
+  V(ApiCallback)                                       \
+  V(ApiGetter)                                         \
+  V(MathPowTagged)                                     \
+  V(MathPowInteger)                                    \
+  V(GrowArrayElements)                                 \
+  V(NewArgumentsElements)                              \
+  V(InterpreterDispatch)                               \
+  V(InterpreterPushArgsThenCall)                       \
+  V(InterpreterPushArgsThenConstruct)                  \
+  V(InterpreterPushUndefinedAndArgsThenConstructArray) \
+  V(InterpreterCEntry)                                 \
+  V(ResumeGenerator)                                   \
+  V(FrameDropperTrampoline)                            \
+  V(PromiseHandleReject)                               \
+  V(AsyncGeneratorResolve)                             \
+  V(AsyncGeneratorReject)                              \
+  V(AsyncGeneratorResumeNext)                          \
   V(WasmRuntimeCall)
 
 class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
@@ -936,30 +936,30 @@ class V8_EXPORT_PRIVATE InterpreterDispatchDescriptor
                                                CallInterfaceDescriptor)
 };
 
-class InterpreterPushArgsAndCallDescriptor : public CallInterfaceDescriptor {
+class InterpreterPushArgsThenCallDescriptor : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS(kNumberOfArguments, kFirstArgument, kFunction)
   DECLARE_DESCRIPTOR_WITH_CUSTOM_FUNCTION_TYPE(
-      InterpreterPushArgsAndCallDescriptor, CallInterfaceDescriptor)
+      InterpreterPushArgsThenCallDescriptor, CallInterfaceDescriptor)
 };
 
-
-class InterpreterPushArgsAndConstructDescriptor
+class InterpreterPushArgsThenConstructDescriptor
     : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS(kNumberOfArguments, kNewTarget, kConstructor,
                     kFeedbackElement, kFirstArgument)
   DECLARE_DESCRIPTOR_WITH_CUSTOM_FUNCTION_TYPE(
-      InterpreterPushArgsAndConstructDescriptor, CallInterfaceDescriptor)
+      InterpreterPushArgsThenConstructDescriptor, CallInterfaceDescriptor)
 };
 
-class InterpreterPushArgsAndConstructArrayDescriptor
+class InterpreterPushUndefinedAndArgsThenConstructArrayDescriptor
     : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS(kNumberOfArguments, kFunction, kFeedbackElement,
                     kFirstArgument)
   DECLARE_DESCRIPTOR_WITH_CUSTOM_FUNCTION_TYPE(
-      InterpreterPushArgsAndConstructArrayDescriptor, CallInterfaceDescriptor)
+      InterpreterPushUndefinedAndArgsThenConstructArrayDescriptor,
+      CallInterfaceDescriptor)
 };
 
 class InterpreterCEntryDescriptor : public CallInterfaceDescriptor {
