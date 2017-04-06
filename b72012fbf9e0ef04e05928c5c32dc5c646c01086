@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d7bd854_4dea2347",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-06T12:58:20Z",
+      "side": 1,
+      "message": "If max \u003e\u003d 0, then decrement max; if max \u003d\u003d 0, then break; \nif (max \u003e\u003d 0 \u0026\u0026 max-- \u003d\u003d 0) break;",
+      "revId": "b72012fbf9e0ef04e05928c5c32dc5c646c01086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
