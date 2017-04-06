@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d875a21_a5f18e30",
+        "filename": "src/frames.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-06T08:27:29Z",
+      "side": 1,
+      "message": "nit: Lets add a similar comment like the one above other {LookupExceptionHandlerInTable} methods here. It might be worth mentioning that this is only supported for TurboFan stubs.",
+      "range": {
+        "startLine": 1133,
+        "startChar": 6,
+        "endLine": 1133,
+        "endChar": 35
+      },
+      "revId": "6b589d67c6d4d2c8cbab9b20e8d3275c9b67fe1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
