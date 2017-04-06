@@ -16,6 +16,24 @@
       "revId": "85d44e6d20061cfa61a1218760c2ff90627c8053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcaec391_a6f85488",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-04-06T14:30:41Z",
+      "side": 1,
+      "message": "SGTM. We need a way to share some code between the actual constructor and this special case, and I don\u0027t want to push that into objects.cc or something right now.",
+      "parentUuid": "e45bc979_520d48b9",
+      "revId": "85d44e6d20061cfa61a1218760c2ff90627c8053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
