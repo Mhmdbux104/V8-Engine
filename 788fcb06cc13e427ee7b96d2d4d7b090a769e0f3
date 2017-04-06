@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95021d86_93bf1ad0",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-06T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47f68a8_8a9b9ce8",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "788fcb06cc13e427ee7b96d2d4d7b090a769e0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6344d25_bbf3e0b3",
         "filename": "src/interpreter/bytecode-array-builder.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-05T16:06:27Z",
       "side": 1,
       "message": "I\u0027m not sure \"Raw\" is the right word here, since OutputLdar also emits the bytecode without going through the register optimizer. It seems like it\u0027s more a \"OutputLdarWithDeferredSourceInfo\" ? Could we  use the builder\u0027s CurrentSourcePosition instead of weaving through the source info from the builder, through the REO, back to the builder?",
+      "range": {
+        "startLine": 435,
+        "startChar": 7,
+        "endLine": 435,
+        "endChar": 20
+      },
+      "revId": "788fcb06cc13e427ee7b96d2d4d7b090a769e0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80ee4a3d_71862d15",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-06T09:27:26Z",
+      "side": 1,
+      "message": "Remove the source position weaving through REO, but need to keep these functions since OutputLdar will ask REO to transform input / output registers, which we don\u0027t want.",
+      "parentUuid": "b6344d25_bbf3e0b3",
       "range": {
         "startLine": 435,
         "startChar": 7,
@@ -68,6 +116,30 @@
       "revId": "788fcb06cc13e427ee7b96d2d4d7b090a769e0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a587ad0e_7daa9754",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-06T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df704492_a5bd790a",
+      "range": {
+        "startLine": 446,
+        "startChar": 63,
+        "endLine": 446,
+        "endChar": 66
+      },
+      "revId": "788fcb06cc13e427ee7b96d2d4d7b090a769e0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
