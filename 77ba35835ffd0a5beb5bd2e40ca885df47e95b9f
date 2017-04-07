@@ -16,6 +16,24 @@
       "revId": "77ba35835ffd0a5beb5bd2e40ca885df47e95b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd8d300b_97713fb9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4087,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2017-04-07T21:23:05Z",
+      "side": 1,
+      "message": "Indeed! Removed.",
+      "parentUuid": "ef211769_7f256608",
+      "revId": "77ba35835ffd0a5beb5bd2e40ca885df47e95b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
