@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2d670014_b3cff8fb",
+        "filename": "test/message/asm-function-mismatch-def.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-07T08:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fb058fd_13aa3109",
+      "revId": "0a546f02c87dd5b38f89cdd3765e810f87fcf2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "741b05ce_7bfa8117",
         "filename": "test/message/asm-function-mismatch-use.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "0a546f02c87dd5b38f89cdd3765e810f87fcf2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4930846_e5190d7e",
+        "filename": "test/message/asm-function-mismatch-use.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-07T08:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741b05ce_7bfa8117",
+      "revId": "0a546f02c87dd5b38f89cdd3765e810f87fcf2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
