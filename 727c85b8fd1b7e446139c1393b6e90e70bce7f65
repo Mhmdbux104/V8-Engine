@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ce7b005b_e2187cb0",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-07T10:51:59Z",
+      "side": 1,
+      "message": "The functions_ vector does not include imported functions here, hence the number of imported functions is added to the index all over the place.\nBut indeed, I missed the names of imported functions (which are always named in our setting). I added this now. I need to iterate function_imports_ and functions_ separately, as their types differ.",
+      "parentUuid": "8d3a1021_a85f5cc2",
+      "revId": "727c85b8fd1b7e446139c1393b6e90e70bce7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c76bf89_1dc1fb3f",
         "filename": "test/cctest/wasm/wasm-run-utils.h",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6a9fb189_382bb8fb",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-07T10:51:59Z",
+      "side": 1,
+      "message": "These bytes are never decoded. It\u0027s just used in cctests, where we provide a (decoded) WasmModule directly.\nThe bytes are just stored here such that we can reference them from {name_offset, name_length}.",
+      "parentUuid": "1c76bf89_1dc1fb3f",
+      "revId": "727c85b8fd1b7e446139c1393b6e90e70bce7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf9f1899_a051f7b9",
         "filename": "test/mjsunit/wasm/wasm-module-builder.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "727c85b8fd1b7e446139c1393b6e90e70bce7f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ebfa947_9a0881f5",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-07T10:51:59Z",
+      "side": 1,
+      "message": "Done (here and everywhere else in this file).",
+      "parentUuid": "cf9f1899_a051f7b9",
+      "revId": "727c85b8fd1b7e446139c1393b6e90e70bce7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
