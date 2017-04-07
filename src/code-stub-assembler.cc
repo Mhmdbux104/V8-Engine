@@ -4088,11 +4088,10 @@ Node* CodeStubAssembler::ToUint32(Node* context, Node* input) {
 
   Bind(&if_isnegativesmi);
   {
-    // floor({input}) mod 2^32 === {input} + 2^32.
-    Node* const float_number = SmiToFloat64(number);
-    Node* const float_result = Float64Add(float_number, float_two_32);
-    Node* const result = ChangeFloat64ToTagged(float_result);
-    var_result.Bind(result);
+    Node* const untagged = SmiToWord32(number);
+    Node* const as_uint32 = Word32And(untagged, IntPtrConstant(0x0ffffFFFFull));
+    Node* float64_value = ChangeUint32ToFloat64(as_uint32);
+    var_result.Bind(AllocateHeapNumberWithValue(float64_value));
     Goto(&out);
   }
 
