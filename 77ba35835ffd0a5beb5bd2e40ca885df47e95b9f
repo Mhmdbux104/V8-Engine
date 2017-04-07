@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef211769_7f256608",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4087,
+      "author": {
+        "id": 1187744
+      },
+      "writtenOn": "2017-04-07T21:12:06Z",
+      "side": 1,
+      "message": "Now that `untagged` is 32-bit this line is not needded",
+      "revId": "77ba35835ffd0a5beb5bd2e40ca885df47e95b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
