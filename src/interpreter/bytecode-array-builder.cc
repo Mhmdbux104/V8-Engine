@@ -140,7 +140,7 @@ BytecodeSourceInfo BytecodeArrayBuilder::CurrentSourcePosition(
 
 void BytecodeArrayBuilder::SetDeferredSourceInfo(
     BytecodeSourceInfo source_info) {
-  if (!source_info.is_valid()) return;
+  DCHECK(source_info.is_valid());
   if (deferred_source_info_.is_valid()) {
     // Emit any previous deferred source info now as a nop.
     BytecodeNode node = BytecodeNode::Nop(deferred_source_info_);
@@ -638,9 +638,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadFalse() {
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadAccumulatorWithRegister(
     Register reg) {
   if (register_optimizer_) {
-    // Defer source info so that if we elide the bytecode transfer, we attach
-    // the source info to a subsequent bytecode or to a nop.
-    SetDeferredSourceInfo(CurrentSourcePosition(Bytecode::kLdar));
+    BytecodeSourceInfo source_info(CurrentSourcePosition(Bytecode::kLdar));
+    if (source_info.is_valid()) {
+      // Defer source info so that if we elide the bytecode transfer, we attach
+      // the source info to a subsequent bytecode or to a nop.
+      SetDeferredSourceInfo(source_info);
+    }
     register_optimizer_->DoLdar(reg);
   } else {
     OutputLdar(reg);
@@ -651,9 +654,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadAccumulatorWithRegister(
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreAccumulatorInRegister(
     Register reg) {
   if (register_optimizer_) {
-    // Defer source info so that if we elide the bytecode transfer, we attach
-    // the source info to a subsequent bytecode or to a nop.
-    SetDeferredSourceInfo(CurrentSourcePosition(Bytecode::kStar));
+    BytecodeSourceInfo source_info(CurrentSourcePosition(Bytecode::kLdar));
+    if (source_info.is_valid()) {
+      // Defer source info so that if we elide the bytecode transfer, we attach
+      // the source info to a subsequent bytecode or to a nop.
+      SetDeferredSourceInfo(source_info);
+    }
     register_optimizer_->DoStar(reg);
   } else {
     OutputStar(reg);
@@ -665,9 +671,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::MoveRegister(Register from,
                                                          Register to) {
   DCHECK(from != to);
   if (register_optimizer_) {
-    // Defer source info so that if we elide the bytecode transfer, we attach
-    // the source info to a subsequent bytecode or to a nop.
-    SetDeferredSourceInfo(CurrentSourcePosition(Bytecode::kMov));
+    BytecodeSourceInfo source_info(CurrentSourcePosition(Bytecode::kMov));
+    if (source_info.is_valid()) {
+      // Defer source info so that if we elide the bytecode transfer, we attach
+      // the source info to a subsequent bytecode or to a nop.
+      SetDeferredSourceInfo(source_info);
+    }
     register_optimizer_->DoMov(from, to);
   } else {
     OutputMov(from, to);
