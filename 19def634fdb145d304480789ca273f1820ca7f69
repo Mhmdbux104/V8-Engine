@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb7c82e5_5bf17cb6",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-07T16:41:58Z",
+      "side": 1,
+      "message": "Done-ish -- arity is still calculated here from arg_count, but it\u0027s fixed-size based on the arg_count, which is now only the count of arguments without receiver. The receiver is passed separately.",
+      "parentUuid": "18b1a7f3_f9d9e043",
+      "range": {
+        "startLine": 1378,
+        "startChar": 2,
+        "endLine": 1378,
+        "endChar": 25
+      },
+      "revId": "19def634fdb145d304480789ca273f1820ca7f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73bf4fae_bc61d00b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "19def634fdb145d304480789ca273f1820ca7f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f0e9f66_7449dd22",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-07T16:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73bf4fae_bc61d00b",
+      "range": {
+        "startLine": 2691,
+        "startChar": 12,
+        "endLine": 2691,
+        "endChar": 47
+      },
+      "revId": "19def634fdb145d304480789ca273f1820ca7f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e0469acf_2614a917",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-07T16:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80b9a4b1_705a1c32",
+      "range": {
+        "startLine": 783,
+        "startChar": 8,
+        "endLine": 783,
+        "endChar": 43
+      },
+      "revId": "19def634fdb145d304480789ca273f1820ca7f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8269bf6a_8c8450a7",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fe2078e3_6a16b6e9",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-07T16:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8269bf6a_8c8450a7",
+      "range": {
+        "startLine": 630,
+        "startChar": 59,
+        "endLine": 630,
+        "endChar": 69
+      },
+      "revId": "19def634fdb145d304480789ca273f1820ca7f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0367e89_4811d357",
         "filename": "src/interpreter/interpreter-assembler.h",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "19def634fdb145d304480789ca273f1820ca7f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d707b85_f117a8aa",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-07T16:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0367e89_4811d357",
+      "range": {
+        "startLine": 122,
+        "startChar": 72,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "19def634fdb145d304480789ca273f1820ca7f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
