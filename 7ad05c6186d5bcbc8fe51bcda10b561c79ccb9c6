@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "5de8eca5_fad1d760",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-04-07T12:57:31Z",
+      "side": 1,
+      "message": "This should be the way to go:\n\n-    Node* const untagged \u003d SmiUntag(number);\n-    Node* const as_uint32 \u003d WordAnd(untagged, IntPtrConstant(0x0ffffFFFFull));\n+    Node* const untagged \u003d SmiToWord32(number);\n+    Node* const as_uint32 \u003d Word32And(untagged, Int32Constant(0x0ffffFFFFull));",
+      "parentUuid": "cedc3c13_fd76f620",
+      "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6257a6e9_b89cbddd",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3
@@ -173,6 +191,24 @@
       "writtenOn": "2017-03-10T08:48:03Z",
       "side": 1,
       "message": "Thanks, great to have this test.",
+      "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f91bf58a_a8c07bda",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-04-07T12:57:31Z",
+      "side": 1,
+      "message": "I\u0027ve added some tests for this in the meantime, see: https://codereview.chromium.org/2805783003/",
+      "parentUuid": "5aa883a2_174566cf",
       "revId": "7ad05c6186d5bcbc8fe51bcda10b561c79ccb9c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
