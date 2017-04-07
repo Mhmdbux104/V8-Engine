@@ -397,18 +397,20 @@ class CompilationHelper {
                               ErrorThrower* thrower) {
     while (true) {
       int func_index = 0;
-      MaybeHandle<Code> result = FinishCompilationUnit(thrower, &func_index);
-      if (result.is_null()) break;
-      results[func_index] = result.ToHandleChecked();
+      Handle<Code> result = FinishCompilationUnit(thrower, &func_index);
+      if (func_index < 0) break;
+      results[func_index] = result;
     }
   }
 
-  MaybeHandle<Code> FinishCompilationUnit(ErrorThrower* thrower,
-                                          int* func_index) {
+  Handle<Code> FinishCompilationUnit(ErrorThrower* thrower, int* func_index) {
     compiler::WasmCompilationUnit* unit = nullptr;
     {
       base::LockGuard<base::Mutex> guard(&result_mutex_);
-      if (executed_units_.empty()) return {};
+      if (executed_units_.empty()) {
+        *func_index = -1;
+        return Handle<Code>::null();
+      }
       unit = executed_units_.front();
       executed_units_.pop();
     }
@@ -2894,14 +2896,13 @@ class AsyncCompileJob {
 
     int func_index = 0;
     ErrorThrower thrower(isolate_, nullptr);
-    MaybeHandle<Code> result =
-        helper_->FinishCompilationUnit(&thrower, &func_index);
+    Handle<Code> result = helper_->FinishCompilationUnit(&thrower, &func_index);
     if (thrower.error()) {
       RejectPromise(isolate_, context_, &thrower, module_promise_);
       failed_ = true;
     } else {
-      code_table_->set(func_index + module_->num_imported_functions,
-                       *(result.ToHandleChecked()));
+      DCHECK(func_index >= 0);
+      code_table_->set(func_index + module_->num_imported_functions, *(result));
     }
     if (failed_ || --outstanding_units_ == 0) {
       // All compilation units are done. We still need to wait for the
