@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c229ddd0_4812c95c",
+        "filename": "test/message/asm-function-redefined.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-07T08:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ca3c8b_108b8b0e",
+      "revId": "4334ff12274ee162907b51277a421bc697ebd503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2548720f_da1f7af4",
         "filename": "test/message/asm-function-variable-collision.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-06T17:35:39Z",
       "side": 1,
       "message": "Do variable definitions always have to be before function definition? If not, can you add a test where you define the function before the variable?",
+      "revId": "4334ff12274ee162907b51277a421bc697ebd503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e55de68e_0639a5c1",
+        "filename": "test/message/asm-function-variable-collision.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-07T08:24:25Z",
+      "side": 1,
+      "message": "Declarations of global (i.e. module-wide) variables all have to come before function definitions. The order of module-level statements is fixed as follows:\n\n1) \"use asm\"\n2) variable declarations (including imports)\n3) function definitions\n4) function tables\n5) exports (i.e. return statement)\n\nIn that setting, moving the variable declaration to below the function definition would cause it to be interpreted as a function table (i.e. must be initialized with an array literal containing functions).",
+      "parentUuid": "2548720f_da1f7af4",
       "revId": "4334ff12274ee162907b51277a421bc697ebd503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
