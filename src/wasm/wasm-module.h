@@ -16,6 +16,7 @@
 
 #include "src/wasm/signature-map.h"
 #include "src/wasm/wasm-opcodes.h"
+#include "src/wasm/wasm-result.h"
 
 namespace v8 {
 namespace internal {
@@ -31,8 +32,6 @@ class CallDescriptor;
 }
 
 namespace wasm {
-class ErrorThrower;
-
 enum WasmExternalKind {
   kExternalFunction = 0,
   kExternalTable = 1,
@@ -521,6 +520,60 @@ class LazyCompilationOrchestrator {
   MaybeHandle<Code> CompileLazy(Isolate*, Handle<WasmInstanceObject>,
                                 Handle<Code> caller, int call_offset,
                                 int exported_func_index, bool patch_caller);
+};
+
+class StreamingCompilation {
+ public:
+  explicit StreamingCompilation(Isolate* isolate)
+      : isolate_(isolate),
+        thrower_(isolate_, "StreamingCompilation"),
+        // The module header is 8 bytes long.
+        byte_buffer_(new uint8_t[8]),
+        remaining_bytes_(8) {}
+
+  // The buffer passed into OnBytesReceived is owned by the caller.
+  void OnBytesReceived(const uint8_t*, size_t size);
+
+  MaybeHandle<WasmModuleObject> Finish();
+
+ private:
+  enum StreamingState {
+    ModuleHeader,
+    SectionID,
+    SectionLength,
+    Payload,
+    Error
+  };
+  typedef std::pair<std::unique_ptr<const uint8_t[]>, size_t> Buffer;
+
+  // Disable copy semantics *in this implementation*. We can choose to
+  // relax this, albeit it's not clear why.
+  StreamingCompilation(const StreamingCompilation&) = delete;
+  StreamingCompilation(StreamingCompilation&&) = default;
+  StreamingCompilation& operator=(const StreamingCompilation&) = delete;
+  StreamingCompilation& operator=(StreamingCompilation&&) = default;
+
+  void ReadSectionIDNext();
+  void ReadSectionLengthNext();
+  void ReadPayloadNext(size_t length);
+  size_t ReadNext();
+
+  Isolate* isolate_;
+  ErrorThrower thrower_;
+  StreamingState state_ = ModuleHeader;
+  uint8_t section_id_ = 0;
+  size_t segment_length = 0;
+  // The maximum length of the length field is 5.
+  static constexpr size_t kNumBytesLength_ = 5;
+  uint8_t length_buffer_[kNumBytesLength_];
+  // The buffer to receive the next bytes.
+  std::unique_ptr<uint8_t> byte_buffer_;
+  // The offset where to continue filling the buffer.
+  size_t offset_ = 0;
+  // The number of bytes which still have to be filled in the current buffer.
+  size_t remaining_bytes_;
+  std::vector<Buffer> received_buffers_;
+  size_t total_size_ = 0;
 };
 
 namespace testing {
