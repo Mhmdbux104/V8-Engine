@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d3a1021_a85f5cc2",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-04-07T08:48:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct. Names can be assigned to imports, too. I think you want a regular `for` loop over `functions_`, and use the index into that.",
+      "revId": "727c85b8fd1b7e446139c1393b6e90e70bce7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c76bf89_1dc1fb3f",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-04-07T08:48:35Z",
+      "side": 1,
+      "message": "Can you just insert a hole in the byte stream like that? How can that successfully decode?",
+      "revId": "727c85b8fd1b7e446139c1393b6e90e70bce7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9f1899_a051f7b9",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-04-07T08:48:35Z",
+      "side": 1,
+      "message": "Nit: always use \u003d\u003d\u003d in JavaScript.",
+      "revId": "727c85b8fd1b7e446139c1393b6e90e70bce7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
