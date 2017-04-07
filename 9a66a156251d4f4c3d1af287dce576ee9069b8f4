@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0241354c_b22d2dad",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-07T14:39:53Z",
+      "side": 1,
+      "message": "These 3 lines can be removed with your testcfg.py changes",
+      "revId": "9a66a156251d4f4c3d1af287dce576ee9069b8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
