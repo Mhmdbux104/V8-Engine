@@ -149,14 +149,17 @@ static MaybeHandle<Object> DefineClass(Isolate* isolate,
   map->SetConstructor(*constructor);
   Handle<JSObject> prototype = isolate->factory()->NewJSObjectFromMap(map);
 
-  if (!super_class->IsTheHole(isolate)) {
+  Handle<Code> stub;
+  if (super_class->IsTheHole(isolate)) {
+    stub = isolate->builtins()->JSBuiltinsConstructStubForBase();
+  } else {
     // Derived classes, just like builtins, don't create implicit receivers in
     // [[construct]]. Instead they just set up new.target and call into the
     // constructor. Hence we can reuse the builtins construct stub for derived
     // classes.
-    Handle<Code> stub(isolate->builtins()->JSBuiltinsConstructStubForDerived());
-    constructor->shared()->SetConstructStub(*stub);
+    stub = isolate->builtins()->JSBuiltinsConstructStubForDerived();
   }
+  constructor->shared()->SetConstructStub(*stub);
 
   JSFunction::SetPrototype(constructor, prototype);
   PropertyAttributes attribs =

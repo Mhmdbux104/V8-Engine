@@ -100,7 +100,7 @@ shouldBeTrue ('class x {}; new (class extends null { constructor () { return new
 shouldThrow('new (class extends null { constructor () { this; } })', '"ReferenceError: Must call super constructor in derived class before accessing \'this\' or returning from derived constructor"');
 shouldThrow('new (class extends null { constructor () { super(); } })', '"TypeError: Super constructor null of anonymous class is not a constructor"');
 shouldBe('x = {}; new (class extends null { constructor () { return x } })', 'x');
-shouldThrow('y = 12; new (class extends null { constructor () { return y; } })', '"TypeError: Derived constructors may only return object or undefined"');
+shouldThrow('y = 12; new (class extends null { constructor () { return y; } })', '"TypeError: Constructors may only return object or undefined"');
 shouldBeTrue ('class x {}; new (class extends null { constructor () { return new x; } }) instanceof x');
 shouldBe('x = null; Object.getPrototypeOf((class extends x { }).prototype)', 'null');
 shouldBeTrue('Object.prototype.isPrototypeOf(class { })');
