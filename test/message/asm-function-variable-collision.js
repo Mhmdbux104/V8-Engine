@@ -4,8 +4,6 @@
 
 // Flags: --validate-asm --no-stress-opt --no-stress-validate-asm --no-suppress-asm-messages --fast-validate-asm
 
-// Violates asm.js because symbol {f} is used as module variable and function.
-
 function Module() {
   "use asm"
   var f = 0;
