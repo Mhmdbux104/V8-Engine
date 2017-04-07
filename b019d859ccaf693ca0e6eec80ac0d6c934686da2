@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "77ad9ab9_60ac1e9b",
+        "filename": "src/messages.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-04-07T07:36:54Z",
+      "side": 1,
+      "message": "This is a good point. I wonder if programmers reading \"must return an object\" would just try returning \u0027this\u0027 instead of *not* returning anything. Maybe that\u0027s ok?",
+      "parentUuid": "d7ed2cd6_57dd2faa",
+      "revId": "b019d859ccaf693ca0e6eec80ac0d6c934686da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7dd360ab_0e1a6768",
         "filename": "test/mjsunit/es8/constructor-returning-primitive.js",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-03T12:37:36Z",
       "side": 1,
       "message": "Looks like there are no tests proposed for test262 upstream yet. Would it work to put these in test262 local-tests?",
+      "revId": "b019d859ccaf693ca0e6eec80ac0d6c934686da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864cf96b_1a323b23",
+        "filename": "test/mjsunit/es8/constructor-returning-primitive.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-04-07T07:36:54Z",
+      "side": 1,
+      "message": "I tried this but as I have mentioned before I don\u0027t know the folder structure for test262 tests or it\u0027s conventions. Is there some guide?",
+      "parentUuid": "7dd360ab_0e1a6768",
       "revId": "b019d859ccaf693ca0e6eec80ac0d6c934686da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
