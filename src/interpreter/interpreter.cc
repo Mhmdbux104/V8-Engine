@@ -118,6 +118,21 @@ bool Interpreter::ReuseExistingHandler(Bytecode bytecode,
                                        OperandScale operand_scale) {
   size_t index = GetDispatchTableIndex(bytecode, operand_scale);
   switch (bytecode) {
+    case Bytecode::kLdaImmutableContextSlot:
+      STATIC_ASSERT(static_cast<int>(Bytecode::kLdaContextSlot) <
+                    static_cast<int>(Bytecode::kLdaImmutableContextSlot));
+      dispatch_table_[index] = dispatch_table_[GetDispatchTableIndex(
+          Bytecode::kLdaContextSlot, operand_scale)];
+      return true;
+      break;
+    case Bytecode::kLdaImmutableCurrentContextSlot:
+      STATIC_ASSERT(
+          static_cast<int>(Bytecode::kLdaCurrentContextSlot) <
+          static_cast<int>(Bytecode::kLdaImmutableCurrentContextSlot));
+      dispatch_table_[index] = dispatch_table_[GetDispatchTableIndex(
+          Bytecode::kLdaCurrentContextSlot, operand_scale)];
+      return true;
+      break;
     case Bytecode::kCallProperty:
     case Bytecode::kCallProperty0:
     case Bytecode::kCallProperty1:
