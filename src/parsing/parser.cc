@@ -2835,12 +2835,12 @@ Parser::LazyParsingResult Parser::SkipFunction(
     // functions are already created. Use data gathered during the preparse step
     // to skip the function.
     PreParseData::FunctionData data =
-        reusable_preparser()->preparse_data()->GetTopLevelFunctionData(
+        reusable_preparser()->preparse_data()->GetFunctionData(
             function_scope->start_position());
     if (data.is_valid()) {
       if (FLAG_trace_parse_tasks) {
         PrintF("Skipping top level func @ %d : %d using preparse data\n",
-               data.start, data.end);
+               function_scope->start_position(), data.end);
       }
       function_scope->set_end_position(data.end);
       scanner()->SeekForward(data.end - 1);
@@ -2863,14 +2863,29 @@ Parser::LazyParsingResult Parser::SkipFunction(
   if (preparsed_scope_data_->Consuming()) {
     DCHECK(FLAG_preparser_scope_analysis);
     int end_pos = kNoSourcePosition;
-    if (preparsed_scope_data_->FindFunctionEnd(function_scope->start_position(),
-                                               &end_pos)) {
+    int num_inner_functions = -1;
+    LanguageMode language_mode;
+    bool uses_super_property;
+    bool calls_eval;
+    if (preparsed_scope_data_->FindFunction(
+            function_scope->start_position(), &end_pos, num_parameters,
+            function_length, &num_inner_functions, &language_mode,
+            &uses_super_property, &calls_eval)) {
       function_scope->set_end_position(end_pos);
       function_scope->set_is_skipped_function(true);
       function_scope->outer_scope()->SetMustUsePreParsedScopeData();
+
+      SetLanguageMode(function_scope, language_mode);
+      if (uses_super_property) {
+        function_scope->RecordSuperPropertyUsage();
+      }
+      if (calls_eval) {
+        function_scope->RecordEvalCall();
+      }
+      SkipFunctionLiterals(num_inner_functions);
+
       scanner()->SeekForward(end_pos - 1);
       Expect(Token::RBRACE, CHECK_OK_VALUE(kLazyParsingComplete));
-      // FIXME(marja): SkipFunctionLiterals still needed.
       return kLazyParsingComplete;
     }
   }

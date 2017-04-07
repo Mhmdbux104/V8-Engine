@@ -20,7 +20,7 @@ class VariableMaybeAssignedField
 class VariableContextAllocatedField
     : public BitField16<bool, VariableMaybeAssignedField::kNext, 1> {};
 
-const int kFunctionDataSize = 3;
+const int kFunctionDataSize = 9;
 
 }  // namespace
 
@@ -53,8 +53,19 @@ void PreParsedScopeData::SaveData(Scope* scope) {
   DCHECK(!has_data_);
 
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
-    function_index_[scope->start_position()] =
-        std::make_pair(scope->end_position(), backing_store_.size());
+    // This cast is OK since we're not going to have more than 2^32 elements in
+    // the data. FIXME(marja): Implement limits for the data size.
+    function_data_positions_[scope->start_position()] =
+        static_cast<uint32_t>(backing_store_.size());
+    // FIXME(marja): Fill in the missing fields: function_length +
+    // num_inner_functions.
+    function_index_.AddFunctionData(
+        scope->start_position(),
+        PreParseData::FunctionData(
+            scope->end_position(), scope->num_parameters(), -1, -1,
+            scope->language_mode(),
+            scope->AsDeclarationScope()->uses_super_property(),
+            scope->calls_eval()));
   }
 
   if (!ScopeNeedsData(scope)) {
@@ -109,9 +120,19 @@ void PreParsedScopeData::RestoreData(Scope* scope, int* index_ptr) const {
 #ifdef DEBUG
   // Data integrity check.
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
-    int end_position_from_data = -1;
-    FindFunctionEnd(scope->start_position(), &end_position_from_data);
-    DCHECK_EQ(end_position_from_data, scope->end_position());
+    // FIXME(marja): Compare the missing fields too (function length,
+    // num_inner_functions).
+    int end_position = -1;
+    int num_parameters = -1;
+    int function_length = -1;
+    int num_inner_functions = -1;
+    LanguageMode language_mode;
+    bool uses_super_property;
+    bool calls_eval;
+    FindFunction(scope->start_position(), &end_position, &num_parameters,
+                 &function_length, &num_inner_functions, &language_mode,
+                 &uses_super_property, &calls_eval);
+    DCHECK_EQ(end_position, scope->end_position());
     int index_from_data = -1;
     FindFunctionData(scope->start_position(), &index_from_data);
     DCHECK_EQ(index_from_data, index);
@@ -158,9 +179,18 @@ FixedUint32Array* PreParsedScopeData::Serialize(Isolate* isolate) const {
   array->set(0, static_cast<uint32_t>(function_index_.size()));
   int i = 1;
   for (const auto& item : function_index_) {
-    array->set(i++, item.first);
-    array->set(i++, item.second.first);
-    array->set(i++, item.second.second);
+    const auto& it = function_data_positions_.find(item.first);
+    DCHECK(it != function_data_positions_.end());
+    const PreParseData::FunctionData& function_data = item.second;
+    array->set(i++, item.first);  // start position
+    array->set(i++, it->second);  // position in data
+    array->set(i++, function_data.end);
+    array->set(i++, function_data.num_parameters);
+    array->set(i++, function_data.function_length);
+    array->set(i++, function_data.num_inner_functions);
+    array->set(i++, function_data.language_mode);
+    array->set(i++, function_data.uses_super_property);
+    array->set(i++, function_data.calls_eval);
   }
 
   for (size_t j = 0; j < backing_store_.size(); ++j) {
@@ -182,8 +212,14 @@ void PreParsedScopeData::Deserialize(Handle<FixedUint32Array> array) {
   }
   int i = 1;
   for (; i < function_count * kFunctionDataSize + 1; i += kFunctionDataSize) {
-    function_index_[array->get_scalar(i)] =
-        std::make_pair(array->get_scalar(i + 1), array->get_scalar(i + 2));
+    int start = array->get_scalar(i);
+    function_data_positions_[start] = array->get_scalar(i + 1);
+    function_index_.AddFunctionData(
+        start, PreParseData::FunctionData(
+                   array->get_scalar(i + 2), array->get_scalar(i + 3),
+                   array->get_scalar(i + 4), array->get_scalar(i + 5),
+                   LanguageMode(array->get_scalar(i + 6)),
+                   array->get_scalar(i + 7), array->get_scalar(i + 8)));
   }
   CHECK_EQ(function_index_.size(), function_count);
 
@@ -193,12 +229,21 @@ void PreParsedScopeData::Deserialize(Handle<FixedUint32Array> array) {
   }
 }
 
-bool PreParsedScopeData::FindFunctionEnd(int start_pos, int* end_pos) const {
-  auto it = function_index_.find(start_pos);
-  if (it == function_index_.end()) {
+bool PreParsedScopeData::FindFunction(int start_pos, int* end_pos,
+                                      int* num_parameters, int* function_length,
+                                      int* num_inner_functions,
+                                      LanguageMode* language_mode,
+                                      bool* uses_super_property,
+                                      bool* calls_eval) const {
+  const PreParseData::FunctionData& function_data =
+      function_index_.GetFunctionData(start_pos);
+  if (!function_data.is_valid()) {
     return false;
   }
-  *end_pos = it->second.first;
+  *end_pos = function_data.end;
+  *num_parameters = function_data.num_parameters;
+  *function_length = function_data.function_length;
+  *language_mode = function_data.language_mode;
   return true;
 }
 
@@ -271,11 +316,11 @@ void PreParsedScopeData::RestoreDataForInnerScopes(Scope* scope,
 }
 
 bool PreParsedScopeData::FindFunctionData(int start_pos, int* index) const {
-  auto it = function_index_.find(start_pos);
-  if (it == function_index_.end()) {
+  auto it = function_data_positions_.find(start_pos);
+  if (it == function_data_positions_.end()) {
     return false;
   }
-  *index = it->second.second;
+  *index = it->second;
   return true;
 }
 
