@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cc30ba8_60ff0a32",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-07T14:03:54Z",
+      "side": 1,
+      "message": "The order of name subsections is not checked.",
+      "revId": "c5bfc54cb3f09d34eadfe01e3e0c5b09de941141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "544df71e_b171f6d4",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-07T14:03:54Z",
+      "side": 1,
+      "message": "name_type is not of type varuint7.",
+      "range": {
+        "startLine": 655,
+        "startChar": 42,
+        "endLine": 655,
+        "endChar": 53
+      },
+      "revId": "c5bfc54cb3f09d34eadfe01e3e0c5b09de941141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
