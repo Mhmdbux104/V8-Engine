@@ -136,7 +136,7 @@ class FunctionBodyDecoderTest : public TestWithZone {
         start, end);
 
     if (result.error_code != expected) {
-      ptrdiff_t pc = result.error_pc - result.start;
+      ptrdiff_t pc = result.error_offset;
       std::ostringstream str;
       if (expected == kSuccess) {
         str << "Verification failed: " << result.error_code << " pc = +" << pc
