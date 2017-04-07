@@ -14,14 +14,10 @@ PASS (new BaseReturnObject) instanceof BaseReturnObject is false
 PASS typeof (new BaseReturnObject) === "object" is true
 PASS (new BaseReturnObject2) instanceof BaseReturnObject is false
 PASS (new BaseReturnObject2) === globalVariable is true
-PASS (new BaseReturnString) instanceof BaseReturnString is true
-PASS typeof (new BaseReturnString) !== "string" is true
-PASS (new BaseReturnNumber) instanceof BaseReturnNumber is true
-PASS typeof (new BaseReturnNumber) !== "number" is true
-PASS (new BaseReturnNull) instanceof BaseReturnNull is true
-PASS (new BaseReturnNull) !== null is true
-PASS (new BaseReturnSymbol) instanceof BaseReturnSymbol is true
-PASS (new BaseReturnSymbol) !== globalSymbol is true
+PASS new BaseReturnString threw exception TypeError: Constructors may only return object or undefined.
+PASS new BaseReturnNumber threw exception TypeError: Constructors may only return object or undefined.
+PASS new BaseReturnNull threw exception TypeError: Constructors may only return object or undefined.
+PASS new BaseReturnSymbol threw exception TypeError: Constructors may only return object or undefined.
 PASS (new BaseThrow) threw exception Thrown Exception String.
 
 Function constructor (non-class)
@@ -56,10 +52,10 @@ PASS (new DerivedReturnObject) instanceof DerivedReturnObject is false
 PASS typeof (new DerivedReturnObject) === "object" is true
 PASS (new DerivedReturnObject2) instanceof DerivedReturnObject2 is false
 PASS (new DerivedReturnObject2) === globalVariable is true
-PASS (new DerivedReturnString) threw exception TypeError: Derived constructors may only return object or undefined.
-PASS (new DerivedReturnNumber) threw exception TypeError: Derived constructors may only return object or undefined.
-PASS (new DerivedReturnNull) threw exception TypeError: Derived constructors may only return object or undefined.
-PASS (new DerivedReturnSymbol) threw exception TypeError: Derived constructors may only return object or undefined.
+PASS (new DerivedReturnString) threw exception TypeError: Constructors may only return object or undefined.
+PASS (new DerivedReturnNumber) threw exception TypeError: Constructors may only return object or undefined.
+PASS (new DerivedReturnNull) threw exception TypeError: Constructors may only return object or undefined.
+PASS (new DerivedReturnSymbol) threw exception TypeError: Constructors may only return object or undefined.
 PASS (new DerivedThrow) threw exception Thrown Exception String.
 
 Derived class not calling super()
@@ -69,10 +65,10 @@ PASS (new DerivedNoSuperReturnUndefined) threw exception ReferenceError: Must ca
 PASS (new DerivedNoSuperReturnThis) threw exception ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor.
 PASS (new DerivedNoSuperReturnObject) did not throw exception.
 PASS (new DerivedNoSuperReturnObject2) did not throw exception.
-PASS (new DerivedNoSuperReturnString) threw exception TypeError: Derived constructors may only return object or undefined.
-PASS (new DerivedNoSuperReturnNumber) threw exception TypeError: Derived constructors may only return object or undefined.
-PASS (new DerivedNoSuperReturnNull) threw exception TypeError: Derived constructors may only return object or undefined.
-PASS (new DerivedNoSuperReturnSymbol) threw exception TypeError: Derived constructors may only return object or undefined.
+PASS (new DerivedNoSuperReturnString) threw exception TypeError: Constructors may only return object or undefined.
+PASS (new DerivedNoSuperReturnNumber) threw exception TypeError: Constructors may only return object or undefined.
+PASS (new DerivedNoSuperReturnNull) threw exception TypeError: Constructors may only return object or undefined.
+PASS (new DerivedNoSuperReturnSymbol) threw exception TypeError: Constructors may only return object or undefined.
 PASS (new DerivedNoSuperThrow) threw exception Thrown Exception String.
 
 Derived class with default constructor and base class returning different values
@@ -84,10 +80,10 @@ PASS typeof (new DerivedDefaultConstructorWithBaseReturnObject) === "object" is 
 PASS (new DerivedDefaultConstructorWithBaseReturnObject2) instanceof DerivedDefaultConstructorWithBaseReturnObject2 is false
 PASS (new DerivedDefaultConstructorWithBaseReturnObject2) === globalVariable is true
 PASS (new DerivedDefaultConstructorWithBaseReturnThis) instanceof DerivedDefaultConstructorWithBaseReturnThis is true
-PASS (new DerivedDefaultConstructorWithBaseReturnString) instanceof DerivedDefaultConstructorWithBaseReturnString is true
-PASS (new DerivedDefaultConstructorWithBaseReturnNumber) instanceof DerivedDefaultConstructorWithBaseReturnNumber is true
-PASS (new DerivedDefaultConstructorWithBaseReturnNull) instanceof DerivedDefaultConstructorWithBaseReturnNull is true
-PASS (new DerivedDefaultConstructorWithBaseReturnSymbol) instanceof DerivedDefaultConstructorWithBaseReturnSymbol is true
+PASS new DerivedDefaultConstructorWithBaseReturnString threw exception TypeError: Constructors may only return object or undefined.
+PASS new DerivedDefaultConstructorWithBaseReturnNumber threw exception TypeError: Constructors may only return object or undefined.
+PASS new DerivedDefaultConstructorWithBaseReturnNull threw exception TypeError: Constructors may only return object or undefined.
+PASS new DerivedDefaultConstructorWithBaseReturnSymbol threw exception TypeError: Constructors may only return object or undefined.
 PASS (new DerivedDefaultConstructorWithBaseThrow) threw exception Thrown Exception String.
 PASS successfullyParsed is true
 
