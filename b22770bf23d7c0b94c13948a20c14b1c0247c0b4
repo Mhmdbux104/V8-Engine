@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2337fd9_7d6f064f",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-07T14:43:11Z",
+      "side": 1,
+      "message": "We store all other offsets of wasm bytes as uint32_t. I think we should do the same here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "b22770bf23d7c0b94c13948a20c14b1c0247c0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

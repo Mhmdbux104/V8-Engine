@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e79e9ebf_5d011967",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-07T14:43:11Z",
+      "side": 0,
+      "message": "Oh, could this actually happen? In which cases?\nIf it happens, then using an uint32_t for the offset is not such a good proposal.",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "52a53da5a4ee252ce47b9c396047610901a446cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
