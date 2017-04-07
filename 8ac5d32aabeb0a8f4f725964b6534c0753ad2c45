@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b013ff03_0df4b3a9",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-07T09:56:12Z",
+      "side": 1,
+      "message": "Since we always do this check, maybe do it in SetDeferredSourceInfo rather than DCHECKing there?",
+      "range": {
+        "startLine": 642,
+        "startChar": 8,
+        "endLine": 642,
+        "endChar": 19
+      },
+      "revId": "8ac5d32aabeb0a8f4f725964b6534c0753ad2c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
