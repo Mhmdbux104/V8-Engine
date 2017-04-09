@@ -2945,6 +2945,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseYieldExpression(
   }
 
   if (delegating) {
+    scope()->RecordSuspend();
     return impl()->RewriteYieldStar(generator_object, expression, pos);
   }
 
@@ -2959,6 +2960,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseYieldExpression(
   ExpressionT yield =
       BuildSuspend(generator_object, expression, pos,
                    Suspend::kOnExceptionThrow, SuspendFlags::kYield);
+  scope()->RecordSuspend();
   return yield;
 }
 
@@ -3128,7 +3130,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseUnaryExpression(
     Consume(Token::AWAIT);
 
     ExpressionT value = ParseUnaryExpression(CHECK_OK);
-
+    scope()->RecordSuspend();
     return impl()->RewriteAwaitExpression(value, await_pos);
   } else {
     return ParsePostfixExpression(ok);
@@ -4826,6 +4828,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
     case Token::FOR:
       if (V8_UNLIKELY(allow_harmony_async_iteration() && is_async_function() &&
                       PeekAhead() == Token::AWAIT)) {
+        scope()->RecordSuspend();
         return ParseForAwaitStatement(labels, ok);
       }
       return ParseForStatement(labels, ok);
@@ -5575,8 +5578,9 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
 
     BlockT body_block = impl()->NullBlock();
     ExpressionT each_variable = impl()->EmptyExpression();
-    impl()->DesugarBindingInForEachStatement(for_info, &body_block,
-                                             &each_variable, CHECK_OK);
+    const bool kAllowLocals = true;
+    impl()->DesugarBindingInForEachStatement(
+        for_info, &body_block, &each_variable, kAllowLocals, CHECK_OK);
     body_block->statements()->Add(body, zone());
     final_loop = impl()->InitializeForEachStatement(
         loop, each_variable, enumerable, body_block, each_keyword_pos);
@@ -5693,7 +5697,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStandardForLoop(
         loop, init, cond, next, body, inner_scope, *for_info, CHECK_OK);
     scope()->set_end_position(scanner()->location().end_pos);
     inner_scope->set_end_position(scanner()->location().end_pos);
-    return result;
+    if (!impl()->IsNullStatement(result)) return result;
   }
 
   scope()->set_end_position(scanner()->location().end_pos);
@@ -5840,8 +5844,9 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
 
     if (has_declarations) {
       BlockT body_block = impl()->NullBlock();
-      impl()->DesugarBindingInForEachStatement(&for_info, &body_block,
-                                               &each_variable, CHECK_OK);
+      const bool kAllowLocals = false;
+      impl()->DesugarBindingInForEachStatement(
+          &for_info, &body_block, &each_variable, kAllowLocals, CHECK_OK);
       body_block->statements()->Add(body, zone());
       body_block->set_scope(scope()->FinalizeBlockScope());
 

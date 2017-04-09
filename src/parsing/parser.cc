@@ -1480,9 +1480,10 @@ Block* Parser::BuildInitializationBlock(
   Block* result = factory()->NewBlock(
       NULL, 1, true, parsing_result->descriptor.declaration_pos);
   for (auto declaration : parsing_result->declarations) {
+    const bool kForceLocal = false;
     PatternRewriter::DeclareAndInitializeVariables(
         this, result, &(parsing_result->descriptor), &declaration, names,
-        CHECK_OK);
+        kForceLocal, CHECK_OK);
   }
   return result;
 }
@@ -1492,8 +1493,9 @@ void Parser::DeclareAndInitializeVariables(
     const DeclarationParsingResult::Declaration* declaration,
     ZoneList<const AstRawString*>* names, bool* ok) {
   DCHECK_NOT_NULL(block);
+  const bool kForceLocal = false;
   PatternRewriter::DeclareAndInitializeVariables(
-      this, block, declaration_descriptor, declaration, names, ok);
+      this, block, declaration_descriptor, declaration, names, kForceLocal, ok);
 }
 
 Statement* Parser::DeclareFunction(const AstRawString* variable_name,
@@ -1704,9 +1706,10 @@ void Parser::RewriteCatchPattern(CatchInfo* catch_info, bool* ok) {
 
     catch_info->init_block =
         factory()->NewBlock(nullptr, 8, true, kNoSourcePosition);
+    const bool kForceLocal = false;
     PatternRewriter::DeclareAndInitializeVariables(
         this, catch_info->init_block, &descriptor, &decl,
-        &catch_info->bound_names, ok);
+        &catch_info->bound_names, kForceLocal, ok);
   } else {
     catch_info->bound_names.Add(catch_info->name, zone());
   }
@@ -2008,13 +2011,20 @@ Block* Parser::RewriteForVarInLegacy(const ForInfo& for_info) {
 void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
                                               Block** body_block,
                                               Expression** each_variable,
-                                              bool* ok) {
+                                              bool allow_locals, bool* ok) {
   DCHECK(for_info->parsing_result.declarations.length() == 1);
   DeclarationParsingResult::Declaration& decl =
       for_info->parsing_result.declarations[0];
   Variable* temp = NewTemporary(ast_value_factory()->dot_for_string());
   auto each_initialization_block =
       factory()->NewBlock(nullptr, 1, true, kNoSourcePosition);
+
+  // If none of the declared LET variables may have been captured, and no
+  // yield/await or eval occurs, there is no need to rewrite.
+  bool force_local = allow_locals && !scope()->inner_scope_calls_eval() &&
+                     !scope()->inner_scope_suspends() &&
+                     !scope()->ContainsInnerFunctionScope();
+
   {
     auto descriptor = for_info->parsing_result.descriptor;
     descriptor.declaration_pos = kNoSourcePosition;
@@ -2030,7 +2040,8 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
 
     PatternRewriter::DeclareAndInitializeVariables(
         this, each_initialization_block, &descriptor, &decl,
-        collect_names ? &for_info->bound_names : nullptr, CHECK_OK_VOID);
+        collect_names ? &for_info->bound_names : nullptr, force_local,
+        CHECK_OK_VOID);
 
     // Annex B.3.5 prohibits the form
     // `try {} catch(e) { for (var e of {}); }`
@@ -2206,6 +2217,38 @@ Statement* Parser::InitializeForOfStatement(
                   : for_of;
 }
 
+bool Parser::ContainsSuspendOrEvalOrFunction(AstNode* node) {
+  class Checker : public AstTraversalVisitor<Checker> {
+   public:
+    Checker(uintptr_t stack_limit, AstNode* root)
+        : AstTraversalVisitor<Checker>(stack_limit, root) {}
+    ~Checker() {}
+    bool VisitNode(AstNode* node) { return !found_; }
+    bool VisitExpression(Expression* node) { return !found_; }
+
+    void VisitCall(Call* call) {
+      if (call->is_possibly_eval()) {
+        found_ = true;
+      } else {
+        AstTraversalVisitor<Checker>::VisitCall(call);
+      }
+    }
+
+    void VisitFunctionLiteral(FunctionLiteral* literal) { found_ = true; }
+
+    void VisitSuspend(Suspend* suspend) { found_ = true; }
+
+    inline bool found() const { return found_; }
+
+   private:
+    bool found_ = false;
+  };
+
+  Checker checker(stack_limit(), node);
+  checker.Run();
+  return checker.found();
+}
+
 Statement* Parser::DesugarLexicalBindingsInForStatement(
     ForStatement* loop, Statement* init, Expression* cond, Statement* next,
     Statement* body, Scope* inner_scope, const ForInfo& for_info, bool* ok) {
@@ -2245,6 +2288,24 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
   //      }}
   //    }
   //  }
+
+  // If none of the declared LET variables may have been captured, and no
+  // yield/await or eval occurs, there is no need to rewrite.
+  if (!inner_scope->inner_scope_calls_eval() &&
+      !inner_scope->inner_scope_suspends() &&
+      !inner_scope->ContainsInnerFunctionScope() &&
+      !ContainsSuspendOrEvalOrFunction(init) &&
+      !ContainsSuspendOrEvalOrFunction(cond) &&
+      !ContainsSuspendOrEvalOrFunction(next)) {
+    // Don't allow these variables to be context allocated
+    Scope* decl_scope = for_info.parsing_result.descriptor.scope;
+    for (auto name : for_info.bound_names) {
+      Variable* var = decl_scope->LookupLocal(name);
+      DCHECK_NOT_NULL(var);
+      var->set_has_forced_local_allocation(true);
+    }
+    return nullptr;
+  }
 
   DCHECK(for_info.bound_names.length() > 0);
   ZoneList<Variable*> temps(for_info.bound_names.length(), zone());
@@ -3037,7 +3098,7 @@ Block* Parser::BuildParameterInitializationBlock(
     DeclarationParsingResult::Declaration decl(
         parameter->pattern, parameter->initializer_end_position, initial_value);
     PatternRewriter::DeclareAndInitializeVariables(
-        this, param_block, &descriptor, &decl, nullptr, CHECK_OK);
+        this, param_block, &descriptor, &decl, nullptr, false, CHECK_OK);
 
     if (param_block != init_block) {
       param_scope = param_scope->FinalizeBlockScope();

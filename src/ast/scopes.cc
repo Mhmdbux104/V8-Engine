@@ -5,6 +5,7 @@
 #include "src/ast/scopes.h"
 
 #include <set>
+#include <stack>
 
 #include "src/accessors.h"
 #include "src/ast/ast.h"
@@ -2107,6 +2108,7 @@ bool Scope::MustAllocateInContext(Variable* var) {
   // variables will have context allocation, even temporaries.  Otherwise
   // temporary variables are always stack-allocated.  Catch-bound variables are
   // always context-allocated.
+  if (var->has_forced_local_allocation()) return false;
   if (has_forced_context_allocation()) return true;
   if (var->mode() == TEMPORARY) return false;
   if (is_catch_scope()) return true;
@@ -2350,6 +2352,25 @@ int Scope::ContextLocalCount() const {
       function != nullptr && function->IsContextSlot();
   return num_heap_slots() - Context::MIN_CONTEXT_SLOTS -
          (is_function_var_in_context ? 1 : 0);
+}
+
+bool Scope::ContainsInnerFunctionScope() const {
+  std::stack<Scope*> scopes;
+  scopes.push(inner_scope_);
+layer:
+  do {
+    Scope* scope = scopes.top();
+    scopes.pop();
+    for (; scope != nullptr; scope = scope->sibling_) {
+      if (scope->is_function_scope()) return true;
+      if (scope->inner_scope_ != nullptr) {
+        scopes.push(scope);
+        scopes.push(scope->inner_scope_);
+        goto layer;
+      }
+    }
+  } while (!scopes.empty());
+  return false;
 }
 
 }  // namespace internal
