@@ -347,6 +347,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
       ZoneList<const AstRawString*>* labels, VariableProxy* expr, bool* ok);
   bool ContainsLabel(ZoneList<const AstRawString*>* labels,
                      const AstRawString* label);
+  bool ContainsSuspendOrEvalOrFunction(AstNode* node);
   Expression* RewriteReturn(Expression* return_value, int pos);
   Statement* RewriteSwitchStatement(Expression* tag,
                                     SwitchStatement* switch_statement,
@@ -397,7 +398,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
         Parser* parser, Block* block,
         const DeclarationDescriptor* declaration_descriptor,
         const DeclarationParsingResult::Declaration* declaration,
-        ZoneList<const AstRawString*>* names, bool* ok);
+        ZoneList<const AstRawString*>* names, bool force_local, bool* ok);
 
     static void RewriteDestructuringAssignment(Parser* parser,
                                                RewritableExpression* expr,
@@ -406,6 +407,9 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     static Expression* RewriteDestructuringAssignment(Parser* parser,
                                                       Assignment* assignment,
                                                       Scope* scope);
+
+    void set_force_local(bool force_local) { force_local_ = true; }
+    bool force_local() const { return force_local_; }
 
    private:
     PatternRewriter() {}
@@ -470,6 +474,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     ZoneList<const AstRawString*>* names_;
     Expression* current_value_;
     int recursion_level_;
+    bool force_local_ = false;
     bool* ok_;
 
     DEFINE_AST_VISITOR_MEMBERS_WITHOUT_STACKOVERFLOW()
@@ -496,7 +501,8 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   Block* RewriteForVarInLegacy(const ForInfo& for_info);
   void DesugarBindingInForEachStatement(ForInfo* for_info, Block** body_block,
-                                        Expression** each_variable, bool* ok);
+                                        Expression** each_variable,
+                                        bool allow_locals, bool* ok);
   Block* CreateForEachStatementTDZ(Block* init_block, const ForInfo& for_info,
                                    bool* ok);
 

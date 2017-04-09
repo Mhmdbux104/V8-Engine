@@ -5,6 +5,7 @@
 #include "src/ast/scopes.h"
 
 #include <set>
+#include <stack>
 
 #include "src/accessors.h"
 #include "src/ast/ast.h"
@@ -2107,6 +2108,7 @@ bool Scope::MustAllocateInContext(Variable* var) {
   // variables will have context allocation, even temporaries.  Otherwise
   // temporary variables are always stack-allocated.  Catch-bound variables are
   // always context-allocated.
+  if (var->has_forced_local_allocation()) return false;
   if (has_forced_context_allocation()) return true;
   if (var->mode() == TEMPORARY) return false;
   if (is_catch_scope()) return true;
@@ -2350,6 +2352,36 @@ int Scope::ContextLocalCount() const {
       function != nullptr && function->IsContextSlot();
   return num_heap_slots() - Context::MIN_CONTEXT_SLOTS -
          (is_function_var_in_context ? 1 : 0);
+}
+
+bool Scope::ContainsInnerFunctionScope() const {
+  if (!inner_scope_) return false;
+
+  // Use std::stack for recursion, as this functon can be called during parsing,
+  // and it's unknown if recursively calling ContainsInnerFunctionScope will be
+  // safe.
+  std::stack<Scope*> stack;
+  stack.push(inner_scope_);
+  static const int kMaxDepth = 32;
+
+  do {
+    Scope* scope = stack.top();
+    stack.pop();
+    DCHECK_NOT_NULL(scope);
+
+    if (scope->is_function_scope()) return true;
+    if (scope->sibling_) {
+      stack.push(scope->sibling_);
+      if (stack.size() >= kMaxDepth) return true;
+    }
+
+    if (scope->inner_scope_) {
+      stack.push(scope->inner_scope_);
+      if (stack.size() >= kMaxDepth) return true;
+    }
+  } while (stack.size());
+
+  return false;
 }
 
 }  // namespace internal
