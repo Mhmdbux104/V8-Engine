@@ -98,6 +98,13 @@ class Variable final : public ZoneObject {
     return InitializationFlagField::decode(bit_field_);
   }
 
+  bool has_forced_local_allocation() const {
+    return ForceLocalAllocationField::decode(bit_field_);
+  }
+  void set_has_forced_local_allocation(bool value) {
+    bit_field_ = ForceLocalAllocationField::update(bit_field_, value);
+  }
+
   int index() const { return index_; }
 
   bool IsReceiver() const {
@@ -156,6 +163,8 @@ class Variable final : public ZoneObject {
   class MaybeAssignedFlagField
       : public BitField16<MaybeAssignedFlag, InitializationFlagField::kNext,
                           2> {};
+  class ForceLocalAllocationField
+      : public BitField16<bool, MaybeAssignedFlagField::kNext, 1> {};
   Variable** next() { return &next_; }
   friend List;
 };

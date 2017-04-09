@@ -16,7 +16,7 @@ void Parser::PatternRewriter::DeclareAndInitializeVariables(
     Parser* parser, Block* block,
     const DeclarationDescriptor* declaration_descriptor,
     const DeclarationParsingResult::Declaration* declaration,
-    ZoneList<const AstRawString*>* names, bool* ok) {
+    ZoneList<const AstRawString*>* names, bool force_local, bool* ok) {
   PatternRewriter rewriter;
 
   DCHECK(block->ignore_completion_value());
@@ -31,6 +31,7 @@ void Parser::PatternRewriter::DeclareAndInitializeVariables(
   rewriter.names_ = names;
   rewriter.ok_ = ok;
   rewriter.recursion_level_ = 0;
+  rewriter.force_local_ = force_local;
 
   rewriter.RecurseIntoSubpattern(rewriter.pattern_, declaration->initializer);
 }
@@ -152,6 +153,7 @@ void Parser::PatternRewriter::VisitVariableProxy(VariableProxy* pattern) {
       outer_function_scope);
   if (!*ok_) return;
   DCHECK_NOT_NULL(var);
+  var->set_has_forced_local_allocation(force_local_);
   DCHECK(proxy->is_resolved());
   DCHECK(initializer_position_ != kNoSourcePosition);
   var->set_initializer_position(initializer_position_);
