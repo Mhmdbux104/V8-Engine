@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb08a6cd_616bc056",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-10T13:35:17Z",
+      "side": 1,
+      "message": "Any reason you changed this to int (meaning casts are needed in the callers now)? I\u0027m fine with the change if there was a reason",
+      "range": {
+        "startLine": 1346,
+        "startChar": 4,
+        "endLine": 1346,
+        "endChar": 7
+      },
+      "revId": "f61962967ec014304daf20db72d0606d3ec485d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79af4d28_ccce38ab",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-10T13:35:17Z",
+      "side": 1,
+      "message": "Any need to pass receiver mode now? I guess it\u0027s good for code clarity so I don\u0027t mind keeping it, but also would be fine removing it.",
+      "range": {
+        "startLine": 1391,
+        "startChar": 2,
+        "endLine": 1393,
+        "endChar": 27
+      },
+      "revId": "f61962967ec014304daf20db72d0606d3ec485d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
