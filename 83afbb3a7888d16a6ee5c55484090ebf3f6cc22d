@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b5511487_3afd3ca2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-10T13:27:47Z",
+      "side": 1,
+      "message": "1) Generators and AsyncFunctions force context allocation for all variables allocated, so anything declared in those automatically gets put in Context, whether it needs to be or not. In those situations, that would cause the check on line 2112 to return true. Can\u0027t have that! (Well, we could have that, but I was aiming for the behaviour to be consistent across all function kinds...)\n\n2) Looking closer, I don\u0027t believe it is correct, because it will avoid the catch scope and script scope requirements.\n\nIt should be more like\n\n```\nif (has_forced_context_allocation() \u0026\u0026 !var-\u003ehas_forced_local_allocation()) return true;\n// rest of the checks...\n```\n\nI\u0027ll factor that into the next change, if I keep working on this.",
+      "parentUuid": "3953b2cf_1909dff7",
+      "range": {
+        "startLine": 2111,
+        "startChar": 11,
+        "endLine": 2111,
+        "endChar": 38
+      },
+      "revId": "83afbb3a7888d16a6ee5c55484090ebf3f6cc22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd4cdeff_6647e7a1",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-10T08:02:54Z",
       "side": 1,
       "message": "Would it make sense to make this accurate, i.e., record it in the Scope? (I\u0027ll also need the \"is leaf function\" information for the skipping inner funcs feature.)",
+      "range": {
+        "startLine": 2357,
+        "startChar": 12,
+        "endLine": 2357,
+        "endChar": 38
+      },
+      "revId": "83afbb3a7888d16a6ee5c55484090ebf3f6cc22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60a744e7_60d2935b",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-10T13:27:47Z",
+      "side": 1,
+      "message": "Yes, that would be a lot nicer than this.",
+      "parentUuid": "fd4cdeff_6647e7a1",
       "range": {
         "startLine": 2357,
         "startChar": 12,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "38db2373_a4019d2d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-10T13:27:47Z",
+      "side": 1,
+      "message": "Right, as noted on the other comment, this shouldn\u0027t actually \"force\" local allocation, it\u0027s more like \"prefer\" local allocation. The Scope system should still ultimately have control over this.",
+      "parentUuid": "04a6341e_6bf44d29",
+      "range": {
+        "startLine": 2024,
+        "startChar": 7,
+        "endLine": 2024,
+        "endChar": 18
+      },
+      "revId": "83afbb3a7888d16a6ee5c55484090ebf3f6cc22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "015b204a_aaa49ea8",
         "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2017-04-10T08:02:54Z",
       "side": 1,
       "message": "Could you also add tests for the cases where the loop variable should not be stack allocated (for all the different cases which force it to be context allocated)?",
+      "range": {
+        "startLine": 2488,
+        "startChar": 5,
+        "endLine": 2488,
+        "endChar": 20
+      },
+      "revId": "83afbb3a7888d16a6ee5c55484090ebf3f6cc22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce90ae6_13adce3d",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2488,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-10T13:27:47Z",
+      "side": 1,
+      "message": "There are a few of those in here already (the ones featuring yield/await), but I\u0027ll add some with eval() and closures as well.",
+      "parentUuid": "015b204a_aaa49ea8",
       "range": {
         "startLine": 2488,
         "startChar": 5,
