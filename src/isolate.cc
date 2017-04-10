@@ -322,10 +322,11 @@ void Isolate::PushStackTraceAndDie(unsigned int magic, void* ptr1, void* ptr2,
   // TODO(dcarney): convert buffer to utf8?
   base::OS::PrintError("Stacktrace (%x-%x) %p %p: %s\n", magic, magic2, ptr1,
                        ptr2, reinterpret_cast<char*>(buffer));
-  PushCodeObjectsAndDie(0xdeadc0de);
+  PushCodeObjectsAndDie(0xdeadc0de, ptr1, ptr2, 0xdeadc0de);
 }
 
-void Isolate::PushCodeObjectsAndDie(unsigned int magic) {
+void Isolate::PushCodeObjectsAndDie(unsigned int magic, void* ptr1, void* ptr2,
+                                    unsigned int magic2) {
   const int kMaxCodeObjects = 16;
   // Mark as volatile to lower the probability of optimizing code_objects
   // away.
@@ -339,10 +340,12 @@ void Isolate::PushCodeObjectsAndDie(unsigned int magic) {
   // Keep the top raw code object pointers on the stack in the hope that the
   // corresponding pages end up more frequently in the minidump.
   base::OS::PrintError(
-      "\nCodeObjects (%p length=%i): 1:%p 2:%p 3:%p 4:%p...\n\n",
-      static_cast<void*>(code_objects[0]), numCodeObjects,
-      static_cast<void*>(code_objects[0]), static_cast<void*>(code_objects[1]),
-      static_cast<void*>(code_objects[2]), static_cast<void*>(code_objects[4]));
+      "\nCodeObjects (%p length=%i): 1:%p 2:%p 3:%p 4:%p..."
+      "\n   magic1=%x magic2=%x ptr1=%x ptr2=%x\n\n",
+      magic1, magic2, ptr1, ptr2, static_cast<void*>(code_objects[0]),
+      numCodeObjects, static_cast<void*>(code_objects[0]),
+      static_cast<void*>(code_objects[1]), static_cast<void*>(code_objects[2]),
+      static_cast<void*>(code_objects[4]));
   base::OS::Abort();
 }
 
