@@ -98,6 +98,16 @@ class Variable final : public ZoneObject {
     return InitializationFlagField::decode(bit_field_);
   }
 
+  bool prefer_local_allocation() const {
+    return PreferLocalAllocationField::decode(bit_field_);
+  }
+  void set_prefer_local_allocation(bool value) {
+    // Forced local allocation not supported in FCG+CS
+    if (FLAG_ignition) {
+      bit_field_ = PreferLocalAllocationField::update(bit_field_, value);
+    }
+  }
+
   int index() const { return index_; }
 
   bool IsReceiver() const {
@@ -156,6 +166,8 @@ class Variable final : public ZoneObject {
   class MaybeAssignedFlagField
       : public BitField16<MaybeAssignedFlag, InitializationFlagField::kNext,
                           2> {};
+  class PreferLocalAllocationField
+      : public BitField16<bool, MaybeAssignedFlagField::kNext, 1> {};
   Variable** next() { return &next_; }
   friend List;
 };

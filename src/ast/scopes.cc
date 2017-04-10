@@ -5,6 +5,7 @@
 #include "src/ast/scopes.h"
 
 #include <set>
+#include <stack>
 
 #include "src/accessors.h"
 #include "src/ast/ast.h"
@@ -352,6 +353,10 @@ void Scope::SetDefaults() {
   is_declaration_scope_ = false;
 
   must_use_preparsed_scope_data_ = false;
+
+  inner_scope_suspends_ = false;
+
+  has_inner_function_scope_ = false;
 }
 
 bool Scope::HasSimpleParameters() {
@@ -2107,7 +2112,9 @@ bool Scope::MustAllocateInContext(Variable* var) {
   // variables will have context allocation, even temporaries.  Otherwise
   // temporary variables are always stack-allocated.  Catch-bound variables are
   // always context-allocated.
-  if (has_forced_context_allocation()) return true;
+  if (has_forced_context_allocation() && !var->prefer_local_allocation()) {
+    return true;
+  }
   if (var->mode() == TEMPORARY) return false;
   if (is_catch_scope()) return true;
   if ((is_script_scope() || is_eval_scope()) &&
