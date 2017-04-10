@@ -3348,3 +3348,139 @@ MaybeHandle<Code> LazyCompilationOrchestrator::CompileLazy(
   DCHECK_EQ(Code::WASM_FUNCTION, ret->kind());
   return handle(ret, isolate);
 }
+
+void StreamingCompilation::ReadSectionIDNext() {
+  state_ = StreamingState::SectionID;
+  byte_buffer_.reset(&section_id_);
+  offset_ = 0;
+  remaining_bytes_ = 1;
+}
+
+void StreamingCompilation::ReadSectionLengthNext() {
+  state_ = StreamingState::SectionLength;
+  byte_buffer_.reset(length_buffer_);
+  offset_ = 0;
+  remaining_bytes_ = kNumBytesLength_;
+}
+
+void StreamingCompilation::ReadPayloadNext(size_t length) {
+  state_ = StreamingState::Payload;
+  byte_buffer_.reset(new uint8_t[length]);
+  offset_ = 0;
+  remaining_bytes_ = length;
+}
+
+namespace {
+
+void error(ErrorThrower* thrower, Decoder* decoder) {
+  int* tmp = nullptr;
+  Result<int*> result = decoder->toResult(tmp);
+  thrower->CompileFailed("Wasm decoding failed", result);
+}
+
+void PRINTF_FORMAT(2, 3)
+    errorf(ErrorThrower* thrower, const char* format, ...) {
+  va_list arguments;
+  va_start(arguments, format);
+  thrower->CompileError(format, arguments);
+  va_end(arguments);
+}
+}  // namespace
+
+#define BYTES(x) (x & 0xff), (x >> 8) & 0xff, (x >> 16) & 0xff, (x >> 24) & 0xff
+
+size_t StreamingCompilation::ReadNext() {
+  switch (state_) {
+    case StreamingState::ModuleHeader: {
+      Decoder decoder(length_buffer_, length_buffer_ + kNumBytesLength_);
+      if (decoder.failed()) {
+        error(&thrower_, &decoder);
+        return 0;
+      }
+      uint32_t magic_word = decoder.consume_u32("wasm magic");
+      if (magic_word != kWasmMagic) {
+        errorf(&thrower_,
+               "expected magic word %02x %02x %02x %02x, "
+               "found %02x %02x %02x %02x",
+               BYTES(kWasmMagic), BYTES(magic_word));
+      }
+      uint32_t magic_version = decoder.consume_u32("wasm version");
+      if (magic_version != kWasmVersion) {
+        state_ = StreamingState::Error;
+
+        // TODO(ahaas): error.
+      }
+      ReadSectionIDNext();
+      return 0;
+    }
+    case StreamingState::SectionID: {
+      // The section-ID buffer is stack allocated, we need to release it.
+      byte_buffer_.release();
+      ReadSectionLengthNext();
+      return 0;
+    }
+    case StreamingState::SectionLength: {
+      Decoder decoder(length_buffer_, length_buffer_ + kNumBytesLength_);
+      segment_length = static_cast<size_t>(decoder.consume_i32v());
+      // The section-length buffer is stack allocated, we need to release it.
+      byte_buffer_.release();
+      ReadPayloadNext(segment_length);
+      return kNumBytesLength_ - (decoder.pc() - length_buffer_);
+    }
+    case StreamingState::Payload: {
+      ReadSectionIDNext();
+      return 0;
+    }
+    default:
+      UNREACHABLE();
+  }
+  return 0;
+}
+
+size_t read_bytes(const uint8_t* source, size_t source_length, uint8_t* target,
+                  size_t target_length) {
+  size_t num_bytes = std::min(source_length, target_length);
+  memcpy(target, source, num_bytes);
+  return num_bytes;
+}
+
+void StreamingCompilation::OnBytesReceived(const uint8_t* bytes, size_t size) {
+  if (state_ == StreamingState::Error) {
+    return;
+  }
+  size_t num_bytes_read = 0;
+  while (num_bytes_read == size) {
+    num_bytes_read =
+        read_bytes(bytes, size, byte_buffer_.get() + offset_, remaining_bytes_);
+    remaining_bytes_ -= num_bytes_read;
+    if (remaining_bytes_ == 0) {
+      num_bytes_read -= ReadNext();
+    }
+  }
+
+  std::unique_ptr<uint8_t[]> cloned_bytes(new uint8_t[size]);
+  memcpy(cloned_bytes.get(), bytes, size);
+  received_buffers_.push_back(
+      Buffer(std::unique_ptr<const uint8_t[]>(
+                 const_cast<const uint8_t*>(cloned_bytes.release())),
+             size));
+  total_size_ += size;
+}
+
+MaybeHandle<WasmModuleObject> StreamingCompilation::Finish() {
+  std::unique_ptr<uint8_t[]> wire_bytes(new uint8_t[total_size_]);
+
+  uint8_t* start = wire_bytes.get();
+  uint8_t* end = wire_bytes.get() + total_size_;
+  uint8_t* insert_at = start;
+
+  for (size_t i = 0; i < received_buffers_.size(); ++i) {
+    const Buffer& buff = received_buffers_[i];
+    memcpy(insert_at, buff.first.get(), buff.second);
+    insert_at += buff.second;
+  }
+
+  return SyncCompile(isolate_, &thrower_, ModuleWireBytes(start, end));
+}
+
+bool StreamingCompilation::FinishForTesting() { return !thrower_.error(); }
