@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "857a8433_f6d299f1",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-10T08:04:40Z",
+      "side": 1,
+      "message": "Ignore these extra \"__\" - I removed the underscores before I realized it would make the patch unreviewable, so tried to add them back for this patchset but added them to a couple of extra places they shouldn\u0027t be. They are all gone in patch set 3.",
+      "range": {
+        "startLine": 238,
+        "startChar": 39,
+        "endLine": 238,
+        "endChar": 42
+      },
+      "revId": "4ca51a62447d3ddc8d44a97593ce8a1b74577bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
