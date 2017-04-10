@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "f5654bd5_72adfae5",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-10T13:11:39Z",
+      "side": 1,
+      "message": "maybe a different name than AssemblerBase given that AssemblerBase is a real class also?",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 44
+      },
+      "revId": "4ca51a62447d3ddc8d44a97593ce8a1b74577bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3483a31_c0d3f0b5",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-10T13:11:39Z",
+      "side": 1,
+      "message": "nit: private?",
+      "range": {
+        "startLine": 44,
+        "startChar": 9,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "4ca51a62447d3ddc8d44a97593ce8a1b74577bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad429015_bd6ec060",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-10T13:11:39Z",
+      "side": 1,
+      "message": "nit: If you wanted to keep the diff clean, you could define this out-of-line.",
+      "range": {
+        "startLine": 166,
+        "startChar": 7,
+        "endLine": 166,
+        "endChar": 17
+      },
+      "revId": "4ca51a62447d3ddc8d44a97593ce8a1b74577bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "857a8433_f6d299f1",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 2
@@ -18,6 +87,52 @@
         "startChar": 39,
         "endLine": 238,
         "endChar": 42
+      },
+      "revId": "4ca51a62447d3ddc8d44a97593ce8a1b74577bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4722542_e0ac5f35",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-10T13:11:39Z",
+      "side": 1,
+      "message": "nit: Store",
+      "range": {
+        "startLine": 255,
+        "startChar": 17,
+        "endLine": 255,
+        "endChar": 20
+      },
+      "revId": "4ca51a62447d3ddc8d44a97593ce8a1b74577bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b912ea6e_5a87e311",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-10T13:11:39Z",
+      "side": 1,
+      "message": "why define as unreachable instead of skipping the definition entirely?",
+      "range": {
+        "startLine": 321,
+        "startChar": 2,
+        "endLine": 321,
+        "endChar": 13
       },
       "revId": "4ca51a62447d3ddc8d44a97593ce8a1b74577bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
