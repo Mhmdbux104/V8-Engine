@@ -46,6 +46,30 @@
       "revId": "d7532b8ccfcabedf0d94be39a7f07db46cce13f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dec4291_0a395e9e",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForIn.golden",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-10T14:31:06Z",
+      "side": 1,
+      "message": "As discussed, I\u0027ll add this as a TODO.",
+      "parentUuid": "ea258bed_6d96c1b6",
+      "range": {
+        "startLine": 167,
+        "startChar": 16,
+        "endLine": 167,
+        "endChar": 30
+      },
+      "revId": "d7532b8ccfcabedf0d94be39a7f07db46cce13f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
