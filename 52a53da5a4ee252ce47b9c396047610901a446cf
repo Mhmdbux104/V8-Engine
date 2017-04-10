@@ -22,6 +22,30 @@
       "revId": "52a53da5a4ee252ce47b9c396047610901a446cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a621003_32707dc8",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-10T08:18:16Z",
+      "side": 0,
+      "message": "I added a DCHECK where we assign the offset.",
+      "parentUuid": "e79e9ebf_5d011967",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "52a53da5a4ee252ce47b9c396047610901a446cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
