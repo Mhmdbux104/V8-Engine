@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3953b2cf_1909dff7",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-10T08:02:54Z",
+      "side": 1,
+      "message": "1) Why does this change anything?\n\nWhich of the branches below returning true was hit before this CL?\n\nFirst I thought it\u0027s the is_script_scope() \u0026\u0026 IsLexicalVariableMode() one, but in your tests, the loop is inside a function.\n\n2) Why is this correct?\n\nWhy don\u0027t the true-returning branches below apply? Is it because we carefully set has_forced_local_allocation() only when the inner scope doesn\u0027t call eval etc.? Can you add DCHECKs?",
+      "range": {
+        "startLine": 2111,
+        "startChar": 11,
+        "endLine": 2111,
+        "endChar": 38
+      },
+      "revId": "83afbb3a7888d16a6ee5c55484090ebf3f6cc22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4cdeff_6647e7a1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-10T08:02:54Z",
+      "side": 1,
+      "message": "Would it make sense to make this accurate, i.e., record it in the Scope? (I\u0027ll also need the \"is leaf function\" information for the skipping inner funcs feature.)",
+      "range": {
+        "startLine": 2357,
+        "startChar": 12,
+        "endLine": 2357,
+        "endChar": 38
+      },
+      "revId": "83afbb3a7888d16a6ee5c55484090ebf3f6cc22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a6341e_6bf44d29",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-10T08:02:54Z",
+      "side": 1,
+      "message": "Now the context allocation logic is split between parser and Scope... it should be in one place.",
+      "range": {
+        "startLine": 2024,
+        "startChar": 7,
+        "endLine": 2024,
+        "endChar": 18
+      },
+      "revId": "83afbb3a7888d16a6ee5c55484090ebf3f6cc22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015b204a_aaa49ea8",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2488,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-10T08:02:54Z",
+      "side": 1,
+      "message": "Could you also add tests for the cases where the loop variable should not be stack allocated (for all the different cases which force it to be context allocated)?",
+      "range": {
+        "startLine": 2488,
+        "startChar": 5,
+        "endLine": 2488,
+        "endChar": 20
+      },
+      "revId": "83afbb3a7888d16a6ee5c55484090ebf3f6cc22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
