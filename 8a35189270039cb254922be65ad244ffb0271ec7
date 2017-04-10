@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f792156_fa47634f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-10T13:40:53Z",
+      "side": 1,
+      "message": "merge looks fine, but I would have made this use equals instead of constructor to make it clear builder()-\u003eLocal returns a register, not an integer.",
+      "range": {
+        "startLine": 895,
+        "startChar": 17,
+        "endLine": 895,
+        "endChar": 28
+      },
+      "revId": "8a35189270039cb254922be65ad244ffb0271ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
