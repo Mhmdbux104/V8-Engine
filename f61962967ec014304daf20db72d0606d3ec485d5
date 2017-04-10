@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2373a8f1_738737a0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-10T13:47:01Z",
+      "side": 1,
+      "message": "the (weak) reasoning was that the iteration over registers uses the register constructor, which takes an int. I can push the cast around if you think it\u0027s worth it.",
+      "parentUuid": "eb08a6cd_616bc056",
+      "range": {
+        "startLine": 1346,
+        "startChar": 4,
+        "endLine": 1346,
+        "endChar": 7
+      },
+      "revId": "f61962967ec014304daf20db72d0606d3ec485d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79af4d28_ccce38ab",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-10T13:35:17Z",
       "side": 1,
       "message": "Any need to pass receiver mode now? I guess it\u0027s good for code clarity so I don\u0027t mind keeping it, but also would be fine removing it.",
+      "range": {
+        "startLine": 1391,
+        "startChar": 2,
+        "endLine": 1393,
+        "endChar": 27
+      },
+      "revId": "f61962967ec014304daf20db72d0606d3ec485d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "387ad173_b6c9fe1d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-10T13:47:01Z",
+      "side": 1,
+      "message": "Yeah, I was wondering the same thing as I was writing this DCHECK. I like it for clarity and the tiny performance benefit of not having to go through the switch, but more importantly as a placeholder if we ever add a receiver mode operand to call bytecodes.",
+      "parentUuid": "79af4d28_ccce38ab",
       "range": {
         "startLine": 1391,
         "startChar": 2,
