@@ -624,6 +624,9 @@ namespace internal {
   TFC(StrictEqual, Compare, 1)                                                 \
   TFC(AddWithFeedback, BinaryOpWithVector, 1)                                  \
   TFC(SubtractWithFeedback, BinaryOpWithVector, 1)                             \
+  TFS(MultiplyWithFeedback, BinaryOpWithVector, 1)                             \
+  TFS(DivideWithFeedback, BinaryOpWithVector, 1)                               \
+  TFS(ModulusWithFeedback, BinaryOpWithVector, 1)                              \
                                                                                \
   /* Object */                                                                 \
   CPP(ObjectAssign)                                                            \
