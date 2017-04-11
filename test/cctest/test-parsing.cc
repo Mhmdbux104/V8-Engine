@@ -10161,3 +10161,81 @@ TEST(AsyncGeneratorErrors) {
   RunParserSyncTest(context_data, statement_data, kError, NULL, 0, always_flags,
                     arraysize(always_flags));
 }
+
+TEST(LexicalLoopVariable) {
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+  LocalContext env;
+  typedef std::function<void(const i::ParseInfo& info, i::DeclarationScope*)>
+      TestCB;
+  auto TestProgram = [isolate](const char* program, TestCB test) {
+    i::Factory* const factory = isolate->factory();
+    i::Handle<i::String> source =
+        factory->NewStringFromUtf8(i::CStrVector(program)).ToHandleChecked();
+    i::Handle<i::Script> script = factory->NewScript(source);
+    i::ParseInfo info(script);
+
+    info.set_allow_lazy_parsing(false);
+    CHECK(i::parsing::ParseProgram(&info, isolate));
+    CHECK(i::Rewriter::Rewrite(&info, isolate));
+    i::DeclarationScope::Analyze(&info, isolate, i::AnalyzeMode::kRegular);
+    CHECK(info.literal() != NULL);
+
+    i::DeclarationScope* script_scope = info.literal()->scope();
+    CHECK(script_scope->is_script_scope());
+
+    test(info, script_scope);
+  };
+
+  const char* src =
+      "function loop() {"
+      "  for (let loop_var = 0; loop_var < 10; ++loop_var) {"
+      "  }"
+      "  eval('0');"
+      "}";
+
+  TestProgram(src, [=](const i::ParseInfo& info, i::DeclarationScope* s) {
+    // Check `let` loop variable is a stack local
+    i::Scope* fn = s->inner_scope();
+    CHECK(fn->is_function_scope());
+
+    i::Scope* loop_block = fn->inner_scope();
+    CHECK(loop_block->is_block_scope());
+
+    const i::AstRawString* var_name =
+        info.ast_value_factory()->GetOneByteString("loop_var");
+    i::Variable* loop_var = loop_block->LookupLocal(var_name);
+    CHECK_NOT_NULL(loop_var);
+    CHECK(loop_var->IsStackLocal());
+    CHECK_EQ(loop_block->ContextLocalCount(), 0);
+    CHECK_EQ(loop_block->inner_scope()->ContextLocalCount(), 0);
+  });
+
+  const char* src2 =
+      "function loop() {"
+      "  for (let loop_var = 0; loop_var < 10; ++loop_var) {"
+      "    eval('0');"
+      "  }"
+      "}";
+  TestProgram(src2, [=](const i::ParseInfo& info, i::DeclarationScope* s) {
+    // Check `let` loop variable is not a stack local, and is duplicated in the
+    // loop body to ensure capturing can work correctly.
+    i::Scope* fn = s->inner_scope();
+    CHECK(fn->is_function_scope());
+
+    i::Scope* loop_block = fn->inner_scope();
+    CHECK(loop_block->is_block_scope());
+
+    const i::AstRawString* var_name =
+        info.ast_value_factory()->GetOneByteString("loop_var");
+    i::Variable* loop_var = loop_block->LookupLocal(var_name);
+    CHECK_NOT_NULL(loop_var);
+    CHECK(loop_var->IsContextSlot());
+    CHECK_EQ(loop_block->ContextLocalCount(), 1);
+
+    i::Variable* loop_var2 = loop_block->inner_scope()->LookupLocal(var_name);
+    CHECK_NE(loop_var, loop_var2);
+    CHECK(loop_var2->IsContextSlot());
+    CHECK_EQ(loop_block->inner_scope()->ContextLocalCount(), 1);
+  });
+}
