@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99ac3e78_f8c01d1e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 5736,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-11T21:27:36Z",
+      "side": 1,
+      "message": "This change came from test failures when I was writing cctest cases for this, because the hidden scope was ending up as a leaf scope but didn\u0027t have an end position, fwiw.",
+      "revId": "ff92ba562196d442419871ec061ea9e09b1ba3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
