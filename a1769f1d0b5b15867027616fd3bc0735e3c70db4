@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cec239a_7f643735",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-04-11T11:42:56Z",
+      "side": 1,
+      "message": "nit, maybe call this FinishAllNow()?",
+      "revId": "a1769f1d0b5b15867027616fd3bc0735e3c70db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
