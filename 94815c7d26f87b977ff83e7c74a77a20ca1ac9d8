@@ -16,6 +16,24 @@
       "revId": "94815c7d26f87b977ff83e7c74a77a20ca1ac9d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12a1706c_82ef414b",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-11T09:51:47Z",
+      "side": 1,
+      "message": "After this change we do, because this case was unified with the previous \"function_info-\u003etype-\u003eIsA(AsmType::None())\" case. Overall the duplication went down by two.",
+      "parentUuid": "37ad58ea_08df5597",
+      "revId": "94815c7d26f87b977ff83e7c74a77a20ca1ac9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
