@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a933ddec_73cf7168",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-11T18:21:07Z",
+      "side": 1,
+      "message": "I believe this is cheaper than the ast-walker in the earlier patch-set, with less of a risk of causing stack overflows when they didn\u0027t occur previously.",
+      "revId": "15339e50980bc35fb2aeec8c39504fc18aa08813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae79aa03_03486755",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-11T18:21:07Z",
+      "side": 1,
+      "message": "typo to be fixed before landing",
+      "revId": "15339e50980bc35fb2aeec8c39504fc18aa08813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b192af_027b7909",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-11T18:21:07Z",
+      "side": 1,
+      "message": "RecordFunction() kept around because Marja said it might be useful, but it\u0027s not strictly needed by this CL now. Happy to delete it.",
+      "revId": "15339e50980bc35fb2aeec8c39504fc18aa08813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48cd7a35_d7aab078",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 5766,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-11T18:21:07Z",
+      "side": 1,
+      "message": "this seems to be necessary, otherwise you end up with 2 copies of the `init` node in the AST. This is particularly a problem when destructuring is involved, as this causes Ignition to fail some assertions.",
+      "revId": "15339e50980bc35fb2aeec8c39504fc18aa08813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
