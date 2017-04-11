@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0208de87_7bc292e8",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-11T13:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a8aa7d_20964cda",
+      "range": {
+        "startLine": 376,
+        "startChar": 12,
+        "endLine": 376,
+        "endChar": 16
+      },
+      "revId": "44493be4781200597283bef043bd8a6843cde766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cd5ebca_1caed521",
         "filename": "src/asmjs/asm-parser.cc",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-04-11T13:21:31Z",
       "side": 1,
       "message": "Can we output the location of \"g()\", or the name \"g\"?\nLooks like the name is available via info.function_builder.name_ (currently a private field).",
+      "revId": "44493be4781200597283bef043bd8a6843cde766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa9ea42f_309151bc",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-11T13:39:49Z",
+      "side": 1,
+      "message": "As discussed offline: Currently this would require to allocate the \"const char*\" for the resulting warning message. I totally agree that our current asm.js warning messages could be more descriptive in general. I would however like to defer tackling this problem until a later time. WDYT?",
+      "parentUuid": "4cd5ebca_1caed521",
       "revId": "44493be4781200597283bef043bd8a6843cde766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
