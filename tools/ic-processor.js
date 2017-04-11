@@ -23,9 +23,9 @@ function readFile(fileName) {
  */
 function parseState(s) {
   switch (s) {
-  case "": return Profile.CodeState.COMPILED;
-  case "~": return Profile.CodeState.OPTIMIZABLE;
-  case "*": return Profile.CodeState.OPTIMIZED;
+    case "": return Profile.CodeState.COMPILED;
+    case "~": return Profile.CodeState.OPTIMIZABLE;
+    case "*": return Profile.CodeState.OPTIMIZED;
   }
   throw new Error("unknown code state: " + s);
 }
@@ -33,44 +33,62 @@ function parseState(s) {
 
 function IcProcessor() {
   var propertyICParser = [parseInt, parseInt, parseInt, null, null, parseInt,
-                          null, null, null];
+    null, null, null
+  ];
   LogReader.call(this, {
-      'code-creation': {
-          parsers: [null, parseInt, parseInt, parseInt, null, 'var-args'],
-          processor: this.processCodeCreation },
-      'code-move': { parsers: [parseInt, parseInt],
-          processor: this.processCodeMove },
-      'code-delete': { parsers: [parseInt],
-          processor: this.processCodeDelete },
-      'sfi-move': { parsers: [parseInt, parseInt],
-          processor: this.processFunctionMove },
-      'LoadIC': {
-        parsers : propertyICParser,
-        processor: this.processPropertyIC.bind(this, "LoadIC") },
-      'StoreIC': {
-        parsers : propertyICParser,
-        processor: this.processPropertyIC.bind(this, "StoreIC") },
-      'KeyedLoadIC': {
-        parsers : propertyICParser,
-        processor: this.processPropertyIC.bind(this, "KeyedLoadIC") },
-      'KeyedStoreIC': {
-        parsers : propertyICParser,
-        processor: this.processPropertyIC.bind(this, "KeyedStoreIC") },
-      'CompareIC': {
-        parsers : [parseInt, parseInt, parseInt, parseInt, null, null, null,
-                   null, null, null, null],
-        processor: this.processCompareIC },
-      'BinaryOpIC': {
-        parsers : [parseInt, parseInt, parseInt, parseInt, null, null,
-                   parseInt],
-        processor: this.processBinaryOpIC },
-      'ToBooleanIC': {
-        parsers : [parseInt, parseInt, parseInt, parseInt, null, null],
-        processor: this.processToBooleanIC },
-      'PatchIC': {
-        parsers : [parseInt, parseInt, parseInt],
-        processor: this.processPatchIC },
-      });
+    'code-creation': {
+      parsers: [null, parseInt, parseInt, parseInt, null, 'var-args'],
+      processor: this.processCodeCreation
+    },
+    'code-move': {
+      parsers: [parseInt, parseInt],
+      processor: this.processCodeMove
+    },
+    'code-delete': {
+      parsers: [parseInt],
+      processor: this.processCodeDelete
+    },
+    'sfi-move': {
+      parsers: [parseInt, parseInt],
+      processor: this.processFunctionMove
+    },
+    'LoadIC': {
+      parsers: propertyICParser,
+      processor: this.processPropertyIC.bind(this, "LoadIC")
+    },
+    'StoreIC': {
+      parsers: propertyICParser,
+      processor: this.processPropertyIC.bind(this, "StoreIC")
+    },
+    'KeyedLoadIC': {
+      parsers: propertyICParser,
+      processor: this.processPropertyIC.bind(this, "KeyedLoadIC")
+    },
+    'KeyedStoreIC': {
+      parsers: propertyICParser,
+      processor: this.processPropertyIC.bind(this, "KeyedStoreIC")
+    },
+    'CompareIC': {
+      parsers: [parseInt, parseInt, parseInt, parseInt, null, null, null,
+        null, null, null, null
+      ],
+      processor: this.processCompareIC
+    },
+    'BinaryOpIC': {
+      parsers: [parseInt, parseInt, parseInt, parseInt, null, null,
+        parseInt
+      ],
+      processor: this.processBinaryOpIC
+    },
+    'ToBooleanIC': {
+      parsers: [parseInt, parseInt, parseInt, parseInt, null, null],
+      processor: this.processToBooleanIC
+    },
+    'PatchIC': {
+      parsers: [parseInt, parseInt, parseInt],
+      processor: this.processPatchIC
+    },
+  });
   this.deserializedEntriesNames_ = [];
   this.profile_ = new Profile();
 
@@ -148,48 +166,48 @@ IcProcessor.prototype.formatName = function(entry) {
   return array[1];
 }
 
-IcProcessor.prototype.processPropertyIC = function (
+IcProcessor.prototype.processPropertyIC = function(
     type, pc, line, column, old_state, new_state, map, name, modifier,
-    slow_reason) {
+  slow_reason) {
   this[type]++;
   var entry = this.profile_.findEntry(pc);
   print(type + " (" + old_state + "->" + new_state + modifier + ") at " +
-        this.formatName(entry) + ":" + line + ":" + column + " " + name +
-        " (map 0x" + map.toString(16) + ")");
+    this.formatName(entry) + ":" + line + ":" + column + " " + name +
+    " (map 0x" + map.toString(16) + ")");
 }
 
-IcProcessor.prototype.processCompareIC = function (
+IcProcessor.prototype.processCompareIC = function(
     pc, line, column, stub, op, old_left, old_right, old_state, new_left,
     new_right, new_state) {
   var entry = this.profile_.findEntry(pc);
   this.CompareIC++;
   print("CompareIC[" + op + "] ((" +
-        old_left + "+" + old_right + "=" + old_state + ")->(" +
-        new_left + "+" + new_right + "=" + new_state + ")) at " +
-        this.formatName(entry) + ":" + line + ":" + column);
+    old_left + "+" + old_right + "=" + old_state + ")->(" +
+    new_left + "+" + new_right + "=" + new_state + ")) at " +
+    this.formatName(entry) + ":" + line + ":" + column);
 }
 
-IcProcessor.prototype.processBinaryOpIC = function (
+IcProcessor.prototype.processBinaryOpIC = function(
     pc, line, column, stub, old_state, new_state, allocation_site) {
   var entry = this.profile_.findEntry(pc);
   this.BinaryOpIC++;
   print("BinaryOpIC (" + old_state + "->" + new_state + ") at " +
-        this.formatName(entry) + ":" + line + ":" + column);
+    this.formatName(entry) + ":" + line + ":" + column);
 }
 
-IcProcessor.prototype.processToBooleanIC = function (
+IcProcessor.prototype.processToBooleanIC = function(
     pc, line, column, stub, old_state, new_state) {
   var entry = this.profile_.findEntry(pc);
   this.ToBooleanIC++;
   print("ToBooleanIC (" + old_state + "->" + new_state + ") at " +
-        this.formatName(entry) + ":" + line + ":" + column);
+    this.formatName(entry) + ":" + line + ":" + column);
 }
 
-IcProcessor.prototype.processPatchIC = function (pc, test, delta) {
+IcProcessor.prototype.processPatchIC = function(pc, test, delta) {
   var entry = this.profile_.findEntry(pc);
   this.PatchIC++;
   print("PatchIC (0x" + test.toString(16) + ", " + delta + ") at " +
-        this.formatName(entry));
+    this.formatName(entry));
 }
 
 function padLeft(s, len) {
@@ -211,9 +229,11 @@ function ArgumentsProcessor(args) {
 
   this.argsDispatch_ = {
     '--range': ['range', 'auto,auto',
-        'Specify the range limit as [start],[end]'],
+      'Specify the range limit as [start],[end]'
+    ],
     '--source-map': ['sourceMap', null,
-        'Specify the source map that should be used for output']
+      'Specify the source map that should be used for output'
+    ]
   };
 };
 
@@ -264,8 +284,8 @@ ArgumentsProcessor.prototype.printUsageAndExit = function() {
   }
 
   print('Cmdline args: [options] [log-file-name]\n' +
-        'Default log file name is "' +
-        ArgumentsProcessor.DEFAULTS.logFileName + '".\n');
+    'Default log file name is "' +
+    ArgumentsProcessor.DEFAULTS.logFileName + '".\n');
   print('Options:');
   for (var arg in this.argsDispatch_) {
     var synonyms = [arg];
