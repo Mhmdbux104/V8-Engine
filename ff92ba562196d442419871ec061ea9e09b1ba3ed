@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "06bd946b_d59cf1d5",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 5735,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T22:16:39Z",
+      "side": 1,
+      "message": "I think these two lines can just move above the foregoing if-statement, and be removed from its body as well.",
+      "revId": "ff92ba562196d442419871ec061ea9e09b1ba3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99ac3e78_f8c01d1e",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 13
@@ -13,6 +30,24 @@
       "writtenOn": "2017-04-11T21:27:36Z",
       "side": 1,
       "message": "This change came from test failures when I was writing cctest cases for this, because the hidden scope was ending up as a leaf scope but didn\u0027t have an end position, fwiw.",
+      "revId": "ff92ba562196d442419871ec061ea9e09b1ba3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "961bc776_9ccc3408",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 5736,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T22:16:39Z",
+      "side": 1,
+      "message": "I see why this is needed, but it looks kind of weird. How hard would it be to move the existing set_is_hidden() calls to the places where we actually want it to be hidden, rather than setting it early and unsetting here?",
+      "parentUuid": "99ac3e78_f8c01d1e",
       "revId": "ff92ba562196d442419871ec061ea9e09b1ba3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

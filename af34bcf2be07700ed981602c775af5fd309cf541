@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84632f8c_1e588fc9",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T22:16:39Z",
+      "side": 1,
+      "message": "Now that this isn\u0027t used to find anything, only to restore state, \"Finder\" seems like a bad suffix for the name. But I\u0027m struggling to think of a good name. Maybe \"FunctionOrEvalRecordingScope\"?",
+      "range": {
+        "startLine": 456,
+        "startChar": 24,
+        "endLine": 456,
+        "endChar": 30
+      },
+      "revId": "af34bcf2be07700ed981602c775af5fd309cf541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23967f6_090e1760",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T22:16:39Z",
+      "side": 1,
+      "message": "This is no longer called anywhere.",
+      "revId": "af34bcf2be07700ed981602c775af5fd309cf541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15281a88_40996eeb",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T22:16:39Z",
+      "side": 1,
+      "message": "Please move this to the constructor, where the rest of the fields are initialized, for consistency.",
+      "revId": "af34bcf2be07700ed981602c775af5fd309cf541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b69a673_266f8480",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 10165,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T22:16:39Z",
+      "side": 1,
+      "message": "More test ideas:\n\n- Add cases of eval inside the for loop header (init/cond/next)\n- Add functions, both in body and in the for loop header",
+      "revId": "af34bcf2be07700ed981602c775af5fd309cf541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
