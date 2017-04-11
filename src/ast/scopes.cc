@@ -352,6 +352,8 @@ void Scope::SetDefaults() {
   is_declaration_scope_ = false;
 
   must_use_preparsed_scope_data_ = false;
+
+  has_inner_function_scope_ = false;
 }
 
 bool Scope::HasSimpleParameters() {
