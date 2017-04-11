@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5721d779_3d695f00",
+        "filename": "test/js-perf-test/TypedArrays/construct-all-typedarrays.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-11T13:33:52Z",
+      "side": 1,
+      "message": "I hope our compilers will never get so smart and optimize this away :P",
+      "revId": "b6de69d622b159e2dfc218151422f9ba41ce1c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
