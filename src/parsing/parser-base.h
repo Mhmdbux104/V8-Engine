@@ -448,6 +448,28 @@ class ParserBase {
       next_function_is_likely_called_ = true;
     }
 
+    void RecordFunctionOrEvalCall() { contains_function_or_eval_ = true; }
+
+    class FunctionOrEvalFinder {
+     public:
+      explicit FunctionOrEvalFinder(FunctionState* state) : state_(state) {
+        prev_value_ = state->contains_function_or_eval_;
+        state->contains_function_or_eval_ = false;
+      }
+      ~FunctionOrEvalFinder() {
+        bool found = state_->contains_function_or_eval_;
+        if (!found) {
+          state_->contains_function_or_eval_ = prev_value_;
+        }
+      }
+
+      bool found() const { return state_->contains_function_or_eval_; }
+
+     private:
+      FunctionState* state_;
+      bool prev_value_;
+    };
+
    private:
     void AddDestructuringAssignment(DestructuringAssignment pair) {
       destructuring_assignments_to_rewrite_.Add(pair, scope_->zone());
@@ -481,6 +503,9 @@ class ParserBase {
     // call set_next_function_is_likely_called.
     bool next_function_is_likely_called_;
     bool previous_function_was_likely_called_;
+
+    // Track if a functino or eval occurs within this FunctionState
+    bool contains_function_or_eval_ = false;
 
     friend Impl;
   };
@@ -552,12 +577,14 @@ class ParserBase {
     DeclarationParsingResult()
         : declarations(4),
           first_initializer_loc(Scanner::Location::invalid()),
-          bindings_loc(Scanner::Location::invalid()) {}
+          bindings_loc(Scanner::Location::invalid()),
+          contains_function_or_eval(false) {}
 
     DeclarationDescriptor descriptor;
     List<Declaration> declarations;
     Scanner::Location first_initializer_loc;
     Scanner::Location bindings_loc;
+    bool contains_function_or_eval;
   };
 
   struct CatchInfo {
@@ -585,11 +612,13 @@ class ParserBase {
         : bound_names(1, parser->zone()),
           mode(ForEachStatement::ENUMERATE),
           position(kNoSourcePosition),
-          parsing_result() {}
+          parsing_result(),
+          contains_function_or_eval(false) {}
     ZoneList<const AstRawString*> bound_names;
     ForEachStatement::VisitMode mode;
     int position;
     DeclarationParsingResult parsing_result;
+    bool contains_function_or_eval;
   };
 
   struct ClassInfo {
@@ -653,6 +682,11 @@ class ParserBase {
     if (target_zone == nullptr) target_zone = zone();
     DeclarationScope* result = new (target_zone)
         DeclarationScope(zone(), scope(), FUNCTION_SCOPE, kind);
+
+    // Record presence of an inner function scope
+    result->RecordFunction();
+    function_state_->RecordFunctionOrEvalCall();
+
     // TODO(verwaest): Move into the DeclarationScope constructor.
     if (!IsArrowFunction(kind)) {
       result->DeclareDefaultFunctionVariables(ast_value_factory());
@@ -1337,6 +1371,7 @@ class ParserBase {
     if (impl()->IsIdentifier(expression) &&
         impl()->IsEval(impl()->AsIdentifier(expression))) {
       scope->RecordEvalCall();
+      function_state_->RecordFunctionOrEvalCall();
       if (is_sloppy(scope->language_mode())) {
         // For sloppy scopes we also have to record the call at function level,
         // in case it includes declarations that will be hoisted.
@@ -3128,7 +3163,6 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseUnaryExpression(
     Consume(Token::AWAIT);
 
     ExpressionT value = ParseUnaryExpression(CHECK_OK);
-
     return impl()->RewriteAwaitExpression(value, await_pos);
   } else {
     return ParsePostfixExpression(ok);
@@ -3686,6 +3720,9 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
   parsing_result->descriptor.declaration_pos = peek_position();
   parsing_result->descriptor.initialization_pos = peek_position();
 
+  typename FunctionState::FunctionOrEvalFinder function_or_eval(
+      function_state_);
+
   BlockT init_block = impl()->NullBlock();
   if (var_context != kForStatement) {
     init_block = factory()->NewBlock(
@@ -3805,6 +3842,9 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
   parsing_result->bindings_loc =
       Scanner::Location(bindings_start, scanner()->location().end_pos);
 
+  if (function_or_eval.found()) {
+    parsing_result->contains_function_or_eval = true;
+  }
   DCHECK(*ok);
   return init_block;
 }
@@ -5673,6 +5713,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStandardForLoop(
   }
   {
     BlockState block_state(&scope_, inner_scope);
+    typename FunctionState::FunctionOrEvalFinder function_or_eval(
+        function_state_);
 
     if (peek() != Token::SEMICOLON) {
       cond = ParseExpression(true, CHECK_OK);
@@ -5686,6 +5728,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStandardForLoop(
     Expect(Token::RPAREN, CHECK_OK);
 
     body = ParseStatement(nullptr, CHECK_OK);
+    if (function_or_eval.found()) for_info->contains_function_or_eval = true;
   }
 
   if (bound_names_are_lexical && for_info->bound_names.length() > 0) {
@@ -5693,7 +5736,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStandardForLoop(
         loop, init, cond, next, body, inner_scope, *for_info, CHECK_OK);
     scope()->set_end_position(scanner()->location().end_pos);
     inner_scope->set_end_position(scanner()->location().end_pos);
-    return result;
+    if (!impl()->IsNullStatement(result)) return result;
   }
 
   scope()->set_end_position(scanner()->location().end_pos);
@@ -5720,6 +5763,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStandardForLoop(
     BlockT block = factory()->NewBlock(nullptr, 2, false, kNoSourcePosition);
     if (!impl()->IsNullStatement(init)) {
       block->statements()->Add(init, zone());
+      init = impl()->NullStatement();
     }
     block->statements()->Add(loop, zone());
     block->set_scope(for_scope);

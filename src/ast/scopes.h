@@ -259,6 +259,18 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     }
   }
 
+  void RecordFunction() {
+    DCHECK(is_function_scope());
+    for (Scope* scope = outer_scope(); scope != nullptr;
+         scope = scope->outer_scope()) {
+      scope->has_inner_function_scope_ = true;
+      if (scope->is_function_scope() || scope->is_module_scope() ||
+          scope->is_script_scope()) {
+        break;
+      }
+    }
+  }
+
   // Set the language mode flag (unless disabled by a global flag).
   void SetLanguageMode(LanguageMode language_mode) {
     DCHECK(!is_module_scope() || is_strict(language_mode));
@@ -479,6 +491,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     return false;
   }
 
+  bool has_inner_function_scope() const { return has_inner_function_scope_; }
+
  protected:
   explicit Scope(Zone* zone);
 
@@ -570,6 +584,10 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   bool is_declaration_scope_ : 1;
 
   bool must_use_preparsed_scope_data_ : 1;
+
+  // True if one of the inner scopes is a Function scope. If false, indicates
+  // that the current function scope (if any) is a leaf function.
+  bool has_inner_function_scope_ : 1;
 
   // Create a non-local variable with a given name.
   // These variables are looked up dynamically at runtime.
