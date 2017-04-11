@@ -1,0 +1,578 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34c0e576_51ce24fd",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Please document that this gets transferred to a std::unique_ptr later.",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59ad893_215e1e72",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "I think we can save quite a few of these checks, which would improve readability a bit. In most cases it\u0027s OK to try to decode more, even though it failed before.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 38
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b396b9_f8817ad8",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Why is this OK in the SectionID state, but not in ModuleHeader?",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 16
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b663ed94_4f380d47",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Please DCHECK that remaining_code_bytes_ \u003e\u003d num_bytes_read.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 46
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf295dc7_26fc00e3",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "DCHECK for no underflow.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 48
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c591cc6b_48b2e9df",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Please add a comment to explain in which situation we are here.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 37
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcdcc682_a87cef14",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "why \"module header\"?",
+      "range": {
+        "startLine": 159,
+        "startChar": 59,
+        "endLine": 159,
+        "endChar": 72
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812f202d_12c16091",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "I don\u0027t get this error message. When can this happen?",
+      "range": {
+        "startLine": 166,
+        "startChar": 36,
+        "endLine": 166,
+        "endChar": 75
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01e8721d_f8dcf9be",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "\"push_back(Buffer(\" can be replaced by \"emplace_back(\", which might also be more efficient.",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 19
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6ece80_489fc76b",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Can you add a comment why we need to Reset here?",
+      "range": {
+        "startLine": 174,
+        "startChar": 12,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3e11d0_47c9a16d",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 182,
+        "startChar": 25,
+        "endLine": 183,
+        "endChar": 19
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ee07c1_2bbce280",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "This is just used once, so you could also just inline it.",
+      "range": {
+        "startLine": 197,
+        "startChar": 8,
+        "endLine": 197,
+        "endChar": 18
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ac711d8_6d35325e",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "I think the convention is to use {Min}.",
+      "range": {
+        "startLine": 199,
+        "startChar": 22,
+        "endLine": 199,
+        "endChar": 30
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea7fd77_e40039d9",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Rename to stream_finished?",
+      "range": {
+        "startLine": 206,
+        "startChar": 35,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b226725_819670e4",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "I think you can get rid of this variable (and also simplify the loop a bit) by just increasing {bytes} and decreasing {size} in the loop.",
+      "range": {
+        "startLine": 208,
+        "startChar": 10,
+        "endLine": 208,
+        "endChar": 17
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c5ac60_5a5f6017",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "This can be added to the loop condition: \"\u0026\u0026 !decoder.failed()\".",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 34
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7641d4_0ea5f21c",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "This looks redundant.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 36
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61038e45_bee3391e",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Drop a TODO?",
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b94c61c_d4d948ea",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2f79c1_2bc0e393",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "This defines a constant in the wasm namespace. Is this what you want?\nIf we don\u0027t use it anywhere else, I would prefer to define it in the StreamingDecoder class.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ce59753_15d0dd21",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Who frees this memory?",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54318d79_96905023",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Can you add a state diagram? In nice ascii art maybe? ;)\nAlso, a short comment to explain what to decode in each state would be great.",
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebad3ab_a09a1174",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Style guide sais: Either kModuleHeader or MODULE_HEADER. I prefer the first :)",
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf448522_2762312b",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "You can use DISALLOW_COPY_AND_ASSIGN here.",
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c143205_fc28c3ef",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "you could note that it\u0027s a varuint32",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4083ae18_e82840f9",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T14:26:17Z",
+      "side": 1,
+      "message": "Can\u0027t we just use the same buffer in each state, and realloc if it\u0027s to small?\nThis could also make the concept of \"keeping a few unused bytes\" easier, by just keeping those bytes in the buffer, and setting the offset_ appropriately.",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "9452fe0a8e28c31acf14645557b87b5c532aed4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
