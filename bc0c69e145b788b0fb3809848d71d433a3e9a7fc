@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcb9772c_16a63bf1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-11T08:18:39Z",
+      "side": 1,
+      "message": "The message should make it clear that this is only relevant for generators and async functions.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "bc0c69e145b788b0fb3809848d71d433a3e9a7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62564281_ea4e8714",
+        "filename": "src/ast/variables.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-11T08:18:39Z",
+      "side": 1,
+      "message": "This comment is now out of sync with the function name (prefer vs force)",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 13
+      },
+      "revId": "bc0c69e145b788b0fb3809848d71d433a3e9a7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
