@@ -16,6 +16,29 @@
       "revId": "d5a42aa461a9d46a0ab999d8ef9eb2b595fcaa08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4beb6ed_38545a06",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-11T16:59:12Z",
+      "side": 1,
+      "message": "Not necessary for landing this CL (since it wasn\u0027t introduced by this CL), but wanted to leave a comment for posterity: The naming of these two construct stubs is somewhat confusing. They are not really construct stubs for builtins. IMHO they should just be called {JSConstructStubForDerived} and {JSConstructStubForBase}.",
+      "range": {
+        "startLine": 158,
+        "startChar": 29,
+        "endLine": 158,
+        "endChar": 62
+      },
+      "revId": "d5a42aa461a9d46a0ab999d8ef9eb2b595fcaa08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
