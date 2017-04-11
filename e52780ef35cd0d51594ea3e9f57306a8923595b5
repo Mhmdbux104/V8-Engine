@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "918d2100_acc7e4a9",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 3723,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T18:41:55Z",
+      "side": 1,
+      "message": "Rather than doing this both here and in ParseStandardForLoop, I\u0027d prefer if you did it once at the top of ParseForStatement. That\u0027d also let you avoid expanding DeclarationParsingResult. It would mean you\u0027d access the \"found\" bit from the state directly, rather than from the \"Finder\", but I don\u0027t see why it wouldn\u0027t work.",
+      "revId": "e52780ef35cd0d51594ea3e9f57306a8923595b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce32e0a_b9bbc4d3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T18:41:55Z",
+      "side": 1,
+      "message": "If possible I think it would be clearer to do this check in the caller, rather than here. That\u0027d let you avoid using nullptr as a sentinel return value.",
+      "revId": "e52780ef35cd0d51594ea3e9f57306a8923595b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
