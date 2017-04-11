@@ -313,7 +313,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // Scopes created for desugaring are hidden. I.e. not visible to the debugger.
   bool is_hidden() const { return is_hidden_; }
-  void set_is_hidden() { is_hidden_ = true; }
+  void set_is_hidden(bool value = true) { is_hidden_ = value; }
 
   // In some cases we want to force context allocation for a whole scope.
   void ForceContextAllocation() {

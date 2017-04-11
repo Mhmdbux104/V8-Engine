@@ -8,9 +8,11 @@ var exception = null;
 var break_count = 0;
 const expected_breaks = 9;
 
+// Loop variable is stack-allocated and not exposed to debugger.
 var expected_values =
-  [ReferenceError, undefined, 0, 0, 0, 0, 1,
-   ReferenceError, ReferenceError];
+  [ReferenceError, undefined, ReferenceError, ReferenceError,
+   ReferenceError, ReferenceError, ReferenceError, ReferenceError,
+   ReferenceError];
 
 function listener(event, exec_state, event_data, data) {
   try {
