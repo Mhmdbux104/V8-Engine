@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "303b5176_7e165a6a",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T22:38:08Z",
+      "side": 1,
+      "message": "It\u0027s because this is checking for a particular oddball (undefined), whereas the other one needs to check all the various kinds of JSReceivers. The oddballs like undefined, the_hole, null, etc don\u0027t have their own instance types. Not sure if that answers your question?",
+      "parentUuid": "fe0d9741_d720c50f",
+      "revId": "d5a42aa461a9d46a0ab999d8ef9eb2b595fcaa08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d720d2d9_8be841eb",
+        "filename": "src/messages.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T22:38:08Z",
+      "side": 1,
+      "message": "Please leave the existing message, and choose the right one at runtime.\n\nAlso, I\u0027d prefer \"Class constructor\" to \"Constructor\" for the union of base/derived, since constructors created from function declarations and expressions don\u0027t have this restriction.",
+      "revId": "d5a42aa461a9d46a0ab999d8ef9eb2b595fcaa08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4beb6ed_38545a06",
         "filename": "src/runtime/runtime-classes.cc",
         "patchSetId": 13
@@ -35,6 +70,29 @@
         "startChar": 29,
         "endLine": 158,
         "endChar": 62
+      },
+      "revId": "d5a42aa461a9d46a0ab999d8ef9eb2b595fcaa08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823adf8f_a53351c9",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-11T22:38:08Z",
+      "side": 1,
+      "message": "You should be able to choose which message to use here based on the flag, I think that\u0027d be easy enough.",
+      "range": {
+        "startLine": 462,
+        "startChar": 28,
+        "endLine": 462,
+        "endChar": 74
       },
       "revId": "d5a42aa461a9d46a0ab999d8ef9eb2b595fcaa08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
