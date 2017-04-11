@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58da8bf6_ba2d08a8",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-04-11T08:22:33Z",
+      "side": 1,
+      "message": "I wonder what happens if abort_ \u003d\u003d true here",
+      "revId": "5b6b41efbecdf114afab3b6738909eb20e92e834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7529753b_ffdd70b6",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-04-11T08:22:33Z",
+      "side": 1,
+      "message": "i wonder whether we should just return if abort_ is true",
+      "revId": "5b6b41efbecdf114afab3b6738909eb20e92e834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
