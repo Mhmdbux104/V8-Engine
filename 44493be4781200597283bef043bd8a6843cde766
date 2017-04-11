@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6a8aa7d_20964cda",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T13:21:31Z",
+      "side": 1,
+      "message": "I think we should change this to \"auto\u0026 info\" to avoid copying the largish VarInfo struct.",
+      "range": {
+        "startLine": 376,
+        "startChar": 12,
+        "endLine": 376,
+        "endChar": 16
+      },
+      "revId": "44493be4781200597283bef043bd8a6843cde766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd5ebca_1caed521",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T13:21:31Z",
+      "side": 1,
+      "message": "Can we output the location of \"g()\", or the name \"g\"?\nLooks like the name is available via info.function_builder.name_ (currently a private field).",
+      "revId": "44493be4781200597283bef043bd8a6843cde766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c164840_2e306a8e",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-11T13:21:31Z",
+      "side": 1,
+      "message": "And here we probably have neither a name nor a position available, right?",
+      "revId": "44493be4781200597283bef043bd8a6843cde766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
