@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea6d42fe_2e766e9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-11T11:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91ff7cf6_03a9e178",
+      "range": {
+        "startLine": 13,
+        "startChar": 22,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8447d59a_2511bd36",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9115d570_af370e9f",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13742,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-11T11:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8447d59a_2511bd36",
+      "range": {
+        "startLine": 13740,
+        "startChar": 4,
+        "endLine": 13742,
+        "endChar": 20
+      },
+      "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bbf2c2de_7d701830",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13743,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-11T11:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe521d8_1e2c6390",
+      "range": {
+        "startLine": 13743,
+        "startChar": 28,
+        "endLine": 13743,
+        "endChar": 30
+      },
+      "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7db5ac04_878194b5",
         "filename": "src/objects.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37de054b_43c4b1c9",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6822,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-11T11:07:19Z",
+      "side": 1,
+      "message": "Added GetLength, made length private.\n\nI also tried to make Factory::NewSharedFunctionInfo set kInvalidLength, but that didn\u0027t fly; too many places rely on it setting 0.",
+      "parentUuid": "7db5ac04_878194b5",
+      "range": {
+        "startLine": 6822,
+        "startChar": 13,
+        "endLine": 6822,
+        "endChar": 19
+      },
+      "revId": "68cd94bbd21f2713852a518e0f8194a444e52ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
