@@ -746,13 +746,11 @@ var code3 = "function for_statement() {         \n" +
             "for_statement();                   \n";
 
 listener_delegate = function(exec_state) {
-  CheckScopeChain([debug.ScopeType.Block,
-                   debug.ScopeType.Local,
+  CheckScopeChain([debug.ScopeType.Local,
                    debug.ScopeType.Module,
                    debug.ScopeType.Script,
                    debug.ScopeType.Global], exec_state);
-  CheckScopeChainPositions([{start: 52, end: 111}, {start: 22, end: 145}],
-                           exec_state);
+  CheckScopeChainPositions([{start: 22, end: 145}], exec_state);
 }
 eval(code3);
 EndTest();
@@ -768,13 +766,11 @@ var code4 = "function for_statement() {         \n" +
 
 listener_delegate = function(exec_state) {
   CheckScopeChain([debug.ScopeType.Block,
-                   debug.ScopeType.Block,
                    debug.ScopeType.Local,
                    debug.ScopeType.Module,
                    debug.ScopeType.Script,
                    debug.ScopeType.Global], exec_state);
   CheckScopeChainPositions([{start: 66, end: 147},
-                            {start: 52, end: 147},
                             {start: 22, end: 181}], exec_state);
 }
 eval(code4);

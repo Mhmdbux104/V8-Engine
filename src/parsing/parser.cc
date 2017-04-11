@@ -2015,6 +2015,7 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
   Variable* temp = NewTemporary(ast_value_factory()->dot_for_string());
   auto each_initialization_block =
       factory()->NewBlock(nullptr, 1, true, kNoSourcePosition);
+
   {
     auto descriptor = for_info->parsing_result.descriptor;
     descriptor.declaration_pos = kNoSourcePosition;
@@ -2245,6 +2246,13 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
   //      }}
   //    }
   //  }
+
+  // If none of the declared LET variables may have been captured, avoid the
+  // complicated desugaring.
+  if (!is_resumable() && !for_info.contains_function_or_eval &&
+      !for_info.parsing_result.contains_function_or_eval) {
+    return nullptr;
+  }
 
   DCHECK(for_info.bound_names.length() > 0);
   ZoneList<Variable*> temps(for_info.bound_names.length(), zone());
