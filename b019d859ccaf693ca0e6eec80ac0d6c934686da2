@@ -69,6 +69,24 @@
       "revId": "b019d859ccaf693ca0e6eec80ac0d6c934686da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18e56d2_fed5cfb4",
+        "filename": "test/mjsunit/es8/constructor-returning-primitive.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-11T18:44:40Z",
+      "side": 1,
+      "message": "Oh sorry I missed that comment. The guide is in https://github.com/tc39/test262/blob/master/CONTRIBUTING.md . If you don\u0027t get it perfect, it\u0027s fine to write a PR that just puts them somewhere; others may chime in on code review. IMO tested is better than perfect when it comes to naming; the folder structure is mostly for the benefit of the maintainers; a poorly named test is much better than a missing test, and many checked-in tests don\u0027t follow the naming structure. You can also ask a question in a bug on the test262 repository, as was done here: https://github.com/tc39/test262/issues/950",
+      "parentUuid": "864cf96b_1a323b23",
+      "revId": "b019d859ccaf693ca0e6eec80ac0d6c934686da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
