@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8981dc3_de6f8296",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-04-11T09:07:36Z",
+      "side": 1,
+      "message": "This will be fixed back in https://chromium-review.googlesource.com/c/474747/",
+      "revId": "34663b428cb6a95b9df660567894aba6dc0c57fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
