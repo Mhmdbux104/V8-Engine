@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1e9bdb1a_ee2ce658",
+        "filename": "test/cctest/wasm/test-wasm-breakpoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-12T09:33:56Z",
+      "side": 1,
+      "message": "This output operator is only needed for the DCHECK_EQ with WasmValWrapper type. Unfortunately, this macro only outputs the values if in debug mode. That\u0027s nothing we can control.\nThe compiler will thus output a warning that this function is unused in Release builds.",
+      "parentUuid": "1157d8fe_374ccdbd",
+      "revId": "0f5a469c37ca44ab5282db5bf7e4cef81df28dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf31fc26_b6c20273",
         "filename": "test/cctest/wasm/test-wasm-breakpoints.cc",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c407b9b2_b44fa7b8",
+        "filename": "test/cctest/wasm/test-wasm-breakpoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-12T09:33:56Z",
+      "side": 1,
+      "message": "As discussed: This if an override method of DebugDelegate.",
+      "parentUuid": "cf31fc26_b6c20273",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 28
+      },
+      "revId": "0f5a469c37ca44ab5282db5bf7e4cef81df28dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff62be52_5fb8ad80",
         "filename": "test/cctest/wasm/test-wasm-breakpoints.cc",
         "patchSetId": 4
@@ -62,6 +104,30 @@
       "revId": "0f5a469c37ca44ab5282db5bf7e4cef81df28dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0abf783_cbd8802a",
+        "filename": "test/cctest/wasm/test-wasm-breakpoints.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-12T09:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff62be52_5fb8ad80",
+      "range": {
+        "startLine": 405,
+        "startChar": 13,
+        "endLine": 405,
+        "endChar": 19
+      },
+      "revId": "0f5a469c37ca44ab5282db5bf7e4cef81df28dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
