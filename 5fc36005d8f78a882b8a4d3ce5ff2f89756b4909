@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dba2d67_819ff2ee",
+        "filename": "src/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "How about creating 3 helper methods for these big chunks?\n- CopyElementsHandleFromTypedArray\n- the copy packed number elements has to stay in-line\n- CopyElementsHandleSlow",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adf70170_2002fb5f",
+        "filename": "src/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "not allowed by the law of demeter, then again, not that important.",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "554e506c_56fd0290",
+        "filename": "src/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "You can push this up one level  (and get rid of the few handles you have there, probably not making much of a difference)",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09859dbb_42ee395a",
+        "filename": "src/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "I\u0027d be fine generating these cases with a macro... not much value added in spelling them out explicitly. your call :)",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d11ee0_fb0b4272",
+        "filename": "src/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3246,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "Smi::kZero;",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6acb33_672a3a72",
+        "filename": "src/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3266,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "Smi::kZero",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2cebc65_677b5257",
+        "filename": "src/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3281,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "Smi:kZero",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ec6745f_bc2fe8fd",
+        "filename": "src/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3292,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "these prechecks are probably not necessary as Object::ToNumber is marked for inlining.",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3607af08_a377dae7",
+        "filename": "src/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "Smi:kZero",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b0da21a_ec3707e7",
+        "filename": "test/mjsunit/es6/typedarray-construct-by-array-like.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "This would be a standalone test, given that constr is not used.",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef815720_d89030ad",
+        "filename": "test/mjsunit/es6/typedarray-construct-by-array-like.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "just turn this comment into a real test, nothing beats executable documentation :P",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a122969_1f897078",
+        "filename": "test/mjsunit/es6/typedarray-construct-by-array-like.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "Can you add the same test copying between all signed and unsigned typedarrays of the same size with overflowing values?\nProbably you have to add the results manually.",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1124def2_a427a554",
+        "filename": "test/mjsunit/es6/typedarray-construct-by-array-like.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "assertArrayEquals or so does the same no?",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ead642a_9947b4e6",
+        "filename": "test/mjsunit/es6/typedarray-construct-by-array-like.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "Either check for the whole array with assertArrayEquals or/and use the provided constr.",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6934a23_fa96dd57",
+        "filename": "test/mjsunit/es6/typedarray-construct-by-array-like.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-12T11:01:51Z",
+      "side": 1,
+      "message": "most australian dummy var name ever!",
+      "revId": "5fc36005d8f78a882b8a4d3ce5ff2f89756b4909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
