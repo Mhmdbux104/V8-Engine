@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2a3e1d2f_8ccd3e5a",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 5735,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-12T02:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06bd946b_d59cf1d5",
+      "revId": "ff92ba562196d442419871ec061ea9e09b1ba3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99ac3e78_f8c01d1e",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 13
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "I see why this is needed, but it looks kind of weird. How hard would it be to move the existing set_is_hidden() calls to the places where we actually want it to be hidden, rather than setting it early and unsetting here?",
       "parentUuid": "99ac3e78_f8c01d1e",
+      "revId": "ff92ba562196d442419871ec061ea9e09b1ba3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7aa5146_75d374af",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 5736,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-12T02:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961bc776_9ccc3408",
       "revId": "ff92ba562196d442419871ec061ea9e09b1ba3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
