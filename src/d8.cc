@@ -853,7 +853,6 @@ PerIsolateData::RealmScope::~RealmScope() {
   for (int i = 0; i < data_->realm_count_; ++i) {
     Global<Context>& realm = data_->realms_[i];
     if (realm.IsEmpty()) continue;
-    DisposeModuleEmbedderData(realm.Get(data_->isolate_));
     // TODO(adamk): No need to reset manually, Globals reset when destructed.
     realm.Reset();
   }
@@ -2619,7 +2618,8 @@ int Shell::RunMain(Isolate* isolate, int argc, char* argv[], bool last_run) {
     }
     HandleScope scope(isolate);
     Local<Context> context = CreateEvaluationContext(isolate);
-    if (last_run && options.use_interactive_shell()) {
+    bool use_existing_context = last_run && options.use_interactive_shell();
+    if (use_existing_context) {
       // Keep using the same context in the interactive shell.
       evaluation_context_.Reset(isolate, context);
     }
@@ -2629,7 +2629,9 @@ int Shell::RunMain(Isolate* isolate, int argc, char* argv[], bool last_run) {
       PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
       options.isolate_sources[0].Execute(isolate);
     }
-    DisposeModuleEmbedderData(context);
+    if (!use_existing_context) {
+      DisposeModuleEmbedderData(context);
+    }
     WriteLcovData(isolate, options.lcov_file);
   }
   CollectGarbage(isolate);
@@ -3117,6 +3119,13 @@ int Shell::Main(int argc, char* argv[]) {
     // executed, but never on --test
     if (options.use_interactive_shell()) {
       RunShell(isolate);
+
+      // We need to explicitly clean up the module embedder data for
+      // the interative shell context.
+      HandleScope scope(isolate);
+      Local<Context> context =
+          Local<Context>::New(isolate, evaluation_context_);
+      DisposeModuleEmbedderData(context);
     }
 
     if (i::FLAG_trace_ignition_dispatches &&
