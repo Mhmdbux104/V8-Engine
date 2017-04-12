@@ -65,6 +65,14 @@ class PreParsedScopeData {
   // subscopes') variables.
   void SaveData(Scope* scope);
 
+  // Saves data for a function that can be later skipped, or a function for
+  // which we save variable allocation data.
+
+  // FIXME(marja): We need different kind of data for the two types of
+  // functions; here we can save less data.
+  void AddFunction(int start_position,
+                   const PreParseData::FunctionData& function_data);
+
   // Restores the information needed for allocating the Scopes's (and its
   // subscopes') variables.
   void RestoreData(Scope* scope, int* index_ptr) const;
@@ -95,7 +103,8 @@ class PreParsedScopeData {
   // what data is needed.
   std::vector<byte> backing_store_;
 
-  // Start pos -> FunctionData.
+  // Start pos -> FunctionData. Used for creating FunctionLiterals for skipped
+  // functions (when they're actually skipped).
   PreParseData function_index_;
   // Start pos -> position in backing_store_.
   std::unordered_map<uint32_t, uint32_t> function_data_positions_;
