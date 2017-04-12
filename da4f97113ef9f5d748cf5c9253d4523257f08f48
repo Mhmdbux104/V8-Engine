@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90f2b92e_b03d8b93",
+        "filename": "tools/run-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-04-12T09:43:30Z",
+      "side": 1,
+      "message": "Added it only here in last CL, but coverage bot has own options below.",
+      "range": {
+        "startLine": 406,
+        "startChar": 32,
+        "endLine": 406,
+        "endChar": 59
+      },
+      "revId": "da4f97113ef9f5d748cf5c9253d4523257f08f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
