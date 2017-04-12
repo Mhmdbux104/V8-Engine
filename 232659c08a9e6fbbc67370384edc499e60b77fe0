@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba25d082_0add29cb",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-12T12:47:53Z",
+      "side": 1,
+      "message": "I stared at this code for a while and I don\u0027t get it. A comment explaining the logic would be useful.\n\nEssentially this sets:\nstate_-\u003econtains  \u003d state_-\u003econtains || prev_value_, right?\n\nBtw, your tests don\u0027t cover these cases:\n\nfor (...) {\n  eval( ) \u003c\u003c should cause the ctxt allocation of the outer for\n  for(...) {\n    eval() \u003c\u003c should cause the ctxt allocation for both\n  }\n}\n\nfor (...) {\n  for(...) {\n    eval() \u003c\u003c should cause the ctxt allocation for both\n  }\n}",
+      "range": {
+        "startLine": 465,
+        "startChar": 13,
+        "endLine": 465,
+        "endChar": 18
+      },
+      "revId": "232659c08a9e6fbbc67370384edc499e60b77fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8a565b_18edd40b",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 10165,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-12T12:47:53Z",
+      "side": 1,
+      "message": "This testing approach looks good.\n\nYou could also add async funcs, generators and arrow funcs, possibly having a separate array of function headers and then piecing together the test case.",
+      "range": {
+        "startLine": 10165,
+        "startChar": 5,
+        "endLine": 10165,
+        "endChar": 24
+      },
+      "revId": "232659c08a9e6fbbc67370384edc499e60b77fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "825445fe_34c63fbe",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 10270,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-12T12:47:53Z",
+      "side": 1,
+      "message": "It would be useful to add tests where the eval or the function occurs deeper inside the loop body:\n\nfor (...) {\n  if (true) {\n    eval(...);\n  }\n}",
+      "range": {
+        "startLine": 10270,
+        "startChar": 11,
+        "endLine": 10270,
+        "endChar": 15
+      },
+      "revId": "232659c08a9e6fbbc67370384edc499e60b77fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
