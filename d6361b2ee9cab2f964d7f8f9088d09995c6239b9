@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76604587_c1574da3",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-12T20:52:47Z",
+      "side": 1,
+      "message": "Please add a comment for this, ideally with a bit of explanation (an example?) of how/when to use it.",
+      "revId": "d6361b2ee9cab2f964d7f8f9088d09995c6239b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ef5b480_9e615c65",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-12T20:52:47Z",
+      "side": 1,
+      "message": "Nit: please use a trailing underscore for privates; this matches both our C++ code and Google JS style.",
+      "revId": "d6361b2ee9cab2f964d7f8f9088d09995c6239b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b18a40_0908c504",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-12T20:52:47Z",
+      "side": 1,
+      "message": "Seems like you might as well just use \"let\" for everything in this class.",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 7
+      },
+      "revId": "d6361b2ee9cab2f964d7f8f9088d09995c6239b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
