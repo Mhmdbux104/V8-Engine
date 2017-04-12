@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abc9a376_44c10ae6",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-04-12T18:28:04Z",
+      "side": 1,
+      "message": "\u0027function() { return this; }\u0027 + returnByValue: true flag.",
+      "revId": "4f2c76a91d27c3217ef58bfa8969cf4ba09bd5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6566dc9f_36e55920",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-04-12T18:28:04Z",
+      "side": 1,
+      "message": "please try to not mix async functions and .then.\nlet props \u003d await Protocol.Runtime.getProperties(...);\nawait dumpProperties(props);",
+      "revId": "4f2c76a91d27c3217ef58bfa8969cf4ba09bd5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abb37603_6a677126",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-04-12T18:28:04Z",
+      "side": 1,
+      "message": "You can use:\nInspectorTest.logProtocolCommandCalls(\u0027Debugger.stepInto\u0027);\nInspectorTest.logProtocolCommandCalls(\u0027Debugger.stepOver\u0027);\nInspectorTest.logProtocolCommandCalls(\u0027Debugger.stepOut\u0027);\nthen any call to this protocol method will be logged.\nsee inspector/debugger/stepping-tail-call.js for details.",
+      "revId": "4f2c76a91d27c3217ef58bfa8969cf4ba09bd5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88bd8a0e_93b76105",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-04-12T18:28:04Z",
+      "side": 1,
+      "message": ".. and then Protocol.Debugger[step_actions.shift() || \u0027resume\u0027]();",
+      "revId": "4f2c76a91d27c3217ef58bfa8969cf4ba09bd5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
