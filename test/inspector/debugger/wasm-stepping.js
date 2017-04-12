@@ -151,10 +151,50 @@ function printPauseLocation(scriptId, lineNr, columnNr) {
       line);
 }
 
+async function getValueString(value) {
+  if (value.type == 'object') {
+    var msg = await Protocol.Runtime.callFunctionOn({
+      objectId: value.objectId,
+      functionDeclaration: 'function () { return JSON.stringify(this); }'
+    });
+    printFailure(msg);
+    return msg.result.result.value + ' (' + value.description + ')';
+  }
+  return value.value + ' (' + value.type + ')';
+}
+
+async function dumpProperties(message) {
+  printFailure(message);
+  for (var value of message.result.result) {
+    var value_str = await getValueString(value.value);
+    InspectorTest.log('   ' + value.name + ': ' + value_str);
+  }
+}
+
+async function dumpScopeChainsOnPause(message) {
+  for (var frame of message.params.callFrames) {
+    var functionName = frame.functionName || '(anonymous)';
+    var lineNumber = frame.location ? frame.location.lineNumber : frame.lineNumber;
+    var columnNumber = frame.location ? frame.location.columnNumber : frame.columnNumber;
+    InspectorTest.log(`at ${functionName} (${lineNumber}:${columnNumber}):`);
+    for (var scope of frame.scopeChain) {
+      InspectorTest.logObject(' - scope (' + scope.type + '):');
+      if (scope.type == 'global') {
+        InspectorTest.logObject('   -- skipped');
+      } else {
+        await Protocol.Runtime
+            .getProperties({'objectId': scope.object.objectId})
+            .then(dumpProperties);
+      }
+    }
+  }
+}
+
 function handlePaused(msg) {
   var loc = msg.params.callFrames[0].location;
   printPauseLocation(loc.scriptId, loc.lineNumber, loc.columnNumber);
-  var action = step_actions.shift();
-  InspectorTest.log('Step action: ' + action);
-  Protocol.Debugger[action]();
+  dumpScopeChainsOnPause(msg)
+      .then(() => step_actions.shift())
+      .then(action => (InspectorTest.log('Step action: ' + action), action))
+      .then(action => Protocol.Debugger[action]());
 }
