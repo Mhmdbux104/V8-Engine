@@ -50,6 +50,20 @@ function TestConstructFromArrayWithSideEffectsHoley(constr) {
   assertEquals(4, ta[3]);
 }
 
+function TestConstructFromArrayNoIteratorWithGetter(constr) {
+  var arr = [1, 2, 3];
+  arr[Symbol.iterator] = undefined;
+
+  Object.defineProperty(arr, "2", {
+    get() {
+      return 22;
+    }
+  });
+
+  var ta = new constr(arr);
+
+  assertArrayEquals([1, 2, 22], ta);
+}
 
 function TestConstructFromArray(constr) {
   var n = 64;
@@ -81,12 +95,51 @@ function TestConstructFromTypedArray(constr) {
   }
 }
 
+function TestUint8ClampedIsNotBitCopied(constr) {
+  // This is converted to -1, 0, 1, -1, 0
+  var arr = new Int8Array([-1.0, 0, 1.1, 255, 256]);
+  var expected = new Uint8ClampedArray([0, 0, 1, 0, 0]);
+
+  var converted = new Uint8ClampedArray(arr);
+  for (var i = 0; i < 5; i++) {
+    assertEquals(expected[i], converted[i]);
+  }
+}
+
 function TestLengthIsMaxSmi(constr) {
   var myObject = { 0: 5, 1: 6, length: %_MaxSmi() + 1 };
 
   assertThrows(function() {
     new constr(myObject);
   }, RangeError);
+}
+
+function TestProxyHoleConverted(constr) {
+  var source = {0: 0, 2: 2, length: 3};
+  var proxy = new Proxy(source, {});
+
+  var arr = new Uint8Array(proxy);
+
+  assertEquals(0, arr[1]);
+}
+
+function TestObjectValueOfCalled(constr) {
+  var thingo = { valueOf: function() { throw new TypeError(); } };
+
+  var obj = {0: 0, 1: thingo, length: 2};
+  assertThrows(() => new Uint8Array(obj), TypeError);
+}
+
+function TestSmiPackedArray(constr) {
+  var ta = new constr([1, 2, 3, 4, 127]);
+
+  assertEquals(5, ta.length);
+  assertEquals(5 * constr.BYTES_PER_ELEMENT, ta.byteLength);
+  assertEquals(1, ta[0]);
+  assertEquals(2, ta[1]);
+  assertEquals(3, ta[2]);
+  assertEquals(4, ta[3]);
+  assertEquals(127, ta[4]);
 }
 
 function TestOffsetIsUsedRunner(constr, n) {
@@ -120,9 +173,14 @@ Test(TestConstructSmallObject);
 Test(TestConstructLargeObject);
 Test(TestConstructFromArrayWithSideEffects);
 Test(TestConstructFromArrayWithSideEffectsHoley);
+Test(TestConstructFromArrayNoIteratorWithGetter);
 Test(TestConstructFromArray);
 Test(TestConstructFromTypedArray);
+Test(TestUint8ClampedIsNotBitCopied);
 Test(TestLengthIsMaxSmi);
+Test(TestProxyHoleConverted);
+Test(TestObjectValueOfCalled);
+Test(TestSmiPackedArray);
 Test(TestOffsetIsUsed);
 
 function Test(func) {

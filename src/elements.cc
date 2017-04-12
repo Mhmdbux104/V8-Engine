@@ -1004,6 +1004,18 @@ class ElementsAccessorBase : public ElementsAccessor {
                                kPackedSizeNotKnown, size);
   }
 
+  Object* CopyElements(Handle<JSReceiver> source, Handle<JSObject> destination,
+                       size_t length) final {
+    return Subclass::CopyElementsHandleImpl(source, destination, length);
+  }
+
+  static Object* CopyElementsHandleImpl(Handle<JSReceiver> source,
+                                        Handle<JSObject> destination,
+                                        size_t length) {
+    UNREACHABLE();
+    return *source;
+  }
+
   Handle<SeededNumberDictionary> Normalize(Handle<JSObject> object) final {
     return Subclass::NormalizeImpl(object, handle(object->elements()));
   }
@@ -3088,6 +3100,214 @@ class TypedElementsAccessor
       result_accessor->Set(result_array, i, *elem);
     }
     return result_array;
+  }
+
+  static bool HasSimpleRepresentation(InstanceType type) {
+    return !(type == FIXED_FLOAT32_ARRAY_TYPE ||
+             type == FIXED_FLOAT64_ARRAY_TYPE ||
+             type == FIXED_UINT8_CLAMPED_ARRAY_TYPE);
+  }
+
+  static Object* CopyElementsHandleImpl(Handle<JSReceiver> source,
+                                        Handle<JSObject> destination,
+                                        size_t length) {
+    DCHECK(destination->IsJSTypedArray());
+    Handle<BackingStore> destination_elements(
+        BackingStore::cast(destination->elements()));
+
+    if (source->IsJSTypedArray()) {
+      Handle<JSTypedArray> source_ta = Handle<JSTypedArray>::cast(source);
+      Handle<JSTypedArray> destination_ta =
+          Handle<JSTypedArray>::cast(destination);
+
+      DCHECK_EQ(source_ta->length(), destination_ta->length());
+      DCHECK(source_ta->length()->IsSmi());
+      DCHECK_EQ(Smi::FromInt(static_cast<int>(length)), source_ta->length());
+
+      InstanceType source_type = source_ta->elements()->map()->instance_type();
+      InstanceType destination_type =
+          destination_ta->elements()->map()->instance_type();
+
+      Handle<FixedTypedArrayBase> source_elements(
+          FixedTypedArrayBase::cast(source_ta->elements()));
+
+      bool same_type = source_type == destination_type;
+      bool same_size = FixedTypedArrayBase::ElementSize(source_type) ==
+                       FixedTypedArrayBase::ElementSize(destination_type);
+      bool both_are_simple = HasSimpleRepresentation(source_type) &&
+                             HasSimpleRepresentation(destination_type);
+
+      // We can simply copy the backing store if the types are the same, or if
+      // we are converting e.g. Uint8 <-> Int8, as the binary representation
+      // will be the same. This is not the case for floats or clamped Uint8,
+      // which have special conversion operations.
+      if (same_type || (same_size && both_are_simple)) {
+        DisallowHeapAllocation no_gc;
+        int element_size = FixedTypedArrayBase::ElementSize(source_type);
+
+        uint8_t* source_data =
+            static_cast<uint8_t*>(source_elements->DataPtr());
+        uint8_t* destination_data =
+            static_cast<uint8_t*>(destination_elements->DataPtr());
+        std::memcpy(destination_data, source_data, length * element_size);
+      } else {
+        // The source is a typed array, so we know we don't need to do ToNumber
+        // side-effects, as elem will always be a number or undefined.
+        DisallowHeapAllocation no_gc;
+        // We use scalar accessors below to avoid boxing/unboxing, so there are
+        // no allocations.
+        BackingStore* dest = *destination_elements;
+        switch (source_ta->GetElementsKind()) {
+          case UINT8_ELEMENTS: {
+            FixedUint8Array* source_fta =
+                FixedUint8Array::cast(*source_elements);
+            for (uint32_t i = 0; i < length; i++) {
+              uint8_t elem = source_fta->get_scalar(i);
+              dest->set(i, dest->from_int(elem));
+            }
+            break;
+          }
+          case INT8_ELEMENTS: {
+            FixedInt8Array* source_fta = FixedInt8Array::cast(*source_elements);
+            for (uint32_t i = 0; i < length; i++) {
+              int8_t elem = source_fta->get_scalar(i);
+              dest->set(i, dest->from_int(elem));
+            }
+            break;
+          }
+          case UINT16_ELEMENTS: {
+            FixedUint16Array* source_fta =
+                FixedUint16Array::cast(*source_elements);
+            for (uint32_t i = 0; i < length; i++) {
+              uint16_t elem = source_fta->get_scalar(i);
+              dest->set(i, dest->from_int(elem));
+            }
+            break;
+          }
+          case INT16_ELEMENTS: {
+            FixedInt16Array* source_fta =
+                FixedInt16Array::cast(*source_elements);
+            for (uint32_t i = 0; i < length; i++) {
+              int16_t elem = source_fta->get_scalar(i);
+              dest->set(i, dest->from_int(elem));
+            }
+            break;
+          }
+          case UINT32_ELEMENTS: {
+            FixedUint32Array* source_fta =
+                FixedUint32Array::cast(*source_elements);
+            for (uint32_t i = 0; i < length; i++) {
+              uint32_t elem = source_fta->get_scalar(i);
+              dest->set(i, dest->from_uint(elem));
+            }
+            break;
+          }
+          case INT32_ELEMENTS: {
+            FixedInt32Array* source_fta =
+                FixedInt32Array::cast(*source_elements);
+            for (uint32_t i = 0; i < length; i++) {
+              int32_t elem = source_fta->get_scalar(i);
+              dest->set(i, dest->from_int(elem));
+            }
+            break;
+          }
+          case FLOAT32_ELEMENTS: {
+            FixedFloat32Array* source_fta =
+                FixedFloat32Array::cast(*source_elements);
+            for (uint32_t i = 0; i < length; i++) {
+              float elem = source_fta->get_scalar(i);
+              dest->set(i, dest->from_double(elem));
+            }
+            break;
+          }
+          case FLOAT64_ELEMENTS: {
+            FixedFloat64Array* source_fta =
+                FixedFloat64Array::cast(*source_elements);
+            for (uint32_t i = 0; i < length; i++) {
+              double elem = source_fta->get_scalar(i);
+              dest->set(i, dest->from_double(elem));
+            }
+            break;
+          }
+          case UINT8_CLAMPED_ELEMENTS: {
+            FixedUint8ClampedArray* source_fta =
+                FixedUint8ClampedArray::cast(*source_elements);
+            for (uint32_t i = 0; i < length; i++) {
+              uint8_t elem = source_fta->get_scalar(i);
+              dest->set(i, dest->from_int(elem));
+            }
+            break;
+          }
+          default:
+            UNREACHABLE();
+            break;
+        }
+      }
+      return Smi::FromInt(0);
+    }
+
+    if (source->IsJSObject()) {
+      DCHECK(!source->IsJSTypedArray());
+      Handle<JSObject> source_object = Handle<JSObject>::cast(source);
+
+      ElementsKind kind = source_object->GetElementsKind();
+      // Fastpath for packed Smi kind.
+      if (kind == FAST_SMI_ELEMENTS) {
+        DisallowHeapAllocation no_gc;
+        BackingStore* dest = *destination_elements;
+
+        FixedArray* backing_store = FixedArray::cast(source_object->elements());
+        for (uint32_t i = 0; i < length; i++) {
+          Object* elem = backing_store->get(i);
+          DCHECK(elem->IsSmi());
+          int int_value = Smi::cast(elem)->value();
+          dest->set(i, dest->from_int(int_value));
+        }
+      } else if (kind == FAST_DOUBLE_ELEMENTS) {
+        // Fastpath for packed double kind. We avoid boxing and then immediately
+        // unboxing the double here by using get_scalar.
+        DisallowHeapAllocation no_gc;
+        BackingStore* dest = *destination_elements;
+        FixedDoubleArray* backing_store =
+            FixedDoubleArray::cast(source_object->elements());
+
+        for (uint32_t i = 0; i < length; i++) {
+          // Use the from_double conversion for this specific TypedArray type,
+          // rather than relying on C++ to convert elem.
+          double elem = backing_store->get_scalar(i);
+          dest->set(i, dest->from_double(elem));
+        }
+      } else {
+        Isolate* isolate = source->GetIsolate();
+        for (uint32_t i = 0; i < length; i++) {
+          LookupIterator it(isolate, source, i, source);
+          Handle<Object> elem;
+          ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
+                                             Object::GetProperty(&it));
+          if (!elem->IsNumber() && !elem->IsUndefined(isolate)) {
+            ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
+                                               Object::ToNumber(elem));
+            // We don't need to check for buffer neutering here, because the
+            // source cannot be a TypedArray.
+            // TODO(petermarshall): Do we need to check for array length
+            // changes?
+          }
+          destination_elements->SetValue(i, *elem);
+        }
+      }
+    } else {
+      DCHECK(source->IsJSProxy());
+      Handle<JSProxy> source_proxy = Handle<JSProxy>::cast(source);
+      for (uint32_t i = 0; i < length; i++) {
+        Isolate* isolate = source->GetIsolate();
+        LookupIterator it(isolate, source_proxy, i, source_proxy);
+        Handle<Object> elem = Object::GetProperty(&it).ToHandleChecked();
+        // Elem can't be the hole here, because we do a proper lookup which will
+        // return undefined.
+        destination_elements->SetValue(i, *elem);
+      }
+    }
+    return Smi::FromInt(0);
   }
 };
 
