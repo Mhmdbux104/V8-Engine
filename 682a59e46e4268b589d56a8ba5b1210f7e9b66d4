@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9d4ac39_8b6b60f2",
+        "filename": "test/mjsunit/regress/regress-707066.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-12T21:19:01Z",
+      "side": 1,
+      "message": "Nit: Rather than passing --harmony, pass --harmony-function-tostring . That way, when we ship and remove these two flags, it\u0027ll be clear that we can remove this line.\n\nTo be especially picky, I\u0027d say you should separate out the async generator tests, so that the other tests can run with only the one flag. This way we could be sure that the --harmony-function-tostring flag is safe to ship, and that interference from the other flag isn\u0027t messing it up. Here, that sort of interaction seems unlikely, so I\u0027ll let you decide whether to do it.",
+      "revId": "682a59e46e4268b589d56a8ba5b1210f7e9b66d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae5ec01_5faadde1",
+        "filename": "test/mjsunit/regress/regress-707066.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-12T21:19:01Z",
+      "side": 1,
+      "message": "Did you test whether these would fail without the patch? Asking because the ClusterFuzz minimized version passed a particular string as an argument (which could take up more stack space). If these tests don\u0027t fail without the patch, maybe you want to pass that string. (Note that ClusterFuzz encountered this issue in an asan build.)",
+      "revId": "682a59e46e4268b589d56a8ba5b1210f7e9b66d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
