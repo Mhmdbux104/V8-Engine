@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa5355d1_550bdb46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-04-12T09:58:57Z",
+      "side": 1,
+      "message": "s|/|:|",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "cf3abe5b172e371ccba33d9224ad6b69189a4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db538fe8_4a30ef3e",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-04-12T09:58:57Z",
+      "side": 1,
+      "message": "nit: trailing full stop. Again below.",
+      "range": {
+        "startLine": 497,
+        "startChar": 42,
+        "endLine": 497,
+        "endChar": 53
+      },
+      "revId": "cf3abe5b172e371ccba33d9224ad6b69189a4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2adc14d0_e1ddb19f",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-04-12T09:58:57Z",
+      "side": 1,
+      "message": "nit: unix_hacker_style for local variables please; again several times below.",
+      "range": {
+        "startLine": 504,
+        "startChar": 11,
+        "endLine": 504,
+        "endChar": 24
+      },
+      "revId": "cf3abe5b172e371ccba33d9224ad6b69189a4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b237972_174e8c3c",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-04-12T09:58:57Z",
+      "side": 1,
+      "message": "\"each mapped argument\" or \"each of the mapped arguments\"",
+      "range": {
+        "startLine": 521,
+        "startChar": 31,
+        "endLine": 521,
+        "endChar": 40
+      },
+      "revId": "cf3abe5b172e371ccba33d9224ad6b69189a4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
