@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "25e2e083_834cbb7f",
+        "filename": "test/mjsunit/regress/regress-707066.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-04-12T21:42:07Z",
+      "side": 1,
+      "message": "ok, --harmony-function-tostring makes sense.\n\nI can also just omit the AsyncGeneratorFunction testcase. For this particular regression, there are only two code paths, and the other 3 test cases get coverage on them. Since this is a regression test and not a compliance test, I\u0027m leaning towards just omitting the --harmony-async-iteration case.",
+      "parentUuid": "b9d4ac39_8b6b60f2",
+      "revId": "682a59e46e4268b589d56a8ba5b1210f7e9b66d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fae5ec01_5faadde1",
         "filename": "test/mjsunit/regress/regress-707066.js",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-12T21:19:01Z",
       "side": 1,
       "message": "Did you test whether these would fail without the patch? Asking because the ClusterFuzz minimized version passed a particular string as an argument (which could take up more stack space). If these tests don\u0027t fail without the patch, maybe you want to pass that string. (Note that ClusterFuzz encountered this issue in an asan build.)",
+      "revId": "682a59e46e4268b589d56a8ba5b1210f7e9b66d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad0114b_6ee01bbb",
+        "filename": "test/mjsunit/regress/regress-707066.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-04-12T21:42:07Z",
+      "side": 1,
+      "message": "Yeah, you don\u0027t need the string argument to cause the assertion failure. The original test case was causing a failure from the Function() call every time even without --harmony-function-tostring, sometimes a stack overflow error, sometimes a syntax error (or something like a syntax error). But that string argument wasn\u0027t necessary to reproduce the actual problem in v8, which is an assertion failure with --harmony-function-tostring, so I left the argument out of this test. I thought including it would be a distraction from the issue at hand.",
+      "parentUuid": "fae5ec01_5faadde1",
       "revId": "682a59e46e4268b589d56a8ba5b1210f7e9b66d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
