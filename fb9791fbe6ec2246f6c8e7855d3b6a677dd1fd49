@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c999d75_825e21ef",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 5734,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-12T20:19:39Z",
+      "side": 1,
+      "message": "You can just return the result directly, rather than storing it. If you do that, you\u0027d also of course pass |ok| instead of CHECK_OK.",
+      "revId": "fb9791fbe6ec2246f6c8e7855d3b6a677dd1fd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
