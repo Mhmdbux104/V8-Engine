@@ -24,136 +24,12 @@ import urllib
 import urllib2
 
 
-# Constants to git repos.
-BASE_URL = "https://chromium.googlesource.com"
-DEPS_LOG = BASE_URL + "/chromium/src/+log/master/DEPS?format=JSON"
-
-# Constants for retrieving v8 rolls.
-CRREV = "https://cr-rev.appspot.com/_ah/api/crrev/v1/commit/%s"
-V8_COMMIT_RE = re.compile(
-    r"^Update V8 to version \d+\.\d+\.\d+ \(based on ([a-fA-F0-9]+)\)\..*")
-
 # Constants for the clusterfuzz backend.
 HOSTNAME = "backend-dot-cluster-fuzz.appspot.com"
 
 # Crash patterns.
 V8_INTERNAL_RE = re.compile(r"^v8::internal.*")
 ANY_RE = re.compile(r".*")
-
-# List of all api requests.
-BUG_SPECS = [
-  {
-    "args": {
-      "job_type": "linux_asan_chrome_v8",
-      "reproducible": "True",
-      "open": "True",
-      "bug_information": "",
-    },
-    "crash_state": V8_INTERNAL_RE,
-  },
-  {
-    "args": {
-      "job_type": "linux_asan_d8",
-      "reproducible": "True",
-      "open": "True",
-      "bug_information": "",
-    },
-    "crash_state": ANY_RE,
-  },
-  {
-    "args": {
-      "job_type": "linux_asan_d8_dbg",
-      "reproducible": "True",
-      "open": "True",
-      "bug_information": "",
-    },
-    "crash_state": ANY_RE,
-  },
-  {
-    "args": {
-      "job_type": "linux_asan_d8_ignition_dbg",
-      "reproducible": "True",
-      "open": "True",
-      "bug_information": "",
-    },
-    "crash_state": ANY_RE,
-  },
-  {
-    "args": {
-      "job_type": "linux_asan_d8_v8_arm_dbg",
-      "reproducible": "True",
-      "open": "True",
-      "bug_information": "",
-    },
-    "crash_state": ANY_RE,
-  },
-  {
-    "args": {
-      "job_type": "linux_asan_d8_ignition_v8_arm_dbg",
-      "reproducible": "True",
-      "open": "True",
-      "bug_information": "",
-    },
-    "crash_state": ANY_RE,
-  },
-  {
-    "args": {
-      "job_type": "linux_asan_d8_v8_arm64_dbg",
-      "reproducible": "True",
-      "open": "True",
-      "bug_information": "",
-    },
-    "crash_state": ANY_RE,
-  },
-  {
-    "args": {
-      "job_type": "linux_asan_d8_v8_mipsel_dbg",
-      "reproducible": "True",
-      "open": "True",
-      "bug_information": "",
-    },
-    "crash_state": ANY_RE,
-  },
-]
-
-
-def GetRequest(url):
-  url_fh = urllib2.urlopen(url, None, 60)
-  try:
-    return url_fh.read()
-  finally:
-    url_fh.close()
-
-
-def GetLatestV8InChromium():
-  """Returns the commit position number of the latest v8 roll in chromium."""
-
-  # Check currently rolled v8 revision.
-  result = GetRequest(DEPS_LOG)
-  if not result:
-    return None
-
-  # Strip security header and load json.
-  commits = json.loads(result[5:])
-
-  git_revision = None
-  for commit in commits["log"]:
-    # Get latest commit that matches the v8 roll pattern. Ignore cherry-picks.
-    match = re.match(V8_COMMIT_RE, commit["message"])
-    if match:
-      git_revision = match.group(1)
-      break
-  else:
-    return None
-
-  # Get commit position number for v8 revision.
-  result = GetRequest(CRREV % git_revision)
-  if not result:
-    return None
-
-  commit = json.loads(result)
-  assert commit["repo"] == "v8/v8"
-  return commit["number"]
 
 
 def APIRequest(key, **params):
@@ -200,28 +76,34 @@ def Main():
     key = f.read().strip()
   assert key
 
-  revision_number = GetLatestV8InChromium()
-
   results = []
-  for spec in BUG_SPECS:
-    args = dict(spec["args"])
-    # Use incremented revision as we're interested in all revision greater than
-    # what's currently rolled into chromium.
-    if revision_number:
-      args["revision_greater_or_equal"] = str(int(revision_number) + 1)
+  args = {
+    "job_type": "linux_asan_d8_dbg",
+    "reproducible": "True",
+    "open": "True",
+  }
 
-    # Never print issue details in public logs.
-    issues = APIRequest(key, **args)
-    assert issues is not None
-    for issue in issues:
-      if re.match(spec["crash_state"], issue["crash_state"]):
-        results.append(issue["id"])
+  # Never print issue details in public logs.
+  issues = APIRequest(key, **args)
+  assert issues is not None
+  for issue in issues:
+    #if V8_INTERNAL_RE.match(issue["crash_state"]):
+      print issue["id"]
+      print issue["regression"] # V8 cp range like 12345:12346
 
-  if options.results_file:
-    with open(options.results_file, "w") as f:
-      f.write(json.dumps(results))
-  else:
-    print results
+  args = {
+    "job_type": "linux_asan_chrome_mp",
+    "reproducible": "True",
+    "open": "True",
+  }
+
+  # Never print issue details in public logs.
+  issues = APIRequest(key, **args)
+  assert issues is not None
+  for issue in issues:
+    #if V8_INTERNAL_RE.match(issue["crash_state"]):
+      print issue["id"]
+      print issue["regression"] # Chromium cp range like 123456:123459
 
 
 if __name__ == "__main__":
