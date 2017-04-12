@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54baf683_fe12aae4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-12T15:10:48Z",
+      "side": 1,
+      "message": "I\u0027m having a hard time reading this. Did you mean something like this: ???\nRecord functions in the PreParser, so we will have them available in AnalyzePartially.\n\n(Also, I don\u0027t get the connection to AnalyzePartially. Care to explain?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "07965546b5720d7b5c27339309549b495886dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc75079_b7e87cb9",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-12T15:10:48Z",
+      "side": 1,
+      "message": "kind -\u003e kinds.",
+      "range": {
+        "startLine": 71,
+        "startChar": 37,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "07965546b5720d7b5c27339309549b495886dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca95b409_9165d5a6",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-12T15:10:48Z",
+      "side": 1,
+      "message": "I don\u0027t get this. Is the intention that AddFunction will only be called for one of those function types (to-be-skipped, or w/ variable allocs)? If so, which one. If not... what does the comment mean?",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "07965546b5720d7b5c27339309549b495886dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
