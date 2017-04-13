@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca465b3f_a89d16a7",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-13T13:23:38Z",
+      "side": 1,
+      "message": "As discussed offline: Happy to move the fix into the deoptimizer. Just let me know.",
+      "range": {
+        "startLine": 520,
+        "startChar": 20,
+        "endLine": 520,
+        "endChar": 32
+      },
+      "revId": "3c5d334133c161cc1338d7ab4021bac0a9238557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
