@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "332281bc_6d1eedd1",
+        "filename": "src/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-13T00:34:24Z",
+      "side": 1,
+      "message": "Add to comment: or in RunMain, if not running in interactive mode",
+      "range": {
+        "startLine": 854,
+        "startChar": 11,
+        "endLine": 854,
+        "endChar": 19
+      },
+      "revId": "73ffc973ddfe7d1ea548b285d01bd165a3c2d3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
