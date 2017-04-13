@@ -24,7 +24,7 @@ bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   34 S> */ B(LdaUndefined),
                 B(Star), R(2),
-  /*   41 E> */ B(LdaLookupGlobalSlot), U8(0), U8(4), U8(1),
+  /*   41 E> */ B(LdaLookupGlobalSlot), U8(0), U8(5), U8(1),
                 B(Star), R(1),
                 B(LdaConstant), U8(1),
                 B(Star), R(3),
@@ -39,7 +39,7 @@ bytecodes: [
                 B(Mov), R(closure), R(6),
                 B(CallRuntime), U16(Runtime::kResolvePossiblyDirectEval), R(4), U8(6),
                 B(Star), R(1),
-  /*   41 E> */ B(Call1), R(1), R(2), R(3), U8(2),
+  /*   41 E> */ B(Call1), R(1), R(2), R(3), U8(3),
   /*   53 S> */ B(Return),
 ]
 constant pool: [
