@@ -21,7 +21,9 @@ for (var i = 0; i < 10000; i++) {
 }
 
 for (var i = 0; i < 3; i++) {
+  print("a " + i);
   assertEquals(480270, f(wrap(a)));
+  print("b " + i);
 }
 
 function wrap(array) {
