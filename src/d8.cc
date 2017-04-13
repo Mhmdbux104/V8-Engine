@@ -2632,11 +2632,12 @@ int Shell::RunMain(Isolate* isolate, int argc, char* argv[], bool last_run) {
     {
       Context::Scope cscope(context);
       InspectorClient inspector_client(context, options.enable_inspector);
-      PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
+      PerIsolateData* data = PerIsolateData::Get(isolate);
+      PerIsolateData::RealmScope realm_scope(data);
       options.isolate_sources[0].Execute(isolate);
-    }
-    if (!use_existing_context) {
-      DisposeModuleEmbedderData(context);
+      if (!use_existing_context) {
+        DisposeModuleEmbedderData(data->realms_[0].Get(isolate));
+      }
     }
     WriteLcovData(isolate, options.lcov_file);
   }
