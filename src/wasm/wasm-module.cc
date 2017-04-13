@@ -2653,6 +2653,9 @@ void wasm::AsyncCompileAndInstantiate(Isolate* isolate,
 // immediately before returning. Thus we handle the predictable mode specially,
 // e.g. when we synchronizing tasks or when we delete the AyncCompileJob.
 class AsyncCompileJob {
+  // TODO(ahaas): Fix https://bugs.chromium.org/p/v8/issues/detail?id=6263 to
+  // make sure that d8 does not shut down before the AsyncCompileJob is
+  // finished.
  public:
   explicit AsyncCompileJob(Isolate* isolate, std::unique_ptr<byte[]> bytes_copy,
                            int length, Handle<Context> context,
@@ -3003,7 +3006,7 @@ class AsyncCompileJob {
 
   // Run the given member method as an asynchronous task.
   bool DoAsync(bool (AsyncCompileJob::*func)(), uint32_t* task_id = nullptr) {
-    auto task = new Task(this, func);
+    auto task = new BackgroundTask(this, func);
     if (task_id) *task_id = task->id();
     V8::GetCurrentPlatform()->CallOnBackgroundThread(
         task, v8::Platform::kShortRunningTask);
@@ -3013,19 +3016,39 @@ class AsyncCompileJob {
   // Run the given member method as a synchronous task.
   bool DoSync(bool (AsyncCompileJob::*func)()) {
     V8::GetCurrentPlatform()->CallOnForegroundThread(
-        reinterpret_cast<v8::Isolate*>(isolate_), new Task(this, func));
+        reinterpret_cast<v8::Isolate*>(isolate_),
+        new ForegroundTask(this, func));
     return true;  // more work to do.
   }
 
   // A helper closure to run a particular member method as a task.
-  class Task : public CancelableTask {
+  class BackgroundTask : public CancelableTask {
    public:
     AsyncCompileJob* job_;
     bool (AsyncCompileJob::*func_)();
-    explicit Task(AsyncCompileJob* job, bool (AsyncCompileJob::*func)())
+    explicit BackgroundTask(AsyncCompileJob* job,
+                            bool (AsyncCompileJob::*func)())
         : CancelableTask(job->isolate_), job_(job), func_(func) {}
 
     void RunInternal() override {
+      bool more = (job_->*func_)();  // run the task.
+      if (!more) {
+        // If no more work, then this job is done. Predictable mode is handled
+        // specially though, see above.
+        if (!FLAG_verify_predictable) delete job_;
+      }
+    }
+  };
+
+  class ForegroundTask : NON_EXPORTED_BASE(public v8::Task) {
+   public:
+    AsyncCompileJob* job_;
+    bool (AsyncCompileJob::*func_)();
+    explicit ForegroundTask(AsyncCompileJob* job,
+                            bool (AsyncCompileJob::*func)())
+        : v8::Task(), job_(job), func_(func) {}
+
+    void Run() {
       bool more = (job_->*func_)();  // run the task.
       if (!more) {
         // If no more work, then this job is done. Predictable mode is handled
