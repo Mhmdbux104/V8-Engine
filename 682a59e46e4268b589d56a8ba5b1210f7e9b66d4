@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e614bf3b_77663ece",
+        "filename": "test/mjsunit/regress/regress-707066.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-13T14:13:42Z",
+      "side": 1,
+      "message": "In this case, it\u0027s a common code path between async functions and async generators, though it never hurts to have more tests. It\u0027s fine either way you decide.",
+      "parentUuid": "25e2e083_834cbb7f",
+      "revId": "682a59e46e4268b589d56a8ba5b1210f7e9b66d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fae5ec01_5faadde1",
         "filename": "test/mjsunit/regress/regress-707066.js",
         "patchSetId": 3
