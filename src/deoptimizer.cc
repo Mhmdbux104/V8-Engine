@@ -230,10 +230,18 @@ void Deoptimizer::DeoptimizeMarkedCodeForContext(Context* context) {
   class SelectedCodeUnlinker: public OptimizedFunctionVisitor {
    public:
     virtual void VisitFunction(JSFunction* function) {
+      // Check the code in the optimized slot and evict that if it's
+      // unoptimized.
+      Code* optimized_code_slot = function->feedback_vector()->optimized_code();
+      if (optimized_code_slot &&
+          optimized_code_slot->marked_for_deoptimization()) {
+        function->ClearOptimizedCodeSlot("deoptimized code");
+      }
+
       Code* code = function->code();
       if (!code->marked_for_deoptimization()) return;
 
-      // Unlink this function and evict from optimized code map.
+      // Unlink this function.
       SharedFunctionInfo* shared = function->shared();
       if (!code->deopt_already_counted()) {
         shared->increment_deopt_count();
@@ -342,12 +350,12 @@ void Deoptimizer::DeoptimizeMarkedCodeForContext(Context* context) {
 #endif
     // It is finally time to die, code object.
 
-    // Remove the code from optimized code map.
+    // Remove the code from the osr optimized code cache.
     DeoptimizationInputData* deopt_data =
         DeoptimizationInputData::cast(codes[i]->deoptimization_data());
-    SharedFunctionInfo* shared =
-        SharedFunctionInfo::cast(deopt_data->SharedFunctionInfo());
-    shared->EvictFromOptimizedCodeMap(codes[i], "deoptimized code");
+    if (deopt_data->OsrAstId()->value() != BailoutId::None().ToInt()) {
+      isolate->EvictOSROptimizedCode(codes[i], "deoptimized code");
+    }
 
     // Do platform-specific patching to force any activations to lazy deopt.
     PatchCodeForDeoptimization(isolate, codes[i]);

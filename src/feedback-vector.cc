@@ -203,6 +203,7 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
   Handle<FixedArray> array = factory->NewFixedArray(length, TENURED);
   array->set_map_no_write_barrier(isolate->heap()->feedback_vector_map());
   array->set(kSharedFunctionInfoIndex, *shared);
+  array->set(kOptimizedCodeIndex, *factory->empty_weak_cell());
   array->set(kInvocationCountIndex, Smi::kZero);
 
   // Ensure we can skip the write barrier
@@ -294,6 +295,19 @@ void FeedbackVector::AddToCodeCoverageList(Isolate* isolate,
       Handle<ArrayList>::cast(isolate->factory()->code_coverage_list());
   list = ArrayList::Add(list, vector);
   isolate->SetCodeCoverageList(*list);
+}
+
+void FeedbackVector::ClearOptimizedCode() {
+  set(kOptimizedCodeIndex, GetIsolate()->heap()->empty_weak_cell());
+}
+
+// static
+void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
+                                      Handle<Code> code) {
+  DCHECK_EQ(code->kind(), Code::OPTIMIZED_FUNCTION);
+  Factory* factory = vector->GetIsolate()->factory();
+  Handle<WeakCell> cell = factory->NewWeakCell(code);
+  vector->set(kOptimizedCodeIndex, *cell);
 }
 
 void FeedbackVector::ClearSlots(JSFunction* host_function) {
