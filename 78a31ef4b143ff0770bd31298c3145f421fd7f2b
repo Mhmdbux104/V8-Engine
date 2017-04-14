@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5988133b_f72a2a4f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3024,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-14T09:55:22Z",
+      "side": 1,
+      "message": "you could add \"background\" before \"task\".",
+      "range": {
+        "startLine": 3024,
+        "startChar": 61,
+        "endLine": 3024,
+        "endChar": 65
+      },
+      "revId": "78a31ef4b143ff0770bd31298c3145f421fd7f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6587a1_c7afc2bb",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3043,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-14T09:55:22Z",
+      "side": 1,
+      "message": "Can you please add a comment here to explain why we need this distinction, and that it\u0027s only a quickfix / hack?\nYou should also say that execution of these tasks is not guaranteed.",
+      "revId": "78a31ef4b143ff0770bd31298c3145f421fd7f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
