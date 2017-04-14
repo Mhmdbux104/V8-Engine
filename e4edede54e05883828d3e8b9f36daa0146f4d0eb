@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a63e2138_72b1a8e5",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-04-14T22:19:08Z",
+      "side": 1,
+      "message": "you can use the factory-\u003etoString_string() here right?",
+      "range": {
+        "startLine": 1330,
+        "startChar": 68,
+        "endLine": 1330,
+        "endChar": 76
+      },
+      "revId": "e4edede54e05883828d3e8b9f36daa0146f4d0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
