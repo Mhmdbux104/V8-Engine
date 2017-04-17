@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e54e9b3_ff5d2dfa",
+        "filename": "src/i18n.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 0,
+      "message": "You removed a lot of comment as part of this patch. I do see that many of them aren\u0027t particularly useful, but I think keeping some would be good. For example, a comment at the top talking about the things these all share (this Delete() pattern, for example) would be good. You could also include a brief taxonomy of the types exposed here.",
+      "revId": "204989a5aa3f6546aa01419cf8d24e7fca1b39f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

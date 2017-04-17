@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13657164_99a39776",
+        "filename": "src/i18n-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "Here\u0027s my understanding of how this works: I think the idea is that these C++ pointers will be aligned such that their pointers appear to be Smis from the point of view of the GC. Is that correct? Can we add some assertion here (and in the accessor above) to that effect (along with a comment)? In the API, this is handled in api.cc, EncodeAlignedAsSmi() and DecodeSmiToAligned().\n\nAlso, if these are indeed Smis, can\u0027t they skip the write barrier?",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a416bf4_096fd6e9",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "Slightly more explicit would be to use DCHECK_NOT_NULL",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1847ef9f_afb11a3f",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "Please use the nicer Handle\u003cJSIntlDateTimeFormat\u003e::cast() here (and it doesn\u0027t create a second handle as a bonus).\n\nHaving read more of the CL, I get the impression that the reason you didn\u0027t do this is to avoid creating cast methods on the types. But I think I\u0027d rather have less-than-accurate cast methods (which I guess just check for IsJSObject?) than reinterpret_cast sprinkled allover here and runtime-i18n.cc. WDYT?",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a9ccac_3748f463",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "This creates a new stack-allocated handle; is that what you meant to do? Would it not be safe to just re-use the global handle itself?",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1c6cddc_ee58ad90",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93e9afce_b5fc869f",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "Handle::cast again",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26efe67_864dcac9",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50bfc30d_50f2c20d",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "Handle::cast",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a215e6e7_9f68aeed",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661a3c85_8c58c0ba",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "Handle::cast",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e562e8_a62c3567",
+        "filename": "src/i18n.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "Please add MUST_USE_RESULT annotations to this and the other MaybeHandles below, to make sure callers handle the exceptional case. I assume the failure case is that the constructor, written in JS, throws?",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35fb66d4_9e853e6b",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-17T18:37:46Z",
+      "side": 1,
+      "message": "These are much lower-level than the other macros in here, I\u0027d like to get a feel from Marja about whether this matches her intentions for this file.\n\nAnother option would be to make this work like BOOL_ACCESSORS, where there are underlying fields typed as Smis, and then higher-level code that converts to/from Smis.",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
