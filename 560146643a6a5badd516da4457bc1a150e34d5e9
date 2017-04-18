@@ -203,6 +203,24 @@
       "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225c8076_3f17b9f8",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-18T14:21:00Z",
+      "side": 1,
+      "message": "I don\u0027t have a great plan for this file, more like figuring things out on the go :)\n\nWill these macros be needed by multiple files in src/objects/? If yes, I\u0027d say they should be in this file.\n\nmstazinger@, what\u0027s your take?",
+      "parentUuid": "35fb66d4_9e853e6b",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
