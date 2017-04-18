@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "951cf595_d9ab066b",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3139,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-18T08:13:18Z",
+      "side": 1,
+      "message": "According to the compilation errors: USE(destination_ta); cast inline.",
+      "revId": "72d46b920d47c909039cf9ce4d948a7562c4bb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
