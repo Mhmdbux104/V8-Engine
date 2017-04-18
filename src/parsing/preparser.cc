@@ -332,8 +332,7 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
         PreParseData::FunctionData(
             end_position, formals.num_parameters(), formals.function_length,
             GetLastFunctionLiteralId() - func_id, language_mode,
-            function_scope->uses_super_property(),
-            function_scope->calls_eval()));
+            function_scope->uses_super_property()));
     // TODO(wiktorg) spin-off a parse task
     if (FLAG_trace_parse_tasks) {
       PrintF("Saved function at %d to %d with:\n", start_position,

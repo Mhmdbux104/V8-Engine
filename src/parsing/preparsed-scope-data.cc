@@ -20,7 +20,7 @@ class VariableMaybeAssignedField
 class VariableContextAllocatedField
     : public BitField16<bool, VariableMaybeAssignedField::kNext, 1> {};
 
-const int kFunctionDataSize = 9;
+const int kFunctionDataSize = 8;
 
 }  // namespace
 
@@ -64,8 +64,7 @@ void PreParsedScopeData::SaveData(Scope* scope) {
         PreParseData::FunctionData(
             scope->end_position(), scope->num_parameters(), -1, -1,
             scope->language_mode(),
-            scope->AsDeclarationScope()->uses_super_property(),
-            scope->calls_eval()));
+            scope->AsDeclarationScope()->uses_super_property()));
   }
 
   if (!ScopeNeedsData(scope)) {
@@ -129,7 +128,6 @@ void PreParsedScopeData::RestoreData(Scope* scope, int* index_ptr) const {
     DCHECK_EQ(data.language_mode, scope->language_mode());
     DCHECK_EQ(data.uses_super_property,
               scope->AsDeclarationScope()->uses_super_property());
-    DCHECK_EQ(data.calls_eval, scope->calls_eval());
     int index_from_data = -1;
     FindFunctionData(scope->start_position(), &index_from_data);
     DCHECK_EQ(index_from_data, index);
@@ -187,7 +185,6 @@ FixedUint32Array* PreParsedScopeData::Serialize(Isolate* isolate) const {
     array->set(i++, function_data.num_inner_functions);
     array->set(i++, function_data.language_mode);
     array->set(i++, function_data.uses_super_property);
-    array->set(i++, function_data.calls_eval);
   }
 
   for (size_t j = 0; j < backing_store_.size(); ++j) {
@@ -212,11 +209,11 @@ void PreParsedScopeData::Deserialize(Handle<FixedUint32Array> array) {
     int start = array->get_scalar(i);
     function_data_positions_[start] = array->get_scalar(i + 1);
     function_index_.AddFunctionData(
-        start, PreParseData::FunctionData(
-                   array->get_scalar(i + 2), array->get_scalar(i + 3),
-                   array->get_scalar(i + 4), array->get_scalar(i + 5),
-                   LanguageMode(array->get_scalar(i + 6)),
-                   array->get_scalar(i + 7), array->get_scalar(i + 8)));
+        start,
+        PreParseData::FunctionData(
+            array->get_scalar(i + 2), array->get_scalar(i + 3),
+            array->get_scalar(i + 4), array->get_scalar(i + 5),
+            LanguageMode(array->get_scalar(i + 6)), array->get_scalar(i + 7)));
   }
   CHECK_EQ(function_index_.size(), function_count);
 
