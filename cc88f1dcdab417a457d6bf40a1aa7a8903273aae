@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b01ff35_1929162f",
+        "filename": "src/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-18T16:28:22Z",
+      "side": 1,
+      "message": "There\u0027s already IsAscii in objects.h (static method of String).",
+      "range": {
+        "startLine": 1988,
+        "startChar": 12,
+        "endLine": 1988,
+        "endChar": 20
+      },
+      "revId": "cc88f1dcdab417a457d6bf40a1aa7a8903273aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
