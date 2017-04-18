@@ -44,13 +44,15 @@ class Handle;
   V(ScriptType)                   \
   V(ScriptSourceUrl)              \
   V(ScriptSourceMappingUrl)       \
+  V(SloppyArgumentsObjectLength)  \
   V(StringLength)
 
-#define ACCESSOR_SETTER_LIST(V) \
-  V(ArrayLengthSetter)          \
-  V(ErrorStackSetter)           \
-  V(FunctionPrototypeSetter)    \
-  V(ModuleNamespaceEntrySetter) \
+#define ACCESSOR_SETTER_LIST(V)        \
+  V(ArrayLengthSetter)                 \
+  V(ErrorStackSetter)                  \
+  V(FunctionPrototypeSetter)           \
+  V(ModuleNamespaceEntrySetter)        \
+  V(SloppyArgumentsObjectLengthSetter) \
   V(ReconfigureToDataProperty)
 
 // Accessors contains all predefined proxy accessors.
