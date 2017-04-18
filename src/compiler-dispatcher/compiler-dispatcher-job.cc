@@ -94,7 +94,6 @@ CompilerDispatcherJob::CompilerDispatcherJob(
   parse_info_->set_native(native);
   parse_info_->set_module(module);
   parse_info_->set_is_named_expression(is_named_expression);
-  parse_info_->set_calls_eval(calls_eval);
 
   parser_.reset(new Parser(parse_info_.get()));
   parser_->DeserializeScopeChain(parse_info_.get(), MaybeHandle<ScopeInfo>());
