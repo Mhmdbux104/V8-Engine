@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c34a177_9329c5a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-18T08:58:56Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "54baf683_fe12aae4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "07965546b5720d7b5c27339309549b495886dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cc75079_b7e87cb9",
         "filename": "src/parsing/preparsed-scope-data.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e1c029c8_666a9796",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-18T08:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc75079_b7e87cb9",
+      "range": {
+        "startLine": 71,
+        "startChar": 37,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "07965546b5720d7b5c27339309549b495886dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca95b409_9165d5a6",
         "filename": "src/parsing/preparsed-scope-data.h",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "07965546b5720d7b5c27339309549b495886dbfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11866feb_439b12c5",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-18T08:58:56Z",
+      "side": 1,
+      "message": "Updated this comment",
+      "parentUuid": "ca95b409_9165d5a6",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "07965546b5720d7b5c27339309549b495886dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
