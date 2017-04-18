@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ba72eb1_9a535aa6",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-18T16:45:07Z",
+      "side": 1,
+      "message": "I\u0027d expect MSAN to report a memory leak here, which will make d8 less useful for debugging. (ExternalOneByteString doesn\u0027t \u0027own\u0027 the memory and thus won\u0027t free it, since the *external* strings really mean that the embedder owns the string content.)",
+      "range": {
+        "startLine": 1995,
+        "startChar": 4,
+        "endLine": 1997,
+        "endChar": 76
+      },
+      "revId": "ff72a1571c0de0442c3a3584bf3583ba022b3627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
