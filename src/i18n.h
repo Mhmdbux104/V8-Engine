@@ -19,6 +19,9 @@ class TimeZone;
 class UnicodeString;
 }
 
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 namespace v8 {
 namespace internal {
 
@@ -37,6 +40,9 @@ class JSIntlDateTimeFormat : public JSObject {
   MUST_USE_RESULT static MaybeHandle<JSIntlDateTimeFormat> New(
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
+
+  DECLARE_CAST(JSIntlDateTimeFormat)
+  DECLARE_VERIFIER(JSIntlDateTimeFormat)
 
   // Layout description.
   static const int kSimpleDateFormat = JSObject::kHeaderSize;
@@ -61,6 +67,9 @@ class JSIntlNumberFormat : public JSObject {
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
 
+  DECLARE_CAST(JSIntlNumberFormat)
+  DECLARE_VERIFIER(JSIntlNumberFormat)
+
   // Layout description.
   static const int kDecimalFormat = JSObject::kHeaderSize;
   static const int kSize = kDecimalFormat + kPointerSize;
@@ -83,6 +92,9 @@ class JSIntlCollator : public JSObject {
   MUST_USE_RESULT static MaybeHandle<JSIntlCollator> New(
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
+
+  DECLARE_CAST(JSIntlCollator)
+  DECLARE_VERIFIER(JSIntlCollator)
 
   // Layout description.
   static const int kCollator = JSObject::kHeaderSize;
@@ -108,6 +120,9 @@ class JSIntlV8BreakIterator : public JSObject {
   MUST_USE_RESULT static MaybeHandle<JSIntlV8BreakIterator> New(
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
+
+  DECLARE_CAST(JSIntlV8BreakIterator)
+  DECLARE_VERIFIER(JSIntlV8BreakIterator)
 
   // Layout description.
   static const int kBreakIterator = JSObject::kHeaderSize;
@@ -164,5 +179,7 @@ class ICUTimezoneCache : public base::TimezoneCache {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
 
 #endif  // V8_I18N_H_
