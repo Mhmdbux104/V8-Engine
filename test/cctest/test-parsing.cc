@@ -10183,7 +10183,7 @@ TEST(SharedFunctionInfoLength) {
 
   const char* script_source = "function lazy(a, b, c) { } lazy";
 
-  v8::Handle<v8::Value> lazy = CompileRunChecked(v8_isolate, script_source);
+  v8::Local<v8::Value> lazy = CompileRunChecked(v8_isolate, script_source);
   i::Handle<i::Object> lazy_object = v8::Utils::OpenHandle(*lazy);
 
   i::Handle<i::SharedFunctionInfo> shared(
@@ -10193,7 +10193,7 @@ TEST(SharedFunctionInfoLength) {
 
   const char* get_length_source = "lazy.length";
 
-  v8::Handle<v8::Value> length =
+  v8::Local<v8::Value> length =
       CompileRunChecked(v8_isolate, get_length_source);
   CHECK(length->IsInt32());
   CHECK_EQ(3, length->Int32Value(v8_isolate->GetCurrentContext()).FromJust());
