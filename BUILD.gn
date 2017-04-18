@@ -1590,6 +1590,7 @@ v8_source_set("v8_base") {
     "src/heap/spaces.h",
     "src/heap/store-buffer.cc",
     "src/heap/store-buffer.h",
+    "src/i18n-inl.h",
     "src/i18n.cc",
     "src/i18n.h",
     "src/ic/access-compiler-data.h",
@@ -2369,6 +2370,7 @@ v8_source_set("v8_base") {
     }
   } else {
     sources -= [
+      "src/i18n-inl.h",
       "src/i18n.cc",
       "src/i18n.h",
     ]
