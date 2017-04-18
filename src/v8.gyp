@@ -990,6 +990,7 @@
         'heap/store-buffer.h',
         'i18n.cc',
         'i18n.h',
+        'i18n-inl.h',
         'icu_util.cc',
         'icu_util.h',
         'ic/access-compiler-data.h',
@@ -1828,6 +1829,7 @@
           'sources!': [
             'i18n.cc',
             'i18n.h',
+            'i18n-inl.h',
           ],
         }],
         ['OS=="win" and v8_enable_i18n_support==1', {
