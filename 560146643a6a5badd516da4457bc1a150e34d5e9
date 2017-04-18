@@ -221,6 +221,24 @@
       "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe591b2_f64c1d93",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-18T14:33:19Z",
+      "side": 1,
+      "message": "My take is that the macros in this file should not be used outside of the \"objects\" directory (and the object-macros.h head should not be included outside this directory, modulo objects.h while splitting is in progress of course). My reasoning for this is that everything describing the object model should stay in that directory and side-stepping safe accessors provided by access classes in that directory should be intentionally hard.\n\nTo sum it up, I don\u0027t have a strong opinion about the granularity of these macros. But I would like to avoid using any of the macros in the i18n.h file (as it is outside the objects directory).",
+      "parentUuid": "225c8076_3f17b9f8",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
