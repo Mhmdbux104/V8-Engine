@@ -5,6 +5,7 @@
 #include "src/runtime/runtime-utils.h"
 
 #include "src/arguments.h"
+#include "src/builtins/builtins-utils.h"
 #include "src/code-stubs.h"
 #include "src/conversions-inl.h"
 #include "src/elements.h"
@@ -532,12 +533,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
 
   // Let O be ? ToObject(this value).
   Handle<Object> receiver_obj = args.at(0);
-  if (receiver_obj->IsNullOrUndefined(isolate)) {
-    THROW_NEW_ERROR_RETURN_FAILURE(
-        isolate, NewTypeError(MessageTemplate::kCalledOnNullOrUndefined,
-                              isolate->factory()->NewStringFromAsciiChecked(
-                                  "Array.prototype.indexOf")));
-  }
+  CHECK_OBJECT_COERCIBLE(receiver_obj, "Array.prototype.indexOf");
   Handle<JSReceiver> object;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, object,
                                      Object::ToObject(isolate, args.at(0)));
