@@ -154,6 +154,8 @@ void Accessors::ArrayLengthGetter(
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
   RuntimeCallTimerScope timer(
       isolate, &RuntimeCallStats::AccessorNameGetterCallback_ArrayLength);
+
+  DCHECK(Utils::OpenHandle(*name)->SameValue(isolate->heap()->length_string()));
   DisallowHeapAllocation no_allocation;
   HandleScope scope(isolate);
   JSArray* holder = JSArray::cast(*Utils::OpenHandle(*info.Holder()));
@@ -227,6 +229,49 @@ Handle<AccessorInfo> Accessors::ArrayLengthInfo(
                       &ArrayLengthGetter,
                       &ArrayLengthSetter,
                       attributes);
+}
+
+// Accessors::SloppyArgumentsLength
+
+void Accessors::SloppyArgumentsObjectLengthGetter(
+    v8::Local<v8::Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  RuntimeCallTimerScope timer(
+      isolate, &RuntimeCallStats::
+                   AccessorNameGetterCallback_SloppyArgumentsObjectsLength);
+
+  DCHECK(Utils::OpenHandle(*name)->SameValue(isolate->heap()->length_string()));
+  DisallowHeapAllocation no_allocation;
+  HandleScope scope(isolate);
+  JSSloppyArgumentsObject* holder =
+      JSSloppyArgumentsObject::cast(*Utils::OpenHandle(*info.Holder()));
+  // The accessor is only supported for the original sloppy arguments map with
+  // FAST_SLOPY_ARGUMENTS_ELEMENTS
+  Object* result = holder->length();
+  info.GetReturnValue().Set(Utils::ToLocal(Handle<Object>(result, isolate)));
+}
+
+void Accessors::SloppyArgumentsObjectLengthSetter(
+    v8::Local<v8::Name> name, v8::Local<v8::Value> val,
+    const v8::PropertyCallbackInfo<v8::Boolean>& info) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  HandleScope scope(isolate);
+
+  DCHECK(Utils::OpenHandle(*name)->SameValue(isolate->heap()->length_string()));
+
+  Handle<JSReceiver> object = Utils::OpenHandle(*info.Holder());
+  Handle<JSSloppyArgumentsObject> arguments =
+      Handle<JSSloppyArgumentsObject>::cast(object);
+  Handle<Object> length_obj = Utils::OpenHandle(*val);
+  JSSloppyArgumentsObject::SetLength(arguments, length_obj);
+  info.GetReturnValue().Set(true);
+}
+
+Handle<AccessorInfo> Accessors::SloppyArgumentsObjectLengthInfo(
+    Isolate* isolate, PropertyAttributes attributes) {
+  return MakeAccessor(isolate, isolate->factory()->length_string(),
+                      &SloppyArgumentsObjectLengthGetter,
+                      &SloppyArgumentsObjectLengthSetter, attributes);
 }
 
 //

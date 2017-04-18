@@ -3025,9 +3025,11 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Map::EnsureDescriptorSlack(map, 2);
 
     {  // length
-      Descriptor d = Descriptor::DataField(
-          factory->length_string(), JSSloppyArgumentsObject::kLengthIndex,
-          DONT_ENUM, Representation::Smi());
+      Handle<AccessorInfo> arguments_length =
+          Accessors::SloppyArgumentsObjectLengthInfo(isolate, DONT_ENUM);
+      Descriptor d = Descriptor::AccessorConstant(
+          Handle<Name>(Name::cast(arguments_length->name())), arguments_length,
+          DONT_ENUM);
       map->AppendDescriptor(&d);
     }
     {  // callee
@@ -3037,8 +3039,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       map->AppendDescriptor(&d);
     }
     // @@iterator method is added later.
-
-    map->SetInObjectProperties(2);
+    // Only "callee" is an in-object property.
+    map->SetInObjectProperties(1);
     native_context()->set_sloppy_arguments_map(*map);
 
     DCHECK(!function->has_initial_map());
@@ -3053,12 +3055,12 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<Map> map = isolate->sloppy_arguments_map();
     map = Map::Copy(map, "FastAliasedArguments");
     map->set_elements_kind(FAST_SLOPPY_ARGUMENTS_ELEMENTS);
-    DCHECK_EQ(2, map->GetInObjectProperties());
+    DCHECK_EQ(1, map->GetInObjectProperties());
     native_context()->set_fast_aliased_arguments_map(*map);
 
     map = Map::Copy(map, "SlowAliasedArguments");
     map->set_elements_kind(SLOW_SLOPPY_ARGUMENTS_ELEMENTS);
-    DCHECK_EQ(2, map->GetInObjectProperties());
+    DCHECK_EQ(1, map->GetInObjectProperties());
     native_context()->set_slow_aliased_arguments_map(*map);
   }
 
