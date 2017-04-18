@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "84f6012a_0410532f",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6126,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-18T09:49:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cba1408_2b7286e6",
+      "range": {
+        "startLine": 6125,
+        "startChar": 2,
+        "endLine": 6126,
+        "endChar": 25
+      },
+      "revId": "960d65f2b4d42164dc86efbc44e2dcf8c6f4511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9e5f589_92260a71",
         "filename": "src/objects.h",
         "patchSetId": 8
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6170bb73_cf1c9215",
+        "filename": "src/objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6420,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-18T09:49:07Z",
+      "side": 1,
+      "message": "Not so easy (impossible?) with cctests.",
+      "parentUuid": "b9e5f589_92260a71",
+      "range": {
+        "startLine": 6420,
+        "startChar": 2,
+        "endLine": 6420,
+        "endChar": 44
+      },
+      "revId": "960d65f2b4d42164dc86efbc44e2dcf8c6f4511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd351963_e9c8def3",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 8
@@ -92,6 +140,30 @@
       "revId": "960d65f2b4d42164dc86efbc44e2dcf8c6f4511c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48e6edb_3e32f303",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10176,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-18T09:49:07Z",
+      "side": 1,
+      "message": "As discussed, I\u0027ve never figured out how to do this with cctests:\n\n#ifndef TEST\n#define TEST(Name)                                                      \\\n  static void Test##Name();                                             \\\n  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, true); \\\n  static void Test##Name()\n#endif\n\nBut I\u0027ll see how hard it would be to move this test to unittests as a follow-up.",
+      "parentUuid": "dd351963_e9c8def3",
+      "range": {
+        "startLine": 10165,
+        "startChar": 0,
+        "endLine": 10176,
+        "endChar": 18
+      },
+      "revId": "960d65f2b4d42164dc86efbc44e2dcf8c6f4511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
