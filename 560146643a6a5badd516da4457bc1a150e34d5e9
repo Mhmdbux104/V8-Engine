@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4517dc14_1af571c2",
+        "filename": "src/i18n-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Good point; I was previously adding these checks in verification in the follow-on patch, but now I\u0027ve added them here literally.\n\nThis code doesn\u0027t run the write barrier; it doesn\u0027t call . But it accepts a write barrier parameter because that\u0027s what DECL_ACCESSORS does. You\u0027re right that they\u0027re not useful, so I switched away from using DECL_ACCESSORS to avoid this parameter. Should I switch to the NOBARRIER versions of READ_FIELD/WRITE_FIELD?",
+      "parentUuid": "13657164_99a39776",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a416bf4_096fd6e9",
         "filename": "src/i18n.cc",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7a8b3a97_e00972b6",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a416bf4_096fd6e9",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1847ef9f_afb11a3f",
         "filename": "src/i18n.cc",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2017-04-17T18:37:46Z",
       "side": 1,
       "message": "Please use the nicer Handle\u003cJSIntlDateTimeFormat\u003e::cast() here (and it doesn\u0027t create a second handle as a bonus).\n\nHaving read more of the CL, I get the impression that the reason you didn\u0027t do this is to avoid creating cast methods on the types. But I think I\u0027d rather have less-than-accurate cast methods (which I guess just check for IsJSObject?) than reinterpret_cast sprinkled allover here and runtime-i18n.cc. WDYT?",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36cddeb_a219906d",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "In a follow-on patch under development at https://chromium-review.googlesource.com/c/480258/ , I\u0027m switching to ::cast. This will be based on type tags like other objects. I thought the code would be easier to understand broken out like this. Does that seem OK, to clean it up in a follow-on?",
+      "parentUuid": "1847ef9f_afb11a3f",
       "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "0bfbb3fe_e99821d9",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Done in version 4.",
+      "parentUuid": "80a9ccac_3748f463",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1c6cddc_ee58ad90",
         "filename": "src/i18n.cc",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b10acd3_211c9f9b",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1c6cddc_ee58ad90",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "54703566_2e8f6ee7",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93e9afce_b5fc869f",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a26efe67_864dcac9",
         "filename": "src/i18n.cc",
         "patchSetId": 3
@@ -118,6 +226,24 @@
       "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de51399_c559da8a",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a26efe67_864dcac9",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "5883c614_d9ea93e7",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50bfc30d_50f2c20d",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a215e6e7_9f68aeed",
         "filename": "src/i18n.cc",
         "patchSetId": 3
@@ -152,6 +296,24 @@
       "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c23c47d9_6106bb9c",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a215e6e7_9f68aeed",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "3317d5d6_49c86554",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "661a3c85_8c58c0ba",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44e562e8_a62c3567",
         "filename": "src/i18n.h",
         "patchSetId": 3
@@ -186,6 +366,24 @@
       "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "119576de_8c7212a1",
+        "filename": "src/i18n.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44e562e8_a62c3567",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

@@ -22,6 +22,30 @@
       "revId": "7680fbefe176fc4ce1e341fbefdde6006d05637c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e95af81_10d371cd",
+        "filename": "src/i18n.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-18T14:47:37Z",
+      "side": 1,
+      "message": "Good idea. But this patch is already getting a bit big, and moving the code into another file will make it harder to track the changes.  Mind if I do that in a follow-on patch?",
+      "parentUuid": "cbed4f56_97b9b195",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "7680fbefe176fc4ce1e341fbefdde6006d05637c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
