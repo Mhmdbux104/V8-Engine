@@ -46,6 +46,30 @@
       "revId": "7680fbefe176fc4ce1e341fbefdde6006d05637c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4590e41_a650883b",
+        "filename": "src/i18n.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-18T19:02:32Z",
+      "side": 1,
+      "message": "From my point of view this patch would be the perfect time to move the file into objects/.  I\u0027m not even sure it\u0027ll make it any harder to track changes, if git can detect the move. But I\u0027ll let mstarzinger/marja answer whether they\u0027re comfortable leaving that for a followup. \n\nAnother option would be to move the files in a CL before this one.",
+      "parentUuid": "1e95af81_10d371cd",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "7680fbefe176fc4ce1e341fbefdde6006d05637c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

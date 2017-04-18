@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "d1eeca87_b1532d85",
+        "filename": "src/i18n.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-18T19:02:32Z",
+      "side": 1,
+      "message": "I guess I\u0027m ok with doing this in a followup, since it looks like these reinterpret_casts are at least limited to this file (so it\u0027s \"safer\" to be in this state for a bit than in a state where there are \"unsafe\" casts in the API).\n\nNit: you can still save a handle allocation by doing:\n\nHandle\u003cJSIntlDateTimeFormat dtf(reinterpret_cast\u003cJSIntlDateTimeFormat**\u003e(dtf_object.location()));",
+      "parentUuid": "d36cddeb_a219906d",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80a9ccac_3748f463",
         "filename": "src/i18n.cc",
         "patchSetId": 3
