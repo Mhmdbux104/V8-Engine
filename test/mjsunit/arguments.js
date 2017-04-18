@@ -248,26 +248,71 @@ assertEquals(117, arg_set(0xFFFFFFFF));
     return arguments
   };
   var args = f(1, 2);
+  %HeapObjectVerify(args);
   assertEquals(1, args[0]);
   assertEquals(2, args[1]);
   assertEquals(key, args[key]);
   assertEquals(2, args.length);
 
   delete args[0];
+  %HeapObjectVerify(args);
   assertEquals(undefined, args[0]);
   assertEquals(2, args[1]);
   assertEquals(key, args[key]);
   assertEquals(2, args.length);
 
   delete args[1];
+  %HeapObjectVerify(args);
   assertEquals(undefined, args[0]);
   assertEquals(undefined, args[1]);
   assertEquals(key, args[key]);
   assertEquals(2, args.length);
 
   delete args[key];
+  %HeapObjectVerify(args);
   assertEquals(undefined, args[0]);
   assertEquals(undefined, args[1]);
   assertEquals(undefined, args[key]);
   assertEquals(2, args.length);
+})();
+
+(function testDeleteSlowSloppyArguments2() {
+  function f(a) {
+    return arguments
+  };
+  var args = f(1, 2);
+  %HeapObjectVerify(args);
+  assertEquals(1, args[0]);
+  assertEquals(2, args[1]);
+  assertEquals(2, args.length);
+
+  delete args[1];
+  %HeapObjectVerify(args);
+  assertEquals(1, args[0]);
+  assertEquals(undefined, args[1]);
+  assertEquals(undefined, args[2]);
+  assertEquals(2, args.length);
+
+  delete args[0];
+  %HeapObjectVerify(args);
+  assertEquals(undefined, args[0]);
+  assertEquals(undefined, args[1]);
+  assertEquals(undefined, args[2]);
+  assertEquals(2, args.length);
+})();
+
+(function testSloppyArgumentProperties() {
+  function f(a, b) { return arguments }
+  let args = f(1, 2, 3, 4);
+  %HeapObjectVerify(args);
+  assertEquals(4, args.length);
+  args.foo = "foo";
+  %HeapObjectVerify(args);
+  assertEquals("foo", args.foo);
+  assertEquals(4, args.length);
+
+  delete args.foo;
+  %HeapObjectVerify(args);
+  assertEquals(undefined, args.foo);
+  assertEquals(4, args.length);
 })();
