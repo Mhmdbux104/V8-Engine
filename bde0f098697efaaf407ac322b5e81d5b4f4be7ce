@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44c0d5be_e9d7b53d",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-18T13:04:33Z",
+      "side": 1,
+      "message": "suggestion: How would you feel about naming these files \"test-helpers.[cc|h]\" instead?",
+      "range": {
+        "startLine": 113,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 14
+      },
+      "revId": "bde0f098697efaaf407ac322b5e81d5b4f4be7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
