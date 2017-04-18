@@ -108,7 +108,7 @@ template <bool is_element>
 void LookupIterator::RestartInternal(InterceptorState interceptor_state) {
   interceptor_state_ = interceptor_state;
   property_details_ = PropertyDetails::Empty();
-  number_ = static_cast<uint32_t>(DescriptorArray::kNotFound);
+  entry_ = static_cast<uint32_t>(DescriptorArray::kNotFound);
   Start<is_element>();
 }
 
@@ -273,7 +273,7 @@ void LookupIterator::ReconfigureDataProperty(Handle<Object> value,
     DCHECK(!holder->HasFixedTypedArrayElements());
     DCHECK(attributes != NONE || !holder->HasFastElements());
     Handle<FixedArrayBase> elements(holder->elements());
-    holder->GetElementsAccessor()->Reconfigure(holder, elements, number_, value,
+    holder->GetElementsAccessor()->Reconfigure(holder, elements, entry_, value,
                                                attributes);
     ReloadPropertyInformation<true>();
   } else if (holder->HasFastProperties()) {
@@ -363,7 +363,7 @@ void LookupIterator::PrepareTransitionToDataProperty(
           PropertyCell::UpdatedType(cell, value, property_details_);
       property_details_ = property_details_.set_cell_type(new_type);
       cell->set_property_details(property_details_);
-      number_ = entry;
+      entry_ = entry;
       has_property_ = true;
     } else {
       // Don't set enumeration index (it will be set during value store).
@@ -403,8 +403,8 @@ void LookupIterator::ApplyTransitionToDataProperty(Handle<JSObject> receiver) {
   JSObject::MigrateToMap(receiver, transition);
 
   if (simple_transition) {
-    int number = transition->LastAdded();
-    number_ = static_cast<uint32_t>(number);
+    int entry = transition->LastAdded();
+    entry_ = static_cast<uint32_t>(entry);
     property_details_ = transition->GetLastDescriptorDetails();
     state_ = DATA;
   } else if (receiver->map()->is_dictionary_map()) {
@@ -417,7 +417,7 @@ void LookupIterator::ApplyTransitionToDataProperty(Handle<JSObject> receiver) {
     receiver->set_properties(*dictionary);
     // Reload details containing proper enumeration index value.
     property_details_ = dictionary->DetailsAt(entry);
-    number_ = entry;
+    entry_ = entry;
     has_property_ = true;
     state_ = DATA;
 
@@ -432,7 +432,7 @@ void LookupIterator::Delete() {
   if (IsElement()) {
     Handle<JSObject> object = Handle<JSObject>::cast(holder);
     ElementsAccessor* accessor = object->GetElementsAccessor();
-    accessor->Delete(object, number_);
+    accessor->Delete(object, entry_);
   } else {
     bool is_prototype_map = holder->map()->is_prototype_map();
     RuntimeCallTimerScope stats_scope(
@@ -449,7 +449,7 @@ void LookupIterator::Delete() {
       ReloadPropertyInformation<false>();
     }
     // TODO(verwaest): Get rid of the name_ argument.
-    JSReceiver::DeleteNormalizedProperty(holder, name_, number_);
+    JSReceiver::DeleteNormalizedProperty(holder, name_, entry_);
     if (holder->IsJSObject()) {
       JSObject::ReoptimizeIfPrototype(Handle<JSObject>::cast(holder));
     }
@@ -479,7 +479,7 @@ void LookupIterator::TransitionToAccessorProperty(
       LookupInRegularHolder<false>(*old_map, *holder_);
     }
     int descriptor =
-        IsFound() ? static_cast<int>(number_) : DescriptorArray::kNotFound;
+        IsFound() ? static_cast<int>(entry_) : DescriptorArray::kNotFound;
 
     Handle<Map> new_map = Map::TransitionToAccessorProperty(
         isolate_, old_map, name_, descriptor, getter, setter, attributes);
@@ -487,8 +487,8 @@ void LookupIterator::TransitionToAccessorProperty(
     JSObject::MigrateToMap(receiver, new_map);
 
     if (simple_transition) {
-      int number = new_map->LastAdded();
-      number_ = static_cast<uint32_t>(number);
+      int entry = new_map->LastAdded();
+      entry_ = static_cast<uint32_t>(entry);
       property_details_ = new_map->GetLastDescriptorDetails();
       state_ = ACCESSOR;
       return;
@@ -545,8 +545,8 @@ void LookupIterator::TransitionToAccessorPair(Handle<Object> pair,
     if (receiver->HasSlowArgumentsElements()) {
       FixedArray* parameter_map = FixedArray::cast(receiver->elements());
       uint32_t length = parameter_map->length() - 2;
-      if (number_ < length) {
-        parameter_map->set(number_ + 2, heap()->the_hole_value());
+      if (entry_ < length) {
+        parameter_map->set(entry_ + 2, heap()->the_hole_value());
       }
       FixedArray::cast(receiver->elements())->set(1, *dictionary);
     } else {
@@ -597,22 +597,22 @@ Handle<Object> LookupIterator::FetchValue() const {
   if (IsElement()) {
     Handle<JSObject> holder = GetHolder<JSObject>();
     ElementsAccessor* accessor = holder->GetElementsAccessor();
-    return accessor->Get(holder, number_);
+    return accessor->Get(holder, entry_);
   } else if (holder_->IsJSGlobalObject()) {
     Handle<JSObject> holder = GetHolder<JSObject>();
-    result = holder->global_dictionary()->ValueAt(number_);
+    result = holder->global_dictionary()->ValueAt(entry_);
     DCHECK(result->IsPropertyCell());
     result = PropertyCell::cast(result)->value();
   } else if (!holder_->HasFastProperties()) {
-    result = holder_->property_dictionary()->ValueAt(number_);
+    result = holder_->property_dictionary()->ValueAt(entry_);
   } else if (property_details_.location() == kField) {
     DCHECK_EQ(kData, property_details_.kind());
     Handle<JSObject> holder = GetHolder<JSObject>();
-    FieldIndex field_index = FieldIndex::ForDescriptor(holder->map(), number_);
+    FieldIndex field_index = FieldIndex::ForDescriptor(holder->map(), entry_);
     return JSObject::FastPropertyAt(holder, property_details_.representation(),
                                     field_index);
   } else {
-    result = holder_->map()->instance_descriptors()->GetValue(number_);
+    result = holder_->map()->instance_descriptors()->GetValue(entry_);
   }
   return handle(result, isolate_);
 }
@@ -623,7 +623,7 @@ bool LookupIterator::IsConstFieldValueEqualTo(Object* value) const {
   DCHECK_EQ(kField, property_details_.location());
   DCHECK_EQ(kConst, property_details_.constness());
   Handle<JSObject> holder = GetHolder<JSObject>();
-  FieldIndex field_index = FieldIndex::ForDescriptor(holder->map(), number_);
+  FieldIndex field_index = FieldIndex::ForDescriptor(holder->map(), entry_);
   if (property_details_.representation().IsDouble()) {
     if (!value->IsNumber()) return false;
     uint64_t bits;
@@ -736,7 +736,7 @@ void LookupIterator::WriteDataValue(Handle<Object> value,
   if (IsElement()) {
     Handle<JSObject> object = Handle<JSObject>::cast(holder);
     ElementsAccessor* accessor = object->GetElementsAccessor();
-    accessor->Set(object, number_, *value);
+    accessor->Set(object, entry_, *value);
   } else if (holder->HasFastProperties()) {
     if (property_details_.location() == kField) {
       // Check that in case of kConst field the existing value is equal to
@@ -832,11 +832,11 @@ LookupIterator::State LookupIterator::LookupInSpecialHolder(
     case INTERCEPTOR:
       if (!is_element && map->IsJSGlobalObjectMap()) {
         GlobalDictionary* dict = JSObject::cast(holder)->global_dictionary();
-        int number = dict->FindEntry(name_);
-        if (number == GlobalDictionary::kNotFound) return NOT_FOUND;
-        number_ = static_cast<uint32_t>(number);
-        DCHECK(dict->ValueAt(number_)->IsPropertyCell());
-        PropertyCell* cell = PropertyCell::cast(dict->ValueAt(number_));
+        int entry = dict->FindEntry(name_);
+        if (entry == GlobalDictionary::kNotFound) return NOT_FOUND;
+        entry_ = static_cast<uint32_t>(entry);
+        DCHECK(dict->ValueAt(entry_)->IsPropertyCell());
+        PropertyCell* cell = PropertyCell::cast(dict->ValueAt(entry_));
         if (cell->value()->IsTheHole(isolate_)) return NOT_FOUND;
         property_details_ = cell->property_details();
         has_property_ = true;
@@ -872,24 +872,24 @@ LookupIterator::State LookupIterator::LookupInRegularHolder(
     JSObject* js_object = JSObject::cast(holder);
     ElementsAccessor* accessor = js_object->GetElementsAccessor();
     FixedArrayBase* backing_store = js_object->elements();
-    number_ =
+    entry_ =
         accessor->GetEntryForIndex(isolate_, js_object, backing_store, index_);
-    if (number_ == kMaxUInt32) {
+    if (entry_ == kMaxUInt32) {
       return holder->IsJSTypedArray() ? INTEGER_INDEXED_EXOTIC : NOT_FOUND;
     }
-    property_details_ = accessor->GetDetails(js_object, number_);
+    property_details_ = accessor->GetDetails(js_object, entry_);
   } else if (!map->is_dictionary_map()) {
     DescriptorArray* descriptors = map->instance_descriptors();
-    int number = descriptors->SearchWithCache(isolate_, *name_, map);
-    if (number == DescriptorArray::kNotFound) return NotFound(holder);
-    number_ = static_cast<uint32_t>(number);
-    property_details_ = descriptors->GetDetails(number_);
+    int entry = descriptors->SearchWithCache(isolate_, *name_, map);
+    if (entry == DescriptorArray::kNotFound) return NotFound(holder);
+    entry_ = static_cast<uint32_t>(entry);
+    property_details_ = descriptors->GetDetails(entry_);
   } else {
     NameDictionary* dict = holder->property_dictionary();
-    int number = dict->FindEntry(name_);
-    if (number == NameDictionary::kNotFound) return NotFound(holder);
-    number_ = static_cast<uint32_t>(number);
-    property_details_ = dict->DetailsAt(number_);
+    int entry = dict->FindEntry(name_);
+    if (entry == NameDictionary::kNotFound) return NotFound(holder);
+    entry_ = static_cast<uint32_t>(entry);
+    property_details_ = dict->DetailsAt(entry_);
   }
   has_property_ = true;
   switch (property_details_.kind()) {
