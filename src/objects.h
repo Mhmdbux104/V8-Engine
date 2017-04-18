@@ -294,7 +294,7 @@ const int kStubMinorKeyBits = kSmiValueSize - kStubMajorKeyBits - 1;
 // NOTE: Everything following JS_VALUE_TYPE is considered a
 // JSObject for GC purposes. The first four entries here have typeof
 // 'object', whereas JS_FUNCTION_TYPE has typeof 'function'.
-#define INSTANCE_TYPE_LIST(V)                                   \
+#define INSTANCE_TYPE_LIST_BASE(V)                              \
   V(INTERNALIZED_STRING_TYPE)                                   \
   V(EXTERNAL_INTERNALIZED_STRING_TYPE)                          \
   V(ONE_BYTE_INTERNALIZED_STRING_TYPE)                          \
@@ -448,6 +448,17 @@ const int kStubMinorKeyBits = kSmiValueSize - kStubMajorKeyBits - 1;
                                                                 \
   V(JS_BOUND_FUNCTION_TYPE)                                     \
   V(JS_FUNCTION_TYPE)
+
+#ifdef V8_I18N_SUPPORT
+#define INSTANCE_TYPE_LIST(V)       \
+  V(JS_INTL_DATE_TIME_FORMAT_TYPE)  \
+  V(JS_INTL_NUMBER_FORMAT_TYPE)     \
+  V(JS_INTL_COLLATOR_TYPE)          \
+  V(JS_INTL_V8_BREAK_ITERATOR_TYPE) \
+  INSTANCE_TYPE_LIST_BASE(V)
+#else
+#define INSTANCE_TYPE_LIST(V) INSTANCE_TYPE_LIST_BASE(V)
+#endif
 
 // Since string types are not consecutive, this macro is used to
 // iterate over them.
@@ -757,6 +768,13 @@ enum InstanceType {
   JS_ASYNC_FROM_SYNC_ITERATOR_TYPE,
   JS_STRING_ITERATOR_TYPE,
 
+#ifdef V8_I18N_SUPPORT
+  JS_INTL_DATE_TIME_FORMAT_TYPE,
+  JS_INTL_NUMBER_FORMAT_TYPE,
+  JS_INTL_COLLATOR_TYPE,
+  JS_INTL_V8_BREAK_ITERATOR_TYPE,
+#endif  // V8_I18N_SUPPORT
+
   JS_TYPED_ARRAY_KEY_ITERATOR_TYPE,
   JS_FAST_ARRAY_KEY_ITERATOR_TYPE,
   JS_GENERIC_ARRAY_KEY_ITERATOR_TYPE,
@@ -978,129 +996,140 @@ template <class C> inline bool Is(Object* obj);
   V(Primitive)              \
   V(Number)
 
-#define HEAP_OBJECT_TYPE_LIST(V) \
-  V(HeapNumber)                  \
-  V(MutableHeapNumber)           \
-  V(Name)                        \
-  V(UniqueName)                  \
-  V(String)                      \
-  V(SeqString)                   \
-  V(ExternalString)              \
-  V(ConsString)                  \
-  V(SlicedString)                \
-  V(ExternalTwoByteString)       \
-  V(ExternalOneByteString)       \
-  V(SeqTwoByteString)            \
-  V(SeqOneByteString)            \
-  V(InternalizedString)          \
-  V(ThinString)                  \
-  V(Symbol)                      \
-                                 \
-  V(FixedTypedArrayBase)         \
-  V(FixedUint8Array)             \
-  V(FixedInt8Array)              \
-  V(FixedUint16Array)            \
-  V(FixedInt16Array)             \
-  V(FixedUint32Array)            \
-  V(FixedInt32Array)             \
-  V(FixedFloat32Array)           \
-  V(FixedFloat64Array)           \
-  V(FixedUint8ClampedArray)      \
-  V(ByteArray)                   \
-  V(BytecodeArray)               \
-  V(FreeSpace)                   \
-  V(JSReceiver)                  \
-  V(JSObject)                    \
-  V(JSArgumentsObject)           \
-  V(JSContextExtensionObject)    \
-  V(JSGeneratorObject)           \
-  V(JSAsyncGeneratorObject)      \
-  V(JSModuleNamespace)           \
-  V(Map)                         \
-  V(DescriptorArray)             \
-  V(FrameArray)                  \
-  V(TransitionArray)             \
-  V(FeedbackMetadata)            \
-  V(FeedbackVector)              \
-  V(DeoptimizationInputData)     \
-  V(DeoptimizationOutputData)    \
-  V(DependentCode)               \
-  V(HandlerTable)                \
-  V(FixedArray)                  \
-  V(BoilerplateDescription)      \
-  V(FixedDoubleArray)            \
-  V(WeakFixedArray)              \
-  V(ArrayList)                   \
-  V(RegExpMatchInfo)             \
-  V(Context)                     \
-  V(ScriptContextTable)          \
-  V(NativeContext)               \
-  V(ScopeInfo)                   \
-  V(ModuleInfo)                  \
-  V(JSBoundFunction)             \
-  V(JSFunction)                  \
-  V(Code)                        \
-  V(AbstractCode)                \
-  V(Oddball)                     \
-  V(SharedFunctionInfo)          \
-  V(JSValue)                     \
-  V(JSDate)                      \
-  V(JSMessageObject)             \
-  V(StringWrapper)               \
-  V(Foreign)                     \
-  V(Boolean)                     \
-  V(JSArray)                     \
-  V(JSArrayBuffer)               \
-  V(JSArrayBufferView)           \
-  V(JSAsyncFromSyncIterator)     \
-  V(JSCollection)                \
-  V(JSTypedArray)                \
-  V(JSArrayIterator)             \
-  V(JSDataView)                  \
-  V(JSProxy)                     \
-  V(JSError)                     \
-  V(JSPromiseCapability)         \
-  V(JSPromise)                   \
-  V(JSStringIterator)            \
-  V(JSSet)                       \
-  V(JSMap)                       \
-  V(JSSetIterator)               \
-  V(JSMapIterator)               \
-  V(JSWeakCollection)            \
-  V(JSWeakMap)                   \
-  V(JSWeakSet)                   \
-  V(JSRegExp)                    \
-  V(HashTable)                   \
-  V(Dictionary)                  \
-  V(UnseededNumberDictionary)    \
-  V(StringTable)                 \
-  V(StringSet)                   \
-  V(NormalizedMapCache)          \
-  V(CompilationCacheTable)       \
-  V(CodeCacheHashTable)          \
-  V(MapCache)                    \
-  V(JSGlobalObject)              \
-  V(JSGlobalProxy)               \
-  V(Undetectable)                \
-  V(AccessCheckNeeded)           \
-  V(Callable)                    \
-  V(Function)                    \
-  V(Constructor)                 \
-  V(TemplateInfo)                \
-  V(Filler)                      \
-  V(FixedArrayBase)              \
-  V(External)                    \
-  V(Struct)                      \
-  V(Cell)                        \
-  V(TemplateList)                \
-  V(PropertyCell)                \
-  V(WeakCell)                    \
-  V(ObjectHashTable)             \
-  V(ObjectHashSet)               \
-  V(WeakHashTable)               \
-  V(OrderedHashTable)            \
-  V(SloppyArgumentsElements)     \
+#define HEAP_OBJECT_TYPE_LIST_BASE(V) \
+  V(HeapNumber)                       \
+  V(MutableHeapNumber)                \
+  V(Name)                             \
+  V(UniqueName)                       \
+  V(String)                           \
+  V(SeqString)                        \
+  V(ExternalString)                   \
+  V(ConsString)                       \
+  V(SlicedString)                     \
+  V(ExternalTwoByteString)            \
+  V(ExternalOneByteString)            \
+  V(SeqTwoByteString)                 \
+  V(SeqOneByteString)                 \
+  V(InternalizedString)               \
+  V(ThinString)                       \
+  V(Symbol)                           \
+                                      \
+  V(FixedTypedArrayBase)              \
+  V(FixedUint8Array)                  \
+  V(FixedInt8Array)                   \
+  V(FixedUint16Array)                 \
+  V(FixedInt16Array)                  \
+  V(FixedUint32Array)                 \
+  V(FixedInt32Array)                  \
+  V(FixedFloat32Array)                \
+  V(FixedFloat64Array)                \
+  V(FixedUint8ClampedArray)           \
+  V(ByteArray)                        \
+  V(BytecodeArray)                    \
+  V(FreeSpace)                        \
+  V(JSReceiver)                       \
+  V(JSObject)                         \
+  V(JSArgumentsObject)                \
+  V(JSContextExtensionObject)         \
+  V(JSGeneratorObject)                \
+  V(JSAsyncGeneratorObject)           \
+  V(JSModuleNamespace)                \
+  V(Map)                              \
+  V(DescriptorArray)                  \
+  V(FrameArray)                       \
+  V(TransitionArray)                  \
+  V(FeedbackMetadata)                 \
+  V(FeedbackVector)                   \
+  V(DeoptimizationInputData)          \
+  V(DeoptimizationOutputData)         \
+  V(DependentCode)                    \
+  V(HandlerTable)                     \
+  V(FixedArray)                       \
+  V(BoilerplateDescription)           \
+  V(FixedDoubleArray)                 \
+  V(WeakFixedArray)                   \
+  V(ArrayList)                        \
+  V(RegExpMatchInfo)                  \
+  V(Context)                          \
+  V(ScriptContextTable)               \
+  V(NativeContext)                    \
+  V(ScopeInfo)                        \
+  V(ModuleInfo)                       \
+  V(JSBoundFunction)                  \
+  V(JSFunction)                       \
+  V(Code)                             \
+  V(AbstractCode)                     \
+  V(Oddball)                          \
+  V(SharedFunctionInfo)               \
+  V(JSValue)                          \
+  V(JSDate)                           \
+  V(JSMessageObject)                  \
+  V(StringWrapper)                    \
+  V(Foreign)                          \
+  V(Boolean)                          \
+  V(JSArray)                          \
+  V(JSArrayBuffer)                    \
+  V(JSArrayBufferView)                \
+  V(JSAsyncFromSyncIterator)          \
+  V(JSCollection)                     \
+  V(JSTypedArray)                     \
+  V(JSArrayIterator)                  \
+  V(JSDataView)                       \
+  V(JSProxy)                          \
+  V(JSError)                          \
+  V(JSPromiseCapability)              \
+  V(JSPromise)                        \
+  V(JSStringIterator)                 \
+  V(JSSet)                            \
+  V(JSMap)                            \
+  V(JSSetIterator)                    \
+  V(JSMapIterator)                    \
+  V(JSWeakCollection)                 \
+  V(JSWeakMap)                        \
+  V(JSWeakSet)                        \
+  V(JSRegExp)                         \
+  V(HashTable)                        \
+  V(Dictionary)                       \
+  V(UnseededNumberDictionary)         \
+  V(StringTable)                      \
+  V(StringSet)                        \
+  V(NormalizedMapCache)               \
+  V(CompilationCacheTable)            \
+  V(CodeCacheHashTable)               \
+  V(MapCache)                         \
+  V(JSGlobalObject)                   \
+  V(JSGlobalProxy)                    \
+  V(Undetectable)                     \
+  V(AccessCheckNeeded)                \
+  V(Callable)                         \
+  V(Function)                         \
+  V(Constructor)                      \
+  V(TemplateInfo)                     \
+  V(Filler)                           \
+  V(FixedArrayBase)                   \
+  V(External)                         \
+  V(Struct)                           \
+  V(Cell)                             \
+  V(TemplateList)                     \
+  V(PropertyCell)                     \
+  V(WeakCell)                         \
+  V(ObjectHashTable)                  \
+  V(ObjectHashSet)                    \
+  V(WeakHashTable)                    \
+  V(OrderedHashTable)                 \
+  V(SloppyArgumentsElements)          \
   V(SourcePositionTableWithFrameCache)
+
+#ifdef V8_I18N_SUPPORT
+#define HEAP_OBJECT_TYPE_LIST(V) \
+  V(JSIntlDateTimeFormat)        \
+  V(JSIntlNumberFormat)          \
+  V(JSIntlCollator)              \
+  V(JSIntlV8BreakIterator)       \
+  HEAP_OBJECT_TYPE_LIST_BASE(V)
+#else
+#define HEAP_OBJECT_TYPE_LIST(V) HEAP_OBJECT_TYPE_LIST_BASE(V)
+#endif  // V8_I18N_SUPPORT
 
 #define ODDBALL_LIST(V)                 \
   V(Undefined, undefined_value)         \

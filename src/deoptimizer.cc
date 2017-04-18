@@ -4227,6 +4227,12 @@ Handle<Object> TranslatedState::MaterializeCapturedObjectAt(
     case TUPLE3_TYPE:
     case CONSTANT_ELEMENTS_PAIR_TYPE:
     case ASYNC_GENERATOR_REQUEST_TYPE:
+#ifdef V8_I18N_SUPPORT
+    case JS_INTL_DATE_TIME_FORMAT_TYPE:
+    case JS_INTL_NUMBER_FORMAT_TYPE:
+    case JS_INTL_COLLATOR_TYPE:
+    case JS_INTL_V8_BREAK_ITERATOR_TYPE:
+#endif  // V8_I18N_SUPPORT
       OFStream os(stderr);
       os << "[couldn't handle instance type " << map->instance_type() << "]"
          << std::endl;

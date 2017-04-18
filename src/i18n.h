@@ -34,6 +34,9 @@ class JSIntlDateTimeFormat : public JSObject {
                                                Handle<JSObject> options,
                                                Handle<JSObject> resolved);
 
+  DECLARE_CAST(JSIntlDateTimeFormat)
+  DECLARE_VERIFIER(JSIntlDateTimeFormat)
+
   static const int kSimpleDateFormat = JSObject::kHeaderSize;
   static const int kSize = kSimpleDateFormat + kPointerSize;
 
@@ -51,6 +54,9 @@ class JSIntlNumberFormat : public JSObject {
                                              Handle<String> locale,
                                              Handle<JSObject> options,
                                              Handle<JSObject> resolved);
+
+  DECLARE_CAST(JSIntlNumberFormat)
+  DECLARE_VERIFIER(JSIntlNumberFormat)
 
   static const int kDecimalFormat = JSObject::kHeaderSize;
   static const int kSize = kDecimalFormat + kPointerSize;
@@ -70,6 +76,9 @@ class JSIntlCollator : public JSObject {
                                          Handle<JSObject> options,
                                          Handle<JSObject> resolved);
 
+  DECLARE_CAST(JSIntlCollator)
+  DECLARE_VERIFIER(JSIntlCollator)
+
   static const int kCollator = JSObject::kHeaderSize;
   static const int kSize = kCollator + kPointerSize;
 
@@ -88,6 +97,9 @@ class JSIntlV8BreakIterator : public JSObject {
                                                 Handle<String> locale,
                                                 Handle<JSObject> options,
                                                 Handle<JSObject> resolved);
+
+  DECLARE_CAST(JSIntlV8BreakIterator)
+  DECLARE_VERIFIER(JSIntlV8BreakIterator)
 
   static const int kBreakIterator = JSObject::kHeaderSize;
   static const int kUnicodeString = kBreakIterator + kPointerSize;

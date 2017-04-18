@@ -18,6 +18,11 @@
 #include "src/regexp/jsregexp.h"
 #include "src/transitions.h"
 
+#ifdef V8_I18N_SUPPORT
+#include "src/i18n-inl.h"
+#include "src/i18n.h"
+#endif  // V8_I18N_SUPPORT
+
 namespace v8 {
 namespace internal {
 
@@ -244,6 +249,21 @@ void HeapObject::HeapObjectVerify() {
     case JS_DATA_VIEW_TYPE:
       JSDataView::cast(this)->JSDataViewVerify();
       break;
+
+#ifdef V8_I18N_SUPPORT
+    case JS_INTL_DATE_TIME_FORMAT_TYPE:
+      JSIntlDateTimeFormat::cast(this)->JSIntlDateTimeFormatVerify();
+      break;
+    case JS_INTL_NUMBER_FORMAT_TYPE:
+      JSIntlNumberFormat::cast(this)->JSIntlNumberFormatVerify();
+      break;
+    case JS_INTL_COLLATOR_TYPE:
+      JSIntlCollator::cast(this)->JSIntlCollatorVerify();
+      break;
+    case JS_INTL_V8_BREAK_ITERATOR_TYPE:
+      JSIntlV8BreakIterator::cast(this)->JSIntlV8BreakIteratorVerify();
+      break;
+#endif  // V8_I18N_SUPPORT
 
 #define MAKE_STRUCT_CASE(NAME, Name, name) \
   case NAME##_TYPE:                        \
@@ -1043,6 +1063,30 @@ void JSDataView::JSDataViewVerify() {
   JSArrayBufferViewVerify();
 }
 
+#ifdef V8_I18N_SUPPORT
+
+void JSIntlDateTimeFormat::JSIntlDateTimeFormatVerify() {
+  CHECK(IsJSIntlDateTimeFormat());
+  VerifySmiField(kSimpleDateFormat);
+}
+
+void JSIntlNumberFormat::JSIntlNumberFormatVerify() {
+  CHECK(IsJSIntlNumberFormat());
+  VerifySmiField(kDecimalFormat);
+}
+
+void JSIntlCollator::JSIntlCollatorVerify() {
+  CHECK(IsJSIntlCollator());
+  VerifySmiField(kCollator);
+}
+
+void JSIntlV8BreakIterator::JSIntlV8BreakIteratorVerify() {
+  CHECK(IsJSIntlV8BreakIterator());
+  VerifySmiField(kBreakIterator);
+  VerifySmiField(kUnicodeString);
+}
+
+#endif  // V8_I18N_SUPPORT
 
 void Foreign::ForeignVerify() {
   CHECK(IsForeign());

@@ -21,14 +21,18 @@
 namespace v8 {
 namespace internal {
 
+CAST_ACCESSOR(JSIntlDateTimeFormat)
 INTL_ACCESSORS_CHECKED(JSIntlDateTimeFormat, simple_date_format,
                        icu::SimpleDateFormat, kSimpleDateFormat)
 
+CAST_ACCESSOR(JSIntlNumberFormat)
 INTL_ACCESSORS_CHECKED(JSIntlNumberFormat, decimal_format, icu::DecimalFormat,
                        kDecimalFormat)
 
+CAST_ACCESSOR(JSIntlCollator)
 INTL_ACCESSORS_CHECKED(JSIntlCollator, collator, icu::Collator, kCollator)
 
+CAST_ACCESSOR(JSIntlV8BreakIterator)
 INTL_ACCESSORS_CHECKED(JSIntlV8BreakIterator, break_iterator,
                        icu::BreakIterator, kBreakIterator)
 INTL_ACCESSORS_CHECKED(JSIntlV8BreakIterator, unicode_string,
