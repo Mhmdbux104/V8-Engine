@@ -70,6 +70,30 @@
       "revId": "3e721358aaa780e3112e5da3539b90afd70b1204",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "760f8764_19d788a1",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-19T14:38:15Z",
+      "side": 0,
+      "message": "Before this patch, there were two different ways to do things: you could put a guard like this around the whole file (as src/runtime/runtime-i18n.cc and src/builtins/bulitins-intl.cc did) or you can use the build system to omit it (as src/js/i18n.js, src/i18n.cc and src/i18n.h did). I wanted to standardize on one of the two, so that when people are changing code here, there\u0027s one option to clearly choose over the other.\n\nSo, I added these three lines to all of the intl files.",
+      "parentUuid": "c3947d62_ee01cb89",
+      "range": {
+        "startLine": 6,
+        "startChar": 7,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "3e721358aaa780e3112e5da3539b90afd70b1204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

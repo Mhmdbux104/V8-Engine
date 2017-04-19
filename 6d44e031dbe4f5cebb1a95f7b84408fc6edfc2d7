@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "faf099aa_a6c2aa2c",
+        "filename": "src/intl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-19T14:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba74dba7_2079dcf0",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 33
+      },
+      "revId": "6d44e031dbe4f5cebb1a95f7b84408fc6edfc2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18ea1536_cc3ba132",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 5
@@ -82,6 +106,30 @@
       "writtenOn": "2017-04-19T12:14:05Z",
       "side": 1,
       "message": "Now src/objects/ contains things which are not Objects; this is fine as an intermediate state, but is there already agreement that your other CL (turning these to JSObjects) is the thing we want?",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "6d44e031dbe4f5cebb1a95f7b84408fc6edfc2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86203e84_1765c25c",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-19T14:38:15Z",
+      "side": 1,
+      "message": "I\u0027d like to do this in two separate patches so that the commit history is clearer--one patch to move things around, and another to change them. I\u0027ll hold off landing this patch until it can be landed together with the next one.",
+      "parentUuid": "12e4aa83_fe0f866a",
       "range": {
         "startLine": 25,
         "startChar": 6,
