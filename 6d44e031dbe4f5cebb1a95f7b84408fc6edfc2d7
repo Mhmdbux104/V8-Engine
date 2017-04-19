@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12e4aa83_fe0f866a",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-19T12:14:05Z",
+      "side": 1,
+      "message": "Now src/objects/ contains things which are not Objects; this is fine as an intermediate state, but is there already agreement that your other CL (turning these to JSObjects) is the thing we want?",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "6d44e031dbe4f5cebb1a95f7b84408fc6edfc2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b0aca4_832036a1",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-19T12:14:05Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 219,
+        "startChar": 36,
+        "endLine": 219,
+        "endChar": 39
+      },
+      "revId": "6d44e031dbe4f5cebb1a95f7b84408fc6edfc2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

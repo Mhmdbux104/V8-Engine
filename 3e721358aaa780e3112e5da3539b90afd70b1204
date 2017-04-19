@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74a01d67_3e2d13f2",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-19T12:14:05Z",
+      "side": 0,
+      "message": "Why? Afaics this now relies on the build system to include / not include this file depending on the flag. Is there harm in having this ifdef in place? Build systems change and it\u0027s conceivable that some configuration includes this file even if it shouldn\u0027t...",
+      "range": {
+        "startLine": 6,
+        "startChar": 7,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "3e721358aaa780e3112e5da3539b90afd70b1204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
