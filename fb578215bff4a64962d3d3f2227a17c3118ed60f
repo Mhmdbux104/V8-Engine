@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2332e4d_795a63bc",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-19T08:01:26Z",
+      "side": 1,
+      "message": "TIL emplace_back :)",
+      "range": {
+        "startLine": 2015,
+        "startChar": 31,
+        "endLine": 2015,
+        "endChar": 43
+      },
+      "revId": "fb578215bff4a64962d3d3f2227a17c3118ed60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f5ee617_901af31b",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-19T08:01:26Z",
+      "side": 1,
+      "message": "Nit: my grammar sense says this should be use_external_strings but I\u0027m not sure.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 12,
+        "endLine": 1041,
+        "endChar": 31
+      },
+      "revId": "fb578215bff4a64962d3d3f2227a17c3118ed60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
