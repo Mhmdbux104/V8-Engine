@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3cfa15a6_2b17eddd",
+        "filename": "src/objects/intl-objects-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-19T14:42:28Z",
+      "side": 1,
+      "message": "I can easily put it there in this patch, but I left it here since it\u0027s only used in this file. Should all macros go in object-macros.h, or just the ones that are used in multiple places?",
+      "parentUuid": "1f7af7f6_aa118d95",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "969811296384aaabffb8b902c14d529882797be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c52ce88_44e49224",
         "filename": "src/objects/intl-objects-inl.h",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b17da5b2_a95e8ae3",
+        "filename": "src/objects/intl-objects-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-19T14:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c52ce88_44e49224",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "969811296384aaabffb8b902c14d529882797be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4de24742_2b451ded",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2017-04-19T13:37:49Z",
       "side": 1,
       "message": "nit: The \"NOBARRIER\" in the existing macros means no barrier in the sense of C++ memory barrier (i.e. base::NoBarrier_Load) and is actually unrelated to V8\u0027s write barrier for V8\u0027s GC. How would you feel about calling this DECL_PTR_ACCESSORS or DECL_POINTER_ACCESSORS instead? That would be in sync with the existing declaration macros in the object-macros.h file I think.\n\nAlso, while we are at it. Can we move this macro into the object-macros.h file as part of this CL?",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "969811296384aaabffb8b902c14d529882797be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c7a430_45d2a3bf",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-04-19T14:42:28Z",
+      "side": 1,
+      "message": "Got rid of the word NOBARRIER in the new version of the patch. But I left it out of object-macros.h since it\u0027s only used within this file, following what Marja was saying about playing it by ear about adding what\u0027s shared into that file.",
+      "parentUuid": "4de24742_2b451ded",
       "range": {
         "startLine": 23,
         "startChar": 8,
