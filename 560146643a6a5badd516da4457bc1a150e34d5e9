@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "400a1930_8eb9a0d1",
+        "filename": "src/i18n-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T13:54:36Z",
+      "side": 1,
+      "message": "Please keep using the normal READ_FIELD/WRITE_FIELD macros unless the fields are actually being accessed by a concurrent thread not holding the Isolate lock (i.e. off the main thread), which should not be the case for these fields.",
+      "parentUuid": "4517dc14_1af571c2",
+      "revId": "560146643a6a5badd516da4457bc1a150e34d5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a416bf4_096fd6e9",
         "filename": "src/i18n.cc",
         "patchSetId": 3
