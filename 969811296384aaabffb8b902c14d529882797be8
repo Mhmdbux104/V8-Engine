@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f7af7f6_aa118d95",
+        "filename": "src/objects/intl-objects-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T13:37:49Z",
+      "side": 1,
+      "message": "nit: Can we add a TODO that this should move to object-macros.h eventually?",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "969811296384aaabffb8b902c14d529882797be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c52ce88_44e49224",
+        "filename": "src/objects/intl-objects-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T13:37:49Z",
+      "side": 1,
+      "message": "nit: s/INTL_ACCESSORS_CHECKED/POINTER_ACCESSORS/",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "969811296384aaabffb8b902c14d529882797be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de24742_2b451ded",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T13:37:49Z",
+      "side": 1,
+      "message": "nit: The \"NOBARRIER\" in the existing macros means no barrier in the sense of C++ memory barrier (i.e. base::NoBarrier_Load) and is actually unrelated to V8\u0027s write barrier for V8\u0027s GC. How would you feel about calling this DECL_PTR_ACCESSORS or DECL_POINTER_ACCESSORS instead? That would be in sync with the existing declaration macros in the object-macros.h file I think.\n\nAlso, while we are at it. Can we move this macro into the object-macros.h file as part of this CL?",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "969811296384aaabffb8b902c14d529882797be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

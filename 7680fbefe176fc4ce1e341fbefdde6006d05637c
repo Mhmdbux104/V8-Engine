@@ -118,6 +118,30 @@
       "revId": "7680fbefe176fc4ce1e341fbefdde6006d05637c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc5d1b7_6d011acb",
+        "filename": "src/i18n.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T13:37:49Z",
+      "side": 1,
+      "message": "Totally fine with doing it in multiple steps. I like the current ordering where we first split/move the files first and then change the accessors to inherit from JSObject afterwards.",
+      "parentUuid": "d60c2846_b5710c33",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "7680fbefe176fc4ce1e341fbefdde6006d05637c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
