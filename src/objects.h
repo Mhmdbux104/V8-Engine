@@ -2706,7 +2706,14 @@ class JSSloppyArgumentsObject: public JSArgumentsObject {
   static const int kCalleeOffset = JSArgumentsObject::kHeaderSize;
   static const int kSize = kCalleeOffset + kPointerSize;
   // Indices of in-object properties.
-  static const int kCalleeIndex = 1;
+  static const int kCalleeIndex = 0;
+
+  DECL_ACCESSORS(callee, Object)
+  static void SetLength(Handle<JSSloppyArgumentsObject> arguments,
+                        Handle<Object> length_obj);
+
+  DECLARE_VERIFIER(JSSloppyArgumentsObject)
+  DECLARE_CAST(JSSloppyArgumentsObject)
 
   DECL_ACCESSORS(callee, Object)
 
