@@ -1396,12 +1396,11 @@ void FullCodeGenerator::VisitAssignment(Assignment* expr) {
     VisitForAccumulatorValue(expr->value());
 
     if (ShouldInlineSmiCase(op)) {
-      EmitInlineSmiBinaryOp(expr->binary_operation(),
-                            op,
-                            expr->target(),
-                            expr->value());
+      EmitInlineSmiBinaryOp(
+          expr->binary_operation()->BinaryOperationFeedbackId(), op,
+          expr->target(), expr->value());
     } else {
-      EmitBinaryOp(expr->binary_operation(), op);
+      EmitBinaryOp(expr->binary_operation()->BinaryOperationFeedbackId(), op);
     }
 
     // Deoptimization point in case the binary operation may have side effects.
@@ -1482,10 +1481,8 @@ void FullCodeGenerator::EmitCreateIteratorResult(bool done) {
   OperandStackDepthDecrement(1);
 }
 
-
-void FullCodeGenerator::EmitInlineSmiBinaryOp(BinaryOperation* expr,
-                                              Token::Value op,
-                                              Expression* left,
+void FullCodeGenerator::EmitInlineSmiBinaryOp(TypeFeedbackId type_feedback_id,
+                                              Token::Value op, Expression* left,
                                               Expression* right) {
   // Do combined smi check of the operands. Left operand is on the
   // stack. Right operand is in eax.
@@ -1499,7 +1496,7 @@ void FullCodeGenerator::EmitInlineSmiBinaryOp(BinaryOperation* expr,
   __ bind(&stub_call);
   __ mov(eax, ecx);
   Handle<Code> code = CodeFactory::BinaryOpIC(isolate(), op).code();
-  CallIC(code, expr->BinaryOperationFeedbackId());
+  CallIC(code, type_feedback_id);
   patch_site.EmitPatchInfo();
   __ jmp(&done, Label::kNear);
 
@@ -1576,11 +1573,12 @@ void FullCodeGenerator::EmitInlineSmiBinaryOp(BinaryOperation* expr,
   context()->Plug(eax);
 }
 
-void FullCodeGenerator::EmitBinaryOp(BinaryOperation* expr, Token::Value op) {
+void FullCodeGenerator::EmitBinaryOp(TypeFeedbackId type_feedback_id,
+                                     Token::Value op) {
   PopOperand(edx);
   Handle<Code> code = CodeFactory::BinaryOpIC(isolate(), op).code();
   JumpPatchSite patch_site(masm_);    // unbound, signals no inlined smi code.
-  CallIC(code, expr->BinaryOperationFeedbackId());
+  CallIC(code, type_feedback_id);
   patch_site.EmitPatchInfo();
   context()->Plug(eax);
 }

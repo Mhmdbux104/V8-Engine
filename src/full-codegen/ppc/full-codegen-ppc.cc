@@ -1439,10 +1439,11 @@ void FullCodeGenerator::VisitAssignment(Assignment* expr) {
 
     AccumulatorValueContext context(this);
     if (ShouldInlineSmiCase(op)) {
-      EmitInlineSmiBinaryOp(expr->binary_operation(), op, expr->target(),
-                            expr->value());
+      EmitInlineSmiBinaryOp(
+          expr->binary_operation()->BinaryOperationFeedbackId(), op,
+          expr->target(), expr->value());
     } else {
-      EmitBinaryOp(expr->binary_operation(), op);
+      EmitBinaryOp(expr->binary_operation()->BinaryOperationFeedbackId(), op);
     }
 
     // Deoptimization point in case the binary operation may have side effects.
@@ -1538,8 +1539,7 @@ void FullCodeGenerator::EmitCreateIteratorResult(bool done) {
   __ StoreP(r6, FieldMemOperand(r3, JSIteratorResult::kDoneOffset), r0);
 }
 
-
-void FullCodeGenerator::EmitInlineSmiBinaryOp(BinaryOperation* expr,
+void FullCodeGenerator::EmitInlineSmiBinaryOp(TypeFeedbackId type_feedback_id,
                                               Token::Value op,
                                               Expression* left_expr,
                                               Expression* right_expr) {
@@ -1561,7 +1561,7 @@ void FullCodeGenerator::EmitInlineSmiBinaryOp(BinaryOperation* expr,
 
   __ bind(&stub_call);
   Handle<Code> code = CodeFactory::BinaryOpIC(isolate(), op).code();
-  CallIC(code, expr->BinaryOperationFeedbackId());
+  CallIC(code, type_feedback_id);
   patch_site.EmitPatchInfo();
   __ b(&done);
 
@@ -1663,11 +1663,12 @@ void FullCodeGenerator::EmitInlineSmiBinaryOp(BinaryOperation* expr,
   context()->Plug(r3);
 }
 
-void FullCodeGenerator::EmitBinaryOp(BinaryOperation* expr, Token::Value op) {
+void FullCodeGenerator::EmitBinaryOp(TypeFeedbackId type_feedback_id,
+                                     Token::Value op) {
   PopOperand(r4);
   Handle<Code> code = CodeFactory::BinaryOpIC(isolate(), op).code();
   JumpPatchSite patch_site(masm_);  // unbound, signals no inlined smi code.
-  CallIC(code, expr->BinaryOperationFeedbackId());
+  CallIC(code, type_feedback_id);
   patch_site.EmitPatchInfo();
   context()->Plug(r3);
 }

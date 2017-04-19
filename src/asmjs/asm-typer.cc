@@ -1587,6 +1587,9 @@ AsmType* AsmTyper::ValidateExpression(Expression* expr) {
     case AstNode::kBinaryOperation:
       RECURSE(expr_ty = ValidateBinaryOperation(expr->AsBinaryOperation()));
       break;
+    case AstNode::kNaryAddOperation:
+      RECURSE(expr_ty = ValidateNaryAddOperation(expr->AsNaryAddOperation()));
+      break;
   }
 
   SetTypeOf(expr, expr_ty);
@@ -1723,6 +1726,36 @@ AsmType* AsmTyper::ValidateBinaryOperation(BinaryOperation* expr) {
   }
 #undef UNOP_OVERLOAD
   UNREACHABLE();
+}
+
+AsmType* AsmTyper::ValidateNaryAddOperation(NaryAddOperation* expr) {
+  AsmType* left_type = nullptr;
+  for (Expression* value : *expr->values()) {
+    if (left_type == nullptr) {
+      RECURSE(left_type = ValidateExpression(value));
+    } else {
+      AsmType* right_type;
+      RECURSE(right_type = ValidateExpression(value));
+
+      if (left_type->IsA(AsmType::FloatQ()) &&
+          right_type->IsA(AsmType::FloatQ())) {
+        left_type = AsmType::Floatish();
+        continue;
+      }
+
+      if (left_type->IsA(AsmType::Int()) && right_type->IsA(AsmType::Int())) {
+        left_type = AsmType::Intish();
+        continue;
+      }
+
+      if (left_type->IsA(AsmType::Double()) &&
+          right_type->IsA(AsmType::Double())) {
+        left_type = AsmType::Double();
+        continue;
+      }
+    }
+  }
+  return left_type;
 }
 
 // 6.8.1 Expression

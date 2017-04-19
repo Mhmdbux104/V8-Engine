@@ -313,6 +313,24 @@ bool Parser::ShortcutNumericLiteralBinaryExpression(Expression** x,
   return false;
 }
 
+bool Parser::CollapseNaryAddExpression(Expression** x, Expression* y, int pos) {
+  if ((*x)->IsBinaryOperation()) {
+    BinaryOperation* binop = (*x)->AsBinaryOperation();
+    if (binop->op() == Token::ADD) {
+      auto args = new (zone()) ZoneList<Expression*>(3, zone());
+      args->Add(binop->left(), zone());
+      args->Add(binop->right(), zone());
+      args->Add(y, zone());
+      *x = factory()->NewNaryAddOperation(args, pos);
+      return true;
+    }
+  } else if ((*x)->IsNaryAddOperation()) {
+    (*x)->AsNaryAddOperation()->add_value(y, zone());
+    return true;
+  }
+  return false;
+}
+
 Expression* Parser::BuildUnaryExpression(Expression* expression,
                                          Token::Value op, int pos) {
   DCHECK(expression != NULL);

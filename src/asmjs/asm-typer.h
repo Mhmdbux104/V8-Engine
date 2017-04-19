@@ -318,6 +318,7 @@ class AsmTyper final {
   AsmType* ValidateExpression(Expression* expr);
   AsmType* ValidateCompareOperation(CompareOperation* cmp);
   AsmType* ValidateBinaryOperation(BinaryOperation* binop);
+  AsmType* ValidateNaryAddOperation(NaryAddOperation* expr);
   // 6.8.1 Expression
   AsmType* ValidateCommaExpression(BinaryOperation* comma);
   // 6.8.2 NumericLiteral
@@ -372,6 +373,10 @@ class AsmTyper final {
       VariableInfo::Mutability global = VariableInfo::kLocal);
   AsmType* ImportExpression(Property* import);
   AsmType* NewHeapView(CallNew* new_heap_view);
+
+  AsmType* ValidateAdditiveExpression(Expression* expr, Token::Value op,
+                                      Expression* left, Expression* right,
+                                      uint32_t intish_count);
 
   Isolate* isolate_;
   Zone* zone_;

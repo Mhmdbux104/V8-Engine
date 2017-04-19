@@ -127,6 +127,7 @@ namespace internal {
   V(kMapBecameUnstable, "Map became unstable")                                 \
   V(kMissingBytecodeArray, "Missing bytecode array from function")             \
   V(kNativeFunctionLiteral, "Native function literal")                         \
+  V(kNaryAdd, "N-ary add")                                                     \
   V(kNeedSmiLiteral, "Need a Smi literal here")                                \
   V(kNoCasesLeft, "No cases left")                                             \
   V(kNonInitializerAssignmentToConst, "Non-initializer assignment to const")   \

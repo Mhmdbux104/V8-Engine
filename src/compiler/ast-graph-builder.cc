@@ -1934,6 +1934,22 @@ void AstGraphBuilder::VisitBinaryOperation(BinaryOperation* expr) {
   }
 }
 
+void AstGraphBuilder::VisitNaryAddOperation(NaryAddOperation* expr) {
+  Node* acc = nullptr;
+  for (Expression* value_expr : *expr->values()) {
+    VisitForValue(value_expr);
+    Node* value_node = environment()->Pop();
+    if (acc == nullptr) {
+      acc = value_node;
+    } else {
+      acc = BuildBinaryOp(acc, value_node, Token::ADD,
+                          expr->BinaryOperationFeedbackId());
+      PrepareFrameState(acc, expr->id(), ast_context()->GetStateCombine());
+      ast_context()->ProduceValue(expr, acc);
+    }
+  }
+}
+
 void AstGraphBuilder::VisitLiteralCompareNil(CompareOperation* expr,
                                              Expression* sub_expr,
                                              Node* nil_value) {
