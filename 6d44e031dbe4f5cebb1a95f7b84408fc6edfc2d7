@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "7bea2ea4_68a2edd2",
+        "filename": "src/intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T12:52:20Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "6d44e031dbe4f5cebb1a95f7b84408fc6edfc2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba74dba7_2079dcf0",
+        "filename": "src/intl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T12:52:20Z",
+      "side": 1,
+      "message": "I know this is a pure move, but the license header seems to have been borked in i18n.h as well. Can we drop line 4 here?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 33
+      },
+      "revId": "6d44e031dbe4f5cebb1a95f7b84408fc6edfc2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ea1536_cc3ba132",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T12:52:20Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 33
+      },
+      "revId": "6d44e031dbe4f5cebb1a95f7b84408fc6edfc2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12e4aa83_fe0f866a",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 5
@@ -36,6 +105,30 @@
       "writtenOn": "2017-04-19T12:14:05Z",
       "side": 1,
       "message": "Why?",
+      "range": {
+        "startLine": 219,
+        "startChar": 36,
+        "endLine": 219,
+        "endChar": 39
+      },
+      "revId": "6d44e031dbe4f5cebb1a95f7b84408fc6edfc2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "710e32e2_614d558a",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T12:52:20Z",
+      "side": 1,
+      "message": "Changes in messages.h caused a renumber of the message ids.",
+      "parentUuid": "29b0aca4_832036a1",
       "range": {
         "startLine": 219,
         "startChar": 36,

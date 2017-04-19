@@ -22,6 +22,30 @@
       "revId": "3e721358aaa780e3112e5da3539b90afd70b1204",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583463d6_6e8be85a",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-19T12:52:20Z",
+      "side": 0,
+      "message": "I actually like not having this #ifdef here, especially since this is a .cc-file and not a header. We could alternatively place the following guard in this file (maybe further down after all the includes) ...\n\n#ifndef V8_INTL_SUPPORT\n# error Internationalization is expected to be enabled.\n#endif  // V8_INTL_SUPPORT\n\nMarja, WDYT?",
+      "parentUuid": "74a01d67_3e2d13f2",
+      "range": {
+        "startLine": 6,
+        "startChar": 7,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "3e721358aaa780e3112e5da3539b90afd70b1204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
