@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22cbc3da_d9389697",
+        "filename": "src/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-19T08:46:58Z",
+      "side": 1,
+      "message": "Huh.... In flag-definitions.h it\u0027s plural (.._strings), and here it\u0027s singular (..._string). Am I reading this wrong?",
+      "range": {
+        "startLine": 2011,
+        "startChar": 9,
+        "endLine": 2011,
+        "endChar": 33
+      },
+      "revId": "b65b7afeb28e47d05b64f9e5f398e08f9d583987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
