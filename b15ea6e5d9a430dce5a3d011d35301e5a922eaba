@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25a97be5_8e7fe9b1",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-19T09:38:44Z",
+      "side": 1,
+      "message": "The parameter should probably be removed too.",
+      "range": {
+        "startLine": 68,
+        "startChar": 43,
+        "endLine": 68,
+        "endChar": 58
+      },
+      "revId": "b15ea6e5d9a430dce5a3d011d35301e5a922eaba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
