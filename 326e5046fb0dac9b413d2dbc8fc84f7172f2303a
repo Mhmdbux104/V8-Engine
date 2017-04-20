@@ -233,6 +233,30 @@
       "revId": "326e5046fb0dac9b413d2dbc8fc84f7172f2303a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a498cdf8_959b1ab7",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:49:18Z",
+      "side": 1,
+      "message": "Ahh, I missed the fact that we start collapsing that early. Ok, pls ignore this comment...",
+      "parentUuid": "687edf89_abc203a2",
+      "range": {
+        "startLine": 316,
+        "startChar": 13,
+        "endLine": 316,
+        "endChar": 38
+      },
+      "revId": "326e5046fb0dac9b413d2dbc8fc84f7172f2303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
