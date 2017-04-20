@@ -407,6 +407,11 @@ const int kStubMinorKeyBits = kSmiValueSize - kStubMajorKeyBits - 1;
   V(JS_ASYNC_FROM_SYNC_ITERATOR_TYPE)                                          \
   V(JS_STRING_ITERATOR_TYPE)                                                   \
                                                                                \
+  V(JS_INTL_DATE_TIME_FORMAT_TYPE)                                             \
+  V(JS_INTL_NUMBER_FORMAT_TYPE)                                                \
+  V(JS_INTL_COLLATOR_TYPE)                                                     \
+  V(JS_INTL_V8_BREAK_ITERATOR_TYPE)                                            \
+                                                                               \
   V(JS_TYPED_ARRAY_KEY_ITERATOR_TYPE)                                          \
   V(JS_FAST_ARRAY_KEY_ITERATOR_TYPE)                                           \
   V(JS_GENERIC_ARRAY_KEY_ITERATOR_TYPE)                                        \
@@ -757,6 +762,11 @@ enum InstanceType {
   JS_ASYNC_FROM_SYNC_ITERATOR_TYPE,
   JS_STRING_ITERATOR_TYPE,
 
+  JS_INTL_DATE_TIME_FORMAT_TYPE,
+  JS_INTL_NUMBER_FORMAT_TYPE,
+  JS_INTL_COLLATOR_TYPE,
+  JS_INTL_V8_BREAK_ITERATOR_TYPE,
+
   JS_TYPED_ARRAY_KEY_ITERATOR_TYPE,
   JS_FAST_ARRAY_KEY_ITERATOR_TYPE,
   JS_GENERIC_ARRAY_KEY_ITERATOR_TYPE,
@@ -978,7 +988,7 @@ template <class C> inline bool Is(Object* obj);
   V(Primitive)              \
   V(Number)
 
-#define HEAP_OBJECT_TYPE_LIST(V)       \
+#define HEAP_OBJECT_TYPE_LIST_BASE(V)  \
   V(AbstractCode)                      \
   V(AccessCheckNeeded)                 \
   V(ArrayList)                         \
@@ -1105,6 +1115,17 @@ template <class C> inline bool Is(Object* obj);
   V(WeakCell)                          \
   V(WeakFixedArray)                    \
   V(WeakHashTable)
+
+#ifdef V8_INTL_SUPPORT
+#define HEAP_OBJECT_TYPE_LIST(V) \
+  V(JSIntlDateTimeFormat)        \
+  V(JSIntlNumberFormat)          \
+  V(JSIntlCollator)              \
+  V(JSIntlV8BreakIterator)       \
+  HEAP_OBJECT_TYPE_LIST_BASE(V)
+#else
+#define HEAP_OBJECT_TYPE_LIST(V) HEAP_OBJECT_TYPE_LIST_BASE(V)
+#endif  // V8_INTL_SUPPORT
 
 #define ODDBALL_LIST(V)                 \
   V(Undefined, undefined_value)         \

@@ -42,6 +42,11 @@ PTR_ACCESSORS(JSIntlV8BreakIterator, break_iterator, icu::BreakIterator,
 PTR_ACCESSORS(JSIntlV8BreakIterator, unicode_string, icu::UnicodeString,
               kUnicodeString)
 
+CAST_ACCESSOR(JSIntlDateTimeFormat)
+CAST_ACCESSOR(JSIntlNumberFormat)
+CAST_ACCESSOR(JSIntlCollator)
+CAST_ACCESSOR(JSIntlV8BreakIterator)
+
 }  // namespace internal
 }  // namespace v8
 

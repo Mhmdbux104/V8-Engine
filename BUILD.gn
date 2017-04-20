@@ -941,6 +941,10 @@ v8_source_set("v8_builtins_generators") {
     "src/interpreter/setup-interpreter.h",
   ]
 
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
+
   if (v8_current_cpu == "x86") {
     sources += [
       ### gcmole(arch:ia32) ###
@@ -2912,6 +2916,10 @@ v8_source_set("json_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("json_fuzzer") {
@@ -2930,6 +2938,10 @@ v8_source_set("parser_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("parser_fuzzer") {
@@ -2948,6 +2960,10 @@ v8_source_set("regexp_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("regexp_fuzzer") {
@@ -2963,6 +2979,12 @@ v8_source_set("wasm_module_runner") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps = [
+      "//third_party/icu",
+    ]
+  }
 }
 
 v8_source_set("wasm_fuzzer") {
@@ -2979,6 +3001,10 @@ v8_source_set("wasm_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_fuzzer") {
@@ -2998,6 +3024,10 @@ v8_source_set("wasm_asmjs_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_asmjs_fuzzer") {
@@ -3018,6 +3048,10 @@ v8_source_set("wasm_code_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_code_fuzzer") {
@@ -3038,6 +3072,10 @@ v8_source_set("wasm_call_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_call_fuzzer") {
@@ -3053,6 +3091,12 @@ v8_source_set("lib_wasm_section_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps = [
+      "//third_party/icu",
+    ]
+  }
 }
 
 v8_source_set("wasm_types_section_fuzzer") {
@@ -3070,6 +3114,10 @@ v8_source_set("wasm_types_section_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_types_section_fuzzer") {
@@ -3090,6 +3138,10 @@ v8_source_set("wasm_names_section_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_names_section_fuzzer") {
@@ -3110,6 +3162,10 @@ v8_source_set("wasm_globals_section_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_globals_section_fuzzer") {
@@ -3130,6 +3186,10 @@ v8_source_set("wasm_imports_section_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_imports_section_fuzzer") {
@@ -3150,6 +3210,10 @@ v8_source_set("wasm_function_sigs_section_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_function_sigs_section_fuzzer") {
@@ -3170,6 +3234,10 @@ v8_source_set("wasm_memory_section_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_memory_section_fuzzer") {
@@ -3190,6 +3258,10 @@ v8_source_set("wasm_data_section_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_data_section_fuzzer") {
@@ -3210,6 +3282,10 @@ v8_source_set("wasm_compile_fuzzer") {
     ":external_config",
     ":internal_config_base",
   ]
+
+  if (v8_enable_i18n_support) {
+    deps += [ "//third_party/icu" ]
+  }
 }
 
 v8_fuzzer("wasm_compile_fuzzer") {

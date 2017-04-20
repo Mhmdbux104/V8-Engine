@@ -2615,9 +2615,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         date_time_format_prototype, factory->to_string_tag_symbol(),
         factory->Object_string(),
         static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
-    Handle<JSFunction> date_time_format_constructor = InstallFunction(
-        intl, "DateTimeFormat", JS_OBJECT_TYPE, JSIntlDateTimeFormat::kSize,
-        date_time_format_prototype, Builtins::kIllegal);
+    Handle<JSFunction> date_time_format_constructor =
+        InstallFunction(intl, "DateTimeFormat", JS_INTL_DATE_TIME_FORMAT_TYPE,
+                        JSIntlDateTimeFormat::kSize, date_time_format_prototype,
+                        Builtins::kIllegal);
     JSObject::AddProperty(date_time_format_prototype,
                           factory->constructor_string(),
                           date_time_format_constructor, DONT_ENUM);
@@ -2633,8 +2634,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         factory->Object_string(),
         static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
     Handle<JSFunction> number_format_constructor = InstallFunction(
-        intl, "NumberFormat", JS_OBJECT_TYPE, JSIntlNumberFormat::kSize,
-        number_format_prototype, Builtins::kIllegal);
+        intl, "NumberFormat", JS_INTL_NUMBER_FORMAT_TYPE,
+        JSIntlNumberFormat::kSize, number_format_prototype, Builtins::kIllegal);
     JSObject::AddProperty(number_format_prototype,
                           factory->constructor_string(),
                           number_format_constructor, DONT_ENUM);
@@ -2649,9 +2650,9 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         collator_prototype, factory->to_string_tag_symbol(),
         factory->Object_string(),
         static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
-    Handle<JSFunction> collator_constructor =
-        InstallFunction(intl, "Collator", JS_OBJECT_TYPE, JSIntlCollator::kSize,
-                        collator_prototype, Builtins::kIllegal);
+    Handle<JSFunction> collator_constructor = InstallFunction(
+        intl, "Collator", JS_INTL_COLLATOR_TYPE, JSIntlCollator::kSize,
+        collator_prototype, Builtins::kIllegal);
     JSObject::AddProperty(collator_prototype, factory->constructor_string(),
                           collator_constructor, DONT_ENUM);
     InstallWithIntrinsicDefaultProto(isolate, collator_constructor,
@@ -2664,9 +2665,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         v8_break_iterator_prototype, factory->to_string_tag_symbol(),
         factory->Object_string(),
         static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
-    Handle<JSFunction> v8_break_iterator_constructor = InstallFunction(
-        intl, "v8BreakIterator", JS_OBJECT_TYPE, JSIntlV8BreakIterator::kSize,
-        v8_break_iterator_prototype, Builtins::kIllegal);
+    Handle<JSFunction> v8_break_iterator_constructor =
+        InstallFunction(intl, "v8BreakIterator", JS_INTL_V8_BREAK_ITERATOR_TYPE,
+                        JSIntlV8BreakIterator::kSize,
+                        v8_break_iterator_prototype, Builtins::kIllegal);
     JSObject::AddProperty(v8_break_iterator_prototype,
                           factory->constructor_string(),
                           v8_break_iterator_constructor, DONT_ENUM);
