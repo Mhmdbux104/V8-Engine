@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "01ed92e8_4f46d5eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T14:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1b4d4b6_fe55f5c6",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccaaf388_d7d42363",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -106,6 +130,30 @@
       "writtenOn": "2017-04-20T13:30:13Z",
       "side": 1,
       "message": "I\u0027m convinced that this is correct, but it\u0027s somewhat tangled (I need to look at it hard to find out whether the information flows from other to this or the other way around):\n- because ReplaceOuterScope is \"the other way around\", that is, we replace the outer scope of other-\u003escope()\n- because we need to store ShouldEagerCompile\n\nCould this be made clearer by using a couple of local variables?\n\nScope* outer_scope \u003d scope_-\u003eouter_scope();\nbool should_eager_compile \u003d scope_-\u003eShouldEagerCompile();\n\nscope_ \u003d other-\u003escope();\n\nscope_-\u003eReplaceOuterScope(outer_scope);\nif (should_eager_compile) {\n   scope_-\u003eset_should_eager_compile();\n}\n\n\nWDYT?",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 26
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52835635_84882c35",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T14:13:26Z",
+      "side": 1,
+      "message": "if (ShouldEagerCompile()) but it uses scope_ internally :)\nBut now I do believe I shouldn\u0027t/don\u0027t need to copy should_eager_compile setting of the scope and just take over what\u0027s set for fully parsed literal.",
+      "parentUuid": "f1019a28_ea276df3",
       "range": {
         "startLine": 359,
         "startChar": 2,
@@ -235,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "de9c9aae_fe5fdd1a",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T14:13:26Z",
+      "side": 1,
+      "message": "It sounds about right in the \"implements interface\" sense, but yeah, no strong opinion really.",
+      "parentUuid": "6ffbe3a5_2f26c202",
+      "range": {
+        "startLine": 38,
+        "startChar": 43,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0c3e81e_9772834f",
         "filename": "src/parsing/parse-info.h",
         "patchSetId": 2
@@ -340,6 +412,30 @@
       "writtenOn": "2017-04-20T13:30:13Z",
       "side": 1,
       "message": "IMO this should use FLAG_use_parse_tasks direclty",
+      "range": {
+        "startLine": 627,
+        "startChar": 6,
+        "endLine": 627,
+        "endChar": 21
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af73947c_073cc647",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T14:13:26Z",
+      "side": 1,
+      "message": "Done.\nLeftover from !is_module days :)",
+      "parentUuid": "a8239218_b4e97e5e",
       "range": {
         "startLine": 627,
         "startChar": 6,
@@ -606,6 +702,30 @@
       "revId": "7766ecb79586942484a717c9751a763dd312edd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00d5322_eec38890",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5249,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T14:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b784d630_5c4cb691",
+      "range": {
+        "startLine": 5248,
+        "startChar": 4,
+        "endLine": 5249,
+        "endChar": 58
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
