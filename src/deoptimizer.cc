@@ -4227,6 +4227,10 @@ Handle<Object> TranslatedState::MaterializeCapturedObjectAt(
     case PADDING_TYPE_2:
     case PADDING_TYPE_3:
     case PADDING_TYPE_4:
+    case JS_INTL_DATE_TIME_FORMAT_TYPE:
+    case JS_INTL_NUMBER_FORMAT_TYPE:
+    case JS_INTL_COLLATOR_TYPE:
+    case JS_INTL_V8_BREAK_ITERATOR_TYPE:
       OFStream os(stderr);
       os << "[couldn't handle instance type " << map->instance_type() << "]"
          << std::endl;

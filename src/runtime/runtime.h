@@ -252,32 +252,33 @@ namespace internal {
   F(GeneratorGetResumeMode, 1, 1)
 
 #ifdef V8_INTL_SUPPORT
-#define FOR_EACH_INTRINSIC_INTL(F)           \
-  F(CanonicalizeLanguageTag, 1, 1)           \
-  F(AvailableLocalesOf, 1, 1)                \
-  F(GetDefaultICULocale, 0, 1)               \
-  F(GetLanguageTagVariants, 1, 1)            \
-  F(IsInitializedIntlObject, 1, 1)           \
-  F(IsInitializedIntlObjectOfType, 2, 1)     \
-  F(MarkAsInitializedIntlObjectOfType, 2, 1) \
-  F(CreateDateTimeFormat, 3, 1)              \
-  F(InternalDateFormat, 2, 1)                \
-  F(InternalDateFormatToParts, 2, 1)         \
-  F(CreateNumberFormat, 3, 1)                \
-  F(InternalNumberFormat, 2, 1)              \
-  F(CurrencyDigits, 1, 1)                    \
-  F(CreateCollator, 3, 1)                    \
-  F(InternalCompare, 3, 1)                   \
-  F(CreateBreakIterator, 3, 1)               \
-  F(BreakIteratorAdoptText, 2, 1)            \
-  F(BreakIteratorFirst, 1, 1)                \
-  F(BreakIteratorNext, 1, 1)                 \
-  F(BreakIteratorCurrent, 1, 1)              \
-  F(BreakIteratorBreakType, 1, 1)            \
-  F(StringToLowerCaseIntl, 1, 1)             \
-  F(StringToUpperCaseIntl, 1, 1)             \
-  F(StringLocaleConvertCase, 3, 1)           \
-  F(DateCacheVersion, 0, 1)
+#define FOR_EACH_INTRINSIC_INTL(F)   \
+  F(CanonicalizeLanguageTag, 1, 1)   \
+  F(AvailableLocalesOf, 1, 1)        \
+  F(GetDefaultICULocale, 0, 1)       \
+  F(GetLanguageTagVariants, 1, 1)    \
+  F(CreateDateTimeFormat, 3, 1)      \
+  F(InternalDateFormat, 2, 1)        \
+  F(InternalDateFormatToParts, 2, 1) \
+  F(CreateNumberFormat, 3, 1)        \
+  F(InternalNumberFormat, 2, 1)      \
+  F(CurrencyDigits, 1, 1)            \
+  F(CreateCollator, 3, 1)            \
+  F(InternalCompare, 3, 1)           \
+  F(CreateBreakIterator, 3, 1)       \
+  F(BreakIteratorAdoptText, 2, 1)    \
+  F(BreakIteratorFirst, 1, 1)        \
+  F(BreakIteratorNext, 1, 1)         \
+  F(BreakIteratorCurrent, 1, 1)      \
+  F(BreakIteratorBreakType, 1, 1)    \
+  F(StringToLowerCaseIntl, 1, 1)     \
+  F(StringToUpperCaseIntl, 1, 1)     \
+  F(StringLocaleConvertCase, 3, 1)   \
+  F(DateCacheVersion, 0, 1)          \
+  F(IsIntlDateTimeFormat, 1, 1)      \
+  F(IsIntlNumberFormat, 1, 1)        \
+  F(IsIntlCollator, 1, 1)            \
+  F(IsIntlV8BreakIterator, 1, 1)
 #else
 #define FOR_EACH_INTRINSIC_INTL(F)
 #endif

@@ -236,50 +236,44 @@ RUNTIME_FUNCTION(Runtime_GetLanguageTagVariants) {
   return *result;
 }
 
-RUNTIME_FUNCTION(Runtime_IsInitializedIntlObject) {
+RUNTIME_FUNCTION(Runtime_IsIntlDateTimeFormat) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(1, args.length());
 
   CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
 
-  if (!input->IsJSObject()) return isolate->heap()->false_value();
-  Handle<JSObject> obj = Handle<JSObject>::cast(input);
-
-  Handle<Symbol> marker = isolate->factory()->intl_initialized_marker_symbol();
-  Handle<Object> tag = JSReceiver::GetDataProperty(obj, marker);
-  return isolate->heap()->ToBoolean(!tag->IsUndefined(isolate));
+  return isolate->heap()->ToBoolean(input->IsJSIntlDateTimeFormat());
 }
 
-RUNTIME_FUNCTION(Runtime_IsInitializedIntlObjectOfType) {
+RUNTIME_FUNCTION(Runtime_IsIntlNumberFormat) {
   HandleScope scope(isolate);
 
-  DCHECK_EQ(2, args.length());
+  DCHECK_EQ(1, args.length());
 
   CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
-  CONVERT_ARG_HANDLE_CHECKED(String, expected_type, 1);
 
-  if (!input->IsJSObject()) return isolate->heap()->false_value();
-  Handle<JSObject> obj = Handle<JSObject>::cast(input);
-
-  Handle<Symbol> marker = isolate->factory()->intl_initialized_marker_symbol();
-  Handle<Object> tag = JSReceiver::GetDataProperty(obj, marker);
-  return isolate->heap()->ToBoolean(tag->IsString() &&
-                                    String::cast(*tag)->Equals(*expected_type));
+  return isolate->heap()->ToBoolean(input->IsJSIntlNumberFormat());
 }
 
-RUNTIME_FUNCTION(Runtime_MarkAsInitializedIntlObjectOfType) {
+RUNTIME_FUNCTION(Runtime_IsIntlCollator) {
   HandleScope scope(isolate);
 
-  DCHECK_EQ(2, args.length());
+  DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, input, 0);
-  CONVERT_ARG_HANDLE_CHECKED(String, type, 1);
+  CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
 
-  Handle<Symbol> marker = isolate->factory()->intl_initialized_marker_symbol();
-  JSObject::SetProperty(input, marker, type, STRICT).Assert();
+  return isolate->heap()->ToBoolean(input->IsJSIntlCollator());
+}
 
-  return isolate->heap()->undefined_value();
+RUNTIME_FUNCTION(Runtime_IsIntlV8BreakIterator) {
+  HandleScope scope(isolate);
+
+  DCHECK_EQ(1, args.length());
+
+  CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
+
+  return isolate->heap()->ToBoolean(input->IsJSIntlV8BreakIterator());
 }
 
 RUNTIME_FUNCTION(Runtime_CreateDateTimeFormat) {
@@ -300,16 +294,13 @@ RUNTIME_FUNCTION(Runtime_InternalDateFormat) {
 
   DCHECK_EQ(2, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, date_format_holder, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSIntlDateTimeFormat, date_format_holder, 0);
   CONVERT_ARG_HANDLE_CHECKED(JSDate, date, 1);
 
   Handle<Object> value;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value, Object::ToNumber(date));
 
-  Handle<JSIntlDateTimeFormat> dtf(
-      reinterpret_cast<JSIntlDateTimeFormat*>(*date_format_holder));
-
-  icu::SimpleDateFormat* date_format = dtf->simple_date_format();
+  icu::SimpleDateFormat* date_format = date_format_holder->simple_date_format();
   CHECK_NOT_NULL(date_format);
 
   icu::UnicodeString result;
@@ -474,15 +465,13 @@ RUNTIME_FUNCTION(Runtime_InternalNumberFormat) {
 
   DCHECK_EQ(2, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, number_format_holder, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSIntlNumberFormat, number_format_holder, 0);
   CONVERT_ARG_HANDLE_CHECKED(Object, number, 1);
 
   Handle<Object> value;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value, Object::ToNumber(number));
 
-  icu::DecimalFormat* number_format =
-      reinterpret_cast<JSIntlNumberFormat*>(*number_format_holder)
-          ->decimal_format();
+  icu::DecimalFormat* number_format = number_format_holder->decimal_format();
   CHECK_NOT_NULL(number_format);
 
   icu::UnicodeString result;
@@ -536,12 +525,11 @@ RUNTIME_FUNCTION(Runtime_InternalCompare) {
 
   DCHECK_EQ(3, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, collator_holder, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSIntlCollator, collator_holder, 0);
   CONVERT_ARG_HANDLE_CHECKED(String, string1, 1);
   CONVERT_ARG_HANDLE_CHECKED(String, string2, 2);
 
-  icu::Collator* collator =
-      reinterpret_cast<JSIntlCollator*>(*collator_holder)->collator();
+  icu::Collator* collator = collator_holder->collator();
   CHECK_NOT_NULL(collator);
 
   string1 = String::Flatten(string1);
@@ -586,15 +574,13 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorAdoptText) {
 
   DCHECK_EQ(2, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, break_iterator_holder, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSIntlV8BreakIterator, break_iterator_holder, 0);
   CONVERT_ARG_HANDLE_CHECKED(String, text, 1);
 
-  Handle<JSIntlV8BreakIterator> br(
-      reinterpret_cast<JSIntlV8BreakIterator*>(*break_iterator_holder));
-  icu::BreakIterator* break_iterator = br->break_iterator();
+  icu::BreakIterator* break_iterator = break_iterator_holder->break_iterator();
   CHECK_NOT_NULL(break_iterator);
 
-  icu::UnicodeString* u_text = br->unicode_string();
+  icu::UnicodeString* u_text = break_iterator_holder->unicode_string();
   delete u_text;
 
   int length = text->length();
@@ -604,7 +590,7 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorAdoptText) {
   std::unique_ptr<uc16[]> sap;
   const UChar* text_value = GetUCharBufferFromFlat(flat, &sap, length);
   u_text = new icu::UnicodeString(text_value, length);
-  br->set_unicode_string(u_text);
+  break_iterator_holder->set_unicode_string(u_text);
 
   break_iterator->setText(*u_text);
 
@@ -616,11 +602,9 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorFirst) {
 
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, break_iterator_holder, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSIntlV8BreakIterator, break_iterator_holder, 0);
 
-  Handle<JSIntlV8BreakIterator> br(
-      reinterpret_cast<JSIntlV8BreakIterator*>(*break_iterator_holder));
-  icu::BreakIterator* break_iterator = br->break_iterator();
+  icu::BreakIterator* break_iterator = break_iterator_holder->break_iterator();
   CHECK_NOT_NULL(break_iterator);
 
   return *isolate->factory()->NewNumberFromInt(break_iterator->first());
@@ -631,11 +615,9 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorNext) {
 
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, break_iterator_holder, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSIntlV8BreakIterator, break_iterator_holder, 0);
 
-  Handle<JSIntlV8BreakIterator> br(
-      reinterpret_cast<JSIntlV8BreakIterator*>(*break_iterator_holder));
-  icu::BreakIterator* break_iterator = br->break_iterator();
+  icu::BreakIterator* break_iterator = break_iterator_holder->break_iterator();
   CHECK_NOT_NULL(break_iterator);
 
   return *isolate->factory()->NewNumberFromInt(break_iterator->next());
@@ -646,11 +628,9 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorCurrent) {
 
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, break_iterator_holder, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSIntlV8BreakIterator, break_iterator_holder, 0);
 
-  Handle<JSIntlV8BreakIterator> br(
-      reinterpret_cast<JSIntlV8BreakIterator*>(*break_iterator_holder));
-  icu::BreakIterator* break_iterator = br->break_iterator();
+  icu::BreakIterator* break_iterator = break_iterator_holder->break_iterator();
   CHECK_NOT_NULL(break_iterator);
 
   return *isolate->factory()->NewNumberFromInt(break_iterator->current());
@@ -661,11 +641,9 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorBreakType) {
 
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, break_iterator_holder, 0);
+  CONVERT_ARG_HANDLE_CHECKED(JSIntlV8BreakIterator, break_iterator_holder, 0);
 
-  Handle<JSIntlV8BreakIterator> br(
-      reinterpret_cast<JSIntlV8BreakIterator*>(*break_iterator_holder));
-  icu::BreakIterator* break_iterator = br->break_iterator();
+  icu::BreakIterator* break_iterator = break_iterator_holder->break_iterator();
   CHECK_NOT_NULL(break_iterator);
 
   // TODO(cira): Remove cast once ICU fixes base BreakIterator class.

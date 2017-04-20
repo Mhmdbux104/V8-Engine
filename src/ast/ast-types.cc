@@ -258,6 +258,13 @@ AstType::bitset AstBitsetType::Lub(i::Map* map) {
     case JS_FAST_HOLEY_DOUBLE_ARRAY_VALUE_ITERATOR_TYPE:
     case JS_GENERIC_ARRAY_VALUE_ITERATOR_TYPE:
 
+#ifdef V8_INTL_SUPPORT
+    case JS_INTL_DATE_TIME_FORMAT_TYPE:
+    case JS_INTL_NUMBER_FORMAT_TYPE:
+    case JS_INTL_COLLATOR_TYPE:
+    case JS_INTL_V8_BREAK_ITERATOR_TYPE:
+#endif  // V8_INTL_SUPPORT
+
     case JS_WEAK_MAP_TYPE:
     case JS_WEAK_SET_TYPE:
     case JS_PROMISE_CAPABILITY_TYPE:
@@ -320,6 +327,12 @@ AstType::bitset AstBitsetType::Lub(i::Map* map) {
     case PADDING_TYPE_2:
     case PADDING_TYPE_3:
     case PADDING_TYPE_4:
+#ifndef V8_INTL_SUPPORT
+    case JS_INTL_DATE_TIME_FORMAT_TYPE:
+    case JS_INTL_NUMBER_FORMAT_TYPE:
+    case JS_INTL_COLLATOR_TYPE:
+    case JS_INTL_V8_BREAK_ITERATOR_TYPE:
+#endif  // V8_INTL_SUPPORT
       UNREACHABLE();
       return kNone;
   }
