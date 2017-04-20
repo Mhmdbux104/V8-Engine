@@ -4863,6 +4863,9 @@ Map* Map::FindElementsKindTransitionedMap(MapHandleList* candidates) {
       }
     }
   }
+  if (is_stable()) {
+    NotifyLeafMapLayoutChange();
+  }
   return transition;
 }
 
