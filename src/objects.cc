@@ -18866,6 +18866,35 @@ bool OrderedHashTable<Derived, entrysize>::HasKey(Handle<Derived> table,
   return false;
 }
 
+// Does not automatically shrink
+bool OrderedHashSet::Remove(Handle<OrderedHashSet> table, Handle<Object> key) {
+  Isolate* isolate = table->GetIsolate();
+  Object* raw_key = *key;
+  int entry = table->KeyToFirstEntry(isolate, raw_key);
+
+  // Walk the chain in the bucket to find the key.
+  bool found = false;
+  while (entry != kNotFound) {
+    Object* candidate_key = table->KeyAt(entry);
+    if (candidate_key->SameValueZero(raw_key)) {
+      found = true;
+      break;
+    }
+    entry = table->NextChainEntry(entry);
+  }
+
+  if (!found) {
+    return false;
+  }
+
+  int nof = table->NumberOfElements();
+  int nod = table->NumberOfDeletedElements();
+  int index = table->EntryToIndex(entry);
+  table->set(index, isolate->heap()->the_hole_value());
+  table->SetNumberOfElements(nof - 1);
+  table->SetNumberOfDeletedElements(nod + 1);
+  return true;
+}
 
 Handle<OrderedHashSet> OrderedHashSet::Add(Handle<OrderedHashSet> table,
                                            Handle<Object> key) {
