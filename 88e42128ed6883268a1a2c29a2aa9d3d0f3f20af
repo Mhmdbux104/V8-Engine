@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48b15774_3123d5c0",
+        "filename": "src/compiler/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-20T20:09:21Z",
+      "side": 1,
+      "message": "Nit: std::numeric_limits\u003cint32_t\u003e::min() \u003c value \u0026\u0026 value \u003c\u003d",
+      "revId": "88e42128ed6883268a1a2c29a2aa9d3d0f3f20af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
