@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "20e67229_4aed81b8",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T12:15:49Z",
+      "side": 1,
+      "message": "Tried that one :)\nCHECK_OK passes an \"ok\" and not \"\u0026ok\", so I would need:\nbool ok_value;\nbool* ok \u003d \u0026ok_value;",
+      "parentUuid": "f4e0197b_d38a5538",
+      "range": {
+        "startLine": 849,
+        "startChar": 6,
+        "endLine": 851,
+        "endChar": 30
+      },
+      "revId": "b08bed87e477c974f9858f3ae6981ef0e3fde36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4c6c86a_2ce00d59",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 4
