@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21db22d4_e915985a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T11:25:40Z",
+      "side": 1,
+      "message": "I\u0027m missing the connection between this claim and the current implementation of this feature :)\n\nAt the moment this CL is first creating Expressions and then collapsing them, which increases memory consumption. In addition, the ZoneLists have bad memory behavior (when expanding the list, the old backing store is just abandoned but we cannot free the memory) which also increases memory consumption.\n\nCan you try out some quick tests to measure the memory consumption before and after? (E.g., just print out the Zone size in  ~Zone.)",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "326e5046fb0dac9b413d2dbc8fc84f7172f2303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0575662_cbe5ceab",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T11:25:40Z",
+      "side": 1,
+      "message": "An interesting side effect - this effectively makes it impossible to go back to FCG + CS for pretty much all the code!",
+      "range": {
+        "startLine": 448,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 33
+      },
+      "revId": "326e5046fb0dac9b413d2dbc8fc84f7172f2303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f57911_63ef79c2",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T11:25:40Z",
+      "side": 1,
+      "message": "ZoneLists are bad for expanding (see other comment), not sure what\u0027s the data structure here... otoh, if we expect most Adds have only 3 items, this is fine.\n\nBtw there\u0027s a ThreadedList which is a linked list that might be suitable for this purpose; though we don\u0027t want to add the next pointer to all Expressions, we\u0027d need to have a placeholder object for Expression* and next*. Then that\u0027s bad for small lists!\n\nMaybe this needs some real world analysis (what kind of n-ary add lengths we typically have) to decide.. otoh, we shouldn\u0027t regress the long add case too much, so makes sense to test that too!",
+      "range": {
+        "startLine": 2218,
+        "startChar": 2,
+        "endLine": 2218,
+        "endChar": 10
+      },
+      "revId": "326e5046fb0dac9b413d2dbc8fc84f7172f2303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "871f38d8_79937d99",
+        "filename": "src/full-codegen/arm/full-codegen-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T11:25:40Z",
+      "side": 1,
+      "message": "What are these FCG changes about (esp when naryadd disables FCG)?",
+      "range": {
+        "startLine": 1479,
+        "startChar": 36,
+        "endLine": 1479,
+        "endChar": 61
+      },
+      "revId": "326e5046fb0dac9b413d2dbc8fc84f7172f2303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830ba7cf_78b43cbc",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3022,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T11:25:40Z",
+      "side": 1,
+      "message": "... i.e. could the n-ary add expression be constructed somewhere around here?",
+      "range": {
+        "startLine": 3022,
+        "startChar": 22,
+        "endLine": 3022,
+        "endChar": 43
+      },
+      "revId": "326e5046fb0dac9b413d2dbc8fc84f7172f2303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca503ea4_656a240f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T11:25:40Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate that we first need to construct the expressions as usual, and collapse them.\n\nWould it be difficult to construct the n-ary add right away when parsing it?",
+      "range": {
+        "startLine": 316,
+        "startChar": 13,
+        "endLine": 316,
+        "endChar": 38
+      },
+      "revId": "326e5046fb0dac9b413d2dbc8fc84f7172f2303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
