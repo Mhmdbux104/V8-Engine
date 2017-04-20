@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "9a758295_f1625cf8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "Should it be \u0027task results\u0027 or \u0027tasks results\u0027?\nPlurals are hard...",
+      "parentUuid": "83108677_756660e1",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1019a28_ea276df3",
         "filename": "src/ast/ast.cc",
         "patchSetId": 2
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "d333d700_971a8d04",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "For all the tests to pass with relevant flags on.\nI discussed with Jochen and this DCHECK is relevant only for compilation and not parsing.",
+      "parentUuid": "5f811bf1_18337708",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 8
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9c7742f_c989ec79",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 2
@@ -128,6 +176,30 @@
       "writtenOn": "2017-04-20T13:30:13Z",
       "side": 1,
       "message": "Why?",
+      "range": {
+        "startLine": 601,
+        "startChar": 2,
+        "endLine": 601,
+        "endChar": 4
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62139643_035d79c3",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "Same as above - for all tests to pass.\nI guess some have platform without IdleTasks and it might be a problem for compilation, but for parsing we always call FinishAllNow so it doesn\u0027t matter. It may be that it shouldn\u0027t be just silently ignored, but I didn\u0027t come up with an easy solution.",
+      "parentUuid": "e9c7742f_c989ec79",
       "range": {
         "startLine": 601,
         "startChar": 2,
@@ -197,6 +269,54 @@
       "writtenOn": "2017-04-20T13:30:13Z",
       "side": 1,
       "message": "Why not just a std::map\u003c...\u003e instead?",
+      "range": {
+        "startLine": 319,
+        "startChar": 7,
+        "endLine": 319,
+        "endChar": 17
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd1f8bde_620b821c",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "I will + you helped me to find a small bug (if parse tasks results not being used at all can be called a \u0027small bug\u0027) I introduced when switching to reparse function name approach.",
+      "parentUuid": "a0c3e81e_9772834f",
+      "range": {
+        "startLine": 319,
+        "startChar": 23,
+        "endLine": 319,
+        "endChar": 26
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d915f2_cdf65035",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "I didn\u0027t want to add too much memory overhead when parse tasks are not used.",
+      "parentUuid": "a12b1b7d_d2891696",
       "range": {
         "startLine": 319,
         "startChar": 7,
@@ -301,6 +421,30 @@
     },
     {
       "key": {
+        "uuid": "f60b10d5_a7ed8ac5",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2733,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "As I understood it perparsing aborting is for simple but long functions, so parsing them right away should\u0027t be so much more expensive than preparsing. So I think it\u0027s fine to not create a parse task and parse it in-line with top-level code.",
+      "parentUuid": "7a4791b8_0faca89d",
+      "range": {
+        "startLine": 2733,
+        "startChar": 20,
+        "endLine": 2733,
+        "endChar": 39
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18112e2a_11328fa3",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2
@@ -312,6 +456,30 @@
       "writtenOn": "2017-04-20T13:30:13Z",
       "side": 1,
       "message": "This looks hacky, is this the canonical way for setting this flag?",
+      "range": {
+        "startLine": 2756,
+        "startChar": 10,
+        "endLine": 2756,
+        "endChar": 68
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b336a95f_807c8e08",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "BooleanBit can be used but it didn\u0027t seem so much better in that case to me.",
+      "parentUuid": "18112e2a_11328fa3",
       "range": {
         "startLine": 2756,
         "startChar": 10,
@@ -347,6 +515,30 @@
     },
     {
       "key": {
+        "uuid": "69fca453_b7515f8e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2772,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "do_parse_body \u003d false; in the else-branch might be indeed clearer.\nThe code resets the scanner etc. so that we can eager parse below, as we successfully preparsed but could not spin-off the parse task.",
+      "parentUuid": "67ba6043_b715c820",
+      "range": {
+        "startLine": 2772,
+        "startChar": 10,
+        "endLine": 2772,
+        "endChar": 18
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62cc8058_8d8ac1c5",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2
@@ -358,6 +550,30 @@
       "writtenOn": "2017-04-20T13:30:13Z",
       "side": 1,
       "message": "Had to read through this a couple of times to understand it... is this code here because you don\u0027t want to do find() for each function, but want to iterate child_infos instead, for the case where the infos for consecutive functions are next to each other?\n\n(Had to go and check what child_infos_ is... here I was confused about whether it\u0027s a vector or a map. So it\u0027s a map...)\n\nSo it is possible that you read child_infos in order and literals_to_stitch_ in order, and they don\u0027t correspond to each other.\n\nIs the only case for that the case where the parse task failed (in which case there is a literal but no corresponding child_info)?",
+      "range": {
+        "startLine": 5242,
+        "startChar": 4,
+        "endLine": 5247,
+        "endChar": 5
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b36728_6426b2bd",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5247,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "yeah, it was really just a (premature) opt.\nIt may be not in the same order if task failed or was aborted..",
+      "parentUuid": "62cc8058_8d8ac1c5",
       "range": {
         "startLine": 5242,
         "startChar": 4,
@@ -427,6 +643,30 @@
       "writtenOn": "2017-04-20T13:30:13Z",
       "side": 1,
       "message": "This sounds potentially worrysome, the Parser should be as independent as possible from isolate + heap... Will this be a null handle if we\u0027re background parsing? (Maybe add a comment here.)",
+      "range": {
+        "startLine": 1157,
+        "startChar": 17,
+        "endLine": 1157,
+        "endChar": 24
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b369c8_b9d7b921",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T13:53:48Z",
+      "side": 1,
+      "message": "It\u0027s used to spin-off task (i.e. top-level parsing) - in the current shape we use Handle\u003cString\u003e in CDJ.",
+      "parentUuid": "1a72c304_46697fa6",
       "range": {
         "startLine": 1157,
         "startChar": 17,
