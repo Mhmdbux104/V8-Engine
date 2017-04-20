@@ -92,6 +92,30 @@
       "revId": "b08bed87e477c974f9858f3ae6981ef0e3fde36d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf1ceba_246491f8",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3567,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T12:17:19Z",
+      "side": 1,
+      "message": "It\u0027s DoParseFunction in else branch ;)",
+      "parentUuid": "b4c6c86a_2ce00d59",
+      "range": {
+        "startLine": 3561,
+        "startChar": 2,
+        "endLine": 3567,
+        "endChar": 3
+      },
+      "revId": "b08bed87e477c974f9858f3ae6981ef0e3fde36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
