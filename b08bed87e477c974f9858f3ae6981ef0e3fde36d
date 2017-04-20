@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85ae6845_dadc6f6c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-20T12:13:39Z",
+      "side": 1,
+      "message": "Why declare this top-level? I think nearly all of the uses are fairly localized, so IMHO it makes sense to just re-declare it where needed.",
+      "range": {
+        "startLine": 840,
+        "startChar": 2,
+        "endLine": 840,
+        "endChar": 17
+      },
+      "revId": "b08bed87e477c974f9858f3ae6981ef0e3fde36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e0197b_d38a5538",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-20T12:13:39Z",
+      "side": 1,
+      "message": "Maybe:\n\nraw_name \u003d ParseIdentifierOrStrictReservedWord(info-\u003efunction_kind(),\n                                                     \u0026is_strict_reserved, CHECK_OK);\n\n(The CHECK_OK logic is admittedly super weird, but we use it elsewhere in this file already...)",
+      "range": {
+        "startLine": 849,
+        "startChar": 6,
+        "endLine": 851,
+        "endChar": 30
+      },
+      "revId": "b08bed87e477c974f9858f3ae6981ef0e3fde36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c6c86a_2ce00d59",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3567,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-20T12:13:39Z",
+      "side": 1,
+      "message": "Why not:\n\nif (info-\u003eis_toplevel()) {\n    fni_ \u003d new (zone()) FuncNameInferrer(ast_value_factory(), zone());\n}\nresult \u003d DoParseProgram(info);",
+      "range": {
+        "startLine": 3561,
+        "startChar": 2,
+        "endLine": 3567,
+        "endChar": 3
+      },
+      "revId": "b08bed87e477c974f9858f3ae6981ef0e3fde36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
