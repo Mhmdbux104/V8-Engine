@@ -40,6 +40,10 @@
 #include "src/transitions-inl.h"
 #include "src/v8memory.h"
 
+#ifdef V8_INTL_SUPPORT
+#include "src/objects/intl-objects.h"
+#endif
+
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -187,6 +191,13 @@ TYPE_CHECKER(TransitionArray, TRANSITION_ARRAY_TYPE)
 TYPE_CHECKER(TypeFeedbackInfo, TUPLE3_TYPE)
 TYPE_CHECKER(WeakCell, WEAK_CELL_TYPE)
 TYPE_CHECKER(WeakFixedArray, FIXED_ARRAY_TYPE)
+
+#ifdef V8_INTL_SUPPORT
+TYPE_CHECKER(JSIntlDateTimeFormat, JS_INTL_DATE_TIME_FORMAT_TYPE)
+TYPE_CHECKER(JSIntlNumberFormat, JS_INTL_NUMBER_FORMAT_TYPE)
+TYPE_CHECKER(JSIntlCollator, JS_INTL_COLLATOR_TYPE)
+TYPE_CHECKER(JSIntlV8BreakIterator, JS_INTL_V8_BREAK_ITERATOR_TYPE)
+#endif  // V8_INTL_SUPPORT
 
 #define TYPED_ARRAY_TYPE_CHECKER(Type, type, TYPE, ctype, size) \
   TYPE_CHECKER(Fixed##Type##Array, FIXED_##TYPE##_ARRAY_TYPE)
@@ -2142,6 +2153,16 @@ int JSObject::GetHeaderSize(InstanceType type) {
       return JSStringIterator::kSize;
     case JS_MODULE_NAMESPACE_TYPE:
       return JSModuleNamespace::kHeaderSize;
+#ifdef V8_INTL_SUPPORT
+    case JS_INTL_DATE_TIME_FORMAT_TYPE:
+      return JSIntlDateTimeFormat::kSize;
+    case JS_INTL_NUMBER_FORMAT_TYPE:
+      return JSIntlNumberFormat::kSize;
+    case JS_INTL_COLLATOR_TYPE:
+      return JSIntlCollator::kSize;
+    case JS_INTL_V8_BREAK_ITERATOR_TYPE:
+      return JSIntlV8BreakIterator::kSize;
+#endif  // V8_INTL_SUPPORT
     default:
       if (type >= FIRST_ARRAY_ITERATOR_TYPE &&
           type <= LAST_ARRAY_ITERATOR_TYPE) {

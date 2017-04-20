@@ -114,12 +114,27 @@ function IntlConstruct(receiver, constructor, create, newTarget, args,
 }
 
 
+function IsInitializedIntlObjectOfType(object, typename) {
+  switch (typename) {
+    case 'dateformat':
+      return %IsIntlDateTimeFormat(object);
+    case 'numberformat':
+      return %IsIntlNumberFormat(object);
+    case 'collator':
+      return %IsIntlCollator(object);
+    case 'breakiterator':
+      return %IsIntlV8BreakIterator(object);
+    default:
+      throw "unreachable";
+  }
+}
+
 
 function Unwrap(receiver, typename, constructor, method, compat) {
-  if (!%IsInitializedIntlObjectOfType(receiver, typename)) {
+  if (!IsInitializedIntlObjectOfType(receiver, typename)) {
     if (compat && receiver instanceof constructor) {
       let fallback = receiver[IntlFallbackSymbol];
-      if (%IsInitializedIntlObjectOfType(fallback, typename)) {
+      if (IsInitializedIntlObjectOfType(fallback, typename)) {
         return fallback;
       }
     }
@@ -1035,7 +1050,6 @@ function CreateCollator(locales, options) {
 
   var collator = %CreateCollator(requestedLocale, internalOptions, resolved);
 
-  %MarkAsInitializedIntlObjectOfType(collator, 'collator');
   collator[resolvedSymbol] = resolved;
 
   return collator;
@@ -1257,7 +1271,6 @@ function CreateNumberFormat(locales, options) {
         {value: currencyDisplay, writable: true});
   }
 
-  %MarkAsInitializedIntlObjectOfType(numberFormat, 'numberformat');
   numberFormat[resolvedSymbol] = resolved;
 
   return numberFormat;
@@ -1620,7 +1633,6 @@ function CreateDateTimeFormat(locales, options) {
     throw %make_range_error(kUnsupportedTimeZone, tz);
   }
 
-  %MarkAsInitializedIntlObjectOfType(dateFormat, 'dateformat');
   dateFormat[resolvedSymbol] = resolved;
 
   return dateFormat;
@@ -1729,7 +1741,7 @@ InstallFunction(GlobalIntlDateTimeFormat.prototype, 'formatToParts',
     if (!IS_OBJECT(this)) {
       throw %make_type_error(kCalledOnNonObject, this);
     }
-    if (!%IsInitializedIntlObjectOfType(this, 'dateformat')) {
+    if (!%IsIntlDateTimeFormat(this)) {
       throw %make_type_error(kIncompatibleMethodReceiver,
                             'Intl.DateTimeFormat.prototype.formatToParts',
                             this);
@@ -1819,7 +1831,6 @@ function CreateBreakIterator(locales, options) {
 
   var iterator = %CreateBreakIterator(locale.locale, internalOptions, resolved);
 
-  %MarkAsInitializedIntlObjectOfType(iterator, 'breakiterator');
   iterator[resolvedSymbol] = resolved;
 
   return iterator;

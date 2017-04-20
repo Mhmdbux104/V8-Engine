@@ -12,6 +12,9 @@
 #include "src/objects.h"
 #include "unicode/uversion.h"
 
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 namespace U_ICU_NAMESPACE {
 class BreakIterator;
 class Collator;
@@ -39,6 +42,9 @@ class JSIntlDateTimeFormat : public JSObject {
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
 
+  DECLARE_CAST(JSIntlDateTimeFormat)
+  DECLARE_VERIFIER(JSIntlDateTimeFormat)
+
   // Layout description.
   static const int kSimpleDateFormat = JSObject::kHeaderSize;
   static const int kSize = kSimpleDateFormat + kPointerSize;
@@ -62,6 +68,9 @@ class JSIntlNumberFormat : public JSObject {
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
 
+  DECLARE_CAST(JSIntlNumberFormat)
+  DECLARE_VERIFIER(JSIntlNumberFormat)
+
   // Layout description.
   static const int kDecimalFormat = JSObject::kHeaderSize;
   static const int kSize = kDecimalFormat + kPointerSize;
@@ -84,6 +93,9 @@ class JSIntlCollator : public JSObject {
   MUST_USE_RESULT static MaybeHandle<JSIntlCollator> New(
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
+
+  DECLARE_CAST(JSIntlCollator)
+  DECLARE_VERIFIER(JSIntlCollator)
 
   // Layout description.
   static const int kCollator = JSObject::kHeaderSize;
@@ -110,6 +122,9 @@ class JSIntlV8BreakIterator : public JSObject {
       Isolate* isolate, Handle<String> locale, Handle<JSObject> options,
       Handle<JSObject> resolved);
 
+  DECLARE_CAST(JSIntlV8BreakIterator)
+  DECLARE_VERIFIER(JSIntlV8BreakIterator)
+
   // Layout description.
   static const int kBreakIterator = JSObject::kHeaderSize;
   static const int kUnicodeString = kBreakIterator + kPointerSize;
@@ -127,5 +142,7 @@ class JSIntlV8BreakIterator : public JSObject {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
 
 #endif  // V8_OBJECTS_INTL_OBJECTS_H_
