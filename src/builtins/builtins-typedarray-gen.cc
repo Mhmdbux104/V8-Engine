@@ -25,25 +25,19 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
                                                   const char* method_name,
                                                   IterationKind iteration_kind);
 
-  void LoadMapAndElementsSize(Node* const array, Variable* typed_map,
-                              Variable* size);
+  void SetupTypedArray(Node* holder, Node* length, Node* byte_offset,
+                       Node* byte_length);
+  void AttachBuffer(Node* holder, Node* buffer, Node* map, Node* length,
+                    Node* byte_offset);
 
+  Node* LoadMapForType(Node* const array);
   Node* CalculateExternalPointer(Node* const backing_store,
                                  Node* const byte_offset);
-  void DoInitialize(Node* const holder, Node* length, Node* const maybe_buffer,
-                    Node* const byte_offset, Node* byte_length,
-                    Node* const initialize, Node* const context);
-  void InitializeBasedOnLength(Node* const holder, Node* const length,
-                               Node* const element_size,
-                               Node* const byte_offset, Node* const initialize,
-                               Node* const context);
   Node* LoadDataPtr(Node* typed_array);
   Node* ByteLengthIsValid(Node* byte_length);
 };
 
-void TypedArrayBuiltinsAssembler::LoadMapAndElementsSize(Node* const array,
-                                                         Variable* typed_map,
-                                                         Variable* size) {
+compiler::Node* TypedArrayBuiltinsAssembler::LoadMapForType(Node* const array) {
   Label unreachable(this), done(this);
   Label uint8_elements(this), uint8_clamped_elements(this), int8_elements(this),
       uint16_elements(this), int16_elements(this), uint32_elements(this),
@@ -62,21 +56,21 @@ void TypedArrayBuiltinsAssembler::LoadMapAndElementsSize(Node* const array,
   DCHECK_EQ(kTypedElementsKindCount, arraysize(elements_kinds));
   DCHECK_EQ(kTypedElementsKindCount, arraysize(elements_kind_labels));
 
+  VARIABLE(typed_map, MachineRepresentation::kTagged);
+
   Node* array_map = LoadMap(array);
   Node* elements_kind = LoadMapElementsKind(array_map);
   Switch(elements_kind, &unreachable, elements_kinds, elements_kind_labels,
          kTypedElementsKindCount);
 
   for (int i = 0; i < static_cast<int>(kTypedElementsKindCount); i++) {
-    Bind(elements_kind_labels[i]);
+    BIND(elements_kind_labels[i]);
     {
       ElementsKind kind = static_cast<ElementsKind>(elements_kinds[i]);
       ExternalArrayType type =
           isolate()->factory()->GetArrayTypeFromElementsKind(kind);
       Handle<Map> map(isolate()->heap()->MapForFixedTypedArray(type));
-      typed_map->Bind(HeapConstant(map));
-      size->Bind(SmiConstant(static_cast<int>(
-          isolate()->factory()->GetExternalArrayElementSize(type))));
+      typed_map.Bind(HeapConstant(map));
       Goto(&done);
     }
   }
@@ -84,6 +78,7 @@ void TypedArrayBuiltinsAssembler::LoadMapAndElementsSize(Node* const array,
   BIND(&unreachable);
   { Unreachable(); }
   BIND(&done);
+  return typed_map.value();
 }
 
 // The byte_offset can be higher than Smi range, in which case to perform the
@@ -98,58 +93,107 @@ compiler::Node* TypedArrayBuiltinsAssembler::CalculateExternalPointer(
   return IntPtrAdd(backing_store, ChangeNumberToIntPtr(byte_offset));
 }
 
-void TypedArrayBuiltinsAssembler::DoInitialize(Node* const holder, Node* length,
-                                               Node* const maybe_buffer,
-                                               Node* const byte_offset,
-                                               Node* byte_length,
-                                               Node* const initialize,
-                                               Node* const context) {
+// Setup the holder (JSArrayBufferView).
+//  - Set the length.
+//  - Set the byte_offset.
+//  - Set the byte_length.
+//  - Set EmbedderFields to 0.
+void TypedArrayBuiltinsAssembler::SetupTypedArray(Node* holder, Node* length,
+                                                  Node* byte_offset,
+                                                  Node* byte_length) {
+  StoreObjectField(holder, JSTypedArray::kLengthOffset, length);
+  StoreObjectField(holder, JSArrayBufferView::kByteOffsetOffset, byte_offset);
+  StoreObjectField(holder, JSArrayBufferView::kByteLengthOffset, byte_length);
+  for (int offset = JSTypedArray::kSize;
+       offset < JSTypedArray::kSizeWithEmbedderFields; offset += kPointerSize) {
+    StoreObjectField(holder, offset, SmiConstant(Smi::kZero));
+  }
+}
+
+// Attach an off-heap buffer to a TypedArray.
+void TypedArrayBuiltinsAssembler::AttachBuffer(Node* holder, Node* buffer,
+                                               Node* map, Node* length,
+                                               Node* byte_offset) {
+  StoreObjectField(holder, JSArrayBufferView::kBufferOffset, buffer);
+
+  Node* elements = Allocate(FixedTypedArrayBase::kHeaderSize);
+  StoreMapNoWriteBarrier(elements, map);
+  StoreObjectFieldNoWriteBarrier(elements, FixedArray::kLengthOffset, length);
+  StoreObjectFieldNoWriteBarrier(
+      elements, FixedTypedArrayBase::kBasePointerOffset, SmiConstant(0));
+
+  Node* backing_store = LoadObjectField(
+      buffer, JSArrayBuffer::kBackingStoreOffset, MachineType::Pointer());
+
+  Node* external_pointer = CalculateExternalPointer(backing_store, byte_offset);
+  StoreObjectFieldNoWriteBarrier(
+      elements, FixedTypedArrayBase::kExternalPointerOffset, external_pointer,
+      MachineType::PointerRepresentation());
+
+  StoreObjectField(holder, JSObject::kElementsOffset, elements);
+}
+
+TF_BUILTIN(TypedArrayInitializeWithBuffer, TypedArrayBuiltinsAssembler) {
+  Node* const holder = Parameter(Descriptor::kHolder);
+  Node* length = Parameter(Descriptor::kLength);
+  Node* const buffer = Parameter(Descriptor::kBuffer);
+  Node* const element_size = Parameter(Descriptor::kElementSize);
+  Node* const byte_offset = Parameter(Descriptor::kByteOffset);
+  Node* const context = Parameter(Descriptor::kContext);
+
+  Node* fixed_typed_map = LoadMapForType(holder);
+
+  // SmiMul returns a heap number in case of Smi overflow.
+  Node* byte_length = SmiMul(length, element_size);
+  // byte_length can be -0 due to above multiplication.
+  byte_length =
+      ToInteger(context, byte_length, CodeStubAssembler::kTruncateMinusZero);
+  // Make sure length is a Smi. The caller guarantees this is the case.
+  CSA_ASSERT(this, TaggedIsSmi(length));
+
+  SetupTypedArray(holder, length, byte_offset, byte_length);
+  AttachBuffer(holder, buffer, fixed_typed_map, length, byte_offset);
+  Return(UndefinedConstant());
+}
+
+TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
+  Node* const holder = Parameter(Descriptor::kHolder);
+  Node* length = Parameter(Descriptor::kLength);
+  Node* const element_size = Parameter(Descriptor::kElementSize);
+  Node* const initialize = Parameter(Descriptor::kInitialize);
+  Node* const context = Parameter(Descriptor::kContext);
+
+  Node* const byte_offset = SmiConstant(0);
+
   static const int32_t fta_base_data_offset =
       FixedTypedArrayBase::kDataOffset - kHeapObjectTag;
 
-  Label setup_holder(this), alloc_array_buffer(this), aligned(this),
-      allocate_elements(this), attach_buffer(this), done(this);
-  VARIABLE(fixed_typed_map, MachineRepresentation::kTagged);
-  VARIABLE(element_size, MachineRepresentation::kTagged);
+  Label setup_holder(this), allocate_on_heap(this), aligned(this),
+      allocate_elements(this), allocate_off_heap(this),
+      allocate_off_heap_no_init(this), attach_buffer(this), done(this);
   VARIABLE(total_size, MachineType::PointerRepresentation());
 
-  // Make sure length is a Smi. The caller guarantees this is the case.
-  length = ToInteger(context, length, CodeStubAssembler::kTruncateMinusZero);
-  CSA_ASSERT(this, TaggedIsSmi(length));
+  Node* fixed_typed_map = LoadMapForType(holder);
 
-  // byte_length can be -0, get rid of it.
+  // SmiMul returns a heap number in case of Smi overflow.
+  Node* byte_length = SmiMul(length, element_size);
+  // byte_length can be -0 due to above multiplication.
   byte_length =
       ToInteger(context, byte_length, CodeStubAssembler::kTruncateMinusZero);
+  // Make sure length is a Smi. The caller guarantees this is the case.
+  CSA_ASSERT(this, TaggedIsSmi(length));
 
-  GotoIfNot(IsNull(maybe_buffer), &setup_holder);
-  // If the buffer is null, then we need a Smi byte_length. The caller
-  // guarantees this is the case, because when byte_length >
-  // TypedArrayMaxSizeInHeap, a buffer is allocated and passed in here.
-  CSA_ASSERT(this, TaggedIsSmi(byte_length));
-  Goto(&setup_holder);
+  SetupTypedArray(holder, length, byte_offset, byte_length);
 
-  BIND(&setup_holder);
+  GotoIf(TaggedIsNotSmi(byte_length), &allocate_off_heap);
+  GotoIf(SmiGreaterThan(byte_length,
+                        SmiConstant(FLAG_typed_array_max_size_in_heap)),
+         &allocate_off_heap);
+  Goto(&allocate_on_heap);
+
+  BIND(&allocate_on_heap);
   {
-    LoadMapAndElementsSize(holder, &fixed_typed_map, &element_size);
-    // Setup the holder (JSArrayBufferView).
-    //  - Set the length.
-    //  - Set the byte_offset.
-    //  - Set the byte_length.
-    //  - Set EmbedderFields to 0.
-    StoreObjectField(holder, JSTypedArray::kLengthOffset, length);
-    StoreObjectField(holder, JSArrayBufferView::kByteOffsetOffset, byte_offset);
-    StoreObjectField(holder, JSArrayBufferView::kByteLengthOffset, byte_length);
-    for (int offset = JSTypedArray::kSize;
-         offset < JSTypedArray::kSizeWithEmbedderFields;
-         offset += kPointerSize) {
-      StoreObjectField(holder, offset, SmiConstant(Smi::kZero));
-    }
-
-    Branch(IsNull(maybe_buffer), &alloc_array_buffer, &attach_buffer);
-  }
-
-  BIND(&alloc_array_buffer);
-  {
+    CSA_ASSERT(this, TaggedIsSmi(byte_length));
     // Allocate a new ArrayBuffer and initialize it with empty properties and
     // elements.
     Node* const native_context = LoadNativeContext(context);
@@ -189,7 +233,7 @@ void TypedArrayBuiltinsAssembler::DoInitialize(Node* const holder, Node* length,
     StoreObjectField(holder, JSArrayBufferView::kBufferOffset, buffer);
 
     // Check the alignment.
-    GotoIf(SmiEqual(SmiMod(element_size.value(), SmiConstant(kObjectAlignment)),
+    GotoIf(SmiEqual(SmiMod(element_size, SmiConstant(kObjectAlignment)),
                     SmiConstant(0)),
            &aligned);
 
@@ -226,7 +270,7 @@ void TypedArrayBuiltinsAssembler::DoInitialize(Node* const holder, Node* length,
       elements = AllocateInNewSpace(total_size.value(), kDoubleAlignment);
     }
 
-    StoreMapNoWriteBarrier(elements, fixed_typed_map.value());
+    StoreMapNoWriteBarrier(elements, fixed_typed_map);
     StoreObjectFieldNoWriteBarrier(elements, FixedArray::kLengthOffset, length);
     StoreObjectFieldNoWriteBarrier(
         elements, FixedTypedArrayBase::kBasePointerOffset, elements);
@@ -250,91 +294,37 @@ void TypedArrayBuiltinsAssembler::DoInitialize(Node* const holder, Node* length,
     Goto(&done);
   }
 
+  VARIABLE(buffer, MachineRepresentation::kTagged);
+
+  BIND(&allocate_off_heap);
+  {
+    GotoIf(IsFalse(initialize), &allocate_off_heap_no_init);
+
+    Node* const buffer_constructor = LoadContextElement(
+        LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX);
+    buffer.Bind(ConstructJS(CodeFactory::Construct(isolate()), context,
+                            buffer_constructor, byte_length));
+    Goto(&attach_buffer);
+  }
+
+  BIND(&allocate_off_heap_no_init);
+  {
+    Node* const buffer_constructor_noinit = LoadContextElement(
+        LoadNativeContext(context), Context::ARRAY_BUFFER_NOINIT_FUN_INDEX);
+    buffer.Bind(CallJS(CodeFactory::Call(isolate()), context,
+                       buffer_constructor_noinit, UndefinedConstant(),
+                       byte_length));
+    Goto(&attach_buffer);
+  }
+
   BIND(&attach_buffer);
   {
-    StoreObjectField(holder, JSArrayBufferView::kBufferOffset, maybe_buffer);
-
-    Node* elements = Allocate(FixedTypedArrayBase::kHeaderSize);
-    StoreMapNoWriteBarrier(elements, fixed_typed_map.value());
-    StoreObjectFieldNoWriteBarrier(elements, FixedArray::kLengthOffset, length);
-    StoreObjectFieldNoWriteBarrier(
-        elements, FixedTypedArrayBase::kBasePointerOffset, SmiConstant(0));
-
-    Node* backing_store =
-        LoadObjectField(maybe_buffer, JSArrayBuffer::kBackingStoreOffset,
-                        MachineType::Pointer());
-
-    Node* external_pointer =
-        CalculateExternalPointer(backing_store, byte_offset);
-    StoreObjectFieldNoWriteBarrier(
-        elements, FixedTypedArrayBase::kExternalPointerOffset, external_pointer,
-        MachineType::PointerRepresentation());
-
-    StoreObjectField(holder, JSObject::kElementsOffset, elements);
+    AttachBuffer(holder, buffer.value(), fixed_typed_map, length, byte_offset);
     Goto(&done);
   }
 
   BIND(&done);
-}
-
-TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
-  Node* const holder = Parameter(Descriptor::kHolder);
-  Node* length = Parameter(Descriptor::kLength);
-  Node* const maybe_buffer = Parameter(Descriptor::kBuffer);
-  Node* const byte_offset = Parameter(Descriptor::kByteOffset);
-  Node* byte_length = Parameter(Descriptor::kByteLength);
-  Node* const initialize = Parameter(Descriptor::kInitialize);
-  Node* const context = Parameter(Descriptor::kContext);
-
-  DoInitialize(holder, length, maybe_buffer, byte_offset, byte_length,
-               initialize, context);
   Return(UndefinedConstant());
-}
-
-// Small buffers with byte_length <= typed_array_max_size_in_heap are allocated
-// on the heap, but larger buffer must be externally allocated with the
-// ArrayBuffer constructor. This helper allocates the buffer externally if
-// necessary, and then calls into DoInitialize, which will allocate small
-// on-heap buffers.
-void TypedArrayBuiltinsAssembler::InitializeBasedOnLength(
-    Node* const holder, Node* const length, Node* const element_size,
-    Node* const byte_offset, Node* const initialize, Node* const context) {
-  Label allocate_buffer(this), allocate_buffer_noinit(this), do_init(this);
-
-  VARIABLE(maybe_buffer, MachineRepresentation::kTagged, NullConstant());
-
-  // SmiMul returns a heap number in case of Smi overflow.
-  Node* byte_length = SmiMul(length, element_size);
-  GotoIf(TaggedIsNotSmi(byte_length), &allocate_buffer);
-  GotoIf(SmiLessThanOrEqual(byte_length,
-                            SmiConstant(FLAG_typed_array_max_size_in_heap)),
-         &do_init);
-  Branch(IsTrue(initialize), &allocate_buffer, &allocate_buffer_noinit);
-
-  BIND(&allocate_buffer);
-  {
-    Node* const buffer_constructor = LoadContextElement(
-        LoadNativeContext(context), Context::ARRAY_BUFFER_FUN_INDEX);
-    maybe_buffer.Bind(ConstructJS(CodeFactory::Construct(isolate()), context,
-                                  buffer_constructor, byte_length));
-    Goto(&do_init);
-  }
-
-  Bind(&allocate_buffer_noinit);
-  {
-    Node* const buffer_constructor_noinit = LoadContextElement(
-        LoadNativeContext(context), Context::ARRAY_BUFFER_NOINIT_FUN_INDEX);
-    maybe_buffer.Bind(CallJS(CodeFactory::Call(isolate()), context,
-                             buffer_constructor_noinit, UndefinedConstant(),
-                             byte_length));
-    Goto(&do_init);
-  }
-
-  Bind(&do_init);
-  {
-    DoInitialize(holder, length, maybe_buffer.value(), byte_offset, byte_length,
-                 initialize, context);
-  }
 }
 
 // ES6 #sec-typedarray-length
@@ -345,7 +335,6 @@ TF_BUILTIN(TypedArrayConstructByLength, TypedArrayBuiltinsAssembler) {
   Node* element_size = Parameter(Descriptor::kElementSize);
   Node* context = Parameter(Descriptor::kContext);
 
-  Node* byte_offset = SmiConstant(0);
   Node* initialize = BooleanConstant(true);
 
   Label invalid_length(this);
@@ -357,8 +346,8 @@ TF_BUILTIN(TypedArrayConstructByLength, TypedArrayBuiltinsAssembler) {
   GotoIf(TaggedIsNotSmi(length), &invalid_length);
   GotoIf(SmiLessThan(length, SmiConstant(0)), &invalid_length);
 
-  InitializeBasedOnLength(holder, length, element_size, byte_offset, initialize,
-                          context);
+  CallBuiltin(Builtins::kTypedArrayInitialize, context, holder, length,
+              element_size, initialize);
   Return(UndefinedConstant());
 
   BIND(&invalid_length);
@@ -378,7 +367,6 @@ TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
   Node* const element_size = Parameter(Descriptor::kElementSize);
   CSA_ASSERT(this, TaggedIsSmi(element_size));
   Node* const context = Parameter(Descriptor::kContext);
-  Node* const initialize = BooleanConstant(true);
 
   VARIABLE(new_byte_length, MachineRepresentation::kTagged, SmiConstant(0));
   VARIABLE(offset, MachineRepresentation::kTagged, SmiConstant(0));
@@ -467,8 +455,8 @@ TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
     // Force the result into a Smi, or throw a range error if it doesn't fit.
     new_length = ToSmiIndex(new_length, context, &invalid_length);
 
-    DoInitialize(holder, new_length, buffer, offset.value(),
-                 new_byte_length.value(), initialize, context);
+    CallBuiltin(Builtins::kTypedArrayInitializeWithBuffer, context, holder,
+                new_length, buffer, element_size, offset.value());
     Return(UndefinedConstant());
   }
 
@@ -550,7 +538,6 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
   CSA_ASSERT(this, TaggedIsSmi(element_size));
   Node* const context = Parameter(Descriptor::kContext);
 
-  Node* byte_offset = SmiConstant(0);
   Node* initialize = BooleanConstant(false);
 
   Label invalid_length(this), fill(this), fast_copy(this);
@@ -558,8 +545,8 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
   // The caller has looked up length on array_like, which is observable.
   Node* length = ToSmiLength(initial_length, context, &invalid_length);
 
-  InitializeBasedOnLength(holder, length, element_size, byte_offset, initialize,
-                          context);
+  CallBuiltin(Builtins::kTypedArrayInitialize, context, holder, length,
+              element_size, initialize);
   GotoIf(SmiNotEqual(length, SmiConstant(0)), &fill);
   Return(UndefinedConstant());
 
@@ -573,7 +560,7 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
               length);
   Return(UndefinedConstant());
 
-  Bind(&fast_copy);
+  BIND(&fast_copy);
   {
     Node* holder_data_ptr = LoadDataPtr(holder);
     Node* source_data_ptr = LoadDataPtr(array_like);
