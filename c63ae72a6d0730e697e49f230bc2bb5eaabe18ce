@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dfaf042_91ead782",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26514,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-04-20T08:41:29Z",
+      "side": 1,
+      "message": "Could we have a more straightforward check that info.This() is a global proxy here?",
+      "range": {
+        "startLine": 26514,
+        "startChar": 7,
+        "endLine": 26514,
+        "endChar": 21
+      },
+      "revId": "c63ae72a6d0730e697e49f230bc2bb5eaabe18ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
