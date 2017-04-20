@@ -609,6 +609,11 @@ namespace internal {
   /* ES6 #sec-math.trunc */                                                    \
   TFJ(MathTrunc, 1, kX)                                                        \
                                                                                \
+  /* ES6 Map */                                                                \
+  CPP(JSSetAdd)                                                                \
+  CPP(JSSetHas)                                                                \
+  CPP(JSSetDelete)                                                             \
+                                                                               \
   /* Number */                                                                 \
   /* ES6 section 20.1.1.1 Number ( [ value ] ) for the [[Call]] case */        \
   ASM(NumberConstructor)                                                       \

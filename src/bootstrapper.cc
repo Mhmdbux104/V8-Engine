@@ -2889,11 +2889,26 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   }
 
   {  // -- S e t
-    Handle<JSFunction> js_set_fun = InstallFunction(
-        global, "Set", JS_SET_TYPE, JSSet::kSize,
-        isolate->initial_object_prototype(), Builtins::kIllegal);
+    Handle<JSObject> prototype =
+        factory->NewJSObject(isolate->object_function(), TENURED);
+    Handle<JSFunction> js_set_fun =
+        InstallFunction(global, "Set", JS_SET_TYPE, JSSet::kSize, prototype,
+                        Builtins::kIllegal);
     InstallWithIntrinsicDefaultProto(isolate, js_set_fun,
                                      Context::JS_SET_FUN_INDEX);
+    Handle<JSFunction> set_add =
+        SimpleInstallFunction(prototype, "add", Builtins::kJSSetAdd, 1, true);
+    InstallWithIntrinsicDefaultProto(isolate, set_add,
+                                     Context::SET_ADD_METHOD_INDEX);
+    Handle<JSFunction> set_has =
+        SimpleInstallFunction(prototype, "has", Builtins::kJSSetHas, 1, true);
+    InstallWithIntrinsicDefaultProto(isolate, set_has,
+                                     Context::SET_HAS_METHOD_INDEX);
+    Handle<JSFunction> set_delete = SimpleInstallFunction(
+        prototype, "delete", Builtins::kJSSetDelete, 1, true);
+    InstallWithIntrinsicDefaultProto(isolate, set_delete,
+                                     Context::SET_DELETE_METHOD_INDEX);
+
     InstallSpeciesGetter(js_set_fun);
   }
 

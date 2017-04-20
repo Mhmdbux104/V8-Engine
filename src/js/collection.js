@@ -254,7 +254,7 @@ function SetForEach(f, receiver) {
 
 %SetCode(GlobalSet, SetConstructor);
 %FunctionSetLength(GlobalSet, 0);
-%FunctionSetPrototype(GlobalSet, new GlobalObject());
+//%FunctionSetPrototype(GlobalSet, new GlobalObject());
 %AddNamedProperty(GlobalSet.prototype, "constructor", GlobalSet, DONT_ENUM);
 %AddNamedProperty(GlobalSet.prototype, toStringTagSymbol, "Set",
                   DONT_ENUM | READ_ONLY);
@@ -264,9 +264,9 @@ function SetForEach(f, receiver) {
 // Set up the non-enumerable functions on the Set prototype object.
 utils.InstallGetter(GlobalSet.prototype, "size", SetGetSize);
 utils.InstallFunctions(GlobalSet.prototype, DONT_ENUM, [
-  "add", SetAdd,
-  "has", SetHas,
-  "delete", SetDelete,
+//  "add", SetAdd,
+//  "has", SetHas,
+//  "delete", SetDelete,
   "clear", SetClearJS,
   "forEach", SetForEach
 ]);
@@ -460,9 +460,9 @@ utils.InstallFunctions(GlobalMap.prototype, DONT_ENUM, [
   "map_set", MapSet,
   "map_has", MapHas,
   "map_delete", MapDelete,
-  "set_add", SetAdd,
-  "set_has", SetHas,
-  "set_delete", SetDelete,
+  // "set_add", SetAdd,
+//  "set_has", SetHas,
+//  "set_delete", SetDelete,
 ]);
 
 utils.Export(function(to) {
