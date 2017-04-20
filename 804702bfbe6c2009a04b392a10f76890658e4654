@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "174f2a9d_caee1a0b",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-04-20T09:33:07Z",
+      "side": 1,
+      "message": "nit: \"Implemented\", \"subclasses\" :-)",
+      "range": {
+        "startLine": 3310,
+        "startChar": 7,
+        "endLine": 3310,
+        "endChar": 31
+      },
+      "revId": "804702bfbe6c2009a04b392a10f76890658e4654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a6553c5_170f8671",
+        "filename": "test/mjsunit/arguments.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-04-20T09:33:07Z",
+      "side": 1,
+      "message": "This comment seems to contradict the code -- in line 330, args1 and arg2 still have the same map, so no map transition has happened for args2.",
+      "range": {
+        "startLine": 326,
+        "startChar": 30,
+        "endLine": 326,
+        "endChar": 53
+      },
+      "revId": "804702bfbe6c2009a04b392a10f76890658e4654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
