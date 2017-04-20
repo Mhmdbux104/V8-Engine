@@ -26509,6 +26509,33 @@ TEST(SetPrototypeTemplate) {
   ExpectTrue("Image.prototype === HTMLImageElement.prototype");
 }
 
+void echo_callback(v8::Local<v8::Name>,
+                   const v8::PropertyCallbackInfo<v8::Value>& info) {
+  info.GetReturnValue().Set(info.This());
+}
+
+THREADED_TEST(GlobalAccessorInfo) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  Local<v8::ObjectTemplate> global_template = v8::ObjectTemplate::New(isolate);
+  global_template->SetAccessor(
+      v8::String::NewFromUtf8(isolate, "prop", v8::NewStringType::kInternalized)
+          .ToLocalChecked(),
+      &echo_callback);
+  LocalContext env(NULL, global_template);
+  CHECK_EQ(
+      10,
+      CompileRun(
+          "j = 0; for (i = 0; i < 10; i++) { if (this.prop == this) j++ }; j")
+          ->NumberValue(env.local())
+          .FromJust());
+  CHECK_EQ(
+      10,
+      CompileRun("j = 0; for (i = 0; i < 10; i++) { if (prop == this) j++ }; j")
+          ->NumberValue(env.local())
+          .FromJust());
+}
+
 UNINITIALIZED_TEST(IncreaseHeapLimitForDebugging) {
   using namespace i;
   v8::Isolate::CreateParams create_params;
