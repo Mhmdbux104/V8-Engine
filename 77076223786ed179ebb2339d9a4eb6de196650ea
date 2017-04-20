@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dbcd0fa5_ae7bc86f",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T16:56:43Z",
+      "side": 1,
+      "message": "For case without SFI just CanEnqueue() is called.\nFLAG_ignition is relevant only for compilation (so SFI variant) and not parsing (without SFI).\nSo I moved the DCHECK, but you good catch nevertheless as it does change semantics, it should probably go to the top of the function.",
+      "parentUuid": "3bc8f347_d9ef8ee0",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 24
+      },
+      "revId": "77076223786ed179ebb2339d9a4eb6de196650ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "829c94fc_8d861f0f",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-20T14:58:10Z",
       "side": 1,
       "message": "readability nitpick: I prefer this kind of function to be less branch-y, but that\u0027s admittedly a personal and not universally shared opinion. Pick whichever style you like...\n\nDCHECK_IMPLIES(CanEnqueue(), FLAG_ignition);\n\n// We only handle ...\nreturn CanEnqueue() \u0026\u0026\n  function-\u003escript()-\u003eIsScript() \u0026\u0026\n  !function-\u003eis_top_level() \u0026\u0026\n  !function-\u003easm_function() \u0026\u0026\n  !function-\u003enative();",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 14
+      },
+      "revId": "77076223786ed179ebb2339d9a4eb6de196650ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3d1096e_1c04982e",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T16:56:43Z",
+      "side": 1,
+      "message": "I just left it as it was before.\nI can see benefits of both, so not changing it makes most sense for me.",
+      "parentUuid": "829c94fc_8d861f0f",
       "range": {
         "startLine": 264,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a6694643_5a6998dc",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T16:56:43Z",
+      "side": 1,
+      "message": "Yes, I can.\nBut I saw variant with () used in Google C++ Style Guide, so is it a V8 thing?",
+      "parentUuid": "f60c1446_002ac652",
+      "range": {
+        "startLine": 254,
+        "startChar": 70,
+        "endLine": 254,
+        "endChar": 72
+      },
+      "revId": "77076223786ed179ebb2339d9a4eb6de196650ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3728023_4966dd22",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a835dd84_7ba6fddf",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2757,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T16:56:43Z",
+      "side": 1,
+      "message": "We would need more BitField subclasses for 1bit fields or could use BooleanBit, which is maybe a little bit more readable.\nI don\u0027t really have a strong opinion on this.",
+      "parentUuid": "d3728023_4966dd22",
+      "range": {
+        "startLine": 2757,
+        "startChar": 10,
+        "endLine": 2757,
+        "endChar": 24
+      },
+      "revId": "77076223786ed179ebb2339d9a4eb6de196650ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54c87176_03f8ef1d",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2017-04-20T14:58:10Z",
       "side": 1,
       "message": "I find this logic rather hard to follow:\n\n- It uses an iterator variable \u0027it\u0027, but... that\u0027s not really the loop iterator, is it? That\u0027s apparently the role of literal.\n- The non-iterator \u0027it\u0027 gets modified in two places...\n- The control flow is surprising. There\u0027s several \u0027continue\u0027-s in the loop, which I take it mean we don\u0027t have to process that literal any more. Fine. But there\u0027s also a \u0027return\u0027 in there, meaning we at some point just drop processing all subsequent literals. Why?\n\nCould you describe in 1 or 2 sentences what this is meant to accomplish?",
+      "range": {
+        "startLine": 5236,
+        "startChar": 0,
+        "endLine": 5259,
+        "endChar": 1
+      },
+      "revId": "77076223786ed179ebb2339d9a4eb6de196650ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b16d9b0_9de684e2",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5259,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-20T16:56:43Z",
+      "side": 1,
+      "message": "it is semi loop iterator :)\nIn regular case it is, but when we have failed/aborted jobs etc. it may not be the case.\nHaving it is only an optimization as I could always use find().\nreturn is a semi-bug (as we don\u0027t optimize for the error case anyway). thanks for spotting!",
+      "parentUuid": "54c87176_03f8ef1d",
       "range": {
         "startLine": 5236,
         "startChar": 0,
