@@ -1,0 +1,441 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1b4d4b6_fe55f5c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Nit: Add an empty line after the paragraph.",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccaaf388_d7d42363",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "First I thought this is not true (there\u0027s no idle time, since the main thread is inside a call to Parse()). But for the streaming case, there can be...",
+      "range": {
+        "startLine": 12,
+        "startChar": 31,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83108677_756660e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Nit: parse task results",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1019a28_ea276df3",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "I\u0027m convinced that this is correct, but it\u0027s somewhat tangled (I need to look at it hard to find out whether the information flows from other to this or the other way around):\n- because ReplaceOuterScope is \"the other way around\", that is, we replace the outer scope of other-\u003escope()\n- because we need to store ShouldEagerCompile\n\nCould this be made clearer by using a couple of local variables?\n\nScope* outer_scope \u003d scope_-\u003eouter_scope();\nbool should_eager_compile \u003d scope_-\u003eShouldEagerCompile();\n\nscope_ \u003d other-\u003escope();\n\nscope_-\u003eReplaceOuterScope(outer_scope);\nif (should_eager_compile) {\n   scope_-\u003eset_should_eager_compile();\n}\n\n\nWDYT?",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 26
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f811bf1_18337708",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Why? Looks a bit irrelevant...",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 8
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9c7742f_c989ec79",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 601,
+        "startChar": 2,
+        "endLine": 601,
+        "endChar": 4
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ffbe3a5_2f26c202",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "This sounds wrong in the \"subclass is-a baseclass\" sense, ParseInfo is not a callback :)\n\nBut I guess the naming of CompileJobFinishCallback is the part which is wrong.\n\nMaybe rename as a separate CL which you can land before this CL? Jochen, wdyt? CompileJobClient or something.",
+      "range": {
+        "startLine": 38,
+        "startChar": 43,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c3e81e_9772834f",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Pls add a comment about what the key of the map is.",
+      "range": {
+        "startLine": 319,
+        "startChar": 23,
+        "endLine": 319,
+        "endChar": 26
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12b1b7d_d2891696",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Why not just a std::map\u003c...\u003e instead?",
+      "range": {
+        "startLine": 319,
+        "startChar": 7,
+        "endLine": 319,
+        "endChar": 17
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8239218_b4e97e5e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "IMO this should use FLAG_use_parse_tasks direclty",
+      "range": {
+        "startLine": 627,
+        "startChar": 6,
+        "endLine": 627,
+        "endChar": 21
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eef23b7c_135df464",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Now this logic is pretty confusing (it was confusing already before, but it\u0027s confusing after too ;) )\n\nEsp. why do we need is_eager again, since we already have can_preparse?\n\nWhy is is_eager_top_level_function not like this?\nis_eager_top_level_function \u003d is_top_level \u0026\u0026 !is_lazy_top_level_function\n\nEsp now it\u0027s non-trivial to see whether\nDCHECK_IMPLIES(is_top_level, is_lazy_top_level_function || is_eager_top_level_function);\nDCHECK(!(is_lazy_top_level_function \u0026\u0026 is_eager_top_level_function));",
+      "range": {
+        "startLine": 2633,
+        "startChar": 7,
+        "endLine": 2633,
+        "endChar": 15
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d473297d_25a2c662",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Why does parse_lazily have to be true for spinning of the parse task?\n\nActually, is the parsing mode used any more for anything (we used to have a ParsingModeScope which changes it) but now it seems like it doesn\u0027t ever change, so the mode_ is just allow_lazy_. Is that the case or am I oversimplifying it?\n\n(If yes, doing a prequel CL to clean that up might be good but I\u0027m not insisting that you do it.)",
+      "range": {
+        "startLine": 2636,
+        "startChar": 30,
+        "endLine": 2636,
+        "endChar": 42
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a4791b8_0faca89d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2733,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "The interaction between your feature and aborting lazy parsing is interesting... how does it work?\n\nSo we allow the top-level parsing to abort... but... like... this function we now allow it to abort might be an eager function for which we will anyway create a parse task for. That doesn\u0027t sound right. We should maybe allow it to abort only if it\u0027s a lazy-looking function... or maybe we should create a parse task for it if it looks like an abortable function.",
+      "range": {
+        "startLine": 2733,
+        "startChar": 20,
+        "endLine": 2733,
+        "endChar": 39
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18112e2a_11328fa3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "This looks hacky, is this the canonical way for setting this flag?",
+      "range": {
+        "startLine": 2756,
+        "startChar": 10,
+        "endLine": 2756,
+        "endChar": 68
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ba6043_b715c820",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2772,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Why is this code here? I\u0027m confused! What is it doing? Why is it not setting do_parse_body?",
+      "range": {
+        "startLine": 2772,
+        "startChar": 10,
+        "endLine": 2772,
+        "endChar": 18
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62cc8058_8d8ac1c5",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5247,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Had to read through this a couple of times to understand it... is this code here because you don\u0027t want to do find() for each function, but want to iterate child_infos instead, for the case where the infos for consecutive functions are next to each other?\n\n(Had to go and check what child_infos_ is... here I was confused about whether it\u0027s a vector or a map. So it\u0027s a map...)\n\nSo it is possible that you read child_infos in order and literals_to_stitch_ in order, and they don\u0027t correspond to each other.\n\nIs the only case for that the case where the parse task failed (in which case there is a literal but no corresponding child_info)?",
+      "range": {
+        "startLine": 5242,
+        "startChar": 4,
+        "endLine": 5247,
+        "endChar": 5
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b784d630_5c4cb691",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5249,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "Grammar nits:\n\n\"or *the* parse task failed, *the* function will be treated as lazy (or: as *a* lazy function)",
+      "range": {
+        "startLine": 5248,
+        "startChar": 4,
+        "endLine": 5249,
+        "endChar": 58
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14cf22c9_312d7caf",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "In the long term, I don\u0027t think we want to internalize here. We should probably do the stictching in the \"parse thread\" (which can be the main thread or the streamer thread) and internalize some time later. WDYT?\n\n(But this is OK for the first non-streaming-supporting version, maybe add a comment though.)",
+      "range": {
+        "startLine": 5254,
+        "startChar": 33,
+        "endLine": 5254,
+        "endChar": 44
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a72c304_46697fa6",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-20T13:30:13Z",
+      "side": 1,
+      "message": "This sounds potentially worrysome, the Parser should be as independent as possible from isolate + heap... Will this be a null handle if we\u0027re background parsing? (Maybe add a comment here.)",
+      "range": {
+        "startLine": 1157,
+        "startChar": 17,
+        "endLine": 1157,
+        "endChar": 24
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
