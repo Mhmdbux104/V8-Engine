@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5769cd97_1a27f476",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-21T10:51:00Z",
+      "side": 1,
+      "message": "Much clearer now!",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 41
+      },
+      "revId": "93f42af04a67fb40e84d85ba7451ade4b4b66c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f492bd30_834e402d",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-21T10:51:00Z",
+      "side": 1,
+      "message": "Is it possible to DCHECK something eager compilation related now? Will this-\u003eShouldEagerCompile() or scope_-\u003eShouldEagerCompile() be true at this point or only later?",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 368,
+        "endChar": 0
+      },
+      "revId": "93f42af04a67fb40e84d85ba7451ade4b4b66c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1426dbc_390db9d0",
+        "filename": "test/mjsunit/parse-tasks.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-21T10:51:00Z",
+      "side": 1,
+      "message": "Nit: use the short copyright header (see e.g.,  skipping-inner-functions.js)",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "93f42af04a67fb40e84d85ba7451ade4b4b66c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

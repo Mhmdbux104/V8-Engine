@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ed7056aa_f62c9f87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-21T10:51:00Z",
+      "side": 1,
+      "message": "Either: \"parse task results\" or \"parse tasks\u0027 results\".\n\nParse task results \u003d plural where the singular is \"a parse task result\" (a result of a parse task). Like car driver -\u003e car drivers (not cars drivers even though they also drive multiple cars). :)\n\nParse tasks\u0027 results \u003d results of parse tasks (there are multiple parse tasks)",
+      "parentUuid": "9a758295_f1625cf8",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1019a28_ea276df3",
         "filename": "src/ast/ast.cc",
         "patchSetId": 2
@@ -213,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "448ad558_92da662c",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-21T10:51:00Z",
+      "side": 1,
+      "message": "Ahh, gotcha, so, this function is the one enqueuing... enqueueing... compilation tasks, so the check should be here and not in the generic enqueue func.",
+      "parentUuid": "d333d700_971a8d04",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 8
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9c7742f_c989ec79",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 2
@@ -257,6 +305,30 @@
       "revId": "7766ecb79586942484a717c9751a763dd312edd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec08030_d2779e29",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-21T10:51:00Z",
+      "side": 1,
+      "message": "Gotcha2",
+      "parentUuid": "62139643_035d79c3",
+      "range": {
+        "startLine": 601,
+        "startChar": 2,
+        "endLine": 601,
+        "endChar": 4
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -565,6 +637,30 @@
     },
     {
       "key": {
+        "uuid": "18fd83ee_a28ddc97",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2733,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-21T10:51:00Z",
+      "side": 1,
+      "message": "The rationale for aborting is not that. It\u0027s that there\u0027s this one benchmark:\n\nfunction big_lazy() { ... }\nbenchmark:\nstart_timer();\nbig_lazy(); // we\u0027re doomed!\n\nAnd the aborted function is really big and parsing it takes a considerable amount of time.\n\nIf we say this behavior is only meant to trigger in the benchmark, aborting and eager-parsing on the top level is fine. That\u0027ll help us not tank the benchmark.\n\nHowever, if we say the feature is generally useful, I think the right thing to do here is to keep preparsing and spin off a parse task for it.\n\nHowever2, that\u0027s non-trivial to implement so I think it shouldn\u0027t be in this first version CL anyway. (But maybe add a comment.)",
+      "parentUuid": "f60b10d5_a7ed8ac5",
+      "range": {
+        "startLine": 2733,
+        "startChar": 20,
+        "endLine": 2733,
+        "endChar": 39
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18112e2a_11328fa3",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2
@@ -659,6 +755,30 @@
     },
     {
       "key": {
+        "uuid": "b5a5e53d_b93d40a4",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2772,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-21T10:51:00Z",
+      "side": 1,
+      "message": "This branch needs a comment at least!\n\nSo hmm as far as I can tell, what it does is:\n\n// If we failed to add a parse task to parse the function, abort the preparsing and eager-parse the function below.",
+      "parentUuid": "69fca453_b7515f8e",
+      "range": {
+        "startLine": 2772,
+        "startChar": 10,
+        "endLine": 2772,
+        "endChar": 18
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62cc8058_8d8ac1c5",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2
@@ -694,6 +814,30 @@
       "side": 1,
       "message": "yeah, it was really just a (premature) opt.\nIt may be not in the same order if task failed or was aborted..",
       "parentUuid": "62cc8058_8d8ac1c5",
+      "range": {
+        "startLine": 5242,
+        "startChar": 4,
+        "endLine": 5247,
+        "endChar": 5
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c210ffa_4bea4121",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5247,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-21T10:51:00Z",
+      "side": 1,
+      "message": "Pls add a comment about that. The comment below kinda talks about the same thing but isn\u0027t explicitly saying that...\n\nActually, another idea: would it be easier to iterate over child_infos_?\n\nThen the next FunctionLiteral would always either be the next one on the list *or* we\u0027d need to read over a couple of FunctionLiterals, but we\u0027d at least always go forward. (Here it\u0027s non-trivial to see that we indeed always go forward, since there is a find().",
+      "parentUuid": "b2b36728_6426b2bd",
       "range": {
         "startLine": 5242,
         "startChar": 4,
