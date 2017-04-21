@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d73626fd_1f1faa73",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-04-21T11:53:40Z",
+      "side": 1,
+      "message": "This is just an ElementHandlerCompiler::GetKeyedLoadHandler() modulo signature change and s/isolate/isolate()/.",
+      "revId": "8b4879a257a6a6050919be7841cd5435ac19c190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
