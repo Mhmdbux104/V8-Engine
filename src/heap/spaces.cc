@@ -3243,6 +3243,8 @@ void LargeObjectSpace::Verify() {
     CHECK(object->IsAbstractCode() || object->IsSeqString() ||
           object->IsExternalString() || object->IsThinString() ||
           object->IsFixedArray() || object->IsFixedDoubleArray() ||
+          (FLAG_experimental_preparser_scope_analysis &&
+           object->IsFixedUint32Array()) ||
           object->IsByteArray() || object->IsFreeSpace());
 
     // The object itself should look OK.
