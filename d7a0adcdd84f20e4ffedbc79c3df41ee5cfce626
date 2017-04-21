@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fd52427_c2edf470",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12629,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-04-21T09:23:46Z",
+      "side": 1,
+      "message": "If this is only called below you can probably just inline it?",
+      "revId": "d7a0adcdd84f20e4ffedbc79c3df41ee5cfce626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
