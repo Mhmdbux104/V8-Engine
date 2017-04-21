@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e3edae94_0a3930db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-21T13:03:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ccaaf388_d7d42363",
+      "range": {
+        "startLine": 12,
+        "startChar": 31,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83108677_756660e1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -140,6 +164,30 @@
       "revId": "7766ecb79586942484a717c9751a763dd312edd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5880134c_d21ff05c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-21T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7056aa_f62c9f87",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -661,6 +709,30 @@
     },
     {
       "key": {
+        "uuid": "b51d5b15_1509bcc5",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2733,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-21T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18fd83ee_a28ddc97",
+      "range": {
+        "startLine": 2733,
+        "startChar": 20,
+        "endLine": 2733,
+        "endChar": 39
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18112e2a_11328fa3",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2
@@ -779,6 +851,30 @@
     },
     {
       "key": {
+        "uuid": "009528fe_45ec5164",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2772,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-21T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a5e53d_b93d40a4",
+      "range": {
+        "startLine": 2772,
+        "startChar": 10,
+        "endLine": 2772,
+        "endChar": 18
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62cc8058_8d8ac1c5",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2
@@ -838,6 +934,30 @@
       "side": 1,
       "message": "Pls add a comment about that. The comment below kinda talks about the same thing but isn\u0027t explicitly saying that...\n\nActually, another idea: would it be easier to iterate over child_infos_?\n\nThen the next FunctionLiteral would always either be the next one on the list *or* we\u0027d need to read over a couple of FunctionLiterals, but we\u0027d at least always go forward. (Here it\u0027s non-trivial to see that we indeed always go forward, since there is a find().",
       "parentUuid": "b2b36728_6426b2bd",
+      "range": {
+        "startLine": 5242,
+        "startChar": 4,
+        "endLine": 5247,
+        "endChar": 5
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d09f260f_bf2b240e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5247,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-21T13:03:46Z",
+      "side": 1,
+      "message": "Implemented another idea. However, idk if it\u0027s that much clearer and probably harder to adjust if we will want to not retrigger parsing in case of errors.",
+      "parentUuid": "4c210ffa_4bea4121",
       "range": {
         "startLine": 5242,
         "startChar": 4,
@@ -917,6 +1037,30 @@
       "revId": "7766ecb79586942484a717c9751a763dd312edd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8083ce_3f84c3f6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-21T13:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14cf22c9_312d7caf",
+      "range": {
+        "startLine": 5254,
+        "startChar": 33,
+        "endLine": 5254,
+        "endChar": 44
+      },
+      "revId": "7766ecb79586942484a717c9751a763dd312edd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
