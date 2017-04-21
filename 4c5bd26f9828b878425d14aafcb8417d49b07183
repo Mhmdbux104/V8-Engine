@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d32a948_79fbe076",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-21T15:25:38Z",
+      "side": 1,
+      "message": "nit: Just \"PodArray\u003cunit32_t\u003e::cast(heap-\u003eempty_byte_array())\" without going through a handle should do it here.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 40,
+        "endLine": 1131,
+        "endChar": 56
+      },
+      "revId": "4c5bd26f9828b878425d14aafcb8417d49b07183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
