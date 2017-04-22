@@ -64,6 +64,8 @@ class SigUnmaskStack {
 #endif
 }  // namespace
 
+#include <stdio.h>
+
 #if V8_TRAP_HANDLER_SUPPORTED && V8_OS_LINUX
 bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
   // Bail out early in case we got called for the wrong kind of signal.
@@ -97,7 +99,8 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
     sigaddset(&sigs, SIGSEGV);
     SigUnmaskStack unmask(sigs);
 
-    uintptr_t fault_addr = context->uc_mcontext.gregs[REG_RIP];
+    const uintptr_t fault_addr = context->uc_mcontext.gregs[REG_RIP];
+    const uintptr_t data_addr = reinterpret_cast<uintptr_t>(info->si_addr);
 
     // TODO(eholk): broad code range check
 
@@ -116,6 +119,17 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
       }
       const uintptr_t base = reinterpret_cast<uintptr_t>(data->base);
 
+      // Check to make sure the address we tried to read or write is associated
+      // with this code object.
+      const uintptr_t guarded_base =
+          reinterpret_cast<uintptr_t>(data->guarded_base);
+      if (data->guarded_size != 0 &&
+          (data_addr < guarded_base ||
+           data_addr >= guarded_base + data->guarded_size)) {
+        continue;
+      }
+
+      // Check if the faulting instruction is part of this code object.
       if (fault_addr >= base && fault_addr < base + data->size) {
         // Hurray, we found the code object. Check for protected addresses.
         const ptrdiff_t offset = fault_addr - base;
