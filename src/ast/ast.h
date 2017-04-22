@@ -1719,7 +1719,6 @@ class VariableProxy final : public Expression {
   VariableProxy* next_unresolved_;
 };
 
-
 // Left-hand side can only be a property, a global or a (parameter or local)
 // slot.
 enum LhsKind {
