@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bfd40124_7674c1aa",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-24T10:14:48Z",
+      "side": 1,
+      "message": "I\u0027ve been thinking -- since a linked lists of pointers need two pointers per element (one for the value, one for \"next\"), I\u0027m not sure that that\u0027s better than a vector of pointers, since those take up 2*N space assuming that they\u0027re doubling -- plus, they don\u0027t allow us to preallocate based on an expected size. WDYT?",
+      "parentUuid": "f1f57911_63ef79c2",
+      "range": {
+        "startLine": 2218,
+        "startChar": 2,
+        "endLine": 2218,
+        "endChar": 10
+      },
+      "revId": "326e5046fb0dac9b413d2dbc8fc84f7172f2303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "871f38d8_79937d99",
         "filename": "src/full-codegen/arm/full-codegen-arm.cc",
         "patchSetId": 1
