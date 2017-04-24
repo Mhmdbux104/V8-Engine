@@ -1,0 +1,14 @@
+Name: JavaScript parser / mangler / compressor / beautifier toolkit  
+Short Name: UglifyJS2 
+URL: https://github.com/mishoo/UglifyJS2 
+Version: 2.8.22 
+License: BSD 2-clause License
+License File: UglifyJS2/LICENSE
+Security Critical: no
+
+Description:
+We benchmark common tools with Node.js. Uglify.js is such a tool. Uglify is not
+shipped as part of V8. It is only used as a benchmark. 
+
+Local Modifications:
+None
