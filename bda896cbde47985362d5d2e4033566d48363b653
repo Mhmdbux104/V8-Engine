@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c99554a_7d9108b1",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-24T12:39:28Z",
+      "side": 1,
+      "message": "I also don\u0027t find this super clean, but I just saw ParseInfo::is_declaration() which is basically the same. So not insisting on changing this now.",
+      "range": {
+        "startLine": 2748,
+        "startChar": 10,
+        "endLine": 2748,
+        "endChar": 24
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac91a499_32f3eccd",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-24T12:39:28Z",
+      "side": 1,
+      "message": "OK for the first version, but pls add a comment here that we should really enqueue before we\u0027ve preparsed the func.\n\nThen the interaction w/ aborting will also be simple: you\u0027ll just need to tell the preparsing to not abort.",
+      "range": {
+        "startLine": 2750,
+        "startChar": 8,
+        "endLine": 2750,
+        "endChar": 29
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
