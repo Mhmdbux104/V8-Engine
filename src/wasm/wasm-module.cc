@@ -47,6 +47,9 @@ namespace base = v8::base;
     if (FLAG_trace_wasm_compiler) PrintF(__VA_ARGS__); \
   } while (false)
 
+const size_t wasm::kGuardRegionSize =
+    2 * RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize());
+
 namespace {
 
 static const int kInvalidSigIndex = -1;
@@ -63,8 +66,7 @@ static void MemoryFinalizer(const v8::WeakCallbackInfo<void>& data) {
   if (!buffer->was_neutered()) {
     void* memory = buffer->backing_store();
     DCHECK(memory != nullptr);
-    base::OS::Free(memory,
-                   RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize()));
+    base::OS::Free(MemoryToGuardRegionStart(memory), kGuardRegionSize);
 
     data.GetIsolate()->AdjustAmountOfExternalAllocatedMemory(
         -buffer->byte_length()->Number());
@@ -99,15 +101,16 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
 
     // We always allocate the largest possible offset into the heap, so the
     // addressable memory after the guard page can be made inaccessible.
-    const size_t alloc_size =
-        RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize());
+    const size_t alloc_size = kGuardRegionSize;
     DCHECK_EQ(0, size % base::OS::CommitPageSize());
 
     // AllocateGuarded makes the whole region inaccessible by default.
-    void* memory = base::OS::AllocateGuarded(alloc_size);
-    if (memory == nullptr) {
+    void* guard_region = base::OS::AllocateGuarded(alloc_size);
+    if (guard_region == nullptr) {
       return nullptr;
     }
+
+    void* memory = GuardRegionToMemoryStart(guard_region);
 
     // Make the part we care about accessible.
     base::OS::Unprotect(memory, size);
