@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8dbe521_550ef725",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-24T14:38:06Z",
+      "side": 1,
+      "message": "Here we are in code which is called synchronously from JS, because afaik async compilation can only be started from JS. Therefore we are in a ForegroundTask, and the manager cannot be shut down here, because the manager is not shut down as long as there exists at least one ForegroundTask (actually d8 is not shut down as long as there is a background task).",
+      "parentUuid": "f1b9f1cc_56a2b7c0",
+      "range": {
+        "startLine": 2674,
+        "startChar": 11,
+        "endLine": 2674,
+        "endChar": 18
+      },
+      "revId": "78a31ef4b143ff0770bd31298c3145f421fd7f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ff60c33_c411e5e6",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-14T13:39:59Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 2826,
+        "startChar": 6,
+        "endLine": 2826,
+        "endChar": 13
+      },
+      "revId": "78a31ef4b143ff0770bd31298c3145f421fd7f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81dba9ce_7fa14100",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2826,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-24T14:38:06Z",
+      "side": 1,
+      "message": "Also this code is only called on ForegroundTasks, and therefore there should not be a problem.",
+      "parentUuid": "8ff60c33_c411e5e6",
       "range": {
         "startLine": 2826,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f8329f5a_5ad6bfca",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3024,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-24T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5988133b_f72a2a4f",
+      "range": {
+        "startLine": 3024,
+        "startChar": 61,
+        "endLine": 3024,
+        "endChar": 65
+      },
+      "revId": "78a31ef4b143ff0770bd31298c3145f421fd7f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad1c6397_9e5f2c03",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5031bc3f_3eb582ac",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3038,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-24T14:38:06Z",
+      "side": 1,
+      "message": "No, deleting the job is independent of whether it is done on a foreground or background task. A task function should only return false if it is guaranteed that there is no other task in any queue anymore. E.g., failing to decode a module, which is done in the background, can also cause the job to be deleted.",
+      "parentUuid": "ad1c6397_9e5f2c03",
+      "range": {
+        "startLine": 3038,
+        "startChar": 38,
+        "endLine": 3038,
+        "endChar": 44
+      },
+      "revId": "78a31ef4b143ff0770bd31298c3145f421fd7f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b6587a1_c7afc2bb",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -105,6 +201,24 @@
       "writtenOn": "2017-04-14T09:55:22Z",
       "side": 1,
       "message": "Can you please add a comment here to explain why we need this distinction, and that it\u0027s only a quickfix / hack?\nYou should also say that execution of these tasks is not guaranteed.",
+      "revId": "78a31ef4b143ff0770bd31298c3145f421fd7f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c772b8a8_87fee6e0",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3043,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-24T14:38:06Z",
+      "side": 1,
+      "message": "This change is actually a good change which, as a side effect, is also a quickfix of the bug referenced in the description. The issue that tasks may not be executed is a bug, for which I already added a TODO above. I don\u0027t think it needs a second reference here.",
+      "parentUuid": "9b6587a1_c7afc2bb",
       "revId": "78a31ef4b143ff0770bd31298c3145f421fd7f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
