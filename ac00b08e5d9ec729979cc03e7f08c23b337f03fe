@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "544bfa09_cc514ea7",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-24T13:14:25Z",
+      "side": 1,
+      "message": "Note for reviewers: This means that all the adds will have the same feedback slot -- even if they start off as e.g. numbers but continue as e.g. strings, as in\n\n2 + 5 + \"literal\"\n\nNot sure if this is an issue IRL.",
+      "range": {
+        "startLine": 892,
+        "startChar": 2,
+        "endLine": 892,
+        "endChar": 16
+      },
+      "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ecbadd5_13a959cc",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-04-24T13:14:25Z",
+      "side": 1,
+      "message": "Note for reviewers: This means that all the adds will be considered to have the same position. Not sure if this is an issue.",
+      "range": {
+        "startLine": 332,
+        "startChar": 48,
+        "endLine": 332,
+        "endChar": 51
+      },
+      "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
