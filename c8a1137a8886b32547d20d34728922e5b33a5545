@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d48e245_8dc7921a",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-24T14:48:37Z",
+      "side": 1,
+      "message": "Why do we need BackgroundTask to be CancelableTask?",
+      "range": {
+        "startLine": 2995,
+        "startChar": 10,
+        "endLine": 2995,
+        "endChar": 24
+      },
+      "revId": "c8a1137a8886b32547d20d34728922e5b33a5545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

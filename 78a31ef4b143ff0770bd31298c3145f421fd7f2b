@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "406775fc_1f527aba",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3038,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-24T14:48:37Z",
+      "side": 1,
+      "message": "Could we add some safety guards though - it feels like one of those subtle things that requires a full understanding of the system to get right, and therefore a bug farm. \n\nA DCHECK, for example, here and wherever we spawn threads, may help, so that the invariant you mentioned (when a task returns false) is kept.\n\nAlternatively - the job be deleted in precisely 2 cases, the promise is rejected or the promise is resolved? We could delete as part of that event, which I think may make the system states easier to track (for developer reading the code).",
+      "parentUuid": "5031bc3f_3eb582ac",
+      "range": {
+        "startLine": 3038,
+        "startChar": 38,
+        "endLine": 3038,
+        "endChar": 44
+      },
+      "revId": "78a31ef4b143ff0770bd31298c3145f421fd7f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b6587a1_c7afc2bb",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
