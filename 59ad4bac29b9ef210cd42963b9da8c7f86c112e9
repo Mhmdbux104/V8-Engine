@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4a15782_abc9a04b",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-24T13:48:18Z",
+      "side": 1,
+      "message": "I would have liked to see this function in wasm-opcodes.h, but I guess with calls this is not possible.",
+      "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf9b93d_eb24b51f",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-24T13:48:18Z",
+      "side": 1,
+      "message": "Could we put an UNREACHABLE() here?",
+      "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83710a43_c4ab9c92",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-24T13:48:18Z",
+      "side": 1,
+      "message": "What\u0027s the reason why you use a ZoneVector here instead of a normal Vector?",
+      "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17f43e59_30935efc",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-24T13:48:18Z",
+      "side": 1,
+      "message": "I guess since spdiff_t is defined above, we should use it.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
