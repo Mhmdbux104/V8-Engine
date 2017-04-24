@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "90d1455a_e4f5b5a1",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-24T13:45:50Z",
+      "side": 1,
+      "message": "I guess this would mean we would transition to a generic add on all the operations for chains of adds of these forms, rather than having a smi addition first, followed by string add. This could end up producing worse code, but I\u0027m not sure how common it is.\n\nPersonally I think it would be better if we only emitted this node for string literal adds, and then we wouldn\u0027t need a feedback slot for the operation at all. WDYT?",
+      "parentUuid": "544bfa09_cc514ea7",
+      "range": {
+        "startLine": 892,
+        "startChar": 2,
+        "endLine": 892,
+        "endChar": 16
+      },
+      "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ecbadd5_13a959cc",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-24T13:14:25Z",
       "side": 1,
       "message": "Note for reviewers: This means that all the adds will be considered to have the same position. Not sure if this is an issue.",
+      "range": {
+        "startLine": 332,
+        "startChar": 48,
+        "endLine": 332,
+        "endChar": 51
+      },
+      "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cbaa04f_8c20af7c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-24T13:45:50Z",
+      "side": 1,
+      "message": "This would probably be an issue for debugging - e.g., if one of the expressions throws then the debugger would point to the wrong location in the source for the stacktrace. I think we probably want to store a position for each of the add nodes and attache them as expression statements to the ToPrimitive bytecodes so that throws look right.\n\n+ Yang to comment.",
+      "parentUuid": "2ecbadd5_13a959cc",
       "range": {
         "startLine": 332,
         "startChar": 48,
