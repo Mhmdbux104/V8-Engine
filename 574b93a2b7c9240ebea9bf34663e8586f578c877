@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7500887b_51fb4529",
+        "filename": "test/mjsunit/es6/destructuring-assignment.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-24T14:54:45Z",
+      "side": 1,
+      "message": "We discussed this a bit offline, ie why not\n\nassertThrows(\"(function() { [...new.target] \u003d []; })\");\n\nAdam, do you have more context on why the form in the CL would be preferred over that?\n\n(Caitlin says that she got some comments in the past discouraging the form I suggested.)",
+      "range": {
+        "startLine": 483,
+        "startChar": 2,
+        "endLine": 483,
+        "endChar": 14
+      },
+      "revId": "574b93a2b7c9240ebea9bf34663e8586f578c877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
