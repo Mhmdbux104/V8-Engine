@@ -46,6 +46,30 @@
       "revId": "574b93a2b7c9240ebea9bf34663e8586f578c877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29c6e371_376297e9",
+        "filename": "test/mjsunit/es6/destructuring-assignment.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-04-24T18:37:07Z",
+      "side": 1,
+      "message": "No, it goes back much further than that. IIRC it was dslomov that asked me not to, or possibly arv. I don\u0027t care much way it\u0027s written, so happy to change it.",
+      "parentUuid": "f189568a_a4f887b9",
+      "range": {
+        "startLine": 483,
+        "startChar": 2,
+        "endLine": 483,
+        "endChar": 14
+      },
+      "revId": "574b93a2b7c9240ebea9bf34663e8586f578c877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
