@@ -727,6 +727,7 @@ void AstTyper::VisitBinaryOperation(BinaryOperation* expr) {
   }
 }
 
+void AstTyper::VisitNaryAddOperation(NaryAddOperation* expr) { UNREACHABLE(); }
 
 void AstTyper::VisitCompareOperation(CompareOperation* expr) {
   // Collect type feedback.

@@ -443,6 +443,15 @@ void AstNumberingVisitor::VisitBinaryOperation(BinaryOperation* node) {
   ReserveFeedbackSlots(node);
 }
 
+void AstNumberingVisitor::VisitNaryAddOperation(NaryAddOperation* node) {
+  DCHECK(FLAG_turbo);
+  IncrementNodeCount();
+  node->set_base_id(ReserveIdRange(NaryAddOperation::num_ids()));
+  for (Expression* value : *node->values()) {
+    Visit(value);
+  }
+  ReserveFeedbackSlots(node);
+}
 
 void AstNumberingVisitor::VisitCompareOperation(CompareOperation* node) {
   IncrementNodeCount();

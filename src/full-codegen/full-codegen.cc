@@ -743,6 +743,35 @@ void FullCodeGenerator::VisitBinaryOperation(BinaryOperation* expr) {
   }
 }
 
+void FullCodeGenerator::VisitNaryAddOperation(NaryAddOperation* expr) {
+  Comment cmnt(masm_, "[ NaryAddOperation");
+
+  int len = expr->values()->length();
+  VisitForStackValue((*expr->values())[0]);
+
+  for (int i = 1; i < len; ++i) {
+    VisitForAccumulatorValue((*expr->values())[i]);
+    if (i == len - 1) {
+      StackValueContext context(this);
+
+      SetExpressionPosition(expr);
+      if (ShouldInlineSmiCase(Token::ADD)) {
+        EmitInlineSmiBinaryOp(expr->BinaryOperationFeedbackId(), Token::ADD,
+                              nullptr, nullptr);
+      } else {
+        EmitBinaryOp(expr->BinaryOperationFeedbackId(), Token::ADD);
+      }
+    } else {
+      SetExpressionPosition(expr);
+      if (ShouldInlineSmiCase(Token::ADD)) {
+        EmitInlineSmiBinaryOp(expr->BinaryOperationFeedbackId(), Token::ADD,
+                              nullptr, nullptr);
+      } else {
+        EmitBinaryOp(expr->BinaryOperationFeedbackId(), Token::ADD);
+      }
+    }
+  }
+}
 
 void FullCodeGenerator::VisitInDuplicateContext(Expression* expr) {
   if (context()->IsEffect()) {
@@ -846,9 +875,9 @@ void FullCodeGenerator::VisitArithmeticExpression(BinaryOperation* expr) {
 
   SetExpressionPosition(expr);
   if (ShouldInlineSmiCase(op)) {
-    EmitInlineSmiBinaryOp(expr, op, left, right);
+    EmitInlineSmiBinaryOp(expr->BinaryOperationFeedbackId(), op, left, right);
   } else {
-    EmitBinaryOp(expr, op);
+    EmitBinaryOp(expr->BinaryOperationFeedbackId(), op);
   }
 }
 

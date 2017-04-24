@@ -1748,6 +1748,25 @@ class AsmWasmBuilderImpl final : public AstVisitor<AsmWasmBuilderImpl> {
     }
   }
 
+  void VisitNaryAddOperation(NaryAddOperation* expr) {
+    static WasmOpcode opcodes[] = {kExprI32Add, kExprI32Add, kExprF32Add,
+                                   kExprF64Add};
+
+    TypeIndex current_type = kUninitialized;
+    for (Expression* value : *expr->values()) {
+      RECURSE(Visit(value));
+      TypeIndex value_type = TypeIndexOf(value, true);
+
+      if (current_type == kUninitialized) {
+        current_type = value_type;
+        // This is the first value in the add list, so don't emit an add op.
+      } else {
+        current_type = CombineTypeIndex(current_type, value_type, true);
+        current_function_builder_->Emit(opcodes[current_type]);
+      }
+    }
+  }
+
   void VisitCompareOperation(CompareOperation* expr) {
     RECURSE(Visit(expr->left()));
     RECURSE(Visit(expr->right()));
@@ -1772,12 +1791,12 @@ class AsmWasmBuilderImpl final : public AstVisitor<AsmWasmBuilderImpl> {
     kUint32 = 1,
     kFloat32 = 2,
     kFloat64 = 3,
-    kFixnum = 4
+    kFixnum = 4,
+    kUninitialized = -1
   };
 
-  TypeIndex TypeIndexOf(Expression* left, Expression* right, bool ignore_sign) {
-    TypeIndex left_index = TypeIndexOf(left, ignore_sign);
-    TypeIndex right_index = TypeIndexOf(right, ignore_sign);
+  TypeIndex CombineTypeIndex(TypeIndex left_index, TypeIndex right_index,
+                             bool ignore_sign) {
     if (left_index == kFixnum) {
       left_index = right_index;
     }
@@ -1792,6 +1811,12 @@ class AsmWasmBuilderImpl final : public AstVisitor<AsmWasmBuilderImpl> {
       DCHECK(ignore_sign && (left_index <= 1) && (right_index <= 1));
     }
     return left_index;
+  }
+
+  TypeIndex TypeIndexOf(Expression* left, Expression* right, bool ignore_sign) {
+    TypeIndex left_index = TypeIndexOf(left, ignore_sign);
+    TypeIndex right_index = TypeIndexOf(right, ignore_sign);
+    return CombineTypeIndex(left_index, right_index, ignore_sign);
   }
 
   TypeIndex TypeIndexOf(Expression* expr, bool ignore_sign) {

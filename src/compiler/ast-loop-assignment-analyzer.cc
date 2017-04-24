@@ -189,6 +189,11 @@ void ALAA::VisitBinaryOperation(BinaryOperation* e) {
   Visit(e->right());
 }
 
+void ALAA::VisitNaryAddOperation(NaryAddOperation* e) {
+  for (Expression* value : *e->values()) {
+    Visit(value);
+  }
+}
 
 void ALAA::VisitCompareOperation(CompareOperation* e) {
   Visit(e->left());

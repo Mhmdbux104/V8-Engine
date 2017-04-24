@@ -324,6 +324,10 @@ void AstExpressionRewriter::VisitBinaryOperation(BinaryOperation* node) {
   AST_REWRITE_PROPERTY(Expression, node, right);
 }
 
+void AstExpressionRewriter::VisitNaryAddOperation(NaryAddOperation* node) {
+  REWRITE_THIS(node);
+  VisitExpressions(node->values());
+}
 
 void AstExpressionRewriter::VisitCompareOperation(CompareOperation* node) {
   REWRITE_THIS(node);
