@@ -1,0 +1,12 @@
+{
+  "name": "Uglify2",
+  "run_count": 1,
+  "run_count_arm": 1,
+  "run_count_arm64": 1,
+  "timeout": 120000,
+  "units": "score",
+  "total": true,
+  "main": "run.js",
+  "path": [""],
+  "results_regexp": "Score: (.*)"
+}
