@@ -22,6 +22,30 @@
       "revId": "574b93a2b7c9240ebea9bf34663e8586f578c877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f189568a_a4f887b9",
+        "filename": "test/mjsunit/es6/destructuring-assignment.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-24T18:10:51Z",
+      "side": 1,
+      "message": "I don\u0027t care strongly either way, but do find it odd now that Marja has pointed it out.\n\n-------\n\nThe only other case of assertThrow + arrow function + eval I\u0027m seeing is in async-await-basic.js, and the code review that introduced doesn\u0027t have any specific comments on it. I didn\u0027t initially realize that assertThrows has a built-in eval; maybe the original suggester didn\u0027t realize this either?\n\nRef: https://cs.chromium.org/search/?q\u003dfile:src/v8/+assertThrows.*%3D%3E%5C+eval\u0026ssfr\u003d1\u0026type\u003dcs",
+      "parentUuid": "7500887b_51fb4529",
+      "range": {
+        "startLine": 483,
+        "startChar": 2,
+        "endLine": 483,
+        "endChar": 14
+      },
+      "revId": "574b93a2b7c9240ebea9bf34663e8586f578c877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
