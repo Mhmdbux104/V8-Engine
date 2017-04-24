@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1272ddd5_e01075fc",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-24T11:39:31Z",
+      "side": 1,
+      "message": "As discussed offline: this shouldn\u0027t be necessary any more since there\u0027s a check on the creation site -\u003e this should turn into (D)CHECK.",
+      "range": {
+        "startLine": 448,
+        "startChar": 7,
+        "endLine": 448,
+        "endChar": 17
+      },
+      "revId": "8a57d6906d2a2e135041fe3ad0be6501af7f09ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
