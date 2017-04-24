@@ -346,6 +346,19 @@ void CallPrinter::VisitBinaryOperation(BinaryOperation* node) {
   Print(")");
 }
 
+void CallPrinter::VisitNaryAddOperation(NaryAddOperation* node) {
+  Print("(");
+  bool is_first = true;
+  for (Expression* value : *node->values()) {
+    if (is_first) {
+      is_first = false;
+    } else {
+      Print(" + ");
+    }
+    Find(value, true);
+  }
+  Print(")");
+}
 
 void CallPrinter::VisitCompareOperation(CompareOperation* node) {
   Print("(");
@@ -1186,6 +1199,12 @@ void AstPrinter::VisitBinaryOperation(BinaryOperation* node) {
   Visit(node->right());
 }
 
+void AstPrinter::VisitNaryAddOperation(NaryAddOperation* node) {
+  IndentedScope indent(this, "NARY-ADD", node->position());
+  for (Expression* value : *node->values()) {
+    Visit(value);
+  }
+}
 
 void AstPrinter::VisitCompareOperation(CompareOperation* node) {
   IndentedScope indent(this, Token::Name(node->op()), node->position());

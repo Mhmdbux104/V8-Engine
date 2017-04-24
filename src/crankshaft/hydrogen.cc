@@ -10734,6 +10734,9 @@ void HOptimizedGraphBuilder::VisitBinaryOperation(BinaryOperation* expr) {
   }
 }
 
+void HOptimizedGraphBuilder::VisitNaryAddOperation(NaryAddOperation* expr) {
+  UNREACHABLE();
+}
 
 void HOptimizedGraphBuilder::VisitComma(BinaryOperation* expr) {
   CHECK_ALIVE(VisitForEffect(expr->left()));

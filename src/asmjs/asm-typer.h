@@ -318,6 +318,7 @@ class AsmTyper final {
   AsmType* ValidateExpression(Expression* expr);
   AsmType* ValidateCompareOperation(CompareOperation* cmp);
   AsmType* ValidateBinaryOperation(BinaryOperation* binop);
+  AsmType* ValidateNaryAddOperation(NaryAddOperation* expr);
   // 6.8.1 Expression
   AsmType* ValidateCommaExpression(BinaryOperation* comma);
   // 6.8.2 NumericLiteral
@@ -335,7 +336,14 @@ class AsmTyper final {
   // 6.8.8 MultiplicativeExpression
   AsmType* ValidateMultiplicativeExpression(BinaryOperation* binop);
   // 6.8.9 AdditiveExpression
+  AsmType* CombineAdditiveTypes(Expression* expr, Token::Value op,
+                                AsmType* left_type, AsmType* right_type,
+                                uint32_t intish_count);
+  AsmType* ValidateAdditiveSubExpression(Expression* expr,
+                                         uint32_t intish_count);
   AsmType* ValidateAdditiveExpression(BinaryOperation* binop,
+                                      uint32_t intish_count);
+  AsmType* ValidateAdditiveExpression(NaryAddOperation* expr,
                                       uint32_t intish_count);
   // 6.8.10 ShiftExpression
   AsmType* ValidateShiftExpression(BinaryOperation* binop);
@@ -386,8 +394,8 @@ class AsmTyper final {
   ObjectTypeMap stdlib_types_;
   ObjectTypeMap stdlib_math_types_;
 
-  // The ASM module name. This member is used to prevent globals from redefining
-  // the module name.
+  // The ASM module name. This member is used to prevent globals from
+  // redefining the module name.
   VariableInfo* module_info_;
   Handle<String> module_name_;
 

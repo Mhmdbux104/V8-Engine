@@ -429,6 +429,15 @@ void AstTraversalVisitor<Subclass>::VisitBinaryOperation(
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitNaryAddOperation(
+    NaryAddOperation* expr) {
+  PROCESS_EXPRESSION(expr);
+  for (Expression* value : *expr->values()) {
+    RECURSE_EXPRESSION(Visit(value));
+  }
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitCompareOperation(
     CompareOperation* expr) {
   PROCESS_EXPRESSION(expr);

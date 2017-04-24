@@ -3074,6 +3074,21 @@ void BytecodeGenerator::VisitBinaryOperation(BinaryOperation* binop) {
   }
 }
 
+void BytecodeGenerator::VisitNaryAddOperation(NaryAddOperation* expr) {
+  FeedbackSlot slot = expr->BinaryOperationFeedbackSlot();
+  Register lhs;
+  for (Expression* value : *expr->values()) {
+    if (!lhs.is_valid()) {
+      lhs = VisitForRegisterValue(value);
+    } else {
+      VisitForAccumulatorValue(value);
+      builder()->SetExpressionPosition(expr);
+      builder()->BinaryOperation(Token::ADD, lhs, feedback_index(slot));
+      builder()->StoreAccumulatorInRegister(lhs);
+    }
+  }
+}
+
 void BytecodeGenerator::BuildLiteralCompareNil(Token::Value op, NilValue nil) {
   if (execution_result()->IsTest()) {
     TestResultScope* test_result = execution_result()->AsTest();

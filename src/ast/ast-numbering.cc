@@ -443,6 +443,26 @@ void AstNumberingVisitor::VisitBinaryOperation(BinaryOperation* node) {
   ReserveFeedbackSlots(node);
 }
 
+void AstNumberingVisitor::VisitNaryAddOperation(NaryAddOperation* node) {
+  IncrementNodeCount();
+  if (!FLAG_turbo) {
+    // If we're not on the new pipeline, we have to disable FCG+CS for n-ary
+    // add, to avoid it tiering up to Crankshaft (which doesn't support n-ary
+    // adds). We don't do this for --turbo, so that asm.js functions can still
+    // go through FCG.
+    //
+    // Ironically, this means that with --turbo, asm.js functions go through
+    // FCG, while with --no-turbo, they go through I+TF.
+    //
+    // TODO(leszeks): Remove this once Crankshaft is gone.
+    DisableFullCodegenAndCrankshaft(kNaryAdd);
+  }
+  node->set_base_id(ReserveIdRange(NaryAddOperation::num_ids()));
+  for (Expression* value : *node->values()) {
+    Visit(value);
+  }
+  ReserveFeedbackSlots(node);
+}
 
 void AstNumberingVisitor::VisitCompareOperation(CompareOperation* node) {
   IncrementNodeCount();

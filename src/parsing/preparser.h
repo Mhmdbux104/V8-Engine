@@ -1274,6 +1274,11 @@ class PreParser : public ParserBase<PreParser> {
     return false;
   }
 
+  V8_INLINE bool CollapseNaryAddExpression(PreParserExpression* x,
+                                           PreParserExpression y, int pos) {
+    return false;
+  }
+
   V8_INLINE PreParserExpression BuildUnaryExpression(
       PreParserExpression expression, Token::Value op, int pos) {
     return PreParserExpression::Default();
