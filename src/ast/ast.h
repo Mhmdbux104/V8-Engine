@@ -96,6 +96,7 @@ namespace internal {
   V(CallRuntime)                \
   V(UnaryOperation)             \
   V(BinaryOperation)            \
+  V(NaryAddOperation)           \
   V(CompareOperation)           \
   V(Spread)                     \
   V(ThisFunction)               \
@@ -2184,6 +2185,38 @@ class BinaryOperation final : public Expression {
       : public BitField<Token::Value, Expression::kNextBitFieldIndex, 7> {};
 };
 
+class NaryAddOperation final : public Expression {
+ public:
+  ZoneList<Expression*>* values() const { return values_; }
+  void set_values(ZoneList<Expression*>* values) { values_ = values; }
+  void add_value(Expression* value, Zone* zone) { values_->Add(value, zone); }
+
+  static int num_ids() { return parent_num_ids() + 1; }
+
+  // BinaryOperation will have both a slot in the feedback vector and the
+  // TypeFeedbackId to record the type information. TypeFeedbackId is used
+  // by full codegen and the feedback vector slot is used by interpreter.
+  void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
+                           FeedbackSlotCache* cache);
+
+  FeedbackSlot BinaryOperationFeedbackSlot() const { return feedback_slot_; }
+
+  TypeFeedbackId BinaryOperationFeedbackId() const {
+    return TypeFeedbackId(local_id(0));
+  }
+
+ private:
+  friend class AstNodeFactory;
+
+  NaryAddOperation(ZoneList<Expression*>* values, int pos)
+      : Expression(pos, kNaryAddOperation), values_(values) {}
+
+  static int parent_num_ids() { return Expression::num_ids(); }
+  int local_id(int n) const { return base_id() + parent_num_ids() + n; }
+
+  FeedbackSlot feedback_slot_;
+  ZoneList<Expression*>* values_;
+};
 
 class CountOperation final : public Expression {
  public:
@@ -3489,6 +3522,11 @@ class AstNodeFactory final BASE_EMBEDDED {
                                       Expression* right,
                                       int pos) {
     return new (zone_) BinaryOperation(op, left, right, pos);
+  }
+
+  NaryAddOperation* NewNaryAddOperation(ZoneList<Expression*>* values,
+                                        int pos) {
+    return new (zone_) NaryAddOperation(values, pos);
   }
 
   CountOperation* NewCountOperation(Token::Value op,

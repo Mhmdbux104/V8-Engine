@@ -1456,12 +1456,11 @@ void FullCodeGenerator::VisitAssignment(Assignment* expr) {
 
     AccumulatorValueContext context(this);
     if (ShouldInlineSmiCase(op)) {
-      EmitInlineSmiBinaryOp(expr->binary_operation(),
-                            op,
-                            expr->target(),
-                            expr->value());
+      EmitInlineSmiBinaryOp(
+          expr->binary_operation()->BinaryOperationFeedbackId(), op,
+          expr->target(), expr->value());
     } else {
-      EmitBinaryOp(expr->binary_operation(), op);
+      EmitBinaryOp(expr->binary_operation()->BinaryOperationFeedbackId(), op);
     }
 
     // Deoptimization point in case the binary operation may have side effects.
@@ -1495,8 +1494,7 @@ void FullCodeGenerator::VisitAssignment(Assignment* expr) {
   }
 }
 
-
-void FullCodeGenerator::EmitInlineSmiBinaryOp(BinaryOperation* expr,
+void FullCodeGenerator::EmitInlineSmiBinaryOp(TypeFeedbackId type_feedback_id,
                                               Token::Value op,
                                               Expression* left_expr,
                                               Expression* right_expr) {
@@ -1518,7 +1516,7 @@ void FullCodeGenerator::EmitInlineSmiBinaryOp(BinaryOperation* expr,
   Handle<Code> code = CodeFactory::BinaryOpIC(isolate(), op).code();
   {
     Assembler::BlockPoolsScope scope(masm_);
-    CallIC(code, expr->BinaryOperationFeedbackId());
+    CallIC(code, type_feedback_id);
     patch_site.EmitPatchInfo();
   }
   __ B(&done);
@@ -1594,14 +1592,14 @@ void FullCodeGenerator::EmitInlineSmiBinaryOp(BinaryOperation* expr,
   context()->Plug(x0);
 }
 
-
-void FullCodeGenerator::EmitBinaryOp(BinaryOperation* expr, Token::Value op) {
+void FullCodeGenerator::EmitBinaryOp(TypeFeedbackId type_feedback_id,
+                                     Token::Value op) {
   PopOperand(x1);
   Handle<Code> code = CodeFactory::BinaryOpIC(isolate(), op).code();
   JumpPatchSite patch_site(masm_);    // Unbound, signals no inlined smi code.
   {
     Assembler::BlockPoolsScope scope(masm_);
-    CallIC(code, expr->BinaryOperationFeedbackId());
+    CallIC(code, type_feedback_id);
     patch_site.EmitPatchInfo();
   }
   context()->Plug(x0);

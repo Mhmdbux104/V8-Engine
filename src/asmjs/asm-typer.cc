@@ -1587,6 +1587,9 @@ AsmType* AsmTyper::ValidateExpression(Expression* expr) {
     case AstNode::kBinaryOperation:
       RECURSE(expr_ty = ValidateBinaryOperation(expr->AsBinaryOperation()));
       break;
+    case AstNode::kNaryAddOperation:
+      RECURSE(expr_ty = ValidateNaryAddOperation(expr->AsNaryAddOperation()));
+      break;
   }
 
   SetTypeOf(expr, expr_ty);
@@ -1723,6 +1726,11 @@ AsmType* AsmTyper::ValidateBinaryOperation(BinaryOperation* expr) {
   }
 #undef UNOP_OVERLOAD
   UNREACHABLE();
+}
+
+AsmType* AsmTyper::ValidateNaryAddOperation(NaryAddOperation* expr) {
+  static const uint32_t kInitialIntishCount = 0;
+  return ValidateAdditiveExpression(expr, kInitialIntishCount);
 }
 
 // 6.8.1 Expression
@@ -2041,37 +2049,10 @@ AsmType* AsmTyper::ValidateMultiplicativeExpression(BinaryOperation* binop) {
 }
 
 // 6.8.9 AdditiveExpression
-AsmType* AsmTyper::ValidateAdditiveExpression(BinaryOperation* binop,
-                                              uint32_t intish_count) {
+AsmType* AsmTyper::CombineAdditiveTypes(Expression* expr, Token::Value op,
+                                        AsmType* left_type, AsmType* right_type,
+                                        uint32_t intish_count) {
   static const uint32_t kMaxIntish = 1 << 20;
-
-  auto* left = binop->left();
-  auto* left_as_binop = left->AsBinaryOperation();
-  AsmType* left_type;
-
-  // TODO(jpp): maybe use an iterative approach instead of the recursion to
-  // ValidateAdditiveExpression.
-  if (left_as_binop != nullptr && (left_as_binop->op() == Token::ADD ||
-                                   left_as_binop->op() == Token::SUB)) {
-    RECURSE(left_type =
-                ValidateAdditiveExpression(left_as_binop, intish_count + 1));
-    SetTypeOf(left_as_binop, left_type);
-  } else {
-    RECURSE(left_type = ValidateExpression(left));
-  }
-
-  auto* right = binop->right();
-  auto* right_as_binop = right->AsBinaryOperation();
-  AsmType* right_type;
-
-  if (right_as_binop != nullptr && (right_as_binop->op() == Token::ADD ||
-                                    right_as_binop->op() == Token::SUB)) {
-    RECURSE(right_type =
-                ValidateAdditiveExpression(right_as_binop, intish_count + 1));
-    SetTypeOf(right_as_binop, right_type);
-  } else {
-    RECURSE(right_type = ValidateExpression(right));
-  }
 
   if (left_type->IsA(AsmType::FloatQ()) && right_type->IsA(AsmType::FloatQ())) {
     return AsmType::Floatish();
@@ -2084,21 +2065,77 @@ AsmType* AsmTyper::ValidateAdditiveExpression(BinaryOperation* binop,
     if (intish_count < kMaxIntish) {
       return AsmType::Int();
     }
-    FAIL(binop, "Too many uncoerced integer additive expressions.");
+    FAIL(expr, "Too many uncoerced integer additive expressions.");
   }
 
   if (left_type->IsA(AsmType::Double()) && right_type->IsA(AsmType::Double())) {
     return AsmType::Double();
   }
 
-  if (binop->op() == Token::SUB) {
+  if (op == Token::SUB) {
     if (left_type->IsA(AsmType::DoubleQ()) &&
         right_type->IsA(AsmType::DoubleQ())) {
       return AsmType::Double();
     }
   }
 
-  FAIL(binop, "Invalid operands for additive expression.");
+  FAIL(expr, "Invalid operands for additive expression.");
+}
+
+AsmType* AsmTyper::ValidateAdditiveSubExpression(Expression* expr,
+                                                 uint32_t intish_count) {
+  AsmType* type;
+  auto* as_binop = expr->AsBinaryOperation();
+
+  if (as_binop != nullptr &&
+      (as_binop->op() == Token::ADD || as_binop->op() == Token::SUB)) {
+    RECURSE(type = ValidateAdditiveExpression(as_binop, intish_count + 1));
+    SetTypeOf(as_binop, type);
+    return type;
+  }
+
+  auto* as_nary_add = expr->AsNaryAddOperation();
+  if (as_nary_add != nullptr) {
+    RECURSE(type = ValidateAdditiveExpression(as_nary_add, intish_count + 1));
+    SetTypeOf(as_nary_add, type);
+    return type;
+  }
+
+  RECURSE(type = ValidateExpression(expr));
+  return type;
+}
+
+AsmType* AsmTyper::ValidateAdditiveExpression(BinaryOperation* binop,
+                                              uint32_t intish_count) {
+  AsmType* left_type =
+      ValidateAdditiveSubExpression(binop->left(), intish_count);
+  AsmType* right_type =
+      ValidateAdditiveSubExpression(binop->right(), intish_count);
+
+  return CombineAdditiveTypes(binop, binop->op(), left_type, right_type,
+                              intish_count);
+}
+
+AsmType* AsmTyper::ValidateAdditiveExpression(NaryAddOperation* expr,
+                                              uint32_t intish_count) {
+  // Adds are logically nested on the left, so we need to compensate for this
+  // nesting by incrementing the intish_count here and decrementing it as we go
+  // along the values.
+  intish_count += expr->values()->length() - 1;
+
+  AsmType* acc_type = nullptr;
+  for (Expression* value : *expr->values()) {
+    AsmType* value_type = ValidateAdditiveSubExpression(value, intish_count);
+    if (acc_type == nullptr) {
+      acc_type = value_type;
+    } else {
+      intish_count--;
+      acc_type = CombineAdditiveTypes(expr, Token::ADD, acc_type, value_type,
+                                      intish_count);
+    }
+    if (acc_type == AsmType::None()) break;
+  }
+  return acc_type;
 }
 
 // 6.8.10 ShiftExpression
