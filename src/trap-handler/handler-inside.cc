@@ -97,7 +97,8 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
     sigaddset(&sigs, SIGSEGV);
     SigUnmaskStack unmask(sigs);
 
-    uintptr_t fault_addr = context->uc_mcontext.gregs[REG_RIP];
+    const uintptr_t fault_addr = context->uc_mcontext.gregs[REG_RIP];
+    const uintptr_t data_addr = reinterpret_cast<uintptr_t>(info->si_addr);
 
     // TODO(eholk): broad code range check
 
@@ -114,18 +115,29 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
       if (data == nullptr) {
         continue;
       }
-      const uintptr_t base = reinterpret_cast<uintptr_t>(data->base);
+      const uintptr_t code_base = reinterpret_cast<uintptr_t>(data->code_base);
 
-      if (fault_addr >= base && fault_addr < base + data->size) {
+      // Check to make sure the address we tried to read or write is associated
+      // with this code object.
+      const uintptr_t guarded_base =
+          reinterpret_cast<uintptr_t>(data->guarded_base);
+      if (data->guarded_size != 0 &&
+          (data_addr < guarded_base ||
+           data_addr >= guarded_base + data->guarded_size)) {
+        continue;
+      }
+
+      // Check if the faulting instruction is part of this code object.
+      if (fault_addr >= code_base && fault_addr < code_base + data->code_size) {
         // Hurray, we found the code object. Check for protected addresses.
-        const ptrdiff_t offset = fault_addr - base;
+        const ptrdiff_t offset = fault_addr - code_base;
 
         for (unsigned i = 0; i < data->num_protected_instructions; ++i) {
           if (data->instructions[i].instr_offset == offset) {
             // Hurray again, we found the actual instruction. Tell the caller to
             // return to the landing pad.
             context->uc_mcontext.gregs[REG_RIP] =
-                data->instructions[i].landing_offset + base;
+                data->instructions[i].landing_offset + code_base;
             return true;
           }
         }
