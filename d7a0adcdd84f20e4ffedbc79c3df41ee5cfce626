@@ -16,6 +16,24 @@
       "revId": "d7a0adcdd84f20e4ffedbc79c3df41ee5cfce626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "234b0d18_0df1d5c1",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12629,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-04-24T18:44:19Z",
+      "side": 1,
+      "message": "I kept it out of line just for function length reasons, and to keep the logic in here from accidentally reading the original \"value\" arg. I\u0027ve left it as-is for this commit.",
+      "parentUuid": "1fd52427_c2edf470",
+      "revId": "d7a0adcdd84f20e4ffedbc79c3df41ee5cfce626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
