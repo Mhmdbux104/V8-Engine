@@ -492,7 +492,9 @@ inline void* MemoryToGuardRegionStart(void* mem_start) {
 }
 
 void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
-                                            Handle<FixedArray> code_table);
+                                            Handle<FixedArray> code_table,
+                                            const void* guarded_base,
+                                            size_t guarded_size);
 
 // Triggered by the WasmCompileLazy builtin.
 // Walks the stack (top three frames) to determine the wasm instance involved

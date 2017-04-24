@@ -22,8 +22,18 @@ namespace trap_handler {
 // protected memory access instructions and an offset to a landing pad to handle
 // faults on that instruction.
 struct CodeProtectionInfo {
-  void* base;
-  size_t size;
+  const void* code_base;
+  size_t code_size;
+
+  // Describes the start and extent of the guarded region of memory that this
+  // code object can access. This includes both the Wasm memory and any
+  // associated guard regions.
+  //
+  // Accesses by this code object outside of this region will be reported as a
+  // regular segfault.
+  const void* guarded_base;
+  size_t guarded_size;
+
   size_t num_protected_instructions;
   ProtectedInstructionData instructions[1];
 };

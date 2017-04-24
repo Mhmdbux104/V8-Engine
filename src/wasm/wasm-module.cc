@@ -863,8 +863,10 @@ Handle<JSArrayBuffer> wasm::NewArrayBuffer(Isolate* isolate, size_t size,
                           enable_guard_regions);
 }
 
-void wasm::UnpackAndRegisterProtectedInstructions(
-    Isolate* isolate, Handle<FixedArray> code_table) {
+void wasm::UnpackAndRegisterProtectedInstructions(Isolate* isolate,
+                                                  Handle<FixedArray> code_table,
+                                                  const void* guarded_base,
+                                                  size_t guarded_size) {
   for (int i = 0; i < code_table->length(); ++i) {
     Handle<Code> code;
     // This is sometimes undefined when we're called from cctests.
@@ -890,8 +892,9 @@ void wasm::UnpackAndRegisterProtectedInstructions(
     }
     if (unpacked.size() > 0) {
       int size = code->CodeSize();
-      const int index = RegisterHandlerData(reinterpret_cast<void*>(base), size,
-                                            unpacked.size(), &unpacked[0]);
+      const int index =
+          RegisterHandlerData(reinterpret_cast<void*>(base), size, guarded_base,
+                              guarded_size, unpacked.size(), &unpacked[0]);
       // TODO(eholk): if index is negative, fail.
       DCHECK(index >= 0);
       code->set_trap_handler_index(Smi::FromInt(index));
@@ -1329,16 +1332,23 @@ class InstantiationHelper {
 
     // Patch all code with the relocations registered in code_specialization.
     code_specialization.RelocateDirectCalls(instance);
-    code_specialization.ApplyToWholeInstance(*instance, SKIP_ICACHE_FLUSH);
-
-    FlushICache(isolate_, code_table);
 
     //--------------------------------------------------------------------------
     // Unpack and notify signal handler of protected instructions.
     //--------------------------------------------------------------------------
     if (trap_handler::UseTrapHandler()) {
-      UnpackAndRegisterProtectedInstructions(isolate_, code_table);
+      const void* guarded_base =
+          memory_.is_null()
+              ? nullptr
+              : MemoryToGuardRegionStart(memory_->backing_store());
+      size_t guarded_size = guarded_base == nullptr ? 0 : kGuardRegionSize;
+
+      UnpackAndRegisterProtectedInstructions(isolate_, code_table, guarded_base,
+                                             guarded_size);
     }
+
+    code_specialization.ApplyToWholeInstance(*instance, SKIP_ICACHE_FLUSH);
+    FlushICache(isolate_, code_table);
 
     //--------------------------------------------------------------------------
     // Set up and link the new instance.
