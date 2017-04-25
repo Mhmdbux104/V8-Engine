@@ -22,6 +22,30 @@
       "revId": "ec0e050d3c35d0350f0019a43aa8357b0a8d8fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b8dbe5_560d7478",
+        "filename": "src/asmjs/asm-scanner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-25T15:05:39Z",
+      "side": 1,
+      "message": "Done. As discussed offline: I narrowed the accepted range down to the [0 .. 2^32) range, and now also changed the type of {AsUnsigned} to be {uint32_t} instead. This statically reflects the stronger bound. Please note that the asm.js grammar might impose even stricter bounds on numeric literals in certain contexts, which is already done by the parser.",
+      "parentUuid": "f2f3a330_3f4b5e57",
+      "range": {
+        "startLine": 94,
+        "startChar": 32,
+        "endLine": 94,
+        "endChar": 72
+      },
+      "revId": "ec0e050d3c35d0350f0019a43aa8357b0a8d8fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
