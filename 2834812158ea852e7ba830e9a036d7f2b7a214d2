@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c52070bc_20535ed8",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-04-25T11:26:28Z",
+      "side": 1,
+      "message": "Please add some brief explanation and perhaps some TODO here.\n\n(You might also want to create a tracking issue for this.)",
+      "range": {
+        "startLine": 638,
+        "startChar": 30,
+        "endLine": 638,
+        "endChar": 46
+      },
+      "revId": "2834812158ea852e7ba830e9a036d7f2b7a214d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07da51c3_1e1e4a97",
+        "filename": "test/mjsunit/compiler/regress-713367.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-04-25T11:26:28Z",
+      "side": 1,
+      "message": "FIx formatting.",
+      "range": {
+        "startLine": 9,
+        "startChar": 251,
+        "endLine": 9,
+        "endChar": 252
+      },
+      "revId": "2834812158ea852e7ba830e9a036d7f2b7a214d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
