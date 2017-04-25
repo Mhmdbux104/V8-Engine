@@ -61,13 +61,19 @@ static void MemoryFinalizer(const v8::WeakCallbackInfo<void>& data) {
   JSArrayBuffer* buffer = *p;
 
   if (!buffer->was_neutered()) {
+#if V8_TRAP_HANDLER_SUPPORTED
     void* memory = buffer->backing_store();
     DCHECK(memory != nullptr);
-    base::OS::Free(memory,
-                   RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize()));
+    base::OS::Free(GetGuardRegionStartFromMemoryStart(memory),
+                   kTotalGuardRegionSize);
 
     data.GetIsolate()->AdjustAmountOfExternalAllocatedMemory(
         -buffer->byte_length()->Number());
+#else
+    DCHECK(false &&
+           "Attempting to free guarded memory when trap handlers are not "
+           "supported");
+#endif
   }
 
   GlobalHandles::Destroy(reinterpret_cast<Object**>(p));
@@ -99,15 +105,16 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
 
     // We always allocate the largest possible offset into the heap, so the
     // addressable memory after the guard page can be made inaccessible.
-    const size_t alloc_size =
-        RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize());
+    const size_t alloc_size = kTotalGuardRegionSize;
     DCHECK_EQ(0, size % base::OS::CommitPageSize());
 
     // AllocateGuarded makes the whole region inaccessible by default.
-    void* memory = base::OS::AllocateGuarded(alloc_size);
-    if (memory == nullptr) {
+    void* guard_region = base::OS::AllocateGuarded(alloc_size);
+    if (guard_region == nullptr) {
       return nullptr;
     }
+
+    void* memory = GetMemoryStartFromGuardRegionStart(guard_region);
 
     // Make the part we care about accessible.
     base::OS::Unprotect(memory, size);
