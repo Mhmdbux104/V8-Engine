@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3f85a49_c2e9e25a",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T18:28:00Z",
+      "side": 1,
+      "message": "How about rewording a little:\n\n\"The total size of the memory region to allocate when using trap handlers.  The Wasm heap will be placed within this region, at offset kLowerGuardRegionSize.\"\n\nThen define:\n\n constexpr size_t kLowerGuardRegionSize \u003d kTotalGuardRegionSize / 2;\n\n(So maybe rename this to \"kTotalGuardRegionSize\", adding \"Total\".)",
+      "revId": "00869c07a6246458ed0965e96c9427f74b5a9676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdcecfb4_1b6535b0",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T18:28:00Z",
+      "side": 1,
+      "message": "With my other suggestion, this could use kLowerGuardRegionSize rather than kGuardRegionSize / 2.\n\nCan you add a DASSERT(guard_region_start), please?  Maybe that should be stronger than a DASSERT.",
+      "range": {
+        "startLine": 487,
+        "startChar": 51,
+        "endLine": 487,
+        "endChar": 71
+      },
+      "revId": "00869c07a6246458ed0965e96c9427f74b5a9676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8acbab4_ea4cf783",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T18:28:00Z",
+      "side": 1,
+      "message": "Similarly, how about a DASSERT(mem_start)?",
+      "revId": "00869c07a6246458ed0965e96c9427f74b5a9676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
