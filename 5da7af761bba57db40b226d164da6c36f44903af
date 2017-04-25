@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fb5b4aa_1bc846f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T08:46:16Z",
+      "side": 1,
+      "message": "insert: \"is\"",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 14,
+        "endChar": 68
+      },
+      "revId": "5da7af761bba57db40b226d164da6c36f44903af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ae73f6_04207329",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T08:46:16Z",
+      "side": 1,
+      "message": "Nit: you could also use string::copy here:\nstr.copy(buffer, str.size());",
+      "revId": "5da7af761bba57db40b226d164da6c36f44903af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca611fc7_2e0d4749",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T08:46:16Z",
+      "side": 1,
+      "message": "Can you place a TODO on the WasmModuleBuilder to refactor all methods that receive a const char* and int to use Vector\u003cconst char\u003e instead?",
+      "revId": "5da7af761bba57db40b226d164da6c36f44903af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
