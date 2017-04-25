@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "a9d6c22a_95b15e5d",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T11:48:35Z",
+      "side": 1,
+      "message": "Ignition does not matter for parsing CanEnqueue() is used when enqueuing parse task.\nCanEnqueue(SFI) is used for compile tasks.\nI want all tests to pass with my feature on, that\u0027s why it\u0027s moved.",
+      "parentUuid": "c694c0c2_ff9fbae4",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 264,
+        "endChar": 24
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc708c30_5a1dfe51",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 12
@@ -59,6 +83,30 @@
       "writtenOn": "2017-04-25T09:47:59Z",
       "side": 1,
       "message": "Why?\n\n(If idle tasks aren\u0027t enabled, why would we even try to schedule them?)",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 55
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfdf57a5_0731c13d",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T11:48:35Z",
+      "side": 1,
+      "message": "Same as above.\nI want all tests to pass. Some don\u0027t have support for idle tasks, but it doesn\u0027t matter for my feature as I will always FinishAllNow().",
+      "parentUuid": "fc708c30_5a1dfe51",
       "range": {
         "startLine": 601,
         "startChar": 0,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "5b2669a7_acb65c59",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T11:48:35Z",
+      "side": 1,
+      "message": "It should be created only when the flag is on.\nParseFinished is called once for each parse task, so in general it may be called multiple times.\nMoved child_infos_ initialization to ctor, so that it is clearer.",
+      "parentUuid": "6efa6922_e6e61a6c",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 72
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5a57efb_c0e9565b",
         "filename": "src/parsing/parse-info.h",
         "patchSetId": 12
@@ -114,6 +186,30 @@
       "revId": "bda896cbde47985362d5d2e4033566d48363b653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a7205b_59a77fc0",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T11:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a57efb_c0e9565b",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 43
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "41532a70_3d50c55a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T11:48:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9c99554a_7d9108b1",
+      "range": {
+        "startLine": 2748,
+        "startChar": 10,
+        "endLine": 2748,
+        "endChar": 24
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac91a499_32f3eccd",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 12
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "dea2dfbf_14d9ad93",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T11:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac91a499_32f3eccd",
+      "range": {
+        "startLine": 2750,
+        "startChar": 8,
+        "endLine": 2750,
+        "endChar": 29
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b6806d6_7d465f0a",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 12
@@ -174,6 +318,30 @@
       "writtenOn": "2017-04-25T09:47:59Z",
       "side": 1,
       "message": "Is this supposed to happen?\n\nI take it that we largely expect a 1:1 correspondence between literals_to_stitch and child_infos. The comment above suggests one exception, a parse task failure, where we\u0027d have a child_info without a literal. But to get here, we\u0027d need to have a child_info w/ literal, but no corresponding literal_to_stitch. When would that happen?",
+      "range": {
+        "startLine": 5241,
+        "startChar": 8,
+        "endLine": 5241,
+        "endChar": 14
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c67f29_45ef8b31",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T11:48:35Z",
+      "side": 1,
+      "message": "It probably shouldn\u0027t.\nBut I like to have bounds checks.",
+      "parentUuid": "0b6806d6_7d465f0a",
       "range": {
         "startLine": 5241,
         "startChar": 8,
