@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "32910ead_7029200c",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T15:32:14Z",
+      "side": 1,
+      "message": "Yes, it does.\nIt should be called only after all parse tasks finished.",
+      "parentUuid": "09e4a841_a268395f",
+      "range": {
+        "startLine": 248,
+        "startChar": 51,
+        "endLine": 248,
+        "endChar": 62
+      },
+      "revId": "ff0b489ca78fcdb1885ef9d7375b8b45f26a1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ca679e6_4b7520e5",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-25T14:48:02Z",
       "side": 1,
       "message": "Doesn\u0027t this now need to lock the mutex? Or is this called only when we\u0027re sure the threads who\u0027d potentially modify it are finished?\n\nIn the latter case, a comment would be good.",
+      "range": {
+        "startLine": 5224,
+        "startChar": 44,
+        "endLine": 5224,
+        "endChar": 55
+      },
+      "revId": "ff0b489ca78fcdb1885ef9d7375b8b45f26a1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f44c860_8baac1e2",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5224,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T15:32:14Z",
+      "side": 1,
+      "message": "It should be called only after all parse tasks finish, so should be safe.\nAdded locking to be on the safe side and make it clearer.",
+      "parentUuid": "8ca679e6_4b7520e5",
       "range": {
         "startLine": 5224,
         "startChar": 44,
