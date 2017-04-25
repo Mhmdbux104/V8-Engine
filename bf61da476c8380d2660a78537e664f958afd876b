@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efe168f4_6980e37e",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T16:07:19Z",
+      "side": 1,
+      "message": "Which part of the spec does this check belong to?",
+      "range": {
+        "startLine": 2043,
+        "startChar": 0,
+        "endLine": 2043,
+        "endChar": 28
+      },
+      "revId": "bf61da476c8380d2660a78537e664f958afd876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "989b02b7_27074195",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T16:07:19Z",
+      "side": 1,
+      "message": "Same here. In the spec, I only find that \"0 \u003c\u003d n \u003c 2^32\" for heap accesses. Where does the bound of 2^31 come from?",
+      "range": {
+        "startLine": 2357,
+        "startChar": 8,
+        "endLine": 2357,
+        "endChar": 27
+      },
+      "revId": "bf61da476c8380d2660a78537e664f958afd876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9284f360_a97f9fc6",
+        "filename": "test/unittests/asmjs/asm-scanner-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T16:07:19Z",
+      "side": 1,
+      "message": "typo: rejected",
+      "range": {
+        "startLine": 227,
+        "startChar": 72,
+        "endLine": 227,
+        "endChar": 78
+      },
+      "revId": "bf61da476c8380d2660a78537e664f958afd876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
