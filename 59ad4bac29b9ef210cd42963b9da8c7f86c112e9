@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ea98a5a8_e4d5014b",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T09:44:22Z",
+      "side": 1,
+      "message": "I think precisely because of this decoding logic, it makes sense to have it in the function-body-decoder. This is quite similar to the OpcodeLength, which also needs to decode certain things.",
+      "parentUuid": "d4a15782_abc9a04b",
+      "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acf9b93d_eb24b51f",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b029a6a7_c47557d3",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T09:44:22Z",
+      "side": 1,
+      "message": "Done (after adding eight more cases which were handled by this \"default\" before).",
+      "parentUuid": "acf9b93d_eb24b51f",
+      "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83710a43_c4ab9c92",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257c1d06_02eafb6f",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T09:44:22Z",
+      "side": 1,
+      "message": "We need one such vector per label, and zone-allocating them makes this more efficient. Note that all those vectors are allocated in the temporary {control_transfer_zone}, i.e. their memory is freed when this function is left.",
+      "parentUuid": "83710a43_c4ab9c92",
+      "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -73,6 +127,30 @@
       "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27c82cd_f768ab04",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T09:44:22Z",
+      "side": 1,
+      "message": "Yep, makes sense. Done.",
+      "parentUuid": "17f43e59_30935efc",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "59ad4bac29b9ef210cd42963b9da8c7f86c112e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
