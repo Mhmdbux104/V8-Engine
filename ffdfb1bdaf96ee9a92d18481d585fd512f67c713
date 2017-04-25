@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "805e8275_51835ade",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2640,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T08:42:04Z",
+      "side": 1,
+      "message": "There\u0027s now several lazy-inner-function related flags, right?",
+      "range": {
+        "startLine": 2640,
+        "startChar": 7,
+        "endLine": 2640,
+        "endChar": 42
+      },
+      "revId": "ffdfb1bdaf96ee9a92d18481d585fd512f67c713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f12c60db_2b4f1dd2",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2649,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T08:42:04Z",
+      "side": 1,
+      "message": "I wonder if this comment block is still accurate. I don\u0027t see the 3rd + 4th point reflected in out parse decisions below. Am I overlooking something?",
+      "range": {
+        "startLine": 2644,
+        "startChar": 1,
+        "endLine": 2649,
+        "endChar": 27
+      },
+      "revId": "ffdfb1bdaf96ee9a92d18481d585fd512f67c713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17784935_bf2eba56",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T08:42:04Z",
+      "side": 1,
+      "message": "I love the block of \u0027const bool\u0027 declarations above this, because I find the combination of long function bodies with a large number of \u0027control variables\u0027 that get changed all over the place terrible. Thanks for fixing that!\n\nI wonder if we can do the same here. As I read it, should_preparse is the only variable we truly want to change. Maybe:\n\n\nconst bool should_preparse_inner \u003d ... \u0026\u0026 (FLAG_aggressive_lazy_inner_functions || is_declaration);\n\n// should_preparse might be modified later in this function.\nbool should_preparse \u003d ...\n\n\nThat said... those super-long boolean expression aren\u0027t pretty to read, either, so maybe this isn\u0027t an improvement after all.\n\nWell, except the comment that warns should_preparse will be modified, I\u0027m sure that helps.",
+      "range": {
+        "startLine": 2655,
+        "startChar": 2,
+        "endLine": 2655,
+        "endChar": 28
+      },
+      "revId": "ffdfb1bdaf96ee9a92d18481d585fd512f67c713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd9a4c6_40f8d52c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T08:42:04Z",
+      "side": 1,
+      "message": "maybe: This block might become a bit more readable if you declare a RuntimeCallStats::CounterId variable; assign to it with the if-plus-ternary-thing, and then call RuntimeCallState::CorrectCurrentCounterIf(runtime_call-stats_, ...) once.",
+      "range": {
+        "startLine": 2751,
+        "startChar": 6,
+        "endLine": 2764,
+        "endChar": 9
+      },
+      "revId": "ffdfb1bdaf96ee9a92d18481d585fd512f67c713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
