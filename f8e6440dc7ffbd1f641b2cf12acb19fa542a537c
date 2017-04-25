@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e187132_5de9b7d6",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T00:57:29Z",
+      "side": 1,
+      "message": "Two \u0027of\u0027s.",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80026988_f8bf986a",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T00:57:29Z",
+      "side": 1,
+      "message": "The terminology here is somewhat confusing.  It\u0027s confusing to refer to a single guard region that goes both before and after the heap.  How can a single region be in two places?\n\nThere are multiple address ranges we want to refer to:\n\n* the two \"guard ranges\" mapped PROT_NONE\n* the heap range that\u0027s mapped PROT_READ|PROT_WRITE\n* the union of the above ranges (you\u0027re using the term \"guard region\" for this)\n\nCan you clarify what terms you want to use for each of these?",
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42823acb_c4f8ebf3",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T00:57:29Z",
+      "side": 1,
+      "message": "Doesn\u0027t this require load-time initialisation, which Chromium avoids?  Chromium has perf expectation checks that will cause changes to get reverted if they add load-time initialisers.",
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aa4487e_5570a72f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T00:57:29Z",
+      "side": 1,
+      "message": "This seems rather complicated.  Is this ever going to be anything other than 2 * (1 \u003c\u003c 32)?\n\nYou could have a test that check that kGuardRegionSize \u003d\u003d 2 * (1 \u003c\u003c 32), or you could put that value here and have the test check that kGuardRegionSize \u003d\u003d 2 * RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize()).",
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
