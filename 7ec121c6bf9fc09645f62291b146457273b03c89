@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d1ccb73_d248d8aa",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T15:59:20Z",
+      "side": 1,
+      "message": "This should work, but in terms of its API I find that rather ugly. We\u0027re giving thread-unsafe-access to a data structure, and then hope the client will also get the mutex and will acquire it properly... :-(\n\n\nAn alternative might be:\n- add a vector\u003cstd::unique_ptr\u003cParseInfo\u003e\u003e to the class.\n- The vector is mutex-protected. ParseFinish would acquire the mutex and stuff ParseInfos there.\n- child_infos acquires the mutex, and moved any ParseInfos from the vector into the map, whenever its called.\n\nThat way, the multi-thread-accessed data structure + its mutex would be the vector, and would be purely internal to ParseInfo. The client of ParseInfo wouldn\u0027t have to know or case.\n\nI wonder if Marja has a better idea? (or maybe likes the current solution better?)",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "7ec121c6bf9fc09645f62291b146457273b03c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
