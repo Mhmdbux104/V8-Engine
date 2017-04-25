@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72e50b5d_e6e3fedb",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T01:08:06Z",
+      "side": 1,
+      "message": "\"break\" would be stricter.  If the data address doesn\u0027t match, we shouldn\u0027t try more code objects.",
+      "revId": "93e80e2dd545ca55326eb484b934eefec941b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ce286c3_6799069d",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T01:08:06Z",
+      "side": 1,
+      "message": "Nit: there shouldn\u0027t be an empty line added here",
+      "revId": "93e80e2dd545ca55326eb484b934eefec941b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0efae4cc_7ecdef85",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-04-25T01:08:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand this use case.  Is this for GC?  Do you need to change both guard_base and guard_size, or just guard_base?",
+      "revId": "93e80e2dd545ca55326eb484b934eefec941b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
