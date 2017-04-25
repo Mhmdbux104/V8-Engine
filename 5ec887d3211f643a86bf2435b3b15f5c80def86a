@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "81bb3d49_c280d3a4",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-25T16:27:58Z",
+      "side": 1,
+      "message": "Clemens, are you suggesting we go the promise-reject path (which then deletes this), correct?",
+      "parentUuid": "d1d1ea23_ec7d96e3",
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4bfb4ce_e06bc7c4",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -76,6 +94,23 @@
         "endLine": 2963,
         "endChar": 10
       },
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "995644b4_907fad52",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-25T16:27:58Z",
+      "side": 1,
+      "message": "This is now just a vtable call - so at this point, we could just model each phase as a derived class of Task (or AsyncCompileTask).",
       "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
