@@ -73,6 +73,23 @@
       "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "919ccbd8_28a99139",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-25T01:13:48Z",
+      "side": 1,
+      "message": "Nit: can you rename this API and the following one to something like \"GetMemoryStartFromGuardRegionStart\" and \"GetGuardRegionStartFromMemoryStart\" otherwise the reader may think this actually guards the region.\n\nAlso, can parameters be const void*?",
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
