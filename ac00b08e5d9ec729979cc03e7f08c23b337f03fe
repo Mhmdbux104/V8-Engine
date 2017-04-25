@@ -117,6 +117,30 @@
       "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f014520_d0e3bb1f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-04-25T09:24:02Z",
+      "side": 1,
+      "message": "I was more worried about exceptions than breakpoints.  We do emit expression positions on add operations, and my understanding was these were used to point to the expression which might throw. If we have the same position for all the adds, then we will always point to the first add operation no matter which one actually caused the exception. Is this an issue?",
+      "parentUuid": "965dea0a_7e99d045",
+      "range": {
+        "startLine": 332,
+        "startChar": 48,
+        "endLine": 332,
+        "endChar": 51
+      },
+      "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
