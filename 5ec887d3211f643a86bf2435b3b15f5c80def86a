@@ -95,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "bcd6fe03_d55e0943",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-25T16:38:35Z",
+      "side": 1,
+      "message": "Hmm.. I was hoping we only deleted on resolve/reject, for maintainability reasons. Can we simplify that way? That\u0027d assume line 2838, for example, would call AsyncCompileFailed (probably with some modifications).",
+      "parentUuid": "b142fa79_7511c9c4",
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4bfb4ce_e06bc7c4",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
