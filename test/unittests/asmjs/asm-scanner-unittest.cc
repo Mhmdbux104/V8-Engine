@@ -209,6 +209,36 @@ TEST_F(AsmJsScannerTest, Numbers) {
   CheckForEnd();
 }
 
+TEST_F(AsmJsScannerTest, UnsignedNumbers) {
+  SetupSource(
+      "0x7fffffff 0x80000000 0xffffffff 0x1ffffffff 0x1fffffffffffff "
+      "0x20000000000000");
+
+  CHECK(scanner.IsUnsigned());
+  CHECK_EQ(V8_UINT64_C(0x7fffffff), scanner.AsUnsigned());
+  scanner.Next();
+
+  CHECK(scanner.IsUnsigned());
+  CHECK_EQ(V8_UINT64_C(0x80000000), scanner.AsUnsigned());
+  scanner.Next();
+
+  CHECK(scanner.IsUnsigned());
+  CHECK_EQ(V8_UINT64_C(0xffffffff), scanner.AsUnsigned());
+  scanner.Next();
+
+  CHECK(scanner.IsUnsigned());
+  CHECK_EQ(V8_UINT64_C(0x1ffffffff), scanner.AsUnsigned());
+  scanner.Next();
+
+  CHECK(scanner.IsUnsigned());
+  CHECK_EQ(V8_UINT64_C(0x1fffffffffffff), scanner.AsUnsigned());
+  scanner.Next();
+
+  // Numeric literals with a payload of more than 52-bit would cause internal
+  // rounding loss, we hence consider `0x20000000000000` to be an error.
+  CheckForParseError();
+}
+
 TEST_F(AsmJsScannerTest, BadNumber) {
   SetupSource(".123fe");
   Skip('.');
