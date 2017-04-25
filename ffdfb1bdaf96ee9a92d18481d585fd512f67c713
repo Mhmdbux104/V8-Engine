@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b277c0e2_f102bc0e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2640,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T09:30:04Z",
+      "side": 1,
+      "message": "There are FLAG_lazy_inner_functions and FLAG_aggressive_lazy_inner_functions.\nStill, it\u0027s true and valid that lazy compilation in general has to be enabled.",
+      "parentUuid": "805e8275_51835ade",
+      "range": {
+        "startLine": 2640,
+        "startChar": 7,
+        "endLine": 2640,
+        "endChar": 42
+      },
+      "revId": "ffdfb1bdaf96ee9a92d18481d585fd512f67c713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f12c60db_2b4f1dd2",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-25T08:42:04Z",
       "side": 1,
       "message": "I wonder if this comment block is still accurate. I don\u0027t see the 3rd + 4th point reflected in out parse decisions below. Am I overlooking something?",
+      "range": {
+        "startLine": 2644,
+        "startChar": 1,
+        "endLine": 2649,
+        "endChar": 27
+      },
+      "revId": "ffdfb1bdaf96ee9a92d18481d585fd512f67c713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afff14e0_72e5451b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2649,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T09:30:04Z",
+      "side": 1,
+      "message": "parse_lazily() should probably reflect both",
+      "parentUuid": "f12c60db_2b4f1dd2",
       "range": {
         "startLine": 2644,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7d7434ac_30a67fe4",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T09:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17784935_bf2eba56",
+      "range": {
+        "startLine": 2655,
+        "startChar": 2,
+        "endLine": 2655,
+        "endChar": 28
+      },
+      "revId": "ffdfb1bdaf96ee9a92d18481d585fd512f67c713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bd9a4c6_40f8d52c",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "ffdfb1bdaf96ee9a92d18481d585fd512f67c713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7397725_cdf640db",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-25T09:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bd9a4c6_40f8d52c",
+      "range": {
+        "startLine": 2751,
+        "startChar": 6,
+        "endLine": 2764,
+        "endChar": 9
+      },
+      "revId": "ffdfb1bdaf96ee9a92d18481d585fd512f67c713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
