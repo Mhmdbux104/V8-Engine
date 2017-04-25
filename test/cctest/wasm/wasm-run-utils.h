@@ -137,6 +137,8 @@ class TestingModule : public ModuleEnv {
     return raw_mem_start<byte>();
   }
 
+  bool HasMemory() const { return instance->mem_start != nullptr; }
+
   template <typename T>
   T* AddMemoryElems(uint32_t count) {
     AddMemory(count * sizeof(T));
@@ -591,7 +593,15 @@ class WasmFunctionCompiler : private GraphAndBuilders {
                ->IsUndefined(isolate()));
     code_table->set(static_cast<int>(function_index()), *code);
     if (trap_handler::UseTrapHandler()) {
-      UnpackAndRegisterProtectedInstructions(isolate(), code_table);
+      const void* guarded_base =
+          testing_module_->HasMemory()
+              ? GetGuardRegionStartFromMemoryStart(
+                    testing_module_->raw_mem_start<void>())
+              : nullptr;
+      const size_t guarded_size =
+          testing_module_->HasMemory() ? kGuardRegionSize : 0;
+      UnpackAndRegisterProtectedInstructions(isolate(), code_table,
+                                             guarded_base, guarded_size);
     }
   }
 

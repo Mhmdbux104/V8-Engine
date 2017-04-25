@@ -41,11 +41,16 @@ struct ProtectedInstructionData {
 /// Adjusts the base code pointer.
 void UpdateHandlerDataCodePointer(int index, void* base);
 
+/// Update the guard region, such as when we grow memory on an empty buffer.
+void UpdateHandlerDataGuardRegion(int index, void* guard_base,
+                                  size_t guard_size);
+
 /// Adds the handler data to the place where the signal handler will find it.
 ///
 /// This returns a number that can be used to identify the handler data to
 /// UpdateHandlerDataCodePointer and ReleaseHandlerData, or -1 on failure.
-int RegisterHandlerData(void* base, size_t size,
+int RegisterHandlerData(const void* code_base, size_t code_size,
+                        const void* guarded_data_base, size_t guarded_data_size,
                         size_t num_protected_instructions,
                         ProtectedInstructionData* protected_instructions);
 
