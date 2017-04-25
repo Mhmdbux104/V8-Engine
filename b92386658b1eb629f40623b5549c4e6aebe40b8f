@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5835b630_58a8856b",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-04-25T06:45:39Z",
+      "side": 1,
+      "message": "Feel free to just add it to the main section. This flakes everywhere.",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 64
+      },
+      "revId": "b92386658b1eb629f40623b5549c4e6aebe40b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
