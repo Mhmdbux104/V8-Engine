@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "b52012c6_bd26eacd",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1804,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T09:47:59Z",
+      "side": 1,
+      "message": "maybe:\nCHECK_IMPLIES(!scope-\u003ereplaced_from_parse_task(), scope-\u003ezone() \u003d\u003d zone());\n\n(I find the \u0027IMPLIES\u0027 statement nicer than an extra \u0027if\u0027, but... that is purely a matter of taste. Feel free to ignore...)",
+      "range": {
+        "startLine": 1802,
+        "startChar": 2,
+        "endLine": 1804,
+        "endChar": 5
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c694c0c2_ff9fbae4",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T09:47:59Z",
+      "side": 1,
+      "message": "Why?\n\n(I think you explained in a previous, related CL, but... I forgot. :(\n --ignition is a flag, so I\u0027d expect it to not change at runtime, and hence I\u0027d expect it doesn\u0027t really matter where it\u0027s checked. So... does this CL change anything that would call CanEnqueue() with FCG, but not CanEnqueue(SFI) ? )",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 264,
+        "endChar": 24
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc708c30_5a1dfe51",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T09:47:59Z",
+      "side": 1,
+      "message": "Why?\n\n(If idle tasks aren\u0027t enabled, why would we even try to schedule them?)",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 55
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efa6922_e6e61a6c",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T09:47:59Z",
+      "side": 1,
+      "message": "What is the lifecycle of child_infos_?\n\nI take it ParseInfo::ParseFinished will only be called once? Or can it be called multiple times?\n(If only once, then I\u0027d just DCHECK(!child_infos_). Or just remove the unqiue_ptr and make it a regular member.)",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 72
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a57efb_c0e9565b",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T09:47:59Z",
+      "side": 1,
+      "message": "Should the return type be const?\n(That is, do we give permission to the caller of child_infos() *const* to modify the object state?)",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 43
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c99554a_7d9108b1",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 12
@@ -41,6 +156,29 @@
         "startChar": 8,
         "endLine": 2750,
         "endChar": 29
+      },
+      "revId": "bda896cbde47985362d5d2e4033566d48363b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6806d6_7d465f0a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-04-25T09:47:59Z",
+      "side": 1,
+      "message": "Is this supposed to happen?\n\nI take it that we largely expect a 1:1 correspondence between literals_to_stitch and child_infos. The comment above suggests one exception, a parse task failure, where we\u0027d have a child_info without a literal. But to get here, we\u0027d need to have a child_info w/ literal, but no corresponding literal_to_stitch. When would that happen?",
+      "range": {
+        "startLine": 5241,
+        "startChar": 8,
+        "endLine": 5241,
+        "endChar": 14
       },
       "revId": "bda896cbde47985362d5d2e4033566d48363b653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
