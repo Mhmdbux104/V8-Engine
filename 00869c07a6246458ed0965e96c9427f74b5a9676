@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "83fadabd_22690c17",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T22:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f85a49_c2e9e25a",
+      "revId": "00869c07a6246458ed0965e96c9427f74b5a9676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdcecfb4_1b6535b0",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1eff100e_d7cd3281",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T22:43:07Z",
+      "side": 1,
+      "message": "Done\n\nI went with DCHECK(guard_region_start).",
+      "parentUuid": "cdcecfb4_1b6535b0",
+      "range": {
+        "startLine": 487,
+        "startChar": 51,
+        "endLine": 487,
+        "endChar": 71
+      },
+      "revId": "00869c07a6246458ed0965e96c9427f74b5a9676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8acbab4_ea4cf783",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 7
@@ -53,6 +95,24 @@
       "writtenOn": "2017-04-25T18:28:00Z",
       "side": 1,
       "message": "Similarly, how about a DASSERT(mem_start)?",
+      "revId": "00869c07a6246458ed0965e96c9427f74b5a9676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6634583d_eba6e662",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T22:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8acbab4_ea4cf783",
       "revId": "00869c07a6246458ed0965e96c9427f74b5a9676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
