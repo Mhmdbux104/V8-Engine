@@ -59,6 +59,7 @@ dummy();
 for(var i = 0; i < 3; i++) gc(true);
 
 // Trigger deopt.
+print("trigger deopt")
 o.c = 2.2;
 
 // Fetch optimized code of add_field from cache and crash.

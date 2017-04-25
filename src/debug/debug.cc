@@ -1303,17 +1303,13 @@ bool Debug::PrepareFunctionForBreakPoints(Handle<SharedFunctionInfo> shared) {
 
   List<Handle<JSFunction> > functions;
 
-  // Flush all optimized code maps. Note that the below heap iteration does not
-  // cover this, because the given function might have been inlined into code
-  // for which no JSFunction exists.
-  {
-    SharedFunctionInfo::GlobalIterator iterator(isolate_);
-    while (SharedFunctionInfo* shared = iterator.Next()) {
-      shared->ClearCodeFromOptimizedCodeMap();
-    }
-  }
+  // TODO(mvstanton): Should I clear the optimized code present in
+  // any type feedback vectors in the script and eval caches?
+  // TODO(rmcilroy): From looking at the code in
+  // Compiler::GetSharedFunctionInfoForScript() it looks like we don't even use
+  // the saved vector??
 
-  // The native context also has a list of OSR'd optimized code. Clear it.
+  // The native context has a list of OSR'd optimized code. Clear it.
   isolate_->ClearOSROptimizedCode();
 
   // Make sure we abort incremental marking.
@@ -1334,6 +1330,9 @@ bool Debug::PrepareFunctionForBreakPoints(Handle<SharedFunctionInfo> shared) {
       if (obj->IsJSFunction()) {
         JSFunction* function = JSFunction::cast(obj);
         if (!function->Inlines(*shared)) continue;
+        if (function->has_feedback_vector()) {
+          function->ClearOptimizedCodeSlot("Prepare for breakpoints");
+        }
         if (function->code()->kind() == Code::OPTIMIZED_FUNCTION) {
           Deoptimizer::DeoptimizeFunction(function);
         }
@@ -1355,6 +1354,7 @@ bool Debug::PrepareFunctionForBreakPoints(Handle<SharedFunctionInfo> shared) {
   for (Handle<JSFunction> const function : functions) {
     function->ReplaceCode(shared->code());
     JSFunction::EnsureLiterals(function);
+    function->ClearOptimizedCodeSlot("Prepare for breakpoints");
   }
 
   // Update PCs on the stack to point to recompiled code.
