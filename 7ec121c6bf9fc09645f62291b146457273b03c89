@@ -22,6 +22,30 @@
       "revId": "7ec121c6bf9fc09645f62291b146457273b03c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7ec926c_5fd5b535",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-04-25T16:39:25Z",
+      "side": 1,
+      "message": "Yeah, I think for future proofness, we should make sure the access that happens after the tasks have finished is also protected.\n\nAnother alternative would be to pass MutexLocker* to the child_infos(), and child_infos would then lock the given locker with the internal mutex.\n\nWiktor, Daniel: wdyt? That ofc is safe only if the caller doesn\u0027t do anything weird (destroy the locker while keeping a pointer to child_infos).\n\nI\u0027m also fine with the solution Daniel outlined.",
+      "parentUuid": "4d1ccb73_d248d8aa",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "7ec121c6bf9fc09645f62291b146457273b03c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
