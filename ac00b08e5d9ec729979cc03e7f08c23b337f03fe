@@ -93,6 +93,30 @@
       "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965dea0a_7e99d045",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-04-25T05:06:33Z",
+      "side": 1,
+      "message": "I don\u0027t actually expect this to be an issue. Binary ops are currently not break locations. Let\u0027s not add these positions until we find a regression or require positions in the future.\n\nSome debug stepping tests would be awesome though.",
+      "parentUuid": "8cbaa04f_8c20af7c",
+      "range": {
+        "startLine": 332,
+        "startChar": 48,
+        "endLine": 332,
+        "endChar": 51
+      },
+      "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
