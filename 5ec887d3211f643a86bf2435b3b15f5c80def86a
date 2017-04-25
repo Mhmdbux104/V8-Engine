@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "665d5d33_fdcc521c",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T15:57:53Z",
+      "side": 1,
+      "message": "Hm, there is just one caller for each of these functions. Is it really worth having them?\nIn some cases we have to {RejectPromise} and only later {delete this} anyway...",
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ba392f_83b67290",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T15:57:53Z",
+      "side": 1,
+      "message": "Please drop this return. It\u0027s legal, but confusing ;)",
+      "range": {
+        "startLine": 2723,
+        "startChar": 4,
+        "endLine": 2723,
+        "endChar": 10
+      },
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d1ea23_ec7d96e3",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T15:57:53Z",
+      "side": 1,
+      "message": "Don\u0027t we have to {delete this} if {failed_}? We did not do it in step 4.",
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4bfb4ce_e06bc7c4",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T15:57:53Z",
+      "side": 1,
+      "message": "Another unneeded return.",
+      "range": {
+        "startLine": 2963,
+        "startChar": 4,
+        "endLine": 2963,
+        "endChar": 10
+      },
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
