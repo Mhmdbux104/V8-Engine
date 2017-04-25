@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7b87255_f5512fe2",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T17:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e187132_5de9b7d6",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80026988_f8bf986a",
         "filename": "src/wasm/wasm-limits.h",
         "patchSetId": 6
@@ -36,6 +60,24 @@
       "writtenOn": "2017-04-25T00:57:29Z",
       "side": 1,
       "message": "The terminology here is somewhat confusing.  It\u0027s confusing to refer to a single guard region that goes both before and after the heap.  How can a single region be in two places?\n\nThere are multiple address ranges we want to refer to:\n\n* the two \"guard ranges\" mapped PROT_NONE\n* the heap range that\u0027s mapped PROT_READ|PROT_WRITE\n* the union of the above ranges (you\u0027re using the term \"guard region\" for this)\n\nCan you clarify what terms you want to use for each of these?",
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc3c7271_a79cb7e2",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T17:55:04Z",
+      "side": 1,
+      "message": "I changed it to make guard ranges plural, and referred to the memory as the Wasm heap. Does that sound clearer to you?",
+      "parentUuid": "80026988_f8bf986a",
       "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "8fd56f4c_51b7fbd7",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T17:55:04Z",
+      "side": 1,
+      "message": "This actually tripped that error on one of the bots. I tried making it a constexpr instead, but that ran into problems with the fact that RoundUp and CommitPageSize are not constexprs, which gets into your next comment...",
+      "parentUuid": "42823acb_c4f8ebf3",
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aa4487e_5570a72f",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 6
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "cdc60f8f_8d014141",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T17:55:04Z",
+      "side": 1,
+      "message": "I liked the idea of making the derivation of the size explicit, but because of the static initializer issue, I like the 2 * (1 \u003c\u003c 32) option better. I removed this add added a DCHECK to make sure the size is what we want.",
+      "parentUuid": "5aa4487e_5570a72f",
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "919ccbd8_28a99139",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
@@ -87,6 +165,24 @@
       "writtenOn": "2017-04-25T01:13:48Z",
       "side": 1,
       "message": "Nit: can you rename this API and the following one to something like \"GetMemoryStartFromGuardRegionStart\" and \"GetGuardRegionStartFromMemoryStart\" otherwise the reader may think this actually guards the region.\n\nAlso, can parameters be const void*?",
+      "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "494b61c7_8d4c03b4",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T17:55:04Z",
+      "side": 1,
+      "message": "I did the rename.\n\nThe difficulty with making the parameters const is that they become the return value, which is then used in non-const contexts. I could cast away the const-ness, but taking a const parameter and immediately making it not constant anymore seems like lying.",
+      "parentUuid": "919ccbd8_28a99139",
       "revId": "f8e6440dc7ffbd1f641b2cf12acb19fa542a537c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
