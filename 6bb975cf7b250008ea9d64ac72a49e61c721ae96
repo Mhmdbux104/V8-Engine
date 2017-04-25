@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e875ede3_20c50ced",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2851,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T09:32:43Z",
+      "side": 1,
+      "message": "Are background tasks guaranteed to eventually execute on all platforms? Or might we deadlock here?",
+      "revId": "6bb975cf7b250008ea9d64ac72a49e61c721ae96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a05b85e7_d3623bbb",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -13,6 +30,24 @@
       "writtenOn": "2017-04-25T01:20:43Z",
       "side": 1,
       "message": "Could this rather be achieved with a semaphore? Perhaps in another CL?",
+      "revId": "6bb975cf7b250008ea9d64ac72a49e61c721ae96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa01be01_da603e91",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2852,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-25T09:32:43Z",
+      "side": 1,
+      "message": "pending_tasks is a semaphore already (more precisely: a std::unique_ptr to a base::Semaphore).",
+      "parentUuid": "a05b85e7_d3623bbb",
       "revId": "6bb975cf7b250008ea9d64ac72a49e61c721ae96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
