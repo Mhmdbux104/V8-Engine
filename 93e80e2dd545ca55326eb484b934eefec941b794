@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2cce287d_07934b6e",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T18:18:49Z",
+      "side": 1,
+      "message": "No, continue is correct. The reason is that the gCodeObjects array includes Wasm functions from all wasm instances and all isolates. Each module has their own memory, so these code objects can have different memory ranges where expected faults can happen.\n\nSo for example, say we have code objects C1, C2 and C3, and memories M1 and M2. C1 and C2 are from the same instance, so they share M1. On the other hand, C3 is a different instance, so it uses M2. If C3 faults by trying to read from the guard regions of M2, this is okay, but if somehow it landed in M1, then something bad happened and we want the crash reporter to handle this instead.",
+      "parentUuid": "72e50b5d_e6e3fedb",
+      "revId": "93e80e2dd545ca55326eb484b934eefec941b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ce286c3_6799069d",
         "filename": "src/trap-handler/handler-outside.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2acdcfc4_ea2c5c86",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T18:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce286c3_6799069d",
+      "revId": "93e80e2dd545ca55326eb484b934eefec941b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0efae4cc_7ecdef85",
         "filename": "src/trap-handler/trap-handler.h",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2017-04-25T01:08:06Z",
       "side": 1,
       "message": "I\u0027m not sure I understand this use case.  Is this for GC?  Do you need to change both guard_base and guard_size, or just guard_base?",
+      "revId": "93e80e2dd545ca55326eb484b934eefec941b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "567782b5_e9412cc1",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-04-25T18:18:49Z",
+      "side": 1,
+      "message": "Sometimes a Wasm instance starts out with a memory of size 0, but it can grow the memory later on if it wants. In this case, we don\u0027t allocate a buffer for it to start with. When we grow the memory, we allocate a buffer, and we need to update the trap handler so it knows what regions to expect faults in.\n\nIn the case of zero memory, we register a guarded_data_base of nullptr and set the size to 0. Once we have a valid buffer, we increase the size too.\n\nI could just hard-code the size, so the check is `guarded_data_base !\u003d nullptr \u0026\u0026 guarded_data_base \u003c\u003d addr \u0026\u0026 addr \u003c guarded_data_base + kGuardRegionSize`. Originally I decided against this because it lets the code in src/wasm own the sizes of guard regions and the code in src/trap-handler just goes along with what its clients say. On the other hand, maybe just hard-coding the value is simpler overall.",
+      "parentUuid": "0efae4cc_7ecdef85",
       "revId": "93e80e2dd545ca55326eb484b934eefec941b794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
