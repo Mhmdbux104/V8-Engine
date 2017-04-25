@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a05b85e7_d3623bbb",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2852,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-25T01:20:43Z",
+      "side": 1,
+      "message": "Could this rather be achieved with a semaphore? Perhaps in another CL?",
+      "revId": "6bb975cf7b250008ea9d64ac72a49e61c721ae96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52084715_f2683d7b",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2992,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-25T01:20:43Z",
+      "side": 1,
+      "message": "I\u0027m assuming the moving of the deletion to the place we reject or resolve the promise is separate, correct?",
+      "range": {
+        "startLine": 2992,
+        "startChar": 45,
+        "endLine": 2992,
+        "endChar": 49
+      },
+      "revId": "6bb975cf7b250008ea9d64ac72a49e61c721ae96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
