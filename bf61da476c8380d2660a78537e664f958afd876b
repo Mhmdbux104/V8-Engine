@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbb76d09_67d39388",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-26T12:08:35Z",
+      "side": 1,
+      "message": "Ack. Good question! I cannot tell right away where this limit is coming from. Need to investigate and will follow-up (and potentially craft a follow-up CL). Would you be OK with landing this CL as is, since the limit in question did not change as part of this CL? I added TODOs regarding the two limits.",
+      "parentUuid": "efe168f4_6980e37e",
+      "range": {
+        "startLine": 2043,
+        "startChar": 0,
+        "endLine": 2043,
+        "endChar": 28
+      },
+      "revId": "bf61da476c8380d2660a78537e664f958afd876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "989b02b7_27074195",
         "filename": "src/asmjs/asm-parser.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1ff7afd7_0d2ab203",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-26T12:08:35Z",
+      "side": 1,
+      "message": "Ack. Likewise.",
+      "parentUuid": "989b02b7_27074195",
+      "range": {
+        "startLine": 2357,
+        "startChar": 8,
+        "endLine": 2357,
+        "endChar": 27
+      },
+      "revId": "bf61da476c8380d2660a78537e664f958afd876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9284f360_a97f9fc6",
         "filename": "test/unittests/asmjs/asm-scanner-unittest.cc",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "bf61da476c8380d2660a78537e664f958afd876b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3da7d572_0d0245b0",
+        "filename": "test/unittests/asmjs/asm-scanner-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-26T12:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9284f360_a97f9fc6",
+      "range": {
+        "startLine": 227,
+        "startChar": 72,
+        "endLine": 227,
+        "endChar": 78
+      },
+      "revId": "bf61da476c8380d2660a78537e664f958afd876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
