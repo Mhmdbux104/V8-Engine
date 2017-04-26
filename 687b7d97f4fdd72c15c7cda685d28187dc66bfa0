@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6953a48_2f75100d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-26T15:12:39Z",
+      "side": 1,
+      "message": "Nit: I think it would be nicer to have the comment in its own line.",
+      "range": {
+        "startLine": 2054,
+        "startChar": 41,
+        "endLine": 2054,
+        "endChar": 65
+      },
+      "revId": "687b7d97f4fdd72c15c7cda685d28187dc66bfa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
