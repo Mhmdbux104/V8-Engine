@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aac9348_ab35fac5",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-26T15:24:58Z",
+      "side": 1,
+      "message": "I wonder, if you had instead 2 types, {Foreground|Background}CompileTask, and their constructor did the V8::GetCurrentPlatform()-\u003eCallOn{..|..}Thread - would you still need to use templates?\n\nalso, ScheduleNew would just become \"new SpecificTask(specific parameters)\"\n\nwhat do you think?",
+      "range": {
+        "startLine": 2694,
+        "startChar": 16,
+        "endLine": 2694,
+        "endChar": 27
+      },
+      "revId": "f48b959535f56c0e26990520d131c1a0725bf9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
