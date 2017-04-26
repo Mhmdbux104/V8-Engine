@@ -94,6 +94,30 @@
       "revId": "f48b959535f56c0e26990520d131c1a0725bf9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e19a737_f68c94c2",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-26T17:02:26Z",
+      "side": 1,
+      "message": "Hm, it\u0027s not that easy unfortunately. Private constructor in {CompileTask} does not work, since subclasses have to call it. Making it protected does not prevent you from stack-allocation or new-allocating it.\nOn the other hand, the classes are not exposed outside of this compilation unit, so the risk is quite low to use them incorrectly.",
+      "parentUuid": "d9c7bec2_fa8f5a36",
+      "range": {
+        "startLine": 2694,
+        "startChar": 16,
+        "endLine": 2694,
+        "endChar": 27
+      },
+      "revId": "f48b959535f56c0e26990520d131c1a0725bf9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
