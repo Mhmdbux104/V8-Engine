@@ -2470,6 +2470,13 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
     source->parser->ReportErrors(isolate, script);
   }
   source->parser->UpdateStatistics(isolate, script);
+  // Copy over the counters from the background thread to the main counters on
+  // the isolate.
+  if (i::FLAG_runtime_stats ==
+      v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE) {
+    isolate->counters()->runtime_call_stats()->Add(
+        source->info->runtime_call_stats());
+  }
 
   i::DeferredHandleScope deferred_handle_scope(isolate);
   {
