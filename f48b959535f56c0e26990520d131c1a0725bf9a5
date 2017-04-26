@@ -22,6 +22,30 @@
       "revId": "f48b959535f56c0e26990520d131c1a0725bf9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619bb9df_b202c38b",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-26T15:42:21Z",
+      "side": 1,
+      "message": "I thought about that, but it requires to always use \"new FooTask\", which is error prone. And it\u0027s not obvious that the task is actually scheduled. I think the current syntax makes this more obvious.",
+      "parentUuid": "7aac9348_ab35fac5",
+      "range": {
+        "startLine": 2694,
+        "startChar": 16,
+        "endLine": 2694,
+        "endChar": 27
+      },
+      "revId": "f48b959535f56c0e26990520d131c1a0725bf9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
