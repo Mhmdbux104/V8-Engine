@@ -4178,9 +4178,10 @@ TEST(LargeObjectSlotRecording) {
   }
 }
 
-class DummyVisitor : public RootVisitor {
+
+class DummyVisitor : public ObjectVisitor {
  public:
-  void VisitRootPointers(Root root, Object** start, Object** end) override {}
+  void VisitPointers(Object** start, Object** end) override {}
 };
 
 

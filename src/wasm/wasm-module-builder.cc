@@ -12,6 +12,7 @@
 #include "src/wasm/function-body-decoder.h"
 #include "src/wasm/leb-helper.h"
 #include "src/wasm/module-decoder.h"
+#include "src/wasm/wasm-macro-gen.h"
 #include "src/wasm/wasm-module-builder.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-opcodes.h"
@@ -31,8 +32,6 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-namespace {
-
 // Emit a section code and the size as a padded varint that can be patched
 // later.
 size_t EmitSection(SectionCode code, ZoneBuffer& buffer) {
@@ -49,8 +48,6 @@ void FixupSection(ZoneBuffer& buffer, size_t start) {
                                                  kPaddedVarInt32Size));
 }
 
-}  // namespace
-
 WasmFunctionBuilder::WasmFunctionBuilder(WasmModuleBuilder* builder)
     : builder_(builder),
       locals_(builder->zone()),
@@ -66,9 +63,21 @@ WasmFunctionBuilder::WasmFunctionBuilder(WasmModuleBuilder* builder)
       direct_calls_(builder->zone()),
       asm_offsets_(builder->zone(), 8) {}
 
-void WasmFunctionBuilder::EmitI32V(int32_t val) { body_.write_i32v(val); }
+void WasmFunctionBuilder::EmitVarInt(int32_t val) {
+  byte buffer[5];
+  byte* ptr = buffer;
+  LEBHelper::write_i32v(&ptr, val);
+  DCHECK_GE(5, ptr - buffer);
+  body_.insert(body_.end(), buffer, ptr);
+}
 
-void WasmFunctionBuilder::EmitU32V(uint32_t val) { body_.write_u32v(val); }
+void WasmFunctionBuilder::EmitVarUint(uint32_t val) {
+  byte buffer[5];
+  byte* ptr = buffer;
+  LEBHelper::write_u32v(&ptr, val);
+  DCHECK_GE(5, ptr - buffer);
+  body_.insert(body_.end(), buffer, ptr);
+}
 
 void WasmFunctionBuilder::SetSignature(FunctionSig* sig) {
   DCHECK(!locals_.has_sig());
@@ -82,62 +91,52 @@ uint32_t WasmFunctionBuilder::AddLocal(ValueType type) {
 }
 
 void WasmFunctionBuilder::EmitGetLocal(uint32_t local_index) {
-  EmitWithU32V(kExprGetLocal, local_index);
+  EmitWithVarUint(kExprGetLocal, local_index);
 }
 
 void WasmFunctionBuilder::EmitSetLocal(uint32_t local_index) {
-  EmitWithU32V(kExprSetLocal, local_index);
+  EmitWithVarUint(kExprSetLocal, local_index);
 }
 
 void WasmFunctionBuilder::EmitTeeLocal(uint32_t local_index) {
-  EmitWithU32V(kExprTeeLocal, local_index);
+  EmitWithVarUint(kExprTeeLocal, local_index);
 }
 
 void WasmFunctionBuilder::EmitCode(const byte* code, uint32_t code_size) {
-  body_.write(code, code_size);
+  for (size_t i = 0; i < code_size; ++i) {
+    body_.push_back(code[i]);
+  }
 }
 
-void WasmFunctionBuilder::Emit(WasmOpcode opcode) { body_.write_u8(opcode); }
+void WasmFunctionBuilder::Emit(WasmOpcode opcode) {
+  body_.push_back(static_cast<byte>(opcode));
+}
 
 void WasmFunctionBuilder::EmitWithU8(WasmOpcode opcode, const byte immediate) {
-  body_.write_u8(opcode);
-  body_.write_u8(immediate);
+  body_.push_back(static_cast<byte>(opcode));
+  body_.push_back(immediate);
 }
 
 void WasmFunctionBuilder::EmitWithU8U8(WasmOpcode opcode, const byte imm1,
                                        const byte imm2) {
-  body_.write_u8(opcode);
-  body_.write_u8(imm1);
-  body_.write_u8(imm2);
+  body_.push_back(static_cast<byte>(opcode));
+  body_.push_back(imm1);
+  body_.push_back(imm2);
 }
 
-void WasmFunctionBuilder::EmitWithI32V(WasmOpcode opcode, int32_t immediate) {
-  body_.write_u8(opcode);
-  body_.write_i32v(immediate);
+void WasmFunctionBuilder::EmitWithVarInt(WasmOpcode opcode, int32_t immediate) {
+  body_.push_back(static_cast<byte>(opcode));
+  EmitVarInt(immediate);
 }
 
-void WasmFunctionBuilder::EmitWithU32V(WasmOpcode opcode, uint32_t immediate) {
-  body_.write_u8(opcode);
-  body_.write_u32v(immediate);
+void WasmFunctionBuilder::EmitWithVarUint(WasmOpcode opcode,
+                                          uint32_t immediate) {
+  body_.push_back(static_cast<byte>(opcode));
+  EmitVarUint(immediate);
 }
 
 void WasmFunctionBuilder::EmitI32Const(int32_t value) {
-  EmitWithI32V(kExprI32Const, value);
-}
-
-void WasmFunctionBuilder::EmitI64Const(int64_t value) {
-  body_.write_u8(kExprI64Const);
-  body_.write_i64v(value);
-}
-
-void WasmFunctionBuilder::EmitF32Const(float value) {
-  body_.write_u8(kExprF32Const);
-  body_.write_f32(value);
-}
-
-void WasmFunctionBuilder::EmitF64Const(double value) {
-  body_.write_u8(kExprF64Const);
-  body_.write_f64(value);
+  EmitWithVarInt(kExprI32Const, value);
 }
 
 void WasmFunctionBuilder::EmitDirectCallIndex(uint32_t index) {
@@ -145,8 +144,8 @@ void WasmFunctionBuilder::EmitDirectCallIndex(uint32_t index) {
   call.offset = body_.size();
   call.direct_index = index;
   direct_calls_.push_back(call);
-  byte placeholder_bytes[kMaxVarInt32Size] = {0};
-  EmitCode(placeholder_bytes, arraysize(placeholder_bytes));
+  byte code[] = {U32V_5(0)};
+  EmitCode(code, sizeof(code));
 }
 
 void WasmFunctionBuilder::ExportAs(Vector<const char> name) {
@@ -188,7 +187,7 @@ void WasmFunctionBuilder::SetAsmFunctionStartPosition(int position) {
 
 void WasmFunctionBuilder::DeleteCodeAfter(size_t position) {
   DCHECK_LE(position, body_.size());
-  body_.Truncate(position);
+  body_.resize(position);
 }
 
 void WasmFunctionBuilder::WriteSignature(ZoneBuffer& buffer) const {
@@ -213,7 +212,7 @@ void WasmFunctionBuilder::WriteBody(ZoneBuffer& buffer) const {
   (*ptr) += locals_size;  // UGLY: manual bump of position pointer
   if (body_.size() > 0) {
     size_t base = buffer.offset();
-    buffer.write(body_.begin(), body_.size());
+    buffer.write(&body_[0], body_.size());
     for (DirectCallIndex call : direct_calls_) {
       buffer.patch_u32v(
           base + call.offset,
@@ -426,51 +425,59 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer& buffer) const {
       buffer.write_u8(WasmOpcodes::ValueTypeCodeFor(global.type));
       buffer.write_u8(global.mutability ? 1 : 0);
       switch (global.init.kind) {
-        case WasmInitExpr::kI32Const:
+        case WasmInitExpr::kI32Const: {
           DCHECK_EQ(kWasmI32, global.type);
-          buffer.write_u8(kExprI32Const);
-          buffer.write_i32v(global.init.val.i32_const);
+          const byte code[] = {WASM_I32V_5(global.init.val.i32_const)};
+          buffer.write(code, sizeof(code));
           break;
-        case WasmInitExpr::kI64Const:
+        }
+        case WasmInitExpr::kI64Const: {
           DCHECK_EQ(kWasmI64, global.type);
-          buffer.write_u8(kExprI64Const);
-          buffer.write_i64v(global.init.val.i64_const);
+          const byte code[] = {WASM_I64V_10(global.init.val.i64_const)};
+          buffer.write(code, sizeof(code));
           break;
-        case WasmInitExpr::kF32Const:
+        }
+        case WasmInitExpr::kF32Const: {
           DCHECK_EQ(kWasmF32, global.type);
-          buffer.write_u8(kExprF32Const);
-          buffer.write_f32(global.init.val.f32_const);
+          const byte code[] = {WASM_F32(global.init.val.f32_const)};
+          buffer.write(code, sizeof(code));
           break;
-        case WasmInitExpr::kF64Const:
+        }
+        case WasmInitExpr::kF64Const: {
           DCHECK_EQ(kWasmF64, global.type);
-          buffer.write_u8(kExprF64Const);
-          buffer.write_f64(global.init.val.f64_const);
+          const byte code[] = {WASM_F64(global.init.val.f64_const)};
+          buffer.write(code, sizeof(code));
           break;
-        case WasmInitExpr::kGlobalIndex:
-          buffer.write_u8(kExprGetGlobal);
-          buffer.write_u32v(global.init.val.global_index);
+        }
+        case WasmInitExpr::kGlobalIndex: {
+          const byte code[] = {kExprGetGlobal,
+                               U32V_5(global.init.val.global_index)};
+          buffer.write(code, sizeof(code));
           break;
+        }
         default: {
           // No initializer, emit a default value.
           switch (global.type) {
-            case kWasmI32:
-              buffer.write_u8(kExprI32Const);
-              // LEB encoding of 0.
-              buffer.write_u8(0);
+            case kWasmI32: {
+              const byte code[] = {WASM_I32V_1(0)};
+              buffer.write(code, sizeof(code));
               break;
-            case kWasmI64:
-              buffer.write_u8(kExprI64Const);
-              // LEB encoding of 0.
-              buffer.write_u8(0);
+            }
+            case kWasmI64: {
+              const byte code[] = {WASM_I64V_1(0)};
+              buffer.write(code, sizeof(code));
               break;
-            case kWasmF32:
-              buffer.write_u8(kExprF32Const);
-              buffer.write_f32(0.f);
+            }
+            case kWasmF32: {
+              const byte code[] = {WASM_F32(0.0)};
+              buffer.write(code, sizeof(code));
               break;
-            case kWasmF64:
-              buffer.write_u8(kExprF64Const);
-              buffer.write_f64(0.);
+            }
+            case kWasmF64: {
+              const byte code[] = {WASM_F64(0.0)};
+              buffer.write(code, sizeof(code));
               break;
+            }
             default:
               UNREACHABLE();
           }

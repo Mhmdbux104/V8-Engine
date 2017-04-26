@@ -4,16 +4,13 @@
 
 // Flags: --allow-natives-syntax
 
-function Module(stdlib, foreign, heap) {
+function Module(stdlib, imports, buffer) {
   "use asm";
-  var a = new stdlib.Int16Array(heap);
   function f() {
-    return a[23 >> -1];
+    return (281474976710655 * 1048575) | 0;
   }
   return { f:f };
 }
-var b = new ArrayBuffer(1024);
-var m = Module(this, {}, b);
-new Int16Array(b)[0] = 42;
-assertEquals(42, m.f());
+var m = Module(this);
+assertEquals(-1048576, m.f());
 assertFalse(%IsAsmWasmCode(Module));

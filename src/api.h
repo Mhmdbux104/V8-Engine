@@ -369,7 +369,7 @@ class V8_EXPORT_PRIVATE DeferredHandles {
     isolate->LinkDeferredHandles(this);
   }
 
-  void Iterate(RootVisitor* v);
+  void Iterate(ObjectVisitor* v);
 
   List<Object**> blocks_;
   DeferredHandles* next_;
@@ -421,8 +421,9 @@ class HandleScopeImplementer {
   void FreeThreadResources();
 
   // Garbage collection support.
-  void Iterate(v8::internal::RootVisitor* v);
-  static char* Iterate(v8::internal::RootVisitor* v, char* data);
+  void Iterate(v8::internal::ObjectVisitor* v);
+  static char* Iterate(v8::internal::ObjectVisitor* v, char* data);
+
 
   inline internal::Object** GetSpareOrNewBlock();
   inline void DeleteExtensions(internal::Object** prev_limit);
@@ -537,7 +538,7 @@ class HandleScopeImplementer {
   // This is only used for threading support.
   HandleScopeData handle_scope_data_;
 
-  void IterateThis(RootVisitor* v);
+  void IterateThis(ObjectVisitor* v);
   char* RestoreThreadHelper(char* from);
   char* ArchiveThreadHelper(char* to);
 

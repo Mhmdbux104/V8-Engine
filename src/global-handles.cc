@@ -8,7 +8,6 @@
 #include "src/cancelable-task.h"
 #include "src/objects-inl.h"
 #include "src/v8.h"
-#include "src/visitors.h"
 #include "src/vm-state-inl.h"
 
 namespace v8 {
@@ -609,7 +608,7 @@ bool GlobalHandles::IsWeak(Object** location) {
 }
 
 DISABLE_CFI_PERF
-void GlobalHandles::IterateWeakRoots(RootVisitor* v) {
+void GlobalHandles::IterateWeakRoots(ObjectVisitor* v) {
   for (NodeIterator it(this); !it.done(); it.Advance()) {
     Node* node = it.node();
     if (node->IsWeakRetainer()) {
@@ -621,7 +620,7 @@ void GlobalHandles::IterateWeakRoots(RootVisitor* v) {
         node->CollectPhantomCallbackData(isolate(),
                                          &pending_phantom_callbacks_);
       } else {
-        v->VisitRootPointer(Root::kGlobalHandles, node->location());
+        v->VisitPointer(node->location());
       }
     }
   }
@@ -636,13 +635,14 @@ void GlobalHandles::IdentifyWeakHandles(WeakSlotCallback f) {
   }
 }
 
-void GlobalHandles::IterateNewSpaceStrongAndDependentRoots(RootVisitor* v) {
+
+void GlobalHandles::IterateNewSpaceStrongAndDependentRoots(ObjectVisitor* v) {
   for (int i = 0; i < new_space_nodes_.length(); ++i) {
     Node* node = new_space_nodes_[i];
     if (node->IsStrongRetainer() ||
         (node->IsWeakRetainer() && !node->is_independent() &&
          node->is_active())) {
-      v->VisitRootPointer(Root::kGlobalHandles, node->location());
+      v->VisitPointer(node->location());
     }
   }
 }
@@ -660,7 +660,8 @@ void GlobalHandles::IdentifyNewSpaceWeakIndependentHandles(
   }
 }
 
-void GlobalHandles::IterateNewSpaceWeakIndependentRoots(RootVisitor* v) {
+
+void GlobalHandles::IterateNewSpaceWeakIndependentRoots(ObjectVisitor* v) {
   for (int i = 0; i < new_space_nodes_.length(); ++i) {
     Node* node = new_space_nodes_[i];
     DCHECK(node->is_in_new_space_list());
@@ -673,7 +674,7 @@ void GlobalHandles::IterateNewSpaceWeakIndependentRoots(RootVisitor* v) {
         node->CollectPhantomCallbackData(isolate(),
                                          &pending_phantom_callbacks_);
       } else {
-        v->VisitRootPointer(Root::kGlobalHandles, node->location());
+        v->VisitPointer(node->location());
       }
     }
   }
@@ -704,7 +705,7 @@ void GlobalHandles::MarkNewSpaceWeakUnmodifiedObjectsPending(
 }
 
 template <GlobalHandles::IterationMode mode>
-void GlobalHandles::IterateNewSpaceWeakUnmodifiedRoots(RootVisitor* v) {
+void GlobalHandles::IterateNewSpaceWeakUnmodifiedRoots(ObjectVisitor* v) {
   for (int i = 0; i < new_space_nodes_.length(); ++i) {
     Node* node = new_space_nodes_[i];
     DCHECK(node->is_in_new_space_list());
@@ -726,7 +727,7 @@ void GlobalHandles::IterateNewSpaceWeakUnmodifiedRoots(RootVisitor* v) {
       } else {
         if (mode == IterationMode::VISIT_OTHERS ||
             mode == IterationMode::HANDLE_PHANTOM_NODES_VISIT_OTHERS) {
-          v->VisitRootPointer(Root::kGlobalHandles, node->location());
+          v->VisitPointer(node->location());
         }
       }
     }
@@ -734,13 +735,13 @@ void GlobalHandles::IterateNewSpaceWeakUnmodifiedRoots(RootVisitor* v) {
 }
 
 template void GlobalHandles::IterateNewSpaceWeakUnmodifiedRoots<
-    GlobalHandles::HANDLE_PHANTOM_NODES>(RootVisitor* v);
+    GlobalHandles::HANDLE_PHANTOM_NODES>(ObjectVisitor* v);
 
 template void GlobalHandles::IterateNewSpaceWeakUnmodifiedRoots<
-    GlobalHandles::VISIT_OTHERS>(RootVisitor* v);
+    GlobalHandles::VISIT_OTHERS>(ObjectVisitor* v);
 
 template void GlobalHandles::IterateNewSpaceWeakUnmodifiedRoots<
-    GlobalHandles::HANDLE_PHANTOM_NODES_VISIT_OTHERS>(RootVisitor* v);
+    GlobalHandles::HANDLE_PHANTOM_NODES_VISIT_OTHERS>(ObjectVisitor* v);
 
 void GlobalHandles::InvokeSecondPassPhantomCallbacks(
     List<PendingPhantomCallback>* callbacks, Isolate* isolate) {
@@ -927,20 +928,21 @@ int GlobalHandles::PostGarbageCollectionProcessing(
   return freed_nodes;
 }
 
-void GlobalHandles::IterateStrongRoots(RootVisitor* v) {
+
+void GlobalHandles::IterateStrongRoots(ObjectVisitor* v) {
   for (NodeIterator it(this); !it.done(); it.Advance()) {
     if (it.node()->IsStrongRetainer()) {
-      v->VisitRootPointer(Root::kGlobalHandles, it.node()->location());
+      v->VisitPointer(it.node()->location());
     }
   }
 }
 
 
 DISABLE_CFI_PERF
-void GlobalHandles::IterateAllRoots(RootVisitor* v) {
+void GlobalHandles::IterateAllRoots(ObjectVisitor* v) {
   for (NodeIterator it(this); !it.done(); it.Advance()) {
     if (it.node()->IsRetainer()) {
-      v->VisitRootPointer(Root::kGlobalHandles, it.node()->location());
+      v->VisitPointer(it.node()->location());
     }
   }
 }
@@ -1087,21 +1089,21 @@ EternalHandles::~EternalHandles() {
   for (int i = 0; i < blocks_.length(); i++) delete[] blocks_[i];
 }
 
-void EternalHandles::IterateAllRoots(RootVisitor* visitor) {
+
+void EternalHandles::IterateAllRoots(ObjectVisitor* visitor) {
   int limit = size_;
   for (int i = 0; i < blocks_.length(); i++) {
     DCHECK(limit > 0);
     Object** block = blocks_[i];
-    visitor->VisitRootPointers(Root::kEternalHandles, block,
-                               block + Min(limit, kSize));
+    visitor->VisitPointers(block, block + Min(limit, kSize));
     limit -= kSize;
   }
 }
 
-void EternalHandles::IterateNewSpaceRoots(RootVisitor* visitor) {
+
+void EternalHandles::IterateNewSpaceRoots(ObjectVisitor* visitor) {
   for (int i = 0; i < new_space_indices_.length(); i++) {
-    visitor->VisitRootPointer(Root::kEternalHandles,
-                              GetLocation(new_space_indices_[i]));
+    visitor->VisitPointer(GetLocation(new_space_indices_[i]));
   }
 }
 

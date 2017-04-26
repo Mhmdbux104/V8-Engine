@@ -129,25 +129,18 @@ class ConnectTask : public TaskRunner::Task {
 
 class DisconnectTask : public TaskRunner::Task {
  public:
-  explicit DisconnectTask(InspectorClientImpl* client, bool reset_inspector,
-                          v8::base::Semaphore* ready_semaphore)
-      : client_(client),
-        reset_inspector_(reset_inspector),
-        ready_semaphore_(ready_semaphore) {}
+  explicit DisconnectTask(InspectorClientImpl* client) : client_(client) {}
   virtual ~DisconnectTask() = default;
 
   bool is_inspector_task() final { return true; }
 
   void Run(v8::Isolate* isolate,
            const v8::Global<v8::Context>& global_context) {
-    client_->disconnect(reset_inspector_);
-    if (ready_semaphore_) ready_semaphore_->Signal();
+    client_->disconnect();
   }
 
  private:
   InspectorClientImpl* client_;
-  bool reset_inspector_;
-  v8::base::Semaphore* ready_semaphore_;
 };
 
 class CreateContextGroupTask : public TaskRunner::Task {
@@ -224,23 +217,16 @@ void InspectorClientImpl::connect(v8::Local<v8::Context> context) {
 
 void InspectorClientImpl::scheduleReconnect(
     v8::base::Semaphore* ready_semaphore) {
-  task_runner_->Append(
-      new DisconnectTask(this, /* reset_inspector */ true, nullptr));
+  task_runner_->Append(new DisconnectTask(this));
   task_runner_->Append(new ConnectTask(this, ready_semaphore));
 }
 
-void InspectorClientImpl::scheduleDisconnect(
-    v8::base::Semaphore* ready_semaphore) {
-  task_runner_->Append(
-      new DisconnectTask(this, /* reset_inspector */ false, ready_semaphore));
-}
-
-void InspectorClientImpl::disconnect(bool reset_inspector) {
+void InspectorClientImpl::disconnect() {
   for (const auto& it : sessions_) {
     states_[it.first] = it.second->stateJSON();
   }
   sessions_.clear();
-  if (reset_inspector) inspector_.reset();
+  inspector_.reset();
 }
 
 void InspectorClientImpl::scheduleCreateContextGroup(
@@ -373,7 +359,7 @@ class SendMessageToBackendTask : public TaskRunner::Task {
                       ->sessions_[context_group_id_]
                       .get();
       }
-      if (!session) return;
+      CHECK(session);
     }
     v8_inspector::StringView message_view(message_.start(), message_.length());
     session->dispatchProtocolMessage(message_view);

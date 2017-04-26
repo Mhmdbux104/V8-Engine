@@ -57,7 +57,8 @@ class AsmJsParser {
   // clang-format on
 
   struct FunctionImportInfo {
-    Vector<const char> function_name;
+    char* function_name;
+    size_t function_name_size;
     WasmModuleBuilder::SignatureMap cache;
   };
 
@@ -75,7 +76,8 @@ class AsmJsParser {
   };
 
   struct GlobalImport {
-    Vector<const char> import_name;
+    char* import_name;
+    size_t import_name_size;
     ValueType value_type;
     VarInfo* var_info;
   };
@@ -154,8 +156,8 @@ class AsmJsParser {
   // statements it's attached to.
   AsmJsScanner::token_t pending_label_;
 
-  // Global imports. The list of imported variables that are copied during
-  // module instantiation into a corresponding global variable.
+  // Global imports.
+  // NOTE: Holds the strings referenced in wasm-module-builder for imports.
   ZoneLinkedList<GlobalImport> global_imports_;
 
   Zone* zone() { return zone_; }
@@ -192,7 +194,7 @@ class AsmJsParser {
     }
   }
 
-  inline bool CheckForUnsigned(uint64_t* value) {
+  inline bool CheckForUnsigned(uint32_t* value) {
     if (scanner_.IsUnsigned()) {
       *value = scanner_.AsUnsigned();
       scanner_.Next();
@@ -202,7 +204,7 @@ class AsmJsParser {
     }
   }
 
-  inline bool CheckForUnsignedBelow(uint64_t limit, uint64_t* value) {
+  inline bool CheckForUnsignedBelow(uint32_t limit, uint32_t* value) {
     if (scanner_.IsUnsigned() && scanner_.AsUnsigned() < limit) {
       *value = scanner_.AsUnsigned();
       scanner_.Next();
@@ -226,15 +228,13 @@ class AsmJsParser {
                      ValueType vtype,
                      const WasmInitExpr& init = WasmInitExpr());
   void DeclareStdlibFunc(VarInfo* info, VarKind kind, AsmType* type);
-  void AddGlobalImport(Vector<const char> name, AsmType* type, ValueType vtype,
-                       bool mutable_variable, VarInfo* info);
 
   // Allocates a temporary local variable. The given {index} is absolute within
   // the function body, consider using {TemporaryVariableScope} when nesting.
   uint32_t TempVariable(int index);
 
-  // Preserves a copy of the scanner's current identifier string in the zone.
-  Vector<const char> CopyCurrentIdentifierString();
+  void AddGlobalImport(std::string name, AsmType* type, ValueType vtype,
+                       bool mutable_variable, VarInfo* info);
 
   // Use to set up block stack layers (including synthetic ones for if-else).
   // Begin/Loop/End below are implemented with these plus code generation.

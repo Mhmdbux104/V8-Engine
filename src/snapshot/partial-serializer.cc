@@ -41,7 +41,7 @@ void PartialSerializer::Serialize(Object** o, bool include_global_proxy) {
       context->set_math_random_cache(isolate_->heap()->undefined_value());
     }
   }
-  VisitRootPointer(Root::kPartialSnapshotCache, o);
+  VisitPointer(o);
   SerializeDeferredObjects();
   SerializeEmbedderFields();
   Pad();

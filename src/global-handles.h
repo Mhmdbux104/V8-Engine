@@ -18,7 +18,7 @@ namespace v8 {
 namespace internal {
 
 class HeapStats;
-class RootVisitor;
+class ObjectVisitor;
 
 // Structure for tracking global handles.
 // A single list keeps all the allocated global handles.
@@ -125,10 +125,10 @@ class GlobalHandles {
       GarbageCollector collector, const v8::GCCallbackFlags gc_callback_flags);
 
   // Iterates over all strong handles.
-  void IterateStrongRoots(RootVisitor* v);
+  void IterateStrongRoots(ObjectVisitor* v);
 
   // Iterates over all handles.
-  void IterateAllRoots(RootVisitor* v);
+  void IterateAllRoots(ObjectVisitor* v);
 
   // Iterates over all handles that have embedder-assigned class ID.
   void IterateAllRootsWithClassIds(v8::PersistentHandleVisitor* v);
@@ -142,7 +142,7 @@ class GlobalHandles {
   void IterateWeakRootsInNewSpaceWithClassIds(v8::PersistentHandleVisitor* v);
 
   // Iterates over all weak roots in heap.
-  void IterateWeakRoots(RootVisitor* v);
+  void IterateWeakRoots(ObjectVisitor* v);
 
   // Find all weak handles satisfying the callback predicate, mark
   // them as pending.
@@ -154,7 +154,7 @@ class GlobalHandles {
   // may also include old space objects).
 
   // Iterates over strong and dependent handles. See the node above.
-  void IterateNewSpaceStrongAndDependentRoots(RootVisitor* v);
+  void IterateNewSpaceStrongAndDependentRoots(ObjectVisitor* v);
 
   // Finds weak independent or partially independent handles satisfying
   // the callback predicate and marks them as pending. See the note above.
@@ -162,7 +162,7 @@ class GlobalHandles {
 
   // Iterates over weak independent or partially independent handles.
   // See the note above.
-  void IterateNewSpaceWeakIndependentRoots(RootVisitor* v);
+  void IterateNewSpaceWeakIndependentRoots(ObjectVisitor* v);
 
   // Finds weak independent or unmodified handles satisfying
   // the callback predicate and marks them as pending. See the note above.
@@ -172,7 +172,7 @@ class GlobalHandles {
   // Iterates over weak independent or unmodified handles.
   // See the note above.
   template <IterationMode mode>
-  void IterateNewSpaceWeakUnmodifiedRoots(RootVisitor* v);
+  void IterateNewSpaceWeakUnmodifiedRoots(ObjectVisitor* v);
 
   // Identify unmodified objects that are in weak state and marks them
   // unmodified
@@ -304,9 +304,9 @@ class EternalHandles {
   }
 
   // Iterates over all handles.
-  void IterateAllRoots(RootVisitor* visitor);
+  void IterateAllRoots(ObjectVisitor* visitor);
   // Iterates over all handles which might be in new space.
-  void IterateNewSpaceRoots(RootVisitor* visitor);
+  void IterateNewSpaceRoots(ObjectVisitor* visitor);
   // Rebuilds new space list.
   void PostGarbageCollectionProcessing(Heap* heap);
 

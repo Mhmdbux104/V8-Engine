@@ -5,7 +5,6 @@
 #ifndef V8_PARSING_PREPARSED_SCOPE_DATA_H_
 #define V8_PARSING_PREPARSED_SCOPE_DATA_H_
 
-#include <set>
 #include <unordered_map>
 #include <vector>
 
@@ -66,15 +65,8 @@ class PreParsedScopeData {
   // subscopes') variables.
   void SaveData(Scope* scope);
 
-  // Save data for a function we might skip later. The data is used later for
-  // creating a FunctionLiteral.
-  void AddSkippableFunction(int start_position,
-                            const PreParseData::FunctionData& function_data);
-
-  // Save variable allocation data for function which contains skippable
-  // functions.
-  void AddFunction(int start_position,
-                   const PreParseData::FunctionData& function_data);
+  // Saves data for a function that can be later skipped, or a function for
+  // which we save variable allocation data.
 
   // FIXME(marja): We need different kinds of data for the two types of
   // functions. For a skippable function we need the end position + the data
@@ -82,6 +74,8 @@ class PreParsedScopeData {
   // skippable functions, we need the data affecting context allocation status
   // of the variables (but e.g., no end position). Currently we just save the
   // same data for both. Here we can save less data.
+  void AddFunction(int start_position,
+                   const PreParseData::FunctionData& function_data);
 
   // Restores the information needed for allocating the Scopes's (and its
   // subscopes') variables.
@@ -95,7 +89,7 @@ class PreParsedScopeData {
 
   bool Producing() const { return !has_data_; }
 
-  PreParseData::FunctionData FindSkippableFunction(int start_pos) const;
+  PreParseData::FunctionData FindFunction(int start_pos) const;
 
  private:
   friend class ScopeTestHelper;
@@ -118,8 +112,6 @@ class PreParsedScopeData {
   PreParseData function_index_;
   // Start pos -> position in backing_store_.
   std::unordered_map<uint32_t, uint32_t> function_data_positions_;
-  // Start positions of skippable functions.
-  std::set<uint32_t> skippable_functions_;
 
   bool has_data_ = false;
 

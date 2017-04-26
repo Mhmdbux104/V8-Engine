@@ -6,9 +6,9 @@
 #include "testing/gmock/include/gmock/gmock.h"
 
 #include "src/v8.h"
-#include "src/wasm/wasm-interpreter.h"
 
-#include "test/common/wasm/wasm-macro-gen.h"
+#include "src/wasm/wasm-interpreter.h"
+#include "src/wasm/wasm-macro-gen.h"
 
 using testing::MakeMatcher;
 using testing::Matcher;
@@ -27,75 +27,68 @@ namespace wasm {
 #define TRANSFER_VOID 0
 #define TRANSFER_ONE 1
 
-struct ExpectedControlTransfer {
+struct ExpectedPcDelta {
   pc_t pc;
-  pcdiff_t pc_diff;
-  uint32_t sp_diff;
-  uint32_t target_arity;
+  pcdiff_t expected;
 };
 
 // For nicer error messages.
-class ControlTransferMatcher
-    : public MatcherInterface<const ControlTransferEntry&> {
+class ControlTransferMatcher : public MatcherInterface<const pcdiff_t&> {
  public:
-  explicit ControlTransferMatcher(pc_t pc,
-                                  const ExpectedControlTransfer& expected)
+  explicit ControlTransferMatcher(pc_t pc, const pcdiff_t& expected)
       : pc_(pc), expected_(expected) {}
 
   void DescribeTo(std::ostream* os) const override {
-    *os << "@" << pc_ << ": pcdiff = " << expected_.pc_diff
-        << ", spdiff = " << expected_.sp_diff
-        << ", target arity = " << expected_.target_arity;
+    *os << "@" << pc_ << " pcdiff = " << expected_;
   }
 
-  bool MatchAndExplain(const ControlTransferEntry& input,
+  bool MatchAndExplain(const pcdiff_t& input,
                        MatchResultListener* listener) const override {
-    if (input.pc_diff == expected_.pc_diff &&
-        input.sp_diff == expected_.sp_diff &&
-        input.target_arity == expected_.target_arity) {
-      return true;
+    if (input != expected_) {
+      *listener << "@" << pc_ << " pcdiff = " << input;
+      return false;
     }
-    *listener << "@" << pc_ << ": pcdiff = " << input.pc_diff
-              << ", spdiff = " << input.sp_diff
-              << ", target arity = " << input.target_arity;
-    return false;
+    return true;
   }
 
  private:
   pc_t pc_;
-  const ExpectedControlTransfer& expected_;
+  const pcdiff_t& expected_;
 };
 
 class ControlTransferTest : public TestWithZone {
  public:
   template <int code_len>
-  void CheckTransfers(
-      const byte (&code)[code_len],
-      std::initializer_list<ExpectedControlTransfer> expected_transfers) {
+  void CheckPcDeltas(const byte (&code)[code_len],
+                     std::initializer_list<ExpectedPcDelta> expected_deltas) {
     byte code_with_end[code_len + 1];  // NOLINT: code_len is a constant here
     memcpy(code_with_end, code, code_len);
     code_with_end[code_len] = kExprEnd;
 
     ControlTransferMap map = WasmInterpreter::ComputeControlTransfersForTesting(
-        zone(), nullptr, code_with_end, code_with_end + code_len + 1);
+        zone(), code_with_end, code_with_end + code_len + 1);
     // Check all control targets in the map.
-    for (auto& expected_transfer : expected_transfers) {
-      pc_t pc = expected_transfer.pc;
-      EXPECT_TRUE(map.count(pc) > 0) << "expected control target @" << pc;
-      if (!map.count(pc)) continue;
-      auto& entry = map[pc];
-      EXPECT_THAT(entry, MakeMatcher(new ControlTransferMatcher(
-                             pc, expected_transfer)));
+    for (auto& expected_delta : expected_deltas) {
+      pc_t pc = expected_delta.pc;
+      auto it = map.find(pc);
+      if (it == map.end()) {
+        EXPECT_TRUE(false) << "expected control target @" << pc;
+      } else {
+        pcdiff_t expected = expected_delta.expected;
+        pcdiff_t& target = it->second;
+        EXPECT_THAT(target,
+                    MakeMatcher(new ControlTransferMatcher(pc, expected)));
+      }
     }
 
     // Check there are no other control targets.
     CheckNoOtherTargets(code_with_end, code_with_end + code_len + 1, map,
-                        expected_transfers);
+                        expected_deltas);
   }
 
-  void CheckNoOtherTargets(
-      const byte* start, const byte* end, ControlTransferMap& map,
-      std::initializer_list<ExpectedControlTransfer> targets) {
+  void CheckNoOtherTargets(const byte* start, const byte* end,
+                           ControlTransferMap& map,
+                           std::initializer_list<ExpectedPcDelta> targets) {
     // Check there are no other control targets.
     for (pc_t pc = 0; start + pc < end; pc++) {
       bool found = false;
@@ -119,7 +112,7 @@ TEST_F(ControlTransferTest, SimpleIf) {
       kLocalVoid,     // @3
       kExprEnd        // @4
   };
-  CheckTransfers(code, {{2, 2, 0, 0}});
+  CheckPcDeltas(code, {{2, 2}});
 }
 
 TEST_F(ControlTransferTest, SimpleIf1) {
@@ -131,7 +124,7 @@ TEST_F(ControlTransferTest, SimpleIf1) {
       kExprNop,       // @4
       kExprEnd        // @5
   };
-  CheckTransfers(code, {{2, 3, 0, 0}});
+  CheckPcDeltas(code, {{2, 3}});
 }
 
 TEST_F(ControlTransferTest, SimpleIf2) {
@@ -144,7 +137,7 @@ TEST_F(ControlTransferTest, SimpleIf2) {
       kExprNop,       // @5
       kExprEnd        // @6
   };
-  CheckTransfers(code, {{2, 4, 0, 0}});
+  CheckPcDeltas(code, {{2, 4}});
 }
 
 TEST_F(ControlTransferTest, SimpleIfElse) {
@@ -156,7 +149,7 @@ TEST_F(ControlTransferTest, SimpleIfElse) {
       kExprElse,      // @4
       kExprEnd        // @5
   };
-  CheckTransfers(code, {{2, 3, 0, 0}, {4, 2, 0, 0}});
+  CheckPcDeltas(code, {{2, 3}, {4, 2}});
 }
 
 TEST_F(ControlTransferTest, SimpleIfElse_v1) {
@@ -172,7 +165,7 @@ TEST_F(ControlTransferTest, SimpleIfElse_v1) {
       0,              // @8
       kExprEnd        // @9
   };
-  CheckTransfers(code, {{2, 5, 0, 0}, {6, 4, 1, 0}});
+  CheckPcDeltas(code, {{2, 5}, {6, 4}});
 }
 
 TEST_F(ControlTransferTest, SimpleIfElse1) {
@@ -185,7 +178,7 @@ TEST_F(ControlTransferTest, SimpleIfElse1) {
       kExprNop,       // @5
       kExprEnd        // @6
   };
-  CheckTransfers(code, {{2, 3, 0, 0}, {4, 3, 0, 0}});
+  CheckPcDeltas(code, {{2, 3}, {4, 3}});
 }
 
 TEST_F(ControlTransferTest, IfBr) {
@@ -198,7 +191,7 @@ TEST_F(ControlTransferTest, IfBr) {
       0,              // @5
       kExprEnd        // @6
   };
-  CheckTransfers(code, {{2, 4, 0, 0}, {4, 3, 0, 0}});
+  CheckPcDeltas(code, {{2, 4}, {4, 3}});
 }
 
 TEST_F(ControlTransferTest, IfBrElse) {
@@ -212,7 +205,7 @@ TEST_F(ControlTransferTest, IfBrElse) {
       kExprElse,      // @6
       kExprEnd        // @7
   };
-  CheckTransfers(code, {{2, 5, 0, 0}, {4, 4, 0, 0}, {6, 2, 0, 0}});
+  CheckPcDeltas(code, {{2, 5}, {4, 4}, {6, 2}});
 }
 
 TEST_F(ControlTransferTest, IfElseBr) {
@@ -226,16 +219,15 @@ TEST_F(ControlTransferTest, IfElseBr) {
       0,              // @6
       kExprEnd        // @7
   };
-  CheckTransfers(code, {{2, 3, 0, 0}, {4, 4, 0, 0}, {5, 3, 0, 0}});
+  CheckPcDeltas(code, {{2, 3}, {4, 4}, {5, 3}});
 }
 
 TEST_F(ControlTransferTest, BlockEmpty) {
   byte code[] = {
       kExprBlock,  // @0
-      kLocalVoid,  // @1
-      kExprEnd     // @2
+      kExprEnd     // @1
   };
-  CheckTransfers(code, {});
+  CheckPcDeltas(code, {});
 }
 
 TEST_F(ControlTransferTest, Br0) {
@@ -246,7 +238,7 @@ TEST_F(ControlTransferTest, Br0) {
       0,           // @3
       kExprEnd     // @4
   };
-  CheckTransfers(code, {{2, 3, 0, 0}});
+  CheckPcDeltas(code, {{2, 3}});
 }
 
 TEST_F(ControlTransferTest, Br1) {
@@ -258,7 +250,7 @@ TEST_F(ControlTransferTest, Br1) {
       0,           // @4
       kExprEnd     // @5
   };
-  CheckTransfers(code, {{3, 3, 0, 0}});
+  CheckPcDeltas(code, {{3, 3}});
 }
 
 TEST_F(ControlTransferTest, Br_v1a) {
@@ -271,7 +263,7 @@ TEST_F(ControlTransferTest, Br_v1a) {
       0,              // @5
       kExprEnd        // @6
   };
-  CheckTransfers(code, {{4, 3, 1, 0}});
+  CheckPcDeltas(code, {{4, 3}});
 }
 
 TEST_F(ControlTransferTest, Br_v1b) {
@@ -284,7 +276,7 @@ TEST_F(ControlTransferTest, Br_v1b) {
       0,              // @5
       kExprEnd        // @6
   };
-  CheckTransfers(code, {{4, 3, 1, 0}});
+  CheckPcDeltas(code, {{4, 3}});
 }
 
 TEST_F(ControlTransferTest, Br_v1c) {
@@ -297,20 +289,7 @@ TEST_F(ControlTransferTest, Br_v1c) {
       0,              // @5
       kExprEnd        // @6
   };
-  CheckTransfers(code, {{4, 3, 0, 0}});
-}
-
-TEST_F(ControlTransferTest, Br_v1d) {
-  byte code[] = {
-      kExprBlock,     // @0
-      kLocalI32,      // @1
-      kExprI32Const,  // @2
-      0,              // @3
-      kExprBr,        // @4
-      0,              // @5
-      kExprEnd        // @6
-  };
-  CheckTransfers(code, {{4, 3, 1, 1}});
+  CheckPcDeltas(code, {{4, 3}});
 }
 
 TEST_F(ControlTransferTest, Br2) {
@@ -323,7 +302,7 @@ TEST_F(ControlTransferTest, Br2) {
       0,           // @5
       kExprEnd     // @6
   };
-  CheckTransfers(code, {{4, 3, 0, 0}});
+  CheckPcDeltas(code, {{4, 3}});
 }
 
 TEST_F(ControlTransferTest, Br0b) {
@@ -335,7 +314,7 @@ TEST_F(ControlTransferTest, Br0b) {
       kExprNop,    // @4
       kExprEnd     // @5
   };
-  CheckTransfers(code, {{2, 4, 0, 0}});
+  CheckPcDeltas(code, {{2, 4}});
 }
 
 TEST_F(ControlTransferTest, Br0c) {
@@ -348,7 +327,7 @@ TEST_F(ControlTransferTest, Br0c) {
       kExprNop,    // @5
       kExprEnd     // @6
   };
-  CheckTransfers(code, {{2, 5, 0, 0}});
+  CheckPcDeltas(code, {{2, 5}});
 }
 
 TEST_F(ControlTransferTest, SimpleLoop1) {
@@ -359,7 +338,7 @@ TEST_F(ControlTransferTest, SimpleLoop1) {
       0,           // @3
       kExprEnd     // @4
   };
-  CheckTransfers(code, {{2, -2, 0, 0}});
+  CheckPcDeltas(code, {{2, -2}});
 }
 
 TEST_F(ControlTransferTest, SimpleLoop2) {
@@ -371,7 +350,7 @@ TEST_F(ControlTransferTest, SimpleLoop2) {
       0,           // @4
       kExprEnd     // @5
   };
-  CheckTransfers(code, {{3, -3, 0, 0}});
+  CheckPcDeltas(code, {{3, -3}});
 }
 
 TEST_F(ControlTransferTest, SimpleLoopExit1) {
@@ -382,7 +361,7 @@ TEST_F(ControlTransferTest, SimpleLoopExit1) {
       1,           // @3
       kExprEnd     // @4
   };
-  CheckTransfers(code, {{2, 4, 0, 0}});
+  CheckPcDeltas(code, {{2, 4}});
 }
 
 TEST_F(ControlTransferTest, SimpleLoopExit2) {
@@ -394,7 +373,7 @@ TEST_F(ControlTransferTest, SimpleLoopExit2) {
       1,           // @4
       kExprEnd     // @5
   };
-  CheckTransfers(code, {{3, 4, 0, 0}});
+  CheckPcDeltas(code, {{3, 4}});
 }
 
 TEST_F(ControlTransferTest, BrTable0) {
@@ -408,7 +387,7 @@ TEST_F(ControlTransferTest, BrTable0) {
       U32V_1(0),      // @6
       kExprEnd        // @7
   };
-  CheckTransfers(code, {{4, 4, 0, 0}});
+  CheckPcDeltas(code, {{4, 4}});
 }
 
 TEST_F(ControlTransferTest, BrTable0_v1a) {
@@ -424,7 +403,7 @@ TEST_F(ControlTransferTest, BrTable0_v1a) {
       U32V_1(0),      // @8
       kExprEnd        // @9
   };
-  CheckTransfers(code, {{6, 4, 1, 0}});
+  CheckPcDeltas(code, {{6, 4}});
 }
 
 TEST_F(ControlTransferTest, BrTable0_v1b) {
@@ -440,7 +419,7 @@ TEST_F(ControlTransferTest, BrTable0_v1b) {
       U32V_1(0),      // @8
       kExprEnd        // @9
   };
-  CheckTransfers(code, {{6, 4, 1, 0}});
+  CheckPcDeltas(code, {{6, 4}});
 }
 
 TEST_F(ControlTransferTest, BrTable1) {
@@ -455,7 +434,7 @@ TEST_F(ControlTransferTest, BrTable1) {
       U32V_1(0),      // @7
       kExprEnd        // @8
   };
-  CheckTransfers(code, {{4, 5, 0, 0}, {5, 4, 0, 0}});
+  CheckPcDeltas(code, {{4, 5}, {5, 4}});
 }
 
 TEST_F(ControlTransferTest, BrTable2) {
@@ -474,29 +453,7 @@ TEST_F(ControlTransferTest, BrTable2) {
       kExprEnd,       // @11
       kExprEnd        // @12
   };
-  CheckTransfers(code, {{6, 6, 0, 0}, {7, 5, 0, 0}, {8, 5, 0, 0}});
-}
-
-TEST_F(ControlTransferTest, BiggerSpDiffs) {
-  byte code[] = {
-      kExprBlock,     // @0
-      kLocalI32,      // @1
-      kExprI32Const,  // @2
-      0,              // @3
-      kExprBlock,     // @4
-      kLocalVoid,     // @5
-      kExprI32Const,  // @6
-      0,              // @7
-      kExprI32Const,  // @8
-      0,              // @9
-      kExprBr,        // @10
-      0,              // @11
-      kExprBr,        // @12
-      1,              // @13
-      kExprEnd,       // @14
-      kExprEnd        // @15
-  };
-  CheckTransfers(code, {{10, 5, 2, 0}, {12, 4, 3, 1}});
+  CheckPcDeltas(code, {{6, 6}, {7, 5}, {8, 5}});
 }
 
 }  // namespace wasm

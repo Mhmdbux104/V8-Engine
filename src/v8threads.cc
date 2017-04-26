@@ -10,7 +10,6 @@
 #include "src/execution.h"
 #include "src/isolate-inl.h"
 #include "src/regexp/regexp-stack.h"
-#include "src/visitors.h"
 
 namespace v8 {
 
@@ -289,7 +288,7 @@ void ThreadManager::EagerlyArchiveThread() {
   state->LinkInto(ThreadState::IN_USE_LIST);
   char* to = state->data();
   // Ensure that data containing GC roots are archived first, and handle them
-  // in ThreadManager::Iterate(RootVisitor*).
+  // in ThreadManager::Iterate(ObjectVisitor*).
   to = isolate_->handle_scope_implementer()->ArchiveThread(to);
   to = isolate_->ArchiveThread(to);
   to = Relocatable::ArchiveState(isolate_, to);
@@ -321,7 +320,8 @@ bool ThreadManager::IsArchived() {
   return data != NULL && data->thread_state() != NULL;
 }
 
-void ThreadManager::Iterate(RootVisitor* v) {
+
+void ThreadManager::Iterate(ObjectVisitor* v) {
   // Expecting no threads during serialization/deserialization
   for (ThreadState* state = FirstThreadStateInUse();
        state != NULL;

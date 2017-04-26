@@ -16,7 +16,6 @@
 #include "src/log.h"
 #include "src/objects.h"
 #include "src/setup-isolate.h"
-#include "src/visitors.h"
 
 namespace v8 {
 namespace internal {
@@ -110,14 +109,14 @@ size_t Interpreter::GetDispatchTableIndex(Bytecode bytecode,
   return 0;
 }
 
-void Interpreter::IterateDispatchTable(RootVisitor* v) {
+void Interpreter::IterateDispatchTable(ObjectVisitor* v) {
   for (int i = 0; i < kDispatchTableSize; i++) {
     Address code_entry = dispatch_table_[i];
     Object* code = code_entry == nullptr
                        ? nullptr
                        : Code::GetCodeFromTargetAddress(code_entry);
     Object* old_code = code;
-    v->VisitRootPointer(Root::kDispatchTable, &code);
+    v->VisitPointer(&code);
     if (code != old_code) {
       dispatch_table_[i] = reinterpret_cast<Code*>(code)->entry();
     }

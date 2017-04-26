@@ -24,7 +24,6 @@ class Callable;
 class CompilationInfo;
 class CompilationJob;
 class SetupIsolateDelegate;
-class RootVisitor;
 
 namespace interpreter {
 
@@ -45,7 +44,7 @@ class Interpreter {
   Code* GetBytecodeHandler(Bytecode bytecode, OperandScale operand_scale);
 
   // GC support.
-  void IterateDispatchTable(RootVisitor* v);
+  void IterateDispatchTable(ObjectVisitor* v);
 
   // Disassembler support (only useful with ENABLE_DISASSEMBLER defined).
   const char* LookupNameOfBytecodeHandler(Code* code);

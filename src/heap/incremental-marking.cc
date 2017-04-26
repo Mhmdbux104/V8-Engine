@@ -17,7 +17,6 @@
 #include "src/heap/objects-visiting.h"
 #include "src/tracing/trace-event.h"
 #include "src/v8.h"
-#include "src/visitors.h"
 
 namespace v8 {
 namespace internal {
@@ -281,17 +280,15 @@ void IncrementalMarking::IterateBlackObject(HeapObject* object) {
   }
 }
 
-class IncrementalMarkingRootMarkingVisitor : public RootVisitor {
+class IncrementalMarkingRootMarkingVisitor : public ObjectVisitor {
  public:
   explicit IncrementalMarkingRootMarkingVisitor(
       IncrementalMarking* incremental_marking)
       : heap_(incremental_marking->heap()) {}
 
-  void VisitRootPointer(Root root, Object** p) override {
-    MarkObjectByPointer(p);
-  }
+  void VisitPointer(Object** p) override { MarkObjectByPointer(p); }
 
-  void VisitRootPointers(Root root, Object** start, Object** end) override {
+  void VisitPointers(Object** start, Object** end) override {
     for (Object** p = start; p < end; p++) MarkObjectByPointer(p);
   }
 
