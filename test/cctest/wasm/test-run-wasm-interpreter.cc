@@ -25,7 +25,7 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-TEST(Run_WasmInt8Const_i) {
+WASM_EXEC_TEST(Run_WasmInt8Const_i) {
   WasmRunner<int32_t> r(kExecuteInterpreted);
   const byte kExpectedValue = 109;
   // return(kExpectedValue)
@@ -33,14 +33,14 @@ TEST(Run_WasmInt8Const_i) {
   CHECK_EQ(kExpectedValue, r.Call());
 }
 
-TEST(Run_WasmIfElse) {
+WASM_EXEC_TEST(Run_WasmIfElse) {
   WasmRunner<int32_t, int32_t> r(kExecuteInterpreted);
   BUILD(r, WASM_IF_ELSE_I(WASM_GET_LOCAL(0), WASM_I32V_1(9), WASM_I32V_1(10)));
   CHECK_EQ(10, r.Call(0));
   CHECK_EQ(9, r.Call(1));
 }
 
-TEST(Run_WasmIfReturn) {
+WASM_EXEC_TEST(Run_WasmIfReturn) {
   WasmRunner<int32_t, int32_t> r(kExecuteInterpreted);
   BUILD(r, WASM_IF(WASM_GET_LOCAL(0), WASM_RETURN1(WASM_I32V_2(77))),
         WASM_I32V_2(65));
@@ -48,7 +48,7 @@ TEST(Run_WasmIfReturn) {
   CHECK_EQ(77, r.Call(1));
 }
 
-TEST(Run_WasmNopsN) {
+WASM_EXEC_TEST(Run_WasmNopsN) {
   const int kMaxNops = 10;
   byte code[kMaxNops + 2];
   for (int nops = 0; nops < kMaxNops; nops++) {
@@ -63,7 +63,7 @@ TEST(Run_WasmNopsN) {
   }
 }
 
-TEST(Run_WasmConstsN) {
+WASM_EXEC_TEST(Run_WasmConstsN) {
   const int kMaxConsts = 5;
   byte code[kMaxConsts * 3];
   int32_t expected = 0;
@@ -86,7 +86,7 @@ TEST(Run_WasmConstsN) {
   }
 }
 
-TEST(Run_WasmBlocksN) {
+WASM_EXEC_TEST(Run_WasmBlocksN) {
   const int kMaxNops = 10;
   const int kExtra = 5;
   byte code[kMaxNops + kExtra];
@@ -105,7 +105,7 @@ TEST(Run_WasmBlocksN) {
   }
 }
 
-TEST(Run_WasmBlockBreakN) {
+WASM_EXEC_TEST(Run_WasmBlockBreakN) {
   const int kMaxNops = 10;
   const int kExtra = 6;
   int run = 0;
@@ -131,7 +131,7 @@ TEST(Run_WasmBlockBreakN) {
   }
 }
 
-TEST(Run_Wasm_nested_ifs_i) {
+WASM_EXEC_TEST(Run_Wasm_nested_ifs_i) {
   WasmRunner<int32_t, int32_t, int32_t> r(kExecuteInterpreted);
 
   BUILD(
@@ -174,7 +174,7 @@ std::unique_ptr<int[]> Find(byte* code, size_t code_size, int n, ...) {
   return offsets;
 }
 
-TEST(Breakpoint_I32Add) {
+WASM_EXEC_TEST(Breakpoint_I32Add) {
   static const int kLocalsDeclSize = 1;
   static const int kNumBreakpoints = 3;
   byte code[] = {WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))};
@@ -217,7 +217,7 @@ TEST(Breakpoint_I32Add) {
   }
 }
 
-TEST(Step_I32Mul) {
+WASM_EXEC_TEST(Step_I32Mul) {
   static const int kTraceLength = 4;
   byte code[] = {WASM_I32_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))};
 
@@ -252,7 +252,7 @@ TEST(Step_I32Mul) {
   }
 }
 
-TEST(Breakpoint_I32And_disable) {
+WASM_EXEC_TEST(Breakpoint_I32And_disable) {
   static const int kLocalsDeclSize = 1;
   static const int kNumBreakpoints = 1;
   byte code[] = {WASM_I32_AND(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))};
@@ -295,7 +295,7 @@ TEST(Breakpoint_I32And_disable) {
   }
 }
 
-TEST(GrowMemory) {
+WASM_EXEC_TEST(GrowMemory) {
   {
     WasmRunner<int32_t, uint32_t> r(kExecuteInterpreted);
     r.module().AddMemory(WasmModule::kPageSize);
@@ -312,7 +312,7 @@ TEST(GrowMemory) {
   }
 }
 
-TEST(GrowMemoryPreservesData) {
+WASM_EXEC_TEST(GrowMemoryPreservesData) {
   int32_t index = 16;
   int32_t value = 2335;
   WasmRunner<int32_t, uint32_t> r(kExecuteInterpreted);
@@ -324,7 +324,7 @@ TEST(GrowMemoryPreservesData) {
   CHECK_EQ(value, r.Call(1));
 }
 
-TEST(GrowMemoryInvalidSize) {
+WASM_EXEC_TEST(GrowMemoryInvalidSize) {
   {
     // Grow memory by an invalid amount without initial memory.
     WasmRunner<int32_t, uint32_t> r(kExecuteInterpreted);
@@ -340,7 +340,7 @@ TEST(GrowMemoryInvalidSize) {
   }
 }
 
-TEST(TestPossibleNondeterminism) {
+WASM_EXEC_TEST(TestPossibleNondeterminism) {
   {
     WasmRunner<int32_t, float> r(kExecuteInterpreted);
     BUILD(r, WASM_I32_REINTERPRET_F32(WASM_GET_LOCAL(0)));
@@ -399,7 +399,7 @@ TEST(TestPossibleNondeterminism) {
   }
 }
 
-TEST(WasmInterpreterActivations) {
+WASM_EXEC_TEST(WasmInterpreterActivations) {
   WasmRunner<void> r(kExecuteInterpreted);
   Isolate* isolate = r.main_isolate();
   BUILD(r, WASM_NOP);
@@ -429,7 +429,7 @@ TEST(WasmInterpreterActivations) {
   CHECK_EQ(0, thread->NumActivations());
 }
 
-TEST(InterpreterLoadWithoutMemory) {
+WASM_EXEC_TEST(InterpreterLoadWithoutMemory) {
   WasmRunner<int32_t, int32_t> r(kExecuteInterpreted);
   BUILD(r, WASM_LOAD_MEM(MachineType::Int32(), WASM_GET_LOCAL(0)));
   CHECK_TRAP32(r.Call(0));
