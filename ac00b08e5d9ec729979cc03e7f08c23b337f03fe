@@ -141,6 +141,30 @@
       "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c77008_ddbe1643",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-04-26T09:36:21Z",
+      "side": 1,
+      "message": "You are right. We would still need expression positions to have correct source positions in the stack trace. Omitting them could confuse developers. We could omit them in case both left and right are string literals though, I think. That would not save any space in the AST node, but at least save some space in the source position table.",
+      "parentUuid": "4f014520_d0e3bb1f",
+      "range": {
+        "startLine": 332,
+        "startChar": 48,
+        "endLine": 332,
+        "endChar": 51
+      },
+      "revId": "ac00b08e5d9ec729979cc03e7f08c23b337f03fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
