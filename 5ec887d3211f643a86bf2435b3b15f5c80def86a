@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "eadbdd2f_c0d6971f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-26T15:04:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28fe2ae3_696850c3",
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48ba392f_83b67290",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -81,6 +99,30 @@
       "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b5f04f_00ccec50",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-26T15:04:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b670170_81188aad",
+      "range": {
+        "startLine": 2723,
+        "startChar": 4,
+        "endLine": 2723,
+        "endChar": 10
+      },
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +291,24 @@
       "side": 1,
       "message": "What would you want to gain by this change?",
       "parentUuid": "995644b4_907fad52",
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84d5cce2_f441ae06",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-26T15:04:58Z",
+      "side": 1,
+      "message": "I prepared a separate CL for this change. I will upload it once this CL has landed (cannot upload with a dependence on this one - gerrit complains...).",
+      "parentUuid": "92828ad4_f25be824",
       "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
