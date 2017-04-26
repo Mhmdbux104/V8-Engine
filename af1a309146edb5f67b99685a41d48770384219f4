@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbaf007b_4864fd6a",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2715,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-26T15:18:15Z",
+      "side": 1,
+      "message": "no need to \"return\"",
+      "range": {
+        "startLine": 2715,
+        "startChar": 4,
+        "endLine": 2715,
+        "endChar": 10
+      },
+      "revId": "af1a309146edb5f67b99685a41d48770384219f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b39190d_2655c11d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2959,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-26T15:18:15Z",
+      "side": 1,
+      "message": "no need to \"return\"",
+      "range": {
+        "startLine": 2959,
+        "startChar": 4,
+        "endLine": 2959,
+        "endChar": 10
+      },
+      "revId": "af1a309146edb5f67b99685a41d48770384219f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f23c83e0_6404967f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2984,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-26T15:18:15Z",
+      "side": 1,
+      "message": "consider replacing this with class inheritance for each task type, and then this becomes just a virtual call - unless that\u0027d complicate the design otherwise. (can be separate CL)",
+      "range": {
+        "startLine": 2984,
+        "startChar": 12,
+        "endLine": 2984,
+        "endChar": 13
+      },
+      "revId": "af1a309146edb5f67b99685a41d48770384219f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
