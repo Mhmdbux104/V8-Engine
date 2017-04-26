@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64d5d908_edd67fec",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-04-26T10:32:16Z",
+      "side": 1,
+      "message": "Note that the chromeperf graphs of the old tests will now end and new graphs will start from here.",
+      "range": {
+        "startLine": 425,
+        "startChar": 17,
+        "endLine": 425,
+        "endChar": 18
+      },
+      "revId": "2c460f6a267b21e80e27e9c5624b5670a6c4e1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
