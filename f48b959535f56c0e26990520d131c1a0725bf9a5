@@ -46,6 +46,30 @@
       "revId": "f48b959535f56c0e26990520d131c1a0725bf9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc288b4c_272788d6",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-26T16:09:23Z",
+      "side": 1,
+      "message": "I can see how it\u0027s not obvious the task gets scheduled. Not sure why it\u0027s error prone - because you can construct it on the stack?\n\nWhat about private ctors and a public template ScheduleNew?",
+      "parentUuid": "619bb9df_b202c38b",
+      "range": {
+        "startLine": 2694,
+        "startChar": 16,
+        "endLine": 2694,
+        "endChar": 27
+      },
+      "revId": "f48b959535f56c0e26990520d131c1a0725bf9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
