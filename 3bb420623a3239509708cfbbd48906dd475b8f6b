@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e26f79b_1180da66",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2685,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-26T17:24:33Z",
+      "side": 1,
+      "message": "Nit: please remove the word \"helper\" - it doesn\u0027t communicate anything (do we have \"harmers\"?). The CompileTask has a concise role: perform a compilation step and start the next one(s), if any.",
+      "range": {
+        "startLine": 2685,
+        "startChar": 7,
+        "endLine": 2685,
+        "endChar": 13
+      },
+      "revId": "3bb420623a3239509708cfbbd48906dd475b8f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
