@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "28fe2ae3_696850c3",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-26T06:37:52Z",
+      "side": 1,
+      "message": "I added this function intentionally to tightly couple the rejection of the promise and the deletion of the AsyncCompileJob. We always to resolve or reject a promise, and I see no reason why we would delete the AsyncCompileJob any later than that.",
+      "parentUuid": "665d5d33_fdcc521c",
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48ba392f_83b67290",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-04-25T15:57:53Z",
       "side": 1,
       "message": "Please drop this return. It\u0027s legal, but confusing ;)",
+      "range": {
+        "startLine": 2723,
+        "startChar": 4,
+        "endLine": 2723,
+        "endChar": 10
+      },
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b670170_81188aad",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-26T06:37:52Z",
+      "side": 1,
+      "message": "I placed this return explicitly here to indicate strongly that nothing should happen after this call. I will add a comment to emphasize this even more.",
+      "parentUuid": "48ba392f_83b67290",
       "range": {
         "startLine": 2723,
         "startChar": 4,
@@ -113,6 +155,24 @@
     },
     {
       "key": {
+        "uuid": "f0d4e019_36011b08",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-26T06:37:52Z",
+      "side": 1,
+      "message": "I delayed the RejectPromise now to happen not on Step 4 but after Step 4b in a separate DoSync job.",
+      "parentUuid": "b142fa79_7511c9c4",
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4bfb4ce_e06bc7c4",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -136,6 +196,30 @@
     },
     {
       "key": {
+        "uuid": "15816e2b_17e8fe8d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-26T06:37:52Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "d4bfb4ce_e06bc7c4",
+      "range": {
+        "startLine": 2963,
+        "startChar": 4,
+        "endLine": 2963,
+        "endChar": 10
+      },
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "995644b4_907fad52",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -147,6 +231,24 @@
       "writtenOn": "2017-04-25T16:27:58Z",
       "side": 1,
       "message": "This is now just a vtable call - so at this point, we could just model each phase as a derived class of Task (or AsyncCompileTask).",
+      "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92828ad4_f25be824",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-26T06:37:52Z",
+      "side": 1,
+      "message": "What would you want to gain by this change?",
+      "parentUuid": "995644b4_907fad52",
       "revId": "5ec887d3211f643a86bf2435b3b15f5c80def86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
