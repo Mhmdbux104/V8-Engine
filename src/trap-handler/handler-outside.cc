@@ -48,7 +48,8 @@ constexpr size_t HandlerDataSize(size_t num_protected_instructions) {
 }
 
 CodeProtectionInfo* CreateHandlerData(
-    void* base, size_t size, size_t num_protected_instructions,
+    const void* code_base, size_t code_size, const void* guarded_data_base,
+    size_t guarded_data_size, size_t num_protected_instructions,
     ProtectedInstructionData* protected_instructions) {
   const size_t alloc_size = HandlerDataSize(num_protected_instructions);
   CodeProtectionInfo* data =
@@ -58,8 +59,10 @@ CodeProtectionInfo* CreateHandlerData(
     return nullptr;
   }
 
-  data->base = base;
-  data->size = size;
+  data->code_base = code_base;
+  data->code_size = code_size;
+  data->guarded_base = guarded_data_base;
+  data->guarded_size = guarded_data_size;
   data->num_protected_instructions = num_protected_instructions;
 
   memcpy(data->instructions, protected_instructions,
@@ -68,22 +71,35 @@ CodeProtectionInfo* CreateHandlerData(
   return data;
 }
 
-void UpdateHandlerDataCodePointer(int index, void* base) {
+void UpdateHandlerDataCodePointer(int index, void* code_base) {
   MetadataLock lock;
   if (static_cast<size_t>(index) >= gNumCodeObjects) {
     abort();
   }
   CodeProtectionInfo* data = gCodeObjects[index].code_info;
-  data->base = base;
+  data->code_base = code_base;
 }
 
-int RegisterHandlerData(void* base, size_t size,
+void UpdateHandlerDataGuardRegion(int index, void* guard_base,
+                                  size_t guard_size) {
+  MetadataLock lock;
+  if (static_cast<size_t>(index) >= gNumCodeObjects) {
+    abort();
+  }
+  CodeProtectionInfo* data = gCodeObjects[index].code_info;
+  data->guarded_base = guard_base;
+  data->guarded_size = guard_size;
+}
+
+int RegisterHandlerData(const void* base, size_t size,
+                        const void* guarded_data_base, size_t guarded_data_size,
                         size_t num_protected_instructions,
                         ProtectedInstructionData* protected_instructions) {
   // TODO(eholk): in debug builds, make sure this data isn't already registered.
 
-  CodeProtectionInfo* data = CreateHandlerData(
-      base, size, num_protected_instructions, protected_instructions);
+  CodeProtectionInfo* data =
+      CreateHandlerData(base, size, guarded_data_base, guarded_data_size,
+                        num_protected_instructions, protected_instructions);
 
   if (data == nullptr) {
     abort();

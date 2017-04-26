@@ -179,6 +179,21 @@ bool CodeSpecialization::ApplyToWasmCode(Code* code,
   bool reloc_direct_calls = !relocate_direct_calls_instance.is_null();
   bool reloc_objects = has_objects_to_relocate;
 
+  if (trap_handler::UseTrapHandler() && reloc_mem_addr) {
+    const int index = code->trap_handler_index()->value();
+    // If the index is less than zero, it means we didn't register handler data.
+    // This happens when the function does not access memory.
+    if (index >= 0) {
+      if (new_mem_start != nullptr) {
+        trap_handler::UpdateHandlerDataGuardRegion(
+            index, GetGuardRegionStartFromMemoryStart(new_mem_start),
+            kTotalGuardRegionSize);
+      } else {
+        trap_handler::UpdateHandlerDataGuardRegion(index, nullptr, 0);
+      }
+    }
+  }
+
   int reloc_mode = 0;
   auto add_mode = [&reloc_mode](bool cond, RelocInfo::Mode mode) {
     if (cond) reloc_mode |= RelocInfo::ModeMask(mode);
