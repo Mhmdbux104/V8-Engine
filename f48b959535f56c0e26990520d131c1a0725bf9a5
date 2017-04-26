@@ -70,6 +70,30 @@
       "revId": "f48b959535f56c0e26990520d131c1a0725bf9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c7bec2_fa8f5a36",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-26T16:38:09Z",
+      "side": 1,
+      "message": "Which means just adding a protected default constructor, right? +1 then.",
+      "parentUuid": "fc288b4c_272788d6",
+      "range": {
+        "startLine": 2694,
+        "startChar": 16,
+        "endLine": 2694,
+        "endChar": 27
+      },
+      "revId": "f48b959535f56c0e26990520d131c1a0725bf9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
