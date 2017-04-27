@@ -2702,13 +2702,7 @@ void Shell::EmptyMessageQueues(Isolate* isolate) {
     // Run the idle tasks.
     v8::platform::RunIdleTasks(g_platform, isolate,
                                50.0 / base::Time::kMillisecondsPerSecond);
-    // If there are still outstanding waiters, sleep a little (to wait for
-    // background tasks) and then try everything again.
-    if (reinterpret_cast<i::Isolate*>(isolate)->GetWaitCountForTesting() > 0) {
-      base::OS::Sleep(base::TimeDelta::FromMilliseconds(1));
-    } else {
-      break;
-    }
+    if (!reinterpret_cast<i::Isolate*>(isolate)->WaitForWork()) break;
   }
 }
 
