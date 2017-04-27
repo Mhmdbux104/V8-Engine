@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b7bc8ef_146cdc32",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-27T12:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba55d60_83235782",
+      "revId": "05c7f0f155ee8492840e1dc175e253c8c4ba696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9bea3dc_724afd81",
         "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-27T12:32:00Z",
       "side": 1,
       "message": "If the job is guaranteed to run on the main thread you do not have to allocate an RCS object and simply reuse the one on isolate_-\u003ecounters()-\u003eruntime_call_stats()",
+      "revId": "05c7f0f155ee8492840e1dc175e253c8c4ba696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4df4072c_0379a948",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-04-27T12:40:55Z",
+      "side": 1,
+      "message": "Job is just prepared to run on main thread, but in can run either on main thread or bg thread.",
+      "parentUuid": "b9bea3dc_724afd81",
       "revId": "05c7f0f155ee8492840e1dc175e253c8c4ba696b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
