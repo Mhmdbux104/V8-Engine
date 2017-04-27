@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4310522e_baf0b216",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-27T09:24:56Z",
+      "side": 1,
+      "message": "Would it make sense to use this type for the parameter already, and move the cast to the caller? (Just a proposal.)",
+      "range": {
+        "startLine": 67,
+        "startChar": 22,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "63e97d7139a5bfbda55bd819ee9ba0e047e637b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9c99bb_a17c599e",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-04-27T09:24:56Z",
+      "side": 1,
+      "message": "nit: This can be combined with the assignment two lines below.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 30
+      },
+      "revId": "63e97d7139a5bfbda55bd819ee9ba0e047e637b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
