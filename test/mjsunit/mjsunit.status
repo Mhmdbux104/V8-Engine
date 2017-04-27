@@ -692,6 +692,10 @@
   'math-*': [SKIP],
   'unicode-test': [SKIP],
   'whitespaces': [SKIP],
+
+  # BUG(v8:6320)
+  'regress/wasm/regression-699485': [SKIP],
+  'regress/regress-6196': [SKIP],
 }],  # variant == wasm_traps
 
 ]
