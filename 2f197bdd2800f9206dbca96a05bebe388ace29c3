@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a260faf_7e0b80c9",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-04-27T07:50:30Z",
+      "side": 1,
+      "message": "Maybe also provide a working example for one of the public benchmarks, like js-tests.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 25,
+        "endLine": 1004,
+        "endChar": 78
+      },
+      "revId": "2f197bdd2800f9206dbca96a05bebe388ace29c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
