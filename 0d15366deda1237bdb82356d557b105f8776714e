@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "892c4712_1c1c43dc",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.gyp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-27T12:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76d3f3a1_8179c60e",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "0d15366deda1237bdb82356d557b105f8776714e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb9469c3_5d61b08b",
         "filename": "tools/update-wasm-spec-tests.sh",
         "patchSetId": 1
