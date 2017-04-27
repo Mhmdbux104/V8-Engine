@@ -17,12 +17,11 @@ class JSArrayBuffer;
 class AsmJs {
  public:
   static MaybeHandle<FixedArray> CompileAsmViaWasm(CompilationInfo* info);
-  static bool IsStdlibValid(Isolate* isolate, Handle<FixedArray> wasm_data,
-                            Handle<JSReceiver> stdlib);
   static MaybeHandle<Object> InstantiateAsmWasm(Isolate* isolate,
                                                 Handle<FixedArray> wasm_data,
-                                                Handle<JSArrayBuffer> memory,
-                                                Handle<JSReceiver> foreign);
+                                                Handle<JSReceiver> stdlib,
+                                                Handle<JSReceiver> foreign,
+                                                Handle<JSArrayBuffer> memory);
 };
 
 }  // namespace internal
