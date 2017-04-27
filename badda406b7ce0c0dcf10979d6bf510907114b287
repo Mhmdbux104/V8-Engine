@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dc50f7e_234a5c80",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-04-27T18:30:57Z",
+      "side": 1,
+      "message": "Does the second failure signature have something to do with memory as well?  My understanding from the offline discussions is that enable_guard_regions should just be false for asmjs modules.",
+      "range": {
+        "startLine": 698,
+        "startChar": 19,
+        "endLine": 698,
+        "endChar": 23
+      },
+      "revId": "badda406b7ce0c0dcf10979d6bf510907114b287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
