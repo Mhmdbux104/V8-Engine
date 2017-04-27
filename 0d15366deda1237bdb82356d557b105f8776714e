@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56e4ece7_0b0f91b0",
+        "filename": "test/wasm-spec-tests/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-04-27T11:01:36Z",
+      "side": 1,
+      "message": "c/p relic?",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "0d15366deda1237bdb82356d557b105f8776714e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9469c3_5d61b08b",
+        "filename": "tools/update-wasm-spec-tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-04-27T11:01:36Z",
+      "side": 1,
+      "message": "Maybe keep this tool in one of the wasm test directories? The tools main folder is so overrun already...",
+      "revId": "0d15366deda1237bdb82356d557b105f8776714e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
