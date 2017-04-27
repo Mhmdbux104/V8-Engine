@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ba55d60_83235782",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-27T12:32:00Z",
+      "side": 1,
+      "message": "Could we put this behind a FLAG_runtime_stats check? RuntimeCallStats is a fairly large object.",
+      "revId": "05c7f0f155ee8492840e1dc175e253c8c4ba696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9bea3dc_724afd81",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-27T12:32:00Z",
+      "side": 1,
+      "message": "If the job is guaranteed to run on the main thread you do not have to allocate an RCS object and simply reuse the one on isolate_-\u003ecounters()-\u003eruntime_call_stats()",
+      "revId": "05c7f0f155ee8492840e1dc175e253c8c4ba696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5fef43_f46574ab",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-04-27T12:32:00Z",
+      "side": 1,
+      "message": "if you do my hack above you can skip this if the runtime_call_stats() \u003d\u003d main_call_stats",
+      "revId": "05c7f0f155ee8492840e1dc175e253c8c4ba696b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
