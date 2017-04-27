@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fe606c1_7353a0be",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-04-27T11:32:00Z",
+      "side": 1,
+      "message": "What\u0027s wrong with stress_compaction?",
+      "range": {
+        "startLine": 533,
+        "startChar": 30,
+        "endLine": 533,
+        "endChar": 35
+      },
+      "revId": "0dc3529fb4ab0bce91ae79a70f4f07f62a603a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
