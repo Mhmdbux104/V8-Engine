@@ -2625,11 +2625,13 @@ class AsyncCompileJob {
   }
 
   void Start() {
+    isolate_->StartVirtualTask();
     DoAsync<DecodeModule>();  // --
   }
 
   ~AsyncCompileJob() {
     for (auto d : deferred_handles_) delete d;
+    isolate_->VirtualTaskEnded();
   }
 
  private:
