@@ -194,6 +194,34 @@ class ElementsAccessor {
   virtual Handle<FixedArray> CreateListFromArray(Isolate* isolate,
                                                  Handle<JSArray> array) = 0;
 
+  // TODO(petermarshall): Find somewhere for these helpers to live.
+  static void CopyObjectToObjectElements(FixedArrayBase* from_base,
+                                         ElementsKind from_kind,
+                                         uint32_t from_start,
+                                         FixedArrayBase* to_base,
+                                         ElementsKind to_kind,
+                                         uint32_t to_start, int raw_copy_size);
+
+  static void CopyDictionaryToObjectElements(
+      FixedArrayBase* from_base, uint32_t from_start, FixedArrayBase* to_base,
+      ElementsKind to_kind, uint32_t to_start, int raw_copy_size);
+
+  static void SortIndices(
+      Handle<FixedArray> indices, uint32_t sort_size,
+      WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER);
+
+  static Maybe<bool> IncludesValueSlowPath(Isolate* isolate,
+                                           Handle<JSObject> receiver,
+                                           Handle<Object> value,
+                                           uint32_t start_from,
+                                           uint32_t length);
+
+  static Maybe<int64_t> IndexOfValueSlowPath(Isolate* isolate,
+                                             Handle<JSObject> receiver,
+                                             Handle<Object> value,
+                                             uint32_t start_from,
+                                             uint32_t length);
+
  protected:
   friend class LookupIterator;
 
@@ -229,8 +257,54 @@ void CheckArrayAbuse(Handle<JSObject> obj, const char* op, uint32_t index,
                      bool allow_appending = false);
 
 MUST_USE_RESULT MaybeHandle<Object> ArrayConstructInitializeElements(
-    Handle<JSArray> array,
-    Arguments* args);
+    Handle<JSArray> array, Arguments* args);
+
+static const int kPackedSizeNotKnown = -1;
+
+// TODO(petermarshall): Does everything below need to be exported? Probably not.
+template <ElementsKind Kind>
+class ElementsKindTraits {
+ public:
+  typedef FixedArrayBase BackingStore;
+};
+
+// First argument in list is the accessor class, the second argument is the
+// accessor ElementsKind, and the third is the backing store class.  Use the
+// fast element handler for smi-only arrays.  The implementation is currently
+// identical.  Note that the order must match that of the ElementsKind enum for
+// the |accessor_array[]| below to work.
+#define ELEMENTS_LIST(V)                                                     \
+  V(FastPackedSmiAccessor, FAST_SMI_ELEMENTS, FixedArray)                    \
+  V(FastHoleySmiAccessor, FAST_HOLEY_SMI_ELEMENTS, FixedArray)               \
+  V(FastPackedObjectAccessor, FAST_ELEMENTS, FixedArray)                     \
+  V(FastHoleyObjectAccessor, FAST_HOLEY_ELEMENTS, FixedArray)                \
+  V(FastPackedDoubleAccessor, FAST_DOUBLE_ELEMENTS, FixedDoubleArray)        \
+  V(FastHoleyDoubleAccessor, FAST_HOLEY_DOUBLE_ELEMENTS, FixedDoubleArray)   \
+  V(DictionaryAccessor, DICTIONARY_ELEMENTS, SeededNumberDictionary)         \
+  V(FastSloppyArgumentsAccessor, FAST_SLOPPY_ARGUMENTS_ELEMENTS, FixedArray) \
+  V(SlowSloppyArgumentsAccessor, SLOW_SLOPPY_ARGUMENTS_ELEMENTS, FixedArray) \
+  V(FastStringWrapperAccessor, FAST_STRING_WRAPPER_ELEMENTS, FixedArray)     \
+  V(SlowStringWrapperAccessor, SLOW_STRING_WRAPPER_ELEMENTS, FixedArray)     \
+  V(FixedUint8ElementsAccessor, UINT8_ELEMENTS, FixedUint8Array)             \
+  V(FixedInt8ElementsAccessor, INT8_ELEMENTS, FixedInt8Array)                \
+  V(FixedUint16ElementsAccessor, UINT16_ELEMENTS, FixedUint16Array)          \
+  V(FixedInt16ElementsAccessor, INT16_ELEMENTS, FixedInt16Array)             \
+  V(FixedUint32ElementsAccessor, UINT32_ELEMENTS, FixedUint32Array)          \
+  V(FixedInt32ElementsAccessor, INT32_ELEMENTS, FixedInt32Array)             \
+  V(FixedFloat32ElementsAccessor, FLOAT32_ELEMENTS, FixedFloat32Array)       \
+  V(FixedFloat64ElementsAccessor, FLOAT64_ELEMENTS, FixedFloat64Array)       \
+  V(FixedUint8ClampedElementsAccessor, UINT8_CLAMPED_ELEMENTS,               \
+    FixedUint8ClampedArray)
+
+#define ELEMENTS_TRAITS(Class, KindParam, Store) \
+  template <>                                    \
+  class ElementsKindTraits<KindParam> {          \
+   public: /* NOLINT */                          \
+    static const ElementsKind Kind = KindParam;  \
+    typedef Store BackingStore;                  \
+  };
+ELEMENTS_LIST(ELEMENTS_TRAITS)
+#undef ELEMENTS_TRAITS
 
 }  // namespace internal
 }  // namespace v8
