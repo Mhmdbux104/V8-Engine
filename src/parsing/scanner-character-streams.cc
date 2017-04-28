@@ -4,6 +4,8 @@
 
 #include "src/parsing/scanner-character-streams.h"
 
+#include <memory>
+
 #include "include/v8.h"
 #include "src/counters.h"
 #include "src/globals.h"
@@ -457,97 +459,181 @@ size_t Utf8ExternalStreamingStream::FillBuffer(size_t position) {
 namespace {
 
 struct Chunk {
+  Chunk()
+      : data(nullptr),
+        byte_length(0),
+        byte_pos(0),
+        next(nullptr),
+        prev(nullptr) {}
+  Chunk(const uint8_t* data, size_t byte_length, size_t byte_pos, Chunk* prev)
+      : data(data),
+        byte_length(byte_length),
+        byte_pos(byte_pos),
+        next(nullptr),
+        prev(prev) {}
+  ~Chunk() { delete[] data; }
   const uint8_t* data;
   size_t byte_length;
   size_t byte_pos;
+  base::AtomicValue<Chunk*> next;
+  Chunk* prev;
 };
 
-typedef std::vector<struct Chunk> Chunks;
-
-void DeleteChunks(Chunks& chunks) {
-  for (size_t i = 0; i < chunks.size(); i++) delete[] chunks[i].data;
-}
-
-// Return the chunk index for the chunk containing position.
-// If position is behind the end of the stream, the index of the last,
-// zero-length chunk is returned.
-size_t FindChunk(Chunks& chunks, ScriptCompiler::ExternalSourceStream* source,
-                 size_t position, RuntimeCallStats* stats) {
-  size_t end_pos =
-      chunks.empty() ? 0 : (chunks.back().byte_pos + chunks.back().byte_length);
-
-  // Get more data if needed. We usually won't enter the loop body.
-  bool out_of_data = !chunks.empty() && chunks.back().byte_length == 0;
-  {
-    RuntimeCallTimerScope scope(stats, &RuntimeCallStats::GetMoreDataCallback);
-    while (!out_of_data && end_pos <= position + 1) {
-      const uint8_t* chunk = nullptr;
-      size_t len = source->GetMoreData(&chunk);
-
-      chunks.push_back({chunk, len, end_pos});
-      end_pos += len;
-      out_of_data = (len == 0);
+class Chunks {
+ public:
+  Chunks(ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
+      : source_(source), stats_(stats), current(&start), last(&start) {}
+  Chunks(const Chunks& other) = default;
+  ~Chunks() {
+    Chunk* next;
+    for (Chunk* chunk = start.next.Value(); chunk; chunk = next) {
+      next = chunk->next.Value();
+      delete chunk;
     }
   }
+  // Return the chunk containing the position.
+  // If position is behind the end of the stream, nullptr is returned.
+  Chunk* Seek(size_t position) {
+    size_t end_pos = last->byte_pos + last->byte_length;
+    DCHECK_IMPLIES(last == &start, end_pos == 0);
+    // Get more data if needed. We usually won't enter the loop body.
+    bool out_of_data = last != &start && last->byte_length == 0;
+    {
+      RuntimeCallTimerScope scope(stats_,
+                                  &RuntimeCallStats::GetMoreDataCallback);
+      while (!out_of_data && end_pos <= position + 1) {
+        const uint8_t* chunk = nullptr;
+        size_t len = source_->GetMoreData(&chunk);
 
-  // Here, we should always have at least one chunk, and we either have the
-  // chunk we were looking for, or we're out of data. Also, out_of_data and
-  // end_pos are current (and designate whether we have exhausted the stream,
-  // and the length of data received so far, respectively).
-  DCHECK(!chunks.empty());
-  DCHECK_EQ(end_pos, chunks.back().byte_pos + chunks.back().byte_length);
-  DCHECK_EQ(out_of_data, chunks.back().byte_length == 0);
-  DCHECK(position < end_pos || out_of_data);
+        Chunk* added = new Chunk(chunk, len, end_pos, last);
+        last->next.SetValue(added);
+        last = added;
+        end_pos += len;
+        out_of_data = (len == 0);
+      }
+    }
+    // Here, we should always have at least one chunk, and we either have the
+    // chunk we were looking for, or we're out of data. Also, out_of_data and
+    // end_pos are current (and designate whether we have exhausted the stream,
+    // and the length of data received so far, respectively).
+    DCHECK_NOT_NULL(last);
+    DCHECK_EQ(end_pos, last->byte_pos + last->byte_length);
+    DCHECK_EQ(out_of_data, last->byte_length == 0);
+    DCHECK(position < end_pos || out_of_data);
 
-  // Edge case: position is behind the end of stream: Return the last (length 0)
-  // chunk to indicate the end of the stream.
-  if (position >= end_pos) {
-    DCHECK(out_of_data);
-    return chunks.size() - 1;
+    // Edge case: position is behind the end of stream: Return nullptr.
+    if (position >= end_pos) {
+      DCHECK(out_of_data);
+      return nullptr;
+    }
+
+    // We almost always 'stream', meaning we want data from the next chunk
+    DCHECK_NOT_NULL(current);
+    if (position >= current->byte_pos) {
+      Chunk* first = start.next.Value();
+      if (position < first->byte_pos + first->byte_length) {
+        current = first;
+      }
+      DCHECK_NOT_NULL(current);
+      while (position >= current->byte_pos + current->byte_length) {
+        current = current->next.Value();
+        DCHECK_NOT_NULL(current);
+      }
+    } else {
+      if (last->byte_pos >= position) {
+        current = last;
+      }
+      DCHECK_NOT_NULL(current);
+      while (position < current->byte_pos) {
+        current = current->prev;
+        DCHECK_NOT_NULL(current);
+      }
+    }
+    DCHECK_LE(current->byte_pos, position);
+    DCHECK_LT(position, current->byte_pos + current->byte_length);
+    return current;
   }
 
-  // We almost always 'stream', meaning we want data from the last chunk, so
-  // let's look at chunks back-to-front.
-  size_t chunk_no = chunks.size() - 1;
-  while (chunks[chunk_no].byte_pos > position) {
-    DCHECK_NE(chunk_no, 0u);
-    chunk_no--;
+ private:
+  friend class ChunksView;
+  ScriptCompiler::ExternalSourceStream* source_;
+  RuntimeCallStats* stats_;
+  Chunk start;
+  Chunk* current;
+  Chunk* last;
+};
+
+class ChunksView {
+ public:
+  explicit ChunksView(std::shared_ptr<Chunks> chunks)
+      : chunks_(chunks), current(&chunks->start) {}
+  Chunk* Seek(size_t position) {
+    // We almost always 'stream', meaning we want data from the next chunk
+    if (position >= current->byte_pos) {
+      while (current && position >= current->byte_pos + current->byte_length) {
+        current = current->next.Value();
+        DCHECK_NOT_NULL(current);
+      }
+    } else {
+      while (position < current->byte_pos) {
+        current = current->prev;
+        DCHECK_NOT_NULL(current);
+      }
+    }
+    DCHECK_IMPLIES(current, current->byte_pos >= position);
+    DCHECK_IMPLIES(current,
+                   position < current->byte_pos + current->byte_length);
+    return current;
   }
-  DCHECK_LE(chunks[chunk_no].byte_pos, position);
-  DCHECK_LT(position, chunks[chunk_no].byte_pos + chunks[chunk_no].byte_length);
-  return chunk_no;
-}
+
+ private:
+  std::shared_ptr<Chunks> chunks_;
+  Chunk* current;
+};
 
 }  // anonymous namespace
+
+class OneByteStreamingStreamView;
+class TwoByteStreamingStreamView;
 
 // ----------------------------------------------------------------------------
 // OneByteExternalStreamingStream
 //
 // A stream of latin-1 encoded, chunked data.
 
-class OneByteExternalStreamingStream : public BufferedUtf16CharacterStream {
- public:
-  explicit OneByteExternalStreamingStream(
-      ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
-      : source_(source), stats_(stats) {}
-  ~OneByteExternalStreamingStream() override { DeleteChunks(chunks_); }
-
+template <typename Impl>
+class OneByteExternalStreamingBase : public BufferedUtf16CharacterStream {
  protected:
   size_t FillBuffer(size_t position) override;
 
  private:
-  Chunks chunks_;
-  ScriptCompiler::ExternalSourceStream* source_;
-  RuntimeCallStats* stats_;
+  // All implementation-specific methods must be called through this.
+  Impl* impl() { return static_cast<Impl*>(this); }
 };
 
-size_t OneByteExternalStreamingStream::FillBuffer(size_t position) {
-  const Chunk& chunk = chunks_[FindChunk(chunks_, source_, position, stats_)];
-  if (chunk.byte_length == 0) return 0;
+class OneByteExternalStreamingStream
+    : public OneByteExternalStreamingBase<OneByteExternalStreamingStream> {
+ public:
+  explicit OneByteExternalStreamingStream(
+      ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
+      : chunks_(std::make_shared<Chunks>(source, stats)) {}
+  OneByteStreamingStreamView* createView() const;
 
-  size_t start_pos = position - chunk.byte_pos;
-  size_t len = i::Min(kBufferSize, chunk.byte_length - start_pos);
-  i::CopyCharsUnsigned(buffer_, chunk.data + start_pos, len);
+ private:
+  friend class OneByteExternalStreamingBase<OneByteExternalStreamingStream>;
+  friend class OneByteStreamingStreamView;
+  Chunks& chunks() { return *chunks_; }
+  std::shared_ptr<Chunks> chunks_;
+};
+
+template <typename Impl>
+size_t OneByteExternalStreamingBase<Impl>::FillBuffer(size_t position) {
+  Chunk* chunk = impl()->chunks().Seek(position);
+  if (!chunk) return 0;
+
+  size_t start_pos = position - chunk->byte_pos;
+  size_t len = i::Min(kBufferSize, chunk->byte_length - start_pos);
+  i::CopyCharsUnsigned(buffer_, chunk->data + start_pos, len);
   return len;
 }
 
@@ -560,63 +646,67 @@ size_t OneByteExternalStreamingStream::FillBuffer(size_t position) {
 // of complexity. This stream avoid all data copying, except for characters
 // that cross chunk boundaries.
 
-class TwoByteExternalStreamingStream : public Utf16CharacterStream {
+template <typename Impl>
+class TwoByteExternalStreamingBase : public Utf16CharacterStream {
  public:
-  explicit TwoByteExternalStreamingStream(
-      ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats);
-  ~TwoByteExternalStreamingStream() override;
+  TwoByteExternalStreamingBase()
+      : Utf16CharacterStream(&one_char_buffer_, &one_char_buffer_,
+                             &one_char_buffer_, 0),
+        one_char_buffer_(0) {}
 
- protected:
+ private:
   bool ReadBlock() override;
 
-  Chunks chunks_;
-  ScriptCompiler::ExternalSourceStream* source_;
-  RuntimeCallStats* stats_;
   uc16 one_char_buffer_;
+
+ private:
+  // All implementation-specific methods must be called through this.
+  Impl* impl() { return static_cast<Impl*>(this); }
 };
 
-TwoByteExternalStreamingStream::TwoByteExternalStreamingStream(
-    ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
-    : Utf16CharacterStream(&one_char_buffer_, &one_char_buffer_,
-                           &one_char_buffer_, 0),
-      source_(source),
-      stats_(stats),
-      one_char_buffer_(0) {}
+class TwoByteExternalStreamingStream
+    : public TwoByteExternalStreamingBase<TwoByteExternalStreamingStream> {
+ public:
+  explicit TwoByteExternalStreamingStream(
+      ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
+      : chunks_(std::make_shared<Chunks>(source, stats)) {}
+  TwoByteStreamingStreamView* createView() const;
 
-TwoByteExternalStreamingStream::~TwoByteExternalStreamingStream() {
-  DeleteChunks(chunks_);
-}
+ private:
+  friend class TwoByteExternalStreamingBase<TwoByteExternalStreamingStream>;
+  friend class TwoByteStreamingStreamView;
+  Chunks& chunks() { return *chunks_; }
+  std::shared_ptr<Chunks> chunks_;
+};
 
-bool TwoByteExternalStreamingStream::ReadBlock() {
+template <typename Impl>
+bool TwoByteExternalStreamingBase<Impl>::ReadBlock() {
   size_t position = pos();
 
   // We'll search for the 2nd byte of our character, to make sure we
   // have enough data for at least one character.
-  size_t chunk_no = FindChunk(chunks_, source_, 2 * position + 1, stats_);
+  Chunk* chunk = impl()->chunks().Seek(2 * position + 1);
 
   // Out of data? Return 0.
-  if (chunks_[chunk_no].byte_length == 0) {
+  if (!chunk) {
     buffer_cursor_ = buffer_start_;
     buffer_end_ = buffer_start_;
     return false;
   }
 
-  Chunk& current = chunks_[chunk_no];
-
   // Annoying edge case: Chunks may not be 2-byte aligned, meaning that a
   // character may be split between the previous and the current chunk.
   // If we find such a lonely byte at the beginning of the chunk, we'll use
   // one_char_buffer_ to hold the full character.
-  bool lonely_byte = (chunks_[chunk_no].byte_pos == (2 * position + 1));
+  bool lonely_byte = (chunk->byte_pos == (2 * position + 1));
   if (lonely_byte) {
-    DCHECK_NE(chunk_no, 0u);
-    Chunk& previous_chunk = chunks_[chunk_no - 1];
+    DCHECK_NE(chunk->prev->byte_length, 0);
 #ifdef V8_TARGET_BIG_ENDIAN
-    uc16 character = current.data[0] |
-                     previous_chunk.data[previous_chunk.byte_length - 1] << 8;
+    uc16 character =
+        chunk->data[0] | chunk->prev->data[chunk->prev->byte_length - 1] << 8;
 #else
-    uc16 character = previous_chunk.data[previous_chunk.byte_length - 1] |
-                     current.data[0] << 8;
+    uc16 character =
+        chunk->prev->data[chunk->prev->byte_length - 1] | chunk->data[0] << 8;
 #endif
 
     one_char_buffer_ = character;
@@ -628,20 +718,20 @@ bool TwoByteExternalStreamingStream::ReadBlock() {
   }
 
   // Common case: character is in current chunk.
-  DCHECK_LE(current.byte_pos, 2 * position);
-  DCHECK_LT(2 * position + 1, current.byte_pos + current.byte_length);
+  DCHECK_LE(chunk->byte_pos, 2 * position);
+  DCHECK_LT(2 * position + 1, chunk->byte_pos + chunk->byte_length);
 
   // Determine # of full ucs-2 chars in stream, and whether we started on an odd
   // byte boundary.
-  bool odd_start = (current.byte_pos % 2) == 1;
-  size_t number_chars = (current.byte_length - odd_start) / 2;
+  bool odd_start = (chunk->byte_pos % 2) == 1;
+  size_t number_chars = (chunk->byte_length - odd_start) / 2;
 
   // Point the buffer_*_ members into the current chunk and set buffer_cursor_
   // to point to position. Be careful when converting the byte positions (in
   // Chunk) to the ucs-2 character positions (in buffer_*_ members).
-  buffer_start_ = reinterpret_cast<const uint16_t*>(current.data + odd_start);
+  buffer_start_ = reinterpret_cast<const uint16_t*>(chunk->data + odd_start);
   buffer_end_ = buffer_start_ + number_chars;
-  buffer_pos_ = (current.byte_pos + odd_start) / 2;
+  buffer_pos_ = (chunk->byte_pos + odd_start) / 2;
   buffer_cursor_ = buffer_start_ + (position - buffer_pos_);
   DCHECK_EQ(position, pos());
   return true;
@@ -858,6 +948,40 @@ Utf16CharacterStream* ScannerStream::For(
   }
   UNREACHABLE();
   return nullptr;
+}
+
+class OneByteStreamingStreamView
+    : public OneByteExternalStreamingBase<OneByteStreamingStreamView> {
+ public:
+  explicit OneByteStreamingStreamView(
+      const OneByteExternalStreamingStream& source)
+      : chunks_(source.chunks_) {}
+
+ protected:
+  friend class OneByteExternalStreamingBase<OneByteStreamingStreamView>;
+  ChunksView& chunks() { return chunks_; }
+  ChunksView chunks_;
+};
+
+OneByteStreamingStreamView* OneByteExternalStreamingStream::createView() const {
+  return new OneByteStreamingStreamView(*this);
+}
+
+class TwoByteStreamingStreamView
+    : public TwoByteExternalStreamingBase<TwoByteStreamingStreamView> {
+ public:
+  explicit TwoByteStreamingStreamView(
+      const TwoByteExternalStreamingStream& source)
+      : chunks_(source.chunks_) {}
+
+ protected:
+  friend class TwoByteExternalStreamingBase<TwoByteStreamingStreamView>;
+  ChunksView& chunks() { return chunks_; }
+  ChunksView chunks_;
+};
+
+TwoByteStreamingStreamView* TwoByteExternalStreamingStream::createView() const {
+  return new TwoByteStreamingStreamView(*this);
 }
 
 }  // namespace internal
