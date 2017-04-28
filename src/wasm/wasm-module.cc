@@ -2625,11 +2625,13 @@ class AsyncCompileJob {
   }
 
   void Start() {
+    isolate_->StartVirtualTask();
     DoAsync(&AsyncCompileJob::DecodeModule);  // --
   }
 
   ~AsyncCompileJob() {
     for (auto d : deferred_handles_) delete d;
+    isolate_->VirtualTaskEnded();
   }
 
  private:
@@ -2970,6 +2972,7 @@ class AsyncCompileJob {
     V8::GetCurrentPlatform()->CallOnForegroundThread(
         reinterpret_cast<v8::Isolate*>(isolate_),
         new AsyncCompileTask(this, func));
+    isolate_->NotifyWorkScheduled();
   }
 
   // A helper closure to run a particular member method as a task.
