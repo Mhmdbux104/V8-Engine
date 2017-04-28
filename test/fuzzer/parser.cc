@@ -27,6 +27,11 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
       reinterpret_cast<v8::internal::Isolate*>(isolate);
   v8::internal::Factory* factory = i_isolate->factory();
 
+  // Clear any pending exceptions from a prior run.
+  if (i_isolate->has_pending_exception()) {
+    i_isolate->clear_pending_exception();
+  }
+
   if (size > INT_MAX) return 0;
   v8::internal::MaybeHandle<v8::internal::String> source =
       factory->NewStringFromOneByte(
