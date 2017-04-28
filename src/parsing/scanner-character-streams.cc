@@ -4,6 +4,8 @@
 
 #include "src/parsing/scanner-character-streams.h"
 
+#include <memory>
+
 #include "include/v8.h"
 #include "src/counters.h"
 #include "src/globals.h"
@@ -47,11 +49,9 @@ BufferedUtf16CharacterStream::BufferedUtf16CharacterStream()
     : Utf16CharacterStream(buffer_, buffer_, buffer_, 0) {}
 
 bool BufferedUtf16CharacterStream::ReadBlock() {
-  DCHECK_EQ(buffer_start_, buffer_);
-
   size_t position = pos();
   buffer_pos_ = position;
-  buffer_cursor_ = buffer_;
+  buffer_start_ = buffer_cursor_ = buffer_;
   buffer_end_ = buffer_ + FillBuffer(position);
   DCHECK_EQ(pos(), position);
   DCHECK_LE(buffer_end_, buffer_start_ + kBufferSize);
@@ -457,66 +457,143 @@ size_t Utf8ExternalStreamingStream::FillBuffer(size_t position) {
 namespace {
 
 struct Chunk {
+  Chunk()
+      : data(nullptr),
+        byte_length(0),
+        byte_pos(0),
+        next(nullptr),
+        prev(nullptr) {}
+  Chunk(const uint8_t* data, size_t byte_length, size_t byte_pos, Chunk* prev)
+      : data(data),
+        byte_length(byte_length),
+        byte_pos(byte_pos),
+        next(nullptr),
+        prev(prev) {}
+  ~Chunk() {
+    delete[] data;
+    delete next.Value();
+  }
   const uint8_t* data;
-  size_t byte_length;
-  size_t byte_pos;
+  const size_t byte_length;
+  const size_t byte_pos;
+  base::AtomicValue<Chunk*> next;
+  Chunk* const prev;
 };
 
-typedef std::vector<struct Chunk> Chunks;
+class Chunks {
+ public:
+  Chunks(ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
+      : source_(source),
+        stats_(stats),
+        start_(std::make_shared<Chunk>()),
+        current_(start_.get()),
+        last_(current_) {}
+  Chunks(const Chunks& other)
+      : source_(nullptr),
+        stats_(nullptr),
+        start_(other.start_),
+        current_(start_.get()),
+        last_(current_) {}
 
-void DeleteChunks(Chunks& chunks) {
-  for (size_t i = 0; i < chunks.size(); i++) delete[] chunks[i].data;
-}
+  void GetMoreDataIfNeeded(size_t position) {
+    DCHECK_NOT_NULL(source_);
+    DCHECK_NOT_NULL(last_);
+    size_t end_pos = last_->byte_pos + last_->byte_length;
+    DCHECK_IMPLIES(last_ == start_.get(), end_pos == 0);
+    // Get more data if needed. We usually won't enter the loop body.
+    bool out_of_data = last_ != start_.get() && last_->byte_length == 0;
+    {
+      RuntimeCallTimerScope scope(stats_,
+                                  &RuntimeCallStats::GetMoreDataCallback);
+      while (!out_of_data && end_pos <= position + 1) {
+        const uint8_t* chunk = nullptr;
+        size_t len = source_->GetMoreData(&chunk);
 
-// Return the chunk index for the chunk containing position.
-// If position is behind the end of the stream, the index of the last,
-// zero-length chunk is returned.
-size_t FindChunk(Chunks& chunks, ScriptCompiler::ExternalSourceStream* source,
-                 size_t position, RuntimeCallStats* stats) {
-  size_t end_pos =
-      chunks.empty() ? 0 : (chunks.back().byte_pos + chunks.back().byte_length);
-
-  // Get more data if needed. We usually won't enter the loop body.
-  bool out_of_data = !chunks.empty() && chunks.back().byte_length == 0;
-  {
-    RuntimeCallTimerScope scope(stats, &RuntimeCallStats::GetMoreDataCallback);
-    while (!out_of_data && end_pos <= position + 1) {
-      const uint8_t* chunk = nullptr;
-      size_t len = source->GetMoreData(&chunk);
-
-      chunks.push_back({chunk, len, end_pos});
-      end_pos += len;
-      out_of_data = (len == 0);
+        Chunk* added = new Chunk(chunk, len, end_pos, last_);
+        last_->next.SetValue(added);
+        last_ = added;
+        end_pos += len;
+        out_of_data = (len == 0);
+      }
     }
+    // Here, we should always have at least one chunk, and we either have the
+    // chunk we were looking for, or we're out of data. Also, out_of_data and
+    // end_pos are current (and designate whether we have exhausted the stream,
+    // and the length of data received so far, respectively).
+    DCHECK_NOT_NULL(last_);
+    DCHECK_EQ(end_pos, last_->byte_pos + last_->byte_length);
+    DCHECK_EQ(out_of_data, last_->byte_length == 0);
+    DCHECK(position < end_pos || out_of_data);
   }
 
-  // Here, we should always have at least one chunk, and we either have the
-  // chunk we were looking for, or we're out of data. Also, out_of_data and
-  // end_pos are current (and designate whether we have exhausted the stream,
-  // and the length of data received so far, respectively).
-  DCHECK(!chunks.empty());
-  DCHECK_EQ(end_pos, chunks.back().byte_pos + chunks.back().byte_length);
-  DCHECK_EQ(out_of_data, chunks.back().byte_length == 0);
-  DCHECK(position < end_pos || out_of_data);
+  // Return the chunk containing the position.
+  // If position is behind the end of the stream, nullptr is returned.
+  Chunk* Seek(size_t position) {
+    if (source_) {
+      GetMoreDataIfNeeded(position);
+      // Edge case: position is behind the end of stream: Return nullptr.
+      if (position >= last_->byte_pos + last_->byte_length) {
+        return nullptr;
+      }
+    }
 
-  // Edge case: position is behind the end of stream: Return the last (length 0)
-  // chunk to indicate the end of the stream.
-  if (position >= end_pos) {
-    DCHECK(out_of_data);
-    return chunks.size() - 1;
+    DCHECK_NOT_NULL(current_);
+    DCHECK_NOT_NULL(last_);
+    // We almost always 'stream', meaning we want data from the next chunk
+    if (position >= last_->byte_pos) {
+      current_ = last_;
+      while (position >= current_->byte_pos + current_->byte_length) {
+        Chunk* next = current_->next.Value();
+        if (!next) return nullptr;
+        last_ = current_ = next;
+      }
+    } else if (position >= current_->byte_pos) {
+      while (position >= current_->byte_pos + current_->byte_length) {
+        current_ = current_->next.Value();
+        if (!current_) return nullptr;
+      }
+    } else {
+      Chunk* first = start_->next.Value();
+      if (first && position < first->byte_pos + first->byte_length) {
+        DCHECK_EQ(first->byte_pos, 0);
+        current_ = first;
+      }
+      while (position < current_->byte_pos) {
+        current_ = current_->prev;
+        DCHECK_NOT_NULL(current_);
+      }
+    }
+    DCHECK_LE(current_->byte_pos, position);
+    DCHECK_LT(position, current_->byte_pos + current_->byte_length);
+    return current_;
   }
 
-  // We almost always 'stream', meaning we want data from the last chunk, so
-  // let's look at chunks back-to-front.
-  size_t chunk_no = chunks.size() - 1;
-  while (chunks[chunk_no].byte_pos > position) {
-    DCHECK_NE(chunk_no, 0u);
-    chunk_no--;
+  // Returns next chunk if there is one.
+  // This function never blocks/fetches new data.
+  Chunk* MoveToNext() {
+    DCHECK_NOT_NULL(current_);
+    DCHECK_NOT_NULL(last_);
+    Chunk* next = current_->next.Value();
+    if (next) {
+      current_ = next;
+      if (current_->byte_pos > last_->byte_pos) {
+        last_ = current_;
+      }
+      // Check for end of the stream sentinel
+      if (next->byte_length == 0) {
+        return nullptr;
+      }
+    }
+    return next;
   }
-  DCHECK_LE(chunks[chunk_no].byte_pos, position);
-  DCHECK_LT(position, chunks[chunk_no].byte_pos + chunks[chunk_no].byte_length);
-  return chunk_no;
-}
+
+ private:
+  ScriptCompiler::ExternalSourceStream* source_;
+  RuntimeCallStats* stats_;
+  std::shared_ptr<Chunk> start_;
+  Chunk* current_;
+  Chunk* last_;
+};
 
 }  // anonymous namespace
 
@@ -524,30 +601,31 @@ size_t FindChunk(Chunks& chunks, ScriptCompiler::ExternalSourceStream* source,
 // OneByteExternalStreamingStream
 //
 // A stream of latin-1 encoded, chunked data.
-
 class OneByteExternalStreamingStream : public BufferedUtf16CharacterStream {
  public:
   explicit OneByteExternalStreamingStream(
       ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
-      : source_(source), stats_(stats) {}
-  ~OneByteExternalStreamingStream() override { DeleteChunks(chunks_); }
+      : chunks_(source, stats) {}
+  OneByteExternalStreamingStream(const OneByteExternalStreamingStream& other)
+      : chunks_(other.chunks_) {}
+  OneByteExternalStreamingStream* clone() const {
+    return new OneByteExternalStreamingStream(*this);
+  }
 
  protected:
   size_t FillBuffer(size_t position) override;
 
  private:
   Chunks chunks_;
-  ScriptCompiler::ExternalSourceStream* source_;
-  RuntimeCallStats* stats_;
 };
 
 size_t OneByteExternalStreamingStream::FillBuffer(size_t position) {
-  const Chunk& chunk = chunks_[FindChunk(chunks_, source_, position, stats_)];
-  if (chunk.byte_length == 0) return 0;
+  Chunk* chunk = chunks_.Seek(position);
+  if (!chunk) return 0;
 
-  size_t start_pos = position - chunk.byte_pos;
-  size_t len = i::Min(kBufferSize, chunk.byte_length - start_pos);
-  i::CopyCharsUnsigned(buffer_, chunk.data + start_pos, len);
+  size_t start_pos = position - chunk->byte_pos;
+  size_t len = i::Min(kBufferSize, chunk->byte_length - start_pos);
+  i::CopyCharsUnsigned(buffer_, chunk->data + start_pos, len);
   return len;
 }
 
@@ -559,64 +637,58 @@ size_t OneByteExternalStreamingStream::FillBuffer(size_t position) {
 // middle of characters (or even contain only one byte), which adds a bit
 // of complexity. This stream avoid all data copying, except for characters
 // that cross chunk boundaries.
-
 class TwoByteExternalStreamingStream : public Utf16CharacterStream {
  public:
   explicit TwoByteExternalStreamingStream(
-      ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats);
-  ~TwoByteExternalStreamingStream() override;
+      ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
+      : Utf16CharacterStream(&one_char_buffer_, &one_char_buffer_,
+                             &one_char_buffer_, 0),
+        one_char_buffer_(0),
+        chunks_(source, stats) {}
+  TwoByteExternalStreamingStream(const TwoByteExternalStreamingStream& other)
+      : Utf16CharacterStream(&one_char_buffer_, &one_char_buffer_,
+                             &one_char_buffer_, 0),
+        one_char_buffer_(0),
+        chunks_(other.chunks_) {}
+  TwoByteExternalStreamingStream* clone() const {
+    return new TwoByteExternalStreamingStream(*this);
+  }
 
  protected:
   bool ReadBlock() override;
 
-  Chunks chunks_;
-  ScriptCompiler::ExternalSourceStream* source_;
-  RuntimeCallStats* stats_;
+ private:
   uc16 one_char_buffer_;
+  Chunks chunks_;
 };
-
-TwoByteExternalStreamingStream::TwoByteExternalStreamingStream(
-    ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
-    : Utf16CharacterStream(&one_char_buffer_, &one_char_buffer_,
-                           &one_char_buffer_, 0),
-      source_(source),
-      stats_(stats),
-      one_char_buffer_(0) {}
-
-TwoByteExternalStreamingStream::~TwoByteExternalStreamingStream() {
-  DeleteChunks(chunks_);
-}
 
 bool TwoByteExternalStreamingStream::ReadBlock() {
   size_t position = pos();
 
   // We'll search for the 2nd byte of our character, to make sure we
   // have enough data for at least one character.
-  size_t chunk_no = FindChunk(chunks_, source_, 2 * position + 1, stats_);
+  Chunk* chunk = chunks_.Seek(2 * position + 1);
 
   // Out of data? Return 0.
-  if (chunks_[chunk_no].byte_length == 0) {
+  if (!chunk) {
     buffer_cursor_ = buffer_start_;
     buffer_end_ = buffer_start_;
     return false;
   }
 
-  Chunk& current = chunks_[chunk_no];
-
   // Annoying edge case: Chunks may not be 2-byte aligned, meaning that a
   // character may be split between the previous and the current chunk.
   // If we find such a lonely byte at the beginning of the chunk, we'll use
   // one_char_buffer_ to hold the full character.
-  bool lonely_byte = (chunks_[chunk_no].byte_pos == (2 * position + 1));
+  bool lonely_byte = (chunk->byte_pos == (2 * position + 1));
   if (lonely_byte) {
-    DCHECK_NE(chunk_no, 0u);
-    Chunk& previous_chunk = chunks_[chunk_no - 1];
+    DCHECK_NE(chunk->prev->byte_length, 0);
 #ifdef V8_TARGET_BIG_ENDIAN
-    uc16 character = current.data[0] |
-                     previous_chunk.data[previous_chunk.byte_length - 1] << 8;
+    uc16 character =
+        chunk->data[0] | chunk->prev->data[chunk->prev->byte_length - 1] << 8;
 #else
-    uc16 character = previous_chunk.data[previous_chunk.byte_length - 1] |
-                     current.data[0] << 8;
+    uc16 character =
+        chunk->prev->data[chunk->prev->byte_length - 1] | chunk->data[0] << 8;
 #endif
 
     one_char_buffer_ = character;
@@ -628,20 +700,20 @@ bool TwoByteExternalStreamingStream::ReadBlock() {
   }
 
   // Common case: character is in current chunk.
-  DCHECK_LE(current.byte_pos, 2 * position);
-  DCHECK_LT(2 * position + 1, current.byte_pos + current.byte_length);
+  DCHECK_LE(chunk->byte_pos, 2 * position);
+  DCHECK_LT(2 * position + 1, chunk->byte_pos + chunk->byte_length);
 
   // Determine # of full ucs-2 chars in stream, and whether we started on an odd
   // byte boundary.
-  bool odd_start = (current.byte_pos % 2) == 1;
-  size_t number_chars = (current.byte_length - odd_start) / 2;
+  bool odd_start = (chunk->byte_pos % 2) == 1;
+  size_t number_chars = (chunk->byte_length - odd_start) / 2;
 
   // Point the buffer_*_ members into the current chunk and set buffer_cursor_
   // to point to position. Be careful when converting the byte positions (in
   // Chunk) to the ucs-2 character positions (in buffer_*_ members).
-  buffer_start_ = reinterpret_cast<const uint16_t*>(current.data + odd_start);
+  buffer_start_ = reinterpret_cast<const uint16_t*>(chunk->data + odd_start);
   buffer_end_ = buffer_start_ + number_chars;
-  buffer_pos_ = (current.byte_pos + odd_start) / 2;
+  buffer_pos_ = (chunk->byte_pos + odd_start) / 2;
   buffer_cursor_ = buffer_start_ + (position - buffer_pos_);
   DCHECK_EQ(position, pos());
   return true;
@@ -657,152 +729,70 @@ bool TwoByteExternalStreamingStream::ReadBlock() {
 // TwoByteExternalStreamingStream which in some cases does have unaligned
 // accesse to 16-bit data
 
-class TwoByteExternalBufferedStream : public Utf16CharacterStream {
+class TwoByteExternalBufferedStream : public BufferedUtf16CharacterStream {
  public:
   explicit TwoByteExternalBufferedStream(
-      ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats);
-  ~TwoByteExternalBufferedStream();
+      ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
+      : chunks_(source, stats) {}
 
  protected:
-  static const size_t kBufferSize = 512;
-
   bool ReadBlock() override;
-
-  // FillBuffer should read up to kBufferSize characters at position and store
-  // them into buffer_[0..]. It returns the number of characters stored.
-  size_t FillBuffer(size_t position, size_t chunk_no);
-
-  // Fixed sized buffer that this class reads from.
-  // The base class' buffer_start_ should always point to buffer_.
-  uc16 buffer_[kBufferSize];
+  size_t FillBuffer(size_t position) override;
 
   Chunks chunks_;
-  ScriptCompiler::ExternalSourceStream* source_;
-  RuntimeCallStats* stats_;
 };
-
-TwoByteExternalBufferedStream::TwoByteExternalBufferedStream(
-    ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
-    : Utf16CharacterStream(buffer_, buffer_, buffer_, 0),
-      source_(source),
-      stats_(stats) {}
-
-TwoByteExternalBufferedStream::~TwoByteExternalBufferedStream() {
-  DeleteChunks(chunks_);
-}
 
 bool TwoByteExternalBufferedStream::ReadBlock() {
   size_t position = pos();
   // Find chunk in which the position belongs
-  size_t chunk_no = FindChunk(chunks_, source_, 2 * position + 1, stats_);
+  Chunk* chunk = chunks_.Seek(2 * position + 1);
 
-  // Out of data? Return 0.
-  if (chunks_[chunk_no].byte_length == 0) {
-    buffer_cursor_ = buffer_start_;
-    buffer_end_ = buffer_start_;
+  // Out of data? Return false.
+  if (!chunk) {
+    buffer_cursor_ = buffer_end_ = buffer_start_;
     return false;
   }
 
-  Chunk& current = chunks_[chunk_no];
-
-  bool odd_start = current.byte_pos % 2;
-  // Common case: character is in current chunk.
-  DCHECK_LE(current.byte_pos, 2 * position + odd_start);
-  DCHECK_LT(2 * position + 1, current.byte_pos + current.byte_length);
+  bool odd_start = chunk->byte_pos % 2;
+  DCHECK_EQ(odd_start, (reinterpret_cast<uintptr_t>(
+                            &chunk->data[2 * position + 1 - chunk->byte_pos]) %
+                        2) == 0);
 
   // If character starts on odd address copy text in buffer so there is always
   // aligned access to characters. This is important on MIPS and ARM
   // architectures. Otherwise read characters from memory directly.
   if (!odd_start) {
-    buffer_start_ = reinterpret_cast<const uint16_t*>(current.data);
-    size_t number_chars = current.byte_length / 2;
+    DCHECK_LE(chunk->byte_pos, 2 * position);
+    buffer_start_ = reinterpret_cast<const uint16_t*>(chunk->data);
+    size_t number_chars = chunk->byte_length / 2;
     buffer_end_ = buffer_start_ + number_chars;
-    buffer_pos_ = current.byte_pos / 2;
+    buffer_pos_ = chunk->byte_pos / 2;
     buffer_cursor_ = buffer_start_ + (position - buffer_pos_);
     DCHECK_EQ(position, pos());
     return true;
-  } else {
-    buffer_start_ = buffer_;
-    buffer_pos_ = position;
-    buffer_cursor_ = buffer_;
-    buffer_end_ = buffer_ + FillBuffer(position, chunk_no);
-    DCHECK_EQ(pos(), position);
-    DCHECK_LE(buffer_end_, buffer_start_ + kBufferSize);
-    return buffer_cursor_ < buffer_end_;
   }
+  return BufferedUtf16CharacterStream::ReadBlock();
 }
 
-size_t TwoByteExternalBufferedStream::FillBuffer(size_t position,
-                                                 size_t chunk_no) {
-  DCHECK_EQ(chunks_[chunk_no].byte_pos % 2, 1u);
-  bool odd_start = true;
-  // Align buffer_pos_ to the size of the buffer.
-  {
-    size_t new_pos = position / kBufferSize * kBufferSize;
-    if (new_pos != position) {
-      chunk_no = FindChunk(chunks_, source_, 2 * new_pos + 1, stats_);
-      buffer_pos_ = new_pos;
-      buffer_cursor_ = buffer_start_ + (position - buffer_pos_);
-      position = new_pos;
-      odd_start = chunks_[chunk_no].byte_pos % 2;
-    }
+size_t TwoByteExternalBufferedStream::FillBuffer(size_t position) {
+  size_t copied_bytes = 0;
+  Chunk* chunk = chunks_.Seek(2 * position);
+  // Out of data? Return 0.
+  if (!chunk) {
+    return 0;
   }
-
-  Chunk* current = &chunks_[chunk_no];
-
-  // Annoying edge case: Chunks may not be 2-byte aligned, meaning that a
-  // character may be split between the previous and the current chunk.
-  // If we find such a lonely byte at the beginning of the chunk, we'll copy
-  // it to the first byte in buffer_.
-  size_t totalLength = 0;
-  bool lonely_byte = (current->byte_pos == (2 * position + 1));
-  if (lonely_byte) {
-    DCHECK_NE(chunk_no, 0u);
-    Chunk& previous_chunk = chunks_[chunk_no - 1];
-    *reinterpret_cast<uint8_t*>(buffer_) =
-        previous_chunk.data[previous_chunk.byte_length - 1];
-    totalLength++;
+  DCHECK_LE(chunk->byte_pos, 2 * position);
+  size_t byte_offset = 2 * position - chunk->byte_pos;
+  while (copied_bytes < kBufferSize && chunk) {
+    size_t bytes_to_copy = i::Min(2 * kBufferSize - copied_bytes,
+                                  chunk->byte_length - byte_offset);
+    MemCopy(reinterpret_cast<uint8_t*>(buffer_) + copied_bytes,
+            chunk->data + byte_offset, bytes_to_copy);
+    copied_bytes += bytes_to_copy;
+    byte_offset = 0;
+    chunk = chunks_.MoveToNext();
   }
-
-  // Common case: character is in current chunk.
-  DCHECK_LE(current->byte_pos, 2 * position + odd_start);
-  DCHECK_LT(2 * position + 1, current->byte_pos + current->byte_length);
-
-  // Copy characters from current chunk starting from chunk_pos to the end of
-  // buffer or chunk.
-  size_t chunk_pos = position - current->byte_pos / 2;
-  size_t start_offset = odd_start && chunk_pos != 0;
-  size_t bytes_to_move =
-      i::Min(2 * kBufferSize - lonely_byte,
-             current->byte_length - 2 * chunk_pos + start_offset);
-  i::MemMove(reinterpret_cast<uint8_t*>(buffer_) + lonely_byte,
-             current->data + 2 * chunk_pos - start_offset, bytes_to_move);
-
-  // Fill up the rest of the buffer if there is space and data left.
-  totalLength += bytes_to_move;
-  position = (current->byte_pos + current->byte_length) / 2;
-  if (position - buffer_pos_ < kBufferSize) {
-    chunk_no = FindChunk(chunks_, source_, 2 * position + 1, stats_);
-    current = &chunks_[chunk_no];
-    odd_start = current->byte_pos % 2;
-    bytes_to_move = i::Min(2 * kBufferSize - totalLength, current->byte_length);
-    while (bytes_to_move) {
-      // Common case: character is in current chunk.
-      DCHECK_LE(current->byte_pos, 2 * position + odd_start);
-      DCHECK_LT(2 * position + 1, current->byte_pos + current->byte_length);
-
-      i::MemMove(reinterpret_cast<uint8_t*>(buffer_) + totalLength,
-                 current->data, bytes_to_move);
-      totalLength += bytes_to_move;
-      position = (current->byte_pos + current->byte_length) / 2;
-      chunk_no = FindChunk(chunks_, source_, 2 * position + 1, stats_);
-      current = &chunks_[chunk_no];
-      odd_start = current->byte_pos % 2;
-      bytes_to_move =
-          i::Min(2 * kBufferSize - totalLength, current->byte_length);
-    }
-  }
-  return totalLength / 2;
+  return copied_bytes / 2;
 }
 #endif
 
