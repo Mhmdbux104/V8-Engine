@@ -146,7 +146,7 @@ void SharedArrayBufferBuiltinsAssembler::DebugSanityCheckAtomicIndex(
 TF_BUILTIN(AtomicsLoad, SharedArrayBufferBuiltinsAssembler) {
   Node* array = Parameter(Descriptor::kArray);
   Node* index = Parameter(Descriptor::kIndex);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* instance_type;
   Node* backing_store;
@@ -203,7 +203,7 @@ TF_BUILTIN(AtomicsStore, SharedArrayBufferBuiltinsAssembler) {
   Node* array = Parameter(Descriptor::kArray);
   Node* index = Parameter(Descriptor::kIndex);
   Node* value = Parameter(Descriptor::kValue);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* instance_type;
   Node* backing_store;
@@ -257,7 +257,7 @@ TF_BUILTIN(AtomicsExchange, SharedArrayBufferBuiltinsAssembler) {
   Node* array = Parameter(Descriptor::kArray);
   Node* index = Parameter(Descriptor::kIndex);
   Node* value = Parameter(Descriptor::kValue);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* instance_type;
   Node* backing_store;
@@ -331,7 +331,7 @@ TF_BUILTIN(AtomicsCompareExchange, SharedArrayBufferBuiltinsAssembler) {
   Node* index = Parameter(Descriptor::kIndex);
   Node* old_value = Parameter(Descriptor::kOldValue);
   Node* new_value = Parameter(Descriptor::kNewValue);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* instance_type;
   Node* backing_store;
@@ -409,15 +409,15 @@ TF_BUILTIN(AtomicsCompareExchange, SharedArrayBufferBuiltinsAssembler) {
         // || V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_S390 || V8_TARGET_ARCH_S390X
 }
 
-#define BINOP_BUILTIN(op)                                       \
-  TF_BUILTIN(Atomics##op, SharedArrayBufferBuiltinsAssembler) { \
-    Node* array = Parameter(Descriptor::kArray);                \
-    Node* index = Parameter(Descriptor::kIndex);                \
-    Node* value = Parameter(Descriptor::kValue);                \
-    Node* context = Parameter(Descriptor::kContext);            \
-    AtomicBinopBuiltinCommon(array, index, value, context,      \
-                             &CodeAssembler::Atomic##op,        \
-                             Runtime::kAtomics##op);            \
+#define BINOP_BUILTIN(op)                                             \
+  TF_BUILTIN(Atomics##op, SharedArrayBufferBuiltinsAssembler) {       \
+    Node* array = Parameter(Descriptor::kArray);                      \
+    Node* index = Parameter(Descriptor::kIndex);                      \
+    Node* value = Parameter(Descriptor::kValue);                      \
+    Node* context = ParameterChecked<kContext>(Descriptor::kContext); \
+    AtomicBinopBuiltinCommon(array, index, value, context,            \
+                             &CodeAssembler::Atomic##op,              \
+                             Runtime::kAtomics##op);                  \
   }
 BINOP_BUILTIN(Add)
 BINOP_BUILTIN(Sub)

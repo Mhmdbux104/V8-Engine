@@ -68,121 +68,121 @@ void DateBuiltinsAssembler::Generate_DatePrototype_GetField(Node* context,
 }
 
 TF_BUILTIN(DatePrototypeGetDate, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kDay);
 }
 
 TF_BUILTIN(DatePrototypeGetDay, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kWeekday);
 }
 
 TF_BUILTIN(DatePrototypeGetFullYear, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kYear);
 }
 
 TF_BUILTIN(DatePrototypeGetHours, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kHour);
 }
 
 TF_BUILTIN(DatePrototypeGetMilliseconds, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kMillisecond);
 }
 
 TF_BUILTIN(DatePrototypeGetMinutes, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kMinute);
 }
 
 TF_BUILTIN(DatePrototypeGetMonth, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kMonth);
 }
 
 TF_BUILTIN(DatePrototypeGetSeconds, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kSecond);
 }
 
 TF_BUILTIN(DatePrototypeGetTime, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kDateValue);
 }
 
 TF_BUILTIN(DatePrototypeGetTimezoneOffset, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kTimezoneOffset);
 }
 
 TF_BUILTIN(DatePrototypeGetUTCDate, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kDayUTC);
 }
 
 TF_BUILTIN(DatePrototypeGetUTCDay, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kWeekdayUTC);
 }
 
 TF_BUILTIN(DatePrototypeGetUTCFullYear, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kYearUTC);
 }
 
 TF_BUILTIN(DatePrototypeGetUTCHours, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kHourUTC);
 }
 
 TF_BUILTIN(DatePrototypeGetUTCMilliseconds, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kMillisecondUTC);
 }
 
 TF_BUILTIN(DatePrototypeGetUTCMinutes, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kMinuteUTC);
 }
 
 TF_BUILTIN(DatePrototypeGetUTCMonth, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kMonthUTC);
 }
 
 TF_BUILTIN(DatePrototypeGetUTCSeconds, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kSecondUTC);
 }
 
 TF_BUILTIN(DatePrototypeValueOf, DateBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Generate_DatePrototype_GetField(context, receiver, JSDate::kDateValue);
 }
 
 TF_BUILTIN(DatePrototypeToPrimitive, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* hint = Parameter(Descriptor::kHint);
 

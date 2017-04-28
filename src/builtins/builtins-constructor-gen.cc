@@ -177,14 +177,15 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewClosure(Node* shared_info,
 
 TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   Node* shared = Parameter(FastNewClosureDescriptor::kSharedFunctionInfo);
-  Node* context = Parameter(FastNewClosureDescriptor::kContext);
+  Node* context =
+      ParameterChecked<kContext>(FastNewClosureDescriptor::kContext);
   Node* vector = Parameter(FastNewClosureDescriptor::kVector);
   Node* slot = Parameter(FastNewClosureDescriptor::kSlot);
   Return(EmitFastNewClosure(shared, vector, slot, context));
 }
 
 TF_BUILTIN(FastNewObject, ConstructorBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* target = Parameter(Descriptor::kTarget);
   Node* new_target = Parameter(Descriptor::kNewTarget);
 
@@ -389,7 +390,8 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewFunctionContext(
 TF_BUILTIN(FastNewFunctionContextEval, ConstructorBuiltinsAssembler) {
   Node* function = Parameter(FastNewFunctionContextDescriptor::kFunction);
   Node* slots = Parameter(FastNewFunctionContextDescriptor::kSlots);
-  Node* context = Parameter(FastNewFunctionContextDescriptor::kContext);
+  Node* context =
+      ParameterChecked<kContext>(FastNewFunctionContextDescriptor::kContext);
   Return(EmitFastNewFunctionContext(function, slots, context,
                                     ScopeType::EVAL_SCOPE));
 }
@@ -397,7 +399,8 @@ TF_BUILTIN(FastNewFunctionContextEval, ConstructorBuiltinsAssembler) {
 TF_BUILTIN(FastNewFunctionContextFunction, ConstructorBuiltinsAssembler) {
   Node* function = Parameter(FastNewFunctionContextDescriptor::kFunction);
   Node* slots = Parameter(FastNewFunctionContextDescriptor::kSlots);
-  Node* context = Parameter(FastNewFunctionContextDescriptor::kContext);
+  Node* context =
+      ParameterChecked<kContext>(FastNewFunctionContextDescriptor::kContext);
   Return(EmitFastNewFunctionContext(function, slots, context,
                                     ScopeType::FUNCTION_SCOPE));
 }
@@ -444,7 +447,8 @@ TF_BUILTIN(FastCloneRegExp, ConstructorBuiltinsAssembler) {
   Node* literal_index = Parameter(FastCloneRegExpDescriptor::kLiteralIndex);
   Node* pattern = Parameter(FastCloneRegExpDescriptor::kPattern);
   Node* flags = Parameter(FastCloneRegExpDescriptor::kFlags);
-  Node* context = Parameter(FastCloneRegExpDescriptor::kContext);
+  Node* context =
+      ParameterChecked<kContext>(FastCloneRegExpDescriptor::kContext);
 
   Return(EmitFastCloneRegExp(closure, literal_index, pattern, flags, context));
 }
@@ -589,7 +593,8 @@ void ConstructorBuiltinsAssembler::CreateFastCloneShallowArrayBuiltin(
       Parameter(FastCloneShallowArrayDescriptor::kLiteralIndex);
   Node* constant_elements =
       Parameter(FastCloneShallowArrayDescriptor::kConstantElements);
-  Node* context = Parameter(FastCloneShallowArrayDescriptor::kContext);
+  Node* context =
+      ParameterChecked<kContext>(FastCloneShallowArrayDescriptor::kContext);
   Label call_runtime(this, Label::kDeferred);
   Return(EmitFastCloneShallowArray(closure, literal_index, context,
                                    &call_runtime, allocation_site_mode));
@@ -723,7 +728,7 @@ void ConstructorBuiltinsAssembler::CreateFastCloneShallowObjectBuiltin(
   BIND(&call_runtime);
   Node* constant_properties = Parameter(Descriptor::kConstantProperties);
   Node* flags = Parameter(Descriptor::kFlags);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   TailCallRuntime(Runtime::kCreateObjectLiteral, context, closure,
                   literals_index, constant_properties, flags);
 }

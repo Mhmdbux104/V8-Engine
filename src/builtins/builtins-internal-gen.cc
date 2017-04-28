@@ -64,7 +64,7 @@ TF_BUILTIN(CopyFastSmiOrObjectElements, CodeStubAssembler) {
 TF_BUILTIN(GrowFastDoubleElements, CodeStubAssembler) {
   Node* object = Parameter(Descriptor::kObject);
   Node* key = Parameter(Descriptor::kKey);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Label runtime(this, Label::kDeferred);
   Node* elements = LoadElements(object);
@@ -79,7 +79,7 @@ TF_BUILTIN(GrowFastDoubleElements, CodeStubAssembler) {
 TF_BUILTIN(GrowFastSmiOrObjectElements, CodeStubAssembler) {
   Node* object = Parameter(Descriptor::kObject);
   Node* key = Parameter(Descriptor::kKey);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Label runtime(this, Label::kDeferred);
   Node* elements = LoadElements(object);
@@ -295,7 +295,7 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
   Node* receiver = Parameter(Descriptor::kObject);
   Node* key = Parameter(Descriptor::kKey);
   Node* language_mode = Parameter(Descriptor::kLanguageMode);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   VARIABLE(var_index, MachineType::PointerRepresentation());
   VARIABLE(var_unique, MachineRepresentation::kTagged, key);

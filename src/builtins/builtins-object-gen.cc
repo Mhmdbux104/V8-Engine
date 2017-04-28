@@ -52,7 +52,7 @@ void ObjectBuiltinsAssembler::ReturnToStringFormat(Node* context,
 TF_BUILTIN(ObjectHasOwnProperty, ObjectBuiltinsAssembler) {
   Node* object = Parameter(Descriptor::kReceiver);
   Node* key = Parameter(Descriptor::kKey);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Label call_runtime(this), return_true(this), return_false(this);
 
@@ -120,7 +120,7 @@ TF_BUILTIN(ObjectProtoToString, ObjectBuiltinsAssembler) {
   Label if_tostringtag(this), if_notostringtag(this);
 
   Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   GotoIf(WordEqual(receiver, UndefinedConstant()), &return_undefined);
 
@@ -270,7 +270,7 @@ TF_BUILTIN(ObjectProtoToString, ObjectBuiltinsAssembler) {
 // ES6 #sec-object.prototype.valueof
 TF_BUILTIN(ObjectPrototypeValueOf, CodeStubAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Callable to_object = CodeFactory::ToObject(isolate());
   receiver = CallStub(to_object, context, receiver);
@@ -282,7 +282,7 @@ TF_BUILTIN(ObjectPrototypeValueOf, CodeStubAssembler) {
 TF_BUILTIN(ObjectCreate, ObjectBuiltinsAssembler) {
   Node* prototype = Parameter(Descriptor::kPrototype);
   Node* properties = Parameter(Descriptor::kProperties);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Label call_runtime(this, Label::kDeferred), prototype_valid(this),
       no_properties(this);
@@ -383,7 +383,7 @@ TF_BUILTIN(CreateIterResultObject, ObjectBuiltinsAssembler) {
 TF_BUILTIN(HasProperty, ObjectBuiltinsAssembler) {
   Node* key = Parameter(Descriptor::kKey);
   Node* object = Parameter(Descriptor::kObject);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Return(HasProperty(object, key, context, Runtime::kHasProperty));
 }
@@ -391,7 +391,7 @@ TF_BUILTIN(HasProperty, ObjectBuiltinsAssembler) {
 TF_BUILTIN(InstanceOf, ObjectBuiltinsAssembler) {
   Node* object = Parameter(Descriptor::kLeft);
   Node* callable = Parameter(Descriptor::kRight);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Return(InstanceOf(object, callable, context));
 }
@@ -400,14 +400,14 @@ TF_BUILTIN(InstanceOf, ObjectBuiltinsAssembler) {
 TF_BUILTIN(OrdinaryHasInstance, ObjectBuiltinsAssembler) {
   Node* constructor = Parameter(Descriptor::kLeft);
   Node* object = Parameter(Descriptor::kRight);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Return(OrdinaryHasInstance(context, constructor, object));
 }
 
 TF_BUILTIN(GetSuperConstructor, ObjectBuiltinsAssembler) {
   Node* object = Parameter(Descriptor::kObject);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Return(GetSuperConstructor(object, context));
 }

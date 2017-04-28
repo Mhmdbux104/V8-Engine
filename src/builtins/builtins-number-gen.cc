@@ -24,7 +24,7 @@ class NumberBuiltinsAssembler : public CodeStubAssembler {
                  Signedness signed_result = kSigned) {
     Node* left = Parameter(Descriptor::kLeft);
     Node* right = Parameter(Descriptor::kRight);
-    Node* context = Parameter(Descriptor::kContext);
+    Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
     Node* lhs_value = TruncateTaggedToWord32(context, left);
     Node* rhs_value = TruncateTaggedToWord32(context, right);
@@ -49,7 +49,7 @@ class NumberBuiltinsAssembler : public CodeStubAssembler {
   void RelationalComparisonBuiltin(RelationalComparisonMode mode) {
     Node* lhs = Parameter(Descriptor::kLeft);
     Node* rhs = Parameter(Descriptor::kRight);
-    Node* context = Parameter(Descriptor::kContext);
+    Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
     Return(RelationalComparison(mode, lhs, rhs, context));
   }
@@ -168,7 +168,7 @@ TF_BUILTIN(NumberIsSafeInteger, CodeStubAssembler) {
 
 // ES6 #sec-number.parsefloat
 TF_BUILTIN(NumberParseFloat, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   // We might need to loop once for ToString conversion.
   VARIABLE(var_input, MachineRepresentation::kTagged,
@@ -263,7 +263,7 @@ TF_BUILTIN(NumberParseFloat, CodeStubAssembler) {
 
 // ES6 #sec-number.parseint
 TF_BUILTIN(NumberParseInt, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kString);
   Node* radix = Parameter(Descriptor::kRadix);
 
@@ -340,7 +340,7 @@ TF_BUILTIN(NumberParseInt, CodeStubAssembler) {
 
 // ES6 #sec-number.prototype.valueof
 TF_BUILTIN(NumberPrototypeValueOf, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
 
   Node* result = ToThisValue(context, receiver, PrimitiveType::kNumber,
@@ -349,7 +349,7 @@ TF_BUILTIN(NumberPrototypeValueOf, CodeStubAssembler) {
 }
 
 TF_BUILTIN(Add, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
 
@@ -692,7 +692,7 @@ TF_BUILTIN(Add, CodeStubAssembler) {
 }
 
 TF_BUILTIN(Subtract, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
 
@@ -851,7 +851,7 @@ TF_BUILTIN(Subtract, CodeStubAssembler) {
 }
 
 TF_BUILTIN(Multiply, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
 
@@ -988,7 +988,7 @@ TF_BUILTIN(Multiply, CodeStubAssembler) {
 }
 
 TF_BUILTIN(Divide, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
 
@@ -1183,7 +1183,7 @@ TF_BUILTIN(Divide, CodeStubAssembler) {
 }
 
 TF_BUILTIN(Modulus, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
 
@@ -1381,7 +1381,7 @@ TF_BUILTIN(GreaterThanOrEqual, NumberBuiltinsAssembler) {
 TF_BUILTIN(Equal, CodeStubAssembler) {
   Node* lhs = Parameter(Descriptor::kLeft);
   Node* rhs = Parameter(Descriptor::kRight);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Return(Equal(lhs, rhs, context));
 }
@@ -1394,7 +1394,7 @@ TF_BUILTIN(StrictEqual, CodeStubAssembler) {
 }
 
 TF_BUILTIN(AddWithFeedback, BinaryOpAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   Node* slot = Parameter(Descriptor::kSlot);
@@ -1405,7 +1405,7 @@ TF_BUILTIN(AddWithFeedback, BinaryOpAssembler) {
 }
 
 TF_BUILTIN(SubtractWithFeedback, BinaryOpAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   Node* slot = Parameter(Descriptor::kSlot);
@@ -1416,7 +1416,7 @@ TF_BUILTIN(SubtractWithFeedback, BinaryOpAssembler) {
 }
 
 TF_BUILTIN(MultiplyWithFeedback, BinaryOpAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   Node* slot = Parameter(Descriptor::kSlot);
@@ -1427,7 +1427,7 @@ TF_BUILTIN(MultiplyWithFeedback, BinaryOpAssembler) {
 }
 
 TF_BUILTIN(DivideWithFeedback, BinaryOpAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   Node* slot = Parameter(Descriptor::kSlot);
@@ -1438,7 +1438,7 @@ TF_BUILTIN(DivideWithFeedback, BinaryOpAssembler) {
 }
 
 TF_BUILTIN(ModulusWithFeedback, BinaryOpAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   Node* slot = Parameter(Descriptor::kSlot);

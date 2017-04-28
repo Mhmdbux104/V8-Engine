@@ -340,7 +340,7 @@ TF_STUB(StringAddStub, CodeStubAssembler) {
 
   Node* left = Parameter(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   if ((flags & STRING_ADD_CHECK_LEFT) != 0) {
     DCHECK((flags & STRING_ADD_CONVERT) != 0);
@@ -447,7 +447,7 @@ TF_STUB(ElementsTransitionAndStoreStub, CodeStubAssembler) {
   Node* map = Parameter(Descriptor::kMap);
   Node* slot = Parameter(Descriptor::kSlot);
   Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Comment(
       "ElementsTransitionAndStoreStub: from_kind=%s, to_kind=%s,"
@@ -493,14 +493,14 @@ TF_STUB(StringLengthStub, CodeStubAssembler) {
 
 // TODO(ishell): move to builtins.
 TF_STUB(NumberToStringStub, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* argument = Parameter(Descriptor::kArgument);
   Return(NumberToString(context, argument));
 }
 
 // TODO(ishell): move to builtins.
 TF_STUB(SubStringStub, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* string = Parameter(Descriptor::kString);
   Node* from = Parameter(Descriptor::kFrom);
   Node* to = Parameter(Descriptor::kTo);
@@ -514,7 +514,7 @@ TF_STUB(KeyedLoadSloppyArgumentsStub, CodeStubAssembler) {
   Node* key = Parameter(Descriptor::kName);
   Node* slot = Parameter(Descriptor::kSlot);
   Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Label miss(this);
 
@@ -536,7 +536,7 @@ TF_STUB(KeyedStoreSloppyArgumentsStub, CodeStubAssembler) {
   Node* value = Parameter(Descriptor::kValue);
   Node* slot = Parameter(Descriptor::kSlot);
   Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Label miss(this);
 
@@ -555,7 +555,7 @@ TF_STUB(LoadScriptContextFieldStub, CodeStubAssembler) {
   Comment("LoadScriptContextFieldStub: context_index=%d, slot=%d",
           stub->context_index(), stub->slot_index());
 
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* script_context = LoadScriptContext(context, stub->context_index());
   Node* result = LoadFixedArrayElement(script_context, stub->slot_index());
@@ -567,7 +567,7 @@ TF_STUB(StoreScriptContextFieldStub, CodeStubAssembler) {
           stub->context_index(), stub->slot_index());
 
   Node* value = Parameter(Descriptor::kValue);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* script_context = LoadScriptContext(context, stub->context_index());
   StoreFixedArrayElement(script_context, IntPtrConstant(stub->slot_index()),
@@ -582,7 +582,7 @@ TF_STUB(StoreInterceptorStub, CodeStubAssembler) {
   Node* value = Parameter(Descriptor::kValue);
   Node* slot = Parameter(Descriptor::kSlot);
   Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   TailCallRuntime(Runtime::kStorePropertyWithInterceptor, context, value, slot,
                   vector, receiver, name);
 }
@@ -593,7 +593,7 @@ TF_STUB(LoadIndexedInterceptorStub, CodeStubAssembler) {
   Node* key = Parameter(Descriptor::kName);
   Node* slot = Parameter(Descriptor::kSlot);
   Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Label if_keyispositivesmi(this), if_keyisinvalid(this);
   Branch(TaggedIsPositiveSmi(key), &if_keyispositivesmi, &if_keyisinvalid);
@@ -611,7 +611,7 @@ void CallICStub::PrintState(std::ostream& os) const {  // NOLINT
 
 // TODO(ishell): Move to CallICAssembler.
 TF_STUB(CallICStub, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* target = Parameter(Descriptor::kTarget);
   Node* argc = Parameter(Descriptor::kActualArgumentsCount);
   Node* slot = Parameter(Descriptor::kSlot);
@@ -772,7 +772,7 @@ TF_STUB(CallICStub, CodeStubAssembler) {
 }
 
 TF_STUB(CallICTrampolineStub, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* target = Parameter(Descriptor::kTarget);
   Node* argc = Parameter(Descriptor::kActualArgumentsCount);
   Node* slot = Parameter(Descriptor::kSlot);
@@ -828,7 +828,7 @@ TF_STUB(GetPropertyStub, CodeStubAssembler) {
 
   Node* object = Parameter(Descriptor::kObject);
   Node* key = Parameter(Descriptor::kKey);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   VARIABLE(var_result, MachineRepresentation::kTagged);
 
   CodeStubAssembler::LookupInHolder lookup_property_in_holder =
@@ -898,7 +898,7 @@ TF_STUB(StoreSlowElementStub, CodeStubAssembler) {
   Node* value = Parameter(Descriptor::kValue);
   Node* slot = Parameter(Descriptor::kSlot);
   Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   TailCallRuntime(Runtime::kKeyedStoreIC_Slow, context, value, slot, vector,
                   receiver, name);
@@ -914,7 +914,7 @@ TF_STUB(StoreFastElementStub, CodeStubAssembler) {
   Node* value = Parameter(Descriptor::kValue);
   Node* slot = Parameter(Descriptor::kSlot);
   Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Label miss(this);
 
@@ -1109,7 +1109,7 @@ void ArrayConstructorAssembler::GenerateConstructor(
 
 TF_STUB(ArraySingleArgumentConstructorStub, ArrayConstructorAssembler) {
   ElementsKind elements_kind = stub->elements_kind();
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* function = Parameter(Descriptor::kFunction);
   Node* native_context = LoadObjectField(function, JSFunction::kContextOffset);
   Node* array_map = LoadJSArrayElementsMap(elements_kind, native_context);
@@ -1124,7 +1124,7 @@ TF_STUB(ArraySingleArgumentConstructorStub, ArrayConstructorAssembler) {
 }
 
 TF_STUB(InternalArraySingleArgumentConstructorStub, ArrayConstructorAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* function = Parameter(Descriptor::kFunction);
   Node* array_map =
       LoadObjectField(function, JSFunction::kPrototypeOrInitialMapOffset);
@@ -1140,7 +1140,7 @@ TF_STUB(GrowArrayElementsStub, CodeStubAssembler) {
 
   Node* object = Parameter(Descriptor::kObject);
   Node* key = Parameter(Descriptor::kKey);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   ElementsKind kind = stub->elements_kind();
 
   Node* elements = LoadElements(object);

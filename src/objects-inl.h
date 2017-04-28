@@ -439,8 +439,12 @@ bool HeapObject::IsDependentCode() const {
 }
 
 bool HeapObject::IsContext() const {
-  Map* map = this->map();
-  Heap* heap = GetHeap();
+  return HeapObject::IsContextMap(this->map());
+}
+
+// static
+bool HeapObject::IsContextMap(Map* map) {
+  Heap* heap = map->GetHeap();
   return (
       map == heap->function_context_map() || map == heap->catch_context_map() ||
       map == heap->with_context_map() || map == heap->native_context_map() ||
