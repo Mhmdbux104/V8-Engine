@@ -11,6 +11,7 @@
 #include "src/base/platform/platform.h"
 #include "src/globals.h"
 #include "src/objects-inl.h"
+#include "src/objects/symbol.h"
 
 namespace v8 {
 namespace internal {

@@ -1727,6 +1727,7 @@ v8_source_set("v8_base") {
     "src/objects/scope-info.cc",
     "src/objects/scope-info.h",
     "src/objects/string-table.h",
+    "src/objects/symbol.h",
     "src/ostreams.cc",
     "src/ostreams.h",
     "src/parsing/duplicate-finder.h",
