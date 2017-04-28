@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2e62e6c9_412270bb",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-28T13:05:52Z",
+      "side": 1,
+      "message": "We could include \u003cvector\u003e here to follow IWYU.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "da0ee3ec427935f9ffd1ca339b41bca1dcd6d541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a15054f_8860a345",
         "filename": "src/heap/heap.h",
         "patchSetId": 2
