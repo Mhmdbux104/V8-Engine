@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a15054f_8860a345",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-28T11:52:51Z",
+      "side": 1,
+      "message": "question: Our current {List} implementation fires {V8::FatalProcessOutOfMemory} in case the allocation of the backing store fails. Is there any plan to make sure this still happens or are we fine with the std::vector default behavior? Note that I am thinking less about this particular \"Reservation\" list but the general policy we are shooting aiming for.",
+      "range": {
+        "startLine": 617,
+        "startChar": 10,
+        "endLine": 617,
+        "endChar": 21
+      },
+      "revId": "da0ee3ec427935f9ffd1ca339b41bca1dcd6d541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
