@@ -22,6 +22,30 @@
       "revId": "0dc3529fb4ab0bce91ae79a70f4f07f62a603a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47a0de2b_64c9770e",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-04-28T15:07:30Z",
+      "side": 1,
+      "message": "I am not sure. I just followed what other tests do. This is the cl that adds this flag: https://codereview.chromium.org/17262002/, so I  assumed we need to disable it for testing. If it is not required, I will remove it.",
+      "parentUuid": "6fe606c1_7353a0be",
+      "range": {
+        "startLine": 533,
+        "startChar": 30,
+        "endLine": 533,
+        "endChar": 35
+      },
+      "revId": "0dc3529fb4ab0bce91ae79a70f4f07f62a603a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
