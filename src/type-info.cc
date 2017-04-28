@@ -467,20 +467,19 @@ void TypeFeedbackOracle::CollectReceiverTypes(FeedbackSlot slot,
 
 void TypeFeedbackOracle::CollectReceiverTypes(FeedbackNexus* nexus,
                                               SmallMapList* types) {
-  MapHandleList maps;
+  MapHandleVector maps;
   if (nexus->ic_state() == MONOMORPHIC) {
     Map* map = nexus->FindFirstMap();
-    if (map != NULL) maps.Add(handle(map));
+    if (map != NULL) maps.push_back(handle(map));
   } else if (nexus->ic_state() == POLYMORPHIC) {
     nexus->FindAllMaps(&maps);
   } else {
     return;
   }
-  types->Reserve(maps.length(), zone());
-  for (int i = 0; i < maps.length(); i++) {
-    Handle<Map> map(maps.at(i));
+  types->Reserve(static_cast<int>(maps.size()), zone());
+  for (auto map : maps) {
     if (IsRelevantFeedback(*map, *native_context_)) {
-      types->AddMapIfMissing(maps.at(i), zone());
+      types->AddMapIfMissing(map, zone());
     }
   }
 }

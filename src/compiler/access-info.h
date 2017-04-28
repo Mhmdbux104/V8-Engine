@@ -31,8 +31,6 @@ enum class AccessMode { kLoad, kStore, kStoreInLiteral };
 
 std::ostream& operator<<(std::ostream&, AccessMode);
 
-typedef std::vector<Handle<Map>> MapList;
-
 // Mapping of transition source to transition target.
 typedef std::vector<std::pair<Handle<Map>, Handle<Map>>> MapTransitionList;
 
@@ -40,16 +38,17 @@ typedef std::vector<std::pair<Handle<Map>, Handle<Map>>> MapTransitionList;
 class ElementAccessInfo final {
  public:
   ElementAccessInfo();
-  ElementAccessInfo(MapList const& receiver_maps, ElementsKind elements_kind);
+  ElementAccessInfo(MapHandleVector const& receiver_maps,
+                    ElementsKind elements_kind);
 
   ElementsKind elements_kind() const { return elements_kind_; }
-  MapList const& receiver_maps() const { return receiver_maps_; }
+  MapHandleVector const& receiver_maps() const { return receiver_maps_; }
   MapTransitionList& transitions() { return transitions_; }
   MapTransitionList const& transitions() const { return transitions_; }
 
  private:
   ElementsKind elements_kind_;
-  MapList receiver_maps_;
+  MapHandleVector receiver_maps_;
   MapTransitionList transitions_;
 };
 
@@ -66,20 +65,20 @@ class PropertyAccessInfo final {
     kAccessorConstant
   };
 
-  static PropertyAccessInfo NotFound(MapList const& receiver_maps,
+  static PropertyAccessInfo NotFound(MapHandleVector const& receiver_maps,
                                      MaybeHandle<JSObject> holder);
-  static PropertyAccessInfo DataConstant(MapList const& receiver_maps,
+  static PropertyAccessInfo DataConstant(MapHandleVector const& receiver_maps,
                                          Handle<Object> constant,
                                          MaybeHandle<JSObject> holder);
   static PropertyAccessInfo DataField(
-      PropertyConstness constness, MapList const& receiver_maps,
+      PropertyConstness constness, MapHandleVector const& receiver_maps,
       FieldIndex field_index, MachineRepresentation field_representation,
       Type* field_type, MaybeHandle<Map> field_map = MaybeHandle<Map>(),
       MaybeHandle<JSObject> holder = MaybeHandle<JSObject>(),
       MaybeHandle<Map> transition_map = MaybeHandle<Map>());
-  static PropertyAccessInfo AccessorConstant(MapList const& receiver_maps,
-                                             Handle<Object> constant,
-                                             MaybeHandle<JSObject> holder);
+  static PropertyAccessInfo AccessorConstant(
+      MapHandleVector const& receiver_maps, Handle<Object> constant,
+      MaybeHandle<JSObject> holder);
 
   PropertyAccessInfo();
 
@@ -106,21 +105,22 @@ class PropertyAccessInfo final {
     return field_representation_;
   }
   MaybeHandle<Map> field_map() const { return field_map_; }
-  MapList const& receiver_maps() const { return receiver_maps_; }
+  MapHandleVector const& receiver_maps() const { return receiver_maps_; }
 
  private:
   PropertyAccessInfo(MaybeHandle<JSObject> holder,
-                     MapList const& receiver_maps);
+                     MapHandleVector const& receiver_maps);
   PropertyAccessInfo(Kind kind, MaybeHandle<JSObject> holder,
-                     Handle<Object> constant, MapList const& receiver_maps);
+                     Handle<Object> constant,
+                     MapHandleVector const& receiver_maps);
   PropertyAccessInfo(Kind kind, MaybeHandle<JSObject> holder,
                      MaybeHandle<Map> transition_map, FieldIndex field_index,
                      MachineRepresentation field_representation,
                      Type* field_type, MaybeHandle<Map> field_map,
-                     MapList const& receiver_maps);
+                     MapHandleVector const& receiver_maps);
 
   Kind kind_;
-  MapList receiver_maps_;
+  MapHandleVector receiver_maps_;
   Handle<Object> constant_;
   MaybeHandle<Map> transition_map_;
   MaybeHandle<JSObject> holder_;
@@ -139,18 +139,18 @@ class AccessInfoFactory final {
 
   bool ComputeElementAccessInfo(Handle<Map> map, AccessMode access_mode,
                                 ElementAccessInfo* access_info);
-  bool ComputeElementAccessInfos(MapHandleList const& maps,
+  bool ComputeElementAccessInfos(MapHandleVector const& maps,
                                  AccessMode access_mode,
                                  ZoneVector<ElementAccessInfo>* access_infos);
   bool ComputePropertyAccessInfo(Handle<Map> map, Handle<Name> name,
                                  AccessMode access_mode,
                                  PropertyAccessInfo* access_info);
-  bool ComputePropertyAccessInfos(MapHandleList const& maps, Handle<Name> name,
-                                  AccessMode access_mode,
+  bool ComputePropertyAccessInfos(MapHandleVector const& maps,
+                                  Handle<Name> name, AccessMode access_mode,
                                   ZoneVector<PropertyAccessInfo>* access_infos);
 
  private:
-  bool ConsolidateElementLoad(MapHandleList const& maps,
+  bool ConsolidateElementLoad(MapHandleVector const& maps,
                               ElementAccessInfo* access_info);
   bool LookupSpecialFieldAccessor(Handle<Map> map, Handle<Name> name,
                                   PropertyAccessInfo* access_info);
