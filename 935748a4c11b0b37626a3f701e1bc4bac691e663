@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f50cc904_71b5ff00",
+        "filename": "src/objects/string-hasher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-28T11:33:12Z",
+      "side": 1,
+      "message": "The {StringHasher} class seems to no be a heap object itself and not really be part of V8\u0027s object model. Would it make sense to keep it in ./v8/src instead? WDYT?",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "935748a4c11b0b37626a3f701e1bc4bac691e663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
