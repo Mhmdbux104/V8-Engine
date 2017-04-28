@@ -1726,6 +1726,8 @@ v8_source_set("v8_base") {
     "src/objects/regexp-match-info.h",
     "src/objects/scope-info.cc",
     "src/objects/scope-info.h",
+    "src/objects/string-hasher-inl.h",
+    "src/objects/string-hasher.h",
     "src/objects/string-table.h",
     "src/ostreams.cc",
     "src/ostreams.h",

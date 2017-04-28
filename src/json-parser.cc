@@ -11,6 +11,7 @@
 #include "src/field-type.h"
 #include "src/messages.h"
 #include "src/objects-inl.h"
+#include "src/objects/string-hasher.h"
 #include "src/parsing/token.h"
 #include "src/property-descriptor.h"
 #include "src/transitions.h"

@@ -1135,6 +1135,8 @@
         'objects/regexp-match-info.h',
         'objects/scope-info.cc',
         'objects/scope-info.h',
+        'objects/string-hasher-inl.h',
+        'objects/string-hasher.h',
         'objects/string-table.h',
         'ostreams.cc',
         'ostreams.h',
