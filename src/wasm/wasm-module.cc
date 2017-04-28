@@ -2723,7 +2723,7 @@ class AsyncCompileJob {
         // Decode the module bytes.
         TRACE_COMPILE("(1) Decoding module...\n");
         result = DecodeWasmModule(job_->isolate_, job_->wire_bytes_.start(),
-                                  job_->wire_bytes_.end(), true, kWasmOrigin);
+                                  job_->wire_bytes_.end(), false, kWasmOrigin);
       }
       if (result.failed()) {
         // Decoding failure; reject the promise and clean up.
@@ -2747,6 +2747,7 @@ class AsyncCompileJob {
    private:
     ModuleResult result_;
     void Run() override {
+      TRACE_COMPILE("(1b) Decoding failed.\n");
       HandleScope scope(job_->isolate_);
       job_->thrower_.CompileFailed("Wasm decoding failed", result_);
       // {job_} is deleted in AsyncCompileFailed, therefore the {return}.
