@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2915d19b_55c26074",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-04-28T06:36:32Z",
+      "side": 1,
+      "message": "Why don\u0027t you use the WasmDebugInfo::SetupForTesting function from above?",
+      "revId": "82ca67ecd9259ccdc84d1890bad3fd2b405a111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
