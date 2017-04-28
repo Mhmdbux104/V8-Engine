@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8462f78_2a0c0929",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-28T15:06:46Z",
+      "side": 1,
+      "message": "you could alternatively sort the ErrorType in kNone, kRangeError, kTypeError, kFirstWasm, kCompileError \u003d kFirstWasm, ...\n\nand then just compare error_type_ here with kFirstWasm.\n\nwe do something like this for RelocInfo, for instance",
+      "revId": "89b5ac7c4286d05c2cacd889c557b3c07cfa5ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
