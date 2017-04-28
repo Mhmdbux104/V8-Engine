@@ -22,6 +22,30 @@
       "revId": "da0ee3ec427935f9ffd1ca339b41bca1dcd6d541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41fd5a58_40a21b5d",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-04-28T13:04:04Z",
+      "side": 1,
+      "message": "As discussed offline: We might eventually want to use an allocator with std::vector that triggers {V8::FatalProcessOutOfMemory}, but this can always be done later and is an easy and mechanical change. It is orthogonal to switching to the std::vector interface which is uncontroversial. I am fine with punting on this for the time being.",
+      "parentUuid": "9a15054f_8860a345",
+      "range": {
+        "startLine": 617,
+        "startChar": 10,
+        "endLine": 617,
+        "endChar": 21
+      },
+      "revId": "da0ee3ec427935f9ffd1ca339b41bca1dcd6d541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
