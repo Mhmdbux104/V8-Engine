@@ -1,0 +1,374 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b242965d_bc189b0a",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "looks like you\u0027re returning 0 here always. How about:\nif (!incomplete_buffer) {\n  DecodeModuleHeader();\n  if (!decoder_.failed()) MoveToState(SectionIDState());\n}\nreturn 0;\n\nSeems somewhat easier to understand what happens, to me.",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cfddf1c_53ae8b83",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "To avoid aliasing of the pointer managed by unique_ptr, you could do the allocation when you pushed back, and then get a reference to it to use. That avoids having someone later mistakenly leaking the pointer.",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f643e0_51e3a3df",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "perhaps centralize the return num_unused_bytes, if it makes sense?",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25129d1a_3fab91c4",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "if (!incomplete_buffer) MoveToState(SectionIDState());\nreturn 0;",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d1e056_bdb25f74",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "Is the number decoding pretty much the same everywhere - see lines around 44? May be worth factoring out?",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9164e97_5dd08def",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "wouldn\u0027t inheritance of states from that base type avoid having to case one by one how to get the buffer out of the state object?",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc87eca_61977ce7",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "shouldn\u0027t the size be a virtual member associated with each state object?",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "835fb76f_50795fed",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "are these 2 members needed, couldn\u0027t they rather be members of the state object?",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d390fb82_56e09078",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "is this LEB_BYTES?",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 254,
+        "endChar": 13
+      },
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3768cc_b19f07a2",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "When this CL settles, and the design is wrapped up, it\u0027d be good to have a generous comment section here describing the high level design.",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2525a8_b77dbdd6",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "Will we need the other decoder at all after this? (not meaning to make this CL larger, just a \"next steps\" question)",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6aacbfa_77e99211",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "is length_bytes rather \"received_bytes\"?",
+      "range": {
+        "startLine": 39,
+        "startChar": 56,
+        "endLine": 39,
+        "endChar": 68
+      },
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664b55c7_86997773",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "please mark the getters \"const\"",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "888399e8_47065f2f",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "do we need to remember the stuff before payload_offset, even?",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd211920_e7ae57f2",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "I\u0027d prefer the size values be passed and stored as size_t or as uint32_t (if the latter is by-spec more appropriate) \n\nWe avoid trouble later this way.",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60fe9420_46865a6d",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "I\u0027m guessing the decoder will flow from one state to the next, maybe skipping optional headers, right? Perhaps \"StreamingPhase\" would be more suggestive of this - \"State\", to me, suggests a more complex graph.",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a629e8_4009a8d5",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "If we rename \"state\" to \"phase\", this can probably become \"StreamingPhase\". I wouldn\u0027t call it \"Base\", that\u0027s an implementation detail (in my opinion, it shouldn\u0027t be reflected in the concept name)",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a6064d6_160c83d9",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "Are any of the fields mutable post initialization? If not, I\u0027d prefer this be a class, the fields hidden, and only const accessors exposed. This makes it very clear to the reader of the code, later, what\u0027s going on - especially for streaming type of code, getting a good feel for what mutates and what doesn\u0027t reduces the cognitive burden on the reader.",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65319ccb_aba070f1",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "Unless offset can be negative, see my previous comment about sizes.",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46430928_51db7432",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-04-29T15:56:47Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 155,
+        "startChar": 54,
+        "endLine": 155,
+        "endChar": 61
+      },
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
