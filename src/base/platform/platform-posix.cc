@@ -101,10 +101,21 @@ intptr_t OS::CommitPageSize() {
   return page_size;
 }
 
+void* OS::Allocate(const size_t requested, size_t* allocated,
+                   bool is_executable) {
+  const bool is_readable = true;
+  const bool is_writable = true;
+  return OS::Allocate(requested, allocated, is_readable, is_writable,
+                      is_executable);
+}
+
 void* OS::AllocateGuarded(const size_t requested) {
   size_t allocated = 0;
+  const bool is_readable = false;
+  const bool is_writeable = false;
   const bool is_executable = false;
-  void* mbase = OS::Allocate(requested, &allocated, is_executable);
+  void* mbase = OS::Allocate(requested, &allocated, is_readable, is_writeable,
+                             is_executable);
   if (allocated != requested) {
     OS::Free(mbase, allocated);
     return nullptr;
@@ -112,7 +123,6 @@ void* OS::AllocateGuarded(const size_t requested) {
   if (mbase == nullptr) {
     return nullptr;
   }
-  OS::Guard(mbase, requested);
   return mbase;
 }
 
