@@ -1273,7 +1273,7 @@ class ParserBase {
   StatementT ParseForStatement(ZoneList<const AstRawString*>* labels, bool* ok);
   StatementT ParseForEachStatementWithDeclarations(
       int stmt_pos, ForInfo* for_info, ZoneList<const AstRawString*>* labels,
-      bool* ok);
+      const Scope::Snapshot& snapshot, bool* ok);
   StatementT ParseForEachStatementWithoutDeclarations(
       int stmt_pos, ExpressionT expression, int lhs_beg_pos, int lhs_end_pos,
       ForInfo* for_info, ZoneList<const AstRawString*>* labels, bool* ok);
@@ -5533,6 +5533,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
   scope()->set_start_position(scanner()->location().beg_pos);
 
   StatementT init = impl()->NullStatement();
+  Scope::Snapshot snapshot(scope());
 
   if (peek() == Token::VAR || peek() == Token::CONST ||
       (peek() == Token::LET && IsNextLetKeyword())) {
@@ -5545,7 +5546,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
 
     if (CheckInOrOf(&for_info.mode)) {
       return ParseForEachStatementWithDeclarations(stmt_pos, &for_info, labels,
-                                                   ok);
+                                                   snapshot, ok);
     }
 
     // One or more declaration not followed by in/of.
@@ -5587,8 +5588,10 @@ template <typename Impl>
 typename ParserBase<Impl>::StatementT
 ParserBase<Impl>::ParseForEachStatementWithDeclarations(
     int stmt_pos, ForInfo* for_info, ZoneList<const AstRawString*>* labels,
-    bool* ok) {
+    const Scope::Snapshot& snapshot, bool* ok) {
   scope()->set_is_hidden();
+  std::list<Scope*> inner_scopes = snapshot.InnerScopeList();
+
   // Just one declaration followed by in/of.
   if (for_info->parsing_result.declarations.length() != 1) {
     impl()->ReportMessageAt(for_info->parsing_result.bindings_loc,
@@ -5627,7 +5630,7 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
   }
 
   Expect(Token::RPAREN, CHECK_OK);
-
+  Scope* body_scope = nullptr;
   StatementT final_loop = impl()->NullStatement();
   {
     ReturnExprScope no_tail_calls(function_state_,
@@ -5646,13 +5649,20 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
         loop, each_variable, enumerable, body_block, each_keyword_pos);
 
     scope()->set_end_position(scanner()->location().end_pos);
-    body_block->set_scope(scope()->FinalizeBlockScope());
+    body_scope = scope()->FinalizeBlockScope();
+    body_block->set_scope(body_scope);
   }
 
   init_block = impl()->CreateForEachStatementTDZ(init_block, *for_info, ok);
 
   scope()->set_end_position(scanner()->location().end_pos);
   Scope* for_scope = scope()->FinalizeBlockScope();
+  if (for_scope != nullptr && body_scope != nullptr) {
+    body_scope->ReplaceOuterScope(for_scope);
+    for (Scope* scope : inner_scopes) {
+      scope->ReplaceOuterScope(body_scope);
+    }
+  }
   // Parsed for-in loop w/ variable declarations.
   if (!impl()->IsNullStatement(init_block)) {
     init_block->statements()->Add(final_loop, zone());
@@ -5823,6 +5833,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
   Expect(Token::LPAREN, CHECK_OK);
   scope()->set_start_position(scanner()->location().beg_pos);
   scope()->set_is_hidden();
+  Scope::Snapshot snapshot(scope());
 
   auto loop = factory()->NewForOfStatement(labels, stmt_pos);
   typename Types::Target target(this, loop);
@@ -5879,6 +5890,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
     }
   }
 
+  std::list<Scope*> inner_scopes = snapshot.InnerScopeList();
   ExpectContextualKeyword(Token::OF, CHECK_OK);
   int each_keyword_pos = scanner()->location().beg_pos;
 
@@ -5892,13 +5904,14 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
   }
 
   Expect(Token::RPAREN, CHECK_OK);
-
+  Scope* body_scope = nullptr;
   StatementT final_loop = impl()->NullStatement();
   Scope* for_scope = scope();
   {
     ReturnExprScope no_tail_calls(function_state_,
                                   ReturnExprContext::kInsideForInOfBody);
     BlockState block_state(zone(), &scope_);
+    body_scope = scope();
     scope()->set_start_position(scanner()->location().beg_pos);
 
     StatementT body = ParseStatement(nullptr, CHECK_OK);
@@ -5937,6 +5950,14 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
 
   for_scope->set_end_position(scanner()->location().end_pos);
   for_scope = for_scope->FinalizeBlockScope();
+
+  if (for_scope != nullptr && body_scope != nullptr) {
+    body_scope->ReplaceOuterScope(for_scope);
+    for (Scope* scope : inner_scopes) {
+      scope->ReplaceOuterScope(body_scope);
+    }
+  }
+
   // Parsed for-in loop w/ variable declarations.
   if (!impl()->IsNullStatement(init_block)) {
     init_block->statements()->Add(final_loop, zone());
