@@ -51,12 +51,11 @@ namespace base {
 static const int kMmapFd = VM_MAKE_TAG(255);
 static const off_t kMmapFdOffset = 0;
 
-
-void* OS::Allocate(const size_t requested,
-                   size_t* allocated,
-                   bool is_executable) {
+void* OS::Allocate(const size_t requested, size_t* allocated, bool is_readable,
+                   bool is_writable, bool is_executable) {
   const size_t msize = RoundUp(requested, getpagesize());
-  int prot = PROT_READ | PROT_WRITE | (is_executable ? PROT_EXEC : 0);
+  int prot = (is_readable ? PROT_READ : 0) | (is_writable ? PROT_WRITE : 0) |
+             (is_executable ? PROT_EXEC : 0);
   void* mbase = mmap(OS::GetRandomMmapAddr(),
                      msize,
                      prot,

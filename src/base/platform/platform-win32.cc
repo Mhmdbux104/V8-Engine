@@ -768,10 +768,34 @@ static void* RandomizedVirtualAlloc(size_t size, int action, int protection) {
 void* OS::Allocate(const size_t requested,
                    size_t* allocated,
                    bool is_executable) {
+  const bool is_readable = true;
+  const bool is_writable = true;
+  return OS::Allocate(requested, allocated, is_readable, is_writable,
+                      is_executable);
+}
+
+void* OS::Allocate(const size_t requested, size_t* allocated, bool is_readable,
+                   bool is_writable, bool is_executable) {
   // VirtualAlloc rounds allocated size to page size automatically.
   size_t msize = RoundUp(requested, static_cast<int>(GetPageSize()));
 
   // Windows XP SP2 allows Data Excution Prevention (DEP).
+  int prot = PAGE_NOACCESS;
+  if (!is_readable && !is_writeable && !is_executable) {
+    prot = PAGE_NOACCESS;
+  } else if (is_readable && !is_writeable && !is_executable) {
+    prot = PAGE_READONLY;
+  } else if (is_readable && is_writeable && !is_executable) {
+    prot = PAGE_READWRITE;
+  } else if (is_readable && is_writeable && is_executable) {
+    prot = PAGE_EXECUTE_READWRITE;
+  } else if (is_readable && !is_writeable && is_executable) {
+    prot = PAGE_EXECUTE_READ;
+  } else if (!is_readable && !is_writeable && is_executable) {
+    prot = PAGE_EXECUTE;
+  } else {
+    return nullptr;
+  }
   int prot = is_executable ? PAGE_EXECUTE_READWRITE : PAGE_READWRITE;
 
   LPVOID mbase = RandomizedVirtualAlloc(msize,
