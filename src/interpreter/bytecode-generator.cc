@@ -39,9 +39,15 @@ class BytecodeGenerator::ContextScope BASE_EMBEDDED {
     if (outer_) {
       depth_ = outer_->depth_ + 1;
 
+      int outer_reg_index =
+          builder()->first_context_register().index() + outer_->depth_;
+
+      // TODO(ignition): ensure overwriting of non-context registers with
+      // a Context can never occurs, and re-enable DCHECK.
+      // DCHECK_LE(outer_reg_index, builder()->last_context_register().index());
+
       // Push the outer context into a new context register.
-      Register outer_context_reg(builder()->first_context_register().index() +
-                                 outer_->depth_);
+      Register outer_context_reg(outer_reg_index);
       outer_->set_register(outer_context_reg);
       generator_->builder()->PushContext(outer_context_reg);
     }
@@ -1498,39 +1504,55 @@ void BytecodeGenerator::VisitFunctionLiteral(FunctionLiteral* expr) {
 }
 
 void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr) {
-  Register constructor = VisitForRegisterValue(expr->constructor());
-  {
-    RegisterAllocationScope register_scope(this);
-    RegisterList args = register_allocator()->NewRegisterList(4);
-    VisitForAccumulatorValueOrTheHole(expr->extends());
-    builder()
-        ->StoreAccumulatorInRegister(args[0])
-        .MoveRegister(constructor, args[1])
-        .LoadLiteral(Smi::FromInt(expr->start_position()))
-        .StoreAccumulatorInRegister(args[2])
-        .LoadLiteral(Smi::FromInt(expr->end_position()))
-        .StoreAccumulatorInRegister(args[3])
-        .CallRuntime(Runtime::kDefineClass, args);
-  }
-  Register prototype = register_allocator()->NewRegister();
-  builder()->StoreAccumulatorInRegister(prototype);
+  auto BuildClassLiteral = [=]() {
+    if (expr->scope() != nullptr) {
+      VisitDeclarations(expr->scope()->declarations());
+    }
 
-  if (FunctionLiteral::NeedsHomeObject(expr->constructor())) {
-    // Prototype is already in the accumulator.
-    builder()->StoreHomeObjectProperty(
-        constructor, feedback_index(expr->HomeObjectSlot()), language_mode());
-  }
+    Register constructor = VisitForRegisterValue(expr->constructor());
+    {
+      RegisterAllocationScope register_scope(this);
+      RegisterList args = register_allocator()->NewRegisterList(4);
+      VisitForAccumulatorValueOrTheHole(expr->extends());
+      builder()
+          ->StoreAccumulatorInRegister(args[0])
+          .MoveRegister(constructor, args[1])
+          .LoadLiteral(Smi::FromInt(expr->start_position()))
+          .StoreAccumulatorInRegister(args[2])
+          .LoadLiteral(Smi::FromInt(expr->end_position()))
+          .StoreAccumulatorInRegister(args[3])
+          .CallRuntime(Runtime::kDefineClass, args);
+    }
+    Register prototype = register_allocator()->NewRegister();
+    builder()->StoreAccumulatorInRegister(prototype);
 
-  VisitClassLiteralProperties(expr, constructor, prototype);
-  BuildClassLiteralNameProperty(expr, constructor);
-  builder()->CallRuntime(Runtime::kToFastProperties, constructor);
-  // Assign to class variable.
-  if (expr->class_variable_proxy() != nullptr) {
-    VariableProxy* proxy = expr->class_variable_proxy();
-    FeedbackSlot slot =
-        expr->NeedsProxySlot() ? expr->ProxySlot() : FeedbackSlot::Invalid();
-    BuildVariableAssignment(proxy->var(), Token::INIT, slot,
-                            HoleCheckMode::kElided);
+    if (FunctionLiteral::NeedsHomeObject(expr->constructor())) {
+      // Prototype is already in the accumulator.
+      builder()->StoreHomeObjectProperty(
+          constructor, feedback_index(expr->HomeObjectSlot()), language_mode());
+    }
+
+    VisitClassLiteralProperties(expr, constructor, prototype);
+    BuildClassLiteralNameProperty(expr, constructor);
+    builder()->CallRuntime(Runtime::kToFastProperties, constructor);
+    // Assign to class variable.
+    if (expr->class_variable_proxy() != nullptr) {
+      VariableProxy* proxy = expr->class_variable_proxy();
+      FeedbackSlot slot =
+          expr->NeedsProxySlot() ? expr->ProxySlot() : FeedbackSlot::Invalid();
+      BuildVariableAssignment(proxy->var(), Token::INIT, slot,
+                              HoleCheckMode::kElided);
+    }
+  };
+
+  CurrentScope current_scope(this, expr->scope());
+  DCHECK_NOT_NULL(expr->scope());
+  if (expr->scope()->NeedsContext()) {
+    BuildNewLocalBlockContext(expr->scope());
+    ContextScope scope(this, expr->scope());
+    BuildClassLiteral();
+  } else {
+    BuildClassLiteral();
   }
 }
 
