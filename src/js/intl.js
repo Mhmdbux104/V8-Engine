@@ -146,18 +146,15 @@ var AVAILABLE_LOCALES = {
  */
 var DEFAULT_ICU_LOCALE = UNDEFINED;
 
-function GetDefaultICULocaleJS() {
+function GetDefaultICULocaleJS(service) {
   if (IS_UNDEFINED(DEFAULT_ICU_LOCALE)) {
     DEFAULT_ICU_LOCALE = %GetDefaultICULocale();
-    // Check that this is a valid default, otherwise fall back to "und"
-    for (let service in AVAILABLE_LOCALES) {
-      if (IS_UNDEFINED(getAvailableLocalesOf(service)[DEFAULT_ICU_LOCALE])) {
-        DEFAULT_ICU_LOCALE = "und";
-        break;
-      }
-    }
   }
-  return DEFAULT_ICU_LOCALE;
+  // Check that this is a valid default for this service,
+  // otherwise fall back to "und"
+  return (IS_UNDEFINED(service) ||
+          HAS_OWN_PROPERTY(getAvailableLocalesOf(service), DEFAULT_ICU_LOCALE))
+         ? DEFAULT_ICU_LOCALE : "und";
 }
 
 /**
@@ -461,7 +458,7 @@ function lookupMatcher(service, requestedLocales) {
   }
 
   // Didn't find a match, return default.
-  return {'locale': GetDefaultICULocaleJS(), 'extension': '', 'position': -1};
+  return {'locale': GetDefaultICULocaleJS(service), 'extension': '', 'position': -1};
 }
 
 
