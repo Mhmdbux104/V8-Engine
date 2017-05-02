@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85cf275f_fed86cf9",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-02T09:08:10Z",
+      "side": 1,
+      "message": "Duplicate comment.",
+      "revId": "57ae8d84d176529a80d87ed3da59b526adf303bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9df931_c06b714f",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-02T09:08:10Z",
+      "side": 1,
+      "message": "Duplicate line :)",
+      "revId": "57ae8d84d176529a80d87ed3da59b526adf303bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
