@@ -499,6 +499,8 @@ double CompilerDispatcherJob::EstimateRuntimeOfNextStepInMs() const {
       return tracer_->EstimatePrepareToParseInMs();
 
     case CompileJobStatus::kReadyToParse:
+      // FIXME(wiktorg) reasonable estimate in case of end_position ==
+      // kNoSourcePosition
       return tracer_->EstimateParseInMs(parse_info_->end_position() -
                                         parse_info_->start_position());
 
