@@ -759,19 +759,25 @@ class SideTable : public ZoneObject {
     CLabel* func_label =
         CLabel::New(&control_transfer_zone, stack_height, func_arity);
     control_stack.push_back({code->orig_start, func_label, nullptr});
+    bool is_unreachable = false;
     for (BytecodeIterator i(code->orig_start, code->orig_end, &code->locals);
          i.has_next(); i.next()) {
       WasmOpcode opcode = i.current();
-      auto stack_effect =
-          StackEffect(module, code->function->sig, i.pc(), i.end());
-      TRACE("@%u: control %s (sp %d - %d + %d)\n", i.pc_offset(),
-            WasmOpcodes::OpcodeName(opcode), stack_height, stack_effect.first,
-            stack_effect.second);
-      DCHECK_GE(stack_height, stack_effect.first);
-      DCHECK_GE(kMaxUInt32, static_cast<uint64_t>(stack_height) -
-                                stack_effect.first + stack_effect.second);
-      stack_height = stack_height - stack_effect.first + stack_effect.second;
-      if (stack_height > max_stack_height_) max_stack_height_ = stack_height;
+      if (is_unreachable) {
+        TRACE("@%u: %s (is unreachable)\n", i.pc_offset(),
+              WasmOpcodes::OpcodeName(opcode));
+      } else {
+        auto stack_effect =
+            StackEffect(module, code->function->sig, i.pc(), i.end());
+        TRACE("@%u: %s (sp %d - %d + %d)\n", i.pc_offset(),
+              WasmOpcodes::OpcodeName(opcode), stack_height, stack_effect.first,
+              stack_effect.second);
+        DCHECK_GE(stack_height, stack_effect.first);
+        DCHECK_GE(kMaxUInt32, static_cast<uint64_t>(stack_height) -
+                                  stack_effect.first + stack_effect.second);
+        stack_height = stack_height - stack_effect.first + stack_effect.second;
+        if (stack_height > max_stack_height_) max_stack_height_ = stack_height;
+      }
       switch (opcode) {
         case kExprBlock: {
           BlockTypeOperand<false> operand(&i, i.pc());
@@ -801,6 +807,7 @@ class SideTable : public ZoneObject {
           break;
         }
         case kExprElse: {
+          is_unreachable = false;
           Control* c = &control_stack.back();
           TRACE("control @%u: Else\n", i.pc_offset());
           c->end_label->Ref(i.pc(), stack_height);
@@ -813,6 +820,7 @@ class SideTable : public ZoneObject {
           break;
         }
         case kExprEnd: {
+          is_unreachable = false;
           Control* c = &control_stack.back();
           TRACE("control @%u: End\n", i.pc_offset());
           // Only loops have bound labels.
@@ -855,6 +863,9 @@ class SideTable : public ZoneObject {
           }
           break;
         }
+        case kExprUnreachable:
+          is_unreachable = true;
+          break;
         default: {
           break;
         }

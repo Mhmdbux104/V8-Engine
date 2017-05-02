@@ -428,6 +428,12 @@ TEST(InterpreterLoadWithoutMemory) {
   CHECK_TRAP32(r.Call(0));
 }
 
+TEST(InvalidStackAfterUnreachable) {
+  WasmRunner<int32_t, int32_t> r(kExecuteInterpreted);
+  BUILD(r, kExprUnreachable, kExprI32Add);
+  CHECK_TRAP32(r.Call(0));
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
