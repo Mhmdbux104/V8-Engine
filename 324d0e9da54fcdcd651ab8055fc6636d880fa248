@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "08b1500e_3175a88e",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-02T17:49:31Z",
+      "side": 1,
+      "message": "Done. Added the {unreachable} flag to the control stack now.\nNew blocks inherit this flag from their environment, i.e. a block in unreachable scope is also unreachable. This is not absolutely needed, but might save some space since we don\u0027t emit side table information for unreachable code.",
+      "parentUuid": "63f39e65_c0d780d5",
+      "revId": "324d0e9da54fcdcd651ab8055fc6636d880fa248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91a82361_9a0edf9d",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "cf1bcad7_2269ca32",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-02T17:49:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91a82361_9a0edf9d",
+      "revId": "324d0e9da54fcdcd651ab8055fc6636d880fa248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "799339fc_4104cc6c",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "324d0e9da54fcdcd651ab8055fc6636d880fa248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa9e84f_e479404b",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-02T17:49:31Z",
+      "side": 1,
+      "message": "Done (here and in control-transfer-unittest.cc).",
+      "parentUuid": "799339fc_4104cc6c",
+      "revId": "324d0e9da54fcdcd651ab8055fc6636d880fa248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
