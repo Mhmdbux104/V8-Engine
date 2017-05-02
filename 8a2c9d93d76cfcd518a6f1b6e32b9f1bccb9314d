@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6d159c8_795d07bd",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-02T14:59:35Z",
+      "side": 1,
+      "message": "Moved task creation even earlier, so that we don\u0027t need these now.",
+      "parentUuid": "a5d857f3_3c813e9d",
+      "range": {
+        "startLine": 2731,
+        "startChar": 8,
+        "endLine": 2732,
+        "endChar": 27
+      },
+      "revId": "8a2c9d93d76cfcd518a6f1b6e32b9f1bccb9314d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f64a5158_6928cd2e",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-02T14:28:53Z",
       "side": 1,
       "message": "If we\u0027ve already spinned off a parse task, I don\u0027t think it makes sense to allow aborting the preparsing here.",
+      "range": {
+        "startLine": 2749,
+        "startChar": 10,
+        "endLine": 2749,
+        "endChar": 22
+      },
+      "revId": "8a2c9d93d76cfcd518a6f1b6e32b9f1bccb9314d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e14ec3_9540fcd2",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-02T14:59:35Z",
+      "side": 1,
+      "message": "Actually it\u0027s already handled - is_lazy_top_level_function is passed as may_abort parameter of SkipFunction.\nRemoved TODO :)",
+      "parentUuid": "f64a5158_6928cd2e",
       "range": {
         "startLine": 2749,
         "startChar": 10,
