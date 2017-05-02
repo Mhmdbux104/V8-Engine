@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "200a4775_7a350394",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-02T12:39:58Z",
+      "side": 1,
+      "message": "question: Is this push still necessary for these construct stubs? AFAICT it is only here to make them conform to the layout described in {ConstructFrameConstants} and is not inspected by the stack-walker. Lets either drop this push completely or alternatively leave a comment saying that this represents the \"implicit receiver\". WDYT?",
+      "range": {
+        "startLine": 139,
+        "startChar": 7,
+        "endLine": 139,
+        "endChar": 15
+      },
+      "revId": "dbb906fb1e0b79874839b8af90e88f322f3fdbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3557c1ba_156c2e54",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-02T12:39:58Z",
+      "side": 1,
+      "message": "nit: This should be unused in this particular stub, lets drop the label and its binding.",
+      "range": {
+        "startLine": 142,
+        "startChar": 13,
+        "endLine": 142,
+        "endChar": 43
+      },
+      "revId": "dbb906fb1e0b79874839b8af90e88f322f3fdbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7889bb33_8eda4f4b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-02T12:39:58Z",
+      "side": 1,
+      "message": "nit: Lets leave a comment saying \"// Retrieve smi-tagged arguments count from the stack.\" here. Alternatively one could make this access rbp-based and thereby make the code self-explanatory via {Operand(rbp, ConstructFrameConstants::kLengthOffset)} here.",
+      "range": {
+        "startLine": 166,
+        "startChar": 17,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "dbb906fb1e0b79874839b8af90e88f322f3fdbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a522eec_c0636512",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-02T12:39:58Z",
+      "side": 1,
+      "message": "nit: Add \"restore\" in the comment to make it a full sentence. Also please capitalize and punctuate comments.",
+      "range": {
+        "startLine": 265,
+        "startChar": 7,
+        "endLine": 265,
+        "endChar": 18
+      },
+      "revId": "dbb906fb1e0b79874839b8af90e88f322f3fdbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38c2b3b2_c70a14ea",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-02T12:39:58Z",
+      "side": 1,
+      "message": "nit: I think it would it be easier to read if the code was structured as follows. WDYT?\n\n// The result is now neither undefined nor an object. Throw if constructor function is a class constructor.\nif (restrict_constructor_return) {\n  __ movp(rbx, Operand(rsp, 1 * kPointerSize));\n  __ movp(rbx, FieldOperand(rbx, JSFunction::kSharedFunctionInfoOffset));\n  __ testb(FieldOperand(rbx, SharedFunctionInfo::kFunctionKindByteOffset),\n           Immediate(SharedFunctionInfo::kClassConstructorBitsWithinByte));\n  __ j(Condition::zero, \u0026use_receiver, Label::kNear);\n} else {\n  __ jmp(\u0026use_receiver, Label::kNear);\n}\n\n__ bind(\u0026do_throw);\n__ CallRuntime(Runtime::kThrowConstructorReturnedNonObject);",
+      "range": {
+        "startLine": 330,
+        "startChar": 7,
+        "endLine": 330,
+        "endChar": 59
+      },
+      "revId": "dbb906fb1e0b79874839b8af90e88f322f3fdbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
