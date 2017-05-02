@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a377e632_5a1ce1b6",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-02T08:56:39Z",
+      "side": 1,
+      "message": "please introduce enum classes instead of the bools",
+      "revId": "d27bfd6edeaaf12395ee5a14215de8dced780f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
