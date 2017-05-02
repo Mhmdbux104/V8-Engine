@@ -93,6 +93,30 @@
       "revId": "b5f7704615b6a1129243210074e37a2af0f24246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e302313_70d82a2d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-02T15:05:33Z",
+      "side": 1,
+      "message": "But isn\u0027t block_scope() \u003d\u003d scope() here?",
+      "parentUuid": "02ca092d_d50ca7e0",
+      "range": {
+        "startLine": 3362,
+        "startChar": 2,
+        "endLine": 3362,
+        "endChar": 13
+      },
+      "revId": "b5f7704615b6a1129243210074e37a2af0f24246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
