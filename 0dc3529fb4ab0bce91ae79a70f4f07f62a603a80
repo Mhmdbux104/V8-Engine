@@ -46,6 +46,30 @@
       "revId": "0dc3529fb4ab0bce91ae79a70f4f07f62a603a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631818e9_93abc059",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-05-02T12:16:07Z",
+      "side": 1,
+      "message": "I removed this flag, since it does not impact scavenge of global handles. Done",
+      "parentUuid": "47a0de2b_64c9770e",
+      "range": {
+        "startLine": 533,
+        "startChar": 30,
+        "endLine": 533,
+        "endChar": 35
+      },
+      "revId": "0dc3529fb4ab0bce91ae79a70f4f07f62a603a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
