@@ -17,8 +17,6 @@ RUNTIME_FUNCTION(Runtime_DynamicImportCall) {
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
   CONVERT_ARG_HANDLE_CHECKED(Object, specifier, 1);
 
-  Handle<JSPromise> promise = isolate->factory()->NewJSPromise();
-
   Handle<String> specifier_str;
   MaybeHandle<String> maybe_specifier = Object::ToString(isolate, specifier);
   if (!maybe_specifier.ToHandle(&specifier_str)) {
@@ -26,22 +24,21 @@ RUNTIME_FUNCTION(Runtime_DynamicImportCall) {
     Handle<Object> reason(isolate->pending_exception(), isolate);
     isolate->clear_pending_exception();
 
-    Handle<Object> argv[] = {promise, reason,
-                             isolate->factory()->ToBoolean(false)};
-
-    RETURN_FAILURE_ON_EXCEPTION(
-        isolate, Execution::Call(isolate, isolate->promise_internal_reject(),
-                                 isolate->factory()->undefined_value(),
-                                 arraysize(argv), argv))
-    return *promise;
+    v8::Local<v8::Context> context =
+        v8::Utils::ToLocal(handle(isolate->context(), isolate));
+    v8::Local<v8::Promise::Resolver> resolver =
+        v8::Promise::Resolver::New(context).ToLocalChecked();
+    resolver->Reject(context, v8::ToApiHandle<v8::Value>(reason)).ToChecked();
+    v8::Local<v8::Promise> promise = resolver->GetPromise();
+    return *v8::Utils::OpenHandle(*promise);
   }
   DCHECK(!isolate->has_pending_exception());
 
   Handle<Script> script(Script::cast(function->shared()->script()));
   Handle<String> source_url(String::cast(script->name()));
 
-  isolate->RunHostImportModuleDynamicallyCallback(source_url, specifier_str,
-                                                  promise);
+  Handle<JSPromise> promise = isolate->RunHostImportModuleDynamicallyCallback(
+      source_url, specifier_str);
   return *promise;
 }
 

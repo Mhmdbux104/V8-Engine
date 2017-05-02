@@ -82,6 +82,7 @@ class Integer;
 class Isolate;
 template <class T>
 class Maybe;
+class ModuleNamespace;
 class Name;
 class Number;
 class NumberObject;
@@ -1107,28 +1108,11 @@ class V8_EXPORT Module {
    * Returns the completion value.
    */
   V8_WARN_UNUSED_RESULT MaybeLocal<Value> Evaluate(Local<Context> context);
-};
-
-/**
- * This is an unfinished experimental feature, and is only exposed
- * here for internal testing purposes. DO NOT USE.
- *
- * A compiled JavaScript module.
- */
-class V8_EXPORT DynamicImportResult {
- public:
-  /**
-   * Resolves the promise with the namespace object of the given
-   * module.
-   */
-  V8_WARN_UNUSED_RESULT bool FinishDynamicImportSuccess(Local<Context> context,
-                                                        Local<Module> module);
 
   /**
-   * Rejects the promise with the given exception.
+   * Returns the namespace object of this module.
    */
-  V8_WARN_UNUSED_RESULT bool FinishDynamicImportFailure(Local<Context> context,
-                                                        Local<Value> exception);
+  Local<ModuleNamespace> GetModuleNamespace();
 };
 
 /**
@@ -3845,6 +3829,10 @@ class V8_EXPORT Function : public Object {
   static void CheckCast(Value* obj);
 };
 
+/**
+ * An instance of the Module namespace.
+ */
+class V8_EXPORT ModuleNamespace : public Object {};
 
 /**
  * An instance of the built-in Promise constructor (ES6 draft).
@@ -6003,13 +5991,15 @@ typedef void (*DeprecatedCallCompletedCallback)();
  *
  * The specifier is the name of the module that should be imported.
  *
- * The DynamicImportResult object is used to signal success or failure
- * by calling it's respective methods.
+ * The Promise returned by calling this function is forwarded to
+ * userland js. The embedder must call Module::GetModuleNamespace on
+ * the module record and resolve this promise with the namespace
+ * object. In case of an exception, the embedder must reject this
+ * promise with the exception.
  *
  */
-typedef void (*HostImportModuleDynamicallyCallback)(
-    Isolate* isolate, Local<String> referrer, Local<String> specifier,
-    Local<DynamicImportResult> result);
+typedef Local<Promise> (*HostImportModuleDynamicallyCallback)(
+    Local<Context> context, Local<String> referrer, Local<String> specifier);
 
 /**
  * PromiseHook with type kInit is called when a new promise is
