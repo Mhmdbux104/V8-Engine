@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63f39e65_c0d780d5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-05-02T14:07:44Z",
+      "side": 1,
+      "message": "I think you need to clear this flag upon entry to any block, including block, loop, if. Moreover, you probably need a stack of them, because after END the previous value must be reinstated.",
+      "revId": "324d0e9da54fcdcd651ab8055fc6636d880fa248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a82361_9a0edf9d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-05-02T14:07:44Z",
+      "side": 1,
+      "message": "You need to set this flag for all unconditional jumps, i.e., br, br_table, return, unreachable.",
+      "revId": "324d0e9da54fcdcd651ab8055fc6636d880fa248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799339fc_4104cc6c",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-05-02T14:07:44Z",
+      "side": 1,
+      "message": "Considering my comments, it probably can\u0027t harm to have a few more cases here.",
+      "revId": "324d0e9da54fcdcd651ab8055fc6636d880fa248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
