@@ -2757,9 +2757,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
                  scope->start_position(),
                  should_use_parse_task ? "SUCCESS" : "FAILED");
         }
-        if (should_use_parse_task) {
-          scope->ResetAfterPreparsing(ast_value_factory(), false);
-        } else {
+        if (!should_use_parse_task) {
           // Fallback to eager parsing below if we failed to enqueue parse tasks
           bookmark.Apply();
           scope->ResetAfterPreparsing(ast_value_factory(), true);
@@ -5230,6 +5228,12 @@ void Parser::StitchAst(ParseInfo* top_level_parse_info, Isolate* isolate) {
       }
     }
     FunctionLiteral* literal = *it;
+    // FIXME(wiktorg) better handling of default params for arrow functions
+    Scope* outer_scope = literal->scope()->outer_scope();
+    if (outer_scope->is_declaration_scope() &&
+        outer_scope->AsDeclarationScope()->was_lazily_parsed()) {
+      continue;
+    }
     // TODO(wiktorg) in the future internalize somewhere else (stitching may be
     // done on streamer thread)
     result->ast_value_factory()->Internalize(isolate);
