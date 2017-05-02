@@ -97,7 +97,7 @@ void GeneratorBuiltinsAssembler::GeneratorPrototypeResume(
 TF_BUILTIN(GeneratorPrototypeNext, GeneratorBuiltinsAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* value = Parameter(Descriptor::kValue);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   GeneratorPrototypeResume(receiver, value, context, JSGeneratorObject::kNext,
                            "[Generator].prototype.next");
 }
@@ -106,7 +106,7 @@ TF_BUILTIN(GeneratorPrototypeNext, GeneratorBuiltinsAssembler) {
 TF_BUILTIN(GeneratorPrototypeReturn, GeneratorBuiltinsAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* value = Parameter(Descriptor::kValue);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   GeneratorPrototypeResume(receiver, value, context, JSGeneratorObject::kReturn,
                            "[Generator].prototype.return");
 }
@@ -115,7 +115,7 @@ TF_BUILTIN(GeneratorPrototypeReturn, GeneratorBuiltinsAssembler) {
 TF_BUILTIN(GeneratorPrototypeThrow, GeneratorBuiltinsAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* exception = Parameter(Descriptor::kException);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   GeneratorPrototypeResume(receiver, exception, context,
                            JSGeneratorObject::kThrow,
                            "[Generator].prototype.throw");

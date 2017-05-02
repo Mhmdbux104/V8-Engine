@@ -202,7 +202,7 @@ Node* ArgumentsBuiltinsAssembler::EmitFastNewRestParameter(Node* context,
 
 TF_BUILTIN(FastNewRestParameter, ArgumentsBuiltinsAssembler) {
   Node* function = Parameter(Descriptor::kFunction);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Return(EmitFastNewRestParameter(context, function));
 }
 
@@ -258,7 +258,8 @@ Node* ArgumentsBuiltinsAssembler::EmitFastNewStrictArguments(Node* context,
 
 TF_BUILTIN(FastNewStrictArguments, ArgumentsBuiltinsAssembler) {
   Node* function = Parameter(FastNewArgumentsDescriptor::kFunction);
-  Node* context = Parameter(FastNewArgumentsDescriptor::kContext);
+  Node* context =
+      ParameterChecked<kContext>(FastNewArgumentsDescriptor::kContext);
   Return(EmitFastNewStrictArguments(context, function));
 }
 
@@ -418,7 +419,8 @@ Node* ArgumentsBuiltinsAssembler::EmitFastNewSloppyArguments(Node* context,
 
 TF_BUILTIN(FastNewSloppyArguments, ArgumentsBuiltinsAssembler) {
   Node* function = Parameter(FastNewArgumentsDescriptor::kFunction);
-  Node* context = Parameter(FastNewArgumentsDescriptor::kContext);
+  Node* context =
+      ParameterChecked<kContext>(FastNewArgumentsDescriptor::kContext);
   Return(EmitFastNewSloppyArguments(context, function));
 }
 

@@ -159,7 +159,7 @@ void ForInBuiltinsAssembler::CheckEnumCache(Node* receiver, Label* use_cache,
 TF_BUILTIN(ForInFilter, ForInBuiltinsAssembler) {
   Node* key = Parameter(Descriptor::kKey);
   Node* object = Parameter(Descriptor::kObject);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Return(ForInFilter(key, object, context));
 }
@@ -170,7 +170,7 @@ TF_BUILTIN(ForInNext, ForInBuiltinsAssembler) {
   Node* cache_array = Parameter(Descriptor::kCacheArray);
   Node* cache_type = Parameter(Descriptor::kCacheType);
   Node* index = Parameter(Descriptor::kIndex);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* key = LoadFixedArrayElement(cache_array, SmiUntag(index));
   Node* map = LoadMap(object);
@@ -183,7 +183,7 @@ TF_BUILTIN(ForInNext, ForInBuiltinsAssembler) {
 TF_BUILTIN(ForInPrepare, ForInBuiltinsAssembler) {
   Label call_runtime(this), nothing_to_iterate(this);
   Node* object = Parameter(Descriptor::kObject);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* cache_type;
   Node* cache_array;

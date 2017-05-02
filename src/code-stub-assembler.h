@@ -21,7 +21,7 @@ class StubCache;
 
 enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
 
-#define HEAP_CONSTANT_LIST(V)                         \
+#define CSA_HEAP_CONSTANT_LIST(V)                     \
   V(AccessorInfoMap, AccessorInfoMap)                 \
   V(AccessorPairMap, AccessorPairMap)                 \
   V(AllocationSiteMap, AllocationSiteMap)             \
@@ -51,6 +51,50 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(Tuple3Map, Tuple3Map)                             \
   V(UndefinedValue, Undefined)                        \
   V(WeakCellMap, WeakCellMap)
+
+// Macro list for generating Node type checks. You will get two methods:
+// - CodeStubAssembler::IsXXX(Node*) which internally calls the following
+// - CodeStubAssembler::Is<kXXX>(Node*)
+// You have to implement the specific checks in the templetized version in the
+// .cc file in the "Type Checks" section.
+#define CSA_NODE_TYPE_LIST(V) \
+  V(JSReceiver)               \
+  V(JSObject)                 \
+  V(Smi)                      \
+  V(AccessorInfo)             \
+  V(AccessorPair)             \
+  V(Boolean)                  \
+  V(Callable)                 \
+  V(CallableMap)              \
+  V(ConstructorMap)           \
+  V(Context)                  \
+  V(DeprecatedMap)            \
+  V(Dictionary)               \
+  V(DictionaryMap)            \
+  V(FixedDoubleArray)         \
+  V(FixedTypedArray)          \
+  V(HashTable)                \
+  V(HeapNumber)               \
+  V(JSArray)                  \
+  V(JSArrayBuffer)            \
+  V(JSFunction)               \
+  V(JSGlobalProxy)            \
+  V(JSReceiverMap)            \
+  V(JSRegExp)                 \
+  V(JSTypedArray)             \
+  V(JSValue)                  \
+  V(Map)                      \
+  V(Name)                     \
+  V(NativeContext)            \
+  V(Number)                   \
+  V(NumberNormalized)         \
+  V(PrivateSymbol)            \
+  V(PropertyCell)             \
+  V(SpecialReceiverMap)       \
+  V(String)                   \
+  V(Symbol)                   \
+  V(UnseededNumberDictionary) \
+  V(WeakCell)
 
 // Provides JavaScript-specific "macro-assembler" functionality on top of the
 // CodeAssembler. By factoring the JavaScript-isms out of the CodeAssembler,
@@ -138,11 +182,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   Node* NoContextConstant();
 #define HEAP_CONSTANT_ACCESSOR(rootName, name) Node* name##Constant();
-  HEAP_CONSTANT_LIST(HEAP_CONSTANT_ACCESSOR)
+  CSA_HEAP_CONSTANT_LIST(HEAP_CONSTANT_ACCESSOR)
 #undef HEAP_CONSTANT_ACCESSOR
 
 #define HEAP_CONSTANT_TEST(rootName, name) Node* Is##name(Node* value);
-  HEAP_CONSTANT_LIST(HEAP_CONSTANT_TEST)
+  CSA_HEAP_CONSTANT_LIST(HEAP_CONSTANT_TEST)
 #undef HEAP_CONSTANT_TEST
 
   Node* HashSeed();
@@ -403,17 +447,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // SFI::BodyDescriptor and store int32 values directly.
   Node* LoadSharedFunctionInfoSpecialField(Node* shared, int offset,
                                            ParameterMode param_mode);
-
-  // Check if the map is set for slow properties.
-  Node* IsDictionaryMap(Node* map);
-
   // Load the hash field of a name as an uint32 value.
   Node* LoadNameHashField(Node* name);
   // Load the hash value of a name as an uint32 value.
   // If {if_hash_not_computed} label is specified then it also checks if
   // hash is actually computed.
   Node* LoadNameHash(Node* name, Label* if_hash_not_computed = nullptr);
-
   // Load length field of a String object.
   Node* LoadStringLength(Node* object);
   // Load value field of a JSValue object.
@@ -725,7 +764,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // Check whether the map is for an object with special properties, such as a
   // JSProxy or an object with interceptors.
   Node* InstanceTypeEqual(Node* instance_type, int type);
-  Node* IsSpecialReceiverMap(Node* map);
+
   Node* IsSpecialReceiverInstanceType(Node* instance_type);
   Node* IsStringInstanceType(Node* instance_type);
   Node* IsOneByteStringInstanceType(Node* instance_type);
@@ -733,51 +772,34 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsShortExternalStringInstanceType(Node* instance_type);
   Node* IsSequentialStringInstanceType(Node* instance_type);
   Node* IsConsStringInstanceType(Node* instance_type);
-  Node* IsString(Node* object);
-  Node* IsJSObject(Node* object);
-  Node* IsJSGlobalProxy(Node* object);
   Node* IsJSReceiverInstanceType(Node* instance_type);
-  Node* IsJSReceiver(Node* object);
-  Node* IsJSReceiverMap(Node* map);
-  Node* IsMap(Node* object);
-  Node* IsCallableMap(Node* map);
-  Node* IsDeprecatedMap(Node* map);
-  Node* IsCallable(Node* object);
-  Node* IsBoolean(Node* object);
-  Node* IsPropertyCell(Node* object);
-  Node* IsAccessorInfo(Node* object);
-  Node* IsAccessorPair(Node* object);
-  Node* IsHeapNumber(Node* object);
-  Node* IsName(Node* object);
-  Node* IsSymbol(Node* object);
-  Node* IsPrivateSymbol(Node* object);
-  Node* IsJSValue(Node* object);
-  Node* IsJSArray(Node* object);
-  Node* IsNativeContext(Node* object);
-  Node* IsWeakCell(Node* object);
-  Node* IsFixedDoubleArray(Node* object);
-  Node* IsHashTable(Node* object);
-  Node* IsDictionary(Node* object);
-  Node* IsUnseededNumberDictionary(Node* object);
-  Node* IsConstructorMap(Node* map);
-  Node* IsJSFunction(Node* object);
-  Node* IsJSTypedArray(Node* object);
-  Node* IsJSArrayBuffer(Node* object);
-  Node* IsFixedTypedArray(Node* object);
-  Node* IsJSRegExp(Node* object);
+
+  enum NodeType {
+#define DEFINE_NODE_TYPE_ENUM(TYPE) k##TYPE,
+    CSA_NODE_TYPE_LIST(DEFINE_NODE_TYPE_ENUM)
+#undef DEFINE_NODE_TYPE_ENUM
+  };
+
+  template <NodeType Type>
+  Node* Is(Node* tagged_object);
+
+#define DECLARE_NODE_TYPE_TEST(TYPE) Node* Is##TYPE(Node* object);
+  CSA_NODE_TYPE_LIST(DECLARE_NODE_TYPE_TEST);
+#undef DECLARE_NODE_TYPE_TEST
 
   // True iff |object| is a Smi or a HeapNumber.
-  Node* IsNumber(Node* object);
-
   // True iff |number| is either a Smi, or a HeapNumber whose value is not
   // within Smi range.
-  Node* IsNumberNormalized(Node* number);
 
   // ElementsKind helpers:
   Node* IsFastElementsKind(Node* elements_kind);
   Node* IsHoleyFastElementsKind(Node* elements_kind);
   Node* IsElementsKindGreaterThan(Node* target_kind,
                                   ElementsKind reference_kind);
+
+  // Parameter Type Checks:
+  template <NodeType Type = CodeStubAssembler::kJSReceiver>
+  Node* ParameterChecked(int value);
 
   // String helpers.
   // Load a character from a String (might flatten a ConsString).

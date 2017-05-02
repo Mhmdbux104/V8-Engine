@@ -147,14 +147,14 @@ Node* CodeStubAssembler::NoContextConstant() { return NumberConstant(0); }
   Node* CodeStubAssembler::name##Constant() {      \
     return LoadRoot(Heap::k##rootName##RootIndex); \
   }
-HEAP_CONSTANT_LIST(HEAP_CONSTANT_ACCESSOR);
+CSA_HEAP_CONSTANT_LIST(HEAP_CONSTANT_ACCESSOR);
 #undef HEAP_CONSTANT_ACCESSOR
 
 #define HEAP_CONSTANT_TEST(rootName, name)         \
   Node* CodeStubAssembler::Is##name(Node* value) { \
     return WordEqual(value, name##Constant());     \
   }
-HEAP_CONSTANT_LIST(HEAP_CONSTANT_TEST);
+CSA_HEAP_CONSTANT_LIST(HEAP_CONSTANT_TEST);
 #undef HEAP_CONSTANT_TEST
 
 Node* CodeStubAssembler::HashSeed() {
@@ -3038,47 +3038,211 @@ Node* CodeStubAssembler::InstanceTypeEqual(Node* instance_type, int type) {
   return Word32Equal(instance_type, Int32Constant(type));
 }
 
-Node* CodeStubAssembler::IsSpecialReceiverMap(Node* map) {
-  Node* is_special = IsSpecialReceiverInstanceType(LoadMapInstanceType(map));
+// Type Checks
+#define NODE_TYPE_TEST(TYPE) \
+  template <>                \
+  Node* CodeStubAssembler::Is<CodeStubAssembler::k##TYPE>(Node * object)
+
+NODE_TYPE_TEST(JSReceiver) {
+  STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
+  return IsJSReceiverInstanceType(LoadInstanceType(object));
+}
+
+NODE_TYPE_TEST(Smi) { return TaggedIsSmi(object); }
+
+NODE_TYPE_TEST(SpecialReceiverMap) {
+  Node* is_special = IsSpecialReceiverInstanceType(LoadMapInstanceType(object));
   uint32_t mask =
       1 << Map::kHasNamedInterceptor | 1 << Map::kIsAccessCheckNeeded;
   USE(mask);
   // Interceptors or access checks imply special receiver.
-  CSA_ASSERT(this,
-             SelectConstant(IsSetWord32(LoadMapBitField(map), mask), is_special,
-                            Int32Constant(1), MachineRepresentation::kWord32));
+  CSA_ASSERT(this, SelectConstant(IsSetWord32(LoadMapBitField(object), mask),
+                                  is_special, Int32Constant(1),
+                                  MachineRepresentation::kWord32));
   return is_special;
 }
 
-Node* CodeStubAssembler::IsDictionaryMap(Node* map) {
-  CSA_SLOW_ASSERT(this, IsMap(map));
-  Node* bit_field3 = LoadMapBitField3(map);
+// Check if the map is set for slow properties.
+NODE_TYPE_TEST(DictionaryMap) {
+  CSA_SLOW_ASSERT(this, IsMap(object));
+  Node* bit_field3 = LoadMapBitField3(object);
   return Word32NotEqual(IsSetWord32<Map::DictionaryMap>(bit_field3),
                         Int32Constant(0));
 }
 
-Node* CodeStubAssembler::IsCallableMap(Node* map) {
-  CSA_ASSERT(this, IsMap(map));
+NODE_TYPE_TEST(CallableMap) {
+  CSA_ASSERT(this, IsMap(object));
   return Word32NotEqual(
-      Word32And(LoadMapBitField(map), Int32Constant(1 << Map::kIsCallable)),
+      Word32And(LoadMapBitField(object), Int32Constant(1 << Map::kIsCallable)),
       Int32Constant(0));
 }
 
-Node* CodeStubAssembler::IsDeprecatedMap(Node* map) {
-  CSA_ASSERT(this, IsMap(map));
-  return IsSetWord32<Map::Deprecated>(LoadMapBitField3(map));
+NODE_TYPE_TEST(DeprecatedMap) {
+  CSA_ASSERT(this, IsMap(object));
+  return IsSetWord32<Map::Deprecated>(LoadMapBitField3(object));
 }
 
-Node* CodeStubAssembler::IsCallable(Node* object) {
-  return IsCallableMap(LoadMap(object));
+NODE_TYPE_TEST(Callable) { return IsCallableMap(LoadMap(object)); }
+
+NODE_TYPE_TEST(ConstructorMap) {
+  CSA_ASSERT(this, IsMap(object));
+  return Word32NotEqual(Word32And(LoadMapBitField(object),
+                                  Int32Constant(1 << Map::kIsConstructor)),
+                        Int32Constant(0));
 }
 
-Node* CodeStubAssembler::IsConstructorMap(Node* map) {
-  CSA_ASSERT(this, IsMap(map));
-  return Word32NotEqual(
-      Word32And(LoadMapBitField(map), Int32Constant(1 << Map::kIsConstructor)),
-      Int32Constant(0));
+NODE_TYPE_TEST(JSReceiverMap) {
+  STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
+  return IsJSReceiverInstanceType(LoadMapInstanceType(object));
 }
+
+NODE_TYPE_TEST(JSObject) {
+  STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
+  return Int32GreaterThanOrEqual(LoadInstanceType(object),
+                                 Int32Constant(FIRST_JS_RECEIVER_TYPE));
+}
+
+NODE_TYPE_TEST(JSGlobalProxy) {
+  return Word32Equal(LoadInstanceType(object),
+                     Int32Constant(JS_GLOBAL_PROXY_TYPE));
+}
+
+NODE_TYPE_TEST(Map) { return HasInstanceType(object, MAP_TYPE); }
+
+NODE_TYPE_TEST(JSValue) { return HasInstanceType(object, JS_VALUE_TYPE); }
+
+NODE_TYPE_TEST(JSArray) { return HasInstanceType(object, JS_ARRAY_TYPE); }
+
+NODE_TYPE_TEST(WeakCell) { return IsWeakCellMap(LoadMap(object)); }
+
+NODE_TYPE_TEST(Boolean) { return IsBooleanMap(LoadMap(object)); }
+
+NODE_TYPE_TEST(PropertyCell) { return IsPropertyCellMap(LoadMap(object)); }
+
+NODE_TYPE_TEST(AccessorInfo) { return IsAccessorInfoMap(LoadMap(object)); }
+
+NODE_TYPE_TEST(AccessorPair) { return IsAccessorPairMap(LoadMap(object)); }
+
+NODE_TYPE_TEST(HeapNumber) { return IsHeapNumberMap(LoadMap(object)); }
+
+NODE_TYPE_TEST(Name) {
+  return Int32LessThanOrEqual(LoadInstanceType(object),
+                              Int32Constant(LAST_NAME_TYPE));
+}
+
+NODE_TYPE_TEST(String) {
+  return Int32LessThan(LoadInstanceType(object),
+                       Int32Constant(FIRST_NONSTRING_TYPE));
+}
+
+NODE_TYPE_TEST(Symbol) { return IsSymbolMap(LoadMap(object)); }
+
+NODE_TYPE_TEST(PrivateSymbol) {
+  return Select(
+      IsSymbol(object),
+      [=] {
+        Node* const flags =
+            SmiToWord32(LoadObjectField(object, Symbol::kFlagsOffset));
+        const int kPrivateMask = 1 << Symbol::kPrivateBit;
+        return IsSetWord32(flags, kPrivateMask);
+      },
+      [=] { return Int32Constant(0); }, MachineRepresentation::kWord32);
+}
+
+NODE_TYPE_TEST(NativeContext) {
+  return WordEqual(LoadMap(object), LoadRoot(Heap::kNativeContextMapRootIndex));
+}
+
+NODE_TYPE_TEST(FixedDoubleArray) {
+  return WordEqual(LoadMap(object), FixedDoubleArrayMapConstant());
+}
+
+NODE_TYPE_TEST(HashTable) {
+  return WordEqual(LoadMap(object), LoadRoot(Heap::kHashTableMapRootIndex));
+}
+
+NODE_TYPE_TEST(Dictionary) {
+  return Word32Or(IsHashTable(object), IsUnseededNumberDictionary(object));
+}
+
+NODE_TYPE_TEST(UnseededNumberDictionary) {
+  return WordEqual(LoadMap(object),
+                   LoadRoot(Heap::kUnseededNumberDictionaryMapRootIndex));
+}
+
+NODE_TYPE_TEST(JSFunction) { return HasInstanceType(object, JS_FUNCTION_TYPE); }
+
+NODE_TYPE_TEST(JSTypedArray) {
+  return HasInstanceType(object, JS_TYPED_ARRAY_TYPE);
+}
+
+NODE_TYPE_TEST(JSArrayBuffer) {
+  return HasInstanceType(object, JS_ARRAY_BUFFER_TYPE);
+}
+
+NODE_TYPE_TEST(FixedTypedArray) {
+  Node* instance_type = LoadInstanceType(object);
+  return Word32And(
+      Int32GreaterThanOrEqual(instance_type,
+                              Int32Constant(FIRST_FIXED_TYPED_ARRAY_TYPE)),
+      Int32LessThanOrEqual(instance_type,
+                           Int32Constant(LAST_FIXED_TYPED_ARRAY_TYPE)));
+}
+
+NODE_TYPE_TEST(JSRegExp) { return HasInstanceType(object, JS_REGEXP_TYPE); }
+
+NODE_TYPE_TEST(Number) {
+  return Select(TaggedIsSmi(object), [=] { return Int32Constant(1); },
+                [=] { return IsHeapNumber(object); },
+                MachineRepresentation::kWord32);
+}
+
+NODE_TYPE_TEST(NumberNormalized) {
+  CSA_ASSERT(this, IsNumber(object));
+
+  VARIABLE(var_result, MachineRepresentation::kWord32, Int32Constant(1));
+  Label out(this);
+
+  GotoIf(TaggedIsSmi(object), &out);
+
+  Node* const value = LoadHeapNumberValue(object);
+  Node* const smi_min = Float64Constant(static_cast<double>(Smi::kMinValue));
+  Node* const smi_max = Float64Constant(static_cast<double>(Smi::kMaxValue));
+
+  GotoIf(Float64LessThan(value, smi_min), &out);
+  GotoIf(Float64GreaterThan(value, smi_max), &out);
+  GotoIfNot(Float64Equal(value, value), &out);  // NaN.
+
+  var_result.Bind(Int32Constant(0));
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
+}
+
+NODE_TYPE_TEST(Context) {
+  VARIABLE(var_result, MachineRepresentation::kWord32, Int32Constant(0));
+  Label out(this), is_context(this);
+
+  GotoIf(TaggedIsSmi(object), &out);
+  Node* is_context_map_function =
+      ExternalConstant(ExternalReference::is_context_map_function(isolate()));
+  Node* result = CallCFunction1(MachineType::Bool(), MachineType::AnyTagged(),
+                                is_context_map_function, LoadMap(object));
+  var_result.Bind(result);
+  Goto(&out);
+  BIND(&out);
+  return var_result.value();
+}
+
+#undef NODE_TYPE_TEST
+
+#define DEFINE_NODE_TYPE_TEST(TYPE)                 \
+  Node* CodeStubAssembler::Is##TYPE(Node* object) { \
+    return Is<k##TYPE>(object);                     \
+  }
+CSA_NODE_TYPE_LIST(DEFINE_NODE_TYPE_TEST)
+#undef NODE_TYPE_TEST
 
 Node* CodeStubAssembler::IsSpecialReceiverInstanceType(Node* instance_type) {
   STATIC_ASSERT(JS_GLOBAL_OBJECT_TYPE <= LAST_SPECIAL_RECEIVER_TYPE);
@@ -3132,164 +3296,6 @@ Node* CodeStubAssembler::IsJSReceiverInstanceType(Node* instance_type) {
   STATIC_ASSERT(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
   return Int32GreaterThanOrEqual(instance_type,
                                  Int32Constant(FIRST_JS_RECEIVER_TYPE));
-}
-
-Node* CodeStubAssembler::IsJSReceiver(Node* object) {
-  STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
-  return IsJSReceiverInstanceType(LoadInstanceType(object));
-}
-
-Node* CodeStubAssembler::IsJSReceiverMap(Node* map) {
-  STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
-  return IsJSReceiverInstanceType(LoadMapInstanceType(map));
-}
-
-Node* CodeStubAssembler::IsJSObject(Node* object) {
-  STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
-  return Int32GreaterThanOrEqual(LoadInstanceType(object),
-                                 Int32Constant(FIRST_JS_RECEIVER_TYPE));
-}
-
-Node* CodeStubAssembler::IsJSGlobalProxy(Node* object) {
-  return Word32Equal(LoadInstanceType(object),
-                     Int32Constant(JS_GLOBAL_PROXY_TYPE));
-}
-
-Node* CodeStubAssembler::IsMap(Node* map) {
-  return HasInstanceType(map, MAP_TYPE);
-}
-
-Node* CodeStubAssembler::IsJSValue(Node* map) {
-  return HasInstanceType(map, JS_VALUE_TYPE);
-}
-
-Node* CodeStubAssembler::IsJSArray(Node* object) {
-  return HasInstanceType(object, JS_ARRAY_TYPE);
-}
-
-Node* CodeStubAssembler::IsWeakCell(Node* object) {
-  return IsWeakCellMap(LoadMap(object));
-}
-
-Node* CodeStubAssembler::IsBoolean(Node* object) {
-  return IsBooleanMap(LoadMap(object));
-}
-
-Node* CodeStubAssembler::IsPropertyCell(Node* object) {
-  return IsPropertyCellMap(LoadMap(object));
-}
-
-Node* CodeStubAssembler::IsAccessorInfo(Node* object) {
-  return IsAccessorInfoMap(LoadMap(object));
-}
-
-Node* CodeStubAssembler::IsAccessorPair(Node* object) {
-  return IsAccessorPairMap(LoadMap(object));
-}
-
-Node* CodeStubAssembler::IsHeapNumber(Node* object) {
-  return IsHeapNumberMap(LoadMap(object));
-}
-
-Node* CodeStubAssembler::IsName(Node* object) {
-  return Int32LessThanOrEqual(LoadInstanceType(object),
-                              Int32Constant(LAST_NAME_TYPE));
-}
-
-Node* CodeStubAssembler::IsString(Node* object) {
-  return Int32LessThan(LoadInstanceType(object),
-                       Int32Constant(FIRST_NONSTRING_TYPE));
-}
-
-Node* CodeStubAssembler::IsSymbol(Node* object) {
-  return IsSymbolMap(LoadMap(object));
-}
-
-Node* CodeStubAssembler::IsPrivateSymbol(Node* object) {
-  return Select(
-      IsSymbol(object),
-      [=] {
-        Node* const flags =
-            SmiToWord32(LoadObjectField(object, Symbol::kFlagsOffset));
-        const int kPrivateMask = 1 << Symbol::kPrivateBit;
-        return IsSetWord32(flags, kPrivateMask);
-      },
-      [=] { return Int32Constant(0); }, MachineRepresentation::kWord32);
-}
-
-Node* CodeStubAssembler::IsNativeContext(Node* object) {
-  return WordEqual(LoadMap(object), LoadRoot(Heap::kNativeContextMapRootIndex));
-}
-
-Node* CodeStubAssembler::IsFixedDoubleArray(Node* object) {
-  return WordEqual(LoadMap(object), FixedDoubleArrayMapConstant());
-}
-
-Node* CodeStubAssembler::IsHashTable(Node* object) {
-  return WordEqual(LoadMap(object), LoadRoot(Heap::kHashTableMapRootIndex));
-}
-
-Node* CodeStubAssembler::IsDictionary(Node* object) {
-  return Word32Or(IsHashTable(object), IsUnseededNumberDictionary(object));
-}
-
-Node* CodeStubAssembler::IsUnseededNumberDictionary(Node* object) {
-  return WordEqual(LoadMap(object),
-                   LoadRoot(Heap::kUnseededNumberDictionaryMapRootIndex));
-}
-
-Node* CodeStubAssembler::IsJSFunction(Node* object) {
-  return HasInstanceType(object, JS_FUNCTION_TYPE);
-}
-
-Node* CodeStubAssembler::IsJSTypedArray(Node* object) {
-  return HasInstanceType(object, JS_TYPED_ARRAY_TYPE);
-}
-
-Node* CodeStubAssembler::IsJSArrayBuffer(Node* object) {
-  return HasInstanceType(object, JS_ARRAY_BUFFER_TYPE);
-}
-
-Node* CodeStubAssembler::IsFixedTypedArray(Node* object) {
-  Node* instance_type = LoadInstanceType(object);
-  return Word32And(
-      Int32GreaterThanOrEqual(instance_type,
-                              Int32Constant(FIRST_FIXED_TYPED_ARRAY_TYPE)),
-      Int32LessThanOrEqual(instance_type,
-                           Int32Constant(LAST_FIXED_TYPED_ARRAY_TYPE)));
-}
-
-Node* CodeStubAssembler::IsJSRegExp(Node* object) {
-  return HasInstanceType(object, JS_REGEXP_TYPE);
-}
-
-Node* CodeStubAssembler::IsNumber(Node* object) {
-  return Select(TaggedIsSmi(object), [=] { return Int32Constant(1); },
-                [=] { return IsHeapNumber(object); },
-                MachineRepresentation::kWord32);
-}
-
-Node* CodeStubAssembler::IsNumberNormalized(Node* number) {
-  CSA_ASSERT(this, IsNumber(number));
-
-  VARIABLE(var_result, MachineRepresentation::kWord32, Int32Constant(1));
-  Label out(this);
-
-  GotoIf(TaggedIsSmi(number), &out);
-
-  Node* const value = LoadHeapNumberValue(number);
-  Node* const smi_min = Float64Constant(static_cast<double>(Smi::kMinValue));
-  Node* const smi_max = Float64Constant(static_cast<double>(Smi::kMaxValue));
-
-  GotoIf(Float64LessThan(value, smi_min), &out);
-  GotoIf(Float64GreaterThan(value, smi_max), &out);
-  GotoIfNot(Float64Equal(value, value), &out);  // NaN.
-
-  var_result.Bind(Int32Constant(0));
-  Goto(&out);
-
-  BIND(&out);
-  return var_result.value();
 }
 
 Node* CodeStubAssembler::StringCharCodeAt(Node* string, Node* index,
@@ -8675,6 +8681,19 @@ Node* CodeStubAssembler::IsElementsKindGreaterThan(
     Node* target_kind, ElementsKind reference_kind) {
   return Int32GreaterThan(target_kind, Int32Constant(reference_kind));
 }
+
+template <CodeStubAssembler::NodeType Type>
+Node* CodeStubAssembler::ParameterChecked(int value) {
+  Node* parameter = CodeAssembler::Parameter(value);
+  CSA_SLOW_ASSERT(this, Is<Type>(parameter));
+  return parameter;
+}
+
+#define INSTANTIATE_PARAMETER_NODE_TYPE_TEST(TYPE) \
+  template Node*                                   \
+  CodeStubAssembler::ParameterChecked<CodeStubAssembler::k##TYPE>(int value);
+CSA_NODE_TYPE_LIST(INSTANTIATE_PARAMETER_NODE_TYPE_TEST)
+#undef INSTANTIATE_PARAMETER_NODE_TYPE_TEST
 
 Node* CodeStubAssembler::IsDebugActive() {
   Node* is_debug_active = Load(

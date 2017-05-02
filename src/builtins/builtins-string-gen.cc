@@ -460,39 +460,39 @@ void StringBuiltinsAssembler::GenerateStringRelationalComparison(
 }
 
 TF_BUILTIN(StringEqual, StringBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* left = Parameter(Descriptor::kLeft);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
+  Node* left = ParameterChecked<kContext>(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   GenerateStringEqual(context, left, right);
 }
 
 TF_BUILTIN(StringLessThan, StringBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* left = Parameter(Descriptor::kLeft);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
+  Node* left = ParameterChecked<kContext>(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   GenerateStringRelationalComparison(context, left, right,
                                      RelationalComparisonMode::kLessThan);
 }
 
 TF_BUILTIN(StringLessThanOrEqual, StringBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* left = Parameter(Descriptor::kLeft);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
+  Node* left = ParameterChecked<kContext>(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   GenerateStringRelationalComparison(
       context, left, right, RelationalComparisonMode::kLessThanOrEqual);
 }
 
 TF_BUILTIN(StringGreaterThan, StringBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* left = Parameter(Descriptor::kLeft);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
+  Node* left = ParameterChecked<kContext>(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   GenerateStringRelationalComparison(context, left, right,
                                      RelationalComparisonMode::kGreaterThan);
 }
 
 TF_BUILTIN(StringGreaterThanOrEqual, StringBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* left = Parameter(Descriptor::kLeft);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
+  Node* left = ParameterChecked<kContext>(Descriptor::kLeft);
   Node* right = Parameter(Descriptor::kRight);
   GenerateStringRelationalComparison(
       context, left, right, RelationalComparisonMode::kGreaterThanOrEqual);
@@ -531,7 +531,7 @@ TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
   // TODO(ishell): use constants from Descriptor once the JSFunction linkage
   // arguments are reordered.
   Node* argc = Parameter(BuiltinDescriptor::kArgumentsCount);
-  Node* context = Parameter(BuiltinDescriptor::kContext);
+  Node* context = ParameterChecked<kContext>(BuiltinDescriptor::kContext);
 
   CodeStubArguments arguments(this, ChangeInt32ToIntPtr(argc));
   // From now on use word-size argc value.
@@ -639,9 +639,9 @@ TF_BUILTIN(StringFromCharCode, CodeStubAssembler) {
 
 // ES6 #sec-string.prototype.charat
 TF_BUILTIN(StringPrototypeCharAt, CodeStubAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* receiver = ParameterChecked<kContext>(Descriptor::kReceiver);
   Node* position = Parameter(Descriptor::kPosition);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   // Check that {receiver} is coercible to Object and convert it to a String.
   receiver = ToThisString(context, receiver, "String.prototype.charAt");
@@ -680,7 +680,7 @@ TF_BUILTIN(StringPrototypeCharAt, CodeStubAssembler) {
 TF_BUILTIN(StringPrototypeCharCodeAt, CodeStubAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* position = Parameter(Descriptor::kPosition);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   // Check that {receiver} is coercible to Object and convert it to a String.
   receiver = ToThisString(context, receiver, "String.prototype.charCodeAt");
@@ -721,7 +721,7 @@ TF_BUILTIN(StringPrototypeConcat, CodeStubAssembler) {
   CodeStubArguments arguments(
       this, ChangeInt32ToIntPtr(Parameter(BuiltinDescriptor::kArgumentsCount)));
   Node* receiver = arguments.GetReceiver();
-  Node* context = Parameter(BuiltinDescriptor::kContext);
+  Node* context = ParameterChecked<kContext>(BuiltinDescriptor::kContext);
 
   // Check that {receiver} is coercible to Object and convert it to a String.
   receiver = ToThisString(context, receiver, "String.prototype.concat");
@@ -932,7 +932,7 @@ TF_BUILTIN(StringPrototypeIndexOf, StringBuiltinsAssembler) {
   // TODO(ishell): use constants from Descriptor once the JSFunction linkage
   // arguments are reordered.
   Node* argc = Parameter(BuiltinDescriptor::kArgumentsCount);
-  Node* context = Parameter(BuiltinDescriptor::kContext);
+  Node* context = ParameterChecked<kContext>(BuiltinDescriptor::kContext);
 
   CodeStubArguments arguments(this, ChangeInt32ToIntPtr(argc));
   Node* receiver = arguments.GetReceiver();
@@ -1138,7 +1138,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   Node* const receiver = Parameter(Descriptor::kReceiver);
   Node* const search = Parameter(Descriptor::kSearch);
   Node* const replace = Parameter(Descriptor::kReplace);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* const smi_zero = SmiConstant(0);
 
@@ -1300,7 +1300,7 @@ TF_BUILTIN(StringPrototypeSplit, StringBuiltinsAssembler) {
   Node* const receiver = Parameter(Descriptor::kReceiver);
   Node* const separator = Parameter(Descriptor::kSeparator);
   Node* const limit = Parameter(Descriptor::kLimit);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* const smi_zero = SmiConstant(0);
 
@@ -1406,7 +1406,7 @@ TF_BUILTIN(StringPrototypeSubstr, CodeStubAssembler) {
   Node* const receiver = Parameter(Descriptor::kReceiver);
   Node* const start = Parameter(Descriptor::kStart);
   Node* const length = Parameter(Descriptor::kLength);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const context = ParameterChecked<kContext>(Descriptor::kContext);
 
   Node* const zero = SmiConstant(Smi::kZero);
 
@@ -1575,7 +1575,7 @@ TF_BUILTIN(StringPrototypeSubstring, StringBuiltinsAssembler) {
   Node* const receiver = Parameter(Descriptor::kReceiver);
   Node* const start = Parameter(Descriptor::kStart);
   Node* const end = Parameter(Descriptor::kEnd);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const context = ParameterChecked<kContext>(Descriptor::kContext);
 
   // Check that {receiver} is coercible to Object and convert it to a String.
   Node* const string =
@@ -1616,7 +1616,7 @@ TF_BUILTIN(StringPrototypeSubstring, StringBuiltinsAssembler) {
 
 // ES6 #sec-string.prototype.tostring
 TF_BUILTIN(StringPrototypeToString, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
 
   Node* result = ToThisValue(context, receiver, PrimitiveType::kString,
@@ -1626,7 +1626,7 @@ TF_BUILTIN(StringPrototypeToString, CodeStubAssembler) {
 
 // ES6 #sec-string.prototype.valueof
 TF_BUILTIN(StringPrototypeValueOf, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
 
   Node* result = ToThisValue(context, receiver, PrimitiveType::kString,
@@ -1635,7 +1635,7 @@ TF_BUILTIN(StringPrototypeValueOf, CodeStubAssembler) {
 }
 
 TF_BUILTIN(StringPrototypeIterator, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
 
   Node* string =
@@ -1733,7 +1733,7 @@ TF_BUILTIN(StringIteratorPrototypeNext, StringBuiltinsAssembler) {
 
   Label throw_bad_receiver(this), next_codepoint(this), return_result(this);
 
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* iterator = Parameter(Descriptor::kReceiver);
 
   GotoIf(TaggedIsSmi(iterator), &throw_bad_receiver);
