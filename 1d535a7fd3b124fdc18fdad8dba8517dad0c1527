@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c8b5a3b_6f0a146c",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-02T15:03:47Z",
+      "side": 1,
+      "message": "Here it would probably make sense to return a non-negative number in that case.",
+      "range": {
+        "startLine": 502,
+        "startChar": 9,
+        "endLine": 502,
+        "endChar": 14
+      },
+      "revId": "1d535a7fd3b124fdc18fdad8dba8517dad0c1527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -93,6 +93,30 @@
       "revId": "8a2c9d93d76cfcd518a6f1b6e32b9f1bccb9314d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b7cd195_b3481a1d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-02T15:03:47Z",
+      "side": 1,
+      "message": "Ah, that\u0027s great :)",
+      "parentUuid": "67e14ec3_9540fcd2",
+      "range": {
+        "startLine": 2749,
+        "startChar": 10,
+        "endLine": 2749,
+        "endChar": 22
+      },
+      "revId": "8a2c9d93d76cfcd518a6f1b6e32b9f1bccb9314d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
