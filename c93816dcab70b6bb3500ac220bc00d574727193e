@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "77f1e023_4a3865b6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-02T11:50:56Z",
+      "side": 1,
+      "message": "It seems that this is needed if the class is not anonymous, regardless of context allocation.\n\nI think we could get away with `if (expr-\u003eclass_variable_proxy() !\u003d nullptr) VisitDeclarations(...)`",
+      "parentUuid": "c6a8141a_d15357ec",
+      "range": {
+        "startLine": 1509,
+        "startChar": 6,
+        "endLine": 1509,
+        "endChar": 23
+      },
+      "revId": "c93816dcab70b6bb3500ac220bc00d574727193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff7d628a_1184da82",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
