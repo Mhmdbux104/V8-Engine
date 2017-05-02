@@ -678,6 +678,19 @@ static void LeaveInterpreterFrame(MacroAssembler* masm, Register scratch1,
 void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   ProfileEntryHookStub::MaybeCallEntryHook(masm);
 
+#ifdef V8_TRACE_IGNITION
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+
+    __ Pushad();
+
+    __ Push(rdi);  // JSFunction
+    __ CallRuntime(Runtime::kInterpreterTraceFunctionEntry);
+
+    __ Popad();
+  }
+#endif
+
   // Open a frame scope to indicate that there is a frame on the stack.  The
   // MANUAL indicates that the scope shouldn't actually generate code to set up
   // the frame (that is done below).

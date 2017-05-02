@@ -465,7 +465,34 @@ CompilationJob::Status FinalizeUnoptimizedCompilationJob(CompilationJob* job) {
     InstallUnoptimizedCode(info);
     RecordFunctionCompilation(CodeEventListener::FUNCTION_TAG, info);
     job->RecordUnoptimizedCompilationStats();
+
+#ifdef V8_TRACE_IGNITION
+    if (FLAG_trace_ignition_compact && info->has_bytecode_array()) {
+      // Log ignition function compilations as
+      //
+      //  SFI[sfi id][bytecode array size][function name]
+
+      int sfi_unique_id = info->shared_info()->unique_id();
+      int bytecode_size = info->bytecode_array()->length();
+      std::unique_ptr<char[]> debug_name =
+          info->shared_info()->DebugName()->ToCString();
+
+      OFStream os(stdout);
+      os.write("SFI", 3);
+      // TODO(leszeks): Technically, these casts are undefined behaviour. We
+      // should use memcpy instead, or have a specialisation of bit_cast for
+      // arrays.
+      os.write(reinterpret_cast<char*>(&sfi_unique_id), sizeof(int));
+      os.write(reinterpret_cast<char*>(&bytecode_size), sizeof(int));
+      if (debug_name[0] != 0) {
+        os << debug_name.get();
+      }
+      os.put('\n');
+      os.flush();
+    }
+#endif
   }
+
   return status;
 }
 

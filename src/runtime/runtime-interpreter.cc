@@ -34,6 +34,8 @@ RUNTIME_FUNCTION(Runtime_InterpreterNewClosure) {
       static_cast<PretenureFlag>(pretenured_flag));
 }
 
+#ifdef V8_TRACE_IGNITION
+
 namespace {
 
 void AdvanceToOffsetForTracing(
@@ -108,21 +110,57 @@ void PrintRegisters(std::ostream& os, bool is_input,
 
 }  // namespace
 
+RUNTIME_FUNCTION(Runtime_InterpreterTraceFunctionEntry) {
+  if (FLAG_trace_ignition_compact) {
+    // Log ignition function entries as
+    //
+    //  IET[sfi id]
+
+    SealHandleScope shs(isolate);
+    DCHECK_EQ(1, args.length());
+    CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+
+    int sfi_unique_id = function->shared()->unique_id();
+
+    OFStream os(stdout);
+
+    os.write("IET", 3);
+    os.write(reinterpret_cast<char*>(&sfi_unique_id), sizeof(int));
+    os.put('\n');
+    os.flush();
+  }
+
+  return isolate->heap()->undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_InterpreterTraceBytecodeEntry) {
+  if (!FLAG_trace_ignition && !FLAG_trace_ignition_compact) {
+    return isolate->heap()->undefined_value();
+  }
+
   SealHandleScope shs(isolate);
-  DCHECK_EQ(3, args.length());
+  DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(BytecodeArray, bytecode_array, 0);
-  CONVERT_SMI_ARG_CHECKED(bytecode_offset, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, accumulator, 2);
+  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 1);
+  CONVERT_SMI_ARG_CHECKED(bytecode_offset, 2);
+  CONVERT_ARG_HANDLE_CHECKED(Object, accumulator, 3);
+
   OFStream os(stdout);
 
   int offset = bytecode_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
   interpreter::BytecodeArrayIterator bytecode_iterator(bytecode_array);
   AdvanceToOffsetForTracing(bytecode_iterator, offset);
-  if (offset == bytecode_iterator.current_offset()) {
-    // Print bytecode.
-    const uint8_t* base_address = bytecode_array->GetFirstBytecodeAddress();
-    const uint8_t* bytecode_address = base_address + offset;
+
+  if (offset != bytecode_iterator.current_offset()) {
+    // Ignore offsets which aren't the current offset, to avoid stripping off
+    // the Wide/ExtraWide modifier.
+    return isolate->heap()->undefined_value();
+  }
+
+  const uint8_t* base_address = bytecode_array->GetFirstBytecodeAddress();
+  const uint8_t* bytecode_address = base_address + offset;
+
+  if (FLAG_trace_ignition) {
     os << " -> " << static_cast<const void*>(bytecode_address) << " @ "
        << std::setw(4) << offset << " : ";
     interpreter::BytecodeDecoder::Decode(os, bytecode_address,
@@ -133,32 +171,63 @@ RUNTIME_FUNCTION(Runtime_InterpreterTraceBytecodeEntry) {
 
     os << std::flush;
   }
+
+  if (FLAG_trace_ignition_compact) {
+    // Log ignition bytecode executions as
+    //
+    //  IGN[sfi id][stack depth][array base][offset][bytecode size][bytecode]
+    int sfi_unique_id = function->shared()->unique_id();
+    intptr_t base_address_int = bit_cast<intptr_t>(base_address);
+    int bytecode_size = bytecode_iterator.current_bytecode_size();
+
+    JavaScriptFrameIterator it(isolate);
+    int depth = 0;
+    while (!it.done()) {
+      it.Advance();
+      depth++;
+    }
+
+    os.write("IGN", 3);
+    os.write(reinterpret_cast<char*>(&sfi_unique_id), sizeof(int));
+    os.write(reinterpret_cast<char*>(&depth), sizeof(int));
+    os.write(reinterpret_cast<char*>(&base_address_int), sizeof(intptr_t));
+    os.write(reinterpret_cast<char*>(&offset), sizeof(int));
+    os.put(static_cast<char>(bytecode_size));
+    os.write(reinterpret_cast<const char*>(bytecode_address), bytecode_size);
+    os.put('\n');
+    os.flush();
+  }
+
   return isolate->heap()->undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_InterpreterTraceBytecodeExit) {
-  SealHandleScope shs(isolate);
-  DCHECK_EQ(3, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(BytecodeArray, bytecode_array, 0);
-  CONVERT_SMI_ARG_CHECKED(bytecode_offset, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, accumulator, 2);
+  if (FLAG_trace_ignition) {
+    SealHandleScope shs(isolate);
+    DCHECK_EQ(4, args.length());
+    CONVERT_ARG_HANDLE_CHECKED(BytecodeArray, bytecode_array, 0);
+    CONVERT_SMI_ARG_CHECKED(bytecode_offset, 2);
+    CONVERT_ARG_HANDLE_CHECKED(Object, accumulator, 3);
 
-  int offset = bytecode_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
-  interpreter::BytecodeArrayIterator bytecode_iterator(bytecode_array);
-  AdvanceToOffsetForTracing(bytecode_iterator, offset);
-  // The offset comparison here ensures registers only printed when the
-  // (potentially) widened bytecode has completed. The iterator reports
-  // the offset as the offset of the prefix bytecode.
-  if (bytecode_iterator.current_operand_scale() ==
-          interpreter::OperandScale::kSingle ||
-      offset > bytecode_iterator.current_offset()) {
-    OFStream os(stdout);
-    // Print all output registers and accumulator.
-    PrintRegisters(os, false, bytecode_iterator, accumulator);
-    os << std::flush;
+    int offset = bytecode_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
+    interpreter::BytecodeArrayIterator bytecode_iterator(bytecode_array);
+    AdvanceToOffsetForTracing(bytecode_iterator, offset);
+    // The offset comparison here ensures registers only printed when the
+    // (potentially) widened bytecode has completed. The iterator reports
+    // the offset as the offset of the prefix bytecode.
+    if (bytecode_iterator.current_operand_scale() ==
+            interpreter::OperandScale::kSingle ||
+        offset > bytecode_iterator.current_offset()) {
+      OFStream os(stdout);
+      // Print all output registers and accumulator.
+      PrintRegisters(os, false, bytecode_iterator, accumulator);
+      os << std::flush;
+    }
   }
   return isolate->heap()->undefined_value();
 }
+
+#endif
 
 RUNTIME_FUNCTION(Runtime_InterpreterAdvanceBytecodeOffset) {
   SealHandleScope shs(isolate);
