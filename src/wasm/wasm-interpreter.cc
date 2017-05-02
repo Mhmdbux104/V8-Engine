@@ -683,10 +683,12 @@ class SideTable : public ZoneObject {
 
     // Represents a control flow label.
     class CLabel : public ZoneObject {
-      explicit CLabel(Zone* zone, uint32_t target_stack_height, uint32_t arity)
+      explicit CLabel(Zone* zone, uint32_t target_stack_height, uint32_t arity,
+                      bool is_loop)
           : target(nullptr),
             target_stack_height(target_stack_height),
             arity(arity),
+            is_loop(is_loop),
             refs(zone) {}
 
      public:
@@ -697,11 +699,15 @@ class SideTable : public ZoneObject {
       const byte* target;
       uint32_t target_stack_height;
       const uint32_t arity;
+      // Remember whether this label corresponds to a loop, since the {arity}
+      // only applies to the |end| of a loop, not to a |br| to that loop.
+      bool is_loop;
       // TODO(clemensh): Fix ZoneAllocator and make this ZoneVector<const Ref>.
       ZoneVector<Ref> refs;
 
-      static CLabel* New(Zone* zone, uint32_t stack_height, uint32_t arity) {
-        return new (zone) CLabel(zone, stack_height, arity);
+      static CLabel* New(Zone* zone, uint32_t stack_height, uint32_t arity,
+                         bool is_loop) {
+        return new (zone) CLabel(zone, stack_height, arity, is_loop);
       }
 
       // Bind this label to the given PC.
@@ -730,7 +736,7 @@ class SideTable : public ZoneObject {
           ControlTransferEntry& entry = (*map)[offset];
           entry.pc_diff = pcdiff;
           entry.sp_diff = spdiff;
-          entry.target_arity = arity;
+          entry.target_arity = is_loop ? 0 : arity;
         }
       }
     };
@@ -757,7 +763,7 @@ class SideTable : public ZoneObject {
     uint32_t func_arity =
         static_cast<uint32_t>(code->function->sig->return_count());
     CLabel* func_label =
-        CLabel::New(&control_transfer_zone, stack_height, func_arity);
+        CLabel::New(&control_transfer_zone, stack_height, func_arity, false);
     control_stack.push_back({code->orig_start, func_label, nullptr});
     bool is_unreachable = false;
     for (BytecodeIterator i(code->orig_start, code->orig_end, &code->locals);
@@ -779,29 +785,25 @@ class SideTable : public ZoneObject {
         if (stack_height > max_stack_height_) max_stack_height_ = stack_height;
       }
       switch (opcode) {
-        case kExprBlock: {
-          BlockTypeOperand<false> operand(&i, i.pc());
-          TRACE("control @%u: Block, arity %d\n", i.pc_offset(), operand.arity);
-          CLabel* label =
-              CLabel::New(&control_transfer_zone, stack_height, operand.arity);
-          control_stack.push_back({i.pc(), label, nullptr});
-          break;
-        }
+        case kExprBlock:
         case kExprLoop: {
-          TRACE("control @%u: Loop\n", i.pc_offset());
-          // Arity is always 0 for loop labels.
-          CLabel* label = CLabel::New(&control_transfer_zone, stack_height, 0);
+          bool is_loop = opcode == kExprLoop;
+          BlockTypeOperand<false> operand(&i, i.pc());
+          TRACE("control @%u: %s, arity %d\n", i.pc_offset(),
+                is_loop ? "Loop" : "Block", operand.arity);
+          CLabel* label = CLabel::New(&control_transfer_zone, stack_height,
+                                      operand.arity, is_loop);
           control_stack.push_back({i.pc(), label, nullptr});
-          label->Bind(i.pc());
+          if (is_loop) label->Bind(i.pc());
           break;
         }
         case kExprIf: {
           TRACE("control @%u: If\n", i.pc_offset());
           BlockTypeOperand<false> operand(&i, i.pc());
-          CLabel* end_label =
-              CLabel::New(&control_transfer_zone, stack_height, operand.arity);
+          CLabel* end_label = CLabel::New(&control_transfer_zone, stack_height,
+                                          operand.arity, false);
           CLabel* else_label =
-              CLabel::New(&control_transfer_zone, stack_height, 0);
+              CLabel::New(&control_transfer_zone, stack_height, 0, false);
           control_stack.push_back({i.pc(), end_label, else_label});
           else_label->Ref(i.pc(), stack_height);
           break;
