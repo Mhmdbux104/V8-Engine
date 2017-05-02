@@ -322,14 +322,13 @@ void BytecodeRegisterOptimizer::AddToEquivalenceSet(
 
 void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,
                                                  RegisterInfo* output_info) {
-  // Materialize an alternate in the equivalence set that
-  // |output_info| is leaving.
-  if (output_info->materialized()) {
-    CreateMaterializedEquivalent(output_info);
-  }
-
   // Add |output_info| to new equivalence set.
   if (!output_info->IsInSameEquivalenceSet(input_info)) {
+    // Materialize an alternate in the equivalence set that
+    // |output_info| is leaving.
+    if (output_info->materialized()) {
+      CreateMaterializedEquivalent(output_info);
+    }
     AddToEquivalenceSet(input_info, output_info);
   }
 
