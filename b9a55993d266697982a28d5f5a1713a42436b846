@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f844aa74_397a48b1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-02T16:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ffb6a5e_e3b1e6d2",
+      "revId": "b9a55993d266697982a28d5f5a1713a42436b846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "226dc906_6344855e",
         "filename": "test/mjsunit/regress/regress-6337.js",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-02T16:45:19Z",
       "side": 1,
       "message": "Can you make this a message test instead? That\u0027ll provide better test coverage of the position information.",
+      "revId": "b9a55993d266697982a28d5f5a1713a42436b846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7278036e_9e29078a",
+        "filename": "test/mjsunit/regress/regress-6337.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-02T16:53:12Z",
+      "side": 1,
+      "message": "Added. Keeping this as well because it\u0027s useful for local dev where I mostly just run mjsunit tests.",
+      "parentUuid": "226dc906_6344855e",
       "revId": "b9a55993d266697982a28d5f5a1713a42436b846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
