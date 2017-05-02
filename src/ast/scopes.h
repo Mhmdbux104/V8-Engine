@@ -5,6 +5,8 @@
 #ifndef V8_AST_SCOPES_H_
 #define V8_AST_SCOPES_H_
 
+#include <list>
+
 #include "src/base/compiler-specific.h"
 #include "src/base/hashmap.h"
 #include "src/globals.h"
@@ -120,6 +122,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     ~Snapshot();
 
     void Reparent(DeclarationScope* new_parent) const;
+    std::list<Scope*> InnerScopeList() const;
 
    private:
     Scope* outer_scope_;
