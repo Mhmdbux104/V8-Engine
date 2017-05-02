@@ -41,10 +41,7 @@ class BytecodeGenerator::ContextScope BASE_EMBEDDED {
 
       int outer_reg_index =
           builder()->first_context_register().index() + outer_->depth_;
-
-      // TODO(ignition): ensure overwriting of non-context registers with
-      // a Context can never occurs, and re-enable DCHECK.
-      // DCHECK_LE(outer_reg_index, builder()->last_context_register().index());
+      CHECK_LE(outer_reg_index, builder()->last_context_register().index());
 
       // Push the outer context into a new context register.
       Register outer_context_reg(outer_reg_index);
