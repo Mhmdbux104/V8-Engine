@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "783065a4_2d922a6f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-02T09:23:24Z",
+      "side": 1,
+      "message": "Please don\u0027t add lamda\u0027s like this when they don\u0027t need to be passed around. Just make BuildClassLiteral a private helper function that takes expr",
+      "range": {
+        "startLine": 1507,
+        "startChar": 7,
+        "endLine": 1507,
+        "endChar": 24
+      },
+      "revId": "c93816dcab70b6bb3500ac220bc00d574727193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6a8141a_d15357ec",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-02T09:23:24Z",
+      "side": 1,
+      "message": "You\u0027ve DCHECKed below that scope is never nullptr, so can avoid the check here. Also, would expressions without contexts have any declarations? If not, can we just move this to below the ContextScope declaration on line 1552 below.",
+      "range": {
+        "startLine": 1509,
+        "startChar": 6,
+        "endLine": 1509,
+        "endChar": 23
+      },
+      "revId": "c93816dcab70b6bb3500ac220bc00d574727193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff7d628a_1184da82",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-02T09:23:24Z",
+      "side": 1,
+      "message": "Any reason we couldn\u0027t just explicitly put the ClassLiterals in a Block statement so that we can just use the existing VisitBlock code to deal with visiting the block rather than duplicating the code here?",
+      "range": {
+        "startLine": 1550,
+        "startChar": 2,
+        "endLine": 1550,
+        "endChar": 38
+      },
+      "revId": "c93816dcab70b6bb3500ac220bc00d574727193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
