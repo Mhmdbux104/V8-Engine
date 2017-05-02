@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a0f4d18_b7ba3d6f",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-02T15:04:25Z",
+      "side": 1,
+      "message": "Everything within a class declaration is strict, so this is needed to make sure all of the IC slots have the correct language mode (there is no longer a do-expression handling the language mode for this)",
+      "parentUuid": "97d77786_da030120",
+      "range": {
+        "startLine": 566,
+        "startChar": 20,
+        "endLine": 566,
+        "endChar": 39
+      },
+      "revId": "b5f7704615b6a1129243210074e37a2af0f24246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1e6df62_95835a4f",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-02T15:01:10Z",
       "side": 1,
       "message": "Why is it needed to pass in block_scope now?",
+      "range": {
+        "startLine": 3362,
+        "startChar": 2,
+        "endLine": 3362,
+        "endChar": 13
+      },
+      "revId": "b5f7704615b6a1129243210074e37a2af0f24246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ca092d_d50ca7e0",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-02T15:04:25Z",
+      "side": 1,
+      "message": "It\u0027s no longer part of a do-expression, it\u0027s needed so that BCG can allocate a block scope and enter its ContextScope if needed, and to hold the class name variable declaration.",
+      "parentUuid": "d1e6df62_95835a4f",
       "range": {
         "startLine": 3362,
         "startChar": 2,
