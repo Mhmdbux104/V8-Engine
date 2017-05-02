@@ -255,7 +255,9 @@ function TypedArraySetFromArrayLike(target, source, sourceLength, offset) {
     }
   }
   else {
-    %TypedArrayCopyElements(target, source, sourceLength);
+    for (var i = 0; i < sourceLength; i++) {
+      target[i] = source[i];
+    }
   }
 }
 
@@ -327,8 +329,12 @@ function TypedArraySet(obj, offset) {
       TypedArraySetFromOverlappingTypedArray(this, obj, intOffset);
       return;
     case 2: // TYPED_ARRAY_SET_TYPED_ARRAY_NONOVERLAPPING
-      TypedArraySetFromArrayLike(this,
-          obj, %_TypedArrayGetLength(obj), intOffset);
+      if (intOffset === 0) {
+        %TypedArrayCopyElements(this, obj, % _TypedArrayGetLength(obj));
+      } else {
+        TypedArraySetFromArrayLike(
+            this, obj, % _TypedArrayGetLength(obj), intOffset);
+      }
       return;
     case 3: // TYPED_ARRAY_SET_NON_TYPED_ARRAY
       var l = obj.length;
