@@ -22,6 +22,30 @@
       "revId": "61061e4a41882390bbbb644d6dfcfc0d7af15393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58bb6ae5_a35bcb3d",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-02T12:17:25Z",
+      "side": 1,
+      "message": "A couple of reasons:\n\n1) Avoid spamming output when running mksnapshot\n2) Avoid having to disable non-compact tracing when compact tracing is on",
+      "parentUuid": "e77e1967_19a9e2a3",
+      "range": {
+        "startLine": 335,
+        "startChar": 28,
+        "endLine": 335,
+        "endChar": 33
+      },
+      "revId": "61061e4a41882390bbbb644d6dfcfc0d7af15393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
