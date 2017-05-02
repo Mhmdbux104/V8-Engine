@@ -2591,11 +2591,13 @@ class AsyncCompileJob {
   }
 
   void Start() {
+    isolate_->StartVirtualTask();
     DoAsync<DecodeModule>();  // --
   }
 
   ~AsyncCompileJob() {
     for (auto d : deferred_handles_) delete d;
+    isolate_->VirtualTaskEnded();
   }
 
  private:
@@ -2665,6 +2667,7 @@ class AsyncCompileJob {
     task->job_ = this;
     V8::GetCurrentPlatform()->CallOnForegroundThread(
         reinterpret_cast<v8::Isolate*>(isolate_), task);
+    isolate_->NotifyWorkScheduled();
   }
 
   template <typename Task, typename... Args>

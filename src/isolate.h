@@ -1291,10 +1291,10 @@ class Isolate {
   // reset to nullptr.
   void UnregisterFromReleaseAtTeardown(ManagedObjectFinalizer** finalizer_ptr);
 
-  // Used by mjsunit tests to force d8 to wait for certain things to run.
-  inline void IncrementWaitCountForTesting() { wait_count_++; }
-  inline void DecrementWaitCountForTesting() { wait_count_--; }
-  inline int GetWaitCountForTesting() { return wait_count_; }
+  void StartVirtualTask();
+  void NotifyWorkScheduled();
+  V8_EXPORT_PRIVATE bool WaitForWork();
+  void VirtualTaskEnded();
 
  protected:
   explicit Isolate(bool enable_serializer);
@@ -1582,7 +1582,8 @@ class Isolate {
 
   size_t total_regexp_code_generated_;
 
-  int wait_count_ = 0;
+  size_t num_virtual_tasks_ = 0;
+  base::Semaphore available_work_;
 
   friend class ExecutionAccess;
   friend class HandleScopeImplementer;

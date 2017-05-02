@@ -2702,13 +2702,13 @@ void Shell::EmptyMessageQueues(Isolate* isolate) {
     // Run the idle tasks.
     v8::platform::RunIdleTasks(g_platform, isolate,
                                50.0 / base::Time::kMillisecondsPerSecond);
-    // If there are still outstanding waiters, sleep a little (to wait for
-    // background tasks) and then try everything again.
-    if (reinterpret_cast<i::Isolate*>(isolate)->GetWaitCountForTesting() > 0) {
-      base::OS::Sleep(base::TimeDelta::FromMilliseconds(1));
-    } else {
-      break;
-    }
+    // It is possible that tasks that Signal-ed were already processed
+    // in the PumpMessageLoop while loop above, by the time we get here.
+    // In that case, and if those tasks didn't finish off all virtual tasks,
+    // we'll idly go through the taks loop again.
+    // Alternative designs require more coordination with the Platform, which
+    // seems an unnecessary complication.
+    if (!reinterpret_cast<i::Isolate*>(isolate)->WaitForWork()) break;
   }
 }
 
@@ -2966,6 +2966,7 @@ int Shell::Main(int argc, char* argv[]) {
                    : v8::platform::CreateDefaultPlatform(
                          0, v8::platform::IdleTaskSupport::kEnabled);
 
+  i::FLAG_signal_virtual_tasks = true;
   platform::tracing::TracingController* tracing_controller;
   if (options.trace_enabled) {
     trace_file.open("v8_trace.json");

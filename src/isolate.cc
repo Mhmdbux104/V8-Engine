@@ -2354,7 +2354,8 @@ Isolate::Isolate(bool enable_serializer)
       basic_block_profiler_(NULL),
       cancelable_task_manager_(new CancelableTaskManager()),
       abort_on_uncaught_exception_callback_(NULL),
-      total_regexp_code_generated_(0) {
+      total_regexp_code_generated_(0),
+      available_work_(0) {
   {
     base::LockGuard<base::Mutex> lock_guard(thread_data_table_mutex_.Pointer());
     CHECK(thread_data_table_);
@@ -2396,6 +2397,22 @@ Isolate::Isolate(bool enable_serializer)
   init_memcopy_functions(this);
 }
 
+void Isolate::StartVirtualTask() { ++num_virtual_tasks_; }
+
+void Isolate::NotifyWorkScheduled() {
+  if (FLAG_signal_virtual_tasks) {
+    available_work_.Signal();
+  }
+}
+
+bool Isolate::WaitForWork() {
+  DCHECK(FLAG_signal_virtual_tasks);
+  if (num_virtual_tasks_ == 0) return false;
+  available_work_.Wait();
+  return true;
+}
+
+void Isolate::VirtualTaskEnded() { --num_virtual_tasks_; }
 
 void Isolate::TearDown() {
   TRACE_ISOLATE(tear_down);

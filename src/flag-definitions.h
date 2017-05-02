@@ -526,6 +526,8 @@ DEFINE_IMPLICATION(minimal, ignition)
 DEFINE_NEG_IMPLICATION(minimal, crankshaft)
 DEFINE_NEG_IMPLICATION(minimal, use_ic)
 
+DEFINE_BOOL(signal_virtual_tasks, false,
+            "embedder waits until all virtual tasks complete")
 // Flags for native WebAssembly.
 DEFINE_BOOL(expose_wasm, true, "expose WASM interface to JavaScript")
 DEFINE_BOOL(assume_asmjs_origin, false,

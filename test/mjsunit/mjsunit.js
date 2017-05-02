@@ -503,14 +503,11 @@ var failWithMessage;
     if (!fail)
       fail = result => failWithMessage("assertPromiseResult failed: " + result);
 
-    eval("%IncrementWaitCount()");
     return promise.then(
       result => {
-        eval("%DecrementWaitCount()");
         success(result);
       },
       result => {
-        eval("%DecrementWaitCount()");
         fail(result);
       }
     );
