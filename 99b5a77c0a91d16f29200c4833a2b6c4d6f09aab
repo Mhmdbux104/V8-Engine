@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e20e4ba8_9c0eaec8",
+        "filename": "src/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3143,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-02T12:44:16Z",
+      "side": 1,
+      "message": "much nice :)",
+      "revId": "99b5a77c0a91d16f29200c4833a2b6c4d6f09aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a2c48ef_11c63254",
+        "filename": "src/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-02T12:44:16Z",
+      "side": 1,
+      "message": "future cleanup suggestion: we could templatize DataPtr to make the code look nicer:\n..-\u003eDataPtr\u003cuint8_t*\u003e()",
+      "revId": "99b5a77c0a91d16f29200c4833a2b6c4d6f09aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09c5558_17763ccb",
+        "filename": "src/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-02T12:44:16Z",
+      "side": 1,
+      "message": "old habit, I like having the smaller value always on the left, makes reading comparisons much easier :P",
+      "revId": "99b5a77c0a91d16f29200c4833a2b6c4d6f09aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
