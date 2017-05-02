@@ -1394,7 +1394,7 @@ IGNITION_HANDLER(ShiftRightLogicalSmi, InterpreterAssembler) {
   Dispatch();
 }
 
-// ToName
+// ToName <dst>
 //
 // Convert the object referenced by the accumulator to a name.
 IGNITION_HANDLER(ToName, InterpreterAssembler) {
@@ -1456,7 +1456,7 @@ IGNITION_HANDLER(ToNumber, InterpreterAssembler) {
   Dispatch();
 }
 
-// ToObject
+// ToObject <dst>
 //
 // Convert the object referenced by the accumulator to a JSReceiver.
 IGNITION_HANDLER(ToObject, InterpreterAssembler) {
@@ -1466,6 +1466,26 @@ IGNITION_HANDLER(ToObject, InterpreterAssembler) {
   Node* context = GetContext();
   Node* result = CallStub(callable.descriptor(), target, context, accumulator);
   StoreRegister(result, BytecodeOperandReg(0));
+  Dispatch();
+}
+
+// ToPrimitive <dst>
+//
+// Convert the object referenced by the accumulator to a Primitive.
+IGNITION_HANDLER(ToPrimitive, InterpreterAssembler) {
+  Node* accumulator = GetAccumulator();
+  Node* result = accumulator;  // TODO(rmcilroy): Implement
+  StoreRegister(result, BytecodeOperandReg(0));
+  Dispatch();
+}
+
+// StringConcat <first_reg> <reg_count>
+//
+// Concatenates the primitive values in registers <first_reg> to
+// <first_reg> + <reg_count - 1> and saves the result in the accumulator.
+IGNITION_HANDLER(StringConcat, InterpreterAssembler) {
+  // TODO(rmcilroy) Implement
+  SetAccumulator(LoadRegister(BytecodeOperandReg(0)));
   Dispatch();
 }
 

@@ -73,6 +73,19 @@ class BytecodeRegisterAllocator final {
     return reg;
   }
 
+  // Releases the last register in |reg_list|, decreasing it's count by one.
+  //
+  // Note: no other new registers must be currently allocated since the register
+  // list was originally allocated or grown.
+  void ShrinkRegisterList(RegisterList* reg_list) {
+    // If the following CHECK fails then a register was allocated (and not
+    // freed) between the creation of the RegisterList and this call to release
+    // the Register.
+    CHECK_EQ(reg_list->last_register().index(), next_register_index_ - 1);
+    reg_list->DecrementRegisterCount();
+    ReleaseRegisters(next_register_index_ - 1);
+  }
+
   // Release all registers above |register_index|.
   void ReleaseRegisters(int register_index) {
     if (observer_) {

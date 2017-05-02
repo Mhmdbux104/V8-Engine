@@ -931,6 +931,11 @@ bool BinaryOperation::IsSmiLiteralOperation(Expression** subexpr,
           MatchSmiLiteralOperation(right_, left_, subexpr, literal));
 }
 
+bool BinaryOperation::IsStringLiteralAddition() {
+  return op() == Token::ADD &&
+         (left_->IsStringLiteral() || right_->IsStringLiteral());
+}
+
 static bool IsTypeof(Expression* expr) {
   UnaryOperation* maybe_unary = expr->AsUnaryOperation();
   return maybe_unary != NULL && maybe_unary->op() == Token::TYPEOF;

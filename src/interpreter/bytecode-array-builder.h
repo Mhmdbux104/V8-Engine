@@ -355,6 +355,11 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   BytecodeArrayBuilder& ConvertAccumulatorToName(Register out);
   BytecodeArrayBuilder& ConvertAccumulatorToNumber(Register out,
                                                    int feedback_slot);
+  BytecodeArrayBuilder& ConvertAccumulatorToPrimitive(Register out);
+
+  // Concatenate all the primitive values in |operand_registers| into a string
+  // and store result in the accumulator.
+  BytecodeArrayBuilder& StringConcat(RegisterList operand_registers);
 
   // Flow Control.
   BytecodeArrayBuilder& Bind(BytecodeLabel* label);
