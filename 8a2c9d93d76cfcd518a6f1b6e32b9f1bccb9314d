@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5d857f3_3c813e9d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-02T14:28:53Z",
+      "side": 1,
+      "message": "Why do we need to do these now - we haven\u0027t done any work yet?",
+      "range": {
+        "startLine": 2731,
+        "startChar": 8,
+        "endLine": 2732,
+        "endChar": 27
+      },
+      "revId": "8a2c9d93d76cfcd518a6f1b6e32b9f1bccb9314d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64a5158_6928cd2e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-02T14:28:53Z",
+      "side": 1,
+      "message": "If we\u0027ve already spinned off a parse task, I don\u0027t think it makes sense to allow aborting the preparsing here.",
+      "range": {
+        "startLine": 2749,
+        "startChar": 10,
+        "endLine": 2749,
+        "endChar": 22
+      },
+      "revId": "8a2c9d93d76cfcd518a6f1b6e32b9f1bccb9314d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
