@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b82e7ac7_b0d4bff0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-02T12:17:26Z",
+      "side": 1,
+      "message": "Let\u0027s not add any dependency on what variables should or shouldn\u0027t be nullptr for the VisitDeclarations call, no need to move this.",
+      "parentUuid": "77f1e023_4a3865b6",
+      "range": {
+        "startLine": 1509,
+        "startChar": 6,
+        "endLine": 1509,
+        "endChar": 23
+      },
+      "revId": "c93816dcab70b6bb3500ac220bc00d574727193e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff7d628a_1184da82",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
