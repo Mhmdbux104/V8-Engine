@@ -1572,6 +1572,11 @@ ExternalReference ExternalReference::try_internalize_string_function(
       isolate, FUNCTION_ADDR(StringTable::LookupStringIfExists_NoAllocate)));
 }
 
+ExternalReference ExternalReference::is_context_map_function(Isolate* isolate) {
+  return ExternalReference(
+      Redirect(isolate, FUNCTION_ADDR(HeapObject::IsContextMap)));
+}
+
 // Explicit instantiations for all combinations of 1- and 2-byte strings.
 template ExternalReference
 ExternalReference::search_string_raw<const uint8_t, const uint8_t>(Isolate*);

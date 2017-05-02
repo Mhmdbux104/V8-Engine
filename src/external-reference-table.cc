@@ -250,6 +250,8 @@ void ExternalReferenceTable::AddReferences(Isolate* isolate) {
       "libc_memset");
   Add(ExternalReference::try_internalize_string_function(isolate).address(),
       "try_internalize_string_function");
+  Add(ExternalReference::is_context_map_function(isolate).address(),
+      "HeapObject::IsContextMap");
   Add(ExternalReference::search_string_raw<const uint8_t, const uint8_t>(
           isolate)
           .address(),

@@ -1445,7 +1445,7 @@ void RegExpBuiltinsAssembler::FlagGetter(Node* context, Node* receiver,
 // ES6 21.2.5.4.
 // ES #sec-get-regexp.prototype.global
 TF_BUILTIN(RegExpPrototypeGlobalGetter, RegExpBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   FlagGetter(context, receiver, JSRegExp::kGlobal,
              v8::Isolate::kRegExpPrototypeOldFlagGetter,
@@ -1455,7 +1455,7 @@ TF_BUILTIN(RegExpPrototypeGlobalGetter, RegExpBuiltinsAssembler) {
 // ES6 21.2.5.5.
 // ES #sec-get-regexp.prototype.ignorecase
 TF_BUILTIN(RegExpPrototypeIgnoreCaseGetter, RegExpBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   FlagGetter(context, receiver, JSRegExp::kIgnoreCase,
              v8::Isolate::kRegExpPrototypeOldFlagGetter,
@@ -1465,7 +1465,7 @@ TF_BUILTIN(RegExpPrototypeIgnoreCaseGetter, RegExpBuiltinsAssembler) {
 // ES6 21.2.5.7.
 // ES #sec-get-regexp.prototype.multiline
 TF_BUILTIN(RegExpPrototypeMultilineGetter, RegExpBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   FlagGetter(context, receiver, JSRegExp::kMultiline,
              v8::Isolate::kRegExpPrototypeOldFlagGetter,
@@ -1481,7 +1481,7 @@ Node* RegExpBuiltinsAssembler::IsDotAllEnabled(Isolate* isolate) {
 
 // ES #sec-get-regexp.prototype.dotAll
 TF_BUILTIN(RegExpPrototypeDotAllGetter, RegExpBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   static const int kNoCounter = -1;
   CSA_ASSERT(this, IsDotAllEnabled(isolate()));
@@ -1492,7 +1492,7 @@ TF_BUILTIN(RegExpPrototypeDotAllGetter, RegExpBuiltinsAssembler) {
 // ES6 21.2.5.12.
 // ES #sec-get-regexp.prototype.sticky
 TF_BUILTIN(RegExpPrototypeStickyGetter, RegExpBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   FlagGetter(context, receiver, JSRegExp::kSticky,
              v8::Isolate::kRegExpPrototypeStickyGetter,
@@ -1502,7 +1502,7 @@ TF_BUILTIN(RegExpPrototypeStickyGetter, RegExpBuiltinsAssembler) {
 // ES6 21.2.5.15.
 // ES #sec-get-regexp.prototype.unicode
 TF_BUILTIN(RegExpPrototypeUnicodeGetter, RegExpBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* receiver = Parameter(Descriptor::kReceiver);
   FlagGetter(context, receiver, JSRegExp::kUnicode,
              v8::Isolate::kRegExpPrototypeUnicodeGetter,

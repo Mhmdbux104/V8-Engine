@@ -80,42 +80,42 @@ void ConversionBuiltinsAssembler::Generate_NonPrimitiveToPrimitive(
 }
 
 TF_BUILTIN(NonPrimitiveToPrimitive_Default, ConversionBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
 
   Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kDefault);
 }
 
 TF_BUILTIN(NonPrimitiveToPrimitive_Number, ConversionBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
 
   Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kNumber);
 }
 
 TF_BUILTIN(NonPrimitiveToPrimitive_String, ConversionBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
 
   Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kString);
 }
 
 TF_BUILTIN(StringToNumber, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
 
   Return(StringToNumber(context, input));
 }
 
 TF_BUILTIN(ToName, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
 
   Return(ToName(context, input));
 }
 
 TF_BUILTIN(NonNumberToNumber, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
 
   Return(NonNumberToNumber(context, input));
@@ -123,14 +123,14 @@ TF_BUILTIN(NonNumberToNumber, CodeStubAssembler) {
 
 // ES6 section 7.1.3 ToNumber ( argument )
 TF_BUILTIN(ToNumber, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
 
   Return(ToNumber(context, input));
 }
 
 TF_BUILTIN(ToString, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
 
   Label is_number(this);
@@ -222,14 +222,14 @@ void ConversionBuiltinsAssembler::Generate_OrdinaryToPrimitive(
 }
 
 TF_BUILTIN(OrdinaryToPrimitive_Number, ConversionBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
   Generate_OrdinaryToPrimitive(context, input,
                                OrdinaryToPrimitiveHint::kNumber);
 }
 
 TF_BUILTIN(OrdinaryToPrimitive_String, ConversionBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
   Generate_OrdinaryToPrimitive(context, input,
                                OrdinaryToPrimitiveHint::kString);
@@ -250,7 +250,7 @@ TF_BUILTIN(ToBoolean, CodeStubAssembler) {
 }
 
 TF_BUILTIN(ToLength, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
 
   // We might need to loop once for ToNumber conversion.
   VARIABLE(var_len, MachineRepresentation::kTagged,
@@ -318,7 +318,7 @@ TF_BUILTIN(ToLength, CodeStubAssembler) {
 }
 
 TF_BUILTIN(ToInteger, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* input = Parameter(Descriptor::kArgument);
 
   Return(ToInteger(context, input));
@@ -329,7 +329,7 @@ TF_BUILTIN(ToObject, CodeStubAssembler) {
   Label if_number(this, Label::kDeferred), if_notsmi(this), if_jsreceiver(this),
       if_noconstructor(this, Label::kDeferred), if_wrapjsvalue(this);
 
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* object = Parameter(Descriptor::kArgument);
 
   VARIABLE(constructor_function_index_var,

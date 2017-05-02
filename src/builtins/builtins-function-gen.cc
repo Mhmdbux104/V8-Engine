@@ -15,7 +15,7 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
   // TODO(ishell): use constants from Descriptor once the JSFunction linkage
   // arguments are reordered.
   Node* argc = Parameter(BuiltinDescriptor::kArgumentsCount);
-  Node* context = Parameter(BuiltinDescriptor::kContext);
+  Node* context = ParameterChecked<kContext>(BuiltinDescriptor::kContext);
   Node* new_target = Parameter(BuiltinDescriptor::kNewTarget);
 
   CodeStubArguments args(this, ChangeInt32ToIntPtr(argc));
@@ -169,7 +169,7 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
 
 // ES6 #sec-function.prototype-@@hasinstance
 TF_BUILTIN(FunctionPrototypeHasInstance, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = ParameterChecked<kContext>(Descriptor::kContext);
   Node* f = Parameter(Descriptor::kReceiver);
   Node* v = Parameter(Descriptor::kV);
   Node* result = OrdinaryHasInstance(context, f, v);
