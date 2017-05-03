@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "729bf8d1_e3e69d68",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-03T13:54:10Z",
+      "side": 1,
+      "message": "nit - could you move this to a helper function please",
+      "revId": "61061e4a41882390bbbb644d6dfcfc0d7af15393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae3a61e_ca5121eb",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-03T13:54:10Z",
+      "side": 1,
+      "message": "Can this code be somewhere in RecordFunctionCompilation instead, or could you just use whatever get\u0027s logged by RecordFunctionCompilation?",
+      "revId": "61061e4a41882390bbbb644d6dfcfc0d7af15393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e77e1967_19a9e2a3",
         "filename": "src/flag-definitions.h",
         "patchSetId": 1
