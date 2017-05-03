@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e53da568_e847b60d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-03T07:33:21Z",
+      "side": 1,
+      "message": "typo. of? on?",
+      "range": {
+        "startLine": 9,
+        "startChar": 62,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "80a041e5ea65f3a840a8e67e607d46b6a2ccba0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2c6d641_9cc0e678",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-03T07:33:21Z",
+      "side": 1,
+      "message": "This if-cascade can be refactored to something like\n\"for (AsmType* type : {return_type, AsmType::Float(), AsmType::Double(), AsmType::Signed()}) {...}\"\nbut I am not sure if it improves readability :/\nYour choice!",
+      "revId": "80a041e5ea65f3a840a8e67e607d46b6a2ccba0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
