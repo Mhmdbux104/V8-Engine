@@ -464,6 +464,13 @@ config("toolchain") {
         v8_current_cpu == "mips64el") {
       cflags += [ "-Wshorten-64-to-32" ]
     }
+  } else {
+    cflags += [
+      # Disable warnings for optimizations based on the assumption that signed
+      # overflow does not occur. Generates false positives (see
+      # http://crbug.com/v8/6341).
+      "-Wno-strict-overflow",
+    ]
   }
 
   if (is_win) {
