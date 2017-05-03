@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "00d87a73_a0ab3a31",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-03T10:19:15Z",
+      "side": 1,
+      "message": "Lambdas in general are OK, as long as their are not too complex.\nWhat makes this a little bit more complex is that I gave it a return type. This is to ensure that we return a reference, not a copy. It\u0027s not needed, it just documents the intent.",
+      "parentUuid": "4d2b8cac_099a3cbd",
+      "revId": "2b3b0b025abfca360c0b393810964fc6be9d96c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1495a18_47f5b051",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-03T09:57:29Z",
       "side": 1,
       "message": "Instead of this function, it would be nicer if this was a (optional?) constructor argument.",
+      "revId": "2b3b0b025abfca360c0b393810964fc6be9d96c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51a8385c_0b5e37e9",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-03T10:19:15Z",
+      "side": 1,
+      "message": "I thought about that, but we don\u0027t only need this when constructing new Controls, see kExprElse case.\nWe could also just inline the lambda, but I thought it\u0027s nicer to call it by name.",
+      "parentUuid": "c1495a18_47f5b051",
       "revId": "2b3b0b025abfca360c0b393810964fc6be9d96c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
