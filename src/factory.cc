@@ -916,22 +916,6 @@ Handle<Symbol> Factory::NewPrivateSymbol() {
   return symbol;
 }
 
-Handle<JSPromise> Factory::NewJSPromise() {
-  Handle<JSFunction> constructor(
-      isolate()->native_context()->promise_function(), isolate());
-  DCHECK(constructor->has_initial_map());
-  Handle<Map> map(constructor->initial_map(), isolate());
-
-  DCHECK(!map->is_prototype_map());
-  Handle<JSObject> promise_obj = NewJSObjectFromMap(map);
-  Handle<JSPromise> promise = Handle<JSPromise>::cast(promise_obj);
-  promise->set_status(v8::Promise::kPending);
-  promise->set_flags(0);
-
-  isolate()->RunPromiseHook(PromiseHookType::kInit, promise, undefined_value());
-  return promise;
-}
-
 Handle<Context> Factory::NewNativeContext() {
   Handle<FixedArray> array =
       NewFixedArray(Context::NATIVE_CONTEXT_SLOTS, TENURED);
@@ -1995,6 +1979,24 @@ Handle<Module> Factory::NewModule(Handle<SharedFunctionInfo> code) {
   DCHECK(!module->instantiated());
   DCHECK(!module->evaluated());
   return module;
+}
+
+Handle<JSPromise> Factory::NewRejectedJSPromise(Handle<Object> reason) {
+  Handle<JSFunction> constructor(
+      isolate()->native_context()->promise_function(), isolate());
+  DCHECK(constructor->has_initial_map());
+  Handle<Map> map(constructor->initial_map(), isolate());
+
+  DCHECK(!map->is_prototype_map());
+  Handle<JSObject> promise_obj = NewJSObjectFromMap(map);
+  Handle<JSPromise> promise = Handle<JSPromise>::cast(promise_obj);
+  promise->set_status(v8::Promise::kRejected);
+  promise->set_result(*reason);
+  promise->set_flags(0);
+
+  isolate()->RunPromiseHook(PromiseHookType::kInit, promise, undefined_value());
+  JSPromise::PromiseRejectEventFromStack(isolate(), promise, reason);
+  return promise;
 }
 
 Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(SharedFlag shared,

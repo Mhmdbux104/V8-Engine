@@ -1138,6 +1138,7 @@
         'objects/scope-info.cc',
         'objects/scope-info.h',
         'objects/string-table.h',
+        'objects/promise.cc',
         'ostreams.cc',
         'ostreams.h',
         'parsing/duplicate-finder.h',

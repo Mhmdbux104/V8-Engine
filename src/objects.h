@@ -7400,6 +7400,10 @@ class JSPromise : public JSObject {
   // Flags layout.
   static const int kHasHandlerBit = 0;
   static const int kHandledHintBit = 1;
+
+  static void PromiseRejectEventFromStack(Isolate* isolate,
+                                          Handle<JSPromise> promise,
+                                          Handle<Object> value);
 };
 
 // Regular expressions

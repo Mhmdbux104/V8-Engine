@@ -1230,9 +1230,8 @@ class Isolate {
 
   void SetHostImportModuleDynamicallyCallback(
       HostImportModuleDynamicallyCallback callback);
-  void RunHostImportModuleDynamicallyCallback(Handle<String> referrer,
-                                              Handle<String> specifier,
-                                              Handle<JSPromise> promise);
+  Handle<JSPromise> RunHostImportModuleDynamicallyCallback(
+      Handle<String> referrer, Handle<String> specifier);
 
   void SetRAILMode(RAILMode rail_mode);
 
