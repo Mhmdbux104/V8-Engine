@@ -39,6 +39,23 @@
       "revId": "b4e97b74c41ec9de50da0854e9797e19f5e273fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8dd4cbd_d2f2219c",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-03T10:33:23Z",
+      "side": 1,
+      "message": "nit. please prefix the enum values with k (i.e. kNoAccess)",
+      "revId": "b4e97b74c41ec9de50da0854e9797e19f5e273fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
