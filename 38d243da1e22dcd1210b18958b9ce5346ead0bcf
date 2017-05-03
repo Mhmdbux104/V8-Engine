@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4a0117c5_1d0ed4d9",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3856,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-03T20:48:26Z",
+      "side": 1,
+      "message": "I think its cleaner to have Module::GetModuleNamespace return a correctly typed ModuleNamespace instead of a generic Value or Object.",
+      "parentUuid": "e0fe4196_eafa01f9",
+      "revId": "38d243da1e22dcd1210b18958b9ce5346ead0bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d919a428_0d3daa60",
         "filename": "src/isolate.cc",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ac9c4ff5_e7c5b8b4",
+        "filename": "src/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-03T20:48:26Z",
+      "side": 1,
+      "message": "My previous patchset did this but I decided to change it because with the public API we have jump out to JS twice -- once for creating and once for rejecting the promise. This seems pretty wasteful to me. The duplicated code is super straight forward port of the AllocateJSPromiseAndSet builtin.",
+      "parentUuid": "d919a428_0d3daa60",
+      "range": {
+        "startLine": 3362,
+        "startChar": 43,
+        "endLine": 3362,
+        "endChar": 63
+      },
+      "revId": "38d243da1e22dcd1210b18958b9ce5346ead0bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4bb566d_00faef2d",
         "filename": "src/objects.h",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2017-05-03T20:37:47Z",
       "side": 1,
       "message": "If I understand correctly what this is doing, my suggestion of using public API to create the rejected promise looks like it would simplify this as well (at least not making it part of the JSPromise API).",
+      "range": {
+        "startLine": 7404,
+        "startChar": 14,
+        "endLine": 7404,
+        "endChar": 41
+      },
+      "revId": "38d243da1e22dcd1210b18958b9ce5346ead0bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "167fe473_5161a6aa",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7404,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-03T20:48:26Z",
+      "side": 1,
+      "message": "I don\u0027t see why it\u0027s a problem to make it a part of the JSPromise API? The builtin calls out to this function anyway, so it\u0027s not duplicated.",
+      "parentUuid": "d4bb566d_00faef2d",
       "range": {
         "startLine": 7404,
         "startChar": 14,

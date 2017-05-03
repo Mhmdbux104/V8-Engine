@@ -16,6 +16,24 @@
       "revId": "973ec26eb174ad434a04836b93aa739e320ae89d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2f08592_360e10b7",
+        "filename": "src/runtime/runtime-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-03T20:48:26Z",
+      "side": 0,
+      "message": "It\u0027s the same behavior as previously. Instead of creating a new JSPromise and then rejecting it, we just create a rejected promise",
+      "parentUuid": "cc548c3c_94ced117",
+      "revId": "973ec26eb174ad434a04836b93aa739e320ae89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
