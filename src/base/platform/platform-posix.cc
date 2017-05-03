@@ -101,10 +101,17 @@ intptr_t OS::CommitPageSize() {
   return page_size;
 }
 
+void* OS::Allocate(const size_t requested, size_t* allocated,
+                   bool is_executable) {
+  return OS::Allocate(requested, allocated,
+                      is_executable ? OS::MemoryPermission::ReadWriteExecute
+                                    : OS::MemoryPermission::ReadWrite);
+}
+
 void* OS::AllocateGuarded(const size_t requested) {
   size_t allocated = 0;
-  const bool is_executable = false;
-  void* mbase = OS::Allocate(requested, &allocated, is_executable);
+  void* mbase =
+      OS::Allocate(requested, &allocated, OS::MemoryPermission::NoAccess);
   if (allocated != requested) {
     OS::Free(mbase, allocated);
     return nullptr;
@@ -112,7 +119,6 @@ void* OS::AllocateGuarded(const size_t requested) {
   if (mbase == nullptr) {
     return nullptr;
   }
-  OS::Guard(mbase, requested);
   return mbase;
 }
 
@@ -774,6 +780,18 @@ void Thread::SetThreadLocal(LocalStorageKey key, void* value) {
   int result = pthread_setspecific(pthread_key, value);
   DCHECK_EQ(0, result);
   USE(result);
+}
+
+int GetProtFromMemoryPermission(OS::MemoryPermission access) {
+  switch (access) {
+    case OS::MemoryPermission::NoAccess:
+      return PROT_NONE;
+    case OS::MemoryPermission::ReadWrite:
+      return PROT_READ | PROT_WRITE;
+    case OS::MemoryPermission::ReadWriteExecute:
+      return PROT_READ | PROT_WRITE | PROT_EXEC;
+  }
+  UNREACHABLE();
 }
 
 }  // namespace base
