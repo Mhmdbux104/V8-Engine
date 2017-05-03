@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65c52139_f41e84d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-03T14:17:41Z",
+      "side": 1,
+      "message": "I guess you could get around the escaping by moving the allocation scope between outer_ and here, if outer is an addition scope? It would probably end up just as ugly though.",
+      "range": {
+        "startLine": 429,
+        "startChar": 8,
+        "endLine": 429,
+        "endChar": 18
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ad6702_2a9fb778",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-03T14:17:41Z",
+      "side": 1,
+      "message": "I assume that for nested adds, lhs is not set -- should we DCHECK that it\u0027s valid?",
+      "range": {
+        "startLine": 3210,
+        "startChar": 45,
+        "endLine": 3210,
+        "endChar": 48
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edda7ccd_72abe6d0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-03T14:17:41Z",
+      "side": 1,
+      "message": "Are these needed, given that rhs/lhs is set by VisitForAddOperand",
+      "range": {
+        "startLine": 3224,
+        "startChar": 4,
+        "endLine": 3224,
+        "endChar": 54
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f67cc8_b9efb6ae",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-03T14:17:41Z",
+      "side": 1,
+      "message": "Could we go as far as saying DCHECK_EQ(operand_registers-\u003eregister_count(), 0)?",
+      "range": {
+        "startLine": 3232,
+        "startChar": 4,
+        "endLine": 3232,
+        "endChar": 13
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78641d3_75bafb7c",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-03T14:17:41Z",
+      "side": 1,
+      "message": "Are we planning on expanding this to e.g. number literals, bitops, etc.?",
+      "range": {
+        "startLine": 199,
+        "startChar": 24,
+        "endLine": 199,
+        "endChar": 35
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c8f122_01b59997",
+        "filename": "src/interpreter/bytecode-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-03T14:17:41Z",
+      "side": 1,
+      "message": "nit:decreases",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
