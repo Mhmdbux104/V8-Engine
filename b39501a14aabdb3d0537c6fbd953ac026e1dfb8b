@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db9d9b17_f3fa2654",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-03T15:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b079b32e_2c8392f5",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "b39501a14aabdb3d0537c6fbd953ac026e1dfb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23bc3e24_07a3435a",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-03T09:20:00Z",
       "side": 1,
       "message": "For my understanding: What\u0027s bad about this solution?",
+      "range": {
+        "startLine": 5231,
+        "startChar": 4,
+        "endLine": 5231,
+        "endChar": 75
+      },
+      "revId": "b39501a14aabdb3d0537c6fbd953ac026e1dfb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c94e2235_57cbcd32",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5231,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-03T15:41:54Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s almost the same as regular lazy parsing of arrow function, we also fully parse arguments first and then just throw away the work. It just seems we could have done better.",
+      "parentUuid": "23bc3e24_07a3435a",
       "range": {
         "startLine": 5231,
         "startChar": 4,
