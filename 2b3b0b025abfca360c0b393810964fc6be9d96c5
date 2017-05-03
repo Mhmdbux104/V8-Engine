@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d2b8cac_099a3cbd",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-05-03T09:57:29Z",
+      "side": 1,
+      "message": "Not sure what our style guide currently says about such uses of lambdas.",
+      "revId": "2b3b0b025abfca360c0b393810964fc6be9d96c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1495a18_47f5b051",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-05-03T09:57:29Z",
+      "side": 1,
+      "message": "Instead of this function, it would be nicer if this was a (optional?) constructor argument.",
+      "revId": "2b3b0b025abfca360c0b393810964fc6be9d96c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
