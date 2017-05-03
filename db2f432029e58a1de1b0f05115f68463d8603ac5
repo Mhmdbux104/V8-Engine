@@ -22,6 +22,30 @@
       "revId": "db2f432029e58a1de1b0f05115f68463d8603ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41109501_d3ecfe6a",
+        "filename": "src/parsing/scanner-character-streams.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-03T09:12:51Z",
+      "side": 1,
+      "message": "The cast within ScannerStream was also implicit.\nThe benefit is we have a DCHECK(end_pos \u003c\u003d data-\u003elength()) and if one passes negative number as end_pos it gets past the DCHECK and then the stream may overflow.\nI triggered it when passing kNoSourcePosition [-1] as end_pos.\nAnother solution is either add DCHECK(end_pos \u003e\u003d 0) or DCHECK(start_pos \u003c\u003d end_pos) or change to DCHECK(static_cast\u003csize_t\u003e(end_pos) \u003c\u003d static_cast\u003csize_t\u003e(data-\u003elength()))",
+      "parentUuid": "fda5cbdb_c3fc9fc6",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "db2f432029e58a1de1b0f05115f68463d8603ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
