@@ -813,10 +813,10 @@ Utf16CharacterStream* ScannerStream::For(Handle<String> data) {
   return ScannerStream::For(data, 0, data->length());
 }
 
-Utf16CharacterStream* ScannerStream::For(Handle<String> data, int start_pos,
-                                         int end_pos) {
+Utf16CharacterStream* ScannerStream::For(Handle<String> data, size_t start_pos,
+                                         size_t end_pos) {
   DCHECK(start_pos >= 0);
-  DCHECK(end_pos <= data->length());
+  DCHECK(end_pos <= static_cast<size_t>(data->length()));
   if (data->IsExternalOneByteString()) {
     return new ExternalOneByteStringUtf16CharacterStream(
         Handle<ExternalOneByteString>::cast(data), start_pos, end_pos);
