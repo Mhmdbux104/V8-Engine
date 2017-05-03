@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc548c3c_94ced117",
+        "filename": "src/runtime/runtime-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-03T20:37:47Z",
+      "side": 0,
+      "message": "Why did this change? Again, my intuition is that the fewer places that have to do something \"special\" for promises, the better. But I get the impression I may be missing something.",
+      "revId": "973ec26eb174ad434a04836b93aa739e320ae89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

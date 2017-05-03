@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0fe4196_eafa01f9",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3856,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-03T20:37:47Z",
+      "side": 1,
+      "message": "Is there a particular reason to have a C++ type for this in the API?",
+      "revId": "38d243da1e22dcd1210b18958b9ce5346ead0bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d919a428_0d3daa60",
+        "filename": "src/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-03T20:37:47Z",
+      "side": 1,
+      "message": "Rather than creating a brand new factory method just for this case, could you use the public API to do so? That would give us one less place that depends on the internal representation of promises, which seems better to me.",
+      "range": {
+        "startLine": 3362,
+        "startChar": 43,
+        "endLine": 3362,
+        "endChar": 63
+      },
+      "revId": "38d243da1e22dcd1210b18958b9ce5346ead0bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4bb566d_00faef2d",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7404,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-03T20:37:47Z",
+      "side": 1,
+      "message": "If I understand correctly what this is doing, my suggestion of using public API to create the rejected promise looks like it would simplify this as well (at least not making it part of the JSPromise API).",
+      "range": {
+        "startLine": 7404,
+        "startChar": 14,
+        "endLine": 7404,
+        "endChar": 41
+      },
+      "revId": "38d243da1e22dcd1210b18958b9ce5346ead0bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
