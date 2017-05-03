@@ -82,6 +82,7 @@ class Integer;
 class Isolate;
 template <class T>
 class Maybe;
+class ModuleNamespace;
 class Name;
 class Number;
 class NumberObject;
@@ -1107,28 +1108,11 @@ class V8_EXPORT Module {
    * Returns the completion value.
    */
   V8_WARN_UNUSED_RESULT MaybeLocal<Value> Evaluate(Local<Context> context);
-};
-
-/**
- * This is an unfinished experimental feature, and is only exposed
- * here for internal testing purposes. DO NOT USE.
- *
- * A compiled JavaScript module.
- */
-class V8_EXPORT DynamicImportResult {
- public:
-  /**
-   * Resolves the promise with the namespace object of the given
-   * module.
-   */
-  V8_WARN_UNUSED_RESULT bool FinishDynamicImportSuccess(Local<Context> context,
-                                                        Local<Module> module);
 
   /**
-   * Rejects the promise with the given exception.
+   * Returns the namespace object of this module.
    */
-  V8_WARN_UNUSED_RESULT bool FinishDynamicImportFailure(Local<Context> context,
-                                                        Local<Value> exception);
+  Local<ModuleNamespace> GetModuleNamespace();
 };
 
 /**
@@ -2238,6 +2222,11 @@ class V8_EXPORT Value : public Data {
    * Returns true if this value is a JavaScript Proxy.
    */
   bool IsProxy() const;
+
+  /**
+   * Returns true if this value is a ModuleNamespace object.
+   */
+  bool IsModuleNamespace() const;
 
   bool IsWebAssemblyCompiledModule() const;
 
@@ -3861,6 +3850,10 @@ class V8_EXPORT Function : public Object {
   static void CheckCast(Value* obj);
 };
 
+/**
+ * The namespace object of a module.
+ */
+class V8_EXPORT ModuleNamespace : public Object {};
 
 /**
  * An instance of the built-in Promise constructor (ES6 draft).
@@ -6015,21 +6008,24 @@ typedef void (*DeprecatedCallCompletedCallback)();
 /**
  * HostImportDynamicallyCallback is called when we require the
  * embedder to load a module. This is used as part of the dynamic
- * import syntax. The behavior of this callback is not specified in
- * EcmaScript.
+ * import syntax.
  *
  * The referrer is the name of the file which calls the dynamic
  * import. The referrer can be used to resolve the module location.
  *
  * The specifier is the name of the module that should be imported.
  *
- * The DynamicImportResult object is used to signal success or failure
- * by calling it's respective methods.
+ * The embedder must compile, instantiate, evaluate the Module and
+ * obtain it's ModuleNamespace object.
+ *
+ * The Promise returned by calling this function is forwarded to
+ * userland javascript. The embedder must resolve this promise with
+ * the ModuleNamespace object. In case of an exception, the embedder
+ * must reject this promise with the exception.
  *
  */
-typedef void (*HostImportModuleDynamicallyCallback)(
-    Isolate* isolate, Local<String> referrer, Local<String> specifier,
-    Local<DynamicImportResult> result);
+typedef Local<Promise> (*HostImportModuleDynamicallyCallback)(
+    Local<Context> context, Local<String> referrer, Local<String> specifier);
 
 /**
  * PromiseHook with type kInit is called when a new promise is
