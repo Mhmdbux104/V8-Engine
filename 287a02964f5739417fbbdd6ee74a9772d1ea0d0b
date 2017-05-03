@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "80f214a0_2a195b3d",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3833,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-03T19:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8907a7_4124dc5c",
+      "revId": "287a02964f5739417fbbdd6ee74a9772d1ea0d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2b83076_2cc2a12b",
         "filename": "include/v8.h",
         "patchSetId": 1
@@ -64,6 +82,24 @@
       "writtenOn": "2017-05-03T09:53:39Z",
       "side": 1,
       "message": "So for now ModuleNamespace is a blackbox for API users? Fine with me, but someone more familiar with the API should have a look too. Maybe there\u0027s an expectation that every value type comes with some basic operations like IsModuleNamespace().",
+      "revId": "287a02964f5739417fbbdd6ee74a9772d1ea0d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db0f5ae_9943ce24",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3835,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-03T19:56:39Z",
+      "side": 1,
+      "message": "jochen ^",
+      "parentUuid": "a2b83076_2cc2a12b",
       "revId": "287a02964f5739417fbbdd6ee74a9772d1ea0d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +129,30 @@
     },
     {
       "key": {
+        "uuid": "e11052c1_2af900f4",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5987,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-03T19:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c7fbae6_37c1c7b9",
+      "range": {
+        "startLine": 5986,
+        "startChar": 18,
+        "endLine": 5987,
+        "endChar": 14
+      },
+      "revId": "287a02964f5739417fbbdd6ee74a9772d1ea0d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8628347c_cb3c3503",
         "filename": "include/v8.h",
         "patchSetId": 1
@@ -113,6 +173,30 @@
       "revId": "287a02964f5739417fbbdd6ee74a9772d1ea0d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b63e854_1bfe0519",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5995,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-03T19:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8628347c_cb3c3503",
+      "range": {
+        "startLine": 5994,
+        "startChar": 2,
+        "endLine": 5995,
+        "endChar": 68
+      },
+      "revId": "287a02964f5739417fbbdd6ee74a9772d1ea0d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -153,6 +237,24 @@
       "revId": "287a02964f5739417fbbdd6ee74a9772d1ea0d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e2931e0_49b087f3",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-03T19:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1a0d92_a795baf2",
+      "revId": "287a02964f5739417fbbdd6ee74a9772d1ea0d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
