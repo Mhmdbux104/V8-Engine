@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cb99aa9_7ad2f5dd",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-03T04:22:05Z",
+      "side": 1,
+      "message": "The implementation of this function appears to be the same in the subsequent files, with some exceptions. Can we avoid having all the copies?",
+      "revId": "b4e97b74c41ec9de50da0854e9797e19f5e273fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46eb9503_9d14cbae",
+        "filename": "src/base/platform/platform-posix.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-03T04:22:05Z",
+      "side": 1,
+      "message": "\"Prot\" \u003d\u003e \"ProtectionFlag\"? Long(er) but less cryptic.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "b4e97b74c41ec9de50da0854e9797e19f5e273fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
