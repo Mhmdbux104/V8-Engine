@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a843225d_97ccbc86",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3856,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-03T21:21:26Z",
+      "side": 1,
+      "message": "The lack of API on v8::ModuleNamespace is why I don\u0027t think this is worth it, for now: all the other Object subtypes in v8.h have some API in addition to Object\u0027s.",
+      "parentUuid": "4a0117c5_1d0ed4d9",
+      "revId": "38d243da1e22dcd1210b18958b9ce5346ead0bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d919a428_0d3daa60",
         "filename": "src/isolate.cc",
         "patchSetId": 4
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "My previous patchset did this but I decided to change it because with the public API we have jump out to JS twice -- once for creating and once for rejecting the promise. This seems pretty wasteful to me. The duplicated code is super straight forward port of the AllocateJSPromiseAndSet builtin.",
       "parentUuid": "d919a428_0d3daa60",
+      "range": {
+        "startLine": 3362,
+        "startChar": 43,
+        "endLine": 3362,
+        "endChar": 63
+      },
+      "revId": "38d243da1e22dcd1210b18958b9ce5346ead0bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96426c78_d421298a",
+        "filename": "src/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-03T21:21:26Z",
+      "side": 1,
+      "message": "If you move the ToString stuff into this function, then you\u0027ll be back to a single place that needs to create a rejected promise (you can pass in either the pending exception or your newly-created error). That\u0027ll take care of Georg\u0027s concern from a previous patchset about duplication while also handling my worry about creating a new Promise initialization function just for this purpose. WDYT?",
+      "parentUuid": "ac9c4ff5_e7c5b8b4",
       "range": {
         "startLine": 3362,
         "startChar": 43,
