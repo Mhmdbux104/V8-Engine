@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d90241c_2c18e5c3",
+        "filename": "test/mjsunit/parse-tasks.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-03T16:39:34Z",
+      "side": 1,
+      "message": "Please wrap this in a function, like in lines 26-30.\n\n(Otherwise, a, b, and c end up polluting the global namespace. That\u0027s not a big problem in this 54-line file, but still.... )",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "2db549b7c519cfdc1805379f68f8333abad2e871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
