@@ -875,7 +875,7 @@ class Heap {
 
   double MonotonicallyIncreasingTimeInMs();
 
-  void RecordStats(HeapStats* stats, bool take_snapshot = false);
+  void RecordStats(HeapStats* stats);
 
   // Check new space expansion criteria and expand semispaces if it was hit.
   void CheckNewSpaceExpansionCriteria();

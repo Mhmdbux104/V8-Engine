@@ -5135,7 +5135,7 @@ void Heap::GetFromRingBuffer(char* buffer) {
 
 bool Heap::ConfigureHeapDefault() { return ConfigureHeap(0, 0, 0); }
 
-void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
+void Heap::RecordStats(HeapStats* stats) {
   *stats->start_marker = HeapStats::kStartMarker;
   *stats->end_marker = HeapStats::kEndMarker;
   *stats->new_space_size = new_space_->Size();
@@ -5154,16 +5154,6 @@ void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
   *stats->os_error = base::OS::GetLastError();
   *stats->malloced_memory = isolate_->allocator()->GetCurrentMemoryUsage();
   *stats->malloced_peak_memory = isolate_->allocator()->GetMaxMemoryUsage();
-  if (take_snapshot) {
-    HeapIterator iterator(this);
-    for (HeapObject* obj = iterator.next(); obj != NULL;
-         obj = iterator.next()) {
-      InstanceType type = obj->map()->instance_type();
-      DCHECK(0 <= type && type <= LAST_TYPE);
-      stats->objects_per_type[type]++;
-      stats->size_per_type[type] += obj->Size();
-    }
-  }
   if (stats->last_few_messages != NULL)
     GetFromRingBuffer(stats->last_few_messages);
   if (stats->js_stacktrace != NULL) {

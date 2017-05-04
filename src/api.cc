@@ -368,18 +368,24 @@ void i::V8::FatalProcessOutOfMemory(const char* location, bool is_heap_oom) {
   int os_error;
   heap_stats.os_error = &os_error;
   heap_stats.last_few_messages = last_few_messages;
+#ifdef DEBUG
   heap_stats.js_stacktrace = js_stacktrace;
+#else
+  heap_stats.js_stacktrace = nullptr;
+#endif
   intptr_t end_marker;
   heap_stats.end_marker = &end_marker;
   if (isolate->heap()->HasBeenSetUp()) {
     // BUG(1718): Don't use the take_snapshot since we don't support
     // HeapIterator here without doing a special GC.
-    isolate->heap()->RecordStats(&heap_stats, false);
+    isolate->heap()->RecordStats(&heap_stats);
     char* first_newline = strchr(last_few_messages, '\n');
     if (first_newline == NULL || first_newline[1] == '\0')
       first_newline = last_few_messages;
     PrintF("\n<--- Last few GCs --->\n%s\n", first_newline);
+#ifdef DEBUG
     PrintF("\n<--- JS stacktrace --->\n%s\n", js_stacktrace);
+#endif
   }
   Utils::ReportOOMFailure(location, is_heap_oom);
   // If the fatal error handler returns, we stop execution.
