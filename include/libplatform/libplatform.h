@@ -40,6 +40,12 @@ V8_PLATFORM_EXPORT v8::Platform* CreateDefaultPlatform(
 V8_PLATFORM_EXPORT bool PumpMessageLoop(v8::Platform* platform,
                                         v8::Isolate* isolate);
 
+V8_PLATFORM_EXPORT void InitEventLoop(v8::Platform* platform,
+                                      v8::Isolate* isolate);
+
+V8_PLATFORM_EXPORT void WaitForWork(v8::Platform* platform,
+                                    v8::Isolate* isolate);
+
 /**
  * Runs pending idle tasks for at most |idle_time_in_seconds| seconds.
  *
