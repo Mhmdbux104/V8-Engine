@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0042a227_63328fc8",
+        "filename": "src/js/intl.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-05-04T10:18:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7772ad0e_e44d0dd6",
+      "revId": "b15e736763045f4c5fc0180215ee47aef006c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1f32d07_484e3b79",
         "filename": "test/mjsunit/regress/regress-6288.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-03T23:12:49Z",
       "side": 1,
       "message": "On Linux, LC_ALL\u003dpt-BR.UTF-8 would work.",
+      "revId": "b15e736763045f4c5fc0180215ee47aef006c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03df9362_8144684e",
+        "filename": "test/mjsunit/regress/regress-6288.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-05-04T10:18:18Z",
+      "side": 1,
+      "message": "I tried this interactively, and it did work with this patch. Do you think I should be checking it in with .UTF-8? Which is more realistic?",
+      "parentUuid": "f1f32d07_484e3b79",
       "revId": "b15e736763045f4c5fc0180215ee47aef006c569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2373a60a_3ba18dba",
+        "filename": "test/mjsunit/regress/regress-6288.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-05-04T10:18:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be149ea_91dec9ae",
+      "revId": "b15e736763045f4c5fc0180215ee47aef006c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "778cd8d0_dc6037c9",
         "filename": "test/mjsunit/regress/regress-6288.js",
         "patchSetId": 1
@@ -64,6 +118,30 @@
       "writtenOn": "2017-05-03T23:12:49Z",
       "side": 1,
       "message": "Hmmm.... pt-* does not require any tailoring so that pt-* collation is identical to root.  \n\nThe way ICU\u0027s getAvailableLocale() works makes it hard to tell this case from not being available, I guess. \n\nFor now, it\u0027s ok, but we may have to find a better way to handle this.\n\nA no-code change solution would be for me to change Chrome\u0027s ICU to include \"empty\" (but still taking  some space in the ICU data package) collation resource for pt and other locales with no locale-tailoring. \n\nI\u0027ll also file an upstream bug about the behavior of getAvailableLocale() (for collation). \n\nCould you add TODO comment about this?",
+      "range": {
+        "startLine": 11,
+        "startChar": 64,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "b15e736763045f4c5fc0180215ee47aef006c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf3d8dc_570b799f",
+        "filename": "test/mjsunit/regress/regress-6288.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-05-04T10:18:18Z",
+      "side": 1,
+      "message": "Added a TODO in intl.js.",
+      "parentUuid": "778cd8d0_dc6037c9",
       "range": {
         "startLine": 11,
         "startChar": 64,
