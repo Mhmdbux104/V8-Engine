@@ -28,7 +28,6 @@ namespace wasm {
 //   scopes (local + module wide).
 class AsmJsParser {
  public:
-  // clang-format off
   enum StandardMember {
     kInfinity,
     kNaN,
@@ -36,13 +35,12 @@ class AsmJsParser {
     STDLIB_MATH_FUNCTION_LIST(V)
 #undef V
 #define V(name, _unused1) kMath##name,
-    STDLIB_MATH_VALUE_LIST(V)
+        STDLIB_MATH_VALUE_LIST(V)
 #undef V
 #define V(name, _unused1, _unused2, _unused3) k##name,
-    STDLIB_ARRAY_TYPE_LIST(V)
+            STDLIB_ARRAY_TYPE_LIST(V)
 #undef V
   };
-  // clang-format on
 
   typedef std::unordered_set<StandardMember, std::hash<int>> StdlibSet;
 
