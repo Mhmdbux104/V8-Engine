@@ -666,12 +666,11 @@ void Builtins::Generate_JSBuiltinsConstructStub(MacroAssembler* masm) {
   Generate_JSConstructStubHelper(masm, false, false, false);
 }
 
-void Builtins::Generate_JSBuiltinsConstructStubForBase(MacroAssembler* masm) {
+void Builtins::Generate_JSConstructStubForBase(MacroAssembler* masm) {
   Generate_JSConstructStubHelper(masm, false, true, true);
 }
 
-void Builtins::Generate_JSBuiltinsConstructStubForDerived(
-    MacroAssembler* masm) {
+void Builtins::Generate_JSConstructStubForDerived(MacroAssembler* masm) {
   Generate_JSConstructStubHelper(masm, false, false, true);
 }
 
