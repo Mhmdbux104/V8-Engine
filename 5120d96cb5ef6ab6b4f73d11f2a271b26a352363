@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93cf2142_6229e7da",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-04T13:52:57Z",
+      "side": 1,
+      "message": "This will report a different message than normal arrow functions (and non-arrow functions), won\u0027t it? Lets keep it consistent, imo",
+      "revId": "5120d96cb5ef6ab6b4f73d11f2a271b26a352363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641f5062_44be6891",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2733,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-04T13:52:57Z",
+      "side": 1,
+      "message": "How about just using MessageTemplate::kParamAfterRest, which already exists, and I think has a clearer error message? \"Rest parameter may not be the last parameter of an arrow function\" is rather unclear, it should be \"must be the last\", not \"may not be the last\"",
+      "revId": "5120d96cb5ef6ab6b4f73d11f2a271b26a352363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
