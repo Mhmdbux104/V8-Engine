@@ -22,6 +22,30 @@
       "revId": "c8b1313a993dd136fad77042b702534e5492f767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e510ae19_0d4d0401",
+        "filename": "gypfiles/standalone.gypi",
+        "patchSetId": 3
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-04T13:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094e3d20_e61455ee",
+      "range": {
+        "startLine": 785,
+        "startChar": 13,
+        "endLine": 785,
+        "endChar": 37
+      },
+      "revId": "c8b1313a993dd136fad77042b702534e5492f767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
