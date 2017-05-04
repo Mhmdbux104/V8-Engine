@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3476cb75_7a26106c",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2667,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-04T18:31:19Z",
+      "side": 1,
+      "message": "Can we make this final to avoid accidentially overriding it in subclasses?",
+      "revId": "9db4ba9662f7762454d1607591703b619690598b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
