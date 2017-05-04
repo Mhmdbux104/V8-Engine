@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31fe1ddd_1f85a0dd",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-04T14:20:37Z",
+      "side": 1,
+      "message": "what about just adding a third parameter with an enum class that says \"blocking\" / nonblockign?\n\nplease also update the comment to explain how it\u0027s supposed to be used.",
+      "revId": "57dd5db4e0e51ad5e8f10e9164c0a5802db96bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f911be39_cf407409",
+        "filename": "src/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-04T14:20:37Z",
+      "side": 1,
+      "message": "can you create an object \"testRunner\" and hang notifyDone and waitUntilDone off of that object?",
+      "revId": "57dd5db4e0e51ad5e8f10e9164c0a5802db96bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
