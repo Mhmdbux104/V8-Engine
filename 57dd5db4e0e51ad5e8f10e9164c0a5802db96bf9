@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a736691f_3eb0e55c",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-04T15:44:29Z",
+      "side": 1,
+      "message": "The challenge with that is that we\u0027d have to make Shell::EmptyMessageQueue know to call PumpMessageLoop first with blocking\u003dtrue, and then without blocking... so that we may get, eventually, to running the idle tasks.",
+      "parentUuid": "31fe1ddd_1f85a0dd",
+      "revId": "57dd5db4e0e51ad5e8f10e9164c0a5802db96bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f911be39_cf407409",
         "filename": "src/d8.cc",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "57dd5db4e0e51ad5e8f10e9164c0a5802db96bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c67c651_1a6b6c4c",
+        "filename": "src/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-04T15:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f911be39_cf407409",
+      "revId": "57dd5db4e0e51ad5e8f10e9164c0a5802db96bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
