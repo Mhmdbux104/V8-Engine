@@ -2709,6 +2709,10 @@ typename ParserBase<Impl>::ExpressionListT ParserBase<Impl>::ParseArguments(
         spread_arg.beg_pos = start_pos;
         spread_arg.end_pos = peek_position();
       }
+      if (argument->IsAssignment()) {
+        classifier()->RecordAsyncArrowFormalParametersError(
+            scanner()->location(), MessageTemplate::kRestDefaultInitializer);
+      }
       argument = factory()->NewSpread(argument, start_pos, expr_pos);
     }
     result->Add(argument, zone_);
@@ -2722,7 +2726,12 @@ typename ParserBase<Impl>::ExpressionListT ParserBase<Impl>::ParseArguments(
     if (!done) {
       Next();
       if (allow_harmony_trailing_commas() && peek() == Token::RPAREN) {
-        // allow trailing comma
+        // allow trailing comma, but not as the last parameter in an async
+        // arrow function
+        if (argument->IsSpread()) {
+          classifier()->RecordAsyncArrowFormalParametersError(
+              scanner()->location(), MessageTemplate::kRestDefaultLast);
+        }
         done = true;
       }
     }
