@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4c65792_f94a9bcd",
+        "filename": "src/asmjs/asm-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-04T13:21:53Z",
+      "side": 1,
+      "message": "Hm, is this worth putting a \"// clang-format off\" here?",
+      "revId": "62a5266a3cb39832cf44fee7833f4d64f9d9b6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
