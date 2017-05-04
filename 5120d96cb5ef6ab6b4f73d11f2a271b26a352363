@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a88fdc06_40021408",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-05-04T17:01:22Z",
+      "side": 1,
+      "message": "The normal message is\n\n$ out/Debug/d8 -e \"(...x \u003d y) \u003d\u003e z\"\nunnamed:1: SyntaxError: Unexpected token \u003d\n(...x \u003d y) \u003d\u003e z\n      ^\nSyntaxError: Unexpected token \u003d\n\nI\u0027m not sure how to recover the position of \u003d by the ParseAssignmentExpression returns above, and that message isn\u0027t especially readable.\n\nTo get consistency, I changed the other two cases where this same issue comes up to also use kRestDefaultInitializer. What do you think?",
+      "parentUuid": "93cf2142_6229e7da",
+      "revId": "5120d96cb5ef6ab6b4f73d11f2a271b26a352363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "641f5062_44be6891",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "5120d96cb5ef6ab6b4f73d11f2a271b26a352363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085cf8b8_b168e2f1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2733,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-05-04T17:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "641f5062_44be6891",
+      "revId": "5120d96cb5ef6ab6b4f73d11f2a271b26a352363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
