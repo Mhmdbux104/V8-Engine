@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "bfb2a8db_58044a44",
+        "filename": "test/mjsunit/regress/regress-6288.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-05-04T18:16:19Z",
+      "side": 1,
+      "message": "Done (the test seems to pass on OS X, so it\u0027s only turned off on Windows).",
+      "parentUuid": "6cb23771_8b71a58e",
+      "revId": "b15e736763045f4c5fc0180215ee47aef006c569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1be149ea_91dec9ae",
         "filename": "test/mjsunit/regress/regress-6288.js",
         "patchSetId": 1
