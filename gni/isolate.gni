@@ -86,7 +86,7 @@ template("v8_isolate_run") {
       } else {
         target_arch = target_cpu
       }
-      if (is_debug) {
+      if (v8_is_debug) {
         configuration_name = "Debug"
       } else {
         configuration_name = "Release"

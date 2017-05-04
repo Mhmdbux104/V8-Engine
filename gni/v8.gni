@@ -6,6 +6,10 @@ import("//build/config/sanitizers/sanitizers.gni")
 import("//build/config/v8_target_cpu.gni")
 
 declare_args() {
+  # Compiles V8 using debug settings. Used to have a debug v8 within a non-debug
+  # build chrome.
+  v8_is_debug = ""
+
   # Includes files needed for correctness fuzzing.
   v8_correctness_fuzzer = false
 
@@ -41,6 +45,11 @@ declare_args() {
   v8_static_library = false
 }
 
+if (v8_is_debug == "") {
+  # If not specified inherit the default is_debug setting.
+  v8_is_debug = is_debug
+}
+
 if (v8_use_external_startup_data == "") {
   # If not specified as a gn arg, use external startup data by default if
   # a snapshot is used and if we're not on ios.
@@ -48,7 +57,7 @@ if (v8_use_external_startup_data == "") {
 }
 
 if (v8_enable_backtrace == "") {
-  v8_enable_backtrace = is_debug && !v8_optimized_debug
+  v8_enable_backtrace = v8_is_debug && !v8_optimized_debug
 }
 
 # Points to // in v8 stand-alone or to //v8/ in chromium. We need absolute
@@ -69,7 +78,7 @@ v8_add_configs = [
   v8_path_prefix + ":toolchain",
 ]
 
-if (is_debug && !v8_optimized_debug) {
+if (v8_is_debug && !v8_optimized_debug) {
   v8_remove_configs += [ "//build/config/compiler:default_optimization" ]
   v8_add_configs += [ "//build/config/compiler:no_optimize" ]
 } else {
