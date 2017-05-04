@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23773a41_7ff741f8",
+        "filename": "src/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-04T17:44:00Z",
+      "side": 1,
+      "message": "nit. trailing _ missing",
+      "revId": "803f8de33643baf23365a3e6dd790b9b959cbe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
