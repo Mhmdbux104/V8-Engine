@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85af5e53_c60a7fd8",
+        "filename": "src/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-05-04T09:16:17Z",
+      "side": 0,
+      "message": "We don\u0027t do GC anymore in HeapIterator, so we can take snapshot now.",
+      "range": {
+        "startLine": 375,
+        "startChar": 6,
+        "endLine": 375,
+        "endChar": 7
+      },
+      "revId": "752cdce6424e477a2394e5571f9bd436133e2c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
