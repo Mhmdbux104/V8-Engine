@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5da89c5a_cf0419c2",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-05T12:03:45Z",
+      "side": 1,
+      "message": "CSA_ASSERT(this, TaggedIsPositiveSmi(LoadObjectField(receiver, JSArray::kLengthOffset));",
+      "revId": "3043954235c812de4df7a2613af04a8a7cad8a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc5d09ac_9ca935df",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-05T12:03:45Z",
+      "side": 1,
+      "message": "double_hole \u003d Int32Constant(kHoleNanUpper32);",
+      "revId": "3043954235c812de4df7a2613af04a8a7cad8a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc3e0082_1a854a00",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-05T12:03:45Z",
+      "side": 1,
+      "message": "should we try to convert to smi\u0027s here?",
+      "revId": "3043954235c812de4df7a2613af04a8a7cad8a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
