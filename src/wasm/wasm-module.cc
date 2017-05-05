@@ -60,13 +60,19 @@ static void MemoryFinalizer(const v8::WeakCallbackInfo<void>& data) {
   JSArrayBuffer* buffer = *p;
 
   if (!buffer->was_neutered()) {
+#if V8_TARGET_ARCH_64_BIT
     void* memory = buffer->backing_store();
     DCHECK(memory != nullptr);
-    base::OS::Free(memory,
-                   RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize()));
+    base::OS::Free(GetGuardRegionStartFromMemoryStart(memory),
+                   kTotalGuardRegionSize);
 
     data.GetIsolate()->AdjustAmountOfExternalAllocatedMemory(
         -buffer->byte_length()->Number());
+#else
+    DCHECK(false &&
+           "Attempting to free guarded memory when trap handlers are not "
+           "supported");
+#endif
   }
 
   GlobalHandles::Destroy(reinterpret_cast<Object**>(p));
@@ -93,20 +99,22 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
   // things that would be unsafe if they expected guard pages where there
   // weren't any.
   if (enable_guard_regions && kGuardRegionsSupported) {
+#if V8_TARGET_ARCH_64_BIT
     // TODO(eholk): On Windows we want to make sure we don't commit the guard
     // pages yet.
 
     // We always allocate the largest possible offset into the heap, so the
     // addressable memory after the guard page can be made inaccessible.
-    const size_t alloc_size =
-        RoundUp(kWasmMaxHeapOffset, base::OS::CommitPageSize());
+    const size_t alloc_size = kTotalGuardRegionSize;
     DCHECK_EQ(0, size % base::OS::CommitPageSize());
 
     // AllocateGuarded makes the whole region inaccessible by default.
-    void* memory = base::OS::AllocateGuarded(alloc_size);
-    if (memory == nullptr) {
+    void* guard_region = base::OS::AllocateGuarded(alloc_size);
+    if (guard_region == nullptr) {
       return nullptr;
     }
+
+    void* memory = GetMemoryStartFromGuardRegionStart(guard_region);
 
     // Make the part we care about accessible.
     base::OS::Unprotect(memory, size);
@@ -116,6 +124,10 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
 
     is_external = true;
     return memory;
+#else
+    DCHECK(false && "Guard regions are not supported on this platform.");
+    return nullptr;
+#endif
   } else {
     void* memory = isolate->array_buffer_allocator()->Allocate(size);
     return memory;
@@ -820,7 +832,7 @@ Handle<JSArrayBuffer> wasm::SetupArrayBuffer(Isolate* isolate,
   buffer->set_is_wasm_buffer(true);
   buffer->set_has_guard_region(enable_guard_regions);
 
-  if (is_external) {
+  if (enable_guard_regions) {
     // We mark the buffer as external if we allocated it here with guard
     // pages. That means we need to arrange for it to be freed.
 
@@ -1811,7 +1823,8 @@ class InstantiationHelper {
       thrower_->RangeError("Out of memory: wasm memory too large");
       return Handle<JSArrayBuffer>::null();
     }
-    const bool enable_guard_regions = EnableGuardRegions();
+    const bool enable_guard_regions =
+        EnableGuardRegions() && IsWasm(module_->get_origin());
     Handle<JSArrayBuffer> mem_buffer = NewArrayBuffer(
         isolate_, min_mem_pages * WasmModule::kPageSize, enable_guard_regions);
 

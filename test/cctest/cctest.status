@@ -426,7 +426,6 @@
   'test-lockers/ExtensionsRegistration': [SKIP],
 }],  # variant == noturbofan and no_snap
 
-##############################################################################
 ['variant == wasm_traps', {
   'test-accessors/*': [SKIP],
   'test-api-interceptors/*': [SKIP],

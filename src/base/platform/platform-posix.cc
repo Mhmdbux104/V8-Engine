@@ -112,7 +112,7 @@ void* OS::AllocateGuarded(const size_t requested) {
   size_t allocated = 0;
   void* mbase =
       OS::Allocate(requested, &allocated, OS::MemoryPermission::kNoAccess);
-  if (allocated != requested) {
+  if (allocated != requested && mbase != nullptr) {
     OS::Free(mbase, allocated);
     return nullptr;
   }
