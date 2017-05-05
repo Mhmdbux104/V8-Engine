@@ -16,6 +16,23 @@
       "revId": "81253a52964a9727959b5b55fc0f138ee6ab82c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43da8a2d_0477dfbe",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-05T18:38:35Z",
+      "side": 1,
+      "message": "this is also a grave violation of V8\u0027s architecture: the isolate must not be used on any but the active thread.\n\nLooking at DecodeWasmModule, it just needs some histograms, and the AccountingAllocator. Both should have been captured on the main thread and passed on, instead of using the isolate to get them.",
+      "revId": "81253a52964a9727959b5b55fc0f138ee6ab82c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
