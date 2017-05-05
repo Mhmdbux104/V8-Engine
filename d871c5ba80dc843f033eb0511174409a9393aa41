@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f75e6d29_601e142a",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-05T11:36:13Z",
+      "side": 0,
+      "message": "Looks like this is still used in a DCHECK below. Lets keep it. If the compiler complains about it being unused then we should wrap it into an #ifdef DEBUG block I think.",
+      "range": {
+        "startLine": 1455,
+        "startChar": 5,
+        "endLine": 1455,
+        "endChar": 34
+      },
+      "revId": "d871c5ba80dc843f033eb0511174409a9393aa41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0263e2e_c7fbe864",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-05T11:36:13Z",
+      "side": 0,
+      "message": "nit: Since the definition is gone now, lets also remove the corresponding declaration in the escape-analysis.h file.",
+      "range": {
+        "startLine": 1481,
+        "startChar": 21,
+        "endLine": 1481,
+        "endChar": 39
+      },
+      "revId": "d871c5ba80dc843f033eb0511174409a9393aa41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
