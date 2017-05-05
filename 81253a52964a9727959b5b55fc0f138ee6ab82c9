@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09bc61bd_6ca111ad",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2697,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-05T18:36:49Z",
+      "side": 1,
+      "message": "I want to point out that this is violating the style guide that asks for template var args to be only rarely used in cases where we\u0027d otherwise fallback to pump files: https://groups.google.com/a/chromium.org/forum/#!topic/chromium-dev/6ItymeMXpMc\n\nplease make sure to check https://chromium-cpp.appspot.com/ before using C++11 features",
+      "revId": "81253a52964a9727959b5b55fc0f138ee6ab82c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
