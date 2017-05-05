@@ -16,6 +16,24 @@
       "revId": "0db248525aa8cb44bd34d62a78ae9f6c91d99afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8c91ff_95c826f6",
+        "filename": "test/mjsunit/regress/regress-718285.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-05-05T09:28:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a0f6615_ee3e1f49",
+      "revId": "0db248525aa8cb44bd34d62a78ae9f6c91d99afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
