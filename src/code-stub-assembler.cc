@@ -4566,6 +4566,84 @@ Node* CodeStubAssembler::ToInteger(Node* context, Node* input,
   return var_arg.value();
 }
 
+#define HANDLE_EXCEPTION(__node__)                    \
+  do {                                                \
+    if (if_exception != nullptr) {                    \
+      Node* const node = (__node__);                  \
+      GotoIfException(node, if_exception, exception); \
+    }                                                 \
+  } while (0)
+
+Node* CodeStubAssembler::GetIterator(Node* context, Node* object,
+                                     Label* if_exception, Variable* exception) {
+  Node* method = GetProperty(context, object, factory()->iterator_symbol());
+  HANDLE_EXCEPTION(method);
+
+  Callable callable = CodeFactory::Call(isolate());
+  Node* iterator = CallJS(callable, context, method, object);
+  HANDLE_EXCEPTION(iterator);
+
+  Label done(this), if_notobject(this, Label::kDeferred);
+  Branch(IsJSReceiver(iterator), &done, &if_notobject);
+
+  BIND(&if_notobject);
+  {
+    Node* ret =
+        CallRuntime(Runtime::kThrowTypeError, context,
+                    SmiConstant(MessageTemplate::kNotAnIterator), iterator);
+    HANDLE_EXCEPTION(ret);
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return iterator;
+}
+
+Node* CodeStubAssembler::IteratorStep(Node* context, Node* iterator,
+                                      Label* if_done, Label* if_exception,
+                                      Variable* exception) {
+  DCHECK_NOT_NULL(if_done);
+  Node* next_method = GetProperty(context, iterator, factory()->next_string());
+  HANDLE_EXCEPTION(next_method);
+
+  Callable callable = CodeFactory::Call(isolate());
+  Node* result = CallJS(callable, context, next_method, iterator);
+
+  Label if_notobject(this, Label::kDeferred), return_result(this);
+  GotoIf(TaggedIsSmi(result), &if_notobject);
+  GotoIfNot(IsJSReceiver(result), &if_notobject);
+
+  Node* done = GetProperty(context, result, factory()->done_string());
+  HANDLE_EXCEPTION(done);
+
+  VARIABLE(var_done, MachineRepresentation::kTagged, done);
+  Label to_boolean(this, Label::kDeferred);
+  GotoIf(TaggedIsSmi(done), &to_boolean);
+  Branch(IsBoolean(done), &return_result, &to_boolean);
+
+  BIND(&to_boolean);
+  {
+    Node* result =
+        CallStub(CodeFactory::ToBoolean(isolate()), context, var_done.value());
+    var_done.Bind(result);
+    Goto(&return_result);
+  }
+
+  BIND(&if_notobject);
+  {
+    Node* ret =
+        CallRuntime(Runtime::kThrowIteratorResultNotAnObject, context, result);
+    HANDLE_EXCEPTION(ret);
+    Goto(if_done);
+  }
+
+  BIND(&return_result);
+  GotoIf(IsTrue(var_done.value()), if_done);
+  return result;
+}
+
+#undef HANDLE_EXCEPTION
+
 Node* CodeStubAssembler::DecodeWord32(Node* word32, uint32_t shift,
                                       uint32_t mask) {
   return Word32Shr(Word32And(word32, Int32Constant(mask)),
