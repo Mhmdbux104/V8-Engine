@@ -3111,7 +3111,9 @@ Handle<Code> wasm::CompileLazy(Isolate* isolate) {
   MaybeHandle<Code> maybe_compiled_code = WasmCompiledModule::CompileLazy(
       isolate, instance, caller_code, offset, func_index, patch_caller);
   if (maybe_compiled_code.is_null()) {
-    DCHECK(isolate->has_pending_exception());
+    // Not: The module was verified before, so if this happens, we ran out of
+    // memory or anything.
+    DCHECK(isolate->has_scheduled_exception());
     return isolate->builtins()->Illegal();
   }
   Handle<Code> compiled_code = maybe_compiled_code.ToHandleChecked();
@@ -3184,16 +3186,16 @@ bool LazyCompilationOrchestrator::CompileFunction(
   unit.ExecuteCompilation();
   Handle<Code> code = unit.FinishCompilation(&thrower);
 
+  // If we have a pending error, just return. The ErrorThrower will set the
+  // pending exception in its destructor.
+  if (thrower.error()) return false;
+
   Handle<FixedArray> deopt_data = isolate->factory()->NewFixedArray(2, TENURED);
   Handle<WeakCell> weak_instance = isolate->factory()->NewWeakCell(instance);
   // TODO(wasm): Introduce constants for the indexes in wasm deopt data.
   deopt_data->set(0, *weak_instance);
   deopt_data->set(1, Smi::FromInt(func_index));
   code->set_deoptimization_data(*deopt_data);
-
-  // If we have a pending error, just return. The ErrorThrower will set the
-  // pending exception in its destructor.
-  if (thrower.error()) return false;
 
   DCHECK_EQ(Builtins::kWasmCompileLazy,
             Code::cast(compiled_module->code_table()->get(func_index))
