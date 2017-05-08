@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "181a59df_8bfddb77",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7300,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-05-08T15:25:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d08a15_4e139554",
+      "range": {
+        "startLine": 7300,
+        "startChar": 27,
+        "endLine": 7300,
+        "endChar": 31
+      },
+      "revId": "273db05d64b0456db67d0d5dded66fec6092b6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85b83c3f_d2c9f3f6",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -83,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7ffd28e7_68eafaf9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7343,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-05-08T15:25:04Z",
+      "side": 1,
+      "message": "Used a Node* for feedback, because of String feedback. Done",
+      "parentUuid": "85b83c3f_d2c9f3f6",
+      "range": {
+        "startLine": 7342,
+        "startChar": 15,
+        "endLine": 7343,
+        "endChar": 44
+      },
+      "revId": "273db05d64b0456db67d0d5dded66fec6092b6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3180292_75eb91b2",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 2
@@ -103,6 +151,30 @@
       "revId": "273db05d64b0456db67d0d5dded66fec6092b6cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30447474_ab256242",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-05-08T15:25:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3180292_75eb91b2",
+      "range": {
+        "startLine": 1348,
+        "startChar": 44,
+        "endLine": 1348,
+        "endChar": 48
+      },
+      "revId": "273db05d64b0456db67d0d5dded66fec6092b6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
