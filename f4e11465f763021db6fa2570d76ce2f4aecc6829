@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f148444c_930f7ec1",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-08T15:21:39Z",
+      "side": 1,
+      "message": "Done. This logic moved to OnBytesReceived anyways now.",
+      "parentUuid": "b62b51c4_96f23d0a",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 41
+      },
+      "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "169ba1b0_852787b0",
         "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
         "patchSetId": 6
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "6cefc02b_634504e1",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-08T15:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe840607_929061a4",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24d6642a_0a8c6921",
         "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
         "patchSetId": 6
@@ -85,6 +133,30 @@
       "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40317ba5_1ed91f45",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-08T15:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d6642a_0a8c6921",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "c9e5c8ee_a050d6df",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-08T15:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4271e3ba_f6aea2be",
+      "range": {
+        "startLine": 78,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cd1b621_4d61f53f",
         "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
         "patchSetId": 6
@@ -131,6 +227,30 @@
       "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0306963_df2aca28",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-08T15:21:39Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "1cd1b621_4d61f53f",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 57
+      },
+      "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "46ff5926_cf2c9727",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-08T15:21:39Z",
+      "side": 1,
+      "message": "Hmm, at the moment the streaming decoder should not  decode more than length fields. This \"function body\" makes the test easier to read.",
+      "parentUuid": "e1be7b05_2c3836d8",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 40
+      },
+      "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58f3b233_9a33684d",
         "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
         "patchSetId": 6
@@ -171,6 +315,24 @@
       "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81bea543_605641b8",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-08T15:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f3b233_9a33684d",
+      "revId": "f4e11465f763021db6fa2570d76ce2f4aecc6829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
