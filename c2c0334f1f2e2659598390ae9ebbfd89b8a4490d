@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b3c7cd4c_9922d161",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-08T14:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2acbc3e7_78b16814",
+      "range": {
+        "startLine": 504,
+        "startChar": 7,
+        "endLine": 504,
+        "endChar": 20
+      },
+      "revId": "c2c0334f1f2e2659598390ae9ebbfd89b8a4490d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6e68279_3c6252d3",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-05T13:15:11Z",
       "side": 1,
       "message": "Why are you sure this holds?",
+      "range": {
+        "startLine": 2750,
+        "startChar": 8,
+        "endLine": 2750,
+        "endChar": 43
+      },
+      "revId": "c2c0334f1f2e2659598390ae9ebbfd89b8a4490d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0072942f_ee47c188",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-08T14:19:29Z",
+      "side": 1,
+      "message": "As explained in offline conversation.\nis_lazy_top_level_function is passed as may_abort parameter of SkipFunction.",
+      "parentUuid": "e6e68279_3c6252d3",
       "range": {
         "startLine": 2750,
         "startChar": 8,
