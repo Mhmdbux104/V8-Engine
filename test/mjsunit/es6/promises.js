@@ -667,7 +667,7 @@ function assertAsyncDone(iteration) {
   var nextCalls = 0;
   defineProperty(numberPrototype, symbolIterator, {
     get: function() {
-      assertEquals('number', typeof this);
+      assertEquals('object', typeof this);
       getCalls++;
       return function() {
         assertEquals('number', typeof this);
