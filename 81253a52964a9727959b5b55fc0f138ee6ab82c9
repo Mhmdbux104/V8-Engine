@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6fb7e85_64c269dc",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2697,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-08T08:55:22Z",
+      "side": 1,
+      "message": "I do check the style guide reguarly.\nAs discussed offline: It does not say that variadic templates should *only* be used to replace pump files. It is used here to avoid having to explicitely write down several versions of the function(s) for different numbers of arguments. This is something that a pump file would also solve, so I would argue that this is an allowed usage for variadic templates.",
+      "parentUuid": "09bc61bd_6ca111ad",
+      "revId": "81253a52964a9727959b5b55fc0f138ee6ab82c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43da8a2d_0477dfbe",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "81253a52964a9727959b5b55fc0f138ee6ab82c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872981ef_fbf0b501",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-08T08:55:22Z",
+      "side": 1,
+      "message": "Agreed. We are working on generally reducing the amount of information stored in the {AsyncCompileJob} and putting more stuff explicitly on the individual tasks.",
+      "parentUuid": "43da8a2d_0477dfbe",
+      "revId": "81253a52964a9727959b5b55fc0f138ee6ab82c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
