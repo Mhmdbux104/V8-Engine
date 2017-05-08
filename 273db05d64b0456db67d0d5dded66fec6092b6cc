@@ -60,6 +60,29 @@
     },
     {
       "key": {
+        "uuid": "85b83c3f_d2c9f3f6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7343,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-08T14:16:56Z",
+      "side": 1,
+      "message": "nit - how about a helper function in CSA for: CombineFeedback(Variable* existing_feedback, Smi* feedback)...",
+      "range": {
+        "startLine": 7342,
+        "startChar": 15,
+        "endLine": 7343,
+        "endChar": 44
+      },
+      "revId": "273db05d64b0456db67d0d5dded66fec6092b6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3180292_75eb91b2",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 2
