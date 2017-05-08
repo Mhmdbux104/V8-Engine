@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f02f053_6f7e6764",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-08T12:46:12Z",
+      "side": 1,
+      "message": "As discussed offline: Added a TODO, will address this in a separate CL (requires some more refactoring).",
+      "parentUuid": "f4308e49_c20c171b",
+      "range": {
+        "startLine": 304,
+        "startChar": 21,
+        "endLine": 304,
+        "endChar": 74
+      },
+      "revId": "0cc8701dd908ff6285adbf7165c654fc21721e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23d3fa03_511440f3",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "0cc8701dd908ff6285adbf7165c654fc21721e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a003c6_33c4e59f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-08T12:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d3fa03_511440f3",
+      "range": {
+        "startLine": 506,
+        "startChar": 40,
+        "endLine": 506,
+        "endChar": 52
+      },
+      "revId": "0cc8701dd908ff6285adbf7165c654fc21721e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
