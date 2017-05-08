@@ -2436,7 +2436,19 @@ class InterpreterCompareOpAssembler : public InterpreterAssembler {
 //
 // Test if the value in the <src> register equals the accumulator.
 IGNITION_HANDLER(TestEqual, InterpreterCompareOpAssembler) {
-  CompareOpWithFeedback(Token::Value::EQ);
+  Node* reg_index = BytecodeOperandReg(0);
+  Node* lhs = LoadRegister(reg_index);
+  Node* rhs = GetAccumulator();
+  Node* context = GetContext();
+
+  Variable var_type_feedback(this, MachineRepresentation::kTaggedSigned);
+  Node* result = Equal(lhs, rhs, context, &var_type_feedback);
+
+  Node* slot_index = BytecodeOperandIdx(1);
+  Node* feedback_vector = LoadFeedbackVector();
+  UpdateFeedback(var_type_feedback.value(), feedback_vector, slot_index);
+  SetAccumulator(result);
+  Dispatch();
 }
 
 // TestEqualStrict <src>

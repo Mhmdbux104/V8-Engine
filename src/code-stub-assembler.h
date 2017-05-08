@@ -1344,7 +1344,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   void GotoUnlessNumberLessThan(Node* lhs, Node* rhs, Label* if_false);
 
-  Node* Equal(Node* lhs, Node* rhs, Node* context);
+  Node* Equal(Node* lhs, Node* rhs, Node* context,
+              Variable* var_type_feedback = NULL);
 
   Node* StrictEqual(Node* lhs, Node* rhs, Variable* var_type_feedback = NULL);
 
