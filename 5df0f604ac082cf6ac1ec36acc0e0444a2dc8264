@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd4c9404_97536f29",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-08T17:26:11Z",
+      "side": 1,
+      "message": "this change (and the change to TryPrototypeChainLookup) is needed to pass the correct unwrapped receiver to accessors installed on Number.prototype or String.prototype.",
+      "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
