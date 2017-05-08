@@ -22,6 +22,30 @@
       "revId": "d871c5ba80dc843f033eb0511174409a9393aa41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b10687_1e829cc8",
+        "filename": "test/mjsunit/compiler/escape-analysis-16.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-05-08T08:36:50Z",
+      "side": 1,
+      "message": "The test leads to Turbofan diverging without the fix.",
+      "parentUuid": "6986c049_79cc32be",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "d871c5ba80dc843f033eb0511174409a9393aa41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
