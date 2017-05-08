@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "919bd8d6_8118df06",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7223,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-05-08T13:58:13Z",
+      "side": 1,
+      "message": "This code is used both by StrictEquals and Equals. SmiOr is not required for StrictEquals bytecode handler. Having SmiOr does not increase the code size by a lot. It increases by 8 bytes. So, I did not have a special case to avoid SmiOr for StrictEquals. I can change it if avoiding Or is better.",
+      "revId": "273db05d64b0456db67d0d5dded66fec6092b6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7c60b4_d11e81ba",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2384,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-05-08T13:58:13Z",
+      "side": 1,
+      "message": "In my next cl I will update relational compare ops as well, and move this back to CompareOpWithFeedback function.",
+      "revId": "273db05d64b0456db67d0d5dded66fec6092b6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
