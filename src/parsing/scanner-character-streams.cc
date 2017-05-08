@@ -185,274 +185,6 @@ size_t ExternalOneByteStringUtf16CharacterStream::FillBuffer(size_t from_pos) {
 }
 
 // ----------------------------------------------------------------------------
-// Utf8ExternalStreamingStream - chunked streaming of Utf-8 data.
-//
-// This implementation is fairly complex, since data arrives in chunks which
-// may 'cut' arbitrarily into utf-8 characters. Also, seeking to a given
-// character position is tricky because the byte position cannot be dericed
-// from the character position.
-
-class Utf8ExternalStreamingStream : public BufferedUtf16CharacterStream {
- public:
-  Utf8ExternalStreamingStream(
-      ScriptCompiler::ExternalSourceStream* source_stream,
-      RuntimeCallStats* stats)
-      : current_({0, {0, 0, unibrow::Utf8::Utf8IncrementalBuffer(0)}}),
-        source_stream_(source_stream),
-        stats_(stats) {}
-  ~Utf8ExternalStreamingStream() override {
-    for (size_t i = 0; i < chunks_.size(); i++) delete[] chunks_[i].data;
-  }
-
- protected:
-  size_t FillBuffer(size_t position) override;
-
- private:
-  // A position within the data stream. It stores:
-  // - The 'physical' position (# of bytes in the stream),
-  // - the 'logical' position (# of ucs-2 characters, also within the stream),
-  // - a possibly incomplete utf-8 char at the current 'physical' position.
-  struct StreamPosition {
-    size_t bytes;
-    size_t chars;
-    unibrow::Utf8::Utf8IncrementalBuffer incomplete_char;
-  };
-
-  // Position contains a StreamPosition and the index of the chunk the position
-  // points into. (The chunk_no could be derived from pos, but that'd be
-  // an expensive search through all chunks.)
-  struct Position {
-    size_t chunk_no;
-    StreamPosition pos;
-  };
-
-  // A chunk in the list of chunks, containing:
-  // - The chunk data (data pointer and length), and
-  // - the position at the first byte of the chunk.
-  struct Chunk {
-    const uint8_t* data;
-    size_t length;
-    StreamPosition start;
-  };
-
-  // Within the current chunk, skip forward from current_ towards position.
-  bool SkipToPosition(size_t position);
-  // Within the current chunk, fill the buffer_ (while it has capacity).
-  void FillBufferFromCurrentChunk();
-  // Fetch a new chunk (assuming current_ is at the end of the current data).
-  bool FetchChunk();
-  // Search through the chunks and set current_ to point to the given position.
-  // (This call is potentially expensive.)
-  void SearchPosition(size_t position);
-
-  std::vector<Chunk> chunks_;
-  Position current_;
-  ScriptCompiler::ExternalSourceStream* source_stream_;
-  RuntimeCallStats* stats_;
-};
-
-bool Utf8ExternalStreamingStream::SkipToPosition(size_t position) {
-  DCHECK_LE(current_.pos.chars, position);  // We can only skip forward.
-
-  // Already there? Then return immediately.
-  if (current_.pos.chars == position) return true;
-
-  const Chunk& chunk = chunks_[current_.chunk_no];
-  DCHECK(current_.pos.bytes >= chunk.start.bytes);
-
-  unibrow::Utf8::Utf8IncrementalBuffer incomplete_char =
-      chunk.start.incomplete_char;
-  size_t it = current_.pos.bytes - chunk.start.bytes;
-  size_t chars = chunk.start.chars;
-  while (it < chunk.length && chars < position) {
-    unibrow::uchar t =
-        unibrow::Utf8::ValueOfIncremental(chunk.data[it], &incomplete_char);
-    if (t == kUtf8Bom && current_.pos.chars == 0) {
-      // BOM detected at beginning of the stream. Don't copy it.
-    } else if (t != unibrow::Utf8::kIncomplete) {
-      chars++;
-      if (t > unibrow::Utf16::kMaxNonSurrogateCharCode) chars++;
-    }
-    it++;
-  }
-
-  current_.pos.bytes += it;
-  current_.pos.chars = chars;
-  current_.pos.incomplete_char = incomplete_char;
-  current_.chunk_no += (it == chunk.length);
-
-  return current_.pos.chars == position;
-}
-
-void Utf8ExternalStreamingStream::FillBufferFromCurrentChunk() {
-  DCHECK_LT(current_.chunk_no, chunks_.size());
-  DCHECK_EQ(buffer_start_, buffer_cursor_);
-  DCHECK_LT(buffer_end_ + 1, buffer_start_ + kBufferSize);
-
-  const Chunk& chunk = chunks_[current_.chunk_no];
-
-  // The buffer_ is writable, but buffer_*_ members are const. So we get a
-  // non-const pointer into buffer that points to the same char as buffer_end_.
-  uint16_t* cursor = buffer_ + (buffer_end_ - buffer_start_);
-  DCHECK_EQ(cursor, buffer_end_);
-
-  // If the current chunk is the last (empty) chunk we'll have to process
-  // any left-over, partial characters.
-  if (chunk.length == 0) {
-    unibrow::uchar t =
-        unibrow::Utf8::ValueOfIncrementalFinish(&current_.pos.incomplete_char);
-    if (t != unibrow::Utf8::kBufferEmpty) {
-      DCHECK(t < unibrow::Utf16::kMaxNonSurrogateCharCode);
-      *cursor = static_cast<uc16>(t);
-      buffer_end_++;
-      current_.pos.chars++;
-    }
-    return;
-  }
-
-  unibrow::Utf8::Utf8IncrementalBuffer incomplete_char =
-      current_.pos.incomplete_char;
-  size_t it;
-  for (it = current_.pos.bytes - chunk.start.bytes;
-       it < chunk.length && cursor + 1 < buffer_start_ + kBufferSize; it++) {
-    unibrow::uchar t =
-        unibrow::Utf8::ValueOfIncremental(chunk.data[it], &incomplete_char);
-    if (t == unibrow::Utf8::kIncomplete) continue;
-    if (V8_LIKELY(t < kUtf8Bom)) {
-      *(cursor++) = static_cast<uc16>(t);  // The by most frequent case.
-    } else if (t == kUtf8Bom && current_.pos.bytes + it == 2) {
-      // BOM detected at beginning of the stream. Don't copy it.
-    } else if (t <= unibrow::Utf16::kMaxNonSurrogateCharCode) {
-      *(cursor++) = static_cast<uc16>(t);
-    } else {
-      *(cursor++) = unibrow::Utf16::LeadSurrogate(t);
-      *(cursor++) = unibrow::Utf16::TrailSurrogate(t);
-    }
-  }
-
-  current_.pos.bytes = chunk.start.bytes + it;
-  current_.pos.chars += (cursor - buffer_end_);
-  current_.pos.incomplete_char = incomplete_char;
-  current_.chunk_no += (it == chunk.length);
-
-  buffer_end_ = cursor;
-}
-
-bool Utf8ExternalStreamingStream::FetchChunk() {
-  RuntimeCallTimerScope scope(stats_, &RuntimeCallStats::GetMoreDataCallback);
-  DCHECK_EQ(current_.chunk_no, chunks_.size());
-  DCHECK(chunks_.empty() || chunks_.back().length != 0);
-
-  const uint8_t* chunk = nullptr;
-  size_t length = source_stream_->GetMoreData(&chunk);
-  chunks_.push_back({chunk, length, current_.pos});
-  return length > 0;
-}
-
-void Utf8ExternalStreamingStream::SearchPosition(size_t position) {
-  // If current_ already points to the right position, we're done.
-  //
-  // This is expected to be the common case, since we typically call
-  // FillBuffer right after the current buffer.
-  if (current_.pos.chars == position) return;
-
-  // No chunks. Fetch at least one, so we can assume !chunks_.empty() below.
-  if (chunks_.empty()) {
-    DCHECK_EQ(current_.chunk_no, 0u);
-    DCHECK_EQ(current_.pos.bytes, 0u);
-    DCHECK_EQ(current_.pos.chars, 0u);
-    FetchChunk();
-  }
-
-  // Search for the last chunk whose start position is less or equal to
-  // position.
-  size_t chunk_no = chunks_.size() - 1;
-  while (chunk_no > 0 && chunks_[chunk_no].start.chars > position) {
-    chunk_no--;
-  }
-
-  // Did we find the terminating (zero-length) chunk? Then we're seeking
-  // behind the end of the data, and position does not exist.
-  // Set current_ to point to the terminating chunk.
-  if (chunks_[chunk_no].length == 0) {
-    current_ = {chunk_no, chunks_[chunk_no].start};
-    return;
-  }
-
-  // Did we find the non-last chunk? Then our position must be within chunk_no.
-  if (chunk_no + 1 < chunks_.size()) {
-    // Fancy-pants optimization for ASCII chunks within a utf-8 stream.
-    // (Many web sites declare utf-8 encoding, but use only (or almost only) the
-    //  ASCII subset for their JavaScript sources. We can exploit this, by
-    //  checking whether the # bytes in a chunk are equal to the # chars, and if
-    //  so avoid the expensive SkipToPosition.)
-    bool ascii_only_chunk =
-        (chunks_[chunk_no + 1].start.bytes - chunks_[chunk_no].start.bytes) ==
-        (chunks_[chunk_no + 1].start.chars - chunks_[chunk_no].start.chars);
-    if (ascii_only_chunk) {
-      size_t skip = position - chunks_[chunk_no].start.chars;
-      current_ = {chunk_no,
-                  {chunks_[chunk_no].start.bytes + skip,
-                   chunks_[chunk_no].start.chars + skip,
-                   unibrow::Utf8::Utf8IncrementalBuffer(0)}};
-    } else {
-      current_ = {chunk_no, chunks_[chunk_no].start};
-      SkipToPosition(position);
-    }
-
-    // Since position was within the chunk, SkipToPosition should have found
-    // something.
-    DCHECK_EQ(position, current_.pos.chars);
-    return;
-  }
-
-  // What's left: We're in the last, non-terminating chunk. Our position
-  // may be in the chunk, but it may also be in 'future' chunks, which we'll
-  // have to obtain.
-  DCHECK_EQ(chunk_no, chunks_.size() - 1);
-  current_ = {chunk_no, chunks_[chunk_no].start};
-  bool have_more_data = true;
-  bool found = SkipToPosition(position);
-  while (have_more_data && !found) {
-    DCHECK_EQ(current_.chunk_no, chunks_.size());
-    have_more_data = FetchChunk();
-    found = have_more_data && SkipToPosition(position);
-  }
-
-  // We'll return with a postion != the desired position only if we're out
-  // of data. In that case, we'll point to the terminating chunk.
-  DCHECK_EQ(found, current_.pos.chars == position);
-  DCHECK_EQ(have_more_data, chunks_.back().length != 0);
-  DCHECK_IMPLIES(!found, !have_more_data);
-  DCHECK_IMPLIES(!found, current_.chunk_no == chunks_.size() - 1);
-}
-
-size_t Utf8ExternalStreamingStream::FillBuffer(size_t position) {
-  buffer_cursor_ = buffer_;
-  buffer_end_ = buffer_;
-
-  SearchPosition(position);
-  bool out_of_data = current_.chunk_no != chunks_.size() &&
-                     chunks_[current_.chunk_no].length == 0;
-  if (out_of_data) return 0;
-
-  // Fill the buffer, until we have at least one char (or are out of data).
-  // (The embedder might give us 1-byte blocks within a utf-8 char, so we
-  //  can't guarantee progress with one chunk. Thus we iterate.)
-  while (!out_of_data && buffer_cursor_ == buffer_end_) {
-    // At end of current data, but there might be more? Then fetch it.
-    if (current_.chunk_no == chunks_.size()) {
-      out_of_data = !FetchChunk();
-    }
-    FillBufferFromCurrentChunk();
-  }
-
-  DCHECK_EQ(current_.pos.chars - position,
-            static_cast<size_t>(buffer_end_ - buffer_cursor_));
-  return buffer_end_ - buffer_cursor_;
-}
-
-// ----------------------------------------------------------------------------
 // Chunks - helper for One- + TwoByteExternalStreamingStream
 namespace {
 
@@ -722,16 +454,16 @@ bool TwoByteExternalStreamingStream::ReadBlock() {
 #else
 
 // ----------------------------------------------------------------------------
-// TwoByteExternalBufferedStream
+// TwoByteExternalStreamingStream
 //
 // This class is made specifically to address unaligned access to 16-bit data
 // in MIPS and ARM architectures. It replaces class
 // TwoByteExternalStreamingStream which in some cases does have unaligned
 // accesse to 16-bit data
 
-class TwoByteExternalBufferedStream : public BufferedUtf16CharacterStream {
+class TwoByteExternalStreamingStream : public BufferedUtf16CharacterStream {
  public:
-  explicit TwoByteExternalBufferedStream(
+  explicit TwoByteExternalStreamingStream(
       ScriptCompiler::ExternalSourceStream* source, RuntimeCallStats* stats)
       : chunks_(source, stats) {}
 
@@ -742,7 +474,7 @@ class TwoByteExternalBufferedStream : public BufferedUtf16CharacterStream {
   Chunks chunks_;
 };
 
-bool TwoByteExternalBufferedStream::ReadBlock() {
+bool TwoByteExternalStreamingStream::ReadBlock() {
   size_t position = pos();
   // Find chunk in which the position belongs
   Chunk* chunk = chunks_.Seek(2 * position + 1);
@@ -774,7 +506,7 @@ bool TwoByteExternalBufferedStream::ReadBlock() {
   return BufferedUtf16CharacterStream::ReadBlock();
 }
 
-size_t TwoByteExternalBufferedStream::FillBuffer(size_t position) {
+size_t TwoByteExternalStreamingStream::FillBuffer(size_t position) {
   size_t copied_bytes = 0;
   Chunk* chunk = chunks_.Seek(2 * position);
   // Out of data? Return 0.
@@ -795,6 +527,105 @@ size_t TwoByteExternalBufferedStream::FillBuffer(size_t position) {
   return copied_bytes / 2;
 }
 #endif
+
+// A source proxy that decodes incoming utf8 chunks
+class Utf8DecodingSourceStream : public ScriptCompiler::ExternalSourceStream {
+ public:
+  explicit Utf8DecodingSourceStream(
+      ScriptCompiler::ExternalSourceStream* source)
+      : source_(source),
+        current_({0, false, unibrow::Utf8::Utf8IncrementalBuffer(0)}) {}
+  size_t GetMoreData(const uint8_t** src) override {
+    if (current_.out_of_data) {
+      *src = nullptr;
+      return 0;
+    }
+    const uint8_t* data = nullptr;
+    size_t len = source_->GetMoreData(&data);
+    // end of stream
+    if (len == 0) {
+      current_.out_of_data = true;
+      delete[] data;
+      unibrow::uchar t =
+          unibrow::Utf8::ValueOfIncrementalFinish(&current_.incomplete_char);
+      if (t == unibrow::Utf8::kBufferEmpty) {
+        return 0;
+      }
+      DCHECK(t < unibrow::Utf16::kMaxNonSurrogateCharCode);
+      uc16* decoded_data = new uc16[1];
+      decoded_data[0] = static_cast<uc16>(t);
+      *src = reinterpret_cast<uint8_t*>(decoded_data);
+      return 2;
+    }
+    // We get at most 1 character per byte.
+    // Only exception is first byte of chunk which may finish incomplete
+    // surrogate pair, hence addition of 1.
+    uc16* decoded_data = new uc16[len + 1];
+    size_t decoded_len = 0;
+    for (size_t i = 0; i < len; ++i) {
+      unibrow::uchar t =
+          unibrow::Utf8::ValueOfIncremental(data[i], &current_.incomplete_char);
+      if (t == unibrow::Utf8::kIncomplete) continue;
+      if (V8_LIKELY(t < kUtf8Bom)) {
+        decoded_data[decoded_len++] =
+            static_cast<uc16>(t);  // The by most frequent case.
+      } else if (t == kUtf8Bom && current_.byte_pos + i == 2) {
+        // BOM detected at beginning of the stream. Don't copy it.
+      } else if (t <= unibrow::Utf16::kMaxNonSurrogateCharCode) {
+        decoded_data[decoded_len++] = static_cast<uc16>(t);
+      } else {
+        decoded_data[decoded_len++] = unibrow::Utf16::LeadSurrogate(t);
+        decoded_data[decoded_len++] = unibrow::Utf16::TrailSurrogate(t);
+      }
+    }
+    current_.byte_pos += len;
+    delete[] data;
+    if (V8_UNLIKELY(decoded_len) == 0) {
+      delete[] decoded_data;
+      return GetMoreData(src);
+    }
+    *src = reinterpret_cast<uint8_t*>(decoded_data);
+    return 2 * decoded_len;
+  }
+  bool SetBookmark() override {
+    if (!source_->SetBookmark()) {
+      return false;
+    }
+    bookmark_ = current_;
+    return true;
+  }
+  void ResetToBookmark() override {
+    source_->ResetToBookmark();
+    current_ = bookmark_;
+  }
+
+ private:
+  struct Position {
+    size_t byte_pos;
+    bool out_of_data;
+    unibrow::Utf8::Utf8IncrementalBuffer incomplete_char;
+  };
+  ScriptCompiler::ExternalSourceStream* source_;
+  Position current_;
+  Position bookmark_;
+};
+
+// Utf8 stream implementation that uses source proxy to decode incoming utf8
+// chunks
+class Utf8DecodingStreamingStream : public TwoByteExternalStreamingStream {
+ public:
+  Utf8DecodingStreamingStream(
+      ScriptCompiler::ExternalSourceStream* source_stream,
+      RuntimeCallStats* stats)
+      : Utf8DecodingStreamingStream(new Utf8DecodingSourceStream(source_stream),
+                                    stats) {}
+
+ private:
+  Utf8DecodingStreamingStream(Utf8DecodingSourceStream* source,
+                              RuntimeCallStats* stats)
+      : TwoByteExternalStreamingStream(source, stats), source_(source) {}
+  std::unique_ptr<Utf8DecodingSourceStream> source_;
+};
 
 // ----------------------------------------------------------------------------
 // ScannerStream: Create stream instances.
@@ -840,15 +671,11 @@ Utf16CharacterStream* ScannerStream::For(
     RuntimeCallStats* stats) {
   switch (encoding) {
     case v8::ScriptCompiler::StreamedSource::TWO_BYTE:
-#if !(V8_TARGET_ARCH_MIPS || V8_TARGET_ARCH_MIPS64)
       return new TwoByteExternalStreamingStream(source_stream, stats);
-#else
-      return new TwoByteExternalBufferedStream(source_stream, stats);
-#endif
     case v8::ScriptCompiler::StreamedSource::ONE_BYTE:
       return new OneByteExternalStreamingStream(source_stream, stats);
     case v8::ScriptCompiler::StreamedSource::UTF8:
-      return new Utf8ExternalStreamingStream(source_stream, stats);
+      return new Utf8DecodingStreamingStream(source_stream, stats);
   }
   UNREACHABLE();
   return nullptr;
