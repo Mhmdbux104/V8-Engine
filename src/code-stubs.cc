@@ -826,7 +826,7 @@ void BinaryOpWithAllocationSiteStub::InitializeDescriptor(
 TF_STUB(GetPropertyStub, CodeStubAssembler) {
   Label call_runtime(this, Label::kDeferred), return_undefined(this), end(this);
 
-  Node* object = Parameter(Descriptor::kObject);
+  Node* receiver = Parameter(Descriptor::kObject);
   Node* key = Parameter(Descriptor::kKey);
   Node* context = Parameter(Descriptor::kContext);
   VARIABLE(var_result, MachineRepresentation::kTagged);
@@ -858,9 +858,9 @@ TF_STUB(GetPropertyStub, CodeStubAssembler) {
 
   // Ensure that the {object} is actually a JSReceiver.
   Callable callable = CodeFactory::ToObject(isolate());
-  object = CallStub(callable, context, object);
+  Node* object = CallStub(callable, context, receiver);
 
-  TryPrototypeChainLookup(object, key, lookup_property_in_holder,
+  TryPrototypeChainLookup(receiver, object, key, lookup_property_in_holder,
                           lookup_element_in_holder, &return_undefined,
                           &call_runtime);
 
