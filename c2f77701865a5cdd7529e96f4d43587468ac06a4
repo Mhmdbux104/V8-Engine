@@ -22,6 +22,30 @@
       "revId": "c2f77701865a5cdd7529e96f4d43587468ac06a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86228d89_6d2a738a",
+        "filename": "test/fuzzer/wasm-call.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-08T09:24:57Z",
+      "side": 1,
+      "message": "I renamed those above to compiler_args",
+      "parentUuid": "bf694917_2def1420",
+      "range": {
+        "startLine": 77,
+        "startChar": 41,
+        "endLine": 77,
+        "endChar": 54
+      },
+      "revId": "c2f77701865a5cdd7529e96f4d43587468ac06a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
