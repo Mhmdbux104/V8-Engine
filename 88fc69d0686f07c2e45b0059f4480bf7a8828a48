@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "940e0a6f_65855828",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-09T14:12:39Z",
+      "side": 1,
+      "message": "This is kind of weird.\n\nremaining_elements needs to be able to hold the total number of iterated elements + 1.\n\nSomething we could do is throw if the remaining elements count exceeds Smi range. I think the spec allows us to do that, but doesn\u0027t prescribe it.",
+      "parentUuid": "464ba86f_9adcfb40",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "026f0400_4adb6513",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "aeb1b8dc_21ecb336",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-09T14:12:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "026f0400_4adb6513",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59f7caac_2625482c",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 8
@@ -47,6 +83,24 @@
       "writtenOn": "2017-05-09T10:27:17Z",
       "side": 1,
       "message": "We can have a fast path here for native promises right? If the constructor is the same then we can just call the correct stub",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42c83bce_0547d67d",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-09T14:12:39Z",
+      "side": 1,
+      "message": "Conceivably, yeah. I might suggest moving the slow path to a separate stub if we want to do that.\n\nLets look at optimizations like that in a followup if we want to land this.",
+      "parentUuid": "59f7caac_2625482c",
       "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "1b5ade63_d6b0426d",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-09T14:12:39Z",
+      "side": 1,
+      "message": "If next_promise is a JSPromise, not a subclass of a JSPromise, and we have something like the protector cell strategy where we can guarantee that Promise.prototype.then() is unchanged, we could do that.\n\nI think that would be followup territory, though",
+      "parentUuid": "a9594800_fd1dc464",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3e5355c_0ddb6a57",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 8
@@ -84,6 +156,24 @@
       "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d153de9_5c7dc75f",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-09T14:12:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3e5355c_0ddb6a57",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "13bd3cfe_a23db55d",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-09T14:12:39Z",
+      "side": 1,
+      "message": "GotoIfException() adds an IfException continuation to the throwing op. This later gets turned into a catch handler associated with the builtin Code object, and gets looked up and re-entered the same as JS catch handlers.\n\nAt this point, the work of re-entering a catch handler has already been done, pending exception is removed from the isolate, etc. The thrown exception is still reachable through the `var_exception` thing.",
+      "parentUuid": "1f163ce4_4cabfaf1",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c55289fc_1302929f",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 8
@@ -132,6 +240,24 @@
       "writtenOn": "2017-05-09T11:17:28Z",
       "side": 1,
       "message": "Did you consider BranchIfToBooleanIsTrue? The drawback of that is that it\u0027s probably slower on TrueConstant() than your solution..",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95963005_43f1c931",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4660,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-09T14:12:39Z",
+      "side": 1,
+      "message": "BranchIfToBooleanIsTrue() is the body of the ToBoolean stub, and might not be worth inlining here.",
+      "parentUuid": "c55289fc_1302929f",
       "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
