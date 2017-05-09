@@ -450,3 +450,25 @@ TEST(Regress651333) {
     CHECK_EQ(i::Utf16CharacterStream::kEndOfInput, stream->Advance());
   }
 }
+
+TEST(Regress6377) {
+  const char bytes[] =
+      "\xf0\x90\0"  // first chunk start of 4-byte seq
+      "\x80\x80"    // second chunk end of 4-byte seq
+      "a";          // and an 'a'
+  const char* chunks[] = {bytes, bytes + 3, bytes + 6};
+  const uint16_t unicode[] = {0xd800, 0xdc00, 97};
+  const size_t len = sizeof(unicode) / sizeof(unicode[0]);
+  ChunkSource chunk_source(chunks);
+  std::unique_ptr<i::Utf16CharacterStream> stream(i::ScannerStream::For(
+      &chunk_source, v8::ScriptCompiler::StreamedSource::UTF8, nullptr));
+  for (size_t i = 0; i < len; i++) {
+    CHECK_EQ(unicode[i], stream->Advance());
+  }
+  CHECK_EQ(i::Utf16CharacterStream::kEndOfInput, stream->Advance());
+  stream->Seek(0);
+  for (size_t i = 0; i < len; i++) {
+    CHECK_EQ(unicode[i], stream->Advance());
+  }
+  CHECK_EQ(i::Utf16CharacterStream::kEndOfInput, stream->Advance());
+}
