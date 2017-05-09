@@ -168,11 +168,14 @@ Runtime::FunctionId BytecodeArrayAccessor::GetIntrinsicIdOperand(
       static_cast<IntrinsicsHelper::IntrinsicId>(raw_id));
 }
 
+Handle<Object> BytecodeArrayAccessor::GetConstantAtIndex(int index) const {
+  return FixedArray::get(bytecode_array()->constant_pool(), index,
+                         bytecode_array()->GetIsolate());
+}
+
 Handle<Object> BytecodeArrayAccessor::GetConstantForIndexOperand(
     int operand_index) const {
-  return FixedArray::get(bytecode_array()->constant_pool(),
-                         GetIndexOperand(operand_index),
-                         bytecode_array()->GetIsolate());
+  return GetConstantAtIndex(GetIndexOperand(operand_index));
 }
 
 int BytecodeArrayAccessor::GetJumpTargetOffset() const {
@@ -182,14 +185,18 @@ int BytecodeArrayAccessor::GetJumpTargetOffset() const {
     if (bytecode == Bytecode::kJumpLoop) {
       relative_offset = -relative_offset;
     }
-    return current_offset() + relative_offset + current_prefix_offset();
+    return GetAbsoluteOffset(relative_offset);
   } else if (interpreter::Bytecodes::IsJumpConstant(bytecode)) {
     Smi* smi = Smi::cast(*GetConstantForIndexOperand(0));
-    return current_offset() + smi->value() + current_prefix_offset();
+    return GetAbsoluteOffset(smi->value());
   } else {
     UNREACHABLE();
     return kMinInt;
   }
+}
+
+int BytecodeArrayAccessor::GetAbsoluteOffset(int relative_offset) const {
+  return current_offset() + relative_offset + current_prefix_offset();
 }
 
 bool BytecodeArrayAccessor::OffsetWithinBytecode(int offset) const {
