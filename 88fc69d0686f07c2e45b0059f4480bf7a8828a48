@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fa3ad711_a9c6e865",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T14:21:31Z",
+      "side": 1,
+      "message": "I see. Another option would be to use NumberInc/NumberDec (at the expense of code size).",
+      "parentUuid": "940e0a6f_65855828",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "026f0400_4adb6513",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 8
@@ -229,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "ca23f174_d30d2f0a",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T14:21:31Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation.",
+      "parentUuid": "13bd3cfe_a23db55d",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c55289fc_1302929f",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 8
@@ -261,6 +297,24 @@
       "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d761b42_d5abd9c5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4660,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T14:21:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95963005_43f1c931",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
