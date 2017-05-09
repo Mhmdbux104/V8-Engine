@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "464ba86f_9adcfb40",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T11:17:28Z",
+      "side": 1,
+      "message": "Could this be a smi instead?",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026f0400_4adb6513",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T11:17:28Z",
+      "side": 1,
+      "message": "I don\u0027t think you need the Smi conversion - just store the Int32 returned by IsDebugActive and use it in conditions below:\n\nNode* const is_debug_active \u003d IsDebugActive();\nGotoIf(is_debug_active, ...);\nGotoIfNot(is_debug_active, ...);",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59f7caac_2625482c",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 8
@@ -30,6 +64,91 @@
       "writtenOn": "2017-05-09T10:27:17Z",
       "side": 1,
       "message": "If next_promise is a JSPromise, we can have a fast path and not lookup then, right?",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e5355c_0ddb6a57",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T11:17:28Z",
+      "side": 1,
+      "message": "Check out CSA::NumberInc, it does smi \u0026 overflow checks and heap-number conversions. So this + slow_path below can be replaced by Node* result \u003d NumberInc(var_index.value()).",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a974045_d29f67ad",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T11:17:28Z",
+      "side": 1,
+      "message": "Maybe we could add HeapNumberAdd to CSA to make this and above more readable.",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f163ce4_4cabfaf1",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T11:17:28Z",
+      "side": 1,
+      "message": "I\u0027m unfamiliar with CSA exception handling - don\u0027t we need to clear the exception from the isolate before calling into another JS function?",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c55289fc_1302929f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4660,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T11:17:28Z",
+      "side": 1,
+      "message": "Did you consider BranchIfToBooleanIsTrue? The drawback of that is that it\u0027s probably slower on TrueConstant() than your solution..",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716c6571_ddf30a6b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5826,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-09T11:17:28Z",
+      "side": 1,
+      "message": "Nit: Please document the relation between receiver and object. What was the motivation of adding the object in addition to receiver?\n\nAdding ishell to look at this since he\u0027s more familiar.",
       "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
