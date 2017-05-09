@@ -359,6 +359,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   // Flow Control.
   BytecodeArrayBuilder& Bind(BytecodeLabel* label);
   BytecodeArrayBuilder& Bind(const BytecodeLabel& target, BytecodeLabel* label);
+  BytecodeArrayBuilder& Bind(BytecodeSwitchTable* switch_table, int index);
 
   BytecodeArrayBuilder& Jump(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpLoop(BytecodeLabel* label, int loop_depth);
@@ -375,6 +376,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
                                   NilValue nil);
   BytecodeArrayBuilder& JumpIfNotNil(BytecodeLabel* label, Token::Value op,
                                      NilValue nil);
+
+  BytecodeArrayBuilder& Switch(BytecodeSwitchTable* switch_table);
 
   BytecodeArrayBuilder& StackCheck(int position);
 
@@ -423,8 +426,11 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
 
   // Allocates a slot in the constant pool which can later be set.
   size_t AllocateDeferredConstantPoolEntry();
+  // Allocates contiguous slots in the constant pool which can later be set.
+  size_t AllocateDeferredConstantPoolEntries(size_t count);
   // Sets the deferred value into an allocated constant pool entry.
   void SetDeferredConstantPoolEntry(size_t entry, Handle<Object> object);
+  void SetDeferredConstantPoolEntry(size_t entry, Smi* smi);
 
   void InitializeReturnPosition(FunctionLiteral* literal);
 
@@ -483,13 +489,17 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   // Returns the current source position for the given |bytecode|.
   INLINE(BytecodeSourceInfo CurrentSourcePosition(Bytecode bytecode));
 
-#define DECLARE_BYTECODE_OUTPUT(Name, ...)         \
-  template <typename... Operands>                  \
-  INLINE(void Output##Name(Operands... operands)); \
-  template <typename... Operands>                  \
+#define DECLARE_BYTECODE_OUTPUT(Name, ...)                       \
+  template <typename... Operands>                                \
+  INLINE(BytecodeNode Create##Name##Node(Operands... operands)); \
+  template <typename... Operands>                                \
+  INLINE(void Output##Name(Operands... operands));               \
+  template <typename... Operands>                                \
   INLINE(void Output##Name(BytecodeLabel* label, Operands... operands));
   BYTECODE_LIST(DECLARE_BYTECODE_OUTPUT)
 #undef DECLARE_OPERAND_TYPE_INFO
+
+  INLINE(void OutputSwitchSmiTable(BytecodeSwitchTable* switch_table));
 
   bool RegisterIsValid(Register reg) const;
   bool RegisterListIsValid(RegisterList reg_list) const;
@@ -507,6 +517,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   // Write bytecode to bytecode array.
   void Write(BytecodeNode* node);
   void WriteJump(BytecodeNode* node, BytecodeLabel* label);
+  void WriteSwitch(BytecodeNode* node, BytecodeSwitchTable* label);
 
   // Not implemented as the illegal bytecode is used inside internally
   // to indicate a bytecode field is not valid or an error has occured
