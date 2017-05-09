@@ -1,0 +1,445 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5acf08d_226d7f77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "This link is already outdated. I would just link to the function by name (i.e. without using an actual link).",
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6f79dc3_efc9a33a",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "There already is \"kMaxVarInt32Size\" defined in leb-helper.h (I also like this name much better than \"kNumBytesLength\".",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a981473_b4a50900",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "Please put these constants and the classes below in an anonymous namespace.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650f527f_4b40b6a3",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "Maybe call this \"DecodeVarInt32State\"?",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb3a0e8a_1b4de5c6",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "I think you can omit this definition (it should be auto-generated). If not, use \"\u003d default\".",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b428b2_bb894dee",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf779312_a220cb95",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "can be omitted.",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 24
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07637419_6c7e19ba",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "can be omitted.",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 24
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd015e90_80958877",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "what does this comment refer to?",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 66
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "709fed35_fdc08bc8",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "This comment does not make too much sense in the current design. There is nothing to deallocate anyway.",
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ac74c7_7192f7ee",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "I am wondering if this whole reading logic can be made a function of the State. Something like \"state_-\u003eMoreBytes(bytes, end - bytes)\". This would do the copying of remaining bytes, increasing the offset, and would return the number of bytes actually read.\nI think we could also remove the ugly \"num_unused_bytes\" hack this way.",
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a39b9bb_50072e95",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "missing space",
+      "range": {
+        "startLine": 352,
+        "startChar": 53,
+        "endLine": 352,
+        "endChar": 59
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef0f7a0_ac806f3a",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "missing punctuation",
+      "range": {
+        "startLine": 353,
+        "startChar": 13,
+        "endLine": 353,
+        "endChar": 14
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8836119_79bd6803",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "You can also just write \"if (next_state)\".",
+      "range": {
+        "startLine": 357,
+        "startChar": 10,
+        "endLine": 357,
+        "endChar": 37
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebdffd97_52e144fc",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "Place a TODO here?",
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24a7fd5_5d9dcd86",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "You should do this before landing.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6a2b61_9c59f527",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "You could make this a Vector\u003cconst uint8_t\u003e, which needs less documentation.",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab1fef5_369be316",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "Very nice! 👍",
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4d83972_02326241",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "The style guide sais that output parameter should be pointers to non-const.",
+      "range": {
+        "startLine": 86,
+        "startChar": 48,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe38fcc3_d9e63be1",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "Can you add a short comment?",
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6444a2d_900cc77d",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T13:33:42Z",
+      "side": 1,
+      "message": "Can you add a short comment?",
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
