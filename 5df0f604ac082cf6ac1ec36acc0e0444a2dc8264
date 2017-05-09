@@ -52,6 +52,24 @@
       "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da1ca7d_068273bf",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-09T14:48:52Z",
+      "side": 1,
+      "message": "If this issue doesn\u0027t block you I can fix it in the next days. BTW, which Number/String accessors did you mean?",
+      "parentUuid": "76fa1f55_e7e2f3ec",
+      "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
