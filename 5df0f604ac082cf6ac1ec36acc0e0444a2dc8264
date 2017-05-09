@@ -88,6 +88,24 @@
       "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d5fb4f_1450b1aa",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-09T14:52:06Z",
+      "side": 1,
+      "message": "In test/mjsunit/es6/promises.js, between lines 663 and 705, a Symbol.iterator accessor is installed on Number.prototype, and without this change to the GetProperty stub, in strict mode the accessor receives the boxed receiver, which it shouldn\u0027t.",
+      "parentUuid": "1da1ca7d_068273bf",
+      "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
