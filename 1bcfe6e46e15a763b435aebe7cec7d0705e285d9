@@ -46,6 +46,30 @@
       "revId": "1bcfe6e46e15a763b435aebe7cec7d0705e285d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ff733f1_9fd46677",
+        "filename": "test/mjsunit/asm/global-imports.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-09T10:51:31Z",
+      "side": 1,
+      "message": "Ack. As discussed offline, the asm.js spec does contain \"6.8.1 Expression\" which is a comma-separated list of \"AssignmentExpression\". The snippet above should not fail for any other reason than the immutability of \"x\" in this case AFAICT.",
+      "parentUuid": "2f680cbc_b57d5a54",
+      "range": {
+        "startLine": 73,
+        "startChar": 44,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "1bcfe6e46e15a763b435aebe7cec7d0705e285d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
