@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d42c4c2_1273002a",
+        "filename": "test/mjsunit/asm/global-imports.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-09T09:58:51Z",
+      "side": 1,
+      "message": "Wut, is there a comma operator in asm.js? Doesn\u0027t this test fail just because of this instead of the disallowed assignment?",
+      "range": {
+        "startLine": 73,
+        "startChar": 44,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "1bcfe6e46e15a763b435aebe7cec7d0705e285d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
