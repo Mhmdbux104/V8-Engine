@@ -446,6 +446,30 @@
     },
     {
       "key": {
+        "uuid": "272945e1_bd2a025c",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-09T02:21:48Z",
+      "side": 1,
+      "message": "How about \"section_size\" then?",
+      "parentUuid": "244b9663_ef5523c5",
+      "range": {
+        "startLine": 39,
+        "startChar": 56,
+        "endLine": 39,
+        "endChar": 68
+      },
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "664b55c7_86997773",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 7
@@ -557,6 +581,24 @@
       "side": 1,
       "message": "I switched to int32_t everywhere to avoid static_casts. Moreover, according to the Google code style it is recommended to use signed ints instead of unsigned its because they are less error prone.",
       "parentUuid": "bd211920_e7ae57f2",
+      "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f2180a8_9b807964",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-09T02:21:48Z",
+      "side": 1,
+      "message": "Trouble is, for systems code, that int32_t style guide doesn\u0027t help. There\u0027s an exception, too, for cases like ours:\nhttps://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#Types",
+      "parentUuid": "eeb781af_a86e2192",
       "revId": "e2dccba727cf4ca42a384c9ff019ccc9ef8a83be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

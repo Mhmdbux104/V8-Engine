@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89b924a4_f4b8e38a",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-09T02:21:48Z",
+      "side": 1,
+      "message": "I assume \"decoder-\u003edecoder()\" should go away when you address the TODO above (line 228). So we won\u0027t have a \"decoder()\" member anymore - correct?\n\nIf we need to continue having a decoder() member, then please rename it to \"buffered_decoder\" or something like that. A decoder having a member called decoder is hard to understand.",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afbdd7d9_f3afaff1",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-09T02:21:48Z",
+      "side": 1,
+      "message": "\"if (!decoder.error())\" (or whatever the error checking API may be)\n\nof you could have\n\nbool ModuleHeaderPhase::IsHeaderValid(Decoder* decoder)?",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac47fcc4_8dfb6b53",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-09T02:21:48Z",
+      "side": 1,
+      "message": "That\u0027s valid wasm, I assume (when value \u003d\u003d 0)",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec200890_4ea588e7",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-09T02:21:48Z",
+      "side": 1,
+      "message": "Instead of \"FunctionPayload\", maybe \"FunctionBody\"?",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "382511a8_4a34c04e",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-09T02:21:48Z",
+      "side": 1,
+      "message": "Nit: move the StreamingDecoder member functions up at the beginning of the file. I found it easier to understand the design by coming here first, and reading what OnBytesReceived did.",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ac23bc_9da5276e",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-09T02:21:48Z",
+      "side": 1,
+      "message": "Apologies for going back and forth on this name. \"Phase\" made sense if we fell from one to the next (which may have been the case before). With the refactoring (which is a cleaner design, btw - nice!), and seeing the diagram above, this is more of a state machine than before.\n\nHow about Phase -\u003e DecodingState, and then rename the XYZPhase to DecodeXYZ:\n\nDecodeSectionID\nDecodeSectionLength\nDecodeSectionPalyload\nDecodeNumberOfFunctions\n...\n\nwdyt?",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
