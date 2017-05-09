@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f6eb893a_568bd6e0",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-09T08:01:49Z",
+      "side": 1,
+      "message": "I called the StreamingDecoder pointer {streaming} now, and instead of decoder-\u003edecoder() it is streaming-\u003edecoder() now.",
+      "parentUuid": "89b924a4_f4b8e38a",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afbdd7d9_f3afaff1",
         "filename": "src/wasm/streaming-decoder.cc",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-09T02:21:48Z",
       "side": 1,
       "message": "\"if (!decoder.error())\" (or whatever the error checking API may be)\n\nof you could have\n\nbool ModuleHeaderPhase::IsHeaderValid(Decoder* decoder)?",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9304d14f_fa19a6de",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-09T08:01:49Z",
+      "side": 1,
+      "message": "I use the decoder for error tracking because thereby it does already error checking for the var-int decoding, and I don\u0027t see why I should not use the same error tracking for the rest as well. I also don\u0027t think that {decoder_.ok()} or {decoder_.failed()} can become any more readable by wrapping them.",
+      "parentUuid": "afbdd7d9_f3afaff1",
       "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "31ca0052_a9314602",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-09T08:01:49Z",
+      "side": 1,
+      "message": "As far as I understand the spec, sections with 0 payload are possible.",
+      "parentUuid": "ac47fcc4_8dfb6b53",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec200890_4ea588e7",
         "filename": "src/wasm/streaming-decoder.cc",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e03a3f_43a88897",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-09T08:01:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec200890_4ea588e7",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "753e1386_2ffaf355",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-09T08:01:49Z",
+      "side": 1,
+      "message": "I think the source file is rarely read from top to bottom, so the position of these functions should not be too much of an issue. The reason why I do not move the functions is, though, that in this constructor I allocate a new ModuleHeaderPhase object, so the constructor has to be below the ModuleHeaderPhase class, and just by that I think that moving the code makes no sense anymore.",
+      "parentUuid": "382511a8_4a34c04e",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13ac23bc_9da5276e",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 9
@@ -98,6 +188,24 @@
       "writtenOn": "2017-05-09T02:21:48Z",
       "side": 1,
       "message": "Apologies for going back and forth on this name. \"Phase\" made sense if we fell from one to the next (which may have been the case before). With the refactoring (which is a cleaner design, btw - nice!), and seeing the diagram above, this is more of a state machine than before.\n\nHow about Phase -\u003e DecodingState, and then rename the XYZPhase to DecodeXYZ:\n\nDecodeSectionID\nDecodeSectionLength\nDecodeSectionPalyload\nDecodeNumberOfFunctions\n...\n\nwdyt?",
+      "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3008492f_fa2eac1c",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-09T08:01:49Z",
+      "side": 1,
+      "message": "Good that this state idea is more visible in the new design. I do the renaming back to states.",
+      "parentUuid": "13ac23bc_9da5276e",
       "revId": "605ec6c4082dc6bf1b069c842fbb24ff6ce2e46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
