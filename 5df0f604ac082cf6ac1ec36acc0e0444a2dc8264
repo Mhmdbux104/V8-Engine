@@ -70,6 +70,24 @@
       "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff059a7_80c99850",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-09T14:50:17Z",
+      "side": 1,
+      "message": "Or alternatively we can revert https://chromium-review.googlesource.com/c/488441/ .",
+      "parentUuid": "1da1ca7d_068273bf",
+      "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
