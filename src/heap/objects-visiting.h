@@ -57,7 +57,8 @@ namespace internal {
   V(JSFunction)            \
   V(JSWeakCollection)      \
   V(JSArrayBuffer)         \
-  V(JSRegExp)
+  V(JSRegExp)              \
+  V(SmallOrderedHashSet)
 
 // For data objects, JS objects and structs along with generic visitor which
 // can visit object of any size we provide visitors specialized by
@@ -374,7 +375,8 @@ VisitorDispatchTable<typename StaticMarkingVisitor<StaticVisitor>::Callback>
   V(Symbol)                      \
   V(TransitionArray)             \
   V(ThinString)                  \
-  V(WeakCell)
+  V(WeakCell)                    \
+  V(SmallOrderedHashSet)
 
 // The base class for visitors that need to dispatch on object type.
 // It is similar to StaticVisitor except it uses virtual dispatch
