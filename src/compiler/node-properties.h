@@ -78,6 +78,9 @@ class V8_EXPORT_PRIVATE NodeProperties final {
   // within the graph (i.e. an IfException projection is present). Optionally
   // the present IfException projection is returned via {out_exception}.
   static bool IsExceptionalCall(Node* node, Node** out_exception = nullptr);
+  // Returns the IfSuccess projection of {node} if present. Otherwise, returns
+  // {node}.
+  static Node* GetIfSuccessProjection(Node* node);
 
   // ---------------------------------------------------------------------------
   // Miscellaneous mutators.
