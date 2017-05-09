@@ -22,6 +22,30 @@
       "revId": "de964dbe57a40fb7d4e3a9bb50a135f8fdcb23e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "293baecf_74348040",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-09T14:16:22Z",
+      "side": 1,
+      "message": "True, I am patching this in a revert of the revert I\u0027m working on.",
+      "parentUuid": "89a41e0e_b4596aed",
+      "range": {
+        "startLine": 518,
+        "startChar": 14,
+        "endLine": 518,
+        "endChar": 18
+      },
+      "revId": "de964dbe57a40fb7d4e3a9bb50a135f8fdcb23e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
