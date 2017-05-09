@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59f7caac_2625482c",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-09T10:27:17Z",
+      "side": 1,
+      "message": "We can have a fast path here for native promises right? If the constructor is the same then we can just call the correct stub",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9594800_fd1dc464",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-09T10:27:17Z",
+      "side": 1,
+      "message": "If next_promise is a JSPromise, we can have a fast path and not lookup then, right?",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
