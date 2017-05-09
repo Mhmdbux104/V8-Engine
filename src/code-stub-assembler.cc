@@ -4604,6 +4604,161 @@ Node* CodeStubAssembler::ToInteger(Node* context, Node* input,
   return var_arg.value();
 }
 
+#define HANDLE_EXCEPTION(__node__)                    \
+  do {                                                \
+    if (if_exception != nullptr) {                    \
+      Node* const node = (__node__);                  \
+      GotoIfException(node, if_exception, exception); \
+    }                                                 \
+  } while (0)
+
+Node* CodeStubAssembler::GetIterator(Node* context, Node* object,
+                                     Label* if_exception, Variable* exception) {
+  Node* method = GetProperty(context, object, factory()->iterator_symbol());
+  HANDLE_EXCEPTION(method);
+
+  Callable callable = CodeFactory::Call(isolate());
+  Node* iterator = CallJS(callable, context, method, object);
+  HANDLE_EXCEPTION(iterator);
+
+  Label done(this), if_notobject(this, Label::kDeferred);
+  Branch(IsJSReceiver(iterator), &done, &if_notobject);
+
+  BIND(&if_notobject);
+  {
+    Node* ret =
+        CallRuntime(Runtime::kThrowTypeError, context,
+                    SmiConstant(MessageTemplate::kNotAnIterator), iterator);
+    HANDLE_EXCEPTION(ret);
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return iterator;
+}
+
+Node* CodeStubAssembler::IteratorStep(Node* context, Node* iterator,
+                                      Label* if_done,
+                                      Node* fast_iterator_result_map,
+                                      Label* if_exception,
+                                      Variable* exception) {
+  DCHECK_NOT_NULL(if_done);
+  Node* next_method = GetProperty(context, iterator, factory()->next_string());
+  HANDLE_EXCEPTION(next_method);
+
+  Callable callable = CodeFactory::Call(isolate());
+  Node* result = CallJS(callable, context, next_method, iterator);
+  HANDLE_EXCEPTION(result);
+
+  Label if_notobject(this, Label::kDeferred), return_result(this);
+  GotoIf(TaggedIsSmi(result), &if_notobject);
+  GotoIfNot(IsJSReceiver(result), &if_notobject);
+
+  auto IfFastIteratorResult = [=]() {
+    Node* done = LoadObjectField(result, JSIteratorResult::kDoneOffset);
+    CSA_ASSERT(this, IsBoolean(done));
+    return done;
+  };
+
+  auto IfGenericIteratorResult = [=]() {
+    Node* done = GetProperty(context, result, factory()->done_string());
+    HANDLE_EXCEPTION(done);
+    VARIABLE(var_done, MachineRepresentation::kTagged, done);
+    Label to_boolean(this, Label::kDeferred), return_result(this);
+    GotoIf(TaggedIsSmi(done), &to_boolean);
+    Branch(IsBoolean(done), &return_result, &to_boolean);
+    BIND(&to_boolean);
+    var_done.Bind(CallStub(CodeFactory::ToBoolean(isolate()), context, done));
+
+    Goto(&return_result);
+    BIND(&return_result);
+    return var_done.value();
+  };
+
+  Node* done;
+  if (fast_iterator_result_map != nullptr) {
+    Node* map = LoadMap(result);
+    done =
+        Select(WordEqual(map, fast_iterator_result_map), IfFastIteratorResult,
+               IfGenericIteratorResult, MachineRepresentation::kTagged);
+  } else {
+    done = IfGenericIteratorResult();
+  }
+  Goto(&return_result);
+
+  BIND(&if_notobject);
+  {
+    Node* ret =
+        CallRuntime(Runtime::kThrowIteratorResultNotAnObject, context, result);
+    HANDLE_EXCEPTION(ret);
+    Goto(if_done);
+  }
+
+  BIND(&return_result);
+  GotoIf(IsTrue(done), if_done);
+  return result;
+}
+
+Node* CodeStubAssembler::IteratorValue(Node* context, Node* result,
+                                       Node* fast_iterator_result_map,
+                                       Label* if_exception,
+                                       Variable* exception) {
+  CSA_ASSERT(this, IsJSReceiver(result));
+
+  auto IfFastIteratorResult = [=]() {
+    return LoadObjectField(result, JSIteratorResult::kValueOffset);
+  };
+
+  auto IfGenericIteratorResult = [=]() {
+    Node* value = GetProperty(context, result, factory()->value_string());
+    HANDLE_EXCEPTION(value);
+    return value;
+  };
+
+  if (fast_iterator_result_map != nullptr) {
+    Node* map = LoadMap(result);
+    return Select(WordEqual(map, fast_iterator_result_map),
+                  IfFastIteratorResult, IfGenericIteratorResult,
+                  MachineRepresentation::kTagged);
+  } else {
+    return IfGenericIteratorResult();
+  }
+}
+
+void CodeStubAssembler::IteratorClose(Node* context, Node* iterator,
+                                      Label* if_exception,
+                                      Variable* exception) {
+  CSA_ASSERT(this, IsJSReceiver(iterator));
+
+  Node* method = GetProperty(context, iterator, factory()->return_string());
+  HANDLE_EXCEPTION(method);
+
+  Label done(this);
+  GotoIf(IsNull(method), &done);
+  GotoIf(IsUndefined(method), &done);
+
+  Node* inner_result =
+      CallJS(CodeFactory::Call(isolate()), context, method, iterator);
+  HANDLE_EXCEPTION(inner_result);
+
+  Label if_notobject(this, Label::kDeferred);
+
+  GotoIf(TaggedIsSmi(inner_result), &if_notobject);
+  Branch(IsJSReceiver(inner_result), &done, &if_notobject);
+
+  BIND(&if_notobject);
+  {
+    Node* ret = CallRuntime(Runtime::kThrowIteratorResultNotAnObject, context,
+                            inner_result);
+    HANDLE_EXCEPTION(ret);
+    Goto(&done);
+  }
+
+  BIND(&done);
+}
+
+#undef HANDLE_EXCEPTION
+
 Node* CodeStubAssembler::DecodeWord32(Node* word32, uint32_t shift,
                                       uint32_t mask) {
   return Word32Shr(Word32And(word32, Int32Constant(mask)),
@@ -5712,15 +5867,16 @@ template void CodeStubAssembler::NumberDictionaryLookup<
     UnseededNumberDictionary>(Node*, Node*, Label*, Variable*, Label*);
 
 void CodeStubAssembler::TryPrototypeChainLookup(
-    Node* receiver, Node* key, const LookupInHolder& lookup_property_in_holder,
+    Node* receiver, Node* object, Node* key,
+    const LookupInHolder& lookup_property_in_holder,
     const LookupInHolder& lookup_element_in_holder, Label* if_end,
     Label* if_bailout) {
-  // Ensure receiver is JSReceiver, otherwise bailout.
+  // Ensure object is JSReceiver, otherwise bailout.
   Label if_objectisnotsmi(this);
-  Branch(TaggedIsSmi(receiver), if_bailout, &if_objectisnotsmi);
+  Branch(TaggedIsSmi(object), if_bailout, &if_objectisnotsmi);
   BIND(&if_objectisnotsmi);
 
-  Node* map = LoadMap(receiver);
+  Node* map = LoadMap(object);
   Node* instance_type = LoadMapInstanceType(map);
   {
     Label if_objectisreceiver(this);
@@ -5741,7 +5897,7 @@ void CodeStubAssembler::TryPrototypeChainLookup(
 
   BIND(&if_iskeyunique);
   {
-    VARIABLE(var_holder, MachineRepresentation::kTagged, receiver);
+    VARIABLE(var_holder, MachineRepresentation::kTagged, object);
     VARIABLE(var_holder_map, MachineRepresentation::kTagged, map);
     VARIABLE(var_holder_instance_type, MachineRepresentation::kWord32,
              instance_type);
@@ -5783,7 +5939,7 @@ void CodeStubAssembler::TryPrototypeChainLookup(
   }
   BIND(&if_keyisindex);
   {
-    VARIABLE(var_holder, MachineRepresentation::kTagged, receiver);
+    VARIABLE(var_holder, MachineRepresentation::kTagged, object);
     VARIABLE(var_holder_map, MachineRepresentation::kTagged, map);
     VARIABLE(var_holder_instance_type, MachineRepresentation::kWord32,
              instance_type);
@@ -8161,7 +8317,7 @@ Node* CodeStubAssembler::HasProperty(
                          &return_true, &return_false, next_holder, if_bailout);
       };
 
-  TryPrototypeChainLookup(object, key, lookup_property_in_holder,
+  TryPrototypeChainLookup(object, object, key, lookup_property_in_holder,
                           lookup_element_in_holder, &return_false,
                           &call_runtime);
 
