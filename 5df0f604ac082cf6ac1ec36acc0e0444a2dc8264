@@ -16,6 +16,24 @@
       "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa9a76d_6b61a0ce",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-09T14:42:12Z",
+      "side": 1,
+      "message": "I\u0027d prefer if you/I/we fix this in a separate CL. BTW, isn\u0027t the issue that we pass to-objectified receiver to the runtime call below?",
+      "parentUuid": "cd4c9404_97536f29",
+      "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
