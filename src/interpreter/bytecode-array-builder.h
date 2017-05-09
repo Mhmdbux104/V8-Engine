@@ -399,8 +399,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   BytecodeArrayBuilder& ForInStep(Register index);
 
   // Generators.
-  BytecodeArrayBuilder& SuspendGenerator(Register generator,
-                                         SuspendFlags flags);
+  BytecodeArrayBuilder& SuspendGenerator(Register generator, SuspendFlags flags,
+                                         int live_register_count);
   BytecodeArrayBuilder& ResumeGenerator(Register generator);
 
   // Exception handling.

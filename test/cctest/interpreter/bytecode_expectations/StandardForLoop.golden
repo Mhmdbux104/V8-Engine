@@ -273,7 +273,7 @@ snippet: "
 "
 frame size: 15
 parameter count: 1
-bytecode array length: 354
+bytecode array length: 355
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -283,7 +283,7 @@ bytecodes: [
                 B(Star), R(4),
                 B(LdaZero),
                 B(TestEqualStrictNoFeedback), R(4),
-                B(JumpIfTrue), U8(53),
+                B(JumpIfTrue), U8(54),
                 B(LdaSmi), I8(79),
                 B(Star), R(6),
                 B(CallRuntime), U16(Runtime::kAbort), R(6), U8(1),
@@ -304,7 +304,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(10),
                 B(LdaZero),
-                B(SuspendGenerator), R(10), U8(0),
+                B(SuspendGenerator), R(10), U8(0), U8(11),
                 B(Ldar), R(9),
   /*   62 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -446,7 +446,7 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [45, 296, 302],
+  [45, 297, 303],
 ]
 
 ---
@@ -458,7 +458,7 @@ snippet: "
 "
 frame size: 14
 parameter count: 1
-bytecode array length: 479
+bytecode array length: 481
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(33),
@@ -468,10 +468,10 @@ bytecodes: [
                 B(Star), R(3),
                 B(LdaZero),
                 B(TestEqualStrictNoFeedback), R(3),
-                B(JumpIfTrue), U8(59),
+                B(JumpIfTrue), U8(60),
                 B(LdaSmi), I8(1),
                 B(TestEqualStrictNoFeedback), R(3),
-                B(JumpIfTrue), U8(126),
+                B(JumpIfTrue), U8(127),
                 B(LdaSmi), I8(79),
                 B(Star), R(5),
                 B(CallRuntime), U16(Runtime::kAbort), R(5), U8(1),
@@ -492,7 +492,7 @@ bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(5),
                 B(Star), R(9),
                 B(LdaZero),
-                B(SuspendGenerator), R(9), U8(0),
+                B(SuspendGenerator), R(9), U8(0), U8(10),
                 B(Ldar), R(8),
   /*   56 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -565,13 +565,13 @@ bytecodes: [
                 B(JumpIfFalse), U8(4),
                 B(Jump), U8(6),
                 B(PopContext), R(2),
-                B(Jump), U8(158),
+                B(Jump), U8(159),
                 B(LdaSmi), I8(-2),
                 B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(17),
                 B(LdaSmi), I8(1),
                 B(TestEqualStrictNoFeedback), R(3),
-                B(JumpIfTrue), U8(52),
+                B(JumpIfTrue), U8(53),
                 B(LdaSmi), I8(79),
                 B(Star), R(8),
                 B(CallRuntime), U16(Runtime::kAbort), R(8), U8(1),
@@ -579,7 +579,7 @@ bytecodes: [
                 B(Star), R(8),
                 B(LdaSmi), I8(1),
                 B(TestEqual), R(8), U8(5),
-                B(JumpIfFalse), U8(102),
+                B(JumpIfFalse), U8(103),
   /*   18 E> */ B(StackCheck),
   /*   47 S> */ B(LdaCurrentContextSlot), U8(4),
                 B(Star), R(8),
@@ -590,7 +590,7 @@ bytecodes: [
                 B(LdaImmutableContextSlot), R(1), U8(5), U8(0),
                 B(Star), R(9),
                 B(LdaSmi), I8(1),
-                B(SuspendGenerator), R(9), U8(0),
+                B(SuspendGenerator), R(9), U8(0), U8(10),
                 B(Ldar), R(8),
   /*   56 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -623,7 +623,7 @@ bytecodes: [
                 B(StaContextSlot), R(1), U8(8), U8(0),
                 B(LdaCurrentContextSlot), U8(4),
   /*   54 E> */ B(StaContextSlot), R(1), U8(6), U8(0),
-                B(JumpLoop), U8(131), I8(1),
+                B(JumpLoop), U8(132), I8(1),
                 B(LdaContextSlot), R(1), U8(8), U8(0),
                 B(Star), R(8),
                 B(LdaSmi), I8(1),
@@ -632,7 +632,7 @@ bytecodes: [
                 B(PopContext), R(2),
                 B(Jump), U8(7),
                 B(PopContext), R(2),
-                B(JumpLoop), U8(239), I8(0),
+                B(JumpLoop), U8(240), I8(0),
                 B(PopContext), R(1),
                 B(LdaUndefined),
                 B(Star), R(8),
@@ -684,10 +684,10 @@ bytecodes: [
 constant pool: [
   FIXED_ARRAY_TYPE,
   FIXED_ARRAY_TYPE,
-  Smi [303],
+  Smi [304],
 ]
 handlers: [
-  [51, 412, 418],
+  [51, 414, 420],
 ]
 
 ---
@@ -890,7 +890,7 @@ snippet: "
 "
 frame size: 15
 parameter count: 1
-bytecode array length: 512
+bytecode array length: 513
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -970,13 +970,13 @@ bytecodes: [
                 B(JumpIfFalse), U8(4),
                 B(Jump), U8(6),
                 B(PopContext), R(2),
-                B(Jump), U8(186),
+                B(Jump), U8(187),
                 B(LdaSmi), I8(-2),
                 B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(16),
                 B(LdaZero),
                 B(TestEqualStrictNoFeedback), R(3),
-                B(JumpIfTrue), U8(75),
+                B(JumpIfTrue), U8(76),
                 B(LdaSmi), I8(79),
                 B(Star), R(9),
                 B(CallRuntime), U16(Runtime::kAbort), R(9), U8(1),
@@ -984,7 +984,7 @@ bytecodes: [
                 B(Star), R(9),
                 B(LdaSmi), I8(1),
                 B(TestEqual), R(9), U8(5),
-                B(JumpIfFalse), U8(128),
+                B(JumpIfFalse), U8(129),
   /*   23 E> */ B(StackCheck),
   /*   58 S> */ B(LdaCurrentContextSlot), U8(4),
                 B(StaContextSlot), R(1), U8(6), U8(0),
@@ -1002,7 +1002,7 @@ bytecodes: [
                 B(LdaImmutableContextSlot), R(1), U8(5), U8(0),
                 B(Star), R(10),
                 B(LdaZero),
-                B(SuspendGenerator), R(10), U8(2),
+                B(SuspendGenerator), R(10), U8(2), U8(11),
                 B(Ldar), R(9),
   /*   61 S> */ B(Return),
                 B(LdaSmi), I8(-2),
@@ -1037,7 +1037,7 @@ bytecodes: [
                 B(StaContextSlot), R(1), U8(10), U8(0),
                 B(LdaCurrentContextSlot), U8(4),
   /*   59 E> */ B(StaContextSlot), R(1), U8(8), U8(0),
-                B(JumpLoop), U8(156), I8(1),
+                B(JumpLoop), U8(157), I8(1),
                 B(LdaContextSlot), R(1), U8(10), U8(0),
                 B(Star), R(9),
                 B(LdaSmi), I8(1),
@@ -1046,7 +1046,7 @@ bytecodes: [
                 B(PopContext), R(2),
                 B(Jump), U8(10),
                 B(PopContext), R(2),
-                B(Wide), B(JumpLoop), U16(264), I16(0),
+                B(Wide), B(JumpLoop), U16(265), I16(0),
                 B(PopContext), R(1),
                 B(LdaUndefined),
                 B(Star), R(9),
@@ -1132,7 +1132,7 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [67, 443, 449],
-  [70, 389, 391],
+  [67, 444, 450],
+  [70, 390, 392],
 ]
 

@@ -85,7 +85,8 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   compiler::Node* RegisterCount();
 
   // Backup/restore register file to/from a fixed array of the correct length.
-  compiler::Node* ExportRegisterFile(compiler::Node* array);
+  compiler::Node* ExportRegisterFile(compiler::Node* array,
+                                     compiler::Node* live_register_count);
   compiler::Node* ImportRegisterFile(compiler::Node* array);
 
   // Loads from and stores to the interpreter register file.

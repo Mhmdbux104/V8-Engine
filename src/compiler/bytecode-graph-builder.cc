@@ -2242,25 +2242,26 @@ void BytecodeGraphBuilder::VisitSuspendGenerator() {
       bytecode_iterator().GetRegisterOperand(0));
   SuspendFlags flags = interpreter::SuspendGeneratorBytecodeFlags::Decode(
       bytecode_iterator().GetFlagOperand(1));
+  int live_register_count = bytecode_iterator().GetIndexOperand(2);
+  DCHECK_LE(live_register_count, environment()->register_count());
   // The offsets used by the bytecode iterator are relative to a different base
   // than what is used in the interpreter, hence the addition.
   Node* offset =
       jsgraph()->Constant(bytecode_iterator().current_offset() +
                           (BytecodeArray::kHeaderSize - kHeapObjectTag));
 
-  int register_count = environment()->register_count();
-  int value_input_count = 3 + register_count;
+  int value_input_count = 3 + live_register_count;
 
   Node** value_inputs = local_zone()->NewArray<Node*>(value_input_count);
   value_inputs[0] = generator;
   value_inputs[1] = state;
   value_inputs[2] = offset;
-  for (int i = 0; i < register_count; ++i) {
+  for (int i = 0; i < live_register_count; ++i) {
     value_inputs[3 + i] =
         environment()->LookupRegister(interpreter::Register(i));
   }
 
-  MakeNode(javascript()->GeneratorStore(register_count, flags),
+  MakeNode(javascript()->GeneratorStore(live_register_count, flags),
            value_input_count, value_inputs, false);
 }
 

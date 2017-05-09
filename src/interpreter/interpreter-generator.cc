@@ -3518,6 +3518,7 @@ IGNITION_HANDLER(Nop, InterpreterAssembler) { Dispatch(); }
 IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
   Node* generator_reg = BytecodeOperandReg(0);
   Node* flags = BytecodeOperandFlag(1);
+  Node* live_register_count = BytecodeOperandIdx(2);
   Node* generator = LoadRegister(generator_reg);
 
   Label if_stepping(this, Label::kDeferred), ok(this);
@@ -3535,7 +3536,7 @@ IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
   Node* context = GetContext();
   Node* state = GetAccumulator();
 
-  ExportRegisterFile(array);
+  ExportRegisterFile(array, live_register_count);
   StoreObjectField(generator, JSGeneratorObject::kContextOffset, context);
   StoreObjectField(generator, JSGeneratorObject::kContinuationOffset, state);
 

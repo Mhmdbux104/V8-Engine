@@ -2410,7 +2410,8 @@ void BytecodeGenerator::VisitSuspend(Suspend* expr) {
   // Save context, registers, and state. Then return.
   builder()
       ->LoadLiteral(Smi::FromInt(expr->suspend_id()))
-      .SuspendGenerator(generator, expr->flags());
+      .SuspendGenerator(generator, expr->flags(),
+                        register_allocator()->next_register_index());
 
   if (expr->IsNonInitialAsyncGeneratorYield()) {
     // AsyncGenerator yields (with the exception of the initial yield) delegate

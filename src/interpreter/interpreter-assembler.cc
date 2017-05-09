@@ -1397,13 +1397,12 @@ Node* InterpreterAssembler::RegisterCount() {
                  IntPtrConstant(kPointerSizeLog2));
 }
 
-Node* InterpreterAssembler::ExportRegisterFile(Node* array) {
-  Node* register_count = RegisterCount();
-  if (FLAG_debug_code) {
-    Node* array_size = LoadAndUntagFixedArrayBaseLength(array);
-    AbortIfWordNotEqual(array_size, register_count,
-                        kInvalidRegisterFileInGenerator);
-  }
+Node* InterpreterAssembler::ExportRegisterFile(Node* array,
+                                               Node* live_register_count) {
+  CSA_ASSERT(this, WordEqual(RegisterCount(),
+                             LoadAndUntagFixedArrayBaseLength(array)));
+  CSA_ASSERT(this,
+             UintPtrLessThanOrEqual(live_register_count, RegisterCount()));
 
   Variable var_index(this, MachineType::PointerRepresentation());
   var_index.Bind(IntPtrConstant(0));
@@ -1416,7 +1415,7 @@ Node* InterpreterAssembler::ExportRegisterFile(Node* array) {
   Bind(&loop);
   {
     Node* index = var_index.value();
-    GotoIfNot(UintPtrLessThan(index, register_count), &done_loop);
+    GotoIfNot(UintPtrLessThan(index, live_register_count), &done_loop);
 
     Node* reg_index = IntPtrSub(IntPtrConstant(Register(0).ToOperand()), index);
     Node* value = LoadRegister(reg_index);

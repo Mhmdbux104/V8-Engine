@@ -1206,9 +1206,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadModuleVariable(int cell_index,
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::SuspendGenerator(
-    Register generator, SuspendFlags flags) {
+    Register generator, SuspendFlags flags, int live_register_count) {
   OutputSuspendGenerator(generator,
-                         SuspendGeneratorBytecodeFlags::Encode(flags));
+                         SuspendGeneratorBytecodeFlags::Encode(flags),
+                         live_register_count);
   return *this;
 }
 

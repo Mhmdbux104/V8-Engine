@@ -306,7 +306,7 @@ namespace interpreter {
                                                                                \
   /* Generators */                                                             \
   V(SuspendGenerator, AccumulatorUse::kRead, OperandType::kReg,                \
-    OperandType::kFlag8)                                                       \
+    OperandType::kFlag8, OperandType::kIdx)                                    \
   V(ResumeGenerator, AccumulatorUse::kWrite, OperandType::kReg)                \
                                                                                \
   /* Debugger */                                                               \
