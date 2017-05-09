@@ -34,6 +34,24 @@
       "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76fa1f55_e7e2f3ec",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-09T14:44:53Z",
+      "side": 1,
+      "message": "That is likely also an issue, but in this case, the accessor is called by CallGetterIfAccessor().\n\nI agree that this should be fixed in a separate CL.",
+      "parentUuid": "1aa9a76d_6b61a0ce",
+      "revId": "5df0f604ac082cf6ac1ec36acc0e0444a2dc8264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
