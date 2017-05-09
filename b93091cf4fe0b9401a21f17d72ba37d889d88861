@@ -237,6 +237,24 @@
     },
     {
       "key": {
+        "uuid": "079de0d4_e1613202",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-09T21:37:39Z",
+      "side": 1,
+      "message": "I like Clemens\u0027 suggestion, one nit: state_-\u003eOnMoreBytes, or \"{Accept|Process|Consume}NewBytes\" - some verb in front of \"MoreBytes\".",
+      "parentUuid": "39ac74c7_7192f7ee",
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a39b9bb_50072e95",
         "filename": "src/wasm/streaming-decoder.cc",
         "patchSetId": 10
@@ -357,6 +375,30 @@
       "writtenOn": "2017-05-09T13:33:42Z",
       "side": 1,
       "message": "You could make this a Vector\u003cconst uint8_t\u003e, which needs less documentation.",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e9ed89a_1ba70c03",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-09T21:37:39Z",
+      "side": 1,
+      "message": "Trouble with Vector is that it believes the length is an int. See my earlier comment about using size_t, seems style guide (finally!) got updated to better reflect systems programming concerns: https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#Types",
+      "parentUuid": "ba6a2b61_9c59f527",
       "range": {
         "startLine": 29,
         "startChar": 55,
