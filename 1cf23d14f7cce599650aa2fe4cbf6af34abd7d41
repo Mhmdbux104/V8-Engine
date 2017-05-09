@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64ca8531_0c72a08c",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-09T12:53:53Z",
+      "side": 1,
+      "message": "Grammar nits: The only exception is the first byte of a chunk which may finish an incomplete surrogate pair",
+      "range": {
+        "startLine": 566,
+        "startChar": 4,
+        "endLine": 567,
+        "endChar": 43
+      },
+      "revId": "1cf23d14f7cce599650aa2fe4cbf6af34abd7d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7002006_088ee9ab",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-09T12:53:53Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 576,
+        "startChar": 42,
+        "endLine": 576,
+        "endChar": 58
+      },
+      "revId": "1cf23d14f7cce599650aa2fe4cbf6af34abd7d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
