@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fd38a1a_96342987",
+        "filename": "tools/link_clicker.extension/content.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-05-09T11:23:22Z",
+      "side": 1,
+      "message": "Subtracting 1 here means you\u0027ll never click the last link.",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "a4576d4634dfc92a1f2cc6cf26d2b51032f97c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3924b52_d4abbdbb",
+        "filename": "tools/link_clicker.extension/popup.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-05-09T11:23:22Z",
+      "side": 1,
+      "message": "how did git-cl even let you upload with a trailing whitespace?!",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "a4576d4634dfc92a1f2cc6cf26d2b51032f97c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
