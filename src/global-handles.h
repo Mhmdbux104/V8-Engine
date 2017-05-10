@@ -153,7 +153,9 @@ class GlobalHandles {
   // guaranteed to contain all handles holding new space objects (but
   // may also include old space objects).
 
-  // Iterates over strong and dependent handles. See the node above.
+  // Iterates over strong and dependent handles. See the node above. Dependent
+  // nodes are weak retainers that cannot be collected because they are either
+  // (a) not independent or (b) modified.
   void IterateNewSpaceStrongAndDependentRoots(RootVisitor* v);
 
   // Finds weak independent or partially independent handles satisfying
@@ -173,10 +175,6 @@ class GlobalHandles {
   // See the note above.
   template <IterationMode mode>
   void IterateNewSpaceWeakUnmodifiedRoots(RootVisitor* v);
-
-  // Identify unmodified objects that are in weak state and marks them
-  // unmodified
-  void IdentifyWeakUnmodifiedObjects(WeakSlotCallback is_unmodified);
 
   // Tear down the global handle structure.
   void TearDown();

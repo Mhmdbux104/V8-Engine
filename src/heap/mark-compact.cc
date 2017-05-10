@@ -2526,9 +2526,6 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
 
   marking_deque()->StartUsing();
 
-  isolate()->global_handles()->IdentifyWeakUnmodifiedObjects(
-      &Heap::IsUnmodifiedHeapObject);
-
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_ROOTS);
     heap()->IterateRoots(&root_visitor, VISIT_ALL_IN_SCAVENGE);
