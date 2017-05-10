@@ -7389,7 +7389,7 @@ Node* CodeStubAssembler::Equal(Node* lhs, Node* rhs, Node* context,
 
     // Check if {lhs} and {rhs} refer to the same object.
     Label if_same(this), if_notsame(this);
-    Branch(WordEqual(lhs, rhs), &if_same, &if_notsame);
+    Branch(WordNotEqual(lhs, rhs), &if_notsame, &if_same);
 
     BIND(&if_same);
     {
