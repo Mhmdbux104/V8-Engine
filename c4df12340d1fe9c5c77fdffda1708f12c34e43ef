@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "838619b6_b806e4a4",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-10T07:11:38Z",
+      "side": 1,
+      "message": "It looks like having v8::Isolate have an \"EventLoopController\" member (the semaphore) may be a simpler design.",
+      "revId": "c4df12340d1fe9c5c77fdffda1708f12c34e43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
