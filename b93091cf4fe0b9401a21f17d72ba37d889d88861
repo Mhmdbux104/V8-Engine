@@ -777,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "12701ae8_c536f6a5",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-10T15:50:08Z",
+      "side": 1,
+      "message": "sgtm. We can just add a member returning the size in size_t, too. Opened https://bugs.chromium.org/p/v8/issues/detail?id\u003d6384",
+      "parentUuid": "25d332d2_438f1d50",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "b93091cf4fe0b9401a21f17d72ba37d889d88861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dab1fef5_369be316",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 10

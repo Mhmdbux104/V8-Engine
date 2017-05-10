@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "087f55f7_41a1e67a",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-10T15:50:08Z",
+      "side": 1,
+      "message": "umm... if we use Vector\u003cuint8_t\u003e elsewhere, shouldn\u0027t this become Vector\u003cconst uint8_t\u003e?\n\nFor consistency - either we use Vector\u003cconst uint8_t\u003e throughout, or const uint8_t* start, const uint8_t* end, or const uint8_t* start, size_t length. Or is there a reason not to do that?",
+      "revId": "c23a5259d95f785fec601b7b93632521f317833a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019bcad6_84ffaeff",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-10T15:50:08Z",
+      "side": 1,
+      "message": "there\u0027s no more num_length_bytes",
+      "revId": "c23a5259d95f785fec601b7b93632521f317833a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c30bccc0_6fb1532d",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-10T15:50:08Z",
+      "side": 1,
+      "message": "if we standardize on Vector, shouldn;\u0027t begin/end be replaced by a single Vector\u003cconst uint8_t\u003e?",
+      "revId": "c23a5259d95f785fec601b7b93632521f317833a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
