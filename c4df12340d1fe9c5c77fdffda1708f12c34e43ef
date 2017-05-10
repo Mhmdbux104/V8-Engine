@@ -16,6 +16,24 @@
       "revId": "c4df12340d1fe9c5c77fdffda1708f12c34e43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc14bb7_e46304ab",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-10T07:43:44Z",
+      "side": 1,
+      "message": "Although, in attempting it - while it does remove the need for synchronization, it also pushes what seems to be a platform and embedder concern onto the Isolate. Probably not a good idea - leaving the comments here, to get more feedback.",
+      "parentUuid": "838619b6_b806e4a4",
+      "revId": "c4df12340d1fe9c5c77fdffda1708f12c34e43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
