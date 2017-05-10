@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20003729_f4b416f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-10T10:57:32Z",
+      "side": 1,
+      "message": "nit: The referenced bug seems to be off, I think it should be prefixed with \"v8\" instead.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "91351544809873565f6a6665f6374254dae853e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce18656_ac623b41",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-10T10:57:32Z",
+      "side": 1,
+      "message": "nit: This function only makes sense to be called on nodes that do have a control output. Could we add a DCHECK_GT(node-\u003eop()-\u003eControlOutputCount(), 0) at the top of the function?",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 44
+      },
+      "revId": "91351544809873565f6a6665f6374254dae853e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1170fa1_a9e4941d",
+        "filename": "src/compiler/node-properties.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-10T10:57:32Z",
+      "side": 1,
+      "message": "nit: Lets add another sentence to the comment saying that this function can be used to get the node producing the \"successful control output\" of the given node. Also empty new-line before this comment for readability.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 12
+      },
+      "revId": "91351544809873565f6a6665f6374254dae853e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6666fae_bf439dbe",
+        "filename": "src/compiler/node-properties.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-10T10:57:32Z",
+      "side": 1,
+      "message": "nit: Lets call this \"FindIfSuccessProjection\" instead, just to indicate that it is more costly than a simple getter.",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 37
+      },
+      "revId": "91351544809873565f6a6665f6374254dae853e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edb1050e_f12a3ab2",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-10T10:57:32Z",
+      "side": 1,
+      "message": "nit: Lets leave a TODO that the second part of the condition can be removed again once FLAG_harmony_restrict_constructor_return is gone.",
+      "range": {
+        "startLine": 795,
+        "startChar": 9,
+        "endLine": 795,
+        "endChar": 46
+      },
+      "revId": "91351544809873565f6a6665f6374254dae853e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72dfb52f_5a12e1fd",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-10T10:57:32Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 801,
+        "startChar": 9,
+        "endLine": 801,
+        "endChar": 46
+      },
+      "revId": "91351544809873565f6a6665f6374254dae853e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
