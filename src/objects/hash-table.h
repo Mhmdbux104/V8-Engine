@@ -515,6 +515,7 @@ class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
 
   static Handle<OrderedHashSet> Add(Handle<OrderedHashSet> table,
                                     Handle<Object> value);
+  static bool Remove(Handle<OrderedHashSet> table, Handle<Object> value);
   static Handle<FixedArray> ConvertToKeysArray(Handle<OrderedHashSet> table,
                                                GetKeysConversion convert);
 };
@@ -571,6 +572,213 @@ class WeakHashTable
   static inline int EntryToValueIndex(int entry) {
     return EntryToIndex(entry) + 1;
   }
+};
+
+// This is similar to the OrderedHashTable, except for the memory
+// layout where we use byte instead of Smi. The max capacity of this
+// is only 254, we transition to an OrderedHashTable beyond that
+// limit.
+//
+// Each bucket and chain value is a byte long. The padding exists so
+// that the DataTable entries start aligned. A bucket or chain value
+// of 255 is used to denote an unknown entry.
+//
+// Memory layout: [ Header ] [ HashTable ] [ Chains ] [ Padding ] [ DataTable ]
+//
+// On a 64 bit machine with capacity = 4 and 2 entries,
+//
+// [ Header ]  :
+//    [0  .. 7]  : Number of elements
+//    [8  .. 15] : Number of deleted elements
+//    [16 .. 23] : Number of buckets
+//
+// [ HashTable ] :
+//    [24 .. 31] : Bucket 1
+//    [32 .. 40] : Bucket 2
+//
+// [ Chains ] :
+//    [40 .. 47] : Chain 1
+//    [48 .. 55] : Chain 2
+//    [56 .. 63] : Chain 3
+//    [64 .. 71] : Chain 4
+//
+// [ Padding ] :
+//    [72 .. 127] : Padding
+//
+// [ DataTable ] :
+//    [128 .. 128 + kEntrySize - 1] : Entry 1
+//    [128 + kEntrySize .. 128 + kEntrySize + kEntrySize - 1] : Entry 2
+//
+template <class Derived, int entrysize>
+class SmallOrderedHashTable : public HeapObject {
+ public:
+  static Handle<Derived> Allocate(Isolate* isolate, int capacity,
+                                  PretenureFlag pretenure = NOT_TENURED);
+
+  // Adds |value| to |table|, if the capacity isn't enough, a new
+  // table is created. The original |table| is returned if there is
+  // capacity to store |value| otherwise the new table is returned.
+  static Handle<Derived> Add(Handle<Derived> table, Handle<Object> value);
+
+  // Returns a true if the OrderedHashTable contains the key
+  static bool HasKey(Handle<Derived> table, Handle<Object> key);
+
+  // Iterates only fields in the DataTable.
+  class BodyDescriptor;
+
+  // Returns an SmallOrderedHashTable (possibly |table|) with enough
+  // space to add at least one new element.
+  static Handle<Derived> Grow(Handle<Derived> table);
+
+  static Handle<Derived> Rehash(Handle<Derived> table, int new_capacity);
+
+  void SetDataEntry(int entry, Object* value);
+
+  // TODO(gsathya): There should be a better way to do this.
+  static int GetDataTableStartIndex(int capacity) {
+    int buckets = capacity / kLoadFactor;
+    int padding_index = kBucketsStartIndex + buckets + capacity;
+    int padding_offset = padding_index * kBitsPerByte;
+    int start_offset_in_bits =
+        (padding_offset + kPointerSizeInBits - 1) & ~(kPointerSizeInBits - 1);
+    return kHeaderSize + (start_offset_in_bits / kBitsPerByte);
+  }
+
+  int GetDataTableStartIndex() { return GetDataTableStartIndex(Capacity()); }
+
+  static int Size(int capacity) {
+    int data_table_start = GetDataTableStartIndex(capacity);
+    int data_table_size = capacity * kEntrySize * kPointerSize;
+    return data_table_start + data_table_size;
+  }
+
+  int Size() { return Size(Capacity()); }
+
+  int NumberOfElements() { return get(kNumberOfElementsIndex); }
+
+  int NumberOfDeletedElements() { return get(kNumberOfDeletedElementsIndex); }
+
+  int NumberOfBuckets() { return get(kNumberOfBucketsIndex); }
+
+  void SetBucketValue(int bucket, byte value) {
+    DCHECK(bucket >= 0 && bucket < NumberOfBuckets());
+    DCHECK(value >= 0 && value < Capacity());
+    set(kBucketsStartIndex + bucket, value);
+  }
+
+  int GetBucketValue(int bucket) {
+    DCHECK(bucket < NumberOfBuckets());
+    return get(kBucketsStartIndex + bucket);
+  }
+
+  void SetChainValue(int entry, int chain) {
+    DCHECK(entry >= 0 && entry < UsedCapacity());
+    DCHECK(chain >= 0 && chain < kMaxCapacity);
+    int chains_start_index = GetChainsStartIndex();
+    set(chains_start_index + entry, chain);
+  }
+
+  int GetChainValue(int entry) {
+    DCHECK(entry < UsedCapacity());
+    int chains_start_index = GetChainsStartIndex();
+    int value = get(chains_start_index + entry);
+    return value;
+  }
+
+  Object* GetDataEntry(int entry) {
+    DCHECK(entry < UsedCapacity());
+    int offset = GetOffsetForDataEntry(entry);
+    return NOBARRIER_READ_FIELD(this, offset);
+  }
+
+  // TODO(gsathya): This will be specialized once we support entrysize > 1.
+  Object* KeyAt(int entry) {
+    DCHECK(entry < UsedCapacity());
+    int offset = GetOffsetForDataEntry(entry);
+    return NOBARRIER_READ_FIELD(this, offset);
+  }
+
+  int HashToBucket(int hash) { return hash & (NumberOfBuckets() - 1); }
+
+  int HashToEntry(int hash) {
+    int bucket = HashToBucket(hash);
+    int entry = GetBucketValue(bucket);
+    return entry;
+  }
+
+  int KeyToFirstEntry(Isolate* isolate, Object* key) {
+    Object* hash = key->GetHash();
+    // If the object does not have an identity hash, it was never used as a key
+    if (hash->IsUndefined(isolate)) return kNotFound;
+    return HashToEntry(Smi::cast(hash)->value());
+  }
+
+  int GetChainsStartIndex() { return kBucketsStartIndex + NumberOfBuckets(); }
+
+  void SetNumberOfBuckets(int num) {
+    DCHECK(num >= 0 && num < (kMaxCapacity / kLoadFactor));
+    set(kNumberOfBucketsIndex, num);
+  }
+
+  void SetNumberOfElements(int num) {
+    DCHECK(num >= 0 && num < kMaxCapacity);
+    set(kNumberOfElementsIndex, num);
+  }
+
+  void SetNumberOfDeletedElements(int num) {
+    DCHECK(num >= 0 && num < kMaxCapacity);
+    set(kNumberOfDeletedElementsIndex, num);
+  }
+
+  static const int kNotFound = 255;
+  static const int kMinCapacity = 4;
+  static const int kMaxCapacity = 254;
+
+  static const int kNumberOfElementsIndex = 0;
+  static const int kNumberOfDeletedElementsIndex = 1;
+  static const int kNumberOfBucketsIndex = 2;
+  static const int kBucketsStartIndex = 3;
+
+  static const int kEntrySize = entrysize;
+
+  static const int kLoadFactor = 2;
+  static const int kPointerSizeInBits = kPointerSize * kBitsPerByte;
+
+ protected:
+  // This is used for accessing the non |DataTable| part of the
+  // structure.
+  byte get(int index) {
+    return READ_BYTE_FIELD(this, kHeaderSize + (index * kCharSize));
+  }
+
+  void set(int index, byte value) {
+    WRITE_BYTE_FIELD(this, kHeaderSize + (index * kCharSize), value);
+  }
+
+  int GetOffsetForDataEntry(int entry) {
+    DCHECK(entry >= 0 && entry < UsedCapacity());
+    int datatable_start = GetDataTableStartIndex();
+    int offset_in_datatable = entry * kPointerSize * kEntrySize;
+    int offset = datatable_start + offset_in_datatable;
+    return offset;
+  }
+
+  // Returns the number elements that can fit into the allocated buffer.
+  int Capacity() { return NumberOfBuckets() * kLoadFactor; }
+
+  int UsedCapacity() { return NumberOfElements() + NumberOfDeletedElements(); }
+};
+
+class SmallOrderedHashSet
+    : public SmallOrderedHashTable<SmallOrderedHashSet, 1> {
+ public:
+  DECLARE_CAST(SmallOrderedHashSet)
+
+  DECLARE_PRINTER(SmallOrderedHashSet)
+  DECLARE_VERIFIER(SmallOrderedHashSet)
+
+  // Iterates only fields in the DataTable.
+  class BodyDescriptor;
 };
 
 // OrderedHashTableIterator is an iterator that iterates over the keys and

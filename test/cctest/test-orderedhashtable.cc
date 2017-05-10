@@ -1,0 +1,216 @@
+// Copyright 2017 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+#include <iostream>
+#include <utility>
+#include "src/v8.h"
+
+#include "src/objects-inl.h"
+#include "test/cctest/cctest.h"
+
+using namespace v8::internal;
+
+static Isolate* GetIsolateFrom(LocalContext* context) {
+  return reinterpret_cast<Isolate*>((*context)->GetIsolate());
+}
+
+TEST(Insertion) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<SmallOrderedHashSet> set = factory->NewSmallOrderedHashSet();
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfElements());
+
+  // Add a new key.
+  Handle<Smi> key1(Smi::FromInt(1), isolate);
+  CHECK(!SmallOrderedHashSet::HasKey(set, key1));
+  set = SmallOrderedHashSet::Add(set, key1);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(1, set->NumberOfElements());
+  CHECK(SmallOrderedHashSet::HasKey(set, key1));
+
+  // Add existing key.
+  set = SmallOrderedHashSet::Add(set, key1);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(1, set->NumberOfElements());
+  CHECK(SmallOrderedHashSet::HasKey(set, key1));
+
+  Handle<String> key2 = factory->NewStringFromAsciiChecked("foo");
+  CHECK(!SmallOrderedHashSet::HasKey(set, key2));
+  set = SmallOrderedHashSet::Add(set, key2);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(2, set->NumberOfElements());
+  CHECK(SmallOrderedHashSet::HasKey(set, key1));
+  CHECK(SmallOrderedHashSet::HasKey(set, key2));
+
+  set = SmallOrderedHashSet::Add(set, key2);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(2, set->NumberOfElements());
+  CHECK(SmallOrderedHashSet::HasKey(set, key1));
+  CHECK(SmallOrderedHashSet::HasKey(set, key2));
+
+  Handle<Symbol> key3 = factory->NewSymbol();
+  CHECK(!SmallOrderedHashSet::HasKey(set, key3));
+  set = SmallOrderedHashSet::Add(set, key3);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(3, set->NumberOfElements());
+  CHECK(SmallOrderedHashSet::HasKey(set, key1));
+  CHECK(SmallOrderedHashSet::HasKey(set, key2));
+  CHECK(SmallOrderedHashSet::HasKey(set, key3));
+
+  set = SmallOrderedHashSet::Add(set, key3);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(3, set->NumberOfElements());
+  CHECK(SmallOrderedHashSet::HasKey(set, key1));
+  CHECK(SmallOrderedHashSet::HasKey(set, key2));
+  CHECK(SmallOrderedHashSet::HasKey(set, key3));
+
+  Handle<Object> key4 = factory->NewHeapNumber(42.0);
+  CHECK(!SmallOrderedHashSet::HasKey(set, key4));
+  set = SmallOrderedHashSet::Add(set, key4);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(4, set->NumberOfElements());
+  CHECK(SmallOrderedHashSet::HasKey(set, key1));
+  CHECK(SmallOrderedHashSet::HasKey(set, key2));
+  CHECK(SmallOrderedHashSet::HasKey(set, key3));
+  CHECK(SmallOrderedHashSet::HasKey(set, key4));
+
+  set = SmallOrderedHashSet::Add(set, key4);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(4, set->NumberOfElements());
+  CHECK(SmallOrderedHashSet::HasKey(set, key1));
+  CHECK(SmallOrderedHashSet::HasKey(set, key2));
+  CHECK(SmallOrderedHashSet::HasKey(set, key3));
+  CHECK(SmallOrderedHashSet::HasKey(set, key4));
+}
+
+TEST(Grow) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<SmallOrderedHashSet> set = factory->NewSmallOrderedHashSet();
+  std::vector<Handle<Object>> keys;
+  for (size_t i = 0; i < 4; i++) {
+    Handle<Smi> key(Smi::FromInt(static_cast<int>(i)), isolate);
+    keys.push_back(key);
+  }
+
+  for (size_t i = 0; i < 4; i++) {
+    set = SmallOrderedHashSet::Add(set, keys[i]);
+  }
+
+  for (size_t i = 0; i < 4; i++) {
+    CHECK(SmallOrderedHashSet::HasKey(set, keys[i]));
+  }
+
+  CHECK_EQ(4, set->NumberOfElements());
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+
+  for (size_t i = 4; i < 8; i++) {
+    Handle<Smi> key(Smi::FromInt(static_cast<int>(i)), isolate);
+    keys.push_back(key);
+  }
+
+  for (size_t i = 4; i < 8; i++) {
+    set = SmallOrderedHashSet::Add(set, keys[i]);
+  }
+
+  for (size_t i = 0; i < 8; i++) {
+    CHECK(SmallOrderedHashSet::HasKey(set, keys[i]));
+  }
+
+  CHECK_EQ(8, set->NumberOfElements());
+  CHECK_EQ(4, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+
+  for (size_t i = 8; i < 16; i++) {
+    Handle<Smi> key(Smi::FromInt(static_cast<int>(i)), isolate);
+    keys.push_back(key);
+  }
+
+  for (size_t i = 8; i < 16; i++) {
+    set = SmallOrderedHashSet::Add(set, keys[i]);
+  }
+
+  for (size_t i = 0; i < 16; i++) {
+    CHECK(SmallOrderedHashSet::HasKey(set, keys[i]));
+  }
+
+  CHECK_EQ(16, set->NumberOfElements());
+  CHECK_EQ(8, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+
+  for (size_t i = 16; i < 32; i++) {
+    Handle<Smi> key(Smi::FromInt(static_cast<int>(i)), isolate);
+    keys.push_back(key);
+  }
+
+  for (size_t i = 16; i < 32; i++) {
+    set = SmallOrderedHashSet::Add(set, keys[i]);
+  }
+
+  for (size_t i = 0; i < 32; i++) {
+    CHECK(SmallOrderedHashSet::HasKey(set, keys[i]));
+  }
+
+  CHECK_EQ(32, set->NumberOfElements());
+  CHECK_EQ(16, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+
+  for (size_t i = 32; i < 64; i++) {
+    Handle<Smi> key(Smi::FromInt(static_cast<int>(i)), isolate);
+    keys.push_back(key);
+  }
+
+  for (size_t i = 32; i < 64; i++) {
+    set = SmallOrderedHashSet::Add(set, keys[i]);
+  }
+
+  for (size_t i = 0; i < 64; i++) {
+    CHECK(SmallOrderedHashSet::HasKey(set, keys[i]));
+  }
+
+  CHECK_EQ(64, set->NumberOfElements());
+  CHECK_EQ(32, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+
+  for (size_t i = 64; i < 128; i++) {
+    Handle<Smi> key(Smi::FromInt(static_cast<int>(i)), isolate);
+    keys.push_back(key);
+  }
+
+  for (size_t i = 64; i < 128; i++) {
+    set = SmallOrderedHashSet::Add(set, keys[i]);
+  }
+
+  for (size_t i = 0; i < 128; i++) {
+    CHECK(SmallOrderedHashSet::HasKey(set, keys[i]));
+  }
+
+  CHECK_EQ(128, set->NumberOfElements());
+  CHECK_EQ(64, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+
+  for (size_t i = 128; i < 254; i++) {
+    Handle<Smi> key(Smi::FromInt(static_cast<int>(i)), isolate);
+    keys.push_back(key);
+  }
+
+  for (size_t i = 128; i < 254; i++) {
+    set = SmallOrderedHashSet::Add(set, keys[i]);
+  }
+
+  for (size_t i = 0; i < 254; i++) {
+    CHECK(SmallOrderedHashSet::HasKey(set, keys[i]));
+  }
+
+  CHECK_EQ(254, set->NumberOfElements());
+  CHECK_EQ(127, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+}
