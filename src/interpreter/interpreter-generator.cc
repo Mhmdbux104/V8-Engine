@@ -2966,6 +2966,47 @@ IGNITION_HANDLER(JumpLoop, InterpreterAssembler) {
   }
 }
 
+// SwitchSmiTable <table_start> <table_length> <index_base>
+//
+// Jump by number of bytes defined by a Smi in a table in the constant pool,
+// where the table starts at |table_start| and has |table_length| entries.
+// The table is indexed by the accumulator, minus |index_base|. If the index
+// falls outside of the table |table_length|, jump by the number of bytes
+// defined by the Smi after the table.
+IGNITION_HANDLER(SwitchSmiTable, InterpreterAssembler) {
+  Node* acc = GetAccumulator();
+  Node* table_start = BytecodeOperandIdx(0);
+  Node* table_length = BytecodeOperandUImmWord(1);
+  Node* index_base = BytecodeOperandImmIntPtr(2);
+
+  Variable entry(this, MachineType::PointerRepresentation());
+
+  Label jump_default(this), do_jump(this);
+
+  // The accumulator must be a Smi.
+  // TODO(leszeks): Add a bytecode with type feedback that allows other
+  // accumulator values.
+  CSA_ASSERT(this, TaggedIsSmi(acc));
+
+  Node* index = IntPtrSub(SmiUntag(acc), index_base);
+  GotoIf(IntPtrLessThan(index, IntPtrConstant(0)), &jump_default);
+  GotoIf(IntPtrGreaterThanOrEqual(index, table_length), &jump_default);
+  entry.Bind(IntPtrAdd(table_start, index));
+  Goto(&do_jump);
+
+  Bind(&jump_default);
+  {
+    entry.Bind(IntPtrAdd(table_start, table_length));
+    Goto(&do_jump);
+  }
+
+  Bind(&do_jump);
+  {
+    Node* relative_jump = LoadAndUntagConstantPoolEntry(entry.value());
+    Jump(relative_jump);
+  }
+}
+
 // CreateRegExpLiteral <pattern_idx> <literal_idx> <flags>
 //
 // Creates a regular expression literal for literal index <literal_idx> with

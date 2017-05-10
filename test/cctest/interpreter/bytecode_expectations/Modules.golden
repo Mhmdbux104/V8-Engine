@@ -13,23 +13,21 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 140
+bytecode array length: 139
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(2),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(1),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(1),
-                B(JumpIfTrue), U8(63),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(5),
                 B(Mov), R(arg0), R(3),
                 B(Mov), R(closure), R(4),
@@ -79,6 +77,8 @@ bytecodes: [
   /*   13 S> */ B(Return),
 ]
 constant pool: [
+  Smi [65],
+  Smi [4],
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
@@ -90,23 +90,21 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 140
+bytecode array length: 139
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(2),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(1),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(1),
-                B(JumpIfTrue), U8(63),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(5),
                 B(Mov), R(arg0), R(3),
                 B(Mov), R(closure), R(4),
@@ -156,6 +154,8 @@ bytecodes: [
   /*   24 S> */ B(Return),
 ]
 constant pool: [
+  Smi [65],
+  Smi [4],
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
@@ -169,23 +169,21 @@ snippet: "
 "
 frame size: 10
 parameter count: 2
-bytecode array length: 202
+bytecode array length: 201
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(3),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(2),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(2),
-                B(JumpIfTrue), U8(63),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kAbort), R(4), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(2),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(6),
                 B(Mov), R(arg0), R(4),
                 B(Mov), R(closure), R(5),
@@ -227,7 +225,7 @@ bytecodes: [
   /*    0 E> */ B(Throw),
   /*   32 S> */ B(LdaModuleVariable), I8(-1), U8(0),
                 B(JumpIfNotHole), U8(11),
-                B(LdaConstant), U8(1),
+                B(LdaConstant), U8(3),
                 B(Star), R(5),
                 B(CallRuntime), U16(Runtime::kThrowReferenceError), R(5), U8(1),
                 B(Star), R(4),
@@ -235,7 +233,7 @@ bytecodes: [
                 B(Star), R(5),
   /*   32 E> */ B(CallUndefinedReceiver1), R(4), R(5), U8(2),
                 B(Ldar), R(closure),
-                B(CreateBlockContext), U8(2),
+                B(CreateBlockContext), U8(4),
                 B(PushContext), R(1),
                 B(LdaTheHole),
                 B(StaCurrentContextSlot), U8(4),
@@ -243,7 +241,7 @@ bytecodes: [
   /*   47 E> */ B(StaCurrentContextSlot), U8(4),
   /*   52 S> */ B(LdaModuleVariable), I8(-1), U8(1),
                 B(JumpIfNotHole), U8(11),
-                B(LdaConstant), U8(1),
+                B(LdaConstant), U8(3),
                 B(Star), R(5),
                 B(CallRuntime), U16(Runtime::kThrowReferenceError), R(5), U8(1),
                 B(Star), R(4),
@@ -260,6 +258,8 @@ bytecodes: [
   /*   64 S> */ B(Return),
 ]
 constant pool: [
+  Smi [65],
+  Smi [4],
   FIXED_ARRAY_TYPE,
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["goo"],
   FIXED_ARRAY_TYPE,
@@ -275,23 +275,21 @@ snippet: "
 "
 frame size: 10
 parameter count: 2
-bytecode array length: 182
+bytecode array length: 181
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(3),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(2),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(2),
-                B(JumpIfTrue), U8(63),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kAbort), R(4), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(2),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(6),
                 B(Mov), R(arg0), R(4),
                 B(Mov), R(closure), R(5),
@@ -337,7 +335,7 @@ bytecodes: [
                 B(Inc), U8(2),
   /*   24 E> */ B(StaModuleVariable), I8(1), U8(0),
                 B(Ldar), R(closure),
-                B(CreateBlockContext), U8(1),
+                B(CreateBlockContext), U8(3),
                 B(PushContext), R(1),
                 B(LdaTheHole),
                 B(StaCurrentContextSlot), U8(4),
@@ -359,6 +357,8 @@ bytecodes: [
   /*   49 S> */ B(Return),
 ]
 constant pool: [
+  Smi [65],
+  Smi [4],
   FIXED_ARRAY_TYPE,
   FIXED_ARRAY_TYPE,
 ]
@@ -373,23 +373,21 @@ snippet: "
 "
 frame size: 10
 parameter count: 2
-bytecode array length: 186
+bytecode array length: 185
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(3),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(2),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(2),
-                B(JumpIfTrue), U8(67),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kAbort), R(4), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(2),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(6),
                 B(Mov), R(arg0), R(4),
                 B(Mov), R(closure), R(5),
@@ -437,7 +435,7 @@ bytecodes: [
                 B(Inc), U8(2),
   /*   24 E> */ B(StaModuleVariable), I8(1), U8(0),
                 B(Ldar), R(closure),
-                B(CreateBlockContext), U8(1),
+                B(CreateBlockContext), U8(3),
                 B(PushContext), R(1),
                 B(LdaTheHole),
                 B(StaCurrentContextSlot), U8(4),
@@ -459,6 +457,8 @@ bytecodes: [
   /*   49 S> */ B(Return),
 ]
 constant pool: [
+  Smi [69],
+  Smi [4],
   FIXED_ARRAY_TYPE,
   FIXED_ARRAY_TYPE,
 ]
@@ -473,23 +473,21 @@ snippet: "
 "
 frame size: 10
 parameter count: 2
-bytecode array length: 190
+bytecode array length: 189
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(3),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(2),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(2),
-                B(JumpIfTrue), U8(67),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kAbort), R(4), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(2),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(6),
                 B(Mov), R(arg0), R(4),
                 B(Mov), R(closure), R(5),
@@ -537,7 +535,7 @@ bytecodes: [
                 B(Inc), U8(2),
   /*   26 E> */ B(CallRuntime), U16(Runtime::kThrowConstAssignError), R(0), U8(0),
                 B(Ldar), R(closure),
-                B(CreateBlockContext), U8(1),
+                B(CreateBlockContext), U8(3),
                 B(PushContext), R(1),
                 B(LdaTheHole),
                 B(StaCurrentContextSlot), U8(4),
@@ -559,6 +557,8 @@ bytecodes: [
   /*   51 S> */ B(Return),
 ]
 constant pool: [
+  Smi [69],
+  Smi [4],
   FIXED_ARRAY_TYPE,
   FIXED_ARRAY_TYPE,
 ]
@@ -571,23 +571,21 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 151
+bytecode array length: 150
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(2),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(1),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(1),
-                B(JumpIfTrue), U8(67),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(5),
                 B(Mov), R(arg0), R(3),
                 B(Mov), R(closure), R(4),
@@ -631,7 +629,7 @@ bytecodes: [
   /*    0 E> */ B(Throw),
                 B(Ldar), R(5),
                 B(StaCurrentContextSlot), U8(6),
-                B(CreateClosure), U8(1), U8(2), U8(0),
+                B(CreateClosure), U8(3), U8(2), U8(0),
                 B(StaModuleVariable), I8(1), U8(0),
                 B(LdaCurrentContextSlot), U8(6),
                 B(Star), R(3),
@@ -641,6 +639,8 @@ bytecodes: [
   /*   32 S> */ B(Return),
 ]
 constant pool: [
+  Smi [69],
+  Smi [4],
   FIXED_ARRAY_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
 ]
@@ -653,23 +653,21 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 184
+bytecode array length: 183
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(2),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(1),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(1),
-                B(JumpIfTrue), U8(67),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(5),
                 B(Mov), R(arg0), R(3),
                 B(Mov), R(closure), R(4),
@@ -713,7 +711,7 @@ bytecodes: [
   /*    0 E> */ B(Throw),
                 B(Ldar), R(5),
                 B(StaCurrentContextSlot), U8(6),
-                B(CreateClosure), U8(1), U8(2), U8(0),
+                B(CreateClosure), U8(3), U8(2), U8(0),
                 B(Star), R(3),
                 B(LdaTheHole),
                 B(Star), R(4),
@@ -735,6 +733,8 @@ bytecodes: [
   /*   26 S> */ B(Return),
 ]
 constant pool: [
+  Smi [69],
+  Smi [4],
   FIXED_ARRAY_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
 ]
@@ -747,23 +747,21 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 140
+bytecode array length: 139
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(2),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(1),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(1),
-                B(JumpIfTrue), U8(63),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(5),
                 B(Mov), R(arg0), R(3),
                 B(Mov), R(closure), R(4),
@@ -813,6 +811,8 @@ bytecodes: [
   /*   30 S> */ B(Return),
 ]
 constant pool: [
+  Smi [65],
+  Smi [4],
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
@@ -824,23 +824,21 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 140
+bytecode array length: 139
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(2),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(1),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(1),
-                B(JumpIfTrue), U8(63),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(5),
                 B(Mov), R(arg0), R(3),
                 B(Mov), R(closure), R(4),
@@ -890,6 +888,8 @@ bytecodes: [
   /*   19 S> */ B(Return),
 ]
 constant pool: [
+  Smi [65],
+  Smi [4],
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
@@ -902,23 +902,21 @@ snippet: "
 "
 frame size: 9
 parameter count: 2
-bytecode array length: 178
+bytecode array length: 177
 bytecodes: [
                 B(Ldar), R(new_target),
-                B(JumpIfUndefined), U8(27),
+                B(JumpIfUndefined), U8(26),
                 B(CallRuntime), U16(Runtime::k_GeneratorGetContext), R(new_target), U8(1),
                 B(PushContext), R(2),
                 B(ResumeGenerator), R(new_target),
                 B(Star), R(1),
-                B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(1),
-                B(JumpIfTrue), U8(73),
+                B(SwitchSmiTable), U8(0), U8(1), I8(0),
                 B(LdaSmi), I8(79),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kAbort), R(3), U8(1),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(LdaConstant), U8(0),
+                B(LdaConstant), U8(2),
                 B(Star), R(5),
                 B(Mov), R(arg0), R(3),
                 B(Mov), R(closure), R(4),
@@ -964,13 +962,13 @@ bytecodes: [
   /*    0 E> */ B(Throw),
   /*   27 S> */ B(LdaImmutableCurrentContextSlot), U8(6),
                 B(Star), R(4),
-  /*   30 E> */ B(LdaNamedProperty), R(4), U8(1), U8(4),
+  /*   30 E> */ B(LdaNamedProperty), R(4), U8(3), U8(4),
                 B(Star), R(3),
                 B(LdaImmutableCurrentContextSlot), U8(6),
                 B(Star), R(5),
                 B(LdaImmutableCurrentContextSlot), U8(6),
                 B(Star), R(6),
-  /*   41 E> */ B(LdaNamedProperty), R(6), U8(2), U8(6),
+  /*   41 E> */ B(LdaNamedProperty), R(6), U8(4), U8(6),
                 B(Star), R(6),
   /*   31 E> */ B(CallProperty2), R(3), R(4), R(5), R(6), U8(2),
                 B(StaCurrentContextSlot), U8(7),
@@ -982,6 +980,8 @@ bytecodes: [
   /*   45 S> */ B(Return),
 ]
 constant pool: [
+  Smi [75],
+  Smi [4],
   FIXED_ARRAY_TYPE,
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["f"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["x"],
