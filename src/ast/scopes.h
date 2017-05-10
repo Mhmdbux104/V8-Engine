@@ -5,6 +5,8 @@
 #ifndef V8_AST_SCOPES_H_
 #define V8_AST_SCOPES_H_
 
+#include <list>
+
 #include "src/base/compiler-specific.h"
 #include "src/base/hashmap.h"
 #include "src/globals.h"
@@ -431,6 +433,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     DCHECK(!scope_info_.is_null());
     return scope_info_;
   }
+
+  std::list<Scope*> InnerScopeList() const;
 
   // ---------------------------------------------------------------------------
   // Strict mode support.

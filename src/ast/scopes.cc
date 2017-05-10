@@ -865,6 +865,14 @@ Variable* Scope::Declare(Zone* zone, const AstRawString* name,
   return var;
 }
 
+std::list<Scope*> Scope::InnerScopeList() const {
+  std::list<Scope*> list;
+  for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
+    list.push_back(scope);
+  }
+  return list;
+}
+
 void Scope::Snapshot::Reparent(DeclarationScope* new_parent) const {
   DCHECK_EQ(new_parent, outer_scope_->inner_scope_);
   DCHECK_EQ(new_parent->outer_scope_, outer_scope_);

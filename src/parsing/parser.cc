@@ -4935,6 +4935,10 @@ void Parser::FinalizeIteratorUse(Scope* use_scope, Variable* completion,
   Statement* try_catch;
   {
     Scope* catch_scope = NewHiddenCatchScopeWithParent(use_scope);
+#ifdef DEBUG
+    catch_scope->SetScopeName(
+        ast_value_factory()->GetOneByteString("FinalizeIteratorUse"));
+#endif
 
     Statement* rethrow;
     // We use %ReThrow rather than the ordinary throw because we want to
@@ -5051,6 +5055,10 @@ void Parser::BuildIteratorCloseForCompletion(Scope* scope,
 
     Block* catch_block = factory()->NewBlock(nullptr, 0, false, nopos);
     Scope* catch_scope = NewHiddenCatchScopeWithParent(scope);
+#ifdef DEBUG
+    catch_scope->SetScopeName(ast_value_factory()->GetOneByteString(
+        "BuildIteratorCloseForCompletion"));
+#endif
     try_call_return = factory()->NewTryCatchStatement(try_block, catch_scope,
                                                       catch_block, nopos);
   }
