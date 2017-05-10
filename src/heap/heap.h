@@ -671,7 +671,7 @@ class Heap {
   STATIC_ASSERT(kFalseValueRootIndex == Internals::kFalseValueRootIndex);
   STATIC_ASSERT(kempty_stringRootIndex == Internals::kEmptyStringRootIndex);
 
-  // Calculates the maximum amount of filler that could be required by the
+  // Calculates the maximum amount of filler sthat could be required by the
   // given alignment.
   static int GetMaximumFillToAlign(AllocationAlignment alignment);
   // Calculates the actual amount of filler required for a given address at the
@@ -692,8 +692,6 @@ class Heap {
   // Generated code can embed direct references to non-writable roots if
   // they are in new space.
   static bool RootCanBeWrittenAfterInitialization(RootListIndex root_index);
-
-  static bool IsUnmodifiedHeapObject(Object** p);
 
   // Zapping is needed for verify heap, and always done in debug builds.
   static inline bool ShouldZapGarbage() {
