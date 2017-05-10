@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "035f901a_a9844e1f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-10T16:36:47Z",
+      "side": 1,
+      "message": "Javascript StrictEqual rather than simplified NumberEqual because OsrValue type inference made the validator unhappy.",
+      "range": {
+        "startLine": 2176,
+        "startChar": 16,
+        "endLine": 2176,
+        "endChar": 26
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664fcf20_d5db4414",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2839,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-10T16:36:47Z",
+      "side": 1,
+      "message": "Not necessary anymore (since I don\u0027t create a Switch node), but still probably good to have (since kSwitch has a case in this switch block)?",
+      "range": {
+        "startLine": 2839,
+        "startChar": 21,
+        "endLine": 2839,
+        "endChar": 31
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f593c22f_fc24dbab",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-10T16:36:47Z",
+      "side": 1,
+      "message": "This iterates over the zero bits of a BitVector -- I could flip the meaning of the bits and use the BitVector iterator for \"performance\", but it might be less clear what it actually means (and setting values may generate worse code because it will have to \u0026 with almost all 1s)",
+      "range": {
+        "startLine": 762,
+        "startChar": 36,
+        "endLine": 762,
+        "endChar": 44
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08dc9559_187e1932",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-10T16:36:47Z",
+      "side": 1,
+      "message": "Default could instead be a fall-through -- better for this case, possibly worse for general switch in the future.",
+      "range": {
+        "startLine": 827,
+        "startChar": 2,
+        "endLine": 827,
+        "endChar": 9
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc74192_943f120b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-10T16:36:47Z",
+      "side": 1,
+      "message": "Should this be part of the switch too? Feels reasonable that it could be for top-level, though in-loop table sizes would balloon since they\u0027d have to include -2.",
+      "range": {
+        "startLine": 861,
+        "startChar": 9,
+        "endLine": 861,
+        "endChar": 19
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a650766_473dd7c9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-10T16:36:47Z",
+      "side": 1,
+      "message": "Not 100% sure this is valid, feels like it should be though.",
+      "range": {
+        "startLine": 878,
+        "startChar": 6,
+        "endLine": 878,
+        "endChar": 29
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eac1d92_548a8420",
+        "filename": "src/interpreter/bytecode-switch-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-10T16:36:47Z",
+      "side": 1,
+      "message": "I might rename this to \"JumpTable\" or \"TargetTable\" to make it more clear/reusable.",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26570ee_f43bf1b7",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForOfLoop.golden",
+        "patchSetId": 6
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-10T16:36:47Z",
+      "side": 1,
+      "message": "This actually uses more bytes than the jump, because of the Ldar :/",
+      "range": {
+        "startLine": 1637,
+        "startChar": 0,
+        "endLine": 1639,
+        "endChar": 55
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
