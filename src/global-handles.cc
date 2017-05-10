@@ -182,6 +182,11 @@ class GlobalHandles::Node {
            (state() == NEAR_DEATH && weakness_type() == FINALIZER_WEAK);
   }
 
+  bool IsUncollectableWeakRetainer() {
+    return IsWeakRetainer() && !is_independent() &&
+           !HeapObject::IsUnmodifiedApiObject(*location());
+  }
+
   void MarkPending() {
     DCHECK(state() == WEAK);
     set_state(PENDING);
@@ -639,9 +644,9 @@ void GlobalHandles::IdentifyWeakHandles(WeakSlotCallback f) {
 void GlobalHandles::IterateNewSpaceStrongAndDependentRoots(RootVisitor* v) {
   for (int i = 0; i < new_space_nodes_.length(); ++i) {
     Node* node = new_space_nodes_[i];
-    if (node->IsStrongRetainer() ||
-        (node->IsWeakRetainer() && !node->is_independent() &&
-         node->is_active())) {
+    if (node->IsStrongRetainer() || node->IsUncollectableWeakRetainer()) {
+      // Set the node as active for subsequent iterations.
+      node->set_active(true);
       v->VisitRootPointer(Root::kGlobalHandles, node->location());
     }
   }
@@ -678,18 +683,6 @@ void GlobalHandles::IterateNewSpaceWeakIndependentRoots(RootVisitor* v) {
     }
   }
 }
-
-
-void GlobalHandles::IdentifyWeakUnmodifiedObjects(
-    WeakSlotCallback is_unmodified) {
-  for (int i = 0; i < new_space_nodes_.length(); ++i) {
-    Node* node = new_space_nodes_[i];
-    if (node->IsWeak() && !is_unmodified(node->location())) {
-      node->set_active(true);
-    }
-  }
-}
-
 
 void GlobalHandles::MarkNewSpaceWeakUnmodifiedObjectsPending(
     WeakSlotCallbackWithHeap is_unscavenged) {
