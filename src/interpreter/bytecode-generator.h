@@ -21,6 +21,7 @@ namespace interpreter {
 
 class GlobalDeclarationsBuilder;
 class LoopBuilder;
+class BytecodeSwitchTable;
 
 class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
  public:
@@ -122,10 +123,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildThrowReferenceError(const AstRawString* name);
   void BuildHoleCheckForVariableAssignment(Variable* variable, Token::Value op);
 
-  // Build jump to targets[value], where
-  // start_index <= value < start_index + size.
-  void BuildIndexedJump(Register value, size_t start_index, size_t size,
-                        ZoneVector<BytecodeLabel>& targets);
+  // Build indexed switch of |value| using the given switch table.
+  void BuildIndexedJump(Register value, BytecodeSwitchTable* table);
 
   void BuildNewLocalActivationContext();
   void BuildLocalActivationContextInitialization();
@@ -155,9 +154,12 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitModuleNamespaceImports();
 
   // Visit the header/body of a loop iteration.
-  void VisitIterationHeader(IterationStatement* stmt,
-                            LoopBuilder* loop_builder);
+  void VisitIterationHeader(
+      IterationStatement* stmt, LoopBuilder* loop_builder,
+      BytecodeSwitchTable** parent_generator_switch_table_);
   void VisitIterationBody(IterationStatement* stmt, LoopBuilder* loop_builder);
+  void VisitIterationEnd(IterationStatement* stmt, LoopBuilder* loop_builder,
+                         BytecodeSwitchTable* parent_generator_switch_table_);
 
   // Visit a statement and switch scopes, the context is in the accumulator.
   void VisitInScope(Statement* stmt, Scope* scope);
@@ -238,7 +240,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   ContextScope* execution_context_;
   ExpressionResultScope* execution_result_;
 
-  ZoneVector<BytecodeLabel> generator_resume_points_;
+  BytecodeSwitchTable* generator_switch_table_;
   Register generator_state_;
   int loop_depth_;
 };
