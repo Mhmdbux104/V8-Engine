@@ -15,9 +15,11 @@ snippet: "
 "
 frame size: 17
 parameter count: 2
-bytecode array length: 262
+bytecode array length: 265
 bytecodes: [
   /*   10 E> */ B(StackCheck),
+                B(LdaTheHole),
+                B(Star), R(2),
                 B(LdaZero),
                 B(Star), R(6),
                 B(Mov), R(context), R(13),
@@ -141,9 +143,9 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [7, 124, 130],
-  [10, 88, 90],
-  [190, 200, 202],
+  [10, 127, 133],
+  [13, 91, 93],
+  [193, 203, 205],
 ]
 
 ---
@@ -339,9 +341,11 @@ snippet: "
 "
 frame size: 15
 parameter count: 2
-bytecode array length: 280
+bytecode array length: 283
 bytecodes: [
   /*   10 E> */ B(StackCheck),
+                B(LdaTheHole),
+                B(Star), R(0),
                 B(LdaZero),
                 B(Star), R(4),
                 B(Mov), R(context), R(11),
@@ -476,9 +480,9 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [7, 142, 148],
-  [10, 106, 108],
-  [208, 218, 220],
+  [10, 145, 151],
+  [13, 109, 111],
+  [211, 221, 223],
 ]
 
 ---
@@ -490,9 +494,13 @@ snippet: "
 "
 frame size: 20
 parameter count: 2
-bytecode array length: 300
+bytecode array length: 306
 bytecodes: [
   /*   10 E> */ B(StackCheck),
+                B(LdaTheHole),
+                B(Star), R(3),
+                B(LdaTheHole),
+                B(Star), R(4),
                 B(LdaZero),
                 B(Star), R(9),
                 B(Mov), R(context), R(16),
@@ -634,9 +642,9 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [7, 162, 168],
-  [10, 126, 128],
-  [228, 238, 240],
+  [13, 168, 174],
+  [16, 132, 134],
+  [234, 244, 246],
 ]
 
 ---
