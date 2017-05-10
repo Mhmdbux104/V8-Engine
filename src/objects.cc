@@ -58,6 +58,7 @@
 #include "src/objects/code-cache-inl.h"
 #include "src/objects/compilation-cache-inl.h"
 #include "src/objects/frame-array-inl.h"
+#include "src/objects/hash-table.h"
 #include "src/property-descriptor.h"
 #include "src/prototype.h"
 #include "src/regexp/jsregexp.h"
@@ -18819,6 +18820,165 @@ template Handle<OrderedHashMap> OrderedHashTable<OrderedHashMap, 2>::Clear(
 
 template bool OrderedHashTable<OrderedHashMap, 2>::HasKey(
     Handle<OrderedHashMap> table, Handle<Object> key);
+
+template <>
+Handle<SmallOrderedHashSet>
+SmallOrderedHashTable<SmallOrderedHashSet, 1>::Allocate(
+    Isolate* isolate, int capacity, PretenureFlag pretenure) {
+  return isolate->factory()->NewSmallOrderedHashSet(capacity, pretenure);
+}
+
+template <class Derived, int entrysize>
+void SmallOrderedHashTable<Derived, entrysize>::Initialize(int capacity) {
+  int num_buckets = capacity / kLoadFactor;
+  int num_chains = capacity;
+
+  SetNumberOfBuckets(num_buckets);
+  SetNumberOfElements(0);
+  SetNumberOfDeletedElements(0);
+
+  for (int i = 0; i < num_buckets; ++i) {
+    SetBucketValue(i, SmallOrderedHashSet::kNotFound);
+  }
+
+  for (int i = 0; i < num_chains; ++i) {
+    SetChainValue(i, SmallOrderedHashSet::kNotFound);
+  }
+}
+
+template <class Derived, int entrysize>
+Handle<Derived> SmallOrderedHashTable<Derived, entrysize>::Add(
+    Handle<Derived> table, Handle<Object> key) {
+  int hash = Object::GetOrCreateHash(table->GetIsolate(), key)->value();
+  int entry = table->HashToEntry(hash);
+  // Walk the chain of the bucket and try finding the key.
+  while (entry != kNotFound) {
+    Object* candidate_key = table->KeyAt(entry);
+    // Do not add if we have the key already
+    if (candidate_key->SameValueZero(*key)) return table;
+    entry = table->GetChainValue(entry);
+  }
+
+  int nof = table->NumberOfElements();
+  int nod = table->NumberOfDeletedElements();
+  int capacity = table->Capacity();
+
+  if ((nof + nod) >= capacity) {
+    table = Derived::Grow(table);
+    nof = table->NumberOfElements();
+  }
+
+  // Read the existing bucket values.
+  int bucket = table->HashToBucket(hash);
+  int previous_entry = table->HashToEntry(hash);
+
+  // Insert a new entry at the end,
+  int new_entry = nof + table->NumberOfDeletedElements();
+  // TODO(gsathya): Add support for entrysize > 1.
+  table->SetDataEntry(new_entry, *key);
+  table->SetChainValue(new_entry, previous_entry);
+
+  // Point the bucket to the new entry,
+  table->SetBucketValue(bucket, new_entry);
+
+  // and update book keeping.
+  table->SetNumberOfElements(nof + 1);
+
+  return table;
+}
+
+template <class Derived, int entrysize>
+bool SmallOrderedHashTable<Derived, entrysize>::HasKey(Handle<Derived> table,
+                                                       Handle<Object> key) {
+  DisallowHeapAllocation no_gc;
+  Isolate* isolate = table->GetIsolate();
+  Object* raw_key = *key;
+  int entry = table->KeyToFirstEntry(isolate, raw_key);
+  // Walk the chain in the bucket to find the key.
+  while (entry != kNotFound) {
+    Object* candidate_key = table->KeyAt(entry);
+    if (candidate_key->SameValueZero(raw_key)) return true;
+    entry = table->GetChainValue(entry);
+  }
+  return false;
+}
+
+template <class Derived, int entrysize>
+Handle<Derived> SmallOrderedHashTable<Derived, entrysize>::Rehash(
+    Handle<Derived> table, int new_capacity) {
+  Isolate* isolate = table->GetIsolate();
+
+  Handle<Derived> new_table =
+      SmallOrderedHashTable<Derived, entrysize>::Allocate(
+          isolate, new_capacity,
+          isolate->heap()->InNewSpace(*table) ? NOT_TENURED : TENURED);
+  int nof = table->NumberOfElements();
+  int nod = table->NumberOfDeletedElements();
+  int new_entry = 0;
+
+  DisallowHeapAllocation no_gc;
+  for (int old_entry = 0; old_entry < (nof + nod); ++old_entry) {
+    Object* key = table->KeyAt(old_entry);
+    if (key->IsTheHole(isolate)) {
+      continue;
+    }
+
+    int hash = Smi::cast(key->GetHash())->value();
+    int bucket = new_table->HashToBucket(hash);
+    int chain_entry = new_table->GetBucketValue(bucket);
+    new_table->SetBucketValue(bucket, new_entry);
+
+    for (int i = 0; i < kEntrySize; ++i) {
+      Object* value = table->GetDataEntry(old_entry + i);
+      new_table->SetDataEntry(new_entry + i, value);
+    }
+    new_table->SetChainValue(new_entry, chain_entry);
+    ++new_entry;
+  }
+
+  new_table->SetNumberOfElements(nof);
+
+  return new_table;
+}
+
+template <class Derived, int entrysize>
+Handle<Derived> SmallOrderedHashTable<Derived, entrysize>::Grow(
+    Handle<Derived> table) {
+  int nod = table->NumberOfDeletedElements();
+  int capacity = table->Capacity();
+  int new_capacity = capacity;
+
+  // Don't need to grow if we can simply clear out deleted entries instead.
+  // Note that we can't compact in place, though, so we always allocate
+  // a new table.
+  if (nod < (capacity >> 1)) {
+    new_capacity = capacity << 1;
+
+    // The max capacity of our table is 254. We special case for 256 to
+    // account for our growth strategy, otherwise we would only fill up
+    // to 128 entries in our table.
+    if (new_capacity == 256) {
+      new_capacity = 254;
+    }
+
+    // TODO(gsathya): Transition to OrderedHashTable for size > 256.
+  }
+
+  return Rehash(table, new_capacity);
+}
+
+template bool SmallOrderedHashTable<SmallOrderedHashSet, 1>::HasKey(
+    Handle<SmallOrderedHashSet> table, Handle<Object> key);
+template Handle<SmallOrderedHashSet>
+SmallOrderedHashTable<SmallOrderedHashSet, 1>::Add(
+    Handle<SmallOrderedHashSet> table, Handle<Object> key);
+template Handle<SmallOrderedHashSet>
+SmallOrderedHashTable<SmallOrderedHashSet, 1>::Rehash(
+    Handle<SmallOrderedHashSet> table, int new_capacity);
+template Handle<SmallOrderedHashSet> SmallOrderedHashTable<
+    SmallOrderedHashSet, 1>::Grow(Handle<SmallOrderedHashSet> table);
+template void SmallOrderedHashTable<SmallOrderedHashSet, 1>::Initialize(
+    int capacity);
 
 template<class Derived, class TableType>
 void OrderedHashTableIterator<Derived, TableType>::Transition() {
