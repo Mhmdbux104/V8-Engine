@@ -22,6 +22,30 @@
       "revId": "ce8db2d5a64997d37548909929cdd87ad33fd958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b23a64_c64a01a2",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-11T09:47:37Z",
+      "side": 1,
+      "message": "This would be a name clash in the implementation of DecodeVarInt32::ReadBytes below.",
+      "parentUuid": "de7035a4_749ec209",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "ce8db2d5a64997d37548909929cdd87ad33fd958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
