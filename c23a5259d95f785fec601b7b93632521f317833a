@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8c6e732f_09857f92",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-11T07:33:39Z",
+      "side": 1,
+      "message": "I switched everything to Vector now. Thanks for noticing this.",
+      "parentUuid": "087f55f7_41a1e67a",
+      "revId": "c23a5259d95f785fec601b7b93632521f317833a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "019bcad6_84ffaeff",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 13
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a6c61d57_5b9213e7",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-11T07:33:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "019bcad6_84ffaeff",
+      "revId": "c23a5259d95f785fec601b7b93632521f317833a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c30bccc0_6fb1532d",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 13
@@ -47,6 +83,24 @@
       "writtenOn": "2017-05-10T15:50:08Z",
       "side": 1,
       "message": "if we standardize on Vector, shouldn;\u0027t begin/end be replaced by a single Vector\u003cconst uint8_t\u003e?",
+      "revId": "c23a5259d95f785fec601b7b93632521f317833a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5595621_c9ce8161",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-11T07:33:39Z",
+      "side": 1,
+      "message": "indeed, done.",
+      "parentUuid": "c30bccc0_6fb1532d",
       "revId": "c23a5259d95f785fec601b7b93632521f317833a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
