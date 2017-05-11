@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09e5e132_e9be583e",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 1425,
+        "startChar": 0,
+        "endLine": 1425,
+        "endChar": 80
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc27026_1d7b9900",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "Also unused?",
+      "range": {
+        "startLine": 1434,
+        "startChar": 27,
+        "endLine": 1434,
+        "endChar": 55
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4d92bc_bc9d0a37",
+        "filename": "src/interpreter/bytecode-array-writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "Could we do this when constructing the BytecodeSwitchTable ?  That way we could output the table_index operand correctly in bytecode-array-builder and could avoid having to update the operand here (it would also avoid the need for set_table_index).",
+      "range": {
+        "startLine": 428,
+        "startChar": 32,
+        "endLine": 428,
+        "endChar": 69
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "183ffb9d_c90fe9b1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "nit - move this to FunctionLiteral in ast.h? Maybe call it FunctionLiteral::CanResume or similar?",
+      "range": {
+        "startLine": 719,
+        "startChar": 5,
+        "endLine": 719,
+        "endChar": 31
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84d0008_47c57ee7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "+1. How invasive would this be to do?",
+      "range": {
+        "startLine": 827,
+        "startChar": 4,
+        "endLine": 828,
+        "endChar": 48
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36cc2f18_d12b7cbf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "nit - can you rename this generator_context",
+      "range": {
+        "startLine": 882,
+        "startChar": 11,
+        "endLine": 882,
+        "endChar": 16
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2df028fa_13894fd8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "I\u0027m not particularly keen on having these BytecodeSwitchTable\u0027s in the unrelated Visit*Loop functions. As mentioned above, could they be hidden in a scoped object or the loop builder itself?",
+      "range": {
+        "startLine": 1230,
+        "startChar": 2,
+        "endLine": 1230,
+        "endChar": 52
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286f2619_cc5a1485",
+        "filename": "src/interpreter/bytecode-switch-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "Remove file,unnecessary?",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ec46c8_84c74a2f",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "nit - SwitchOnSmi ?",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 18
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4f37d6_be70ff2d",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "Hmm, could we have a seperate tag for the switch table nodes so that we only ignore switch nodes (and still check for any duplicate non-switch Smis?",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17178ea_32c6878c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "the number",
+      "range": {
+        "startLine": 2971,
+        "startChar": 11,
+        "endLine": 2971,
+        "endChar": 17
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93032d22_065ea195",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-11T14:02:21Z",
+      "side": 1,
+      "message": "fallthrough by dispatching to the next bytecode.",
+      "range": {
+        "startLine": 2974,
+        "startChar": 46,
+        "endLine": 2975,
+        "endChar": 37
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
