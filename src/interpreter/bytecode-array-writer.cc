@@ -9,6 +9,7 @@
 #include "src/interpreter/bytecode-node.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/interpreter/bytecode-source-info.h"
+#include "src/interpreter/bytecode-switch-table.h"
 #include "src/interpreter/constant-array-builder.h"
 #include "src/log.h"
 #include "src/objects-inl.h"
@@ -79,6 +80,20 @@ void BytecodeArrayWriter::WriteJump(BytecodeNode* node, BytecodeLabel* label) {
   EmitJump(node, label);
 }
 
+void BytecodeArrayWriter::WriteSwitch(BytecodeNode* node,
+                                      BytecodeSwitchTable* switch_table) {
+  DCHECK(Bytecodes::IsSwitch(node->bytecode()));
+
+  // TODO(rmcilroy): For switch tables we could also mark the table as dead,
+  // thereby avoiding emitting dead code when we bind the entries.
+  if (exit_seen_in_block_) return;  // Don't emit dead code.
+  UpdateExitSeenInBlock(node->bytecode());
+  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid());
+
+  UpdateSourcePositionTable(node);
+  EmitSwitch(node, switch_table);
+}
+
 void BytecodeArrayWriter::BindLabel(BytecodeLabel* label) {
   size_t current_offset = bytecodes()->size();
   if (label->is_forward_target()) {
@@ -104,6 +119,22 @@ void BytecodeArrayWriter::BindLabel(const BytecodeLabel& target,
   InvalidateLastBytecode();
   // exit_seen_in_block_ was reset when target was bound, so shouldn't be
   // changed here.
+}
+
+void BytecodeArrayWriter::BindSwitchTableEntry(
+    BytecodeSwitchTable* switch_table, int index) {
+  DCHECK(!switch_table->is_bound(index));
+
+  size_t current_offset = bytecodes()->size();
+  size_t relative_jump = current_offset - switch_table->switch_offset();
+
+  constant_array_builder()->SetDeferredAt(
+      switch_table->ConstantPoolEntryFor(index),
+      Smi::FromInt(static_cast<int>(relative_jump)));
+  switch_table->mark_bound(index);
+
+  InvalidateLastBytecode();
+  exit_seen_in_block_ = false;  // Starting a new basic block.
 }
 
 void BytecodeArrayWriter::UpdateSourcePositionTable(
@@ -384,6 +415,23 @@ void BytecodeArrayWriter::EmitJump(BytecodeNode* node, BytecodeLabel* label) {
         break;
     }
   }
+  EmitBytecode(node);
+}
+
+void BytecodeArrayWriter::EmitSwitch(BytecodeNode* node,
+                                     BytecodeSwitchTable* switch_table) {
+  DCHECK(Bytecodes::IsSwitch(node->bytecode()));
+  DCHECK_EQ(0u, node->operand(0));
+
+  size_t current_offset = bytecodes()->size();
+  size_t table_index =
+      constant_array_builder()->InsertDeferred(switch_table->size());
+
+  switch_table->set_switch_offset(current_offset);
+  switch_table->set_table_index(table_index);
+
+  node->update_operand0(static_cast<uint32_t>(table_index));
+
   EmitBytecode(node);
 }
 

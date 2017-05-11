@@ -9,6 +9,7 @@
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-label.h"
 #include "src/interpreter/bytecode-register-allocator.h"
+#include "src/interpreter/bytecode-switch-table.h"
 #include "src/objects-inl.h"
 #include "test/unittests/test-utils.h"
 
@@ -277,6 +278,10 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
         .LoadLiteral(ast_factory.prototype_string())
         .JumpIfJSReceiver(&end[10]);
   }
+
+  // Emit Smi table switch bytecode.
+  BytecodeSwitchTable* switch_table = BytecodeSwitchTable::New(zone(), 1, 0);
+  builder.SwitchOnSmi(switch_table).Bind(switch_table, 0);
 
   // Emit set pending message bytecode.
   builder.SetPendingMessage();

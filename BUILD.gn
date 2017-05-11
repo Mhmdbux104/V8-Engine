@@ -1673,6 +1673,8 @@ v8_source_set("v8_base") {
     "src/interpreter/bytecode-register.h",
     "src/interpreter/bytecode-source-info.cc",
     "src/interpreter/bytecode-source-info.h",
+    "src/interpreter/bytecode-switch-table.cc",
+    "src/interpreter/bytecode-switch-table.h",
     "src/interpreter/bytecode-traits.h",
     "src/interpreter/bytecodes.cc",
     "src/interpreter/bytecodes.h",
