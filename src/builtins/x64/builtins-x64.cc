@@ -3197,6 +3197,30 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
   __ jmp(r11);
 }
 
+void Builtins::Generate_EnterLiftoffFrame(MacroAssembler* masm) {
+  // Create a frame for liftoff execution, big enough to hold all stack values.
+  // TODO(clemensh): Add new frame type for liftoff.
+  masm->EnterFrame(StackFrame::INTERPRETED);
+  // Allocate frame space for locals and the value stack (second parameter
+  // passed in rcx).
+  // Locals will be referenced based on fp, the value stack based on the
+  // (moving) sp, passed to {StartLiftoffFunction}.
+  __ subp(rsp, rcx);
+
+  // Now jump to the stub for initializing the function (local variables, ...)
+  // and dispatch to the first opcode handler.
+  // Pass sp as second parameter (in rcx).
+  __ movp(rcx, rsp);
+  __ jmp(__ isolate()->builtins()->StartLiftoffFunction(),
+         RelocInfo::CODE_TARGET);
+}
+
+void Builtins::Generate_LeaveLiftoffFrame(MacroAssembler* masm) {
+  // TODO(clemensh): Add new frame type for liftoff.
+  masm->LeaveFrame(StackFrame::INTERPRETED);
+  __ Ret();
+}
+
 #undef __
 
 }  // namespace internal

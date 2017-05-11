@@ -628,6 +628,34 @@ void InterpreterCEntryDescriptor::InitializePlatformIndependent(
                                       machine_types);
 }
 
+void LiftoffDispatchDescriptor::InitializePlatformIndependent(
+    CallInterfaceDescriptorData* data) {
+  MachineType machine_types[] = {MachineType::Int64(),    // kAccumulatorGp
+                                 //MachineType::Float64(),  // kAccumulatorFp
+                                 MachineType::Pointer(),  // kPc
+                                 MachineType::Pointer(),  // kSp
+                                 MachineType::Pointer(),  // kDispatchTable
+                                 MachineType::TaggedPointer()};  // kSideTable
+  data->InitializePlatformIndependent(arraysize(machine_types), 0,
+                                      machine_types);
+}
+
+void EnterLiftoffFrameDescriptor::InitializePlatformIndependent(
+    CallInterfaceDescriptorData* data) {
+  MachineType machine_types[] = {MachineType::TaggedPointer(),  // kSideTable
+                                 MachineType::Uint32()};        // kStackSize
+  data->InitializePlatformIndependent(arraysize(machine_types), 0,
+                                      machine_types);
+}
+
+void StartLiftoffFunctionDescriptor::InitializePlatformIndependent(
+    CallInterfaceDescriptorData* data) {
+  MachineType machine_types[] = {MachineType::TaggedPointer(),  // kSideTable
+                                 MachineType::Pointer()};       // kSp
+  data->InitializePlatformIndependent(arraysize(machine_types), 0,
+                                      machine_types);
+}
+
 void FrameDropperTrampolineDescriptor::InitializePlatformIndependent(
     CallInterfaceDescriptorData* data) {
   // New FP value.

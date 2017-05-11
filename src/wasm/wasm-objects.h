@@ -543,6 +543,7 @@ class WasmDebugInfo : public FixedArray {
     kInstance,
     kInterpreterHandle,
     kInterpretedFunctions,
+    kStackMaps,
     kFieldCount
   };
 

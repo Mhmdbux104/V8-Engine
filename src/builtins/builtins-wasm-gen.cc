@@ -5,10 +5,11 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/code-stub-assembler.h"
 #include "src/objects-inl.h"
+#include "src/wasm/interpreter/liftoff.h"
 #include "src/wasm/wasm-opcodes.h"
 
-namespace v8 {
-namespace internal {
+using namespace v8::internal;
+using namespace v8::internal::wasm;
 
 typedef compiler::Node Node;
 
@@ -25,6 +26,3 @@ TF_BUILTIN(WasmStackGuard, CodeStubAssembler) {
   }
 FOREACH_WASM_TRAPREASON(DECLARE_ENUM)
 #undef DECLARE_ENUM
-
-}  // namespace internal
-}  // namespace v8

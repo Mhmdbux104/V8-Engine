@@ -1243,6 +1243,7 @@
         'runtime/runtime-intl.cc',
         'runtime/runtime-internal.cc',
         'runtime/runtime-interpreter.cc',
+        'runtime/runtime-liftoff.cc',
         'runtime/runtime-literals.cc',
         'runtime/runtime-liveedit.cc',
         'runtime/runtime-maths.cc',

@@ -354,6 +354,29 @@ void InterpreterCEntryDescriptor::InitializePlatformSpecific(
   data->InitializePlatformSpecific(arraysize(registers), registers);
 }
 
+void LiftoffDispatchDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  // TODO(clemensh): Find out how to pass XMMRegister here.
+  Register registers[] = {kLiftoffAccumulatorGpRegister,
+                          // kLiftoffAccumulatorFpRegister,
+                          kLiftoffPcRegister, kLiftoffSpRegister,
+                          kLiftoffDispatchTableRegister,
+                          kLiftoffSideTableRegister};
+  data->InitializePlatformSpecific(arraysize(registers), registers);
+}
+
+void EnterLiftoffFrameDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  Register registers[] = {kLiftoffSideTableRegister, kLiftoffStackSizeRegister};
+  data->InitializePlatformSpecific(arraysize(registers), registers);
+}
+
+void StartLiftoffFunctionDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  Register registers[] = {kLiftoffSideTableRegister, kLiftoffSpRegister};
+  data->InitializePlatformSpecific(arraysize(registers), registers);
+}
+
 void ResumeGeneratorDescriptor::InitializePlatformSpecific(
     CallInterfaceDescriptorData* data) {
   Register registers[] = {

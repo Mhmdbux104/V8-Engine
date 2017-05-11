@@ -544,13 +544,15 @@ constexpr WasmCodePosition kNoCodePosition = -1;
 
 enum WasmOpcode {
 // Declare expression opcodes.
+// clang-format off
 #define DECLARE_NAMED_ENUM(name, opcode, sig) kExpr##name = opcode,
   FOREACH_OPCODE(DECLARE_NAMED_ENUM)
 #undef DECLARE_NAMED_ENUM
 #define DECLARE_PREFIX(name, opcode) k##name##Prefix = opcode,
-      FOREACH_PREFIX(DECLARE_PREFIX)
+  FOREACH_PREFIX(DECLARE_PREFIX)
 #undef DECLARE_PREFIX
 };
+// clang-format on
 
 // The reason for a trap.
 #define FOREACH_WASM_TRAPREASON(V) \
