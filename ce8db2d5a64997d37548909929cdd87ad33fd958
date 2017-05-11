@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de7035a4_749ec209",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-11T08:30:58Z",
+      "side": 1,
+      "message": "I would prefer \"bytes_read_\".",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "ce8db2d5a64997d37548909929cdd87ad33fd958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
