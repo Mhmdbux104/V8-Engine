@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "1a948c4d_6bc1a962",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-05-11T08:34:56Z",
+      "side": 1,
+      "message": "It\u0027s fine with me to remove this function now.",
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08dc9559_187e1932",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -82,6 +99,30 @@
       "writtenOn": "2017-05-10T16:36:47Z",
       "side": 1,
       "message": "Default could instead be a fall-through -- better for this case, possibly worse for general switch in the future.",
+      "range": {
+        "startLine": 827,
+        "startChar": 2,
+        "endLine": 827,
+        "endChar": 9
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9e1dd8f_71a5478e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-05-11T08:34:56Z",
+      "side": 1,
+      "message": "We could emit this default case only for debug code, since it should never happen.",
+      "parentUuid": "08dc9559_187e1932",
       "range": {
         "startLine": 827,
         "startChar": 2,
@@ -117,6 +158,30 @@
     },
     {
       "key": {
+        "uuid": "4ae84b21_1ba2b630",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-05-11T08:34:56Z",
+      "side": 1,
+      "message": "Right, that\u0027s a strong argument against moving it into the switch, isn\u0027t it?",
+      "parentUuid": "0fc74192_943f120b",
+      "range": {
+        "startLine": 861,
+        "startChar": 9,
+        "endLine": 861,
+        "endChar": 19
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a650766_473dd7c9",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -128,6 +193,30 @@
       "writtenOn": "2017-05-10T16:36:47Z",
       "side": 1,
       "message": "Not 100% sure this is valid, feels like it should be though.",
+      "range": {
+        "startLine": 878,
+        "startChar": 6,
+        "endLine": 878,
+        "endChar": 29
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dc5d6f5_063b4c28",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-05-11T08:34:56Z",
+      "side": 1,
+      "message": "Yes, it should be. This is related to my comment in Adam\u0027s CL:\nhttps://chromium-review.googlesource.com/c/500507/#message-1175c20cef25affdd7839decf1134f86ff2cbf14\n\nNote that it only affects async functions, since JS generator functions always suspend at least once.\n\nI\u0027d prefer to move this condition out of VisitGeneratorPrologue into the surrounding conditional, or, alternatively, move the surrounding condition into VisitGeneratorPrologue.",
+      "parentUuid": "0a650766_473dd7c9",
       "range": {
         "startLine": 878,
         "startChar": 6,
@@ -157,6 +246,23 @@
         "endLine": 20,
         "endChar": 43
       },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d82d446_258a83f9",
+        "filename": "src/interpreter/bytecode-switch-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-05-11T08:34:56Z",
+      "side": 1,
+      "message": "Please add a comment explaining index_base.",
       "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
