@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8fb63f8_0475c3c1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-11T12:19:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "035f901a_a9844e1f",
+      "range": {
+        "startLine": 2176,
+        "startChar": 16,
+        "endLine": 2176,
+        "endChar": 26
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "664fcf20_d5db4414",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 6
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "27c2c0b0_92affe30",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-11T12:19:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f593c22f_fc24dbab",
+      "range": {
+        "startLine": 762,
+        "startChar": 36,
+        "endLine": 762,
+        "endChar": 44
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a948c4d_6bc1a962",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -85,6 +133,24 @@
       "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c527926_bd0e1b15",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-11T12:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a948c4d_6bc1a962",
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "86679ea6_7cc5e794",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-11T12:19:41Z",
+      "side": 1,
+      "message": "Changed to a fallthrough, we can\u0027t currently gate this behind debug-only because bytecode expectations files will differ for debug/release builds, but we\u0027ve been talking offline about changing that.",
+      "parentUuid": "b9e1dd8f_71a5478e",
+      "range": {
+        "startLine": 827,
+        "startChar": 2,
+        "endLine": 827,
+        "endChar": 9
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fc74192_943f120b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -179,6 +269,30 @@
       "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d9552f_cd671e96",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-11T12:19:41Z",
+      "side": 1,
+      "message": "Agreed. Instead, I\u0027m making the fallthrough assume that state \u003d\u003d kGeneratorExecuting, with an assert if it doesn\u0027t",
+      "parentUuid": "4ae84b21_1ba2b630",
+      "range": {
+        "startLine": 861,
+        "startChar": 9,
+        "endLine": 861,
+        "endChar": 19
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +343,30 @@
     },
     {
       "key": {
+        "uuid": "d92d42af_f6f7806b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-11T12:19:41Z",
+      "side": 1,
+      "message": "Done, checking suspend_count rather than IsResumableFunction (with a DCHECK for the latter) so that the no-suspend async function case works well.",
+      "parentUuid": "7dc5d6f5_063b4c28",
+      "range": {
+        "startLine": 878,
+        "startChar": 6,
+        "endLine": 878,
+        "endChar": 29
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eac1d92_548a8420",
         "filename": "src/interpreter/bytecode-switch-table.h",
         "patchSetId": 6
@@ -269,6 +407,24 @@
     },
     {
       "key": {
+        "uuid": "184529ab_605234e8",
+        "filename": "src/interpreter/bytecode-switch-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-11T12:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d82d446_258a83f9",
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e26570ee_f43bf1b7",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForOfLoop.golden",
         "patchSetId": 6
@@ -289,6 +445,30 @@
       "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "345026b6_90a07b09",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForOfLoop.golden",
+        "patchSetId": 6
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-11T12:19:41Z",
+      "side": 1,
+      "message": "Won\u0027t be the case after we gate generating the abort behind a debug flag.",
+      "parentUuid": "e26570ee_f43bf1b7",
+      "range": {
+        "startLine": 1637,
+        "startChar": 0,
+        "endLine": 1639,
+        "endChar": 55
+      },
+      "revId": "f5083ce63292a7461e3b9f3753d500711b4d1aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
