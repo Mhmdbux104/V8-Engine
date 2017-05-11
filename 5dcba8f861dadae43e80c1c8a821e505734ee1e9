@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4668d4c2_f3aaed7f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2444,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-11T23:45:39Z",
+      "side": 1,
+      "message": "Using new.target is still not working, for reasons I\u0027m not entirely sure of, but besides this I think it works.",
+      "revId": "5dcba8f861dadae43e80c1c8a821e505734ee1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
