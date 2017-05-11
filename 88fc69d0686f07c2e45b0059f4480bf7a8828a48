@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "a9389375_cbeec955",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-11T07:09:27Z",
+      "side": 1,
+      "message": "Not sure if this patchset is already intended to land - did this change get lost somewhere?",
+      "parentUuid": "aeb1b8dc_21ecb336",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59f7caac_2625482c",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 8
@@ -206,6 +224,24 @@
       "writtenOn": "2017-05-09T11:17:28Z",
       "side": 1,
       "message": "Maybe we could add HeapNumberAdd to CSA to make this and above more readable.",
+      "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c2f250c_18faf125",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-11T07:09:27Z",
+      "side": 1,
+      "message": "Likewise, or maybe a helper method in PromiseBuiltinsAssembler since MutableHeapNumbers are somewhat of a special case.",
+      "parentUuid": "5a974045_d29f67ad",
       "revId": "88fc69d0686f07c2e45b0059f4480bf7a8828a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
