@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c76bdd7_dfa6eb14",
+        "filename": "src/factory.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "nit: DCHECK_LE(0, size);",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597ad52b_f5ab4282",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3068,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "technically not an OOM, this should be just an UNREACHABLE",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6566278_5184e3a7",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18826,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "how about creating a static property kEntrySize on the subclasses? One template parameter less to worry about...",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69003a54_f84ad485",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18846,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "This would definitely be a case for memset, we\u0027re only setting raw byte values here.\nYou could add a DCHECK for the extreme values to make sure that they have been properly initialized to kNotFound.",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7eef93c_d20db2ee",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18892,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "Given that this method doesn\u0027t allocate we could use raw pointers and make it an instance-method.\nWDYT? This would make it also very easy to share the code with a simple fast C-calling stub.",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ccf7051_050a07e6",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18908,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "\"byte new_capacity\" or DHCECK_LT(new_capacity, kNotFound)",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf3664a_80e801d8",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18919,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "I\u0027d prefer having an additional scope for the no_gc();",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082f0e51_e840a2b6",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18922,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "nit: a single-line if() continue; should just be fine here :P",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ced2b50f_df4f5cd9",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18928,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "stick with either bucket or chain, this might be confusing for the naive reader :)",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72f91060_620ba162",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18954,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "nit: use table-\u003eNumberOfDeletedElements() directlym makes reading easier",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bcc447e_f38a1b0b",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18960,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "no raw int constants please: new_capacity \u003e\u003d kNotFound",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa69980b_cae0048c",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18961,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "new_capacity \u003d kNotFound -1;",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caf08634_de8bc424",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "Please group getters/setters",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c828b7c_f3c884ae",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "let\u0027s make this a byte value.",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd85fcf_d0bbb781",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "load factor needs a serious comment :)",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44be81af_78f68e28",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "GetDataEntryOffset",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b233d8_6a7314e5",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T09:49:05Z",
+      "side": 1,
+      "message": "You forgot to commit the removal of the macros in objects-inl.h",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
