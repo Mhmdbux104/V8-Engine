@@ -317,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "a9d3c130_0690cd41",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18928,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T11:13:14Z",
+      "side": 1,
+      "message": "oh right... my bad, a bucket is chain of links :P",
+      "parentUuid": "3cce8966_4c66599a",
+      "revId": "c4308a99d74035f1a58b99a6d9bf9ca6e7f466fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72f91060_620ba162",
         "filename": "src/objects.cc",
         "patchSetId": 8
