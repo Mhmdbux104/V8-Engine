@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3929ebc9_b875915a",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "- check that no bucket points to an invalid chain_link (pointing to the_hole entry).\n- check that no chain_link points to an entry which has the_hole",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2b8748_7776a005",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18853,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "You still have to initialize the data table at this point, I suggest using the_hole, which you can use to validate that no chain_link points to an invalid entry in SmallOrderedHashTableVerify.",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11feda89_4de58685",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18867,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "You could fully share the code with HasKey below if you have a separate helper which takes the hash as separate argument.",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a90092_a48367d5",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18873,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "how about adding a helper for nof+nod, something like Usage()?",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee056abf_d4ac5e7f",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18945,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "You still have to initialize the trailing data entries to the_hole here.",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8672d4_40e95676",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18955,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "Yould could shrink in place, basically you can walk the data_entry and whenever you encounter a the_hole \u003c nod+nof you start swapping-in the next entry + update the bucket table  / chain table accordingly? (in any case, this would be adequate for a follow-up CL)",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d3538b_36069560",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "How about: First chain-link for bucket 1 ?",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f30ef9fe_8010a0b7",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "How about: \"Next chain link for entry 1\" ?",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a91c3e_1f8a08a1",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "As discussed offline: simply switch over the possible capacities and make the actual compilation a constexpr or something like that.\n\nkHeaderSize is in byte (the naming convention suggests: offset \u003d\u003e bytes, index \u003d\u003e words), following this, the method should be called: GetDataTableStartOffset",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248f2697_20ed250d",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "how about slightly more explicit? (also, offset, since we\u0027re talking in bytes here)\nint nof_chain_entries \u003d capacity;\nint padding_offset \u003d kBucketsStartIndex + nof_buckets + nof_chain_entries;",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d722bcd_1cdb014a",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "How about?\nreturn ((padding_offset + kPointerSize - 1) / kPointerSize) * kPointerSize",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301e0eba_ec4e4601",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "GetDataTableStartOffset",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d39f2307_81fb90d5",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "Could you combine this with GetDataEntryOffset? the code is almost the same (module GetDataTableStartIndex call)",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce1a366_32b3c966",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "humm, I\u0027m not convinced by this name, maybe GetFirstBucketEntry is better...\nBucket: a a chain of entries, linked by the chain_link_table (aka colliding entries)\nChain should probably not be used as a name anywhere, because Chain of links \u003d\u003d Bucket.\n\nWe could just name them entries (the thing in the data table)? Which would match a future kEntrySize? As  a result the data table would be the entry table.\n\n... ok, sorry for all the noise :/",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0001bf2b_2519e9e0",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "int entry, int next_entry",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e354c044_955b1642",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "GetNextEntry",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4655ca_39c09e73",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "HashToFirstEntry ?\nActually this would be the last entry (same for the KeyToFirstEntry below), since you point to the last added entry in a bucket, no?",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f18d0e_e44d4575",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "That\u0027s what I would actually call KeyToBucket, then for the lookup you iterate through the entries of the bucket via the linked list.",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6455ce_e6a25194",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "GetChainTableOffset",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f34aec2_5f2f23b8",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "STATIC_ASSERT(kMaxCapacity \u003c kNotFound);",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5238d80b_444ceaf9",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "awesome, thanks!",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "093c60cc_9981d945",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "Just use kBitsPerPointer  instead of kPointerSizeInBits",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4c128f_23b73f4c",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-11T18:09:14Z",
+      "side": 1,
+      "message": "Can you always call set-\u003eSmallOrderedHashSetVerify() after a valid operation?\nYou probably need a macro to check for ifdef HEAP_VERIFY",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
