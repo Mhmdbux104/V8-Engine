@@ -11,9 +11,9 @@ top level: yes
 snippet: "
   import \"bar\";
 "
-frame size: 9
+frame size: 7
 parameter count: 2
-bytecode array length: 140
+bytecode array length: 144
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -50,26 +50,28 @@ bytecodes: [
                 B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   13 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(3),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
-                B(Star), R(5),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
-                B(Star), R(6),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(3), U8(1),
+                B(Star), R(4),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(3), U8(1),
+                B(Star), R(3),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(8),
-                B(Mov), R(5), R(7),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(7), U8(2),
+                B(Star), R(6),
+                B(Mov), R(4), R(5),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(5), U8(2),
   /*   13 S> */ B(Return),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
   /*    0 E> */ B(Throw),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
                 B(StaCurrentContextSlot), U8(6),
                 B(LdaCurrentContextSlot), U8(6),
                 B(Star), R(3),
@@ -88,9 +90,9 @@ handlers: [
 snippet: "
   import {foo} from \"bar\";
 "
-frame size: 9
+frame size: 7
 parameter count: 2
-bytecode array length: 140
+bytecode array length: 144
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -127,26 +129,28 @@ bytecodes: [
                 B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   24 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(3),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
-                B(Star), R(5),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
-                B(Star), R(6),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(3), U8(1),
+                B(Star), R(4),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(3), U8(1),
+                B(Star), R(3),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(8),
-                B(Mov), R(5), R(7),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(7), U8(2),
+                B(Star), R(6),
+                B(Mov), R(4), R(5),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(5), U8(2),
   /*   24 S> */ B(Return),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
   /*    0 E> */ B(Throw),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
                 B(StaCurrentContextSlot), U8(6),
                 B(LdaCurrentContextSlot), U8(6),
                 B(Star), R(3),
@@ -167,9 +171,9 @@ snippet: "
   goo(42);
   { let x; { goo(42) } };
 "
-frame size: 10
+frame size: 8
 parameter count: 2
-bytecode array length: 202
+bytecode array length: 206
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -206,24 +210,26 @@ bytecodes: [
                 B(SuspendGenerator), R(5), U8(0),
                 B(Ldar), R(4),
   /*   64 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(4),
                 B(LdaSmi), I8(-2),
                 B(Star), R(2),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(5), U8(1),
-                B(Star), R(6),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(5), U8(1),
-                B(Star), R(7),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
+                B(Star), R(5),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
+                B(Star), R(4),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(7),
+                B(TestEqualStrictNoFeedback), R(4),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(7),
+                B(TestEqualStrictNoFeedback), R(4),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(9),
-                B(Mov), R(6), R(8),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(8), U8(2),
+                B(Star), R(7),
+                B(Mov), R(5), R(6),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(6), U8(2),
   /*   64 S> */ B(Return),
-                B(Ldar), R(6),
+                B(Ldar), R(5),
   /*    0 E> */ B(Throw),
   /*   32 S> */ B(LdaModuleVariable), I8(-1), U8(0),
                 B(JumpIfNotHole), U8(11),
@@ -273,9 +279,9 @@ snippet: "
   foo++;
   { let x; { foo++ } };
 "
-frame size: 10
+frame size: 8
 parameter count: 2
-bytecode array length: 182
+bytecode array length: 186
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -312,24 +318,26 @@ bytecodes: [
                 B(SuspendGenerator), R(5), U8(0),
                 B(Ldar), R(4),
   /*   49 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(4),
                 B(LdaSmi), I8(-2),
                 B(Star), R(2),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(5), U8(1),
-                B(Star), R(6),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(5), U8(1),
-                B(Star), R(7),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
+                B(Star), R(5),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
+                B(Star), R(4),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(7),
+                B(TestEqualStrictNoFeedback), R(4),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(7),
+                B(TestEqualStrictNoFeedback), R(4),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(9),
-                B(Mov), R(6), R(8),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(8), U8(2),
+                B(Star), R(7),
+                B(Mov), R(5), R(6),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(6), U8(2),
   /*   49 S> */ B(Return),
-                B(Ldar), R(6),
+                B(Ldar), R(5),
   /*    0 E> */ B(Throw),
   /*   17 S> */ B(LdaSmi), I8(42),
   /*   17 E> */ B(StaModuleVariable), I8(1), U8(0),
@@ -371,9 +379,9 @@ snippet: "
   foo++;
   { let x; { foo++ } };
 "
-frame size: 10
+frame size: 8
 parameter count: 2
-bytecode array length: 186
+bytecode array length: 190
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -412,24 +420,26 @@ bytecodes: [
                 B(SuspendGenerator), R(5), U8(0),
                 B(Ldar), R(4),
   /*   49 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(4),
                 B(LdaSmi), I8(-2),
                 B(Star), R(2),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(5), U8(1),
-                B(Star), R(6),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(5), U8(1),
-                B(Star), R(7),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
+                B(Star), R(5),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
+                B(Star), R(4),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(7),
+                B(TestEqualStrictNoFeedback), R(4),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(7),
+                B(TestEqualStrictNoFeedback), R(4),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(9),
-                B(Mov), R(6), R(8),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(8), U8(2),
+                B(Star), R(7),
+                B(Mov), R(5), R(6),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(6), U8(2),
   /*   49 S> */ B(Return),
-                B(Ldar), R(6),
+                B(Ldar), R(5),
   /*    0 E> */ B(Throw),
   /*   17 S> */ B(LdaSmi), I8(42),
   /*   17 E> */ B(StaModuleVariable), I8(1), U8(0),
@@ -471,9 +481,9 @@ snippet: "
   foo++;
   { let x; { foo++ } };
 "
-frame size: 10
+frame size: 8
 parameter count: 2
-bytecode array length: 190
+bytecode array length: 194
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -512,24 +522,26 @@ bytecodes: [
                 B(SuspendGenerator), R(5), U8(0),
                 B(Ldar), R(4),
   /*   51 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(4),
                 B(LdaSmi), I8(-2),
                 B(Star), R(2),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(5), U8(1),
-                B(Star), R(6),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(5), U8(1),
-                B(Star), R(7),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
+                B(Star), R(5),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
+                B(Star), R(4),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(7),
+                B(TestEqualStrictNoFeedback), R(4),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(7),
+                B(TestEqualStrictNoFeedback), R(4),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(9),
-                B(Mov), R(6), R(8),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(8), U8(2),
+                B(Star), R(7),
+                B(Mov), R(5), R(6),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(6), U8(2),
   /*   51 S> */ B(Return),
-                B(Ldar), R(6),
+                B(Ldar), R(5),
   /*    0 E> */ B(Throw),
   /*   19 S> */ B(LdaSmi), I8(42),
   /*   19 E> */ B(StaModuleVariable), I8(1), U8(0),
@@ -569,9 +581,9 @@ handlers: [
 snippet: "
   export default (function () {});
 "
-frame size: 9
+frame size: 7
 parameter count: 2
-bytecode array length: 151
+bytecode array length: 155
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -610,26 +622,28 @@ bytecodes: [
                 B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   32 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(3),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
-                B(Star), R(5),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
-                B(Star), R(6),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(3), U8(1),
+                B(Star), R(4),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(3), U8(1),
+                B(Star), R(3),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(8),
-                B(Mov), R(5), R(7),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(7), U8(2),
+                B(Star), R(6),
+                B(Mov), R(4), R(5),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(5), U8(2),
   /*   32 S> */ B(Return),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
   /*    0 E> */ B(Throw),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
                 B(StaCurrentContextSlot), U8(6),
                 B(CreateClosure), U8(1), U8(3), U8(0),
                 B(StaModuleVariable), I8(1), U8(0),
@@ -651,9 +665,9 @@ handlers: [
 snippet: "
   export default (class {});
 "
-frame size: 9
+frame size: 8
 parameter count: 2
-bytecode array length: 184
+bytecode array length: 188
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -692,26 +706,28 @@ bytecodes: [
                 B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   26 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(3),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
-                B(Star), R(5),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
-                B(Star), R(6),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(3), U8(1),
+                B(Star), R(4),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(3), U8(1),
+                B(Star), R(3),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(8),
-                B(Mov), R(5), R(7),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(7), U8(2),
+                B(Star), R(6),
+                B(Mov), R(4), R(5),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(5), U8(2),
   /*   26 S> */ B(Return),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
   /*    0 E> */ B(Throw),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
                 B(StaCurrentContextSlot), U8(6),
                 B(CreateClosure), U8(1), U8(3), U8(0),
                 B(Star), R(3),
@@ -745,9 +761,9 @@ handlers: [
 snippet: "
   export {foo as goo} from \"bar\"
 "
-frame size: 9
+frame size: 7
 parameter count: 2
-bytecode array length: 140
+bytecode array length: 144
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -784,26 +800,28 @@ bytecodes: [
                 B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   30 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(3),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
-                B(Star), R(5),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
-                B(Star), R(6),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(3), U8(1),
+                B(Star), R(4),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(3), U8(1),
+                B(Star), R(3),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(8),
-                B(Mov), R(5), R(7),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(7), U8(2),
+                B(Star), R(6),
+                B(Mov), R(4), R(5),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(5), U8(2),
   /*   30 S> */ B(Return),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
   /*    0 E> */ B(Throw),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
                 B(StaCurrentContextSlot), U8(6),
                 B(LdaCurrentContextSlot), U8(6),
                 B(Star), R(3),
@@ -822,9 +840,9 @@ handlers: [
 snippet: "
   export * from \"bar\"
 "
-frame size: 9
+frame size: 7
 parameter count: 2
-bytecode array length: 140
+bytecode array length: 144
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -861,26 +879,28 @@ bytecodes: [
                 B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   19 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(3),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
-                B(Star), R(5),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
-                B(Star), R(6),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(3), U8(1),
+                B(Star), R(4),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(3), U8(1),
+                B(Star), R(3),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(8),
-                B(Mov), R(5), R(7),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(7), U8(2),
+                B(Star), R(6),
+                B(Mov), R(4), R(5),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(5), U8(2),
   /*   19 S> */ B(Return),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
   /*    0 E> */ B(Throw),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
                 B(StaCurrentContextSlot), U8(6),
                 B(LdaCurrentContextSlot), U8(6),
                 B(Star), R(3),
@@ -900,9 +920,9 @@ snippet: "
   import * as foo from \"bar\"
   foo.f(foo, foo.x);
 "
-frame size: 9
+frame size: 7
 parameter count: 2
-bytecode array length: 178
+bytecode array length: 182
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -943,24 +963,26 @@ bytecodes: [
                 B(SuspendGenerator), R(4), U8(0),
                 B(Ldar), R(3),
   /*   45 S> */ B(Return),
+                B(LdaImmutableCurrentContextSlot), U8(5),
+                B(Star), R(3),
                 B(LdaSmi), I8(-2),
                 B(Star), R(1),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(4), U8(1),
-                B(Star), R(5),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(4), U8(1),
-                B(Star), R(6),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(3), U8(1),
+                B(Star), R(4),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(3), U8(1),
+                B(Star), R(3),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(22),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(6),
+                B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(13),
                 B(LdaTrue),
-                B(Star), R(8),
-                B(Mov), R(5), R(7),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(7), U8(2),
+                B(Star), R(6),
+                B(Mov), R(4), R(5),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(5), U8(2),
   /*   45 S> */ B(Return),
-                B(Ldar), R(5),
+                B(Ldar), R(4),
   /*    0 E> */ B(Throw),
   /*   27 S> */ B(LdaImmutableCurrentContextSlot), U8(6),
                 B(Star), R(4),
