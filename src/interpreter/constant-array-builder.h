@@ -70,8 +70,16 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final BASE_EMBEDDED {
   // SetDeferredAt().
   size_t InsertDeferred();
 
+  // Inserts |count| consecutive empty entries and returns the array index
+  // associated with the first reservation. Each entry's handle value can be
+  // inserted by calling SetDeferredAt().
+  size_t InsertDeferred(size_t count);
+
   // Sets the deferred value at |index| to |object|.
   void SetDeferredAt(size_t index, Handle<Object> object);
+
+  // Sets the deferred value at |index| to |smi|.
+  void SetDeferredAt(size_t index, Smi* smi);
 
   // Creates a reserved entry in the constant pool and returns
   // the size of the operand that'll be required to hold the entry
@@ -115,6 +123,12 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final BASE_EMBEDDED {
       handle_ = handle;
     }
 
+    void SetDeferred(Smi* smi) {
+      DCHECK(tag_ == Tag::kDeferred);
+      tag_ = Tag::kSmi;
+      smi_ = smi;
+    }
+
     Handle<Object> ToHandle(Isolate* isolate) const;
 
    private:
@@ -142,6 +156,7 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final BASE_EMBEDDED {
   };
 
   index_t AllocateIndex(Entry constant_entry);
+  index_t AllocateIndexArray(Entry constant_entry, size_t size);
   index_t AllocateReservedEntry(Smi* value);
 
   struct ConstantArraySlice final : public ZoneObject {
@@ -149,7 +164,7 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final BASE_EMBEDDED {
                        OperandSize operand_size);
     void Reserve();
     void Unreserve();
-    size_t Allocate(Entry entry);
+    size_t Allocate(Entry entry, size_t count = 1);
     Entry& At(size_t index);
     const Entry& At(size_t index) const;
 
