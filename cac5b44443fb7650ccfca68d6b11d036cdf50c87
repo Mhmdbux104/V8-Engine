@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57eb3424_e98f1978",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-11T16:57:10Z",
+      "side": 1,
+      "message": "A benefit that appending `undefined` had was that the length was always correct.\n\nI\u0027m fairly sure it\u0027s incorrect in this case, and in another part of the algorithm.\n\nJSArrays are supposed to support up to 2^32 - 1 elements, but this implementation doesn\u0027t set elements if the index exceeds Smi::kMaxValue, and sets the length to a max of Smi::kMaxValue, which on 32 bit systems is 2^31-1.",
+      "revId": "cac5b44443fb7650ccfca68d6b11d036cdf50c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
