@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8044df11_a04a285e",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-11T13:34:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "227b89d7_bf0fe551",
+      "revId": "082eeb6653b21ae3110a7014a4515415fb18f567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4828b0_36d12308",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 12
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "It\u0027s a step in the spec algorithm. It might be unobservable if skipped, though. It simplifies setting the element value in the resolve closure, since space is already reserved.",
       "parentUuid": "1a4828b0_36d12308",
+      "revId": "082eeb6653b21ae3110a7014a4515415fb18f567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ea347c_16add3c9",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-11T13:34:28Z",
+      "side": 1,
+      "message": "Yes that was my point - I think we could just grow the array explicitly instead of doing it in a roundabout way by appending undefined.",
+      "parentUuid": "79296a97_d091c4af",
       "revId": "082eeb6653b21ae3110a7014a4515415fb18f567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
