@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfcfaca9_671a70bc",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T14:28:42Z",
+      "side": 0,
+      "message": "Please remove the fast_clone_properties_count from the flag passed to the bytecode if it\u0027s no longer necessary. Ideally the whole flag can maybe be removed now?",
+      "range": {
+        "startLine": 3047,
+        "startChar": 8,
+        "endLine": 3047,
+        "endChar": 35
+      },
+      "revId": "8a5382b78947fb126ad5a81051c2aced40e97d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
