@@ -14786,6 +14786,20 @@ void BytecodeArray::Disassemble(std::ostream& os) {
       os << " (" << jump_target << " @ " << iterator.GetJumpTargetOffset()
          << ")";
     }
+    if (interpreter::Bytecodes::IsSwitch(iterator.current_bytecode())) {
+      uint32_t table_start = iterator.GetIndexOperand(0);
+      uint32_t table_size = iterator.GetUnsignedImmediateOperand(1);
+      int32_t index_base = iterator.GetImmediateOperand(2);
+      os << " {";
+      for (uint32_t i = 0; i < table_size; ++i) {
+        if (i > 0) {
+          os << ",";
+        }
+        os << " " << (index_base + i) << ": "
+           << iterator.GetJumpTargetOffsetConstant(table_start + i);
+      }
+      os << " }";
+    }
     os << std::endl;
     iterator.Advance();
   }
