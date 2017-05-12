@@ -1010,7 +1010,7 @@ HandleScope::~HandleScope() {
   i::HandleScope::CloseScope(isolate_, prev_next_, prev_limit_);
 }
 
-V8_NORETURN void* HandleScope::operator new(size_t) {
+void* HandleScope::operator new(size_t) {
   base::OS::Abort();
   abort();
 }
@@ -1054,7 +1054,7 @@ i::Object** EscapableHandleScope::Escape(i::Object** escape_value) {
   return escape_slot_;
 }
 
-V8_NORETURN void* EscapableHandleScope::operator new(size_t) {
+void* EscapableHandleScope::operator new(size_t) {
   base::OS::Abort();
   abort();
 }
@@ -1079,7 +1079,7 @@ SealHandleScope::~SealHandleScope() {
   current->sealed_level = prev_sealed_level_;
 }
 
-V8_NORETURN void* SealHandleScope::operator new(size_t) {
+void* SealHandleScope::operator new(size_t) {
   base::OS::Abort();
   abort();
 }
@@ -2616,7 +2616,7 @@ v8::TryCatch::~TryCatch() {
   }
 }
 
-V8_NORETURN void* v8::TryCatch::operator new(size_t) {
+void* v8::TryCatch::operator new(size_t) {
   base::OS::Abort();
   abort();
 }
