@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e9161731_f089b69e",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e5e132_e9be583e",
+      "range": {
+        "startLine": 1425,
+        "startChar": 0,
+        "endLine": 1425,
+        "endChar": 80
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc27026_1d7b9900",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de842dc_bebcf8cb",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc27026_1d7b9900",
+      "range": {
+        "startLine": 1434,
+        "startChar": 27,
+        "endLine": 1434,
+        "endChar": 55
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "46f96ebe_3b04c5ac",
+        "filename": "src/interpreter/bytecode-array-writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea4d92bc_bc9d0a37",
+      "range": {
+        "startLine": 428,
+        "startChar": 32,
+        "endLine": 428,
+        "endChar": 69
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "183ffb9d_c90fe9b1",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "366e6890_d1b448df",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183ffb9d_c90fe9b1",
+      "range": {
+        "startLine": 719,
+        "startChar": 5,
+        "endLine": 719,
+        "endChar": 31
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a07d5686_a011ba95",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Moved into the loop builder, still kind of ugly but I don\u0027t see a way around it without either a) allocations for a switch table stack or b) making a bytecode-generator-aware loop builder. WDYT? I like b) personally.",
+      "parentUuid": "d84d0008_47c57ee7",
+      "range": {
+        "startLine": 827,
+        "startChar": 4,
+        "endLine": 828,
+        "endChar": 48
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36cc2f18_d12b7cbf",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b64c3ef1_53c16a5f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36cc2f18_d12b7cbf",
+      "range": {
+        "startLine": 882,
+        "startChar": 11,
+        "endLine": 882,
+        "endChar": 16
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "65958663_927d93c2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df028fa_13894fd8",
+      "range": {
+        "startLine": 1230,
+        "startChar": 2,
+        "endLine": 1230,
+        "endChar": 52
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "286f2619_cc5a1485",
         "filename": "src/interpreter/bytecode-switch-table.cc",
         "patchSetId": 8
@@ -183,6 +351,30 @@
       "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee1c04ff_2891c64c",
+        "filename": "src/interpreter/bytecode-switch-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286f2619_cc5a1485",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "82baf05f_55cd7109",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ec46c8_84c74a2f",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 18
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b4f37d6_be70ff2d",
         "filename": "src/interpreter/constant-array-builder.cc",
         "patchSetId": 8
@@ -229,6 +445,30 @@
       "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "837e445b_6c3fb408",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done, with SwitchTableSmi and UninitializedSwitchTableSmi. As a nice side-effect, we no longer have to explicitly bind the unbound entries.",
+      "parentUuid": "2b4f37d6_be70ff2d",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "888235af_8a37f636",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done, and updated the Jump bytecodes to match",
+      "parentUuid": "f17178ea_32c6878c",
+      "range": {
+        "startLine": 2971,
+        "startChar": 11,
+        "endLine": 2971,
+        "endChar": 17
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93032d22_065ea195",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 8
@@ -275,6 +539,30 @@
       "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffc0075b_109786a1",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-12T14:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93032d22_065ea195",
+      "range": {
+        "startLine": 2974,
+        "startChar": 46,
+        "endLine": 2975,
+        "endChar": 37
+      },
+      "revId": "aaedbb9a5e3049ec354d6c42acdd4ed214e04534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
