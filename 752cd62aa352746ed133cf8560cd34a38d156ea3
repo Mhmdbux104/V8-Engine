@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f872753_0bb1a988",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-12T13:57:16Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem necessary as well as the object_size value.",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0577d6_adf2fb42",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-12T13:57:16Z",
+      "side": 1,
+      "message": "Please inline this value.",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b40f3be_5559ccc6",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-12T13:57:16Z",
+      "side": 1,
+      "message": "Branch(IsEmptyFixedArray(boilerplate_properties), ...);",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d470f3a_efb7e024",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-12T13:57:16Z",
+      "side": 1,
+      "message": "I think it\u0027s easier to use the instance_size value calculated below instead of object_size.",
+      "range": {
+        "startLine": 623,
+        "startChar": 18,
+        "endLine": 623,
+        "endChar": 29
+      },
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d9050f_fe7bebe0",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-12T13:57:16Z",
+      "side": 1,
+      "message": "This is not necessary anymore given that we are already checking for the existence of out-of-object properties above.",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bdbf5aa_0194f54a",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-12T13:57:16Z",
+      "side": 1,
+      "message": "StoreMapNoWriteBarrier",
+      "range": {
+        "startLine": 632,
+        "startChar": 2,
+        "endLine": 632,
+        "endChar": 32
+      },
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b46d07_7534338d",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-12T13:57:16Z",
+      "side": 1,
+      "message": "object_size already includes JSObject::kHeaderSize, so we will copy stuff after the boilerplate object.\nAnd given that we already copied the header explicitly the check should precede the loop.",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b4ec4f_6bc9dcde",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-12T13:57:16Z",
+      "side": 1,
+      "message": "While you are here, maybe PointerRepresentation for consistency?",
+      "range": {
+        "startLine": 656,
+        "startChar": 38,
+        "endLine": 656,
+        "endChar": 44
+      },
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
