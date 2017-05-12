@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3d13b48_6aa529d9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-05-12T09:09:49Z",
+      "side": 1,
+      "message": "Why are you not just doing\n\nRegister generator \u003d VisitForRegisterValue(expr-\u003egenerator_object());\n\nhere, like in BuildGeneratorSuspend?",
+      "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
