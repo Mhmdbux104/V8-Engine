@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9782c488_dc4e2f78",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-12T21:03:41Z",
+      "side": 1,
+      "message": "TODO is gone (though it\u0027s replaced with a new TODO from mstarzinger).",
+      "parentUuid": "3f66e573_484a0d9c",
+      "range": {
+        "startLine": 2442,
+        "startChar": 47,
+        "endLine": 2442,
+        "endChar": 68
+      },
+      "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96fe1436_890c8296",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4ae4002e_ec1d8fe4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-12T21:03:41Z",
+      "side": 1,
+      "message": "This was copy/pasted from the other access of this variable. But now that it\u0027s gone, no need to worry.",
+      "parentUuid": "96fe1436_890c8296",
+      "range": {
+        "startLine": 2445,
+        "startChar": 2,
+        "endLine": 2445,
+        "endChar": 17
+      },
+      "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3d13b48_6aa529d9",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -62,6 +110,24 @@
       "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bf291fd_53216aa7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-12T21:03:41Z",
+      "side": 1,
+      "message": "This is gone now.",
+      "parentUuid": "e3d13b48_6aa529d9",
+      "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa583d2_79d2b7c6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-12T21:03:41Z",
+      "side": 1,
+      "message": "Thanks for the feedback, I was following a pattern I saw in several other places in BytecodeGenerator. I\u0027ve re-scoped the RegisterAllocationScopes to optimize this safely (and I may send you a cleanup for the other occurrences).",
+      "parentUuid": "b62546ba_321f5ab3",
+      "range": {
+        "startLine": 2472,
+        "startChar": 25,
+        "endLine": 2472,
+        "endChar": 34
+      },
+      "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

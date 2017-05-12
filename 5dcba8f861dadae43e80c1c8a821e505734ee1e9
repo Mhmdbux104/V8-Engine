@@ -34,6 +34,24 @@
       "revId": "5dcba8f861dadae43e80c1c8a821e505734ee1e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49631def_9a59af5e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2444,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-12T21:03:41Z",
+      "side": 1,
+      "message": "Ah, I got this, but now I have the other half: the BytecodeRegisterOptimizer was biting me. I\u0027ve copied your TODO from VisitNewTargetVariable (binding a dummy label), but I\u0027m of course not at all sure that this is a \"good\" workaround.",
+      "parentUuid": "8c0a8996_5deb45d4",
+      "revId": "5dcba8f861dadae43e80c1c8a821e505734ee1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
