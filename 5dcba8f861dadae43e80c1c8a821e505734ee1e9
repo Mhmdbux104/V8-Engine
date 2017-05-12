@@ -16,6 +16,24 @@
       "revId": "5dcba8f861dadae43e80c1c8a821e505734ee1e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c0a8996_5deb45d4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2444,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-12T10:49:38Z",
+      "side": 1,
+      "message": "The value of the \"new.target\" register (which points to a slot in the interpreter frame pushed by {InterpreterEntryTrampoline} during entry) is not properly restored by the deoptimizer. If we were to access it directly after a deopt point, then the value could be clobbered. This is why the value of the \"new.target\" register needs to be copied out, either into another register, or into a proper variable. Being able to restore \"new.target\" in the deoptimizer properly would introduce an additional live-range for the value accross the entire function in TurboFan, even for functions that do not ever use the value, which is why I am not yet sure we should even aim for that.",
+      "parentUuid": "4668d4c2_f3aaed7f",
+      "revId": "5dcba8f861dadae43e80c1c8a821e505734ee1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
