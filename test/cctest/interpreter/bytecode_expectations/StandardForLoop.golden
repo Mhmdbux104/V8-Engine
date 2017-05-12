@@ -271,9 +271,9 @@ snippet: "
   }
   f();
 "
-frame size: 15
+frame size: 13
 parameter count: 1
-bytecode array length: 351
+bytecode array length: 354
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -305,27 +305,28 @@ bytecodes: [
   /*   11 E> */ B(SuspendGenerator), R(10), U8(0),
                 B(Ldar), R(9),
   /*   62 S> */ B(Return),
+                B(Mov), R(new_target), R(11),
                 B(LdaSmi), I8(-2),
                 B(Star), R(4),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(10), U8(1),
-                B(Star), R(11),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(10), U8(1),
-                B(Star), R(12),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(11), U8(1),
+                B(Star), R(9),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(11), U8(1),
+                B(Star), R(10),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(12),
+                B(TestEqualStrictNoFeedback), R(10),
                 B(JumpIfTrue), U8(28),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(12),
+                B(TestEqualStrictNoFeedback), R(10),
                 B(JumpIfTrue), U8(19),
                 B(LdaTrue),
-                B(Star), R(14),
-                B(Mov), R(11), R(13),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(13), U8(2),
+                B(Star), R(12),
+                B(Mov), R(9), R(11),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(11), U8(2),
                 B(Star), R(7),
                 B(LdaZero),
                 B(Star), R(6),
                 B(Jump), U8(193),
-                B(Ldar), R(11),
+                B(Ldar), R(9),
   /*   11 E> */ B(Throw),
                 B(Ldar), R(closure),
                 B(CreateBlockContext), U8(0),
@@ -444,7 +445,7 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [53, 293, 299],
+  [53, 296, 302],
 ]
 
 ---
@@ -454,9 +455,9 @@ snippet: "
   }
   f();
 "
-frame size: 14
+frame size: 12
 parameter count: 1
-bytecode array length: 476
+bytecode array length: 482
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(33),
@@ -469,7 +470,7 @@ bytecodes: [
                 B(JumpIfTrue), U8(56),
                 B(LdaSmi), I8(1),
                 B(TestEqualStrictNoFeedback), R(3),
-                B(JumpIfTrue), U8(123),
+                B(JumpIfTrue), U8(126),
                 B(LdaSmi), I8(79),
                 B(Star), R(5),
                 B(CallRuntime), U16(Runtime::kAbort), R(5), U8(1),
@@ -491,27 +492,28 @@ bytecodes: [
   /*   11 E> */ B(SuspendGenerator), R(9), U8(0),
                 B(Ldar), R(8),
   /*   56 S> */ B(Return),
+                B(Mov), R(new_target), R(10),
                 B(LdaSmi), I8(-2),
                 B(Star), R(3),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(9), U8(1),
-                B(Star), R(10),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(9), U8(1),
-                B(Star), R(11),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(10), U8(1),
+                B(Star), R(8),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(10), U8(1),
+                B(Star), R(9),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(11),
+                B(TestEqualStrictNoFeedback), R(9),
                 B(JumpIfTrue), U8(28),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(11),
+                B(TestEqualStrictNoFeedback), R(9),
                 B(JumpIfTrue), U8(19),
                 B(LdaTrue),
-                B(Star), R(13),
-                B(Mov), R(10), R(12),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(12), U8(2),
+                B(Star), R(11),
+                B(Mov), R(8), R(10),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(10), U8(2),
                 B(Star), R(6),
                 B(LdaZero),
                 B(Star), R(5),
                 B(JumpConstant), U8(2),
-                B(Ldar), R(10),
+                B(Ldar), R(8),
   /*   11 E> */ B(Throw),
                 B(Ldar), R(closure),
                 B(CreateBlockContext), U8(0),
@@ -561,7 +563,7 @@ bytecodes: [
                 B(JumpIfFalse), U8(4),
                 B(Jump), U8(6),
                 B(PopContext), R(2),
-                B(Jump), U8(158),
+                B(Jump), U8(161),
                 B(LdaSmi), I8(-2),
                 B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(17),
@@ -575,7 +577,7 @@ bytecodes: [
                 B(Star), R(8),
                 B(LdaSmi), I8(1),
                 B(TestEqual), R(8), U8(6),
-                B(JumpIfFalse), U8(102),
+                B(JumpIfFalse), U8(105),
   /*   18 E> */ B(StackCheck),
   /*   47 S> */ B(LdaCurrentContextSlot), U8(4),
                 B(Star), R(8),
@@ -589,22 +591,23 @@ bytecodes: [
                 B(SuspendGenerator), R(9), U8(0),
                 B(Ldar), R(8),
   /*   56 S> */ B(Return),
+                B(Mov), R(new_target), R(10),
                 B(LdaSmi), I8(-2),
                 B(Star), R(3),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(9), U8(1),
-                B(Star), R(10),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(9), U8(1),
-                B(Star), R(11),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(10), U8(1),
+                B(Star), R(8),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(10), U8(1),
+                B(Star), R(9),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(11),
+                B(TestEqualStrictNoFeedback), R(9),
                 B(JumpIfTrue), U8(37),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(11),
+                B(TestEqualStrictNoFeedback), R(9),
                 B(JumpIfTrue), U8(28),
                 B(LdaTrue),
-                B(Star), R(13),
-                B(Mov), R(10), R(12),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(12), U8(2),
+                B(Star), R(11),
+                B(Mov), R(8), R(10),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(10), U8(2),
                 B(PopContext), R(2),
                 B(PopContext), R(2),
                 B(PopContext), R(1),
@@ -613,13 +616,13 @@ bytecodes: [
                 B(LdaSmi), I8(1),
                 B(Star), R(5),
                 B(Jump), U8(73),
-                B(Ldar), R(10),
+                B(Ldar), R(8),
   /*   47 E> */ B(Throw),
                 B(LdaZero),
                 B(StaContextSlot), R(1), U8(7), U8(0),
                 B(LdaCurrentContextSlot), U8(4),
   /*   54 E> */ B(StaContextSlot), R(1), U8(5), U8(0),
-                B(JumpLoop), U8(131), I8(1),
+                B(JumpLoop), U8(134), I8(1),
                 B(LdaContextSlot), R(1), U8(7), U8(0),
                 B(Star), R(8),
                 B(LdaSmi), I8(1),
@@ -628,7 +631,7 @@ bytecodes: [
                 B(PopContext), R(2),
                 B(Jump), U8(7),
                 B(PopContext), R(2),
-                B(JumpLoop), U8(239), I8(0),
+                B(JumpLoop), U8(242), I8(0),
                 B(PopContext), R(1),
                 B(LdaUndefined),
                 B(Star), R(8),
@@ -680,10 +683,10 @@ bytecodes: [
 constant pool: [
   FIXED_ARRAY_TYPE,
   FIXED_ARRAY_TYPE,
-  Smi [303],
+  Smi [306],
 ]
 handlers: [
-  [59, 409, 415],
+  [59, 415, 421],
 ]
 
 ---
@@ -881,9 +884,9 @@ snippet: "
   }
   f();
 "
-frame size: 15
+frame size: 13
 parameter count: 1
-bytecode array length: 507
+bytecode array length: 510
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(27),
@@ -960,7 +963,7 @@ bytecodes: [
                 B(JumpIfFalse), U8(4),
                 B(Jump), U8(6),
                 B(PopContext), R(2),
-                B(Jump), U8(186),
+                B(Jump), U8(189),
                 B(LdaSmi), I8(-2),
                 B(TestEqualStrictNoFeedback), R(3),
                 B(JumpIfTrue), U8(16),
@@ -974,7 +977,7 @@ bytecodes: [
                 B(Star), R(9),
                 B(LdaSmi), I8(1),
                 B(TestEqual), R(9), U8(6),
-                B(JumpIfFalse), U8(128),
+                B(JumpIfFalse), U8(131),
   /*   23 E> */ B(StackCheck),
   /*   58 S> */ B(LdaCurrentContextSlot), U8(4),
                 B(StaContextSlot), R(1), U8(5), U8(0),
@@ -995,22 +998,23 @@ bytecodes: [
                 B(SuspendGenerator), R(10), U8(2),
                 B(Ldar), R(9),
   /*   61 S> */ B(Return),
+                B(Mov), R(new_target), R(11),
                 B(LdaSmi), I8(-2),
                 B(Star), R(3),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(10), U8(1),
-                B(Star), R(11),
-                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(10), U8(1),
-                B(Star), R(12),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetInputOrDebugPos), R(11), U8(1),
+                B(Star), R(9),
+                B(CallRuntime), U16(Runtime::k_GeneratorGetResumeMode), R(11), U8(1),
+                B(Star), R(10),
                 B(LdaZero),
-                B(TestEqualStrictNoFeedback), R(12),
+                B(TestEqualStrictNoFeedback), R(10),
                 B(JumpIfTrue), U8(40),
                 B(LdaSmi), I8(2),
-                B(TestEqualStrictNoFeedback), R(12),
+                B(TestEqualStrictNoFeedback), R(10),
                 B(JumpIfTrue), U8(31),
                 B(LdaTrue),
-                B(Star), R(14),
-                B(Mov), R(11), R(13),
-                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(13), U8(2),
+                B(Star), R(12),
+                B(Mov), R(9), R(11),
+                B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(11), U8(2),
                 B(PopContext), R(2),
                 B(PopContext), R(2),
                 B(PopContext), R(1),
@@ -1021,13 +1025,13 @@ bytecodes: [
                 B(LdaZero),
                 B(Star), R(5),
                 B(Jump), U8(136),
-                B(Ldar), R(11),
+                B(Ldar), R(9),
                 B(ReThrow),
                 B(LdaZero),
                 B(StaContextSlot), R(1), U8(9), U8(0),
                 B(LdaCurrentContextSlot), U8(4),
   /*   59 E> */ B(StaContextSlot), R(1), U8(7), U8(0),
-                B(JumpLoop), U8(156), I8(1),
+                B(JumpLoop), U8(159), I8(1),
                 B(LdaContextSlot), R(1), U8(9), U8(0),
                 B(Star), R(9),
                 B(LdaSmi), I8(1),
@@ -1036,7 +1040,7 @@ bytecodes: [
                 B(PopContext), R(2),
                 B(Jump), U8(10),
                 B(PopContext), R(2),
-                B(Wide), B(JumpLoop), U16(264), I16(0),
+                B(Wide), B(JumpLoop), U16(267), I16(0),
                 B(PopContext), R(1),
                 B(LdaUndefined),
                 B(Star), R(9),
@@ -1122,7 +1126,7 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [62, 438, 444],
-  [65, 384, 386],
+  [62, 441, 447],
+  [65, 387, 389],
 ]
 
