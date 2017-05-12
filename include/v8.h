@@ -869,8 +869,8 @@ class V8_EXPORT HandleScope {
 
   HandleScope(const HandleScope&) = delete;
   void operator=(const HandleScope&) = delete;
-  void* operator new(size_t size);
-  void operator delete(void*, size_t);
+  void* operator new(size_t size) = delete;
+  void operator delete(void*, size_t) = delete;
 
  protected:
   V8_INLINE HandleScope() {}
@@ -921,8 +921,8 @@ class V8_EXPORT EscapableHandleScope : public HandleScope {
 
   EscapableHandleScope(const EscapableHandleScope&) = delete;
   void operator=(const EscapableHandleScope&) = delete;
-  void* operator new(size_t size);
-  void operator delete(void*, size_t);
+  void* operator new(size_t size) = delete;
+  void operator delete(void*, size_t) = delete;
 
  private:
   internal::Object** Escape(internal::Object** escape_value);
@@ -941,8 +941,8 @@ class V8_EXPORT SealHandleScope {
 
   SealHandleScope(const SealHandleScope&) = delete;
   void operator=(const SealHandleScope&) = delete;
-  void* operator new(size_t size);
-  void operator delete(void*, size_t);
+  void* operator new(size_t size) = delete;
+  void operator delete(void*, size_t) = delete;
 
  private:
   internal::Isolate* const isolate_;
@@ -8236,8 +8236,8 @@ class V8_EXPORT TryCatch {
 
   TryCatch(const TryCatch&) = delete;
   void operator=(const TryCatch&) = delete;
-  void* operator new(size_t size);
-  void operator delete(void*, size_t);
+  void* operator new(size_t size) = delete;
+  void operator delete(void*, size_t) = delete;
 
  private:
   void ResetInternal();
