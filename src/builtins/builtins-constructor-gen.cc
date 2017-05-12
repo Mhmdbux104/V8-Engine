@@ -571,8 +571,7 @@ TF_BUILTIN(FastCloneShallowArrayDontTrack, ConstructorBuiltinsAssembler) {
 }
 
 Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
-    Label* call_runtime, Node* closure, Node* literals_index,
-    Node* fast_properties_count) {
+    Label* call_runtime, Node* closure, Node* literals_index) {
   Node* cell = LoadObjectField(closure, JSFunction::kFeedbackVectorOffset);
   Node* feedback_vector = LoadObjectField(cell, Cell::kValueOffset);
   Node* allocation_site = LoadFixedArrayElement(
@@ -582,21 +581,35 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
   Node* boilerplate =
       LoadObjectField(allocation_site, AllocationSite::kTransitionInfoOffset);
   Node* boilerplate_map = LoadMap(boilerplate);
-  Variable properties(this, MachineRepresentation::kTagged,
-                      EmptyFixedArrayConstant());
-  // TODO(cbruni): directly use the property count from the boilerplate map.
+
+  Variable properties(this, MachineRepresentation::kTagged);
+  // Calculate the object and allocation size based on the properties count.
+  // ConstructorBuiltins::FastCloneShallowObjectPropertiesCount.
+  // TODO(cbruni): bail out for now if we see a non-empty properties array.
+  Node* properties_count = IntPtrConstant(0);
+  // Calculate the object and allocation size based on the properties count.
   Variable in_object_property_count(this, MachineType::PointerRepresentation(),
-                                    fast_properties_count);
+                                    properties_count);
   // Directly copy over the property store for dict-mode boilerplates.
-  Label dict_properties(this), allocate_object(this);
-  Branch(IsDictionaryMap(boilerplate_map), &dict_properties, &allocate_object);
+  Label dict_properties(this), fast_properties(this), allocate_object(this);
+  Branch(IsDictionaryMap(boilerplate_map), &dict_properties, &fast_properties);
   Bind(&dict_properties);
   {
     properties.Bind(
         CopyNameDictionary(LoadProperties(boilerplate), call_runtime));
+    // Slow objects have no in-object properties.
     in_object_property_count.Bind(IntPtrConstant(0));
     Goto(&allocate_object);
   }
+  Bind(&fast_properties);
+  {
+    // TODO(cbruni): support copying out-of-object properties.
+    Node* boilerplate_properties = LoadProperties(boilerplate);
+    properties.Bind(EmptyFixedArrayConstant());
+    Branch(WordEqual(boilerplate_properties, EmptyFixedArrayConstant()),
+           &allocate_object, call_runtime);
+  }
+
   Bind(&allocate_object);
 
   // Calculate the object and allocation size based on the properties count.
@@ -605,6 +618,7 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
                 IntPtrConstant(JSObject::kHeaderSize));
   Node* allocation_size = object_size;
   if (FLAG_allocation_site_pretenuring) {
+    // Prepare for inner-allocating the AllocationMemento.
     allocation_size =
         IntPtrAdd(object_size, IntPtrConstant(AllocationMemento::kSize));
   }
@@ -614,31 +628,43 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
   GotoIfNot(WordEqual(instance_size, size_in_words), call_runtime);
 
   Node* copy = AllocateInNewSpace(allocation_size);
-  // Copy boilerplate elements.
-  VARIABLE(offset, MachineType::PointerRepresentation());
-  offset.Bind(IntPtrConstant(-kHeapObjectTag));
-  Node* end_offset = IntPtrAdd(object_size, offset.value());
-  Label loop_body(this, &offset), loop_check(this, &offset);
-  // We should always have an object size greater than zero.
-  Goto(&loop_body);
-  BIND(&loop_body);
-  {
-    // The Allocate above guarantees that the copy lies in new space. This
-    // allows us to skip write barriers. This is necessary since we may also be
-    // copying unboxed doubles.
-    Node* field = Load(MachineType::IntPtr(), boilerplate, offset.value());
-    StoreNoWriteBarrier(MachineType::PointerRepresentation(), copy,
-                        offset.value(), field);
-    Goto(&loop_check);
-  }
-  BIND(&loop_check);
-  {
-    offset.Bind(IntPtrAdd(offset.value(), IntPtrConstant(kPointerSize)));
-    GotoIfNot(IntPtrGreaterThanOrEqual(offset.value(), end_offset), &loop_body);
-  }
-
+  // Initialize Object fields.
+  StoreObjectFieldNoWriteBarrier(copy, JSObject::kMapOffset, boilerplate_map);
   StoreObjectFieldNoWriteBarrier(copy, JSObject::kPropertiesOffset,
                                  properties.value());
+  // TODO(cbruni): support elements cloning / cow elements for object literals.
+  CSA_ASSERT(this,
+             WordEqual(LoadElements(boilerplate), EmptyFixedArrayConstant()));
+  StoreObjectFieldNoWriteBarrier(copy, JSObject::kElementsOffset,
+                                 LoadElements(boilerplate));
+
+  // Copy over in-object properties.
+  {
+    VARIABLE(offset, MachineType::PointerRepresentation(),
+             IntPtrConstant(JSObject::kHeaderSize - kHeapObjectTag));
+    Node* end_offset = IntPtrAdd(object_size, offset.value());
+    Label loop_body(this, &offset), loop_check(this, &offset);
+    // We should always have an object size greater than zero.
+    Goto(&loop_body);
+    BIND(&loop_body);
+    {
+      // The Allocate above guarantees that the copy lies in new space. This
+      // allows us to skip write barriers. This is necessary since we may also
+      // be copying unboxed doubles.
+      // TODO(verwaest): Allocate and fill in double boxes.
+      // TODO(cbruni): decode map information and support mutable heap numbers.
+      Node* field = Load(MachineType::IntPtr(), boilerplate, offset.value());
+      StoreNoWriteBarrier(MachineType::PointerRepresentation(), copy,
+                          offset.value(), field);
+      Goto(&loop_check);
+    }
+    BIND(&loop_check);
+    {
+      offset.Bind(IntPtrAdd(offset.value(), IntPtrConstant(kPointerSize)));
+      GotoIfNot(IntPtrGreaterThanOrEqual(offset.value(), end_offset),
+                &loop_body);
+    }
+  }
 
   if (FLAG_allocation_site_pretenuring) {
     Node* memento = InnerAllocate(copy, object_size);
@@ -653,26 +679,15 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
                                    AllocationSite::kPretenureCreateCountOffset,
                                    memento_create_count);
   }
-
-  // TODO(verwaest): Allocate and fill in double boxes.
   return copy;
 }
 
-template <typename Descriptor>
-void ConstructorBuiltinsAssembler::CreateFastCloneShallowObjectBuiltin(
-    int properties_count) {
-  DCHECK_GE(properties_count, 0);
-  DCHECK_LE(properties_count,
-            ConstructorBuiltins::kMaximumClonedShallowObjectProperties);
+TF_BUILTIN(FastCloneShallowObject, ConstructorBuiltinsAssembler) {
   Label call_runtime(this);
   Node* closure = Parameter(Descriptor::kClosure);
   Node* literals_index = Parameter(Descriptor::kLiteralIndex);
-
-  Node* properties_count_node =
-      IntPtrConstant(ConstructorBuiltins::FastCloneShallowObjectPropertiesCount(
-          properties_count));
-  Node* copy = EmitFastCloneShallowObject(
-      &call_runtime, closure, literals_index, properties_count_node);
+  Node* copy =
+      EmitFastCloneShallowObject(&call_runtime, closure, literals_index);
   Return(copy);
 
   BIND(&call_runtime);
@@ -682,19 +697,6 @@ void ConstructorBuiltinsAssembler::CreateFastCloneShallowObjectBuiltin(
   TailCallRuntime(Runtime::kCreateObjectLiteral, context, closure,
                   literals_index, constant_properties, flags);
 }
-
-#define SHALLOW_OBJECT_BUILTIN(props)                                       \
-  TF_BUILTIN(FastCloneShallowObject##props, ConstructorBuiltinsAssembler) { \
-    CreateFastCloneShallowObjectBuiltin<Descriptor>(props);                 \
-  }
-
-SHALLOW_OBJECT_BUILTIN(0);
-SHALLOW_OBJECT_BUILTIN(1);
-SHALLOW_OBJECT_BUILTIN(2);
-SHALLOW_OBJECT_BUILTIN(3);
-SHALLOW_OBJECT_BUILTIN(4);
-SHALLOW_OBJECT_BUILTIN(5);
-SHALLOW_OBJECT_BUILTIN(6);
 
 }  // namespace internal
 }  // namespace v8
