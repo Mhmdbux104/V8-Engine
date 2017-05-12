@@ -124,6 +124,13 @@ V8_INLINE Dest bit_cast(Source const& source) {
   TypeName() = delete;                           \
   DISALLOW_COPY_AND_ASSIGN(TypeName)
 
+// A macro to disallow the dynamic allocation.
+// This should be used in the private: declarations for a class
+#define DISALLOW_NEW_AND_DELETE()               \
+  void* operator new(size_t) = delete;          \
+  void* operator new[](size_t) = delete;        \
+  void operator delete(void*, size_t) = delete; \
+  void operator delete[](void*, size_t) = delete
 
 // Newly written code should use V8_INLINE and V8_NOINLINE directly.
 #define INLINE(declarator)    V8_INLINE declarator
