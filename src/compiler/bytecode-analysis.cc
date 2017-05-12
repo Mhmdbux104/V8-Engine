@@ -188,6 +188,13 @@ void UpdateOutLiveness(Bytecode bytecode, BytecodeLivenessState& out_liveness,
   if (Bytecodes::IsForwardJump(bytecode)) {
     int target_offset = accessor.GetJumpTargetOffset();
     out_liveness.Union(*liveness_map.GetInLiveness(target_offset));
+  } else if (Bytecodes::IsSwitch(bytecode)) {
+    uint32_t table_start = accessor.GetIndexOperand(0);
+    uint32_t table_size = accessor.GetUnsignedImmediateOperand(1);
+    for (uint32_t i = 0; i < table_size; ++i) {
+      int target_offset = accessor.GetJumpTargetOffsetConstant(table_start + i);
+      out_liveness.Union(*liveness_map.GetInLiveness(target_offset));
+    }
   }
 
   // Update from next bytecode (unless there isn't one or this is an
