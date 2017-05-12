@@ -571,8 +571,7 @@ TF_BUILTIN(FastCloneShallowArrayDontTrack, ConstructorBuiltinsAssembler) {
 }
 
 Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
-    Label* call_runtime, Node* closure, Node* literals_index,
-    Node* fast_properties_count) {
+    Label* call_runtime, Node* closure, Node* literals_index) {
   Node* cell = LoadObjectField(closure, JSFunction::kFeedbackVectorOffset);
   Node* feedback_vector = LoadObjectField(cell, Cell::kValueOffset);
   Node* allocation_site = LoadFixedArrayElement(
@@ -584,9 +583,13 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
   Node* boilerplate_map = LoadMap(boilerplate);
   Variable properties(this, MachineRepresentation::kTagged,
                       EmptyFixedArrayConstant());
-  // TODO(cbruni): directly use the property count from the boilerplate map.
+  // Calculate the object and allocation size based on the properties count.
+  // ConstructorBuiltins::FastCloneShallowObjectPropertiesCount.
+  // TODO(cbruni): bail out for now if we see a non-empty properties array.
+  Node* properties_count = IntPtrConstant(0);
+  // Calculate the object and allocation size based on the properties count.
   Variable in_object_property_count(this, MachineType::PointerRepresentation(),
-                                    fast_properties_count);
+                                    properties_count);
   // Directly copy over the property store for dict-mode boilerplates.
   Label dict_properties(this), allocate_object(this);
   Branch(IsDictionaryMap(boilerplate_map), &dict_properties, &allocate_object);
@@ -609,14 +612,27 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
         IntPtrAdd(object_size, IntPtrConstant(AllocationMemento::kSize));
   }
 
+  // TODO(cbruni): bail out on non-empty properties.
+  Node* boilerplate_properties = LoadProperties(boilerplate);
+  GotoIfNot(WordEqual(boilerplate_properties, EmptyFixedArrayConstant()),
+            call_runtime);
   Node* instance_size = LoadMapInstanceSize(boilerplate_map);
   Node* size_in_words = WordShr(object_size, kPointerSizeLog2);
   GotoIfNot(WordEqual(instance_size, size_in_words), call_runtime);
 
   Node* copy = AllocateInNewSpace(allocation_size);
   // Copy boilerplate elements.
-  VARIABLE(offset, MachineType::PointerRepresentation());
-  offset.Bind(IntPtrConstant(-kHeapObjectTag));
+  StoreObjectFieldNoWriteBarrier(copy, JSObject::kMapOffset, boilerplate_map);
+  // TODO(cbruni): decode map information and copy over properties.
+  StoreObjectFieldNoWriteBarrier(copy, JSObject::kPropertiesOffset,
+                                 LoadProperties(boilerplate));
+  StoreObjectFieldNoWriteBarrier(copy, JSObject::kElementsOffset,
+                                 LoadElements(boilerplate));
+
+  // Copy over in-object properties.
+  /* Node* descriptors = LoadMapDescriptors(boilerplate_map); */
+  VARIABLE(offset, MachineType::PointerRepresentation(),
+           IntPtrConstant(JSObject::kHeaderSize - kHeapObjectTag));
   Node* end_offset = IntPtrAdd(object_size, offset.value());
   Label loop_body(this, &offset), loop_check(this, &offset);
   // We should always have an object size greater than zero.
@@ -624,6 +640,8 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
   BIND(&loop_body);
   {
     // The Allocate above guarantees that the copy lies in new space. This
+    // allows us to skip write barriers. This is necessary since we may also be
+    // copying unboxed doubles.
     // allows us to skip write barriers. This is necessary since we may also be
     // copying unboxed doubles.
     Node* field = Load(MachineType::IntPtr(), boilerplate, offset.value());
@@ -658,21 +676,12 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
   return copy;
 }
 
-template <typename Descriptor>
-void ConstructorBuiltinsAssembler::CreateFastCloneShallowObjectBuiltin(
-    int properties_count) {
-  DCHECK_GE(properties_count, 0);
-  DCHECK_LE(properties_count,
-            ConstructorBuiltins::kMaximumClonedShallowObjectProperties);
+TF_BUILTIN(FastCloneShallowObject, ConstructorBuiltinsAssembler) {
   Label call_runtime(this);
   Node* closure = Parameter(Descriptor::kClosure);
   Node* literals_index = Parameter(Descriptor::kLiteralIndex);
-
-  Node* properties_count_node =
-      IntPtrConstant(ConstructorBuiltins::FastCloneShallowObjectPropertiesCount(
-          properties_count));
-  Node* copy = EmitFastCloneShallowObject(
-      &call_runtime, closure, literals_index, properties_count_node);
+  Node* copy =
+      EmitFastCloneShallowObject(&call_runtime, closure, literals_index);
   Return(copy);
 
   BIND(&call_runtime);
@@ -682,19 +691,6 @@ void ConstructorBuiltinsAssembler::CreateFastCloneShallowObjectBuiltin(
   TailCallRuntime(Runtime::kCreateObjectLiteral, context, closure,
                   literals_index, constant_properties, flags);
 }
-
-#define SHALLOW_OBJECT_BUILTIN(props)                                       \
-  TF_BUILTIN(FastCloneShallowObject##props, ConstructorBuiltinsAssembler) { \
-    CreateFastCloneShallowObjectBuiltin<Descriptor>(props);                 \
-  }
-
-SHALLOW_OBJECT_BUILTIN(0);
-SHALLOW_OBJECT_BUILTIN(1);
-SHALLOW_OBJECT_BUILTIN(2);
-SHALLOW_OBJECT_BUILTIN(3);
-SHALLOW_OBJECT_BUILTIN(4);
-SHALLOW_OBJECT_BUILTIN(5);
-SHALLOW_OBJECT_BUILTIN(6);
 
 }  // namespace internal
 }  // namespace v8
