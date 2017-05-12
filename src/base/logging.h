@@ -123,12 +123,11 @@ DEFINE_MAKE_CHECK_OP_STRING(void const*)
 // signed, and Rhs is unsigned. False in all other cases.
 template <typename Lhs, typename Rhs>
 struct is_signed_vs_unsigned {
-  enum : bool {
-    value = std::is_integral<typename std::decay<Lhs>::type>::value &&
-            std::is_integral<typename std::decay<Rhs>::type>::value &&
-            std::is_signed<typename std::decay<Lhs>::type>::value &&
-            std::is_unsigned<typename std::decay<Rhs>::type>::value
-  };
+  static constexpr bool value =
+      std::is_integral<typename std::decay<Lhs>::type>::value &&
+      std::is_integral<typename std::decay<Rhs>::type>::value &&
+      std::is_signed<typename std::decay<Lhs>::type>::value &&
+      std::is_unsigned<typename std::decay<Rhs>::type>::value;
 };
 // Same thing, other way around: Lhs is unsigned, Rhs signed.
 template <typename Lhs, typename Rhs>
