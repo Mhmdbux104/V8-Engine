@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe2a85fe_48392844",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-12T06:58:44Z",
+      "side": 1,
+      "message": "Nit: TaggedIsPositiveSmi to stay consistent with line 1973.",
+      "revId": "adef628827a71ee84749f8abf122b60523debf35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
