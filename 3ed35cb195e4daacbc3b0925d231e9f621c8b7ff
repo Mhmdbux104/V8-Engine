@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a423639_2033b9e9",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T16:27:30Z",
+      "side": 1,
+      "message": "As discussed offline, how about returning an iterator for the SwitchTable constant pool access which iterates over only valid jump targets (returning the pair of the SMI comparison value and the absolute bytecode target).",
+      "range": {
+        "startLine": 2180,
+        "startChar": 4,
+        "endLine": 2181,
+        "endChar": 36
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26645aad_b3d0dc59",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T16:27:30Z",
+      "side": 1,
+      "message": "nit - add a TODO to only do this code in DEBUG mode?",
+      "range": {
+        "startLine": 814,
+        "startChar": 4,
+        "endLine": 814,
+        "endChar": 13
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a0069f_a5284fb6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T16:27:30Z",
+      "side": 1,
+      "message": "CanSuspend() ?",
+      "range": {
+        "startLine": 827,
+        "startChar": 31,
+        "endLine": 827,
+        "endChar": 46
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b475e73_6e5bd7b0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T16:27:30Z",
+      "side": 1,
+      "message": "TODO to only do this in DEBUG code?",
+      "range": {
+        "startLine": 853,
+        "startChar": 2,
+        "endLine": 853,
+        "endChar": 12
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca79c629_1860d070",
+        "filename": "src/interpreter/bytecode-switch-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T16:27:30Z",
+      "side": 1,
+      "message": "not sure index_base is clear (particularly given table_index). How about:\n\ntable_index -\u003e table_constant_pool_index\nswitch_offset -\u003e switch_bytecode_offset\nindex_base -\u003e case_comparisons_base  \u003c- not sure about this one, maybe you have something better.\n\nWDYT?",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab1cb18d_cd3931f1",
+        "filename": "src/interpreter/bytecode-switch-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T16:27:30Z",
+      "side": 1,
+      "message": "Add #ifdef DEBUG ?",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdc4c42_0fc9a4a0",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T16:27:30Z",
+      "side": 1,
+      "message": "Maybe we could create an explicit oddball (similar to optimized_out), so that it would be obvious in crashes if it leaks?",
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
