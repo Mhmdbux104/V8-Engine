@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "3f66e573_484a0d9c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T14:41:58Z",
+      "side": 1,
+      "message": "The new.target register is not valid after the prologue since it doesn\u0027t get restored by the deoptimizer (and I don\u0027t think TF team want to restore it since then it\u0027s live range would need to extend across the whole function). Please replace the TODO with an explanation to this effect unless there is a plan to change this.",
+      "range": {
+        "startLine": 2442,
+        "startChar": 47,
+        "endLine": 2442,
+        "endChar": 68
+      },
+      "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96fe1436_890c8296",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T14:41:58Z",
+      "side": 1,
+      "message": "Personally I don\u0027t think this DCHECK is necessary since we would immediately crash in the next line if it was null, and should be fairly obvious to debug if this happens.",
+      "range": {
+        "startLine": 2445,
+        "startChar": 2,
+        "endLine": 2445,
+        "endChar": 17
+      },
+      "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3d13b48_6aa529d9",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -13,6 +59,29 @@
       "writtenOn": "2017-05-12T09:09:49Z",
       "side": 1,
       "message": "Why are you not just doing\n\nRegister generator \u003d VisitForRegisterValue(expr-\u003egenerator_object());\n\nhere, like in BuildGeneratorSuspend?",
+      "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b62546ba_321f5ab3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-12T14:41:58Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on doing this, I\u0027d prefer to have an additional register allocation (block) scope to explicitly separate the live-ranges of the registers. Alternatively, please set generator to Register::Invalid() here to avoid accidental reuse later.",
+      "range": {
+        "startLine": 2472,
+        "startChar": 25,
+        "endLine": 2472,
+        "endChar": 34
+      },
       "revId": "be5a116cd2fea0c190eadde95d3ef627e673d919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
