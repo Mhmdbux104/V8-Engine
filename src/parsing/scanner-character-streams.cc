@@ -186,7 +186,11 @@ size_t ExternalOneByteStringUtf16CharacterStream::FillBuffer(size_t from_pos) {
 
 namespace {
 
+#if defined(_MSC_VER)
+__declspec(noreturn) void MyUnreachable() { UNREACHABLE(); }
+#else
 V8_NORETURN void MyUnreachable() { UNREACHABLE(); }
+#endif
 
 // A linked-list container for the chunk data.
 // Shared by stream and stream views (which may execute on different threads).
