@@ -113,8 +113,9 @@ int WasmExecutionFuzzer::FuzzWasmModule(
   int32_t num_args = 0;
   std::unique_ptr<WasmVal[]> interpreter_args;
   std::unique_ptr<Handle<Object>[]> compiler_args;
-  if (!GenerateModule(i_isolate, &zone, data, size, buffer, num_args,
-                      interpreter_args, compiler_args)) {
+  int32_t main_index = 0;
+  if (!GenerateModule(i_isolate, &zone, data, size, buffer, main_index,
+                      num_args, interpreter_args, compiler_args)) {
     return 0;
   }
 
@@ -152,7 +153,7 @@ int WasmExecutionFuzzer::FuzzWasmModule(
   bool possible_nondeterminism = false;
   {
     result_interpreted = testing::InterpretWasmModule(
-        i_isolate, &interpreter_thrower, module.get(), wire_bytes, 0,
+        i_isolate, &interpreter_thrower, module.get(), wire_bytes, main_index,
         interpreter_args.get(), &possible_nondeterminism);
   }
 

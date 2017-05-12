@@ -301,7 +301,7 @@ void WasmGenerator::Generate(ValueType type, DataRange data) {
 class WasmCompileFuzzer : public WasmExecutionFuzzer {
   virtual bool GenerateModule(
       Isolate* isolate, Zone* zone, const uint8_t* data, size_t size,
-      ZoneBuffer& buffer, int32_t& num_args,
+      ZoneBuffer& buffer, int32_t& main_index, int32_t& num_args,
       std::unique_ptr<WasmVal[]>& interpreter_args,
       std::unique_ptr<Handle<Object>[]>& compiler_args) override {
     TestSignatures sigs;
@@ -317,6 +317,7 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
     uint8_t end_opcode = kExprEnd;
     f->EmitCode(&end_opcode, 1);
     f->ExportAs(v8::internal::CStrVector("main"));
+    main_index = f->func_index();
 
     builder.WriteTo(buffer);
 

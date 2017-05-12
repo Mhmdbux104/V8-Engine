@@ -2714,6 +2714,7 @@ group("v8_fuzzers") {
     ":v8_simple_wasm_code_fuzzer",
     ":v8_simple_wasm_compile_fuzzer",
     ":v8_simple_wasm_data_section_fuzzer",
+    ":v8_simple_wasm_fun_call_fuzzer",
     ":v8_simple_wasm_function_sigs_section_fuzzer",
     ":v8_simple_wasm_fuzzer",
     ":v8_simple_wasm_globals_section_fuzzer",
@@ -3101,6 +3102,27 @@ v8_source_set("wasm_call_fuzzer") {
 }
 
 v8_fuzzer("wasm_call_fuzzer") {
+}
+
+v8_source_set("wasm_fun_call_fuzzer") {
+  sources = [
+    "test/common/wasm/test-signatures.h",
+    "test/fuzzer/wasm-fun-call.cc",
+  ]
+
+  deps = [
+    ":fuzzer_support",
+    ":lib_wasm_fuzzer_common",
+    ":wasm_module_runner",
+  ]
+
+  configs = [
+    ":external_config",
+    ":internal_config_base",
+  ]
+}
+
+v8_fuzzer("wasm_fun_call_fuzzer") {
 }
 
 v8_source_set("lib_wasm_fuzzer_common") {

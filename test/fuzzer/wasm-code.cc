@@ -20,7 +20,7 @@ using namespace v8::internal::wasm::fuzzer;
 class WasmCodeFuzzer : public WasmExecutionFuzzer {
   virtual bool GenerateModule(
       Isolate* isolate, Zone* zone, const uint8_t* data, size_t size,
-      ZoneBuffer& buffer, int32_t& num_args,
+      ZoneBuffer& buffer, int32_t& main_index, int32_t& num_args,
       std::unique_ptr<WasmVal[]>& interpreter_args,
       std::unique_ptr<Handle<Object>[]>& compiler_args) override {
     TestSignatures sigs;
@@ -30,6 +30,7 @@ class WasmCodeFuzzer : public WasmExecutionFuzzer {
     uint8_t end_opcode = kExprEnd;
     f->EmitCode(&end_opcode, 1);
     f->ExportAs(CStrVector("main"));
+    main_index = f->func_index();
 
     builder.WriteTo(buffer);
     num_args = 3;

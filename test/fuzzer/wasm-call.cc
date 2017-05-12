@@ -72,7 +72,7 @@ class WasmCallFuzzer : public WasmExecutionFuzzer {
 
   virtual bool GenerateModule(
       Isolate* isolate, Zone* zone, const uint8_t* data, size_t size,
-      ZoneBuffer& buffer, int32_t& num_args,
+      ZoneBuffer& buffer, int32_t& main_index, int32_t& num_args,
       std::unique_ptr<WasmVal[]>& interpreter_args,
       std::unique_ptr<Handle<Object>[]>& compiler_args) override {
     bool ok = true;
