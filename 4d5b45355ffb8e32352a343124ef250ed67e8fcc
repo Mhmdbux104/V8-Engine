@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "912d3248_3e1ee417",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-05-12T12:49:33Z",
+      "side": 1,
+      "message": "Use OFStream(stdout) \u003c\u003c this, please. On Android, we want to be able to hijack this to write to logcat.",
+      "range": {
+        "startLine": 100,
+        "startChar": 27,
+        "endLine": 100,
+        "endChar": 36
+      },
+      "revId": "4d5b45355ffb8e32352a343124ef250ed67e8fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
