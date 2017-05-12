@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad37888d_a2c2b1c2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-05-12T11:18:27Z",
+      "side": 1,
+      "message": "Nice! Doesn\u0027t even need a comment imho.",
+      "revId": "a7a99cc1f95bbc53688415c3257045fda86e32d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
