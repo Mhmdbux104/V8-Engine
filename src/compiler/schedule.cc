@@ -415,6 +415,19 @@ void Schedule::EnsureDeferredCodeSingleEntryPoint(BasicBlock* block) {
   merger->set_deferred(false);
   block->predecessors().clear();
   block->predecessors().push_back(merger);
+  MovePhis(block, merger);
+}
+
+void Schedule::MovePhis(BasicBlock* from, BasicBlock* to) {
+  for (auto node_it = from->begin(); node_it != from->end();) {
+    Node* node = *node_it;
+    auto current_it = node_it;
+    ++node_it;
+    if (node->opcode() == IrOpcode::kPhi) {
+      to->AddNode(node);
+      from->RemoveNode(current_it);
+    }
+  }
 }
 
 void Schedule::PropagateDeferredMark() {
