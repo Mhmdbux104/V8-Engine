@@ -126,6 +126,30 @@
     },
     {
       "key": {
+        "uuid": "aee8cad4_b72fb8e7",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-15T15:01:02Z",
+      "side": 1,
+      "message": "It\u0027s googles style guide that explicitly forbids it:\nhttps://google.github.io/styleguide/cppguide.html#Integer_Types\nquote: \"You should not use the unsigned integer types such as uint32_t, unless [...]\" and \"So, document that a variable is non-negative using assertions. Don\u0027t use an unsigned type.\"",
+      "parentUuid": "a94e99ae_f10022d3",
+      "range": {
+        "startLine": 284,
+        "startChar": 40,
+        "endLine": 284,
+        "endChar": 48
+      },
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5315236f_4f857b89",
         "filename": "src/wasm/decoder.h",
         "patchSetId": 2
@@ -265,6 +289,30 @@
       "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "482f46c0_636f1ad5",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-15T15:01:02Z",
+      "side": 1,
+      "message": "Ack. I think the updated comment is clear now.",
+      "parentUuid": "4545709c_f5a3a142",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 56
+      },
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
