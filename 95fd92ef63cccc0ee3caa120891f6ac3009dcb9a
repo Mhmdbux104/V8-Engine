@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bef6129d_9849c8d9",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-15T12:39:46Z",
+      "side": 1,
+      "message": "typo: below",
+      "range": {
+        "startLine": 1205,
+        "startChar": 38,
+        "endLine": 1205,
+        "endChar": 42
+      },
+      "revId": "95fd92ef63cccc0ee3caa120891f6ac3009dcb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
