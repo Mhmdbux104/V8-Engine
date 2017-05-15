@@ -268,34 +268,47 @@ class Decoder {
   inline IntType read_leb(const byte* pc, unsigned* length,
                           const char* name = "varint") {
     DCHECK_IMPLIES(advance_pc, pc == pc_);
-    constexpr bool is_signed = std::is_signed<IntType>::value;
     TRACE_IF(trace, "  +%d  %-20s: ", static_cast<int>(pc - start_), name);
+    if (checked && pc >= end_) {
+      TRACE_IF(trace, "<end> = 0");
+      errorf(pc, "expected %s", name);
+      *length = 0;
+      return 0;
+    }
+    return read_leb_tail<IntType, checked, advance_pc, trace, 0>(pc, length,
+                                                                 name, 0);
+  }
+
+  template <typename IntType, bool checked, bool advance_pc, bool trace,
+            int byte_index>
+  IntType read_leb_tail(const byte* pc, unsigned* length, const char* name,
+                        IntType result) {
+    constexpr bool is_signed = std::is_signed<IntType>::value;
     constexpr int kMaxLength = (sizeof(IntType) * 8 + 6) / 7;
-    const byte* ptr = pc;
-    const byte* end = Min(end_, ptr + kMaxLength);
-    // The end variable is only used if checked == true. MSVC recognizes this.
-    USE(end);
-    int shift = 0;
-    byte b = 0;
-    IntType result = 0;
-    do {
-      if (checked && V8_UNLIKELY(ptr >= end)) {
-        TRACE_IF(trace,
-                 ptr == pc + kMaxLength ? "<length overflow> " : "<end> ");
-        errorf(ptr, "expected %s", name);
-        result = 0;
-        break;
-      }
-      DCHECK_GT(end, ptr);
-      b = *ptr++;
-      TRACE_IF(trace, "%02x ", b);
-      result = result | ((static_cast<IntType>(b) & 0x7F) << shift);
-      shift += 7;
-    } while (b & 0x80);
-    DCHECK_LE(ptr - pc, kMaxLength);
-    *length = static_cast<unsigned>(ptr - pc);
-    if (advance_pc) pc_ = ptr;
-    if (*length == kMaxLength) {
+    static_assert(byte_index < kMaxLength, "static violation");
+    constexpr int shift = byte_index * 7;
+    constexpr bool is_last_byte = byte_index == kMaxLength - 1;
+    DCHECK_LT(pc_, end_);
+    byte b = *pc;
+    TRACE_IF(trace, "%02x ", b);
+    result = result | ((static_cast<IntType>(b) & 0x7f) << shift);
+    bool can_read_more = !is_last_byte && (!checked || pc + 1 < end_);
+    bool want_read_more = (b & 0x80) != 0;
+    if (can_read_more && want_read_more) {
+      // Only instantiate this template for valid byte indexes. If is_last_byte
+      // is true, this call will not be executed anyway.
+      constexpr int next_byte_index = byte_index + (is_last_byte ? 0 : 1);
+      return read_leb_tail<IntType, checked, advance_pc, trace,
+                           next_byte_index>(pc + 1, length, name, result);
+    }
+    if (checked && want_read_more) {
+      TRACE_IF(trace, is_last_byte ? "<length overflow> " : "<end> ");
+      errorf(pc, "expected %s", name);
+      result = 0;
+    }
+    if (advance_pc) pc_ = pc + 1;
+    *length = byte_index + 1;
+    if (is_last_byte) {
       // A signed-LEB128 must sign-extend the final byte, excluding its
       // most-significant bit; e.g. for a 32-bit LEB128:
       //   kExtraBits = 4  (== 32 - (5-1) * 7)
@@ -312,15 +325,14 @@ class Decoder {
       if (!checked) {
         DCHECK(valid_extra_bits);
       } else if (!valid_extra_bits) {
-        error(ptr, "extra bits in varint");
+        error(pc, "extra bits in varint");
         result = 0;
       }
     }
-    if (is_signed && *length < kMaxLength) {
-      int sign_ext_shift = 8 * sizeof(IntType) - shift;
-      // Perform sign extension.
-      result = (result << sign_ext_shift) >> sign_ext_shift;
-    }
+    constexpr int sign_ext_shift =
+        !is_signed || is_last_byte ? 0 : 8 * sizeof(IntType) - shift - 7;
+    // Perform sign extension.
+    result = (result << sign_ext_shift) >> sign_ext_shift;
     if (trace && is_signed) {
       TRACE("= %" PRIi64 "\n", static_cast<int64_t>(result));
     } else if (trace) {
