@@ -311,4 +311,15 @@ TEST(SetRequiresCopyOnCapacityChange) {
   CHECK_NE(*dict, *new_dict);
 }
 
+TEST(MaxRegularCapacity) {
+  // Assert that a NameDictionary with kMaxRegularCapacity is not in
+  // large-object space.
+  int max_entry =
+      NameDictionary::kMaxRegularCapacity / NameDictionary::kEntrySize;
+  int max_index = NameDictionary::EntryToIndex(max_entry);
+  CHECK_LE(NameDictionary::OffsetOfElementAt(max_index),
+           kMaxRegularHeapObjectSize);
+  CHECK(v8::base::bits::IsPowerOfTwo32(NameDictionary::kMaxRegularCapacity));
+}
+
 }  // namespace
