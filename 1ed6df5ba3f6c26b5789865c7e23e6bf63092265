@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c46712d0_b145fd9f",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-15T20:45:47Z",
+      "side": 1,
+      "message": "GetBufferRelativeOffset?\n\nthe \"_\" APIs are, afaik, for trivial accessors, that just read/write a field. This one here does some computation.",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1a640c_6bc9a156",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-15T20:45:47Z",
+      "side": 1,
+      "message": "we now have size_t construction for Vector\u0027s length. No need for casting.",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1d9bcb_1bb3190e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-15T20:45:47Z",
+      "side": 1,
+      "message": "If you move_to_section_end, is there something we can assert about the state of the decoder, or of this (like \"invalid\" or \"eof\" or something - maybe we can have a DCHECK about that)",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89076989_59c18dcc",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-15T20:45:47Z",
+      "side": 1,
+      "message": "do you need the zone parameter?",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc1b5b8_99010b64",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-15T20:45:47Z",
+      "side": 1,
+      "message": "We can probably get rid of the zone here, too, because it\u0027s only used (afaik) to delete the signatures. That could just be handled by the WasmModule d-tor. One less dependency to worry about (the one on Zones)",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a8e0a82_2bd01f3b",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-15T20:45:47Z",
+      "side": 1,
+      "message": "Isn\u0027t a Vector, offset pair equivalent to a subvector of the first vector?",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26548169_0550e4ec",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-15T20:45:47Z",
+      "side": 1,
+      "message": "isn\u0027t this rather a switch?\n\nIf we wanted to get some more separation of concerns, we could instantiate an array indexed in section_code, with some sub-decoders, then just dispatch to the decoders[section_code]. Maybe different CL.",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "985a9145_48b1c16a",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-15T20:45:47Z",
+      "side": 1,
+      "message": "Ah, yes - see my comment in the prev. file. How about we remove the dependency on Zone and just remember and then delete the various signatures?",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
