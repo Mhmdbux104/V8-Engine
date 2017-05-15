@@ -65,7 +65,6 @@ namespace base {
 template <typename>
 struct hash;
 
-
 V8_INLINE size_t hash_combine() { return 0u; }
 V8_INLINE size_t hash_combine(size_t seed) { return seed; }
 V8_BASE_EXPORT size_t hash_combine(size_t seed, size_t value);
@@ -73,7 +72,6 @@ template <typename T, typename... Ts>
 V8_INLINE size_t hash_combine(T const& v, Ts const&... vs) {
   return hash_combine(hash_combine(vs...), hash<T>()(v));
 }
-
 
 template <typename Iterator>
 V8_INLINE size_t hash_range(Iterator first, Iterator last) {
@@ -83,7 +81,6 @@ V8_INLINE size_t hash_range(Iterator first, Iterator last) {
   }
   return seed;
 }
-
 
 #define V8_BASE_HASH_VALUE_TRIVIAL(type) \
   V8_INLINE size_t hash_value(type v) { return static_cast<size_t>(v); }
@@ -137,7 +134,6 @@ V8_INLINE size_t hash_value(std::pair<T1, T2> const& v) {
   return hash_combine(v.first, v.second);
 }
 
-
 template <typename T>
 struct hash : public std::unary_function<T, size_t> {
   V8_INLINE size_t operator()(T const& v) const { return hash_value(v); }
@@ -171,7 +167,6 @@ struct hash<T*> : public std::unary_function<T*, size_t> {
     return ::v8::base::hash_value(v);
   }
 };
-
 
 // base::bit_equal_to is a function object class for bitwise equality
 // comparison, similar to std::equal_to, except that the comparison is performed
@@ -221,6 +216,51 @@ V8_BASE_BIT_SPECIALIZE_TRIVIAL(unsigned long long)  // NOLINT(runtime/int)
 V8_BASE_BIT_SPECIALIZE_BIT_CAST(float, uint32_t)
 V8_BASE_BIT_SPECIALIZE_BIT_CAST(double, uint64_t)
 #undef V8_BASE_BIT_SPECIALIZE_BIT_CAST
+
+template <typename...>
+using void_t = void;
+
+template <class T, class R = void, class = void>
+struct is_callable : std::false_type {};
+
+template <class T>
+struct is_callable<T, void, void_t<typename std::result_of<T>::type>>
+    : std::true_type {};
+
+template <class T, class R>
+struct is_callable<T, R, void_t<typename std::result_of<T>::type>>
+    : std::is_convertible<typename std::result_of<T>::type, R> {};
+
+template <typename TSignature>
+class function_view;
+
+template <typename TReturn, typename... TArgs>
+class function_view<TReturn(TArgs...)> final {
+ private:
+  using signature_type = TReturn(void*, TArgs...);
+
+  void* ptr_;
+  TReturn (*callable_)(void*, TArgs...);
+
+ public:
+  template <
+      typename T,
+      typename = typename std::enable_if<
+          is_callable<T&(TArgs...)>{} &&
+          !std::is_same<typename std::decay<T>::type, function_view>{}>::type>
+  function_view(T&& x) noexcept
+      : ptr_{reinterpret_cast<void*>(std::addressof(x))} {
+    callable_ = [](void* ptr, TArgs... xs) -> TReturn {
+      return (*reinterpret_cast<typename std::add_pointer<T>::type>(ptr))(
+          std::forward<TArgs>(xs)...);
+    };
+  }
+
+  TReturn operator()(TArgs... xs) const
+      noexcept(noexcept(callable_(ptr_, std::forward<TArgs>(xs)...))) {
+    return callable_(ptr_, std::forward<TArgs>(xs)...);
+  }
+};
 
 }  // namespace base
 }  // namespace v8
