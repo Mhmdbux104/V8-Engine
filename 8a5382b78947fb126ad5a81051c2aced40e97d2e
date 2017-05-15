@@ -22,6 +22,30 @@
       "revId": "8a5382b78947fb126ad5a81051c2aced40e97d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d188a27c_314476c7",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-15T09:34:37Z",
+      "side": 0,
+      "message": "reduced the properties_count to a single bit, we still need the runtime_flags for now.",
+      "parentUuid": "dfcfaca9_671a70bc",
+      "range": {
+        "startLine": 3047,
+        "startChar": 8,
+        "endLine": 3047,
+        "endChar": 35
+      },
+      "revId": "8a5382b78947fb126ad5a81051c2aced40e97d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

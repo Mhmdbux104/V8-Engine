@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "db50b0ec_fd9731dd",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-15T09:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f872753_0bb1a988",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df0577d6_adf2fb42",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "125506bc_27c0a58d",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-15T09:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df0577d6_adf2fb42",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b40f3be_5559ccc6",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8085b150_cf600d3a",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-15T09:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b40f3be_5559ccc6",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "e4dce479_139f7cdb",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-15T09:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d470f3a_efb7e024",
+      "range": {
+        "startLine": 623,
+        "startChar": 18,
+        "endLine": 623,
+        "endChar": 29
+      },
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51d9050f_fe7bebe0",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 3
@@ -90,6 +168,24 @@
       "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34a169ff_4042d653",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-15T09:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51d9050f_fe7bebe0",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "78c6ed76_97f3c2aa",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-15T09:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bdbf5aa_0194f54a",
+      "range": {
+        "startLine": 632,
+        "startChar": 2,
+        "endLine": 632,
+        "endChar": 32
+      },
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7b46d07_7534338d",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 3
@@ -130,6 +250,24 @@
       "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d11dd55a_45f233b5",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-15T09:34:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7b46d07_7534338d",
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -153,6 +291,30 @@
       "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c9bf93_57cde428",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-15T09:34:37Z",
+      "side": 1,
+      "message": "Using directly Load- and StoreObjectField, indexed addressing should just be as fast (even on arm)",
+      "parentUuid": "53b4ec4f_6bc9dcde",
+      "range": {
+        "startLine": 656,
+        "startChar": 38,
+        "endLine": 656,
+        "endChar": 44
+      },
+      "revId": "752cd62aa352746ed133cf8560cd34a38d156ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
