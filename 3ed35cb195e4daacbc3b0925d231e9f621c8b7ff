@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2497c3d5_25a82546",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-15T09:53:14Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0a423639_2033b9e9",
+      "range": {
+        "startLine": 2180,
+        "startChar": 4,
+        "endLine": 2181,
+        "endChar": 36
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26645aad_b3d0dc59",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 12
@@ -151,6 +175,29 @@
       "writtenOn": "2017-05-12T16:27:30Z",
       "side": 1,
       "message": "Maybe we could create an explicit oddball (similar to optimized_out), so that it would be obvious in crashes if it leaks?",
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace48564_515593a1",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 14799,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-15T09:53:14Z",
+      "side": 1,
+      "message": "nit: Lets prefix \"absolute offsets\" with an \"@\" character, to be consistent in the printout.",
+      "range": {
+        "startLine": 14799,
+        "startChar": 14,
+        "endLine": 14799,
+        "endChar": 50
+      },
       "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
