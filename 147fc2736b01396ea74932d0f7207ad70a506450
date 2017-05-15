@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5882c09_e63c8f7d",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "This comment is outdated.",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a93046_4ce1f72b",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "if_dictionary",
+      "range": {
+        "startLine": 593,
+        "startChar": 10,
+        "endLine": 593,
+        "endChar": 17
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cccba81_8192f1cf",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "And this one too.",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8978ef68_88b0a4d8",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "How is it guaranteed that we don\u0027t hit this?",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca65616_26af4c33",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "[\u003d]",
+      "range": {
+        "startLine": 638,
+        "startChar": 17,
+        "endLine": 638,
+        "endChar": 40
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df9bebd_bff198c3",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "I don\u0027t follow this TODO. We just need to allocate and initialize the memento here and we do exactly that.",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfcb8349_bf1e15fd",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "I think this indirection does not make sense anymore.",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28e673c_64e738b3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "Letfover?",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e46c7d56_987e38d6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "Probably UintPtrGreaterThan will be better here.",
+      "range": {
+        "startLine": 2093,
+        "startChar": 9,
+        "endLine": 2093,
+        "endChar": 15
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bea66214_dce3ceb6",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "While you are here:\n  Branch(IsSetWord32\u003cCreateObjectLiteralFlags::IsFastCloneBit\u003e(bytecode_flags), ...);",
+      "range": {
+        "startLine": 3039,
+        "startChar": 9,
+        "endLine": 3039,
+        "endChar": 55
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89d05e7_bd40d4d1",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "Suggestion: make this method constexpr and add\n  STATIC_ASSERT(EntryToIndex(kMaxRegularCapacity) \u003c kMaxRegularLength);",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ecb167_08714273",
+        "filename": "test/cctest/test-dictionary.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-15T20:21:47Z",
+      "side": 1,
+      "message": "It can be a STATIC_ASSERT check.",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 10
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
