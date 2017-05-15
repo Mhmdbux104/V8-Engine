@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55831199_49ece386",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3036,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-15T10:20:00Z",
+      "side": 1,
+      "message": "Now that this is only a flag, we could modify the bytecode to only support FastObjectClone (rename CreateFastObjectLiteral or similar?) and just build a CallRuntime bytecode sequence directly if the literal can\u0027t be fast cloned?",
+      "range": {
+        "startLine": 3036,
+        "startChar": 8,
+        "endLine": 3036,
+        "endChar": 21
+      },
+      "revId": "6d34d4fd2dd79f51be9dc6e5773cfdfab28cff46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
