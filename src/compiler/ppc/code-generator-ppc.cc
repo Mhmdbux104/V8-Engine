@@ -2432,9 +2432,11 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
           __ mov(dst, Operand(src.ToExternalReference()));
           break;
         case Constant::kHeapObject: {
-          Handle<HeapObject> src_object = src.ToHeapObject();
+          Heap* heap = isolate()->heap();
           Heap::RootListIndex index;
-          if (IsMaterializableFromRoot(src_object, &index)) {
+          Handle<HeapObject> src_object = src.ToHeapObject();
+          if (heap->IsRootHandle(src_object, &index) &&
+              heap->RootCanBeTreatedAsConstant(index)) {
             __ LoadRoot(dst, index);
           } else {
             __ Move(dst, src_object);
