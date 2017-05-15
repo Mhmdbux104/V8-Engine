@@ -115,6 +115,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     if (!IsSmallInlineFunction(shared)) {
       small_inline = false;
     }
+    candidate.canInlineFunction[i] = CanInlineFunction(shared);
   }
   if (force_inline) return InlineCandidate(candidate);
   if (!can_inline) return NoChange();
@@ -166,8 +167,11 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     return NoChange();
   }
 
-  // Forcibly inline small functions here.
-  if (small_inline) {
+  // Forcibly inline small functions here. Only if they are not polymorphic.
+  // TODO(mythria): What if one of the polymorphic function is small and others
+  // are big?
+  if (small_inline &&
+      ((candidate.num_functions == 1) && candidate.functions[0].is_null())) {
     TRACE("Inlining small function(s) at call site #%d:%s\n", node->id(),
           node->op()->mnemonic());
     return InlineCandidate(candidate);
@@ -291,12 +295,14 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate) {
   for (int i = 0; i < num_calls; ++i) {
     Handle<JSFunction> function = candidate.functions[i];
     Node* node = calls[i];
-    Reduction const reduction = inliner_.ReduceJSCall(node);
-    if (reduction.Changed()) {
-      // Killing the call node is not strictly necessary, but it is safer to
-      // make sure we do not resurrect the node.
-      node->Kill();
-      cumulative_count_ += function->shared()->ast_node_count();
+    if (candidate.canInlineFunction[i]) {
+      Reduction const reduction = inliner_.ReduceJSCall(node);
+      if (reduction.Changed()) {
+        // Killing the call node is not strictly necessary, but it is safer to
+        // make sure we do not resurrect the node.
+        node->Kill();
+        cumulative_count_ += function->shared()->ast_node_count();
+      }
     }
   }
 
