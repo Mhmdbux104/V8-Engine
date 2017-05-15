@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "69c53fd9_9aa721b2",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-15T13:02:37Z",
+      "side": 1,
+      "message": "okay I guess if it looks good in the trace.",
+      "parentUuid": "bf1396d1_ffc4935b",
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd977bad_df72164b",
         "filename": "src/wasm/decoder.h",
         "patchSetId": 2
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Ack, and done.\nThe style guide even recommends (no, forbids) use of unsigned integer types overall. Not sure if I follow the arguments though.\nIf we agree to avoid unsigned types generally, we should refactor all code in a separate CL.",
       "parentUuid": "bd977bad_df72164b",
+      "range": {
+        "startLine": 284,
+        "startChar": 40,
+        "endLine": 284,
+        "endChar": 48
+      },
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a94e99ae_f10022d3",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-15T13:02:37Z",
+      "side": 1,
+      "message": "The style guide explicitly allows, types like size_t and uint32_t. Only unsigned is forbidden (https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#Types)",
+      "parentUuid": "6fca0f92_be7b0f8d",
       "range": {
         "startLine": 284,
         "startChar": 40,
@@ -131,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "9d5111ac_5b55d5dd",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-15T13:02:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb8faa7a_20659fa9",
+      "range": {
+        "startLine": 288,
+        "startChar": 44,
+        "endLine": 288,
+        "endChar": 60
+      },
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbc3b79_8621a334",
         "filename": "src/wasm/decoder.h",
         "patchSetId": 2
@@ -166,6 +232,30 @@
       "side": 1,
       "message": "Agreed, and changed the comment accordingly.\nWe could also DCHECK(!is_last_byte), but I think the implication (can_read_more \u003d\u003e !is_last_byte) is pretty obvious from above. Do you agree?",
       "parentUuid": "9fbc3b79_8621a334",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 56
+      },
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4545709c_f5a3a142",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-15T13:02:37Z",
+      "side": 1,
+      "message": "The condition above is quite clear, that\u0027s why the code below is so surprising. That\u0027s why I think it would be good to tell the reader explicitly that the code below is surprising because the compiler is not perfect.",
+      "parentUuid": "18598e5f_34784cfd",
       "range": {
         "startLine": 298,
         "startChar": 6,
