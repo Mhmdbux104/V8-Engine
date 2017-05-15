@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3dceb5ca_64453c26",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-15T14:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2497c3d5_25a82546",
+      "range": {
+        "startLine": 2180,
+        "startChar": 4,
+        "endLine": 2181,
+        "endChar": 36
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26645aad_b3d0dc59",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 12
@@ -69,6 +93,30 @@
       "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b8a167_ba036e74",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-15T14:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26645aad_b3d0dc59",
+      "range": {
+        "startLine": 814,
+        "startChar": 4,
+        "endLine": 814,
+        "endChar": 13
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "1aa7ad5a_d73a3d13",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-15T14:29:58Z",
+      "side": 1,
+      "message": "I\u0027m intentionally testing suspend count here since I use it for allocating the switch table.",
+      "parentUuid": "b4a0069f_a5284fb6",
+      "range": {
+        "startLine": 827,
+        "startChar": 31,
+        "endLine": 827,
+        "endChar": 46
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b475e73_6e5bd7b0",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 12
@@ -115,6 +187,30 @@
       "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ce7ca2f_cd16da72",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-15T14:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b475e73_6e5bd7b0",
+      "range": {
+        "startLine": 853,
+        "startChar": 2,
+        "endLine": 853,
+        "endChar": 12
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "fdc5bab8_da9d8ed8",
+        "filename": "src/interpreter/bytecode-switch-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-15T14:29:58Z",
+      "side": 1,
+      "message": "Done, with index_base -\u003e case_value_base (and index-\u003ecase_value where appropriate).\n\nAlso, SwitchTable-\u003eJumpTable.",
+      "parentUuid": "ca79c629_1860d070",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab1cb18d_cd3931f1",
         "filename": "src/interpreter/bytecode-switch-table.h",
         "patchSetId": 12
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "656c06e8_893e3b92",
+        "filename": "src/interpreter/bytecode-switch-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-15T14:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab1cb18d_cd3931f1",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fdc4c42_0fc9a4a0",
         "filename": "src/interpreter/constant-array-builder.cc",
         "patchSetId": 12
@@ -178,6 +322,24 @@
       "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9657ec1a_217ffcee",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-15T14:29:58Z",
+      "side": 1,
+      "message": "Agreed offline to change this if we ever encounter issues with it (and to curse me for not changing it after we spend two engineer days trying to find the cause of said crashes).",
+      "parentUuid": "6fdc4c42_0fc9a4a0",
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +363,30 @@
       "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "742ca4d3_570d3885",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 14799,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-15T14:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ace48564_515593a1",
+      "range": {
+        "startLine": 14799,
+        "startChar": 14,
+        "endLine": 14799,
+        "endChar": 50
+      },
+      "revId": "3ed35cb195e4daacbc3b0925d231e9f621c8b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
