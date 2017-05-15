@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dad3b71f_a45a73fd",
+        "filename": "tools/foozzie/testdata/failure_output.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-05-15T14:05:03Z",
+      "side": 1,
+      "message": "Drive-by fix: Some recent commit broke this test case.",
+      "range": {
+        "startLine": 12,
+        "startChar": 177,
+        "endLine": 12,
+        "endChar": 185
+      },
+      "revId": "2ca1aa9cc8c1f1551d7fa8baf85b2badd2cf27a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a27c652c_f5b81d52",
+        "filename": "tools/foozzie/testdata/fuzz-123.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-05-15T14:05:03Z",
+      "side": 1,
+      "message": "All test cases include this between preamble and generated content.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 48
+      },
+      "revId": "2ca1aa9cc8c1f1551d7fa8baf85b2badd2cf27a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27f02da_de8d8a1a",
+        "filename": "tools/foozzie/v8_suppressions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-05-15T14:05:03Z",
+      "side": 1,
+      "message": "Code search shows many more files with .caller, but the currently found cases only originate from those two files.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "2ca1aa9cc8c1f1551d7fa8baf85b2badd2cf27a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
