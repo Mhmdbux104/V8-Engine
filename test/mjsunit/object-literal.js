@@ -232,6 +232,14 @@ for (var i = 0; i < keywords.length; i++) {
   testKeywordProperty(keywords[i]);
 }
 
+function TestSimpleElements() {
+  var o = { 0:"zero", 1:"one", 2:"two" };
+  assertEquals({0:"zero", 1:"one", 2:"two"}, o);
+  o[0] = 0;
+  assertEquals({0:0, 1:"one", 2:"two"}, o);
+}
+TestSimpleElements();
+TestSimpleElements();
 
 function TestNumericNames() {
   var o = {

@@ -468,11 +468,8 @@ void JSGenericLowering::LowerJSCreateLiteralObject(Node* node) {
 
   // Use the FastCloneShallowObject builtin only for shallow boilerplates
   // without elements up to the number of properties that the stubs can handle.
-  if ((p.flags() & ObjectLiteral::kShallowProperties) != 0 &&
-      p.length() <=
-          ConstructorBuiltins::kMaximumClonedShallowObjectProperties) {
-    Callable callable =
-        CodeFactory::FastCloneShallowObject(isolate(), p.length());
+  if ((p.flags() & ObjectLiteral::kShallowProperties) != 0) {
+    Callable callable = CodeFactory::FastCloneShallowObject(isolate());
     ReplaceWithStubCall(node, callable, flags);
   } else {
     ReplaceWithRuntimeCall(node, Runtime::kCreateObjectLiteral);
