@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "983cf6f2_6c19f23f",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-15T12:05:28Z",
+      "side": 1,
+      "message": "what does this mean, \"\u003cend\u003e \u003d 0\"? Wouldn\u0027t even \"pc \u003e\u003d end\" be more understandable?",
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd977bad_df72164b",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-15T12:05:28Z",
+      "side": 1,
+      "message": "I think we should switch to uint32_t here. According to the Google c++ style guide, unsigned should not be used.",
+      "range": {
+        "startLine": 284,
+        "startChar": 40,
+        "endLine": 284,
+        "endChar": 48
+      },
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5315236f_4f857b89",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-15T12:05:28Z",
+      "side": 1,
+      "message": "I think we should have a proper error message here, or no message at all.",
+      "range": {
+        "startLine": 288,
+        "startChar": 44,
+        "endLine": 288,
+        "endChar": 60
+      },
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fbc3b79_8621a334",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-15T12:05:28Z",
+      "side": 1,
+      "message": "Could you say explicitly that the next line only exists because C++ compilers are not intelligent enough to detect the end of the recursion, and that next_byte_index \u003d\u003d byte_index actually means that this is dead code? I wonder if even a DCHECK(next_byte_index \u003e byte_index) would be nice.",
+      "range": {
+        "startLine": 298,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 56
+      },
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7381cc23_4fecc83e",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-15T12:05:28Z",
+      "side": 1,
+      "message": "in my opinion \"is_signed \u0026\u0026 !is_last_byte\" would be a more understandable condition, also because it matches the variable name \"sign_ext_shift\" better.",
+      "range": {
+        "startLine": 333,
+        "startChar": 8,
+        "endLine": 333,
+        "endChar": 34
+      },
+      "revId": "d1bedcfd810361b89fe8052709c1e4ebfb960383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
