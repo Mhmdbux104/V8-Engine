@@ -961,7 +961,7 @@ WasmInstanceObject* wasm::GetOwningWasmInstance(Code* code) {
 }
 
 WasmModule::WasmModule(Zone* owned)
-    : owned_zone(owned), pending_tasks(new base::Semaphore(0)) {}
+    : signature_zone(owned), pending_tasks(new base::Semaphore(0)) {}
 
 namespace {
 
