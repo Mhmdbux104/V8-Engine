@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "703825cc_5bebbc51",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3929ebc9_b875915a",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd2b8748_7776a005",
         "filename": "src/objects.cc",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfa94e1_0f09723b",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18853,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "cd2b8748_7776a005",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6c44f60a_80e81bd8",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18867,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "I ended up just calling out to HasKey for now, we can microoptimize the call duplicated call to GetHash later, if required",
+      "parentUuid": "11feda89_4de58685",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4a90092_a48367d5",
         "filename": "src/objects.cc",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd017d7_e089fa96",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18873,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a90092_a48367d5",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ca6f1444_f46a9a71",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18945,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "By adding the the_hole init to Allocate, we don\u0027t need to this here",
+      "parentUuid": "ee056abf_d4ac5e7f",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c8672d4_40e95676",
         "filename": "src/objects.cc",
         "patchSetId": 9
@@ -101,6 +191,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d706aa_565df5fb",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 18955,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Yeah, I think this is fair for a follow up CL. Added a TODO",
+      "parentUuid": "6c8672d4_40e95676",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "1464d991_93334a83",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d3538b_36069560",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f30ef9fe_8010a0b7",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "69e9616f_27537c3b",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f30ef9fe_8010a0b7",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39a91c3e_1f8a08a1",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -149,6 +293,24 @@
       "writtenOn": "2017-05-11T18:09:14Z",
       "side": 1,
       "message": "As discussed offline: simply switch over the possible capacities and make the actual compilation a constexpr or something like that.\n\nkHeaderSize is in byte (the naming convention suggests: offset \u003d\u003e bytes, index \u003d\u003e words), following this, the method should be called: GetDataTableStartOffset",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b248e92f_a394cf18",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Changed the name. I couldn\u0027t quite the constexpr working yet, since I\u0027m not able to create local variables in constexpr function (and I\u0027m not quite sure how to verify that isn\u0027t defaulting to the runtime evaluation). Do you have an idea how to make this work?",
+      "parentUuid": "39a91c3e_1f8a08a1",
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "ba6b22a6_f694ba0c",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Added no_chain_entries. But, we are talking about the index here, not the offset in bytes. We don\u0027t convert to bytes until the next step below. Leaving padding_index as such.",
+      "parentUuid": "248f2697_20ed250d",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d722bcd_1cdb014a",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -183,6 +363,24 @@
       "writtenOn": "2017-05-11T18:09:14Z",
       "side": 1,
       "message": "How about?\nreturn ((padding_offset + kPointerSize - 1) / kPointerSize) * kPointerSize",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b30847e_76ca60d6",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "I don\u0027t understand; isn\u0027t this just (padding_offset + kPointerSize - 1) ? (which isn\u0027t what we want)",
+      "parentUuid": "9d722bcd_1cdb014a",
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "322421d4_3082931f",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "301e0eba_ec4e4601",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d39f2307_81fb90d5",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -217,6 +433,24 @@
       "writtenOn": "2017-05-11T18:09:14Z",
       "side": 1,
       "message": "Could you combine this with GetDataEntryOffset? the code is almost the same (module GetDataTableStartIndex call)",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f02e2f6_4835109b",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "That would mean making GetDataEntryOffset static and having it accept the capacity as an argument or creating a two line helper for calculating just the data_table_size; not sure if it\u0027s worth it. Do you have a better suggestion that I\u0027m not thinking of?",
+      "parentUuid": "d39f2307_81fb90d5",
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "5ceaeaec_785f926b",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "My mental model was to have three distinct entities: (a) Bucket value, (b) Chain value, and (c) Data entry. I think your mental model kind of makes a similar map but with two distinct entities (a) First entry and Next entry (b) Data entry\n\nRenaming \u0027Data entry\u0027 to just \u0027entry\u0027 would be kinda confusing I think. I\u0027ve changed it a bit to what you suggested. Let me know what you think.\n\nThe new API is something like -\n\n (a) Update the data entry with the key\n table-\u003eSetDataEntry(new_entry, *key);\n (b) Update the first link in the chains\n table-\u003eSetFirstEntry(bucket, new_entry);\n (c) Create a new last chain link for the previous entry\n table-\u003eSetNextEntry(new_entry, previous_entry);",
+      "parentUuid": "6ce1a366_32b3c966",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0001bf2b_2519e9e0",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -254,6 +506,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b435bb8_775f2941",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0001bf2b_2519e9e0",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +544,24 @@
     },
     {
       "key": {
+        "uuid": "73564399_fa06f9a9",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e354c044_955b1642",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c4655ca_39c09e73",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -288,6 +576,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbfe9c24_06a7b925",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "It\u0027s the last added entry, yes. But it\u0027s the first entry in the chain of entries, so HashToFirstEntry makes sense I think.",
+      "parentUuid": "6c4655ca_39c09e73",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -308,6 +614,24 @@
     },
     {
       "key": {
+        "uuid": "e97a361c_1b80fa13",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "This makes sense. I changed ::HasKey to just inline this. I don\u0027t KeyToFirstEntry is required.",
+      "parentUuid": "a3f18d0e_e44d4575",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d6455ce_e6a25194",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -322,6 +646,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1780e71d_50a04d2f",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6455ce_e6a25194",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -342,6 +684,24 @@
     },
     {
       "key": {
+        "uuid": "64b9c879_36824079",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f34aec2_5f2f23b8",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5238d80b_444ceaf9",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -356,6 +716,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be898587_2d559743",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5238d80b_444ceaf9",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -376,6 +754,24 @@
     },
     {
       "key": {
+        "uuid": "725a5882_d3e5693f",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "093c60cc_9981d945",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c4c128f_23b73f4c",
         "filename": "test/cctest/test-orderedhashtable.cc",
         "patchSetId": 9
@@ -390,6 +786,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0fe3ecc_ec9eba2b",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-15T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4c128f_23b73f4c",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
