@@ -972,11 +972,11 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CreateArrayLiteral(
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::CreateObjectLiteral(
+BytecodeArrayBuilder& BytecodeArrayBuilder::CreateFastObjectLiteral(
     size_t constant_properties_entry, int literal_index, int flags,
     Register output) {
-  OutputCreateObjectLiteral(constant_properties_entry, literal_index, flags,
-                            output);
+  OutputCreateFastObjectLiteral(constant_properties_entry, literal_index, flags,
+                                output);
   return *this;
 }
 

@@ -27,19 +27,6 @@ class CreateArrayLiteralFlags {
   DISALLOW_IMPLICIT_CONSTRUCTORS(CreateArrayLiteralFlags);
 };
 
-class CreateObjectLiteralFlags {
- public:
-  class FlagsBits : public BitField8<int, 0, 4> {};
-  class FastClonePropertiesCountBits
-      : public BitField8<int, FlagsBits::kNext, 3> {};
-
-  static uint8_t Encode(bool fast_clone_supported, int properties_count,
-                        int runtime_flags);
-
- private:
-  DISALLOW_IMPLICIT_CONSTRUCTORS(CreateObjectLiteralFlags);
-};
-
 class CreateClosureFlags {
  public:
   class PretenuredBit : public BitField8<bool, 0, 1> {};

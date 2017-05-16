@@ -266,9 +266,9 @@ snippet: "
   a = 1.23;
   return { name: 'string', val: 9.2 };
 "
-frame size: 2
+frame size: 6
 parameter count: 1
-bytecode array length: 1037
+bytecode array length: 1048
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   41 S> */ B(LdaConstant), U8(0),
@@ -783,8 +783,14 @@ bytecodes: [
                 B(Star), R(0),
   /* 2591 S> */ B(LdaConstant), U8(255),
                 B(Star), R(0),
-  /* 2601 S> */ B(Wide), B(CreateObjectLiteral), U16(256), U16(3), U8(1), R16(1),
-                B(Ldar), R(1),
+  /* 2601 S> */ B(LdaSmi), I8(3),
+                B(Star), R(3),
+                B(Wide), B(LdaConstant), U16(256),
+                B(Star), R(4),
+                B(LdaSmi), I8(1),
+                B(Star), R(5),
+                B(Mov), R(closure), R(2),
+                B(CallRuntime), U16(Runtime::kCreateObjectLiteral), R(2), U8(4),
   /* 2638 S> */ B(Return),
 ]
 constant pool: [
