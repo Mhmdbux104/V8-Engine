@@ -436,6 +436,24 @@
     },
     {
       "key": {
+        "uuid": "237865f1_295c7fd3",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-16T20:25:43Z",
+      "side": 1,
+      "message": "I mean, you can just pass a Vector\u003cconst uint8_t\u003e here, and let the caller make it from another Vector\u003cconst uint8_t\u003e:\n\nDecodeModuleHeader(original.SubVector(offset, original.size()))\n\nIt\u0027s a nit, though, up to you!",
+      "parentUuid": "77494593_d9f8e8cb",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26548169_0550e4ec",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -665,6 +683,30 @@
       "side": 1,
       "message": "module_ is null in some cases.",
       "parentUuid": "227bcd01_68269a5c",
+      "range": {
+        "startLine": 1148,
+        "startChar": 15,
+        "endLine": 1148,
+        "endChar": 38
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5042ce5_89ea6f18",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1127729
+      },
+      "writtenOn": "2017-05-16T20:25:43Z",
+      "side": 1,
+      "message": "When? Should we factor out those cases?",
+      "parentUuid": "4a3b0ed0_d68a8a9f",
       "range": {
         "startLine": 1148,
         "startChar": 15,
