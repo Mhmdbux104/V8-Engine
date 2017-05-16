@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "801db122_f3f4d1ae",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T11:12:32Z",
+      "side": 1,
+      "message": "Oh, one more thing: SNPrintF receives a Vector\u003cchar\u003e, so you could make {text} an EmbeddedVector\u003cchar, 100\u003e, then SNPrintF, then \"text.Truncate(length)\".",
+      "parentUuid": "f5f46b74_bd26678c",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "6189147a7668ef0a11a2aa892b06e483e240a84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70894280_dae5c475",
         "filename": "src/asmjs/asm-js.cc",
         "patchSetId": 1
