@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "435334e1_93c83288",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-16T13:35:06Z",
+      "side": 1,
+      "message": "Nit: IsUndefined(), IsTheHole()",
+      "revId": "4f5e7235d3a2f074784014b9708a823ec50c843e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd0bc94_f721db8b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-16T13:35:06Z",
+      "side": 1,
+      "message": "Please also add this comment above at L1549",
+      "revId": "4f5e7235d3a2f074784014b9708a823ec50c843e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac4f593_010f32bc",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-16T13:35:06Z",
+      "side": 1,
+      "message": "Nit: IsUndefined()",
+      "revId": "4f5e7235d3a2f074784014b9708a823ec50c843e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
