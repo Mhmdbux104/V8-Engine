@@ -4453,8 +4453,8 @@ typedef std::vector<Handle<Map>> MapHandles;
 class Map: public HeapObject {
  public:
   // Instance size.
-  // Size in bytes or kVariableSizeSentinel if instances do not have
-  // a fixed size.
+  // Size in bytes (in multiples of kPointerSizeLog2) or kVariableSizeSentinel
+  // if instances do not have a fixed size.
   inline int instance_size();
   inline void set_instance_size(int value);
 

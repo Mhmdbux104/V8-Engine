@@ -1454,7 +1454,7 @@ snippet: "
 "
 frame size: 12
 parameter count: 1
-bytecode array length: 533
+bytecode array length: 546
 bytecodes: [
                 B(CreateFunctionContext), U8(9),
                 B(PushContext), R(0),
@@ -1465,8 +1465,14 @@ bytecodes: [
                 B(StaCurrentContextSlot), U8(12),
                 B(Mov), R(context), R(4),
                 B(Mov), R(context), R(5),
-  /*   31 S> */ B(CreateObjectLiteral), U8(0), U8(3), U8(1), R(6),
-                B(Ldar), R(6),
+  /*   31 S> */ B(LdaSmi), I8(3),
+                B(Star), R(8),
+                B(LdaConstant), U8(0),
+                B(Star), R(9),
+                B(LdaSmi), I8(1),
+                B(Star), R(10),
+                B(Mov), R(closure), R(7),
+                B(CallRuntime), U16(Runtime::kCreateObjectLiteral), R(7), U8(4),
   /*   31 E> */ B(StaCurrentContextSlot), U8(5),
                 B(LdaZero),
                 B(StaCurrentContextSlot), U8(8),
@@ -1717,10 +1723,10 @@ constant pool: [
   FIXED_ARRAY_TYPE,
 ]
 handlers: [
-  [17, 450, 456],
-  [20, 396, 398],
-  [35, 195, 201],
-  [38, 147, 149],
-  [276, 288, 290],
+  [17, 463, 469],
+  [20, 409, 411],
+  [48, 208, 214],
+  [51, 160, 162],
+  [289, 301, 303],
 ]
 
