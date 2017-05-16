@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bfdd85d_156d98e6",
+        "filename": "src/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-05-16T17:38:11Z",
+      "side": 1,
+      "message": "It\u0027s not really ToString, but ToPrimitive followed by ToString, so I think the name might be misleading?",
+      "range": {
+        "startLine": 1246,
+        "startChar": 6,
+        "endLine": 1246,
+        "endChar": 22
+      },
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298401f1_820b58d4",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-05-16T17:38:11Z",
+      "side": 1,
+      "message": "How about ConvertAccumulatorToPrimitiveToString?",
+      "range": {
+        "startLine": 362,
+        "startChar": 24,
+        "endLine": 362,
+        "endChar": 45
+      },
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
