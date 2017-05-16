@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b221acb7_8e3ab067",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-16T13:36:39Z",
+      "side": 1,
+      "message": "This one is a compromise between load balancing from the roots and allocation/deallocation overhead of items.",
+      "range": {
+        "startLine": 2712,
+        "startChar": 19,
+        "endLine": 2712,
+        "endChar": 30
+      },
+      "revId": "cd537464b146f62b9ef5923f54173097664588ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11597f1e_9cf3906f",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-16T13:36:39Z",
+      "side": 1,
+      "message": "Simple constant for now. If we feel that this doesn\u0027t play nicely then we can think about something more advanced.",
+      "range": {
+        "startLine": 366,
+        "startChar": 19,
+        "endLine": 366,
+        "endChar": 30
+      },
+      "revId": "cd537464b146f62b9ef5923f54173097664588ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
