@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a1eed6_ae77b638",
+        "filename": "test/fuzzer/wasm-async.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-16T15:30:00Z",
+      "side": 1,
+      "message": "after you pump the message loop, you need to call isolate-\u003eRunMicrotasks() to make sure any microtasks scheduled by the foreground task(s) that were just executed are also run.",
+      "revId": "4e29af88c809b33e9476ceb27a94cd6a87462863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28f921fc_bd629c8d",
+        "filename": "test/fuzzer/wasm-async.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-16T15:30:00Z",
+      "side": 1,
+      "message": "I\u0027m assuming you\u0027ll use the signaling mechanism also used by testRunner.WaitUntilDone / NotifyDone? Otherwise we\u0027re eating CPU time here quite aggressively.",
+      "revId": "4e29af88c809b33e9476ceb27a94cd6a87462863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
