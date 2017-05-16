@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2694cb9_0b95b1ef",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-16T15:18:55Z",
+      "side": 1,
+      "message": "I think it would be nice to merge the logic of this method with Assert. The differences are basically in comments and failure message prefix.",
+      "revId": "67cd131a7f673ab59a94e00068130ebe7e301862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
