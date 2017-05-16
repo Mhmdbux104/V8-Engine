@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63d8d1da_2b6a5948",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-05-16T15:57:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t marking_deque_ be empty here?",
+      "range": {
+        "startLine": 2589,
+        "startChar": 18,
+        "endLine": 2589,
+        "endChar": 43
+      },
+      "revId": "47a6dda262011d79cdb6d2731a6b0f676149be66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
