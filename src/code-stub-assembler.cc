@@ -3865,23 +3865,46 @@ Node* CodeStubAssembler::TryDerefExternalString(Node* const string,
   return fake_sequential_string;
 }
 
+void CodeStubAssembler::CanDerefIndirectString(Node* string,
+                                               Node* instance_type,
+                                               Label* cannot_deref,
+                                               Label* can_deref) {
+  Node* representation =
+      Word32And(instance_type, Int32Constant(kStringRepresentationMask));
+  GotoIf(Word32Equal(representation, Int32Constant(kThinStringTag)), can_deref);
+  GotoIf(Word32NotEqual(representation, Int32Constant(kConsStringTag)),
+         cannot_deref);
+  // Cons string.
+  Node* rhs = LoadObjectField(string, ConsString::kSecondOffset);
+  GotoIf(WordEqual(rhs, EmptyStringConstant()), can_deref);
+  Goto(cannot_deref);
+}
+
+void CodeStubAssembler::DerefIndirectString(Variable* var_string,
+                                            Node* instance_type) {
+#ifdef DEBUG
+  Label can_deref(this), cannot_deref(this);
+  CanDerefIndirectString(var_string->value(), instance_type, &cannot_deref,
+                         &can_deref);
+  BIND(&cannot_deref);
+  DebugBreak();  // Should be able to dereference string.
+  Goto(&can_deref);
+  BIND(&can_deref);
+#endif  // DEBUG
+
+  STATIC_ASSERT(ThinString::kActualOffset == ConsString::kFirstOffset);
+  var_string->Bind(
+      LoadObjectField(var_string->value(), ThinString::kActualOffset));
+}
+
 void CodeStubAssembler::MaybeDerefIndirectString(Variable* var_string,
                                                  Node* instance_type,
                                                  Variable* var_did_something) {
   Label deref(this), done(this, var_did_something);
-  Node* representation =
-      Word32And(instance_type, Int32Constant(kStringRepresentationMask));
-  GotoIf(Word32Equal(representation, Int32Constant(kThinStringTag)), &deref);
-  GotoIf(Word32NotEqual(representation, Int32Constant(kConsStringTag)), &done);
-  // Cons string.
-  Node* rhs = LoadObjectField(var_string->value(), ConsString::kSecondOffset);
-  GotoIf(WordEqual(rhs, EmptyStringConstant()), &deref);
-  Goto(&done);
+  CanDerefIndirectString(var_string->value(), instance_type, &done, &deref);
 
   BIND(&deref);
-  STATIC_ASSERT(ThinString::kActualOffset == ConsString::kFirstOffset);
-  var_string->Bind(
-      LoadObjectField(var_string->value(), ThinString::kActualOffset));
+  DerefIndirectString(var_string, instance_type);
   var_did_something->Bind(IntPtrConstant(1));
   Goto(&done);
 
@@ -4441,38 +4464,51 @@ Node* CodeStubAssembler::ToUint32(Node* context, Node* input) {
   return var_result.value();
 }
 
-Node* CodeStubAssembler::ToString(Node* context, Node* input) {
+Node* CodeStubAssembler::ToString(Node* context, Node* input,
+                                  Variable* feedback) {
   Label is_number(this);
-  Label runtime(this, Label::kDeferred);
+  Label runtime(this, Label::kDeferred), done_any_feedback(this),
+      done_string_feedback(this);
   VARIABLE(result, MachineRepresentation::kTagged);
-  Label done(this, &result);
-
   GotoIf(TaggedIsSmi(input), &is_number);
 
   Node* input_map = LoadMap(input);
   Node* input_instance_type = LoadMapInstanceType(input_map);
 
   result.Bind(input);
-  GotoIf(IsStringInstanceType(input_instance_type), &done);
+  GotoIf(IsStringInstanceType(input_instance_type), &done_string_feedback);
 
   Label not_heap_number(this);
   Branch(IsHeapNumberMap(input_map), &is_number, &not_heap_number);
 
   BIND(&is_number);
   result.Bind(NumberToString(context, input));
-  Goto(&done);
+  Goto(&done_any_feedback);
 
   BIND(&not_heap_number);
   {
     GotoIf(Word32NotEqual(input_instance_type, Int32Constant(ODDBALL_TYPE)),
            &runtime);
     result.Bind(LoadObjectField(input, Oddball::kToStringOffset));
-    Goto(&done);
+    Goto(&done_any_feedback);
   }
 
   BIND(&runtime);
   {
     result.Bind(CallRuntime(Runtime::kToString, context, input));
+    Goto(&done_any_feedback);
+  }
+
+  Label done(this);
+  BIND(&done_string_feedback);
+  {
+    if (feedback) feedback->Bind(SmiConstant(ToStringFeedback::kString));
+    Goto(&done);
+  }
+
+  BIND(&done_any_feedback);
+  {
+    if (feedback) feedback->Bind(SmiConstant(ToStringFeedback::kAny));
     Goto(&done);
   }
 
