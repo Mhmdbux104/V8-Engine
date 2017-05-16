@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b8ce7a04_6b35eb58",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6570da47_4e812b2e",
+      "range": {
+        "startLine": 227,
+        "startChar": 42,
+        "endLine": 227,
+        "endChar": 64
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c46712d0_b145fd9f",
         "filename": "src/wasm/decoder.h",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b765ebb8_8e96be6f",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46712d0_b145fd9f",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38bae646_98b53315",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82341198_d6eef97d",
+      "range": {
+        "startLine": 244,
+        "startChar": 11,
+        "endLine": 244,
+        "endChar": 35
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "6d48bcac_b348d0fb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "950715b6_322add8b",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1d9bcb_1bb3190e",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -117,6 +201,24 @@
     },
     {
       "key": {
+        "uuid": "ccb5100c_7ad07578",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "The reason why this flag is necessary is because we decode the section content with a different decoder. Therefore we have to move this decoder to the end of the section manually. I don\u0027t think there is anything we should check here.",
+      "parentUuid": "7a1d9bcb_1bb3190e",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89076989_59c18dcc",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -128,6 +230,24 @@
       "writtenOn": "2017-05-15T20:45:47Z",
       "side": 1,
       "message": "do you need the zone parameter?",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a11a9c8_fdd3958d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "I guess we don\u0027t. Thanks for noting this.",
+      "parentUuid": "89076989_59c18dcc",
       "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "a459675a_a1ec0206",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32cd63ed_a8f2748a",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 25
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b958522_1e2271fd",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -168,6 +312,30 @@
       "writtenOn": "2017-05-16T09:25:47Z",
       "side": 1,
       "message": "DCHECK_NULL(module_)?\n(It\u0027s cool that unique_ptr provides a specific operator\u003d\u003d to compare against nullptr_t; didn\u0027t know that!)",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 9
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "047ec21e_71b7e97d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "I think it\u0027s good to have a CHECK here instead of a DCHECK. I changed the CHECK to CHECK_NULL though.",
+      "parentUuid": "5b958522_1e2271fd",
       "range": {
         "startLine": 287,
         "startChar": 4,
@@ -215,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "e7efbb16_e488e96c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "I asked mstarzinger how this can be done, and it should be doable. I a separate CL though.",
+      "parentUuid": "966f11a1_6a322fdf",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a8e0a82_2bd01f3b",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -226,6 +412,24 @@
       "writtenOn": "2017-05-15T20:45:47Z",
       "side": 1,
       "message": "Isn\u0027t a Vector, offset pair equivalent to a subvector of the first vector?",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77494593_d9f8e8cb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment.",
+      "parentUuid": "9a8e0a82_2bd01f3b",
       "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -267,6 +471,24 @@
     },
     {
       "key": {
+        "uuid": "7cecb154_4de4375f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "I made one function per section now, and dispatch with a switch.",
+      "parentUuid": "b2851319_13e65cae",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "debb95ef_bd6b27ec",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -278,6 +500,30 @@
       "writtenOn": "2017-05-16T09:25:47Z",
       "side": 1,
       "message": "decoder.toResult\u003cWasmModule\u003e(nullptr) should also work. Ping me if not.",
+      "range": {
+        "startLine": 762,
+        "startChar": 13,
+        "endLine": 762,
+        "endChar": 48
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b636ca58_8b3bac80",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "it\u0027s decoder.toResult\u003cstd::unique_ptr\u003cWasmModule\u003e\u003e(nullptr)",
+      "parentUuid": "debb95ef_bd6b27ec",
       "range": {
         "startLine": 762,
         "startChar": 13,
@@ -313,6 +559,30 @@
     },
     {
       "key": {
+        "uuid": "da909008_c80a00ed",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b822c2_e8f2e3d2",
+      "range": {
+        "startLine": 802,
+        "startChar": 26,
+        "endLine": 802,
+        "endChar": 42
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d23d8e0_e2523cbc",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -324,6 +594,30 @@
       "writtenOn": "2017-05-16T09:25:47Z",
       "side": 1,
       "message": "sizeof(next_section_) would make better match the intent.",
+      "range": {
+        "startLine": 806,
+        "startChar": 16,
+        "endLine": 806,
+        "endChar": 31
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "316ef22f_4a9a2eb6",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "Does not work on Windows.",
+      "parentUuid": "6d23d8e0_e2523cbc",
       "range": {
         "startLine": 806,
         "startChar": 16,
@@ -359,6 +653,30 @@
     },
     {
       "key": {
+        "uuid": "4a3b0ed0_d68a8a9f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "module_ is null in some cases.",
+      "parentUuid": "227bcd01_68269a5c",
+      "range": {
+        "startLine": 1148,
+        "startChar": 15,
+        "endLine": 1148,
+        "endChar": 38
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f63b970e_fcd8b3a0",
         "filename": "src/wasm/module-decoder.h",
         "patchSetId": 2
@@ -370,6 +688,30 @@
       "writtenOn": "2017-05-16T09:25:47Z",
       "side": 1,
       "message": "Please put this at the end of the list, separated by a newline. Maybe it makes sense to also introduce KLastSectionInModule?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 70
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3747442b_e3114d35",
+        "filename": "src/wasm/module-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "Done.\n\nI don\u0027t think KLastSectionInModule makes sense if we don\u0027t use it.",
+      "parentUuid": "f63b970e_fcd8b3a0",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -405,6 +747,30 @@
     },
     {
       "key": {
+        "uuid": "b2a4db69_d8cfaf16",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9febf9e_653ae320",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 23
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "985a9145_48b1c16a",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 2
@@ -416,6 +782,24 @@
       "writtenOn": "2017-05-15T20:45:47Z",
       "side": 1,
       "message": "Ah, yes - see my comment in the prev. file. How about we remove the dependency on Zone and just remember and then delete the various signatures?",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a697593_61510443",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-16T19:20:00Z",
+      "side": 1,
+      "message": "I think we should do this in a separate CL, as it requires that signatures are not ZoneObjects anymore.",
+      "parentUuid": "985a9145_48b1c16a",
       "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
