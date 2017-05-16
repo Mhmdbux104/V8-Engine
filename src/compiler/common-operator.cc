@@ -901,6 +901,10 @@ const Operator* CommonOperatorBuilder::TrapUnless(int32_t trap_id) {
 }
 
 const Operator* CommonOperatorBuilder::Switch(size_t control_output_count) {
+  // Operator::ControlOutputCount currently returns int. Thus check that the
+  // given output count fits in the integer range.
+  // TODO(titzer): Remove this check once ControlOutputCount return size_t.
+  DCHECK_GE(kMaxInt, control_output_count);
   return new (zone()) Operator(               // --
       IrOpcode::kSwitch, Operator::kKontrol,  // opcode
       "Switch",                               // name
