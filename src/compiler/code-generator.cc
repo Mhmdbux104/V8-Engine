@@ -296,17 +296,9 @@ void CodeGenerator::RecordSafepoint(ReferenceMap* references,
 
 bool CodeGenerator::IsMaterializableFromRoot(
     Handle<HeapObject> object, Heap::RootListIndex* index_return) {
-  const CallDescriptor* incoming_descriptor =
-      linkage()->GetIncomingDescriptor();
-  if (incoming_descriptor->flags() & CallDescriptor::kCanUseRoots) {
-    RootIndexMap map(isolate());
-    int root_index = map.Lookup(*object);
-    if (root_index != RootIndexMap::kInvalidRootIndex) {
-      *index_return = static_cast<Heap::RootListIndex>(root_index);
-      return true;
-    }
-  }
-  return false;
+  Heap* heap = isolate()->heap();
+  return heap->IsRootHandle(object, index_return) &&
+         heap->RootCanBeTreatedAsConstant(*index_return);
 }
 
 CodeGenerator::CodeGenResult CodeGenerator::AssembleBlock(
