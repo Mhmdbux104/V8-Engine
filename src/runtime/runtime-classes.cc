@@ -108,7 +108,8 @@ RUNTIME_FUNCTION(Runtime_HomeObjectSymbol) {
 static MaybeHandle<Object> DefineClass(Isolate* isolate,
                                        Handle<Object> super_class,
                                        Handle<JSFunction> constructor,
-                                       int start_position, int end_position) {
+                                       int start_position, int end_position,
+                                       int flags) {
   Handle<Object> prototype_parent;
   Handle<Object> constructor_parent;
 
@@ -149,35 +150,70 @@ static MaybeHandle<Object> DefineClass(Isolate* isolate,
   map->SetConstructor(*constructor);
   Handle<JSObject> prototype = isolate->factory()->NewJSObjectFromMap(map);
 
-  JSFunction::SetPrototype(constructor, prototype);
-  PropertyAttributes attribs =
-      static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
-  RETURN_ON_EXCEPTION(isolate,
-                      JSObject::SetOwnPropertyIgnoreAttributes(
-                          constructor, isolate->factory()->prototype_string(),
-                          prototype, attribs),
-                      Object);
+  Handle<Map> constructor_map(constructor->map(), isolate);
+  DCHECK(constructor_map->is_dictionary_map());
+  constructor_map = Map::CopyDropDescriptors(constructor_map);
 
   if (!constructor_parent.is_null()) {
-    MAYBE_RETURN_NULL(JSObject::SetPrototype(constructor, constructor_parent,
-                                             false, Object::THROW_ON_ERROR));
+    Map::SetPrototype(constructor_map, constructor_parent, FAST_PROTOTYPE);
   }
+  JSObject::MigrateToMap(constructor, constructor_map);
+
+  JSFunction::SetPrototype(constructor, prototype);
+  DCHECK(!constructor->HasFastProperties());
 
   JSObject::AddProperty(prototype, isolate->factory()->constructor_string(),
                         constructor, DONT_ENUM);
 
-  // Install private properties that are used to construct the FunctionToString.
-  RETURN_ON_EXCEPTION(
-      isolate,
-      Object::SetProperty(
-          constructor, isolate->factory()->class_start_position_symbol(),
-          handle(Smi::FromInt(start_position), isolate), STRICT),
-      Object);
-  RETURN_ON_EXCEPTION(
-      isolate, Object::SetProperty(
-                   constructor, isolate->factory()->class_end_position_symbol(),
-                   handle(Smi::FromInt(end_position), isolate), STRICT),
-      Object);
+  // Add required class constructor's properties directly to the properties
+  // dictionary.
+  Handle<NameDictionary> constructor_properties = NameDictionary::New(
+      isolate, 5 + DefineClassStaticPropertiesCount::decode(flags));
+
+  // Add length.
+  STATIC_ASSERT(JSFunction::kLengthDescriptorIndex == 0);
+  {
+    PropertyAttributes attrs =
+        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
+    Handle<AccessorInfo> accessor_info =
+        Accessors::FunctionLengthInfo(isolate, attrs);
+    Handle<Name> name(Name::cast(accessor_info->name()), isolate);
+    PropertyDetails details(kAccessor, attrs, 0, PropertyCellType::kNoCell);
+    constructor_properties = NameDictionary::Add(constructor_properties, name,
+                                                 accessor_info, details);
+  }
+
+  // Add prototype.
+  {
+    PropertyAttributes attrs =
+        static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
+    Handle<AccessorInfo> accessor_info =
+        Accessors::FunctionPrototypeInfo(isolate, attrs);
+    Handle<Name> name(Name::cast(accessor_info->name()), isolate);
+    PropertyDetails details(kAccessor, attrs, 0, PropertyCellType::kNoCell);
+    constructor_properties = NameDictionary::Add(constructor_properties, name,
+                                                 accessor_info, details);
+  }
+
+  // Install other private properties.
+  {
+    PropertyDetails details(kData, DONT_ENUM, 0, PropertyCellType::kNoCell);
+    constructor_properties = NameDictionary::Add(
+        constructor_properties,
+        isolate->factory()->class_start_position_symbol(),
+        handle(Smi::FromInt(start_position), isolate), details);
+    constructor_properties = NameDictionary::Add(
+        constructor_properties, isolate->factory()->class_end_position_symbol(),
+        handle(Smi::FromInt(end_position), isolate), details);
+
+    if (DefineClassNeedsHomeObject::decode(flags)) {
+      constructor_properties = NameDictionary::Add(
+          constructor_properties, isolate->factory()->home_object_symbol(),
+          prototype, details);
+    }
+  }
+
+  constructor->set_properties(*constructor_properties);
 
   // Caller already has access to constructor, so return the prototype.
   return prototype;
@@ -186,15 +222,16 @@ static MaybeHandle<Object> DefineClass(Isolate* isolate,
 
 RUNTIME_FUNCTION(Runtime_DefineClass) {
   HandleScope scope(isolate);
-  DCHECK_EQ(4, args.length());
+  DCHECK_EQ(5, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, super_class, 0);
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, constructor, 1);
   CONVERT_SMI_ARG_CHECKED(start_position, 2);
   CONVERT_SMI_ARG_CHECKED(end_position, 3);
+  CONVERT_SMI_ARG_CHECKED(flags, 4);
 
   RETURN_RESULT_OR_FAILURE(
       isolate, DefineClass(isolate, super_class, constructor, start_position,
-                           end_position));
+                           end_position, flags));
 }
 
 namespace {

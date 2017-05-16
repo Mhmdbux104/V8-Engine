@@ -14,7 +14,7 @@ snippet: "
 "
 frame size: 8
 parameter count: 1
-bytecode array length: 67
+bytecode array length: 65
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(CreateClosure), U8(0), U8(3), U8(2),
@@ -25,8 +25,10 @@ bytecodes: [
                 B(Star), R(5),
                 B(Wide), B(LdaSmi), I16(148),
                 B(Star), R(6),
+                B(LdaZero),
+                B(Star), R(7),
                 B(Mov), R(2), R(4),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(4),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(5),
                 B(Star), R(3),
                 B(LdaConstant), U8(1),
                 B(Star), R(5),
@@ -37,7 +39,6 @@ bytecodes: [
                 B(Ldar), R(6),
                 B(StaDataPropertyInLiteral), R(3), R(5), U8(1), U8(5),
                 B(CallRuntime), U16(Runtime::kInstallClassNameAccessor), R(2), U8(1),
-                B(CallRuntime), U16(Runtime::kToFastProperties), R(2), U8(1),
                 B(Star), R(0),
                 B(Star), R(1),
                 B(LdaUndefined),
@@ -60,7 +61,7 @@ snippet: "
 "
 frame size: 8
 parameter count: 1
-bytecode array length: 67
+bytecode array length: 65
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(CreateClosure), U8(0), U8(3), U8(2),
@@ -71,8 +72,10 @@ bytecodes: [
                 B(Star), R(5),
                 B(Wide), B(LdaSmi), I16(148),
                 B(Star), R(6),
+                B(LdaZero),
+                B(Star), R(7),
                 B(Mov), R(2), R(4),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(4),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(5),
                 B(Star), R(3),
                 B(LdaConstant), U8(1),
                 B(Star), R(5),
@@ -83,7 +86,6 @@ bytecodes: [
                 B(Ldar), R(6),
                 B(StaDataPropertyInLiteral), R(3), R(5), U8(1), U8(5),
                 B(CallRuntime), U16(Runtime::kInstallClassNameAccessor), R(2), U8(1),
-                B(CallRuntime), U16(Runtime::kToFastProperties), R(2), U8(1),
                 B(Star), R(0),
                 B(Star), R(1),
                 B(LdaUndefined),
@@ -108,7 +110,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 1
-bytecode array length: 106
+bytecode array length: 105
 bytecodes: [
                 B(CreateFunctionContext), U8(2),
                 B(PushContext), R(2),
@@ -125,8 +127,10 @@ bytecodes: [
                 B(Star), R(6),
                 B(Wide), B(LdaSmi), I16(128),
                 B(Star), R(7),
+                B(LdaSmi), I8(2),
+                B(Star), R(8),
                 B(Mov), R(3), R(5),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(4),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(5),
                 B(Star), R(4),
                 B(LdaImmutableCurrentContextSlot), U8(4),
   /*   75 E> */ B(ToName), R(6),
@@ -146,7 +150,6 @@ bytecodes: [
                 B(CreateClosure), U8(5), U8(5), U8(2),
                 B(StaDataPropertyInLiteral), R(5), R(6), U8(3), U8(8),
                 B(CallRuntime), U16(Runtime::kInstallClassNameAccessorWithCheck), R(3), U8(1),
-                B(CallRuntime), U16(Runtime::kToFastProperties), R(3), U8(1),
                 B(Star), R(0),
                 B(Star), R(1),
                 B(LdaUndefined),
@@ -169,9 +172,9 @@ snippet: "
   class C { constructor() { count++; }}
   return new C();
 "
-frame size: 8
+frame size: 9
 parameter count: 1
-bytecode array length: 56
+bytecode array length: 54
 bytecodes: [
                 B(CreateFunctionContext), U8(1),
                 B(PushContext), R(2),
@@ -186,11 +189,12 @@ bytecodes: [
                 B(Star), R(6),
                 B(LdaSmi), I8(86),
                 B(Star), R(7),
+                B(LdaZero),
+                B(Star), R(8),
                 B(Mov), R(3), R(5),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(4),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(5),
                 B(Star), R(4),
                 B(CallRuntime), U16(Runtime::kInstallClassNameAccessor), R(3), U8(1),
-                B(CallRuntime), U16(Runtime::kToFastProperties), R(3), U8(1),
                 B(Star), R(0),
                 B(Star), R(1),
   /*   87 S> */ B(Nop),
@@ -210,7 +214,7 @@ snippet: "
 "
 frame size: 8
 parameter count: 1
-bytecode array length: 92
+bytecode array length: 91
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   34 S> */ B(CreateClosure), U8(0), U8(3), U8(2),
@@ -221,10 +225,11 @@ bytecodes: [
                 B(Star), R(5),
                 B(LdaSmi), I8(43),
                 B(Star), R(6),
+                B(LdaZero),
+                B(Star), R(7),
                 B(Mov), R(2), R(4),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(4),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(5),
                 B(Star), R(3),
-                B(CallRuntime), U16(Runtime::kToFastProperties), R(2), U8(1),
                 B(CreateClosure), U8(1), U8(4), U8(2),
                 B(Star), R(2),
                 B(LdaTheHole),
@@ -233,8 +238,10 @@ bytecodes: [
                 B(Star), R(5),
                 B(LdaSmi), I8(73),
                 B(Star), R(6),
+                B(LdaSmi), I8(2),
+                B(Star), R(7),
                 B(Mov), R(2), R(4),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(4),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(5),
                 B(Star), R(3),
                 B(LdaConstant), U8(2),
                 B(Star), R(5),
@@ -244,9 +251,8 @@ bytecodes: [
                 B(Star), R(7),
                 B(Ldar), R(6),
                 B(StaDataPropertyInLiteral), R(4), R(5), U8(1), U8(6),
-                B(CallRuntime), U16(Runtime::kToFastProperties), R(2), U8(1),
-                B(Star), R(0),
-                B(Star), R(1),
+                B(Mov), R(4), R(0),
+                B(Mov), R(0), R(1),
                 B(LdaUndefined),
   /*   74 S> */ B(Return),
 ]

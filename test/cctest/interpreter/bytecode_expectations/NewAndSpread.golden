@@ -10,9 +10,9 @@ snippet: "
   class A { constructor(...args) { this.args = args; } }
   new A(...[1, 2, 3]);
 "
-frame size: 7
+frame size: 8
 parameter count: 1
-bytecode array length: 56
+bytecode array length: 54
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(CreateClosure), U8(0), U8(3), U8(2),
@@ -23,11 +23,12 @@ bytecodes: [
                 B(Star), R(5),
                 B(LdaSmi), I8(88),
                 B(Star), R(6),
+                B(LdaZero),
+                B(Star), R(7),
                 B(Mov), R(2), R(4),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(4),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(5),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kInstallClassNameAccessor), R(2), U8(1),
-                B(CallRuntime), U16(Runtime::kToFastProperties), R(2), U8(1),
                 B(Star), R(0),
                 B(Star), R(1),
   /*   89 S> */ B(CreateArrayLiteral), U8(1), U8(6), U8(17),
@@ -49,9 +50,9 @@ snippet: "
   class A { constructor(...args) { this.args = args; } }
   new A(0, ...[1, 2, 3]);
 "
-frame size: 7
+frame size: 8
 parameter count: 1
-bytecode array length: 59
+bytecode array length: 57
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(CreateClosure), U8(0), U8(3), U8(2),
@@ -62,11 +63,12 @@ bytecodes: [
                 B(Star), R(5),
                 B(LdaSmi), I8(88),
                 B(Star), R(6),
+                B(LdaZero),
+                B(Star), R(7),
                 B(Mov), R(2), R(4),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(4),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(5),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kInstallClassNameAccessor), R(2), U8(1),
-                B(CallRuntime), U16(Runtime::kToFastProperties), R(2), U8(1),
                 B(Star), R(0),
                 B(Star), R(1),
   /*   89 S> */ B(LdaZero),
@@ -92,7 +94,7 @@ snippet: "
 "
 frame size: 8
 parameter count: 1
-bytecode array length: 90
+bytecode array length: 88
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(CreateClosure), U8(0), U8(3), U8(2),
@@ -103,11 +105,12 @@ bytecodes: [
                 B(Star), R(5),
                 B(LdaSmi), I8(88),
                 B(Star), R(6),
+                B(LdaZero),
+                B(Star), R(7),
                 B(Mov), R(2), R(4),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(4),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(5),
                 B(Star), R(3),
                 B(CallRuntime), U16(Runtime::kInstallClassNameAccessor), R(2), U8(1),
-                B(CallRuntime), U16(Runtime::kToFastProperties), R(2), U8(1),
                 B(Star), R(0),
                 B(Star), R(1),
   /*   89 S> */ B(LdaUndefined),
