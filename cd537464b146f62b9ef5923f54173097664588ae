@@ -93,6 +93,30 @@
       "revId": "cd537464b146f62b9ef5923f54173097664588ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6aa84ca_28ad1cec",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-16T20:19:01Z",
+      "side": 1,
+      "message": "I only verified that the item based approach properly distributes (in most cases) with few tasks. I will profile with more tasks though and potentially increase if it helps.",
+      "parentUuid": "d01cef4a_a007482e",
+      "range": {
+        "startLine": 366,
+        "startChar": 19,
+        "endLine": 366,
+        "endChar": 30
+      },
+      "revId": "cd537464b146f62b9ef5923f54173097664588ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

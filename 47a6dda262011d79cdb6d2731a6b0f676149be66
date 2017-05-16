@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "496f51a3_5b59bcd6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-16T20:19:01Z",
+      "side": 1,
+      "message": "Yes, I replaced it with a DCHECK. \n\nThis was a left over. Initially the deque was only emptied after processing all items, but I think it is better to interleave the processing.",
+      "parentUuid": "63d8d1da_2b6a5948",
+      "range": {
+        "startLine": 2589,
+        "startChar": 18,
+        "endLine": 2589,
+        "endChar": 43
+      },
+      "revId": "47a6dda262011d79cdb6d2731a6b0f676149be66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b062df1_bc48febe",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "47a6dda262011d79cdb6d2731a6b0f676149be66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbfdb178_fb232965",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-16T20:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b062df1_bc48febe",
+      "range": {
+        "startLine": 2716,
+        "startChar": 33,
+        "endLine": 2716,
+        "endChar": 34
+      },
+      "revId": "47a6dda262011d79cdb6d2731a6b0f676149be66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
