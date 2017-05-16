@@ -22,6 +22,30 @@
       "revId": "cd33ec554285b7d0299d636ccebe539c85fd700a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d696ed33_6cf03aed",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-05-16T09:34:56Z",
+      "side": 0,
+      "message": "Done. Thanks for the offline explanation.",
+      "parentUuid": "8233de63_20c85f89",
+      "range": {
+        "startLine": 301,
+        "startChar": 6,
+        "endLine": 301,
+        "endChar": 25
+      },
+      "revId": "cd33ec554285b7d0299d636ccebe539c85fd700a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
