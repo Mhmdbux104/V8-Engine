@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8233de63_20c85f89",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-05-16T09:29:17Z",
+      "side": 0,
+      "message": "You still need this condition.",
+      "range": {
+        "startLine": 301,
+        "startChar": 6,
+        "endLine": 301,
+        "endChar": 25
+      },
+      "revId": "cd33ec554285b7d0299d636ccebe539c85fd700a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
