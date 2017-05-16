@@ -1685,11 +1685,7 @@ void BytecodeGenerator::VisitRegExpLiteral(RegExpLiteral* expr) {
 
 void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
   // Deep-copy the literal boilerplate.
-  uint8_t flags = CreateObjectLiteralFlags::Encode(
-      expr->IsFastCloningSupported(),
-      ConstructorBuiltins::FastCloneShallowObjectPropertiesCount(
-          expr->properties_count()),
-      expr->ComputeFlags());
+  uint8_t flags = expr->ComputeFlags();
 
   Register literal = register_allocator()->NewRegister();
   size_t entry;
@@ -1701,8 +1697,25 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
     entry = builder()->AllocateDeferredConstantPoolEntry();
     object_literals_.push_back(std::make_pair(expr, entry));
   }
-  builder()->CreateObjectLiteral(entry, feedback_index(expr->literal_slot()),
-                                 flags, literal);
+  int literal_index = feedback_index(expr->literal_slot());
+  if (expr->IsFastCloningSupported()) {
+    builder()->CreateObjectLiteral(entry, literal_index, flags, literal);
+  } else {
+    // Directly call the runtime if we don't support fast-cloning.
+    RegisterList args = register_allocator()->NewRegisterList(4);
+
+    builder()->MoveRegister(Register::function_closure(), args[0]);
+    builder()
+        ->LoadLiteral(Smi::FromInt(literal_index))
+        .StoreAccumulatorInRegister(args[1]);
+    builder()->LoadConstantPoolEntry(entry).StoreAccumulatorInRegister(args[2]);
+    builder()
+        ->LoadLiteral(Smi::FromInt(flags))
+        .StoreAccumulatorInRegister(args[3]);
+    builder()
+        ->CallRuntime(Runtime::kCreateObjectLiteral, args)
+        .StoreAccumulatorInRegister(literal);
+  }
 
   // Store computed values into the literal.
   int property_index = 0;

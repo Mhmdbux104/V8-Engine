@@ -51,16 +51,23 @@ handlers: [
 snippet: "
   var a = { val: 2 }; a.name *= 2;
 "
-frame size: 2
+frame size: 6
 parameter count: 1
-bytecode array length: 22
+bytecode array length: 36
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(CreateObjectLiteral), U8(0), U8(3), U8(1), R(1),
-                B(Mov), R(1), R(0),
-  /*   54 S> */ B(LdaNamedProperty), R(1), U8(1), U8(4),
+  /*   42 S> */ B(LdaSmi), I8(3),
+                B(Star), R(3),
+                B(LdaConstant), U8(0),
+                B(Star), R(4),
+                B(LdaSmi), I8(1),
+                B(Star), R(5),
+                B(Mov), R(closure), R(2),
+                B(CallRuntime), U16(Runtime::kCreateObjectLiteral), R(2), U8(4),
+                B(Star), R(0),
+  /*   54 S> */ B(LdaNamedProperty), R(0), U8(1), U8(4),
                 B(MulSmi), I8(2), U8(6),
-  /*   61 E> */ B(StaNamedPropertySloppy), R(1), U8(1), U8(7),
+  /*   61 E> */ B(StaNamedPropertySloppy), R(0), U8(1), U8(7),
                 B(LdaUndefined),
   /*   67 S> */ B(Return),
 ]
@@ -75,18 +82,25 @@ handlers: [
 snippet: "
   var a = { 1: 2 }; a[1] ^= 2;
 "
-frame size: 3
+frame size: 6
 parameter count: 1
-bytecode array length: 25
+bytecode array length: 39
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(CreateObjectLiteral), U8(0), U8(3), U8(1), R(1),
-                B(Mov), R(1), R(0),
+  /*   42 S> */ B(LdaSmi), I8(3),
+                B(Star), R(3),
+                B(LdaConstant), U8(0),
+                B(Star), R(4),
+                B(LdaSmi), I8(1),
+                B(Star), R(5),
+                B(Mov), R(closure), R(2),
+                B(CallRuntime), U16(Runtime::kCreateObjectLiteral), R(2), U8(4),
+                B(Star), R(0),
   /*   52 S> */ B(LdaSmi), I8(1),
                 B(Star), R(2),
-                B(LdaKeyedProperty), R(1), U8(4),
+                B(LdaKeyedProperty), R(0), U8(4),
                 B(BitwiseXorSmi), I8(2), U8(6),
-  /*   57 E> */ B(StaKeyedPropertySloppy), R(1), R(2), U8(7),
+  /*   57 E> */ B(StaKeyedPropertySloppy), R(0), R(2), U8(7),
                 B(LdaUndefined),
   /*   63 S> */ B(Return),
 ]
