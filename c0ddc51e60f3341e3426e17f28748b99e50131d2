@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55bf742e_26968e70",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1001040
+      },
+      "writtenOn": "2017-05-16T21:23:58Z",
+      "side": 1,
+      "message": "Nit: Does it work to just say `AllocationMode mode` here? Or is specifying the full name part of the V8 style?",
+      "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae45a41_b5540a27",
+        "filename": "src/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001040
+      },
+      "writtenOn": "2017-05-16T21:23:58Z",
+      "side": 1,
+      "message": "Except for the missing/unnecessary return; statement, this code is identical to what\u0027s in api.cc (and below in the Mock class). Does it make sense to have both of these overloads call into a shared helper function, to avoid having the implementations get out of sync?",
+      "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5caa562_476bcee9",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1001040
+      },
+      "writtenOn": "2017-05-16T21:23:58Z",
+      "side": 1,
+      "message": "Here\u0027s where those `int kFoo` declarations might matter: The natural type of an offset from a pointer is probably ptrdiff_t, which will be 32 or 64 bits as appropriate. But int is probably 32 bits regardless. Some caller (immediate or earlier the call chain) might have cast a 64-bit size_t or ptrdiff_t or other type of object to this int, and the truncation might have correctness or security implications.\n\nOr, might not. But it\u0027s the kind of thing I worry about sometimes. :)",
+      "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbca8ec9_ac1eca9f",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9374,
+      "author": {
+        "id": 1001040
+      },
+      "writtenOn": "2017-05-16T21:23:58Z",
+      "side": 1,
+      "message": "Not blocking for this CL, but the proper type of these objects is not int. Use size_t, ssize_t, intptr_t, uintptr_t, ptrdiff_t, as appropriate.",
+      "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
