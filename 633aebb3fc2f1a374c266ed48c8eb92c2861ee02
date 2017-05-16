@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9eed606_74ad3472",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-16T12:58:11Z",
+      "side": 1,
+      "message": "As discussed offline, this might be possible but would probably not be any cleaner.",
+      "parentUuid": "65c52139_f41e84d3",
+      "range": {
+        "startLine": 429,
+        "startChar": 8,
+        "endLine": 429,
+        "endChar": 18
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13ad6702_2a9fb778",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-03T14:17:41Z",
       "side": 1,
       "message": "I assume that for nested adds, lhs is not set -- should we DCHECK that it\u0027s valid?",
+      "range": {
+        "startLine": 3210,
+        "startChar": 45,
+        "endLine": 3210,
+        "endChar": 48
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27dce300_ac2ec2b2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-16T12:58:11Z",
+      "side": 1,
+      "message": "The lhs (or rhs) might not be valid but only for nested adds which return kString typehint so ToPrimitive returns true. The builder should DCHECK that the register is valid in any case.",
+      "parentUuid": "13ad6702_2a9fb778",
       "range": {
         "startLine": 3210,
         "startChar": 45,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "318440d4_42dc6765",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-16T12:58:11Z",
+      "side": 1,
+      "message": "Right, changed how this worked and forgot to clean this up, thanks, done.",
+      "parentUuid": "edda7ccd_72abe6d0",
+      "range": {
+        "startLine": 3224,
+        "startChar": 4,
+        "endLine": 3224,
+        "endChar": 54
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3f67cc8_b9efb6ae",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-05-03T14:17:41Z",
       "side": 1,
       "message": "Could we go as far as saying DCHECK_EQ(operand_registers-\u003eregister_count(), 0)?",
+      "range": {
+        "startLine": 3232,
+        "startChar": 4,
+        "endLine": 3232,
+        "endChar": 13
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fe2dba_e71dd124",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-16T12:58:11Z",
+      "side": 1,
+      "message": "Nope, it could be non-zero from other additions in the same statement, i.e.:\n\n a \u003d \"string\" + a + (a + 1)\n                       ^\nWhen visiting the highlighted \u0027+\u0027 the operand_registers will be 2 due to the preceeding string additions, but this addition will not be string (although it\u0027s result will be added to the StringConcat operation).",
+      "parentUuid": "d3f67cc8_b9efb6ae",
       "range": {
         "startLine": 3232,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b7924d80_e9984c09",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-16T12:58:11Z",
+      "side": 1,
+      "message": "Yup, that\u0027s the plan, I\u0027ll do that as followups.",
+      "parentUuid": "d78641d3_75bafb7c",
+      "range": {
+        "startLine": 199,
+        "startChar": 24,
+        "endLine": 199,
+        "endChar": 35
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9c8f122_01b59997",
         "filename": "src/interpreter/bytecode-register.h",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06281c0f_42c0a342",
+        "filename": "src/interpreter/bytecode-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-16T12:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9c8f122_01b59997",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "revId": "633aebb3fc2f1a374c266ed48c8eb92c2861ee02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
