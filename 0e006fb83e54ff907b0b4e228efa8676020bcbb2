@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c161f5c_972c9e11",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-16T13:46:44Z",
+      "side": 1,
+      "message": "The # of tasks is dynamic.",
+      "parentUuid": "47ae8143_1d5c627f",
+      "range": {
+        "startLine": 136,
+        "startChar": 14,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "0e006fb83e54ff907b0b4e228efa8676020bcbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5a41322_2ce2033d",
         "filename": "src/heap/item-parallel-job.h",
         "patchSetId": 6
@@ -36,6 +60,54 @@
       "writtenOn": "2017-05-16T07:31:21Z",
       "side": 1,
       "message": "start_index %\u003d num_items",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 142,
+        "endChar": 34
+      },
+      "revId": "0e006fb83e54ff907b0b4e228efa8676020bcbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "069664f7_08e217a4",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-16T13:46:44Z",
+      "side": 1,
+      "message": "The current version works for num_items \u003d\u003d 0. Leaving as is.",
+      "parentUuid": "f5a41322_2ce2033d",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 142,
+        "endChar": 34
+      },
+      "revId": "0e006fb83e54ff907b0b4e228efa8676020bcbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4312ee5_e34a114a",
+        "filename": "src/heap/item-parallel-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-16T13:46:44Z",
+      "side": 1,
+      "message": "The current version works for num_items \u003d\u003d 0. Leaving as is.",
+      "parentUuid": "f5a41322_2ce2033d",
       "range": {
         "startLine": 142,
         "startChar": 25,
