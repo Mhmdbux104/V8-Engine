@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6570da47_4e812b2e",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "Default value (\"\u003d 0\") would also make sense here.",
+      "range": {
+        "startLine": 227,
+        "startChar": 42,
+        "endLine": 227,
+        "endChar": 64
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c46712d0_b145fd9f",
         "filename": "src/wasm/decoder.h",
         "patchSetId": 2
@@ -19,6 +42,29 @@
     },
     {
       "key": {
+        "uuid": "82341198_d6eef97d",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "a DCHECK_LE(buffer_offset_, offset) would be helpful.",
+      "range": {
+        "startLine": 244,
+        "startChar": 11,
+        "endLine": 244,
+        "endChar": 35
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a1a640c_6bc9a156",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -30,6 +76,24 @@
       "writtenOn": "2017-05-15T20:45:47Z",
       "side": 1,
       "message": "we now have size_t construction for Vector\u0027s length. No need for casting.",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "950715b6_322add8b",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "You could even just write this as \"return {payload_start_, payload_length()};\". Especially in this one-liner, this increases readability by avoiding duplication.",
+      "parentUuid": "8a1a640c_6bc9a156",
       "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +134,52 @@
     },
     {
       "key": {
+        "uuid": "32cd63ed_a8f2748a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "This can be omitted.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 25
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b958522_1e2271fd",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "DCHECK_NULL(module_)?\n(It\u0027s cool that unique_ptr provides a specific operator\u003d\u003d to compare against nullptr_t; didn\u0027t know that!)",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 9
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cc1b5b8_99010b64",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -81,6 +191,24 @@
       "writtenOn": "2017-05-15T20:45:47Z",
       "side": 1,
       "message": "We can probably get rid of the zone here, too, because it\u0027s only used (afaik) to delete the signatures. That could just be handled by the WasmModule d-tor. One less dependency to worry about (the one on Zones)",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966f11a1_6a322fdf",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "Or should we rather refactor this the other way around: Move all heap-allocated structures stored in the WasmModule into the Zone?",
+      "parentUuid": "1cc1b5b8_99010b64",
       "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -115,6 +243,162 @@
       "writtenOn": "2017-05-15T20:45:47Z",
       "side": 1,
       "message": "isn\u0027t this rather a switch?\n\nIf we wanted to get some more separation of concerns, we could instantiate an array indexed in section_code, with some sub-decoders, then just dispatch to the decoders[section_code]. Maybe different CL.",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2851319_13e65cae",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "+1\neven better: have a \"template\u003cint section_code\u003e SectionDecoder\" which throws \"unknown section id\", then specialize this template for each legal section id.",
+      "parentUuid": "26548169_0550e4ec",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "debb95ef_bd6b27ec",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "decoder.toResult\u003cWasmModule\u003e(nullptr) should also work. Ping me if not.",
+      "range": {
+        "startLine": 762,
+        "startChar": 13,
+        "endLine": 762,
+        "endChar": 48
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76b822c2_e8f2e3d2",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "Didn\u0027t you define kFirstSectionInModule to use it here?",
+      "range": {
+        "startLine": 802,
+        "startChar": 26,
+        "endLine": 802,
+        "endChar": 42
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d23d8e0_e2523cbc",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "sizeof(next_section_) would make better match the intent.",
+      "range": {
+        "startLine": 806,
+        "startChar": 16,
+        "endLine": 806,
+        "endChar": 31
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227bcd01_68269a5c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "Can\u0027t we get the zone by module_-\u003esignature_zone? Or is this a problem for testing?",
+      "range": {
+        "startLine": 1148,
+        "startChar": 15,
+        "endLine": 1148,
+        "endChar": 38
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f63b970e_fcd8b3a0",
+        "filename": "src/wasm/module-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "Please put this at the end of the list, separated by a newline. Maybe it makes sense to also introduce KLastSectionInModule?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 70
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9febf9e_653ae320",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T09:25:47Z",
+      "side": 1,
+      "message": "Making this a std::unique_ptr\u003cZone\u003e would make ownership more obvious. Also, no destructor is needed then.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 23
+      },
       "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
