@@ -16,6 +16,24 @@
       "revId": "02ea150659c7bd665e4a1a27d4d36e0458e6cbbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b5e5d3_20be0062",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-16T13:47:55Z",
+      "side": 1,
+      "message": "As discussed offline: Alternatively we could keep calling the combination of the two steps \"GenerateCode\" and instead call the first step \"AssembleCode\" and the second step \"FinalizeCode\". WDYT?",
+      "parentUuid": "41ae6c39_f7ed115a",
+      "revId": "02ea150659c7bd665e4a1a27d4d36e0458e6cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
