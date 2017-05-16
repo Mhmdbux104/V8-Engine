@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c578dfd5_8bec7f76",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-05-16T23:17:24Z",
+      "side": 1,
+      "message": "It looks like `AllocationMode` works. I figured it was needed here because the full name was needed elsewhere, but I guess not.",
+      "parentUuid": "55bf742e_26968e70",
+      "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ae45a41_b5540a27",
         "filename": "src/d8.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-16T21:23:58Z",
       "side": 1,
       "message": "Except for the missing/unnecessary return; statement, this code is identical to what\u0027s in api.cc (and below in the Mock class). Does it make sense to have both of these overloads call into a shared helper function, to avoid having the implementations get out of sync?",
+      "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2fd05b7_353d2dc7",
+        "filename": "src/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-05-16T23:17:24Z",
+      "side": 1,
+      "message": "I refactored this so the new functions just call out to the default V8 allocator.",
+      "parentUuid": "8ae45a41_b5540a27",
       "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9e14ef40_d871c037",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-05-16T23:17:24Z",
+      "side": 1,
+      "message": "For now I suspect we have some mitigating circumstance, like maybe the size of the V8 heap is limited to 2GB so there\u0027s no way to every get an object bigger than this. I agree with you though. I started to change this one, but it reached than I wanted to change with this CL so I added it to our code health backlog instead.",
+      "parentUuid": "b5caa562_476bcee9",
+      "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbca8ec9_ac1eca9f",
         "filename": "src/objects.h",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2017-05-16T21:23:58Z",
       "side": 1,
       "message": "Not blocking for this CL, but the proper type of these objects is not int. Use size_t, ssize_t, intptr_t, uintptr_t, ptrdiff_t, as appropriate.",
+      "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec9d768_7a02579f",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9374,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-05-16T23:17:24Z",
+      "side": 1,
+      "message": "I agree, but I think this is better done comprehensively in another CL. We have a code health backlog list, so I added an entry to remember it when we do our next code health day.",
+      "parentUuid": "bbca8ec9_ac1eca9f",
       "revId": "c0ddc51e60f3341e3426e17f28748b99e50131d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
