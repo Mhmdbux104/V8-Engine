@@ -1290,9 +1290,7 @@ void BytecodeGraphBuilder::VisitCreateObjectLiteral() {
       Handle<BoilerplateDescription>::cast(
           bytecode_iterator().GetConstantForIndexOperand(0));
   int literal_index = bytecode_iterator().GetIndexOperand(1);
-  int bytecode_flags = bytecode_iterator().GetFlagOperand(2);
-  int literal_flags =
-      interpreter::CreateObjectLiteralFlags::FlagsBits::decode(bytecode_flags);
+  int literal_flags = bytecode_iterator().GetFlagOperand(2);
   // TODO(mstarzinger): Thread through number of properties. The below number is
   // only an estimate and does not match {ObjectLiteral::properties_count}.
   int number_of_properties = constant_properties->size();
