@@ -152,7 +152,10 @@ class BytecodeGenerator::ControlScope::DeferredCommands final {
       : generator_(generator),
         deferred_(generator->zone()),
         token_register_(token_register),
-        result_register_(result_register) {}
+        result_register_(result_register),
+        return_token_(-1),
+        async_return_token_(-1),
+        rethrow_token_(-1) {}
 
   // One recorded control-flow command.
   struct Entry {
@@ -165,11 +168,36 @@ class BytecodeGenerator::ControlScope::DeferredCommands final {
   // generates a new dispatch token that identifies one particular path. This
   // expects the result to be in the accumulator.
   void RecordCommand(Command command, Statement* statement) {
-    int token = static_cast<int>(deferred_.size());
-    deferred_.push_back({command, statement, token});
+    int* token;
+    int new_token = -1;
+    switch (command) {
+      case CMD_RETURN:
+        token = &return_token_;
+        break;
+      case CMD_ASYNC_RETURN:
+        token = &async_return_token_;
+        break;
+      case CMD_RETHROW:
+        token = &rethrow_token_;
+        break;
+      default:
+        // TODO(leszeks): We could also search for entries with the same
+        // command and statement.
+        token = &new_token;
+    }
+    if (*token != -1) {
+      DCHECK_LT(*token, deferred_.size());
+      DCHECK_EQ(deferred_[*token].command, command);
+      DCHECK_EQ(deferred_[*token].statement, statement);
+      DCHECK_EQ(deferred_[*token].token, *token);
+      return;
+    }
+
+    *token = static_cast<int>(deferred_.size());
+    deferred_.push_back({command, statement, *token});
 
     builder()->StoreAccumulatorInRegister(result_register_);
-    builder()->LoadLiteral(Smi::FromInt(token));
+    builder()->LoadLiteral(Smi::FromInt(*token));
     builder()->StoreAccumulatorInRegister(token_register_);
   }
 
@@ -215,6 +243,11 @@ class BytecodeGenerator::ControlScope::DeferredCommands final {
   ZoneVector<Entry> deferred_;
   Register token_register_;
   Register result_register_;
+
+  // Tokens for commands that don't need a statement.
+  int return_token_;
+  int async_return_token_;
+  int rethrow_token_;
 };
 
 // Scoped class for dealing with control flow reaching the function level.
