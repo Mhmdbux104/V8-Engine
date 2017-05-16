@@ -3025,43 +3025,31 @@ IGNITION_HANDLER(CreateArrayLiteral, InterpreterAssembler) {
 // CreateObjectLiteral <element_idx> <literal_idx> <flags>
 //
 // Creates an object literal for literal index <literal_idx> with
-// CreateObjectLiteralFlags <flags> and constant elements in <element_idx>.
+// ObjectLiteralFlags<flags> and constant elements in <element_idx>.
 IGNITION_HANDLER(CreateObjectLiteral, InterpreterAssembler) {
   Node* literal_index = BytecodeOperandIdxSmi(1);
-  Node* bytecode_flags = BytecodeOperandFlag(2);
   Node* closure = LoadRegister(Register::function_closure());
 
-  // Check if we can do a fast clone or have to call the runtime.
-  Label if_fast_clone(this), if_not_fast_clone(this, Label::kDeferred);
-  Node* fast_clone_properties_count = DecodeWordFromWord32<
-      CreateObjectLiteralFlags::FastClonePropertiesCountBits>(bytecode_flags);
-  Branch(WordNotEqual(fast_clone_properties_count, IntPtrConstant(0)),
-         &if_fast_clone, &if_not_fast_clone);
+  Label if_not_fast_clone(this);
+  // If we can do a fast clone do the fast-path in FastCloneShallowObjectStub.
+  ConstructorBuiltinsAssembler constructor_assembler(state());
+  Node* result = constructor_assembler.EmitFastCloneShallowObject(
+      &if_not_fast_clone, closure, literal_index);
+  StoreRegister(result, BytecodeOperandReg(3));
+  Dispatch();
 
-  Bind(&if_fast_clone);
-  {
-    // If we can do a fast clone do the fast-path in FastCloneShallowObjectStub.
-    ConstructorBuiltinsAssembler constructor_assembler(state());
-    Node* result = constructor_assembler.EmitFastCloneShallowObject(
-        &if_not_fast_clone, closure, literal_index,
-        fast_clone_properties_count);
-    StoreRegister(result, BytecodeOperandReg(3));
-    Dispatch();
-  }
-
-  Bind(&if_not_fast_clone);
+  // TODO(cbruni): Remove once we support cloning everything in the fast clone
+  // object stub.
+  BIND(&if_not_fast_clone);
   {
     // If we can't do a fast clone, call into the runtime.
     Node* index = BytecodeOperandIdx(0);
-    Node* constant_elements = LoadConstantPoolEntry(index);
+    Node* bytecode_flags = SmiFromWord32(BytecodeOperandFlag(2));
+    Node* boilerplate_description = LoadConstantPoolEntry(index);
     Node* context = GetContext();
-
-    Node* flags_raw = DecodeWordFromWord32<CreateObjectLiteralFlags::FlagsBits>(
-        bytecode_flags);
-    Node* flags = SmiTag(flags_raw);
-
-    Node* result = CallRuntime(Runtime::kCreateObjectLiteral, context, closure,
-                               literal_index, constant_elements, flags);
+    Node* result =
+        CallRuntime(Runtime::kCreateObjectLiteral, context, closure,
+                    literal_index, boilerplate_description, bytecode_flags);
     StoreRegister(result, BytecodeOperandReg(3));
     // TODO(klaasb) build a single dispatch once the call is inlined
     Dispatch();
