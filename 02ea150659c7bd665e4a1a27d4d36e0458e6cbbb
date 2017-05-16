@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41ae6c39_f7ed115a",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-05-16T13:35:01Z",
+      "side": 1,
+      "message": "Here and elsewhere, the name \"GenerateCode\" is now a bit misleading, since it involves both generation and finalization. What do you think about renaming the \"GenerateCode\" substring to \"ProduceCode\" here and in similar places (e.g. ScheduleAndGenerateCode)?",
+      "revId": "02ea150659c7bd665e4a1a27d4d36e0458e6cbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
