@@ -3939,6 +3939,7 @@ class V8_EXPORT Promise : public Object {
    * Returns the value of the [[PromiseState]] field.
    */
   PromiseState State();
+  void SetState(PromiseState state);
 
   V8_INLINE static Promise* Cast(Value* obj);
 

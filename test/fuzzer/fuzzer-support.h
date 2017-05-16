@@ -18,6 +18,7 @@ class FuzzerSupport {
 
   v8::Isolate* GetIsolate() const;
   v8::Local<v8::Context> GetContext();
+  bool PumpMessageLoop();
 
  private:
   // Prevent copying. Not implemented.
