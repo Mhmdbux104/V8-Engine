@@ -992,6 +992,18 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::ConvertAccumulatorToNumber(
   return *this;
 }
 
+BytecodeArrayBuilder& BytecodeArrayBuilder::ToStringConcatOperand(
+    Register out, int feedback_slot) {
+  OutputToStringConcatOperand(out, feedback_slot);
+  return *this;
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::StringConcat(
+    RegisterList operand_registers) {
+  OutputStringConcat(operand_registers, operand_registers.register_count());
+  return *this;
+}
+
 BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label) {
   // Flush the register optimizer when binding a label to ensure all
   // expected registers are valid when jumping to this label.
