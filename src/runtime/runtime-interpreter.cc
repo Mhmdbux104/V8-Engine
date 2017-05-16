@@ -34,6 +34,30 @@ RUNTIME_FUNCTION(Runtime_InterpreterNewClosure) {
       static_cast<PretenureFlag>(pretenured_flag));
 }
 
+RUNTIME_FUNCTION(Runtime_InterpreterStringConcat) {
+  HandleScope scope(isolate);
+  DCHECK_LE(2, args.length());
+  int const argc = args.length();
+  ScopedVector<Handle<Object>> argv(argc);
+
+  isolate->counters()->string_add_runtime()->Increment();
+  Handle<String> result = isolate->factory()->empty_string();
+  for (int i = 0; i < argc; ++i) {
+    Handle<String> str = Handle<String>::cast(args.at(i));
+    if (str->length() != 0) {
+      if (!(isolate->factory()->NewConsString(result, str)).ToHandle(&result)) {
+        DCHECK(isolate->has_pending_exception());
+        break;
+      }
+    }
+  }
+  if (isolate->has_pending_exception()) {
+    return isolate->heap()->exception();
+  } else {
+    return *result;
+  }
+}
+
 namespace {
 
 void AdvanceToOffsetForTracing(
