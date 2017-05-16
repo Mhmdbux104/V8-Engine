@@ -29,6 +29,7 @@
 #include "test/cctest/cctest.h"
 
 #include "src/api.h"
+#include "src/builtins/builtins-constructor.h"
 #include "src/debug/debug.h"
 #include "src/execution.h"
 #include "src/factory.h"
@@ -309,6 +310,25 @@ TEST(SetRequiresCopyOnCapacityChange) {
   Handle<NameDictionary> new_dict =
       NameDictionary::Add(dict, key, value, PropertyDetails::Empty());
   CHECK_NE(*dict, *new_dict);
+}
+
+TEST(MaxRegularCapacity) {
+  // Assert that a NameDictionary with kMaxRegularCapacity is not in
+  // large-object space.
+  int max_entry =
+      NameDictionary::kMaxRegularCapacity / NameDictionary::kEntrySize;
+  int max_index = NameDictionary::EntryToIndex(max_entry);
+  CHECK_LE(NameDictionary::OffsetOfElementAt(max_index),
+           kMaxRegularHeapObjectSize);
+  CHECK(v8::base::bits::IsPowerOfTwo32(NameDictionary::kMaxRegularCapacity));
+
+  // Check that the same conditions hold for object literal limits.
+  int max_capacity = NameDictionary::ComputeCapacity(
+      ConstructorBuiltins::kMaximumClonedShallowObjectProperties);
+  max_entry = max_capacity / NameDictionary::kEntrySize;
+  max_index = NameDictionary::EntryToIndex(max_entry);
+  CHECK_LE(NameDictionary::OffsetOfElementAt(max_index),
+           kMaxRegularHeapObjectSize);
 }
 
 }  // namespace

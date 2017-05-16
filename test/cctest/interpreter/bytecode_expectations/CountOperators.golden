@@ -95,18 +95,25 @@ handlers: [
 snippet: "
   var a = { val: 1 }; return a.val++;
 "
-frame size: 3
+frame size: 6
 parameter count: 1
-bytecode array length: 27
+bytecode array length: 41
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(CreateObjectLiteral), U8(0), U8(3), U8(1), R(1),
-                B(Mov), R(1), R(0),
-  /*   54 S> */ B(LdaNamedProperty), R(1), U8(1), U8(4),
+  /*   42 S> */ B(LdaSmi), I8(3),
+                B(Star), R(3),
+                B(LdaConstant), U8(0),
+                B(Star), R(4),
+                B(LdaSmi), I8(1),
+                B(Star), R(5),
+                B(Mov), R(closure), R(2),
+                B(CallRuntime), U16(Runtime::kCreateObjectLiteral), R(2), U8(4),
+                B(Star), R(0),
+  /*   54 S> */ B(LdaNamedProperty), R(0), U8(1), U8(4),
                 B(ToNumber), R(2), U8(8),
                 B(Ldar), R(2),
                 B(Inc), U8(8),
-  /*   66 E> */ B(StaNamedPropertySloppy), R(1), U8(1), U8(6),
+  /*   66 E> */ B(StaNamedPropertySloppy), R(0), U8(1), U8(6),
                 B(Ldar), R(2),
   /*   70 S> */ B(Return),
 ]
@@ -121,16 +128,23 @@ handlers: [
 snippet: "
   var a = { val: 1 }; return --a.val;
 "
-frame size: 2
+frame size: 6
 parameter count: 1
-bytecode array length: 20
+bytecode array length: 34
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(CreateObjectLiteral), U8(0), U8(3), U8(1), R(1),
-                B(Mov), R(1), R(0),
-  /*   54 S> */ B(LdaNamedProperty), R(1), U8(1), U8(4),
+  /*   42 S> */ B(LdaSmi), I8(3),
+                B(Star), R(3),
+                B(LdaConstant), U8(0),
+                B(Star), R(4),
+                B(LdaSmi), I8(1),
+                B(Star), R(5),
+                B(Mov), R(closure), R(2),
+                B(CallRuntime), U16(Runtime::kCreateObjectLiteral), R(2), U8(4),
+                B(Star), R(0),
+  /*   54 S> */ B(LdaNamedProperty), R(0), U8(1), U8(4),
                 B(Dec), U8(8),
-  /*   65 E> */ B(StaNamedPropertySloppy), R(1), U8(1), U8(6),
+  /*   65 E> */ B(StaNamedPropertySloppy), R(0), U8(1), U8(6),
   /*   70 S> */ B(Return),
 ]
 constant pool: [
@@ -144,21 +158,28 @@ handlers: [
 snippet: "
   var name = 'var'; var a = { val: 1 }; return a[name]--;
 "
-frame size: 5
+frame size: 7
 parameter count: 1
-bytecode array length: 32
+bytecode array length: 46
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   45 S> */ B(LdaConstant), U8(0),
                 B(Star), R(0),
-  /*   60 S> */ B(CreateObjectLiteral), U8(1), U8(3), U8(1), R(2),
-                B(Mov), R(2), R(1),
+  /*   60 S> */ B(LdaSmi), I8(3),
+                B(Star), R(4),
+                B(LdaConstant), U8(1),
+                B(Star), R(5),
+                B(LdaSmi), I8(1),
+                B(Star), R(6),
+                B(Mov), R(closure), R(3),
+                B(CallRuntime), U16(Runtime::kCreateObjectLiteral), R(3), U8(4),
+                B(Star), R(1),
   /*   72 S> */ B(Ldar), R(0),
-  /*   81 E> */ B(LdaKeyedProperty), R(2), U8(4),
+  /*   81 E> */ B(LdaKeyedProperty), R(1), U8(4),
                 B(ToNumber), R(4), U8(8),
                 B(Ldar), R(4),
                 B(Dec), U8(8),
-  /*   86 E> */ B(StaKeyedPropertySloppy), R(2), R(0), U8(6),
+  /*   86 E> */ B(StaKeyedPropertySloppy), R(1), R(0), U8(6),
                 B(Ldar), R(4),
   /*   90 S> */ B(Return),
 ]
@@ -173,19 +194,26 @@ handlers: [
 snippet: "
   var name = 'var'; var a = { val: 1 }; return ++a[name];
 "
-frame size: 3
+frame size: 7
 parameter count: 1
-bytecode array length: 25
+bytecode array length: 39
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   45 S> */ B(LdaConstant), U8(0),
                 B(Star), R(0),
-  /*   60 S> */ B(CreateObjectLiteral), U8(1), U8(3), U8(1), R(2),
-                B(Mov), R(2), R(1),
+  /*   60 S> */ B(LdaSmi), I8(3),
+                B(Star), R(4),
+                B(LdaConstant), U8(1),
+                B(Star), R(5),
+                B(LdaSmi), I8(1),
+                B(Star), R(6),
+                B(Mov), R(closure), R(3),
+                B(CallRuntime), U16(Runtime::kCreateObjectLiteral), R(3), U8(4),
+                B(Star), R(1),
   /*   72 S> */ B(Ldar), R(0),
-  /*   83 E> */ B(LdaKeyedProperty), R(2), U8(4),
+  /*   83 E> */ B(LdaKeyedProperty), R(1), U8(4),
                 B(Inc), U8(8),
-  /*   87 E> */ B(StaKeyedPropertySloppy), R(2), R(0), U8(6),
+  /*   87 E> */ B(StaKeyedPropertySloppy), R(1), R(0), U8(6),
   /*   90 S> */ B(Return),
 ]
 constant pool: [
