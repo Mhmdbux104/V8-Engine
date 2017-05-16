@@ -22,6 +22,30 @@
       "revId": "01db58894244e0dddad76156e32369515ffd56fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7de5a49f_900f8d57",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-16T19:23:34Z",
+      "side": 1,
+      "message": "I see - should we continue on this \"patch afterwards\" path (by also adjusting nodeid_to_block_, and chasing whatever else needs adjustment), or should we, rather, verify well-formedness, and (ideally) throw early, like proposed earlier here: https://bugs.chromium.org/p/v8/issues/detail?id\u003d5998#c4",
+      "parentUuid": "2e9fdcbb_792bdb1c",
+      "range": {
+        "startLine": 426,
+        "startChar": 12,
+        "endLine": 426,
+        "endChar": 22
+      },
+      "revId": "01db58894244e0dddad76156e32369515ffd56fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
