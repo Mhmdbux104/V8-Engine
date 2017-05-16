@@ -116,18 +116,13 @@ void ReportCompilationSuccess(Handle<Script> script, int position,
     Isolate* isolate = script->GetIsolate();
     MessageLocation location(script, position, position);
     char text[100];
-    int length;
-    if (FLAG_predictable) {
-      length = base::OS::SNPrintF(text, arraysize(text), "success");
-    } else {
-      length = base::OS::SNPrintF(
-          text, arraysize(text),
-          "success, asm->wasm: %0.3f ms, compile: %0.3f ms, %" PRIuPTR " bytes",
-          translate_time, compile_time, module_size);
-    }
+    int length = base::OS::SNPrintF(
+        text, arraysize(text),
+        "success, asm->wasm: %0.3f ms, compile: %0.3f ms, %" PRIuPTR " bytes",
+        translate_time, compile_time, module_size);
     CHECK_NE(-1, length);
     Handle<String> text_object =
-        isolate->factory()->InternalizeUtf8String(text);
+        isolate->factory()->NewStringFromAsciiChecked(text);
     Handle<JSMessageObject> message = MessageHandler::MakeMessageObject(
         isolate, MessageTemplate::kAsmJsCompiled, &location, text_object,
         Handle<FixedArray>::null());
@@ -142,9 +137,8 @@ void ReportCompilationFailure(Handle<Script> script, int position,
   if (!FLAG_suppress_asm_messages) {
     Isolate* isolate = script->GetIsolate();
     MessageLocation location(script, position, position);
-    Handle<String> text_object = isolate->factory()
-                                     ->NewStringFromUtf8(CStrVector(reason))
-                                     .ToHandleChecked();
+    Handle<String> text_object =
+        isolate->factory()->NewStringFromAsciiChecked(reason);
     Handle<JSMessageObject> message = MessageHandler::MakeMessageObject(
         isolate, MessageTemplate::kAsmJsInvalid, &location, text_object,
         Handle<FixedArray>::null());
@@ -160,16 +154,11 @@ void ReportInstantiationSuccess(Handle<Script> script, int position,
     Isolate* isolate = script->GetIsolate();
     MessageLocation location(script, position, position);
     char text[50];
-    int length;
-    if (FLAG_predictable) {
-      length = base::OS::SNPrintF(text, arraysize(text), "success");
-    } else {
-      length = base::OS::SNPrintF(text, arraysize(text), "success, %0.3f ms",
-                                  instantiate_time);
-    }
+    int length = base::OS::SNPrintF(text, arraysize(text), "success, %0.3f ms",
+                                    instantiate_time);
     CHECK_NE(-1, length);
     Handle<String> text_object =
-        isolate->factory()->InternalizeUtf8String(text);
+        isolate->factory()->NewStringFromAsciiChecked(text);
     Handle<JSMessageObject> message = MessageHandler::MakeMessageObject(
         isolate, MessageTemplate::kAsmJsInstantiated, &location, text_object,
         Handle<FixedArray>::null());
