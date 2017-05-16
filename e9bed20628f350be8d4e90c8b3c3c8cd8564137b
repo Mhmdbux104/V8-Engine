@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e0512e7_80fbadec",
+        "filename": "src/interpreter/bytecode-register-optimizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-16T13:59:13Z",
+      "side": 1,
+      "message": "Maybe it\u0027s time for a \"Bytecodes::IsBasicBlockBoundary\"?",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "e9bed20628f350be8d4e90c8b3c3c8cd8564137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
