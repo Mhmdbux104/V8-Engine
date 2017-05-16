@@ -1509,12 +1509,31 @@ void BytecodeGenerator::VisitFunctionLiteral(FunctionLiteral* expr) {
   function_literals_.push_back(std::make_pair(expr, entry));
 }
 
+namespace {
+
+int EncodeDefineClassFlags(int static_properties_count,
+                           bool needs_home_object) {
+  return DefineClassNeedsHomeObject::encode(needs_home_object) |
+         DefineClassStaticPropertiesCount::encode(static_properties_count);
+}
+
+}  // namespace
+
 void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
   VisitDeclarations(expr->scope()->declarations());
+
+  int static_properties_count, instance_properties_count;
+  GetClassLiteralPropertiesCounts(expr, &static_properties_count,
+                                  &instance_properties_count);
+
+  int flags = EncodeDefineClassFlags(
+      static_properties_count,
+      FunctionLiteral::NeedsHomeObject(expr->constructor()));
+
   Register constructor = VisitForRegisterValue(expr->constructor());
   {
     RegisterAllocationScope register_scope(this);
-    RegisterList args = register_allocator()->NewRegisterList(4);
+    RegisterList args = register_allocator()->NewRegisterList(5);
     VisitForAccumulatorValueOrTheHole(expr->extends());
     builder()
         ->StoreAccumulatorInRegister(args[0])
@@ -1523,20 +1542,17 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
         .StoreAccumulatorInRegister(args[2])
         .LoadLiteral(Smi::FromInt(expr->end_position()))
         .StoreAccumulatorInRegister(args[3])
+        .LoadLiteral(Smi::FromInt(flags))
+        .StoreAccumulatorInRegister(args[4])
         .CallRuntime(Runtime::kDefineClass, args);
   }
   Register prototype = register_allocator()->NewRegister();
   builder()->StoreAccumulatorInRegister(prototype);
 
-  if (FunctionLiteral::NeedsHomeObject(expr->constructor())) {
-    // Prototype is already in the accumulator.
-    builder()->StoreHomeObjectProperty(
-        constructor, feedback_index(expr->HomeObjectSlot()), language_mode());
-  }
-
   VisitClassLiteralProperties(expr, constructor, prototype);
   BuildClassLiteralNameProperty(expr, constructor);
-  builder()->CallRuntime(Runtime::kToFastProperties, constructor);
+  // Accumulator contains |constructor| here.
+
   // Assign to class variable.
   if (expr->class_variable_proxy() != nullptr) {
     VariableProxy* proxy = expr->class_variable_proxy();
@@ -1557,6 +1573,24 @@ void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr) {
   } else {
     BuildClassLiteral(expr);
   }
+}
+
+void BytecodeGenerator::GetClassLiteralPropertiesCounts(
+    ClassLiteral* expr, int* static_properties_count,
+    int* instance_properties_count) {
+  int static_count = 0;
+  int instance_count = 0;
+  ZoneList<ClassLiteral::Property*>* properties = expr->properties();
+  for (int i = 0; i < properties->length(); i++) {
+    ClassLiteral::Property* property = properties->at(i);
+    if (property->is_static()) {
+      static_count++;
+    } else {
+      instance_count++;
+    }
+  }
+  *static_properties_count = static_count;
+  *instance_properties_count = instance_count;
 }
 
 void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
@@ -1646,6 +1680,8 @@ void BytecodeGenerator::BuildClassLiteralNameProperty(ClassLiteral* expr,
             ? Runtime::kInstallClassNameAccessorWithCheck
             : Runtime::kInstallClassNameAccessor;
     builder()->CallRuntime(runtime_id, literal);
+  } else {
+    builder()->LoadAccumulatorWithRegister(literal);
   }
 }
 

@@ -930,6 +930,7 @@ void AstPrinter::VisitClassLiteral(ClassLiteral* node) {
   if (node->extends() != nullptr) {
     PrintIndentedVisit("EXTENDS", node->extends());
   }
+  PrintIndentedVisit("CONSTRUCTOR", node->constructor());
   PrintClassProperties(node->properties());
 }
 
