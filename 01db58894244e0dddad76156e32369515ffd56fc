@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e9fdcbb_792bdb1c",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-05-16T19:02:42Z",
+      "side": 1,
+      "message": "This low-level manipulation is worrisome. I think this does not update the auxiliary structures inside the schedule. E.g., nodeid_to_block_ would be inconsistent with this change.",
+      "range": {
+        "startLine": 426,
+        "startChar": 12,
+        "endLine": 426,
+        "endChar": 22
+      },
+      "revId": "01db58894244e0dddad76156e32369515ffd56fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
