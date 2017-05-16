@@ -215,10 +215,11 @@ namespace internal {
   F(ForInFilter, 2, 1)              \
   F(ForInHasProperty, 2, 1)
 
-#define FOR_EACH_INTRINSIC_INTERPRETER(F) \
-  F(InterpreterNewClosure, 4, 1)          \
-  F(InterpreterTraceBytecodeEntry, 3, 1)  \
-  F(InterpreterTraceBytecodeExit, 3, 1)   \
+#define FOR_EACH_INTRINSIC_INTERPRETER(F)      \
+  F(InterpreterNewClosure, 4, 1)               \
+  F(InterpreterStringConcat, -1 /* >= 2 */, 1) \
+  F(InterpreterTraceBytecodeEntry, 3, 1)       \
+  F(InterpreterTraceBytecodeExit, 3, 1)        \
   F(InterpreterAdvanceBytecodeOffset, 2, 1)
 
 #define FOR_EACH_INTRINSIC_FUNCTION(F)     \
