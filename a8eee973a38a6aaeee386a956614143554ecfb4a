@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23418e80_537a8067",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "You probably do want to iterate over the complete data table (the_hole is immovable so technically you\u0027re fine here)",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ede8907c_accccc25",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "dito.",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe50003_f5e048c1",
+        "filename": "src/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 18842,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "nit: byte* hashtable_start \u003d FIELD_ADDR(this, kHeaderSize + (kBucketsStartIndex * kOneByteSize));",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8616f548_11aa7866",
+        "filename": "src/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 18847,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "You could use MemsetPointer if we\u0027re in newspace.",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a603b37_80c0630e",
+        "filename": "src/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 18864,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "nit: Isolate* isolate \u003d table-\u003eGetIsolate();",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "361e430d_d7778857",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "ok, I think this is much clearer now, thanks!",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcb445a_c171520a",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "Could you also change kBucketStartIndex and friends to*Offset ?\nThis way we\u0027re consistent with offset \u003d bytes, index \u003d pointer sized.",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b40b9c39_32fc530e",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "nit: should probably be upper case",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1310bdd9_3c47b6bc",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "just use: \"int i\" here and everywhere below I\u0027d say.",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "515db429_4d8ffd87",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "nothing like perfect hashing :D\n\nCould you add objects which have intentionally the same hash and check that the retrieval works as intended?\nProbably you have to manually do this via setting the hash symbol like in JSObject::GetOrCreateIdentityHash.",
+      "revId": "a8eee973a38a6aaeee386a956614143554ecfb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -317,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "5cdf6ddd_006502ab",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "ugh, I ran into this yesterday as well.. constexpr in C++11 don\u0027t allow local vars in C++14 you can, so you\u0027re probably out of luck for now :)",
+      "parentUuid": "b248e92f_a394cf18",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "248f2697_20ed250d",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -381,6 +399,24 @@
       "side": 1,
       "message": "I don\u0027t understand; isn\u0027t this just (padding_offset + kPointerSize - 1) ? (which isn\u0027t what we want)",
       "parentUuid": "9d722bcd_1cdb014a",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef6f3caa_7310883f",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "What you want is \"Math.ceil(padding_offset / kPointerSize) * kPointerSize\", right? Essentially round up from padding_offset to the next full pointer address.\nThe integer division truncates to zero, by adding kPointerSize-1 I force basically a ceil.\nMultiplying by kPointerSize gives me back the wanted multiple of pointer addresses.\nCould very well be that I misunderstood something here :D",
+      "parentUuid": "5b30847e_76ca60d6",
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -457,6 +493,24 @@
     },
     {
       "key": {
+        "uuid": "bfc12600_153df6e3",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "yeah I though about having capacity and entry as separate arguments. \nI\u0027m fine with leaving it as is though.",
+      "parentUuid": "3f02e2f6_4835109b",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ce1a366_32b3c966",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -486,6 +540,24 @@
       "side": 1,
       "message": "My mental model was to have three distinct entities: (a) Bucket value, (b) Chain value, and (c) Data entry. I think your mental model kind of makes a similar map but with two distinct entities (a) First entry and Next entry (b) Data entry\n\nRenaming \u0027Data entry\u0027 to just \u0027entry\u0027 would be kinda confusing I think. I\u0027ve changed it a bit to what you suggested. Let me know what you think.\n\nThe new API is something like -\n\n (a) Update the data entry with the key\n table-\u003eSetDataEntry(new_entry, *key);\n (b) Update the first link in the chains\n table-\u003eSetFirstEntry(bucket, new_entry);\n (c) Create a new last chain link for the previous entry\n table-\u003eSetNextEntry(new_entry, previous_entry);",
       "parentUuid": "6ce1a366_32b3c966",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6c31a3f_b3ba1e78",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-16T11:51:14Z",
+      "side": 1,
+      "message": "SGTM! thanks :)",
+      "parentUuid": "5ceaeaec_785f926b",
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
