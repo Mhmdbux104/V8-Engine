@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fbb8649_690bbe49",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-05-16T18:49:46Z",
+      "side": 0,
+      "message": "I suspect this line deletion may be the cause of the failures in https://bugs.chromium.org/p/v8/issues/detail?id\u003d6379#c10.\n\nIn particular, this code flushing now causes us to end up in a state where a function optimized code, but no non-optimized code. When we hit a deopt, bad things happen. Is this case meant to be handled somewhere else (since we don\u0027t have access to the TypeFeedbackVector here)?",
+      "revId": "93fff34eaaad7aca0ed756aaca985a5eef18ea03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
