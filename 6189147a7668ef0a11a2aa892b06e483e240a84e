@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "174c54f5_97e386ee",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T11:09:45Z",
+      "side": 1,
+      "message": "Hm, I prefer early exists in such cases to reduce the nesting level below.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 59
+      },
+      "revId": "6189147a7668ef0a11a2aa892b06e483e240a84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f46b74_bd26678c",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T11:09:45Z",
+      "side": 1,
+      "message": "No need for \"base::OS\", there is also v8::internal::SNPrintF declared in utils.h.",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "6189147a7668ef0a11a2aa892b06e483e240a84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5259595_d8d5474d",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T11:09:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we include more information, like \"asm.js validated successfully\"?",
+      "range": {
+        "startLine": 121,
+        "startChar": 58,
+        "endLine": 121,
+        "endChar": 65
+      },
+      "revId": "6189147a7668ef0a11a2aa892b06e483e240a84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70894280_dae5c475",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-16T11:09:45Z",
+      "side": 1,
+      "message": "This is 95% the same as ReportCompilationSuccess. I think it would make sense to extract a helper method that just receives the byte buffer, template index and error level.\nThe three methods here would then just check the flag(s), format the error message, and call the helper.",
+      "range": {
+        "startLine": 157,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 31
+      },
+      "revId": "6189147a7668ef0a11a2aa892b06e483e240a84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
