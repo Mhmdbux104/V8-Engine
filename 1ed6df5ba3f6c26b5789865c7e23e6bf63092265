@@ -454,6 +454,24 @@
     },
     {
       "key": {
+        "uuid": "0eed528a_01d758b8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-17T08:45:21Z",
+      "side": 1,
+      "message": "Ah, no, I don\u0027t think this can work, because with streaming compilation there will not be on original buffer but several small section buffers.",
+      "parentUuid": "237865f1_295c7fd3",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26548169_0550e4ec",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -707,6 +725,30 @@
       "side": 1,
       "message": "When? Should we factor out those cases?",
       "parentUuid": "4a3b0ed0_d68a8a9f",
+      "range": {
+        "startLine": 1148,
+        "startChar": 15,
+        "endLine": 1148,
+        "endChar": 38
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2142b2ac_d7a77222",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-17T08:45:21Z",
+      "side": 1,
+      "message": "module_ only exists when a whole module is decoded in DecodeModule. Whenever the decoder is started some other way, e.g. with DecodeSingleFunction, module_ is not set.",
+      "parentUuid": "e5042ce5_89ea6f18",
       "range": {
         "startLine": 1148,
         "startChar": 15,
