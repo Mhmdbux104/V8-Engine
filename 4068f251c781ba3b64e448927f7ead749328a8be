@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e71347ee_7000a765",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3256,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-17T11:16:09Z",
+      "side": 1,
+      "message": "drop explicit for 2 arg constructors.",
+      "range": {
+        "startLine": 3256,
+        "startChar": 2,
+        "endLine": 3256,
+        "endChar": 10
+      },
+      "revId": "4068f251c781ba3b64e448927f7ead749328a8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa19bb82_62d7ec9c",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-17T11:16:09Z",
+      "side": 1,
+      "message": "Maybe add: ... objects (if track_unresolved_variables_ is used).",
+      "range": {
+        "startLine": 800,
+        "startChar": 2,
+        "endLine": 800,
+        "endChar": 40
+      },
+      "revId": "4068f251c781ba3b64e448927f7ead749328a8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
