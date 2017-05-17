@@ -22,6 +22,30 @@
       "revId": "eb60660158764062762f2cd440c114b717af6cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d02c04ff_a48415c6",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-17T12:47:27Z",
+      "side": 1,
+      "message": "Rebased on top of the cleanups - wdyt?\n\nOffline discussion: this creates the same unresolved vars as the corresponding parser funcs - this makes the scope analysis results of preparser match parser\u0027s.",
+      "parentUuid": "87b7134e_569ad223",
+      "range": {
+        "startLine": 1523,
+        "startChar": 5,
+        "endLine": 1527,
+        "endChar": 31
+      },
+      "revId": "eb60660158764062762f2cd440c114b717af6cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
