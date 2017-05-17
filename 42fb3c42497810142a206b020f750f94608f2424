@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26e5a57e_b746fcaf",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "The \"\u003d 0\" is a bit inconsistent with the rest of the fields. For the ones we set in the constructor, we don\u0027t set a default value here.",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 30
+      },
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd5f286_553e71a5",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "This can just be \"return {payload_start_, payload_length()};\".",
+      "range": {
+        "startLine": 134,
+        "startChar": 11,
+        "endLine": 134,
+        "endChar": 66
+      },
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac75b21c_4d86e9f8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "You just eliminated the only case that reentered the while loop. The whole loop can be removed now.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 15
+      },
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7fdbb3a_01ebf6d4",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "Missing newline before this (didn\u0027t clang-format complain??)",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 30
+      },
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc66c92a_e668eb90",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "This is not correctly indented.",
+      "range": {
+        "startLine": 479,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 5
+      },
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe376706_2553a93c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "Another missing newline.",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 31
+      },
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b31b3059_cd215621",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "Another missing newline.",
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1733849_2d414039",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "Another missing newline.",
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18bdc9b5_54d8065a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "Another missing newline.",
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c1dc57e_a8b9f128",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "Can you add parenthesis around the if-body while you are here?",
+      "revId": "42fb3c42497810142a206b020f750f94608f2424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -184,6 +184,29 @@
     },
     {
       "key": {
+        "uuid": "c8cce6d3_4256562f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "Can you update this comment please?",
+      "range": {
+        "startLine": 148,
+        "startChar": 35,
+        "endLine": 149,
+        "endChar": 30
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a1d9bcb_1bb3190e",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -472,6 +495,24 @@
     },
     {
       "key": {
+        "uuid": "fb193557_4b58b516",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "I think the misunderstanding here is that {offset} is the offset in the {bytes} vector. It\u0027s not. It\u0027s the offset *of* the bytes vector.",
+      "parentUuid": "0eed528a_01d758b8",
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26548169_0550e4ec",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -666,6 +707,30 @@
     },
     {
       "key": {
+        "uuid": "cfff81aa_73c1506a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "OMG. Does sizeof(decltype(next_section_)) work? Or sizeof(ModuleDecoder::next_section_)?\nIgnore if testing this is too much work.",
+      "parentUuid": "316ef22f_4a9a2eb6",
+      "range": {
+        "startLine": 806,
+        "startChar": 16,
+        "endLine": 806,
+        "endChar": 31
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "227bcd01_68269a5c",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -758,6 +823,30 @@
       "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e984cef_15a48eff",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T09:32:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2142b2ac_d7a77222",
+      "range": {
+        "startLine": 1148,
+        "startChar": 15,
+        "endLine": 1148,
+        "endChar": 38
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
