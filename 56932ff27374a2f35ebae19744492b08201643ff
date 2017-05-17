@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "146d0c3d_aea36cde",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Please add CSA_ASSERT(IsString \u0026\u0026 IsIndirectString) here to make sure it\u0027s not used with direct strings by accident.",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcd0956_f8f83846",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Nit: IsEmptyString",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d648f2_8959317c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4479,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "I\u0027d prefer: \n\nLabel* done_string_input \u003d (feedback \u003d\u003d nullptr) ? \u0026done : \u0026done_string_feedback;\n\nLikewise for the any case below.",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bfdd85d_156d98e6",
         "filename": "src/globals.h",
         "patchSetId": 9
@@ -42,6 +93,210 @@
         "endLine": 362,
         "endChar": 45
       },
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c839f646_eed01f50",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Maybe: VARIABLE(result, MR::kTagged, input) to avoid two extra lines of code?",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073a9308_e6847ff0",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "JSReceiverToPrimitive already contains the BranchIfJSReceiver check. We could simplify to\n\nNode* primitive \u003d JSReceiverToPrimitive()\nNode* string \u003d ToString() // Unconditionally called, unconditionally sets feedback.\nCombineFeedback()\nStoreRegister(string)\n\nNote also that you could use ToString_Inline() which only inlines the fast string checks (and calls the ToString stub for the rest)",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a70e95a_e242e058",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "This operation may be useful in other spots as well. For example, RegExp.p.replace still unconditionally calls into runtime to concat a sequence of strings. Maybe we can move this into StringBuiltinsAssembler at some point and reuse it in other places.",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca3f3d24_61bff83f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Nit: Could move these into the declarations.",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0d3613_65c86e91",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Nit: IsSequentialStringInstanceType",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc0a04d_09f635fa",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Nit: Branch(IntPtrGreaterThan, \u0026copy_loop, \u0026deref_indirect)?",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0fabc7c_680a73ca",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Note that this doesn\u0027t handle external and sliced strings. ToDirectStringAssembler supports those cases but also comes with increased register pressure (4 used variables) and cognitive load (handling external strings on the same paths as seq strings is a bit tricky).",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ce559ea_db8a0186",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Runtime currently assumes length \u003e\u003d ConsString::kMinLength.",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb345db_1927a5a9",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebab0582_6524c2ff",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "SeqTwoByte",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0462f7d_4e0aee68",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Could we throw from here instead?",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b603895e_f7250876",
+        "filename": "src/runtime/runtime-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-17T08:00:28Z",
+      "side": 1,
+      "message": "Nit: DCHECK(result.length + str.length \u003e\u003d ConsString::kMinLength)\nNit: ASSIGN_RETURN_FAILURE_ON_EXCEPTION to avoid the explicit exception handling here and outside the loop.\n\nHave you considered using IncrementalStringBuilder instead?",
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
