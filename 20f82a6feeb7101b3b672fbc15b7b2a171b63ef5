@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50a91a26_c424ceb8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-17T09:51:31Z",
+      "side": 1,
+      "message": "nit: For safety we could set the {code_generator_} field to null afterwards.",
+      "range": {
+        "startLine": 177,
+        "startChar": 11,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "20f82a6feeb7101b3b672fbc15b7b2a171b63ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
