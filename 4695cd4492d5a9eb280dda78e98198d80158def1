@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6faaf91_3d4823f0",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-17T10:27:53Z",
+      "side": 1,
+      "message": "I\u0027d suggest to add Check method and implement Assert via Check.",
+      "revId": "4695cd4492d5a9eb280dda78e98198d80158def1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
