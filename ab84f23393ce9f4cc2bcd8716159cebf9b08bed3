@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c74ef1a_97f9aca3",
+        "filename": "src/interpreter/bytecode-flags.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-17T12:39:08Z",
+      "side": 1,
+      "message": "nit - bool",
+      "range": {
+        "startLine": 33,
+        "startChar": 49,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "ab84f23393ce9f4cc2bcd8716159cebf9b08bed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff30f592_c8b33848",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-17T12:39:08Z",
+      "side": 1,
+      "message": "nit inline / generate",
+      "range": {
+        "startLine": 1701,
+        "startChar": 28,
+        "endLine": 1701,
+        "endChar": 34
+      },
+      "revId": "ab84f23393ce9f4cc2bcd8716159cebf9b08bed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
