@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "890e963b_7c1cdcba",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-05-17T18:07:11Z",
+      "side": 1,
+      "message": "The idea was to make sure subclasses aren\u0027t secretly using this implementation and instead give a strong signal that they need to implement these functions too. Does that sound okay to you?\n\nIf not, it\u0027s not a big deal to include the implementations from below here.",
+      "parentUuid": "5b0a56a4_f1e9282e",
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f24adc2_90dd4e9a",
         "filename": "src/api.cc",
         "patchSetId": 3
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "227524df_cdbeb140",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-05-17T18:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f24adc2_90dd4e9a",
+      "range": {
+        "startLine": 479,
+        "startChar": 8,
+        "endLine": 479,
+        "endChar": 12
+      },
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a667eed_7edbd5a0",
         "filename": "src/d8.cc",
         "patchSetId": 3
@@ -76,6 +118,24 @@
       "writtenOn": "2017-05-17T07:30:32Z",
       "side": 1,
       "message": "the mock allocator is supposed to handle large allocations (several GB) without actually allocation memory. For consistency, it should probably have similar behavior for Reserve (i.e. work correctly for small sizes, and just return mock reservations for large sizes)",
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625e30b4_aa5bd03e",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-05-17T18:07:11Z",
+      "side": 1,
+      "message": "Done.\n\nI made the dummy allocation be the page size, rather than just one byte. The reason is that Reserve, SetProtection, etc need to work on page granularity.",
+      "parentUuid": "2a667eed_7edbd5a0",
       "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -125,6 +185,30 @@
       "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6566a76c_287944fa",
+        "filename": "src/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9381,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-05-17T18:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e52288_80a3de82",
+      "range": {
+        "startLine": 9381,
+        "startChar": 61,
+        "endLine": 9381,
+        "endChar": 67
+      },
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
