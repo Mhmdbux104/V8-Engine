@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87b7134e_569ad223",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-17T07:52:32Z",
+      "side": 1,
+      "message": "This pattern, including the exact same comment, already shows up in ThisExpression(.), and once more below. Given that it\u0027s rather non-obvious, it probably makes sense to move it into its own helper method.\n\nAlso, could you explain (again?) what this does?",
+      "range": {
+        "startLine": 1523,
+        "startChar": 5,
+        "endLine": 1527,
+        "endChar": 31
+      },
+      "revId": "eb60660158764062762f2cd440c114b717af6cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
