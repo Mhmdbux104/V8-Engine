@@ -335,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "ccde1649_3308cca4",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-17T03:41:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5cdf6ddd_006502ab",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "248f2697_20ed250d",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -420,6 +438,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9549236_24b0eddd",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-17T03:41:14Z",
+      "side": 1,
+      "message": "No, I think you\u0027re right. I was confused from your previous comment which requested a change in the value of padding_offset, but this comment uses the value from the original version.",
+      "parentUuid": "ef6f3caa_7310883f",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -511,6 +547,24 @@
     },
     {
       "key": {
+        "uuid": "6513c0ba_9a0cdba3",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-17T03:41:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bfc12600_153df6e3",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ce1a366_32b3c966",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 9
@@ -561,6 +615,24 @@
       "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ad48ee_44917bab",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-17T03:41:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6c31a3f_b3ba1e78",
+      "revId": "9ab1966bd6535b178c8a38cbab6ad40121b62a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
