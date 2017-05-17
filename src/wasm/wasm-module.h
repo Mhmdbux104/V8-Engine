@@ -152,7 +152,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
   static const uint32_t kPageSize = 0x10000;    // Page size, 64kb.
   static const uint32_t kMinMemPages = 1;       // Minimum memory size = 64kb
 
-  Zone* owned_zone;
+  Zone* signature_zone;
   uint32_t min_mem_pages = 0;  // minimum size of the memory in 64k pages
   uint32_t max_mem_pages = 0;  // maximum size of the memory in 64k pages
   bool has_max_mem = false;    // try if a maximum memory size exists
@@ -187,7 +187,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
   WasmModule() : WasmModule(nullptr) {}
   WasmModule(Zone* owned_zone);
   ~WasmModule() {
-    if (owned_zone) delete owned_zone;
+    if (signature_zone) delete signature_zone;
   }
 
   ModuleOrigin get_origin() const { return origin_; }

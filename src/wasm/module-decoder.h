@@ -20,20 +20,21 @@ const uint8_t kWasmFunctionTypeForm = 0x60;
 const uint8_t kWasmAnyFunctionTypeForm = 0x70;
 const uint8_t kResizableMaximumFlag = 1;
 
-enum SectionCode {
-  kUnknownSectionCode = 0,   // code for unknown sections
-  kTypeSectionCode = 1,      // Function signature declarations
-  kImportSectionCode = 2,    // Import declarations
-  kFunctionSectionCode = 3,  // Function declarations
-  kTableSectionCode = 4,     // Indirect function table and other tables
-  kMemorySectionCode = 5,    // Memory attributes
-  kGlobalSectionCode = 6,    // Global declarations
-  kExportSectionCode = 7,    // Exports
-  kStartSectionCode = 8,     // Start function declaration
-  kElementSectionCode = 9,   // Elements section
-  kCodeSectionCode = 10,     // Function code
-  kDataSectionCode = 11,     // Data segments
-  kNameSectionCode = 12,     // Name section (encoded as a string)
+enum SectionCode : int8_t {
+  kUnknownSectionCode = 0,    // code for unknown sections
+  kFirstSectionInModule = 1,  // A module starts with the type section
+  kTypeSectionCode = 1,       // Function signature declarations
+  kImportSectionCode = 2,     // Import declarations
+  kFunctionSectionCode = 3,   // Function declarations
+  kTableSectionCode = 4,      // Indirect function table and other tables
+  kMemorySectionCode = 5,     // Memory attributes
+  kGlobalSectionCode = 6,     // Global declarations
+  kExportSectionCode = 7,     // Exports
+  kStartSectionCode = 8,      // Start function declaration
+  kElementSectionCode = 9,    // Elements section
+  kCodeSectionCode = 10,      // Function code
+  kDataSectionCode = 11,      // Data segments
+  kNameSectionCode = 12,      // Name section (encoded as a string)
 };
 
 enum NameSectionType : uint8_t { kFunction = 1, kLocal = 2 };
