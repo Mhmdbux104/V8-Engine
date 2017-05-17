@@ -1595,17 +1595,24 @@ class ToDirectStringAssembler : public CodeStubAssembler {
   const Flags flags_;
 };
 
-#ifdef DEBUG
-#define CSA_ASSERT(csa, x) \
+#define CSA_CHECK(csa, x) \
   (csa)->Assert([&] { return (x); }, #x, __FILE__, __LINE__)
-#define CSA_ASSERT_JS_ARGC_OP(csa, Op, op, expected)             \
-  (csa)->Assert(                                                 \
-      [&] {                                                      \
-        compiler::Node* const argc =                             \
-            (csa)->Parameter(Descriptor::kActualArgumentsCount); \
-        return (csa)->Op(argc, (csa)->Int32Constant(expected));  \
-      },                                                         \
-      "argc " #op " " #expected, __FILE__, __LINE__)
+
+#ifdef DEBUG
+#define CSA_ASSERT(csa, x)                                     \
+  if (FLAG_debug_code) {                                       \
+    (csa)->Assert([&] { return (x); }, #x, __FILE__, __LINE__) \
+  }
+#define CSA_ASSERT_JS_ARGC_OP(csa, Op, op, expected)               \
+  if (FLAG_debug_code) {                                           \
+    (csa)->Assert(                                                 \
+        [&] {                                                      \
+          compiler::Node* const argc =                             \
+              (csa)->Parameter(Descriptor::kActualArgumentsCount); \
+          return (csa)->Op(argc, (csa)->Int32Constant(expected));  \
+        },                                                         \
+        "argc " #op " " #expected, __FILE__, __LINE__)             \
+  }
 
 #define CSA_ASSERT_JS_ARGC_EQ(csa, expected) \
   CSA_ASSERT_JS_ARGC_OP(csa, Word32Equal, ==, expected)
@@ -1622,9 +1629,9 @@ class ToDirectStringAssembler : public CodeStubAssembler {
 #endif  // DEBUG
 
 #ifdef ENABLE_SLOW_DCHECKS
-#define CSA_SLOW_ASSERT(csa, x)                                 \
-  if (FLAG_enable_slow_asserts) {                               \
-    (csa)->Assert([&] { return (x); }, #x, __FILE__, __LINE__); \
+#define CSA_SLOW_ASSERT(csa, x)   \
+  if (FLAG_enable_slow_asserts) { \
+    CSA_ASSERT(csa, x)            \
   }
 #else
 #define CSA_SLOW_ASSERT(csa, x) ((void)0)
