@@ -646,6 +646,7 @@ int Deoptimizer::GetOutputInfo(DeoptimizationOutputData* data,
   os << "[couldn't find pc offset for node=" << id.ToInt() << "]\n"
      << "[method: " << shared->DebugName()->ToCString().get() << "]\n"
      << "[source:\n" << SourceCodeOf(shared) << "\n]" << std::endl;
+  shared->Print();
 
   shared->GetHeap()->isolate()->PushStackTraceAndDie(0xfefefefe, data, shared,
                                                      0xfefefeff);
