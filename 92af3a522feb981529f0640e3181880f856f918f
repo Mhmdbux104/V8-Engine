@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab72dde0_ec2873c9",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-17T15:21:50Z",
+      "side": 1,
+      "message": "Why not passing the SharedFunctionInfo to {ReportInstantiationFailure}, and only extracting this information if needed?",
+      "range": {
+        "startLine": 264,
+        "startChar": 3,
+        "endLine": 265,
+        "endChar": 42
+      },
+      "revId": "92af3a522feb981529f0640e3181880f856f918f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
