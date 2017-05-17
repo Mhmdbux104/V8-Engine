@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b0a56a4_f1e9282e",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-17T07:30:32Z",
+      "side": 1,
+      "message": "why not implement this until you can make it pure virtual?\n\nReserve() would just map to base::VirtualMemory::ReserveRegion as below, Free either forwards to the two parameter version for kRegular, or to ReleaseRegion",
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a667eed_7edbd5a0",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-17T07:30:32Z",
+      "side": 1,
+      "message": "the mock allocator is supposed to handle large allocations (several GB) without actually allocation memory. For consistency, it should probably have similar behavior for Reserve (i.e. work correctly for small sizes, and just return mock reservations for large sizes)",
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
