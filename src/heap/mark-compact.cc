@@ -27,6 +27,7 @@
 #include "src/heap/spaces-inl.h"
 #include "src/ic/ic.h"
 #include "src/ic/stub-cache.h"
+#include "src/locked-queue-inl.h"
 #include "src/tracing/tracing-category-observer.h"
 #include "src/utils-inl.h"
 #include "src/v8.h"
@@ -2421,13 +2422,52 @@ void MarkCompactCollector::RecordObjectStats() {
   }
 }
 
+class MarkingItems {
+ public:
+  MarkingItems() { objects_.reserve(kBufferSize); }
+
+  bool Add(HeapObject* object) {
+    if (objects_.size() == kBufferSize) return false;
+    objects_.push_back(object);
+    return true;
+  }
+
+  const std::vector<HeapObject*>& objects() { return objects_; }
+
+ private:
+  static const int kBufferSize = 4;
+  std::vector<HeapObject*> objects_;
+};
+
+typedef LockedQueue<MarkingItems*> GlobalMarkingPool;
+
 class YoungGenerationMarkingVisitor final
     : public HeapVisitor<void, YoungGenerationMarkingVisitor> {
  public:
   using BaseClass = HeapVisitor<int, YoungGenerationMarkingVisitor>;
 
-  YoungGenerationMarkingVisitor(Heap* heap, MarkingDeque* marking_deque)
-      : heap_(heap), marking_deque_(marking_deque) {}
+  YoungGenerationMarkingVisitor(Heap* heap, MarkingDeque* marking_deque,
+                                GlobalMarkingPool* global_pool)
+      : heap_(heap), marking_deque_(marking_deque), global_pool_(global_pool) {
+    marking_items_ = new MarkingItems();
+    work_stealing_ = false;
+    object_counter_ = 0;
+  }
+
+  virtual ~YoungGenerationMarkingVisitor() { delete marking_items_; }
+
+  void StartWorkStealing() { work_stealing_ = true; }
+
+  void StopWorkStealing() { work_stealing_ = false; }
+
+  void FlushCachedObjects() {
+    if (marking_items_->objects().size() != 0) {
+      global_pool_->Enqueue(marking_items_);
+      marking_items_ = new MarkingItems();
+    }
+  }
+
+  // Regular visitation.
 
   void VisitPointers(HeapObject* host, Object** start, Object** end) final {
     const int kMinRangeForMarkingRecursion = 64;
@@ -2480,6 +2520,8 @@ class YoungGenerationMarkingVisitor final
   }
 
  private:
+  static const size_t kWorkStealingThreshold = 64;
+
   inline MarkingState marking_state(HeapObject* object) {
     SLOW_DCHECK(
         MarkingState::External(object).bitmap() ==
@@ -2490,6 +2532,18 @@ class YoungGenerationMarkingVisitor final
   inline void MarkObjectViaMarkingDeque(HeapObject* object) {
     if (ObjectMarking::WhiteToBlack<MarkBit::ATOMIC>(object,
                                                      marking_state(object))) {
+      if (work_stealing_ &&
+          ((++object_counter_ % kWorkStealingThreshold) == 0)) {
+        if (!marking_items_->Add(object)) {
+          global_pool_->Enqueue(marking_items_);
+          // PrintF("Adding new global items\n");
+          marking_items_ = new MarkingItems();
+          bool success = marking_items_->Add(object);
+          USE(success);
+          DCHECK(success);
+        }
+        return;
+      }
       // Marking deque overflow is unsupported for the young generation.
       CHECK(marking_deque_->Push(object));
     }
@@ -2513,6 +2567,10 @@ class YoungGenerationMarkingVisitor final
 
   Heap* heap_;
   MarkingDeque* marking_deque_;
+  size_t object_counter_;
+  GlobalMarkingPool* global_pool_;
+  MarkingItems* marking_items_;
+  bool work_stealing_;
 };
 
 class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
@@ -2568,13 +2626,13 @@ class YoungGenerationMarkingTask : public ItemParallelJob::Task {
   YoungGenerationMarkingTask(Isolate* isolate,
                              MinorMarkCompactCollector* collector,
                              MarkingDeque* marking_deque,
-                             YoungGenerationMarkingVisitor* visitor
-
-                             )
+                             YoungGenerationMarkingVisitor* visitor,
+                             GlobalMarkingPool* global_pool)
       : ItemParallelJob::Task(isolate),
         collector_(collector),
         marking_deque_(marking_deque),
-        visitor_(visitor) {}
+        visitor_(visitor),
+        global_pool_(global_pool) {}
 
   void RunInParallel() override {
     double marking_time = 0.0;
@@ -2587,12 +2645,30 @@ class YoungGenerationMarkingTask : public ItemParallelJob::Task {
         collector_->EmptySpecificMarkingDeque(marking_deque_, visitor_);
       }
       DCHECK(marking_deque_->IsEmpty());
+      visitor_->FlushCachedObjects();
+      while (DrainGlobalPool()) {
+        collector_->EmptySpecificMarkingDeque(marking_deque_, visitor_);
+        visitor_->FlushCachedObjects();
+      }
+      DCHECK(marking_deque_->IsEmpty());
     }
     if (FLAG_trace_minor_mc_parallel_marking) {
       PrintIsolate(collector_->isolate(), "marking[%p]: time=%f\n",
                    static_cast<void*>(this), marking_time);
     }
   };
+
+  bool DrainGlobalPool() {
+    if (global_pool_->IsEmpty()) return false;
+    MarkingItems* items = nullptr;
+    while (global_pool_->Dequeue(&items)) {
+      for (HeapObject* object : items->objects()) {
+        visitor_->Visit(object);
+      }
+      delete items;
+    }
+    return true;
+  }
 
   void MarkObject(Object* object) {
     if (!collector_->heap()->InNewSpace(object)) return;
@@ -2607,6 +2683,7 @@ class YoungGenerationMarkingTask : public ItemParallelJob::Task {
   MinorMarkCompactCollector* collector_;
   MarkingDeque* marking_deque_;
   YoungGenerationMarkingVisitor* visitor_;
+  GlobalMarkingPool* global_pool_;
 };
 
 class BatchedRootMarkingItem : public MarkingItem {
@@ -2722,10 +2799,11 @@ class MinorMarkCompactCollector::RootMarkingVisitorSeedOnly
 
 MinorMarkCompactCollector::MinorMarkCompactCollector(Heap* heap)
     : MarkCompactCollectorBase(heap), page_parallel_job_semaphore_(0) {
+  global_pool_ = new GlobalMarkingPool();
   for (int i = 0; i < kNumMarkers; i++) {
     marking_deque_[i] = new MarkingDeque(heap);
-    marking_visitor_[i] =
-        new YoungGenerationMarkingVisitor(heap, marking_deque_[i]);
+    marking_visitor_[i] = new YoungGenerationMarkingVisitor(
+        heap, marking_deque_[i], global_pool_);
   }
 }
 
@@ -2736,6 +2814,7 @@ MinorMarkCompactCollector::~MinorMarkCompactCollector() {
     delete marking_visitor_[i];
     delete marking_deque_[i];
   }
+  delete global_pool_;
 }
 
 SlotCallbackResult MinorMarkCompactCollector::CheckAndMarkObject(
@@ -2769,6 +2848,8 @@ void MinorMarkCompactCollector::MarkRootSetInParallel() {
   ItemParallelJob job(isolate()->cancelable_task_manager(),
                       &page_parallel_job_semaphore_);
 
+  for (int i = 0; i < kNumMarkers; i++) marking_visitor(i)->StartWorkStealing();
+
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_SEED);
     RootMarkingVisitorSeedOnly root_seed_visitor(&job);
@@ -2785,10 +2866,13 @@ void MinorMarkCompactCollector::MarkRootSetInParallel() {
     const int num_tasks = NumberOfMarkingTasks();
     for (int i = 0; i < num_tasks; i++) {
       job.AddTask(new YoungGenerationMarkingTask(
-          isolate(), this, marking_deque(i), marking_visitor(i)));
+          isolate(), this, marking_deque(i), marking_visitor(i), global_pool_));
     }
     job.Run();
   }
+  DCHECK(global_pool_->IsEmpty());
+
+  for (int i = 0; i < kNumMarkers; i++) marking_visitor(i)->StopWorkStealing();
 }
 
 void MinorMarkCompactCollector::MarkLiveObjects() {

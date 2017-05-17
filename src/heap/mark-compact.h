@@ -15,6 +15,7 @@
 #include "src/heap/sequential-marking-deque.h"
 #include "src/heap/spaces.h"
 #include "src/heap/store-buffer.h"
+#include "src/locked-queue.h"
 
 namespace v8 {
 namespace internal {
@@ -25,6 +26,7 @@ class EvacuationJobTraits;
 class HeapObjectVisitor;
 class MarkCompactCollector;
 class MinorMarkCompactCollector;
+class MarkingItems;
 class MarkingVisitor;
 class MigrationObserver;
 template <typename JobTraits>
@@ -32,6 +34,8 @@ class PageParallelJob;
 class RecordMigratedSlotVisitor;
 class ThreadLocalTop;
 class YoungGenerationMarkingVisitor;
+
+typedef LockedQueue<MarkingItems*> GlobalMarkingPool;
 
 #if V8_CONCURRENT_MARKING
 using MarkingDeque = ConcurrentMarkingDeque;
@@ -363,7 +367,7 @@ class MinorMarkCompactCollector final : public MarkCompactCollectorBase {
   class RootMarkingVisitorSeedOnly;
   class RootMarkingVisitor;
 
-  static const int kNumMarkers = 4;
+  static const int kNumMarkers = 8;
   static const int kMainMarker = 0;
 
   inline MarkingDeque* marking_deque(int index) {
@@ -395,6 +399,7 @@ class MinorMarkCompactCollector final : public MarkCompactCollectorBase {
 
   MarkingDeque* marking_deque_[kNumMarkers];
   YoungGenerationMarkingVisitor* marking_visitor_[kNumMarkers];
+  GlobalMarkingPool* global_pool_;
   base::Semaphore page_parallel_job_semaphore_;
   List<Page*> new_space_evacuation_pages_;
   std::vector<Page*> sweep_to_iterate_pages_;
