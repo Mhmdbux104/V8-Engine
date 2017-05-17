@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc292f82_67275d68",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4190,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-17T09:11:42Z",
+      "side": 1,
+      "message": "s/Reserved/Reserve/",
+      "range": {
+        "startLine": 4190,
+        "startChar": 7,
+        "endLine": 4190,
+        "endChar": 15
+      },
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b0a56a4_f1e9282e",
         "filename": "src/api.cc",
         "patchSetId": 3
@@ -19,6 +42,29 @@
     },
     {
       "key": {
+        "uuid": "1f24adc2_90dd4e9a",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-17T09:11:42Z",
+      "side": 1,
+      "message": "nit: Consistently use return or break.",
+      "range": {
+        "startLine": 479,
+        "startChar": 8,
+        "endLine": 479,
+        "endChar": 12
+      },
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a667eed_7edbd5a0",
         "filename": "src/d8.cc",
         "patchSetId": 3
@@ -30,6 +76,52 @@
       "writtenOn": "2017-05-17T07:30:32Z",
       "side": 1,
       "message": "the mock allocator is supposed to handle large allocations (several GB) without actually allocation memory. For consistency, it should probably have similar behavior for Reserve (i.e. work correctly for small sizes, and just return mock reservations for large sizes)",
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8262bdba_ebf25aa7",
+        "filename": "src/heap/array-buffer-tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-17T09:11:42Z",
+      "side": 1,
+      "message": "Thanks for abstracting that out of the GC/heap! \\o/",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13e52288_80a3de82",
+        "filename": "src/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9381,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-17T09:11:42Z",
+      "side": 1,
+      "message": "nit : kSizetSize for consistency w/ surrounding code.",
+      "range": {
+        "startLine": 9381,
+        "startChar": 61,
+        "endLine": 9381,
+        "endChar": 67
+      },
       "revId": "590d9cc8958d7936672fb880543ff9f2fe592ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
