@@ -43,17 +43,18 @@ void CodeStubAssembler::HandleBreakOnNode() {
   BreakOnNode(node_id);
 }
 
-void CodeStubAssembler::Assert(const NodeGenerator& codition_body,
+void CodeStubAssembler::Assert(bool always_check,
+                               const NodeGenerator& codition_body,
                                const char* message, const char* file,
                                int line) {
-#if defined(DEBUG)
-  if (FLAG_debug_code) {
+  if (always_check || FLAG_debug_code) {
+    const char* assert_kind = always_check ? "Check" : "Assert";
     Label ok(this);
     Label not_ok(this, Label::kDeferred);
-    if (message != nullptr && FLAG_code_comments) {
-      Comment("[ Assert: %s", message);
+    if (message != nullptr) {
+      Comment("[ %s: %s", assert_kind, message);
     } else {
-      Comment("[ Assert");
+      Comment("[ %s", assert_kind);
     }
     Node* condition = codition_body();
     DCHECK_NOT_NULL(condition);
@@ -62,11 +63,11 @@ void CodeStubAssembler::Assert(const NodeGenerator& codition_body,
     if (message != nullptr) {
       char chars[1024];
       Vector<char> buffer(chars);
+      SNPrintF(buffer, always_check ? "CSA_CHECK" : "CSA_ASSERT");
       if (file != nullptr) {
-        SNPrintF(buffer, "CSA_ASSERT failed: %s [%s:%d]\n", message, file,
-                 line);
+        SNPrintF(buffer, " failed: %s [%s:%d]\n", message, file, line);
       } else {
-        SNPrintF(buffer, "CSA_ASSERT failed: %s\n", message);
+        SNPrintF(buffer, " failed: %s\n", message);
       }
       CallRuntime(
           Runtime::kGlobalPrint, SmiConstant(Smi::kZero),
@@ -75,9 +76,8 @@ void CodeStubAssembler::Assert(const NodeGenerator& codition_body,
     DebugBreak();
     Goto(&ok);
     BIND(&ok);
-    Comment("] Assert");
+    Comment("] %s", assert_kind);
   }
-#endif
 }
 
 Node* CodeStubAssembler::Select(Node* condition, const NodeGenerator& true_body,
