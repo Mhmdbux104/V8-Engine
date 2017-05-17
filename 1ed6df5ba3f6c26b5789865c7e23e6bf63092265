@@ -755,6 +755,30 @@
     },
     {
       "key": {
+        "uuid": "8669630d_512c6cfb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-17T12:05:52Z",
+      "side": 1,
+      "message": "I changed it to sizeof(ModuleDecoder::next_section_)",
+      "parentUuid": "c36edad0_5b27ab2a",
+      "range": {
+        "startLine": 806,
+        "startChar": 16,
+        "endLine": 806,
+        "endChar": 31
+      },
+      "revId": "1ed6df5ba3f6c26b5789865c7e23e6bf63092265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "227bcd01_68269a5c",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
