@@ -143,7 +143,7 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                      Node* const subject_instance_type,
                      Node* const search_string,
                      Node* const search_instance_type, Node* const position,
-                     std::function<void(Node*)> f_return);
+                     base::function_view<void(Node*)> f_return);
 
   Node* IndexOfDollarChar(Node* const context, Node* const string);
 
@@ -201,8 +201,8 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
   //  }
   //
   // Contains fast paths for Smi and RegExp objects.
-  typedef std::function<Node*()> NodeFunction0;
-  typedef std::function<Node*(Node* fn)> NodeFunction1;
+  typedef base::function_view<Node*()> NodeFunction0;
+  typedef base::function_view<Node*(Node* fn)> NodeFunction1;
   void MaybeCallFunctionAtSymbol(Node* const context, Node* const object,
                                  Handle<Symbol> symbol,
                                  const NodeFunction0& regexp_call,
@@ -777,7 +777,7 @@ TF_BUILTIN(StringPrototypeConcat, CodeStubAssembler) {
 void StringBuiltinsAssembler::StringIndexOf(
     Node* const subject_string, Node* const subject_instance_type,
     Node* const search_string, Node* const search_instance_type,
-    Node* const position, std::function<void(Node*)> f_return) {
+    Node* const position, base::function_view<void(Node*)> f_return) {
   CSA_ASSERT(this, IsString(subject_string));
   CSA_ASSERT(this, IsString(search_string));
   CSA_ASSERT(this, TaggedIsSmi(position));

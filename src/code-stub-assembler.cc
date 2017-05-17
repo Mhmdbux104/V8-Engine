@@ -8236,7 +8236,7 @@ Node* CodeStubAssembler::HasProperty(
   Label call_runtime(this, Label::kDeferred), return_true(this),
       return_false(this), end(this);
 
-  CodeStubAssembler::LookupInHolder lookup_property_in_holder =
+  auto lookup_property_in_holder =
       [this, &return_true](Node* receiver, Node* holder, Node* holder_map,
                            Node* holder_instance_type, Node* unique_name,
                            Label* next_holder, Label* if_bailout) {
@@ -8244,7 +8244,7 @@ Node* CodeStubAssembler::HasProperty(
                           &return_true, next_holder, if_bailout);
       };
 
-  CodeStubAssembler::LookupInHolder lookup_element_in_holder =
+  auto lookup_element_in_holder =
       [this, &return_true, &return_false](
           Node* receiver, Node* holder, Node* holder_map,
           Node* holder_instance_type, Node* index, Label* next_holder,

@@ -545,7 +545,7 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
                                   Label* detached, ForEachDirection direction) {
     VariableList list({&a_, &k_, &to_}, zone());
 
-    FastLoopBody body = [&](Node* index) {
+    auto body = [&](Node* index) {
       GotoIf(IsDetachedBuffer(array_buffer), detached);
       Node* elements = LoadElements(o_);
       Node* base_ptr =

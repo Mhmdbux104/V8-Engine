@@ -5,8 +5,7 @@
 #ifndef V8_CODE_STUB_ASSEMBLER_H_
 #define V8_CODE_STUB_ASSEMBLER_H_
 
-#include <functional>
-
+#include "src/base/functional.h"
 #include "src/compiler/code-assembler.h"
 #include "src/globals.h"
 #include "src/objects.h"
@@ -261,7 +260,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* InnerAllocate(Node* previous, Node* offset);
   Node* IsRegularHeapObjectSize(Node* size);
 
-  typedef std::function<Node*()> NodeGenerator;
+  typedef base::function_view<Node*()> NodeGenerator;
 
   void Assert(const NodeGenerator& condition_body, const char* string = nullptr,
               const char* file = nullptr, int line = 0);
@@ -1190,9 +1189,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // This is a type of a lookup in holder generator function. In case of a
   // property lookup the {key} is guaranteed to be an unique name and in case of
   // element lookup the key is an Int32 index.
-  typedef std::function<void(Node* receiver, Node* holder, Node* map,
-                             Node* instance_type, Node* key, Label* next_holder,
-                             Label* if_bailout)>
+  typedef base::function_view<void(Node* receiver, Node* holder, Node* map,
+                                   Node* instance_type, Node* key,
+                                   Label* next_holder, Label* if_bailout)>
       LookupInHolder;
 
   // Generic property prototype chain lookup generator.
@@ -1284,7 +1283,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   enum class IndexAdvanceMode { kPre, kPost };
 
-  typedef std::function<void(Node* index)> FastLoopBody;
+  typedef base::function_view<void(Node* index)> FastLoopBody;
 
   Node* BuildFastLoop(const VariableList& var_list, Node* start_index,
                       Node* end_index, const FastLoopBody& body, int increment,
@@ -1301,7 +1300,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   enum class ForEachDirection { kForward, kReverse };
 
-  typedef std::function<void(Node* fixed_array, Node* offset)>
+  typedef base::function_view<void(Node* fixed_array, Node* offset)>
       FastFixedArrayForEachBody;
 
   void BuildFastFixedArrayForEach(
@@ -1515,7 +1514,7 @@ class CodeStubArguments {
 
   Node* GetLength() const { return argc_; }
 
-  typedef std::function<void(Node* arg)> ForEachBodyFunction;
+  typedef base::function_view<void(Node* arg)> ForEachBodyFunction;
 
   // Iteration doesn't include the receiver. |first| and |last| are zero-based.
   void ForEach(const ForEachBodyFunction& body, Node* first = nullptr,

@@ -831,7 +831,7 @@ TF_STUB(GetPropertyStub, CodeStubAssembler) {
   Node* context = Parameter(Descriptor::kContext);
   VARIABLE(var_result, MachineRepresentation::kTagged);
 
-  CodeStubAssembler::LookupInHolder lookup_property_in_holder =
+  auto lookup_property_in_holder =
       [=, &var_result, &end](Node* receiver, Node* holder, Node* holder_map,
                              Node* holder_instance_type, Node* unique_name,
                              Label* next_holder, Label* if_bailout) {
@@ -847,14 +847,14 @@ TF_STUB(GetPropertyStub, CodeStubAssembler) {
         }
       };
 
-  CodeStubAssembler::LookupInHolder lookup_element_in_holder =
-      [=](Node* receiver, Node* holder, Node* holder_map,
-          Node* holder_instance_type, Node* index, Label* next_holder,
-          Label* if_bailout) {
-        // Not supported yet.
-        Use(next_holder);
-        Goto(if_bailout);
-      };
+  auto lookup_element_in_holder = [=](Node* receiver, Node* holder,
+                                      Node* holder_map,
+                                      Node* holder_instance_type, Node* index,
+                                      Label* next_holder, Label* if_bailout) {
+    // Not supported yet.
+    Use(next_holder);
+    Goto(if_bailout);
+  };
 
   TryPrototypeChainLookup(object, key, lookup_property_in_holder,
                           lookup_element_in_holder, &return_undefined,
