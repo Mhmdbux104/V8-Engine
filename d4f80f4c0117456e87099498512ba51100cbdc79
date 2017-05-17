@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5db9886b_b4ce1d89",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-05-17T17:20:21Z",
+      "side": 0,
+      "message": "Nit: transition_target \u003d map-\u003eis_stable() ? nullptr : map-\u003eFindElementsKindTransitonedMap(...);",
+      "revId": "d4f80f4c0117456e87099498512ba51100cbdc79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
