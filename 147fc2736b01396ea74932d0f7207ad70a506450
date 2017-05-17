@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f54cd68b_43e475b8",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5882c09_e63c8f7d",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1a93046_4ce1f72b",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 8
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ba2ef4ae_5b047fac",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a93046_4ce1f72b",
+      "range": {
+        "startLine": 593,
+        "startChar": 10,
+        "endLine": 593,
+        "endChar": 17
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cccba81_8192f1cf",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 8
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "ea3ae2c4_2a0d6ae2",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cccba81_8192f1cf",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8978ef68_88b0a4d8",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 8
@@ -70,6 +130,24 @@
       "writtenOn": "2017-05-15T20:21:47Z",
       "side": 1,
       "message": "How is it guaranteed that we don\u0027t hit this?",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9240755f_cbfdcf79",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "ObjectLiteral::IsFastCloningSupported should ensure this via has_shallow_properties, in return the ByteCodeGenerator will emit the runtime call directly.",
+      "parentUuid": "8978ef68_88b0a4d8",
       "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "8b0f0ae6_71f5599a",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca65616_26af4c33",
+      "range": {
+        "startLine": 638,
+        "startChar": 17,
+        "endLine": 638,
+        "endChar": 40
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9df9bebd_bff198c3",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 8
@@ -110,6 +212,24 @@
       "writtenOn": "2017-05-15T20:21:47Z",
       "side": 1,
       "message": "I don\u0027t follow this TODO. We just need to allocate and initialize the memento here and we do exactly that.",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c24cea_b4403e38",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we pretenure the object if the allocation memento says so? (I might have misunderstood this thing for the nth time)",
+      "parentUuid": "9df9bebd_bff198c3",
       "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "8cbe8bcc_ed036168",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfcb8349_bf1e15fd",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a28e673c_64e738b3",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 8
@@ -147,6 +285,24 @@
       "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96ca2d12_e41097b2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a28e673c_64e738b3",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "c1ebd1b6_cce655e9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46c7d56_987e38d6",
+      "range": {
+        "startLine": 2093,
+        "startChar": 9,
+        "endLine": 2093,
+        "endChar": 15
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bea66214_dce3ceb6",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 8
@@ -184,6 +364,30 @@
       "writtenOn": "2017-05-15T20:21:47Z",
       "side": 1,
       "message": "While you are here:\n  Branch(IsSetWord32\u003cCreateObjectLiteralFlags::IsFastCloneBit\u003e(bytecode_flags), ...);",
+      "range": {
+        "startLine": 3039,
+        "startChar": 9,
+        "endLine": 3039,
+        "endChar": 55
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef277185_8a478e14",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "This is no longer needed and the test is done at compile-time in the bytecode-generator",
+      "parentUuid": "bea66214_dce3ceb6",
       "range": {
         "startLine": 3039,
         "startChar": 9,
@@ -213,6 +417,24 @@
     },
     {
       "key": {
+        "uuid": "1b32f3ca_de520456",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89d05e7_bd40d4d1",
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89ecb167_08714273",
         "filename": "test/cctest/test-dictionary.cc",
         "patchSetId": 8
@@ -224,6 +446,30 @@
       "writtenOn": "2017-05-15T20:21:47Z",
       "side": 1,
       "message": "It can be a STATIC_ASSERT check.",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 10
+      },
+      "revId": "147fc2736b01396ea74932d0f7207ad70a506450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574a960e_bbe4d674",
+        "filename": "test/cctest/test-dictionary.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "moved to NameDictionary as STATIC_ASSERT",
+      "parentUuid": "89ecb167_08714273",
       "range": {
         "startLine": 320,
         "startChar": 2,

@@ -22,6 +22,30 @@
       "revId": "6d34d4fd2dd79f51be9dc6e5773cfdfab28cff46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d846e38_13e5b6f0",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3036,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T09:09:56Z",
+      "side": 1,
+      "message": "Done... currently this still needs the runtime fallback when there are elements.\nI\u0027ll whip up a second CL that support copying elements and thus we\u0027ll only need the fallback in the rare large object case.",
+      "parentUuid": "55831199_49ece386",
+      "range": {
+        "startLine": 3036,
+        "startChar": 8,
+        "endLine": 3036,
+        "endChar": 21
+      },
+      "revId": "6d34d4fd2dd79f51be9dc6e5773cfdfab28cff46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
