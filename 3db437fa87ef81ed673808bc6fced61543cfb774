@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26112765_c4ccbe08",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 18866,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-17T06:44:45Z",
+      "side": 1,
+      "message": "A GC person should glance at this...",
+      "revId": "3db437fa87ef81ed673808bc6fced61543cfb774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
