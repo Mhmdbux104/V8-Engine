@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "004177e6_db653824",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3871,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "I\u0027m calling this for any non-sequential strings (e.g., external strings), so this would fail in those cases. Added IsIndirect || IsExternal.",
+      "parentUuid": "146d0c3d_aea36cde",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fcd0956_f8f83846",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edeeb69c_4f26fa9f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcd0956_f8f83846",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f4b2e9f5_53e3e1a2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4479,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "No longer applies with latest patchset",
+      "parentUuid": "78d648f2_8959317c",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bfdd85d_156d98e6",
         "filename": "src/globals.h",
         "patchSetId": 9
@@ -64,6 +118,30 @@
       "writtenOn": "2017-05-16T17:38:11Z",
       "side": 1,
       "message": "It\u0027s not really ToString, but ToPrimitive followed by ToString, so I think the name might be misleading?",
+      "range": {
+        "startLine": 1246,
+        "startChar": 6,
+        "endLine": 1246,
+        "endChar": 22
+      },
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf84046d_1d092fba",
+        "filename": "src/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Renamed ToPrimitiveToStringFeedback (along with bytecode)",
+      "parentUuid": "4bfdd85d_156d98e6",
       "range": {
         "startLine": 1246,
         "startChar": 6,
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "3ceffa69_954d3780",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Changed to ToPrimitiveToString (and remove the redundant ConvertAccumulator from the other bytecode builder functions).",
+      "parentUuid": "298401f1_820b58d4",
+      "range": {
+        "startLine": 362,
+        "startChar": 24,
+        "endLine": 362,
+        "endChar": 45
+      },
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c839f646_eed01f50",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "d79f9dd4_9bddfd9f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c839f646_eed01f50",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "073a9308_e6847ff0",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -127,6 +247,24 @@
       "writtenOn": "2017-05-17T08:00:28Z",
       "side": 1,
       "message": "JSReceiverToPrimitive already contains the BranchIfJSReceiver check. We could simplify to\n\nNode* primitive \u003d JSReceiverToPrimitive()\nNode* string \u003d ToString() // Unconditionally called, unconditionally sets feedback.\nCombineFeedback()\nStoreRegister(string)\n\nNote also that you could use ToString_Inline() which only inlines the fast string checks (and calls the ToString stub for the rest)",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e19b7a_af866e9b",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "I reworked this entirely to do the branching here and call out to the ToString or ToPrimitive builtins if necessary. This means there is no need to collect feedback in ToString or ToPrimitive, so I removed those changes.",
+      "parentUuid": "073a9308_e6847ff0",
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "806161d9_f573293f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Ack, happy for it to be moved if it\u0027s useful elsewhere.",
+      "parentUuid": "6a70e95a_e242e058",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca3f3d24_61bff83f",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -164,6 +320,24 @@
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd2c2cf_5f8673f0",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3f3d24_61bff83f",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "7a01f629_3f3eeba0",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0d3613_65c86e91",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecc0a04d_09f635fa",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -201,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "ad1ec852_118a6f9f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Done (but done_copy_loop instead of deref_indirect)",
+      "parentUuid": "ecc0a04d_09f635fa",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0fabc7c_680a73ca",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -212,6 +422,24 @@
       "writtenOn": "2017-05-17T08:00:28Z",
       "side": 1,
       "message": "Note that this doesn\u0027t handle external and sliced strings. ToDirectStringAssembler supports those cases but also comes with increased register pressure (4 used variables) and cognitive load (handling external strings on the same paths as seq strings is a bit tricky).",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e6da12_c74c87ff",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Ack. I propose keeping this supporting the same as StringAdd for now - we can move both to use ToDirectStringAssembler if that improves performance somewhere in a followon CL.",
+      "parentUuid": "a0fabc7c_680a73ca",
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -235,6 +463,24 @@
     },
     {
       "key": {
+        "uuid": "339028f5_aaddd0e0",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "CodeStubAssembler::StringAdd stub calls the runtime under the same conditions. Is there a bug there too?",
+      "parentUuid": "8ce559ea_db8a0186",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "feb345db_1927a5a9",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -252,6 +498,24 @@
     },
     {
       "key": {
+        "uuid": "0faff306_572bccdf",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feb345db_1927a5a9",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebab0582_6524c2ff",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -263,6 +527,24 @@
       "writtenOn": "2017-05-17T08:00:28Z",
       "side": 1,
       "message": "SeqTwoByte",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2f7b7e_6e4364b8",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "Good catch, thanks.",
+      "parentUuid": "ebab0582_6524c2ff",
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -286,6 +568,24 @@
     },
     {
       "key": {
+        "uuid": "ff88621f_0d334227",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "We can\u0027t just throw because we need to invalidate the StringLengthOverflowProtector as well (which is done as part of NewInvalidStringLengthError in the runtime). Same behavior as StringAdd where we go to the runtime here too (added a comment in both places).",
+      "parentUuid": "e0462f7d_4e0aee68",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b603895e_f7250876",
         "filename": "src/runtime/runtime-interpreter.cc",
         "patchSetId": 9
@@ -297,6 +597,24 @@
       "writtenOn": "2017-05-17T08:00:28Z",
       "side": 1,
       "message": "Nit: DCHECK(result.length + str.length \u003e\u003d ConsString::kMinLength)\nNit: ASSIGN_RETURN_FAILURE_ON_EXCEPTION to avoid the explicit exception handling here and outside the loop.\n\nHave you considered using IncrementalStringBuilder instead?",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dcf21ed_d0121448",
+        "filename": "src/runtime/runtime-interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T13:45:49Z",
+      "side": 1,
+      "message": "\u003e Nit: DCHECK(result.length + str.length \u003e\u003d ConsString::kMinLength)\nI can\u0027t do this due to the comment in interpreter-generator (same goes for Runtime_StringAdd).\n\n\u003e Nit: ASSIGN_RETURN_FAILURE_ON_EXCEPTION to avoid the explicit exception handling here and outside the loop.\nDone\n\n\u003e Have you considered using IncrementalStringBuilder instead?\nDidn\u0027t know it existed - done.",
+      "parentUuid": "b603895e_f7250876",
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
