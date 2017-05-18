@@ -263,6 +263,9 @@
             '<(icu_gyp_path):icuuc',
           ],
         }],
+        ['v8_use_snapshot==1', {
+          'dependencies': ['../../src/v8.gyp:v8_builtins_generators'],
+        }],
       ],
     },
   ],
