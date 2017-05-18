@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "646e3936_52bd9458",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-18T10:44:51Z",
+      "side": 0,
+      "message": "Please double-check with Hannes to make sure there are no perf-scripts out there that parse this field of the output (the --trace-gc-nvp flag is used mainly by perf). Likewise for all occurrences below.",
+      "range": {
+        "startLine": 467,
+        "startChar": 11,
+        "endLine": 467,
+        "endChar": 15
+      },
+      "revId": "98927ea51b0cd9df2c010b6020bbea2a40d13cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93be14df_9175fb46",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-18T10:44:51Z",
+      "side": 0,
+      "message": "nit: I think the {SharedFunctionInfoMarkingVisitor} is also unused by now and can be removed.",
+      "range": {
+        "startLine": 1343,
+        "startChar": 6,
+        "endLine": 1343,
+        "endChar": 38
+      },
+      "revId": "98927ea51b0cd9df2c010b6020bbea2a40d13cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f2f280_e7bded12",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-18T10:44:51Z",
+      "side": 0,
+      "message": "The implementations of the below four functions is gone, lets also remove the declaration and this comment.",
+      "range": {
+        "startLine": 299,
+        "startChar": 5,
+        "endLine": 299,
+        "endChar": 34
+      },
+      "revId": "98927ea51b0cd9df2c010b6020bbea2a40d13cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
