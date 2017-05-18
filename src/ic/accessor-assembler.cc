@@ -4,6 +4,7 @@
 
 #include "src/ic/accessor-assembler.h"
 
+#include "src/builtins/builtins-descriptors.h"
 #include "src/code-factory.h"
 #include "src/code-stubs.h"
 #include "src/counters.h"
@@ -2460,6 +2461,312 @@ void AccessorAssembler::GenerateStoreICTrampoline(LanguageMode language_mode) {
   Callable callable =
       CodeFactory::StoreICInOptimizedCode(isolate(), language_mode);
   TailCallStub(callable, context, receiver, name, value, slot, vector);
+}
+
+/*
+RUNTIME_FUNCTION(Runtime_DefineDataPropertyInLiteral) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(6, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSObject, object, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Name, name, 1);
+  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
+  CONVERT_SMI_ARG_CHECKED(flag, 3);
+  CONVERT_ARG_HANDLE_CHECKED(FeedbackVector, vector, 4);
+  CONVERT_SMI_ARG_CHECKED(index, 5);
+
+  StoreDataPropertyInLiteralICNexus nexus(vector, vector->ToSlot(index));
+  if (nexus.ic_state() == UNINITIALIZED) {
+    if (name->IsUniqueName()) {
+      nexus.ConfigureMonomorphic(name, handle(object->map()));
+    } else {
+      nexus.ConfigureMegamorphic(PROPERTY);
+    }
+  } else if (nexus.ic_state() == MONOMORPHIC) {
+    if (nexus.FindFirstMap() != object->map() ||
+        nexus.GetFeedbackExtra() != *name) {
+      nexus.ConfigureMegamorphic(PROPERTY);
+    }
+  }
+
+  DataPropertyInLiteralFlags flags =
+      static_cast<DataPropertyInLiteralFlag>(flag);
+
+  PropertyAttributes attrs = (flags & DataPropertyInLiteralFlag::kDontEnum)
+                                 ? PropertyAttributes::DONT_ENUM
+                                 : PropertyAttributes::NONE;
+
+  if (flags & DataPropertyInLiteralFlag::kSetFunctionName) {
+    DCHECK(value->IsJSFunction());
+    JSFunction::SetName(Handle<JSFunction>::cast(value), name,
+                        isolate->factory()->empty_string());
+  }
+
+  LookupIterator it = LookupIterator::PropertyOrElement(
+      isolate, object, name, object, LookupIterator::OWN);
+  // Cannot fail since this should only be called when
+  // creating an object literal.
+  CHECK(JSObject::DefineOwnPropertyIgnoreAttributes(&it, value, attrs,
+                                                    Object::DONT_THROW)
+            .IsJust());
+  return *object;
+}
+
+*/
+void AccessorAssembler::GenerateDefineDataPropertyInLiteralIC() {
+  typedef DefineDataPropertyInLiteralICDescriptor Descriptor;
+
+  // kReceiver, kName, kValue, kFlags, kVector, kSlot)
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* name = Parameter(Descriptor::kName);
+  Node* value = Parameter(Descriptor::kValue);
+  Node* flags = Parameter(Descriptor::kFlags);
+  Node* slot = Parameter(Descriptor::kSlot);
+  Node* vector = Parameter(Descriptor::kVector);
+  Node* context = Parameter(Descriptor::kContext);
+
+  DefineDataPropertyInLiteralIC(context, receiver, name, value, flags, vector,
+                                slot);
+  Return(value);
+}
+
+void AccessorAssembler::DefineDataPropertyInLiteralIC(Node* context,
+                                                      Node* receiver,
+                                                      Node* name, Node* value,
+                                                      Node* flags, Node* vector,
+                                                      Node* slot) {
+  CSA_ASSERT(this, TaggedIsNotSmi(receiver));
+  CSA_ASSERT(this, IsJSReceiver(receiver));
+
+  Label done(this);
+  VARIABLE(result, MachineRepresentation::kTagged);
+
+  Label call_runtime(this, Label::kDeferred);
+  //  Print("DefineDataPropertyInLiteral", receiver);
+
+  Node* receiver_map = LoadMap(receiver);
+  GotoIfNot(IsDictionaryMap(receiver_map), &call_runtime);
+
+  GotoIf(
+      IsSetWord(SmiUntag(flags),
+                static_cast<int>(DataPropertyInLiteralFlag::kSetFunctionName)),
+      &call_runtime);
+
+  Label if_uninitialized(this), if_monomorphic(this), do_store(this);
+  Label configure_megamorphic(this);
+  Node* feedback = LoadFixedArrayElement(vector, slot, 0, SMI_PARAMETERS);
+  GotoIf(IsUninitializedSymbol(feedback), &if_uninitialized);
+  Branch(IsWeakCell(feedback), &if_monomorphic, &do_store);
+
+  BIND(&if_uninitialized);
+  {
+    Label configure_monomorphic(this);
+
+    GotoIf(TaggedIsSmi(name), &configure_megamorphic);
+    Node* name_instance_type = LoadInstanceType(name);
+    GotoIf(IsInternalizedStringInstanceType(name_instance_type),
+           &configure_monomorphic);
+    Branch(Word32Equal(name_instance_type, Int32Constant(SYMBOL_TYPE)),
+           &configure_monomorphic, &configure_megamorphic);
+
+    BIND(&configure_monomorphic);
+    {
+      Node* weak_cell = WeakCellForMap(receiver_map);
+      StoreFixedArrayElement(vector, slot, weak_cell, UPDATE_WRITE_BARRIER, 0,
+                             SMI_PARAMETERS);
+      StoreFixedArrayElement(vector, slot, name, UPDATE_WRITE_BARRIER,
+                             kPointerSize, SMI_PARAMETERS);
+      Goto(&do_store);
+    }
+  }
+  BIND(&if_monomorphic);
+  {
+    Node* feedback_map = LoadWeakCellValue(feedback);
+    GotoIfNot(WordEqual(feedback_map, receiver_map), &configure_megamorphic);
+
+    Node* feedback_extra =
+        LoadFixedArrayElement(vector, slot, kPointerSize, SMI_PARAMETERS);
+    GotoIfNot(WordEqual(feedback_extra, name), &configure_megamorphic);
+    Goto(&do_store);
+  }
+  BIND(&configure_megamorphic);
+  {
+    Node* sentinel = MegamorphicSymbolConstant();
+    StoreFixedArrayElement(vector, slot, sentinel, SKIP_WRITE_BARRIER, 0,
+                           SMI_PARAMETERS);
+    StoreFixedArrayElement(vector, slot, sentinel, SKIP_WRITE_BARRIER,
+                           kPointerSize, SMI_PARAMETERS);
+    Goto(&do_store);
+  }
+
+  BIND(&do_store);
+  {
+    // Store to dictionary.
+    //    Print("DefineOwnProperty in dictionary-mode object");
+    DefineOwnProperty(receiver, name, value, &call_runtime);
+    //    Print("Store to dictionary is not implemented yet");
+    //    DebugBreak();
+    //    result.Bind(value);
+    Goto(&done);
+  }
+
+  BIND(&call_runtime);
+  {
+    result.Bind(CallRuntime(Runtime::kDefineDataPropertyInLiteral, context,
+                            receiver, name, value, flags, vector, slot));
+    Goto(&done);
+  }
+
+  BIND(&done);
+  //  return result.value();
+}
+
+void AccessorAssembler::DefineOwnProperty(Node* receiver, Node* name,
+                                          Node* value, Label* if_bailout) {
+  VARIABLE(var_index, MachineType::PointerRepresentation());
+  VARIABLE(var_unique, MachineRepresentation::kTagged);
+  var_unique.Bind(name);  // Dummy initialization.
+  Label if_index(this), if_unique_name(this), slow(this), done(this);
+
+  //  GotoIf(TaggedIsSmi(receiver), &slow);
+  //  Node* receiver_map = LoadMap(receiver);
+  //  Node* instance_type = LoadMapInstanceType(receiver_map);
+  //  // Receivers requiring non-standard element accesses (interceptors, access
+  //  // checks, strings and string wrappers, proxies) are handled in the
+  //  runtime. GotoIf(Int32LessThanOrEqual(instance_type,
+  //                              Int32Constant(LAST_CUSTOM_ELEMENTS_RECEIVER)),
+  //         &slow);
+
+  TryToName(name, &if_index, &var_index, &if_unique_name, &var_unique, &slow);
+
+  BIND(&if_index);
+  {
+    Comment("integer index");
+    // TODO(ishell): support defining indexed properties in literals.
+    Goto(if_bailout);
+    //    EmitGenericOwnElementStore(receiver, receiver_map, instance_type,
+    //                            var_index.value(), value, context, &slow);
+  }
+
+  BIND(&if_unique_name);
+  {
+    Comment("key is unique name");
+    EmitGenericOwnPropertyStore(receiver, var_unique.value(), value, &slow);
+    Goto(&done);
+  }
+
+  BIND(&slow);
+  {
+    //    Comment("KeyedStoreGeneric_slow");
+    //    Print("EmitGenericOwnPropertyStore bailout", receiver);
+    DebugBreak();
+    Goto(if_bailout);
+    //    TailCallRuntime(Runtime::kSetProperty, context, receiver, name, value,
+    //                    SmiConstant(language_mode));
+  }
+  BIND(&done);
+}
+
+void AccessorAssembler::EmitGenericOwnPropertyStore(
+    Node* receiver, Node* name, Node* value,
+    //    OwnValueKind value_kind,
+    Label* slow) {
+  VARIABLE(var_accessor_pair, MachineRepresentation::kTagged);
+  VARIABLE(var_accessor_holder, MachineRepresentation::kTagged);
+  Label done(this), fast_properties(this), dictionary_properties(this);
+  // Label accessor(this);
+
+  Node* properties = LoadProperties(receiver);
+  Node* properties_map = LoadMap(properties);
+  Branch(WordEqual(properties_map, LoadRoot(Heap::kHashTableMapRootIndex)),
+         &dictionary_properties, &fast_properties);
+
+  BIND(&fast_properties);
+  {
+    Comment("fast property own store");
+    Print("EmitGenericOwnPropertyStore fast object case\n");
+    DebugBreak();
+    Goto(slow);
+  }
+
+  BIND(&dictionary_properties);
+  {
+    Comment("dictionary property store");
+    // We checked for LAST_CUSTOM_ELEMENTS_RECEIVER before, which rules out
+    // seeing global objects here (which would need special handling).
+
+    VARIABLE(var_name_index, MachineType::PointerRepresentation());
+    Label dictionary_found(this, &var_name_index), not_found(this);
+    NameDictionaryLookup<NameDictionary>(properties, name, &dictionary_found,
+                                         &var_name_index, &not_found);
+    BIND(&dictionary_found);
+    {
+      //      if (value_kind == OwnValueKind::kData) {
+      // Checks for protectors is not necessary when storing to literals.
+      StoreValueByKeyIndex<NameDictionary>(properties, var_name_index.value(),
+                                           value);
+      Goto(&done);
+
+      //      } else {
+      //        Label overwrite(this);
+      //        Node* details = LoadDetailsByKeyIndex<NameDictionary>(
+      //            properties, var_name_index.value());
+      //        JumpIfDataProperty(details, &overwrite, &readonly);
+      //
+      //        // Accessor case.
+      //        var_accessor_pair.Bind(LoadValueByKeyIndex<NameDictionary>(
+      //            properties, var_name_index.value()));
+      //        var_accessor_holder.Bind(receiver);
+      //        Goto(&accessor);
+      //
+      //        BIND(&overwrite);
+      //      }
+      {
+        // CheckForAssociatedProtector(p->name, slow);
+      }
+    }
+
+    BIND(&not_found);
+    {
+      // Checks for protectors and object extensibility are not necessary
+      // when storing to literals.
+      Add<NameDictionary>(properties, name, value, slow);
+      // TODO(ishell): set proper details (DONT_ENUM)
+      Goto(&done);
+    }
+  }
+
+  //  BIND(&accessor);
+  //  {
+  //    Label not_callable(this);
+  //    Node* accessor_pair = var_accessor_pair.value();
+  //    GotoIf(IsAccessorInfoMap(LoadMap(accessor_pair)), slow);
+  //    CSA_ASSERT(this, HasInstanceType(accessor_pair, ACCESSOR_PAIR_TYPE));
+  //    Node* setter = LoadObjectField(accessor_pair,
+  //    AccessorPair::kSetterOffset); Node* setter_map = LoadMap(setter);
+  //    // FunctionTemplateInfo setters are not supported yet.
+  //    GotoIf(IsFunctionTemplateInfoMap(setter_map), slow);
+  //    GotoIfNot(IsCallableMap(setter_map), &not_callable);
+  //
+  //    Callable callable = CodeFactory::Call(isolate());
+  //    CallJS(callable, p->context, setter, receiver, p->value);
+  //    Return(p->value);
+  //
+  //    BIND(&not_callable);
+  //    {
+  //      if (language_mode == STRICT) {
+  //        Node* message =
+  //            SmiConstant(Smi::FromInt(MessageTemplate::kNoSetterInCallback));
+  //        TailCallRuntime(Runtime::kThrowTypeError, p->context, message,
+  //        p->name,
+  //                        var_accessor_holder.value());
+  //      } else {
+  //        DCHECK_EQ(SLOPPY, language_mode);
+  //        Return(p->value);
+  //      }
+  //    }
+  //  }
+
+  BIND(&done);
 }
 
 void AccessorAssembler::GenerateKeyedStoreIC(LanguageMode language_mode) {

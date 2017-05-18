@@ -702,8 +702,16 @@ IGNITION_HANDLER(StaDataPropertyInLiteral, InterpreterAssembler) {
   Node* feedback_vector = LoadFeedbackVector();
   Node* context = GetContext();
 
-  CallRuntime(Runtime::kDefineDataPropertyInLiteral, context, object, name,
-              value, flags, feedback_vector, vector_index);
+  //  CallRuntime(Runtime::kDefineDataPropertyInLiteral, context, object, name,
+  //              value, flags, feedback_vector, vector_index);
+
+  //  CallBuiltin(Builtins::kDefineDataPropertyInLiteralIC, context, object,
+  //  name,
+  //              value, flags, feedback_vector, vector_index);
+
+  AccessorAssembler accessor_assembler(state());
+  accessor_assembler.DefineDataPropertyInLiteralIC(
+      context, object, name, value, flags, feedback_vector, vector_index);
   Dispatch();
 }
 

@@ -28,6 +28,7 @@ IC_BUILTIN(LoadICTrampoline)
 IC_BUILTIN(LoadField)
 IC_BUILTIN(KeyedLoadICTrampoline)
 IC_BUILTIN(KeyedLoadIC_Megamorphic)
+IC_BUILTIN(DefineDataPropertyInLiteralIC)
 
 IC_BUILTIN_PARAM(StoreIC, StoreIC, SLOPPY)
 IC_BUILTIN_PARAM(StoreICTrampoline, StoreICTrampoline, SLOPPY)

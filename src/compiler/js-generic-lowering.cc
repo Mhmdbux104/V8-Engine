@@ -305,7 +305,11 @@ void JSGenericLowering::LowerJSStoreDataPropertyInLiteral(Node* node) {
   node->InsertInputs(zone(), 4, 2);
   node->ReplaceInput(4, jsgraph()->HeapConstant(p.feedback().vector()));
   node->ReplaceInput(5, jsgraph()->SmiConstant(p.feedback().index()));
-  ReplaceWithRuntimeCall(node, Runtime::kDefineDataPropertyInLiteral);
+  //  ReplaceWithRuntimeCall(node, Runtime::kDefineDataPropertyInLiteral);
+  CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+  Callable callable = Builtins::CallableFor(
+      isolate(), Builtins::kDefineDataPropertyInLiteralIC);
+  ReplaceWithStubCall(node, callable, flags);
 }
 
 void JSGenericLowering::LowerJSDeleteProperty(Node* node) {

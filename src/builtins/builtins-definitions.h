@@ -540,6 +540,8 @@ namespace internal {
   TFH(LoadGlobalICTrampoline, LOAD_GLOBAL_IC, kNoExtraICState, LoadGlobal)     \
   TFH(LoadGlobalICInsideTypeofTrampoline, LOAD_GLOBAL_IC, kNoExtraICState,     \
       LoadGlobal)                                                              \
+  TFS(DefineDataPropertyInLiteralIC, kReceiver, kName, kValue, kFlags,         \
+      kVector, kSlot)                                                          \
                                                                                \
   /* Math */                                                                   \
   /* ES6 #sec-math.abs */                                                      \

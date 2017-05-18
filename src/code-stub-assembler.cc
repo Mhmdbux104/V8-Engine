@@ -3126,6 +3126,12 @@ Node* CodeStubAssembler::IsStringInstanceType(Node* instance_type) {
   return Int32LessThan(instance_type, Int32Constant(FIRST_NONSTRING_TYPE));
 }
 
+Node* CodeStubAssembler::IsInternalizedStringInstanceType(Node* instance_type) {
+  return Word32Equal(
+      Word32And(instance_type, Int32Constant(kIsNotInternalizedMask)),
+      Int32Constant(kInternalizedTag));
+}
+
 Node* CodeStubAssembler::IsOneByteStringInstanceType(Node* instance_type) {
   CSA_ASSERT(this, IsStringInstanceType(instance_type));
   return Word32Equal(
@@ -6663,11 +6669,39 @@ Node* CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
   return site;
 }
 
+Node* CodeStubAssembler::WeakCellForMap(Node* map) {
+  CSA_SLOW_ASSERT(this, IsMap(map));
+  Label create_weak_cell(this), done(this);
+
+  Node* weak_cell_cache = LoadObjectField(map, Map::kWeakCellCacheOffset);
+  VARIABLE(result, MachineRepresentation::kTagged, weak_cell_cache);
+  GotoIf(TaggedIsSmi(weak_cell_cache), &create_weak_cell);
+  Branch(IsWeakCell(weak_cell_cache), &done, &create_weak_cell);
+
+  BIND(&create_weak_cell);
+  {
+    Node* cell = Allocate(WeakCell::kSize, kPretenured);
+
+    // Initialize the WeakCell.
+    DCHECK(Heap::RootIsImmortalImmovable(Heap::kWeakCellMapRootIndex));
+    StoreMapNoWriteBarrier(cell, Heap::kWeakCellMapRootIndex);
+    StoreObjectField(cell, WeakCell::kValueOffset, map);
+    StoreObjectFieldRoot(cell, WeakCell::kNextOffset,
+                         Heap::kTheHoleValueRootIndex);
+
+    StoreObjectField(map, Map::kWeakCellCacheOffset, cell);
+    result.Bind(cell);
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return result.value();
+}
+
 Node* CodeStubAssembler::CreateWeakCellInFeedbackVector(Node* feedback_vector,
                                                         Node* slot,
                                                         Node* value) {
-  Node* size = IntPtrConstant(WeakCell::kSize);
-  Node* cell = Allocate(size, CodeStubAssembler::kPretenured);
+  Node* cell = Allocate(WeakCell::kSize, kPretenured);
 
   // Initialize the WeakCell.
   DCHECK(Heap::RootIsImmortalImmovable(Heap::kWeakCellMapRootIndex));
@@ -7382,10 +7416,7 @@ namespace {
 Node* CollectFeedbackForString(CodeStubAssembler* assembler,
                                Node* instance_type) {
   Node* feedback = assembler->SelectSmiConstant(
-      assembler->Word32Equal(
-          assembler->Word32And(
-              instance_type, assembler->Int32Constant(kIsNotInternalizedMask)),
-          assembler->Int32Constant(kInternalizedTag)),
+      assembler->IsInternalizedStringInstanceType(instance_type),
       CompareOperationFeedback::kInternalizedString,
       CompareOperationFeedback::kString);
   return feedback;

@@ -80,7 +80,7 @@ namespace internal {
   F(ThrowSuperNotCalled, 0, 1)               \
   F(ThrowNotSuperConstructor, 2, 1)          \
   F(HomeObjectSymbol, 0, 1)                  \
-  F(DefineClass, 4, 1)                       \
+  F(DefineClass, 5, 1)                       \
   F(InstallClassNameAccessor, 1, 1)          \
   F(InstallClassNameAccessorWithCheck, 1, 1) \
   F(LoadFromSuper, 3, 1)                     \
@@ -852,6 +852,11 @@ enum class OptimizationStatus {
   kTurboFanned = 1 << 5,
   kInterpreted = 1 << 6,
 };
+
+// Flag fields for Runtime::kDefineClass.
+class DefineClassNeedsHomeObject : public BitField<bool, 0, 1> {};
+class DefineClassStaticPropertiesCount : public BitField<unsigned, 1, 15> {};
+class DefineClassInstancePropertiesCount : public BitField<unsigned, 16, 16> {};
 
 }  // namespace internal
 }  // namespace v8

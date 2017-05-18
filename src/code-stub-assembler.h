@@ -43,6 +43,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(NoClosuresCellMap, NoClosuresCellMap)             \
   V(OneClosureCellMap, OneClosureCellMap)             \
   V(ManyClosuresCellMap, ManyClosuresCellMap)         \
+  V(megamorphic_symbol, MegamorphicSymbol)            \
   V(MinusZeroValue, MinusZero)                        \
   V(NanValue, Nan)                                    \
   V(NullValue, Null)                                  \
@@ -53,6 +54,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(Tuple2Map, Tuple2Map)                             \
   V(Tuple3Map, Tuple3Map)                             \
   V(UndefinedValue, Undefined)                        \
+  V(uninitialized_symbol, UninitializedSymbol)        \
   V(WeakCellMap, WeakCellMap)                         \
   V(SpeciesProtector, SpeciesProtector)
 
@@ -736,6 +738,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsSpecialReceiverMap(Node* map);
   Node* IsSpecialReceiverInstanceType(Node* instance_type);
   Node* IsStringInstanceType(Node* instance_type);
+  Node* IsInternalizedStringInstanceType(Node* instance_type);
   Node* IsOneByteStringInstanceType(Node* instance_type);
   Node* IsExternalStringInstanceType(Node* instance_type);
   Node* IsShortExternalStringInstanceType(Node* instance_type);
@@ -1272,6 +1275,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void TrapAllocationMemento(Node* object, Label* memento_found);
 
   Node* PageFromAddress(Node* address);
+
+  // Does Map::WeakCellForMap().
+  Node* WeakCellForMap(Node* map);
 
   // Create a new weak cell with a specified value and install it into a
   // feedback vector.

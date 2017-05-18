@@ -33,6 +33,7 @@ class AccessorAssembler : public CodeStubAssembler {
   void GenerateKeyedLoadIC_Megamorphic();
   void GenerateStoreIC(LanguageMode language_mode);
   void GenerateStoreICTrampoline(LanguageMode language_mode);
+  void GenerateDefineDataPropertyInLiteralIC();
 
   void GenerateLoadICProtoArray(bool throw_reference_error_if_nonexistent);
 
@@ -80,6 +81,22 @@ class AccessorAssembler : public CodeStubAssembler {
   // Specialized LoadIC for inlined bytecode handler, hand-tuned to omit frame
   // construction on common paths.
   void LoadIC_BytecodeHandler(const LoadICParameters* p, ExitPoint* exit_point);
+
+  void DefineDataPropertyInLiteralIC(Node* context, Node* receiver, Node* name,
+                                     Node* value, Node* flags,
+                                     Node* feedback_vector, Node* slot);
+  void DefineOwnProperty(Node* object, Node* key, Node* value,
+                         Label* if_bailout);
+
+  enum class OwnValueKind {
+    kData,
+    kGetter,
+    kSetter,
+  };
+
+  void EmitGenericOwnPropertyStore(Node* receiver, Node* name, Node* value,
+                                   //    OwnValueKind value_kind,
+                                   Label* slow);
 
  protected:
   struct StoreICParameters : public LoadICParameters {
