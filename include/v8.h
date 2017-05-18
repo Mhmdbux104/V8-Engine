@@ -7913,7 +7913,9 @@ class V8_EXPORT V8 {
    */
   static void ShutdownPlatform();
 
-#if V8_OS_LINUX && V8_TARGET_ARCH_X64 && !V8_OS_ANDROID
+// V8_TARGET_ARCH_X64 is only defined when this file is included in V8
+// contexts. For Chromium contexts, we accept ARCH_CPU_X86_64 instead.
+#if V8_OS_LINUX && (V8_TARGET_ARCH_X64 || ARCH_CPU_X86_64) && !V8_OS_ANDROID
   /**
    * Give the V8 signal handler a chance to handle a fault.
    *
