@@ -1175,36 +1175,98 @@ void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
   // We need this scope because we visit for register values. We have to
   // maintain a execution result scope where registers can be allocated.
   ZoneList<CaseClause*>* clauses = stmt->cases();
-  SwitchBuilder switch_builder(builder(), clauses->length());
+
+  // Search through the case clauses, looking for cases whose label is a Smi
+  // literal, and keep track of the min, max and number of these clauses.
+  int smi_clause_count = 0;
+  int min_smi_clause = std::numeric_limits<int>::max();
+  int max_smi_clause = std::numeric_limits<int>::min();
+  int smi_switch_feedback_index = -1;
+  for (CaseClause* clause : *clauses) {
+    if (clause->is_default()) continue;
+    if (!clause->label()->IsSmiLiteral()) continue;
+
+    int clause_label =
+        clause->label()->AsLiteral()->raw_value()->AsSmi()->value();
+
+    if (smi_clause_count++ == 0) {
+      min_smi_clause = max_smi_clause = clause_label;
+      // Use the first Smi clause's feeback slot as the feedback slot for the
+      // Smi table switch.
+      // TODO(leszeks): Allocate the feedback slot here once the bytecode
+      // generator allocates feedback slots.
+      smi_switch_feedback_index =
+          feedback_index(clause->CompareOperationFeedbackSlot());
+    } else {
+      min_smi_clause = std::min(clause_label, min_smi_clause);
+      max_smi_clause = std::max(clause_label, min_smi_clause);
+    }
+  }
+
+  int smi_clause_range = max_smi_clause + 1 - min_smi_clause;
+  // Holes are Smi values in the range of Smi clause values which do not have an
+  // associate case clause, and will be a hole in the jump table.
+  int smi_holes = smi_clause_range - smi_clause_count;
+  // Use a jump table if there is more than one Smi clause, and there are no
+  // holes in the Smi clauses.
+  // TODO(leszeks): Allow holes.
+  bool use_jump_table = smi_clause_count > 1 && smi_holes == 0;
+
+  BytecodeJumpTable* jump_table = nullptr;
+  int switch_builder_clauses = clauses->length();
+
+  if (use_jump_table) {
+    // If we've decided to use a jump table, allocate one and decrease the
+    // number of clauses that the switch builder builds.
+    jump_table = builder()->AllocateJumpTable(smi_clause_count, min_smi_clause);
+    switch_builder_clauses -= smi_clause_count;
+  }
+
+  // Switch builder for values not covered by the jump table.
+  SwitchBuilder switch_builder(builder(), switch_builder_clauses);
   ControlScopeForBreakable scope(this, stmt, &switch_builder);
-  int default_index = -1;
 
   builder()->SetStatementPosition(stmt);
 
   // Keep the switch value in a register until a case matches.
   Register tag = VisitForRegisterValue(stmt->tag());
 
-  // Iterate over all cases and create nodes for label comparison.
-  for (int i = 0; i < clauses->length(); i++) {
-    CaseClause* clause = clauses->at(i);
-
-    // The default is not a test, remember index.
-    if (clause->is_default()) {
-      default_index = i;
-      continue;
-    }
-
-    // Perform label comparison as if via '===' with tag.
-    VisitForAccumulatorValue(clause->label());
-    builder()->CompareOperation(
-        Token::Value::EQ_STRICT, tag,
-        feedback_index(clause->CompareOperationFeedbackSlot()));
-    switch_builder.Case(ToBooleanMode::kAlreadyBoolean, i);
+  if (use_jump_table) {
+    // If we're using a jump table, then first switch on that table.
+    DCHECK_NOT_NULL(jump_table);
+    builder()->LoadAccumulatorWithRegister(tag).SwitchOnSmi(
+        jump_table, smi_switch_feedback_index);
+    // Fall through to the switch builder if the case is not in the jump table.
   }
 
-  if (default_index >= 0) {
-    // Emit default jump if there is a default case.
-    switch_builder.DefaultAt(default_index);
+  // If the switch builder has any clauses, iterate over the relevant cases and
+  // create nodes for label comparison.
+  bool default_exists = false;
+  if (switch_builder_clauses > 0) {
+    int switch_builder_case = 0;
+    for (CaseClause* clause : *clauses) {
+      if (clause->is_default()) {
+        default_exists = true;
+        continue;
+      }
+      if (use_jump_table && clause->label()->IsSmiLiteral()) continue;
+
+      // Perform label comparison as if via '===' with tag.
+      VisitForAccumulatorValue(clause->label());
+      builder()->CompareOperation(
+          Token::Value::EQ_STRICT, tag,
+          feedback_index(clause->CompareOperationFeedbackSlot()));
+      switch_builder.Case(ToBooleanMode::kAlreadyBoolean,
+                          switch_builder_case++);
+    }
+  }
+
+  if (default_exists) {
+    // Emit default jump if there is a default case. The default case is
+    // always the last one in the builder (though it may not be the last one
+    // in the source code).
+    DCHECK_GE(switch_builder_clauses, 1);
+    switch_builder.DefaultAt(switch_builder_clauses - 1);
   } else {
     // Otherwise if we have reached here none of the cases matched, so jump to
     // the end.
@@ -1212,11 +1274,23 @@ void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
   }
 
   // Iterate over all cases and create the case bodies.
-  for (int i = 0; i < clauses->length(); i++) {
-    CaseClause* clause = clauses->at(i);
-    switch_builder.SetCaseTarget(i);
+  int switch_builder_case = 0;
+  for (CaseClause* clause : *clauses) {
+    if (clause->is_default()) {
+      // Bind the default case.
+      switch_builder.SetCaseTarget(switch_builder_clauses - 1);
+    } else if (use_jump_table && clause->label()->IsSmiLiteral()) {
+      // Bind the jump table case.
+      int clause_label =
+          clause->label()->AsLiteral()->raw_value()->AsSmi()->value();
+      builder()->Bind(jump_table, clause_label);
+    } else {
+      // Bind the non-default, non-jump table case.
+      switch_builder.SetCaseTarget(switch_builder_case++);
+    }
     VisitStatements(clause->statements());
   }
+
   switch_builder.BindBreakTarget();
 }
 

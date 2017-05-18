@@ -1707,15 +1707,18 @@ BinaryOperationHint BytecodeGraphBuilder::GetBinaryOperationHint(
   return nexus.GetBinaryOperationFeedback();
 }
 
-// Helper function to create compare operation hint from the recorded type
+// Helper functions to create compare operation hint from the recorded type
 // feedback.
 CompareOperationHint BytecodeGraphBuilder::GetCompareOperationHint() {
-  int slot_index = bytecode_iterator().GetIndexOperand(1);
+  return GetCompareOperationHint(1);
+}
+CompareOperationHint BytecodeGraphBuilder::GetCompareOperationHint(
+    int operand_index) {
+  int slot_index = bytecode_iterator().GetIndexOperand(operand_index);
   if (slot_index == 0) {
     return CompareOperationHint::kAny;
   }
-  FeedbackSlot slot =
-      feedback_vector()->ToSlot(bytecode_iterator().GetIndexOperand(1));
+  FeedbackSlot slot = feedback_vector()->ToSlot(slot_index);
   DCHECK_EQ(FeedbackSlotKind::kCompareOp, feedback_vector()->GetKind(slot));
   CompareICNexus nexus(feedback_vector(), slot);
   return nexus.GetCompareOperationFeedback();
@@ -2176,6 +2179,35 @@ void BytecodeGraphBuilder::BuildSwitchOnSmi(Node* condition) {
     MergeIntoSuccessorEnvironment(entry.target_offset);
   }
   NewIfDefault();
+}
+
+void BytecodeGraphBuilder::VisitSwitchOnSmi() {
+  PrepareEagerCheckpoint();
+
+  Node* acc = environment()->LookupAccumulator();
+  CompareOperationHint type_hint = GetCompareOperationHint(3);
+
+  if (type_hint == CompareOperationHint::kSignedSmall) {
+    // If the type hint is a Smi, then build a switch node.
+    Node* acc_smi = NewNode(simplified()->CheckSmi(), acc);
+    BuildSwitchOnSmi(acc_smi);
+  } else {
+    // Otherwise, fall back to a chain of branches.
+    // TODO(leszeks): If we know that the accumulator is not representable as a
+    // Smi, we could skip all these branches and fall through immediately. If
+    // we could coerce the accumulator to a Smi (HeapNumber/Smi -> Smi without
+    // losing precision) we could use the Switch node, same as for Smi hints.
+    for (const auto& entry : bytecode_iterator().GetJumpTableTargetOffsets()) {
+      NewBranch(NewNode(javascript()->StrictEqual(type_hint), acc,
+                        jsgraph()->SmiConstant(entry.case_value)));
+      {
+        SubEnvironment sub_environment(this);
+        NewIfTrue();
+        MergeIntoSuccessorEnvironment(entry.target_offset);
+      }
+      NewIfFalse();
+    }
+  }
 }
 
 void BytecodeGraphBuilder::VisitSwitchOnSmiNoFeedback() {

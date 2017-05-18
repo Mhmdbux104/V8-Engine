@@ -155,6 +155,34 @@ class V8_EXPORT_PRIVATE SwitchBuilder final
   ZoneVector<BytecodeLabel> case_sites_;
 };
 
+// // A class to help with co-ordinating break statements with their switch.
+// class V8_EXPORT_PRIVATE SmiSwitchBuilder final
+//     : public BreakableControlFlowBuilder {
+//  public:
+//   explicit SmiSwitchBuilder(BytecodeArrayBuilder* builder, int
+//   number_of_cases)
+//       : BreakableControlFlowBuilder(builder), case_sites_(builder->zone()) {
+//     case_sites_.resize(number_of_cases);
+//   }
+//   ~SmiSwitchBuilder();
+
+//   // This method should be called by the SwitchBuilder owner when the case
+//   // statement with |label| is emitted to update the case jump site.
+//   void SetCaseTarget(Smi* label);
+
+//   // This method is called when visiting case comparison operation for
+//   |index|.
+//   // Inserts a JumpIfTrue with ToBooleanMode |mode| to a unbound label that
+//   is
+//   // patched when the corresponding SetCaseTarget is called.
+//   void Case(BytecodeArrayBuilder::ToBooleanMode mode, int index) {
+//     builder()->JumpIfTrue(mode, &case_sites_.at(index));
+//   }
+
+//  private:
+//   BytecodeJumpTable* jump_table_;
+//   BytecodeLabel default_label_;
+// };
 
 // A class to help with co-ordinating control flow in try-catch statements.
 class V8_EXPORT_PRIVATE TryCatchBuilder final : public ControlFlowBuilder {

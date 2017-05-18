@@ -2742,6 +2742,81 @@ IGNITION_HANDLER(JumpLoop, InterpreterAssembler) {
   }
 }
 
+class InterpreterSwitchOnSmiAssembler : public InterpreterAssembler {
+ public:
+  InterpreterSwitchOnSmiAssembler(CodeAssemblerState* state, Bytecode bytecode,
+                                  OperandScale operand_scale)
+      : InterpreterAssembler(state, bytecode, operand_scale) {}
+
+  void BuildSwitch(Node* condition, Label* fall_through) {
+    Node* table_start = BytecodeOperandIdx(0);
+    Node* table_length = BytecodeOperandUImmWord(1);
+    Node* case_value_base = BytecodeOperandImmIntPtr(2);
+
+    Node* index = IntPtrSub(condition, case_value_base);
+    GotoIf(IntPtrLessThan(index, IntPtrConstant(0)), fall_through);
+    GotoIf(IntPtrGreaterThanOrEqual(index, table_length), fall_through);
+    Node* entry = IntPtrAdd(table_start, index);
+    Node* relative_jump = LoadAndUntagConstantPoolEntry(entry);
+    Jump(relative_jump);
+  }
+};
+
+// SwitchOnSmi <table_start> <table_length> <case_value_base> <slot>
+//
+// Jump by the number of bytes defined by a Smi in a table in the constant pool,
+// where the table starts at |table_start| and has |table_length| entries. The
+// table is indexed by the accumulator, minus |case_value_base|. If the index
+// falls outside of the table |table_length|, fall-through to the next bytecode.
+// Type feedback is stored in <slot>.
+IGNITION_HANDLER(SwitchOnSmi, InterpreterSwitchOnSmiAssembler) {
+  Node* acc = GetAccumulator();
+  Node* slot_index = BytecodeOperandIdx(3);
+  Node* feedback_vector = LoadFeedbackVector();
+
+  Label acc_not_smi(this), acc_not_number(this), do_switch(this),
+      fall_through(this);
+  Variable acc_number(this, MachineType::PointerRepresentation());
+
+  GotoIf(TaggedIsNotSmi(acc), &acc_not_smi);
+  // Fast path for Smi accumulator.
+  acc_number.Bind(SmiUntag(acc));
+  UpdateFeedback(SmiConstant(BinaryOperationFeedback::kSignedSmall),
+                 feedback_vector, slot_index);
+  Goto(&do_switch);
+
+  Bind(&acc_not_smi);
+  {
+    // Not a Smi or a HeapNumber, so will never strict equal Smi cases. Just
+    // fall through.
+    GotoIfNot(IsHeapNumberMap(LoadMap(acc)), &acc_not_number);
+
+    UpdateFeedback(SmiConstant(BinaryOperationFeedback::kNumber),
+                   feedback_vector, slot_index);
+
+    // Otherwise, try to canonicalize the HeapNumber into a Smi.
+    Node* value = LoadHeapNumberValue(acc);
+    Node* smi_value = RoundFloat64ToInt32(value);
+    // The Smi value must be equal to the original HeapNumber, otherwise it's
+    // not representable as a Smi and we should fall through.
+    GotoIfNot(Float64Equal(value, ChangeInt32ToFloat64(smi_value)),
+              &fall_through);
+    acc_number.Bind(ChangeInt32ToIntPtr(smi_value));
+    Goto(&do_switch);
+  }
+
+  Bind(&acc_not_number);
+  UpdateFeedback(SmiConstant(BinaryOperationFeedback::kAny), feedback_vector,
+                 slot_index);
+  Goto(&fall_through);
+
+  Bind(&do_switch);
+  BuildSwitch(acc_number.value(), &fall_through);
+
+  Bind(&fall_through);
+  Dispatch();
+}
+
 // SwitchOnSmiNoFeedback <table_start> <table_length> <case_value_base>
 //
 // Jump by the number of bytes defined by a Smi in a table in the constant pool,
@@ -2749,25 +2824,14 @@ IGNITION_HANDLER(JumpLoop, InterpreterAssembler) {
 // The table is indexed by the accumulator, minus |case_value_base|. If the
 // case_value falls outside of the table |table_length|, fall-through to the
 // next bytecode.
-IGNITION_HANDLER(SwitchOnSmiNoFeedback, InterpreterAssembler) {
+IGNITION_HANDLER(SwitchOnSmiNoFeedback, InterpreterSwitchOnSmiAssembler) {
   Node* acc = GetAccumulator();
-  Node* table_start = BytecodeOperandIdx(0);
-  Node* table_length = BytecodeOperandUImmWord(1);
-  Node* case_value_base = BytecodeOperandImmIntPtr(2);
 
   Label fall_through(this);
 
-  // The accumulator must be a Smi.
-  // TODO(leszeks): Add a bytecode with type feedback that allows other
-  // accumulator values.
   CSA_ASSERT(this, TaggedIsSmi(acc));
 
-  Node* case_value = IntPtrSub(SmiUntag(acc), case_value_base);
-  GotoIf(IntPtrLessThan(case_value, IntPtrConstant(0)), &fall_through);
-  GotoIf(IntPtrGreaterThanOrEqual(case_value, table_length), &fall_through);
-  Node* entry = IntPtrAdd(table_start, case_value);
-  Node* relative_jump = LoadAndUntagConstantPoolEntry(entry);
-  Jump(relative_jump);
+  BuildSwitch(SmiUntag(acc), &fall_through);
 
   Bind(&fall_through);
   Dispatch();

@@ -285,6 +285,8 @@ namespace interpreter {
   V(JumpIfNotHole, AccumulatorUse::kRead, OperandType::kUImm)                  \
                                                                                \
   /* Smi-table lookup for switch statements */                                 \
+  V(SwitchOnSmi, AccumulatorUse::kRead, OperandType::kIdx, OperandType::kUImm, \
+    OperandType::kImm, OperandType::kIdx)                                      \
   V(SwitchOnSmiNoFeedback, AccumulatorUse::kRead, OperandType::kIdx,           \
     OperandType::kUImm, OperandType::kImm)                                     \
                                                                                \
@@ -617,7 +619,8 @@ class V8_EXPORT_PRIVATE Bytecodes final {
 
   // Returns true if the bytecode is a switch.
   static constexpr bool IsSwitch(Bytecode bytecode) {
-    return bytecode == Bytecode::kSwitchOnSmiNoFeedback;
+    return bytecode == Bytecode::kSwitchOnSmi ||
+           bytecode == Bytecode::kSwitchOnSmiNoFeedback;
   }
 
   // Returns true if |bytecode| has no effects. These bytecodes only manipulate

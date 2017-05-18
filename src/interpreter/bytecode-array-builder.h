@@ -378,6 +378,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   BytecodeArrayBuilder& JumpIfNotNil(BytecodeLabel* label, Token::Value op,
                                      NilValue nil);
 
+  BytecodeArrayBuilder& SwitchOnSmi(BytecodeJumpTable* jump_table,
+                                    int feedback_slot);
   BytecodeArrayBuilder& SwitchOnSmiNoFeedback(BytecodeJumpTable* jump_table);
 
   BytecodeArrayBuilder& StackCheck(int position);
@@ -500,7 +502,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   INLINE(void Output##Name(BytecodeLabel* label, Operands... operands));
   BYTECODE_LIST(DECLARE_BYTECODE_OUTPUT)
 #undef DECLARE_OPERAND_TYPE_INFO
-
+  INLINE(void OutputSwitchOnSmi(BytecodeJumpTable* jump_table,
+                                int feedback_slot));
   INLINE(void OutputSwitchOnSmiNoFeedback(BytecodeJumpTable* jump_table));
 
   bool RegisterIsValid(Register reg) const;

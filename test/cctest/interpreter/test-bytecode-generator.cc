@@ -1692,7 +1692,38 @@ TEST(Switch) {
     "var a = 1;\n"
     "switch(a) {\n"
     " case 1: return 2;\n"
+    "}\n",
+
+    "var a = 1;\n"
+    "switch(a) {\n"
+    " case \"1\": return 2;\n"
+    "}\n",
+
+    "var a = 1;\n"
+    "switch(a) {\n"
+    " case 1: return 2;\n"
     " case 2: return 3;\n"
+    "}\n",
+
+    "var a = 1;\n"
+    "switch(a) {\n"
+    " case \"1\": return 2;\n"
+    " case \"2\": return 3;\n"
+    "}\n",
+
+    "var a = 1;\n"
+    "switch(a) {\n"
+    " case 1: return 2;\n"
+    " case \"2\": return 3;\n"
+    " case \"3\": return 4;\n"
+    "}\n",
+
+    "var a = 1;\n"
+    "switch(a) {\n"
+    " case 1: return 2;\n"
+    " case 2: return 3;\n"
+    " case \"3\": return 4;\n"
+    " case \"4\": return 5;\n"
     "}\n",
 
     "var a = 1;\n"
@@ -1705,6 +1736,12 @@ TEST(Switch) {
     "switch(a) {\n"
     " case 1: a = 2; // fall-through\n"
     " case 2: a = 3; break;\n"
+    "}\n",
+
+    "var a = 1;\n"
+    "switch(a) {\n"
+    " case \"1\": a = 2; // fall-through\n"
+    " case \"2\": a = 3; break;\n"
     "}\n",
 
     "var a = 1;\n"
@@ -1722,6 +1759,13 @@ TEST(Switch) {
     "}\n",
 
     "var a = 1;\n"
+    "switch(typeof(a)) {\n"
+    " default: a = 2; break;\n"
+    " case 2: a = 3; break;\n"
+    " case 3: a = 4; break;\n"
+    "}\n",
+
+    "var a = 1;\n"
     "switch(a) {\n"
     " case typeof(a): a = 1; break;\n"
     " default: a = 2; break;\n"
@@ -1733,6 +1777,16 @@ TEST(Switch) {
     REPEAT_64("  a = 2;\n")
     "  break;\n"
     " case 2:\n"
+    "  a = 3;\n"
+    "  break;\n"
+    "}\n",
+
+    "var a = 1;\n"
+    "switch(a) {\n"
+    " case \"1\":\n"
+    REPEAT_64("  a = 2;\n")
+    "  break;\n"
+    " case \"2\":\n"
     "  a = 3;\n"
     "  break;\n"
     "}\n",

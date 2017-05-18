@@ -278,9 +278,11 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
         .JumpIfJSReceiver(&end[10]);
   }
 
-  // Emit Smi table switch bytecode.
-  BytecodeJumpTable* jump_table = builder.AllocateJumpTable(1, 0);
-  builder.SwitchOnSmiNoFeedback(jump_table).Bind(jump_table, 0);
+  // Emit Smi table switch bytecodes.
+  BytecodeJumpTable* jump_table_1 = builder.AllocateJumpTable(1, 0);
+  builder.SwitchOnSmi(jump_table_1, 1).Bind(jump_table_1, 0);
+  BytecodeJumpTable* jump_table_2 = builder.AllocateJumpTable(1, 0);
+  builder.SwitchOnSmiNoFeedback(jump_table_2).Bind(jump_table_2, 0);
 
   // Emit set pending message bytecode.
   builder.SetPendingMessage();

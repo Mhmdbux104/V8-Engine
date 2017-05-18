@@ -344,6 +344,14 @@ class BytecodeNodeBuilder {
 BYTECODE_LIST(DEFINE_BYTECODE_OUTPUT)
 #undef DEFINE_BYTECODE_OUTPUT
 
+void BytecodeArrayBuilder::OutputSwitchOnSmi(BytecodeJumpTable* jump_table,
+                                             int feedback_slot) {
+  BytecodeNode node(CreateSwitchOnSmiNode(
+      jump_table->constant_pool_index(), jump_table->size(),
+      jump_table->case_value_base(), feedback_slot));
+  WriteSwitch(&node, jump_table);
+  LeaveBasicBlock();
+}
 void BytecodeArrayBuilder::OutputSwitchOnSmiNoFeedback(
     BytecodeJumpTable* jump_table) {
   BytecodeNode node(CreateSwitchOnSmiNoFeedbackNode(
@@ -1145,6 +1153,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpLoop(BytecodeLabel* label,
                                                      int loop_depth) {
   DCHECK(label->is_bound());
   OutputJumpLoop(label, 0, loop_depth);
+  return *this;
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::SwitchOnSmi(
+    BytecodeJumpTable* jump_table, int feedback_slot) {
+  OutputSwitchOnSmi(jump_table, feedback_slot);
   return *this;
 }
 
