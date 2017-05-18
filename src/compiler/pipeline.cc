@@ -627,6 +627,16 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl() {
     return AbortOptimization(kGraphBuildingFailed);
   }
 
+  // Make sure that we have generated the maximal number of deopt entries.
+  // This is in order to avoid triggering the generation of deopt entries later
+  // during code assembly.
+  Deoptimizer::EnsureCodeForDeoptimizationEntry(
+      isolate(), Deoptimizer::EAGER, Deoptimizer::kMaxNumberOfEntries - 1);
+  Deoptimizer::EnsureCodeForDeoptimizationEntry(
+      isolate(), Deoptimizer::LAZY, Deoptimizer::kMaxNumberOfEntries - 1);
+  Deoptimizer::EnsureCodeForDeoptimizationEntry(
+      isolate(), Deoptimizer::SOFT, Deoptimizer::kMaxNumberOfEntries - 1);
+
   return SUCCEEDED;
 }
 
