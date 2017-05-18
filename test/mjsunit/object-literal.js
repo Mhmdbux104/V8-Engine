@@ -272,6 +272,11 @@ function TestNonNumberElementValues() {
     4: ""
   };
   assertEquals(['1', '2', '3', '4'], Object.keys(o));
+  assertEquals([true, false, undefined, ""], Object.values(o));
+  o[1] = 'a';
+  o[2] = 'b';
+  assertEquals(['1', '2', '3', '4'], Object.keys(o));
+  assertEquals(['a', 'b', undefined, ""], Object.values(o));
   var o2 = {
     1: true,
     2: false,
@@ -281,6 +286,12 @@ function TestNonNumberElementValues() {
     b: 'b'
   };
   assertEquals(['1', '2', '3', '4', 'a', 'b'], Object.keys(o2));
+  assertEquals([true, false, undefined, "", 'a', 'b'], Object.values(o2));
+  o2[1] = 'a';
+  o2[2] = 'b';
+  assertEquals(['1', '2', '3', '4', 'a', 'b'], Object.keys(o2));
+  assertEquals(['a', 'b', undefined, "", 'a', 'b'], Object.values(o2));
+
   var o3 = {
     __proto__:null,
     1: true,
@@ -300,6 +311,7 @@ function TestNonNumberElementValues() {
   };
   assertEquals(['1', '2', '3', '4', 'a', 'b'], Object.keys(o4));
 }
+TestNonNumberElementValues();
 TestNonNumberElementValues();
 TestNonNumberElementValues();
 %OptimizeFunctionOnNextCall(TestNonNumberElementValues);
