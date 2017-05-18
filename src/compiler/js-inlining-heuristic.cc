@@ -115,6 +115,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     if (!IsSmallInlineFunction(shared)) {
       small_inline = false;
     }
+    candidate.canInlineFunction[i] = CanInlineFunction(shared);
   }
   if (force_inline) return InlineCandidate(candidate);
   if (!can_inline) return NoChange();
@@ -166,11 +167,12 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     return NoChange();
   }
 
-  // Forcibly inline small functions here.
+  // Forcibly inline small functions here. In the case of polymorphic inlining
+  // small_inline is set only when all functions are small.
   if (small_inline) {
     TRACE("Inlining small function(s) at call site #%d:%s\n", node->id(),
           node->op()->mnemonic());
-    return InlineCandidate(candidate);
+    return InlineCandidate(candidate, true);
   }
 
   // In the general case we remember the candidate for later.
@@ -199,7 +201,8 @@ void JSInliningHeuristic::Finalize() {
   }
 }
 
-Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate) {
+Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
+                                               bool force_inline) {
   int const num_calls = candidate.num_functions;
   Node* const node = candidate.node;
   if (num_calls == 1) {
@@ -291,12 +294,16 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate) {
   for (int i = 0; i < num_calls; ++i) {
     Handle<JSFunction> function = candidate.functions[i];
     Node* node = calls[i];
-    Reduction const reduction = inliner_.ReduceJSCall(node);
-    if (reduction.Changed()) {
-      // Killing the call node is not strictly necessary, but it is safer to
-      // make sure we do not resurrect the node.
-      node->Kill();
-      cumulative_count_ += function->shared()->ast_node_count();
+    if (force_inline ||
+        (candidate.canInlineFunction[i] &&
+         cumulative_count_ < FLAG_max_inlined_nodes_cumulative)) {
+      Reduction const reduction = inliner_.ReduceJSCall(node);
+      if (reduction.Changed()) {
+        // Killing the call node is not strictly necessary, but it is safer to
+        // make sure we do not resurrect the node.
+        node->Kill();
+        cumulative_count_ += function->shared()->ast_node_count();
+      }
     }
   }
 
