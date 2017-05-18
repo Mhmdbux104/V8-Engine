@@ -543,9 +543,10 @@ class Deoptimizer : public Malloced {
 
   Isolate* isolate() const { return isolate_; }
 
+  static const int kMaxNumberOfEntries = 16384;
+
  private:
   static const int kMinNumberOfEntries = 64;
-  static const int kMaxNumberOfEntries = 16384;
 
   Deoptimizer(Isolate* isolate, JSFunction* function, BailoutType type,
               unsigned bailout_id, Address from, int fp_to_sp_delta);
