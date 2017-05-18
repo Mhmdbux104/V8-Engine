@@ -215,5 +215,65 @@ void Coverage::SelectMode(Isolate* isolate, debug::Coverage::Mode mode) {
   isolate->set_code_coverage_mode(mode);
 }
 
+TypeProfile* TypeProfile::Collect(Isolate* isolate) {
+  TypeProfile* result = new TypeProfile();
+
+  {
+    Script::Iterator scripts(isolate);
+
+    while (Script* script = scripts.Next()) {
+      if (!script->IsUserJavaScript()) {
+        continue;
+      }
+
+      // Create and add new script data.
+      Handle<Script> script_handle(script, isolate);
+      result->emplace_back(script_handle);
+    }
+  }
+
+  // Collect existing feedback vectors while GC is not allowed.
+  std::vector<Handle<FeedbackVector>> feedback_vectors;
+  {
+    HeapIterator heap_iterator(isolate->heap());
+    while (HeapObject* current_obj = heap_iterator.next()) {
+      if (current_obj->IsFeedbackVector()) {
+        FeedbackVector* vector = FeedbackVector::cast(current_obj);
+        SharedFunctionInfo* shared = vector->shared_function_info();
+        if (!shared->IsSubjectToDebugging()) continue;
+        feedback_vectors.emplace_back(vector, isolate);
+      }
+    }
+  }
+
+  // This is wrong. We're only taking the last script entry and look at
+  // its functions. Fix it!
+  std::vector<TypeProfileFunction>* functions = &result->back().functions;
+
+  for (auto it = feedback_vectors.begin(); it != feedback_vectors.end(); ++it) {
+    Handle<FeedbackVector> vector = *it;
+    SharedFunctionInfo* info = vector->shared_function_info();
+    DCHECK(info->IsSubjectToDebugging());
+
+    if (info->feedback_metadata()->is_empty() ||
+        !info->feedback_metadata()->HasTypeProfileSlot())
+      continue;
+    FeedbackSlot slot = vector->GetTypeProfileSlot();
+    CollectTypeProfileNexus nexus(vector, slot);
+    Handle<String> name(info->DebugName(), isolate);
+    std::vector<int> source_positions = nexus.GetSourcePositions();
+    std::vector<TypeProfileEntry> entries;
+    for (auto itr = source_positions.begin(); itr != source_positions.end();
+         ++itr) {
+      entries.push_back(
+          TypeProfileEntry(*itr, nexus.GetTypesForSourcePositions(*itr)));
+    }
+
+    functions->emplace_back(source_positions, name, entries);
+  }
+  if (functions->empty()) result->pop_back();
+  return result;
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -1,0 +1,95 @@
+Test collecting type profile data with Profiler.takeTypeProfile.
+
+Running test: testTypeProfile
+{
+    id : <messageId>
+    result : {
+        result : [
+            [0] : {
+                functions : [
+                    [0] : {
+                        entries : [
+                        ]
+                        functionName :
+                    }
+                    [1] : {
+                        entries : [
+                            [0] : {
+                                sourcePosition : 115
+                                types : [
+                                    [0] : {
+                                        name : string
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName :
+                    }
+                    [2] : {
+                        entries : [
+                            [0] : {
+                                sourcePosition : 12
+                                types : [
+                                    [0] : {
+                                        name : Object
+                                    }
+                                    [1] : {
+                                        name : number
+                                    }
+                                    [2] : {
+                                        name : undefined
+                                    }
+                                ]
+                            }
+                            [1] : {
+                                sourcePosition : 18
+                                types : [
+                                    [0] : {
+                                        name : boolean
+                                    }
+                                    [1] : {
+                                        name : Object
+                                    }
+                                    [2] : {
+                                        name : symbol
+                                    }
+                                ]
+                            }
+                            [2] : {
+                                sourcePosition : 15
+                                types : [
+                                    [0] : {
+                                        name : Array
+                                    }
+                                    [1] : {
+                                        name : number
+                                    }
+                                    [2] : {
+                                        name : object
+                                    }
+                                ]
+                            }
+                            [3] : {
+                                sourcePosition : 39
+                                types : [
+                                    [0] : {
+                                        name : string
+                                    }
+                                    [1] : {
+                                        name : string
+                                    }
+                                    [2] : {
+                                        name : string
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName : f
+                    }
+                ]
+                scriptId : <scriptId>
+                url : testTypeProfile
+            }
+        ]
+    }
+}

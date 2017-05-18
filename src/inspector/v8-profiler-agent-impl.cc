@@ -353,6 +353,66 @@ Response V8ProfilerAgentImpl::takePreciseCoverage(
   return coverageToProtocol(m_isolate, coverage, out_result);
 }
 
+namespace {
+Response typeProfileToProtocol(
+    v8::Isolate* isolate, const v8::debug::TypeProfile& type_profile,
+    std::unique_ptr<protocol::Array<protocol::Profiler::TypeProfileForScript>>*
+        out_result) {
+  std::unique_ptr<protocol::Array<protocol::Profiler::TypeProfileForScript>>
+      result =
+          protocol::Array<protocol::Profiler::TypeProfileForScript>::create();
+  for (size_t i = 0; i < type_profile.ScriptCount(); i++) {
+    v8::debug::TypeProfile::ScriptData script_data =
+        type_profile.GetScriptData(i);
+    v8::Local<v8::debug::Script> script = script_data.GetScript();
+    std::unique_ptr<protocol::Array<protocol::Profiler::TypeProfileForFunction>>
+        functions = protocol::Array<
+            protocol::Profiler::TypeProfileForFunction>::create();
+    for (size_t j = 0; j < script_data.FunctionCount(); j++) {
+      v8::debug::TypeProfile::FunctionData function_data =
+          script_data.GetFunctionData(j);
+      std::unique_ptr<protocol::Array<protocol::Profiler::TypeProfileEntry>>
+          entries =
+              protocol::Array<protocol::Profiler::TypeProfileEntry>::create();
+
+      for (const auto& entry : function_data.Entries()) {
+        std::unique_ptr<protocol::Array<protocol::Profiler::TypeObject>> types =
+            protocol::Array<protocol::Profiler::TypeObject>::create();
+        for (auto type : entry.Types()) {
+          types->addItem(protocol::Profiler::TypeObject::create()
+                             .setName(toProtocolString(
+                                 type.FromMaybe(v8::Local<v8::String>())))
+                             .build());
+        }
+        entries->addItem(protocol::Profiler::TypeProfileEntry::create()
+                             .setSourcePosition(entry.SourcePosition())
+                             .setTypes(std::move(types))
+                             .build());
+      }
+
+      functions->addItem(
+          protocol::Profiler::TypeProfileForFunction::create()
+              .setFunctionName(toProtocolString(
+                  function_data.Name().FromMaybe(v8::Local<v8::String>())))
+              .setEntries(std::move(entries))
+              .build());
+    }
+    String16 url;
+    v8::Local<v8::String> name;
+    if (script->Name().ToLocal(&name) || script->SourceURL().ToLocal(&name)) {
+      url = toProtocolString(name);
+    }
+    result->addItem(protocol::Profiler::TypeProfileForScript::create()
+                        .setScriptId(String16::fromInteger(script->Id()))
+                        .setUrl(url)
+                        .setFunctions(std::move(functions))
+                        .build());
+  }
+  *out_result = std::move(result);
+  return Response::OK();
+}
+}  // anonymous namespace
+
 Response V8ProfilerAgentImpl::getBestEffortCoverage(
     std::unique_ptr<protocol::Array<protocol::Profiler::ScriptCoverage>>*
         out_result) {
@@ -360,6 +420,15 @@ Response V8ProfilerAgentImpl::getBestEffortCoverage(
   v8::debug::Coverage coverage =
       v8::debug::Coverage::CollectBestEffort(m_isolate);
   return coverageToProtocol(m_isolate, coverage, out_result);
+}
+
+Response V8ProfilerAgentImpl::takeTypeProfile(
+    std::unique_ptr<protocol::Array<protocol::Profiler::TypeProfileForScript>>*
+        out_result) {
+  v8::HandleScope handle_scope(m_isolate);
+  v8::debug::TypeProfile type_profile =
+      v8::debug::TypeProfile::Collect(m_isolate);
+  return typeProfileToProtocol(m_isolate, type_profile, out_result);
 }
 
 String16 V8ProfilerAgentImpl::nextProfileId() {

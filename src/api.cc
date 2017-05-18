@@ -9768,11 +9768,50 @@ MaybeLocal<String> debug::Coverage::FunctionData::Name() const {
   return ToApiHandle<String>(function_->name);
 }
 
+MaybeLocal<String> debug::TypeProfile::FunctionData::Name() const {
+  return ToApiHandle<String>(function_->name);
+}
+
+std::vector<int> debug::TypeProfile::FunctionData::SourcePositions() const {
+  return function_->source_positions;
+}
+
+const std::vector<debug::TypeProfile::TypeProfileEntryData>
+debug::TypeProfile::FunctionData::Entries() const {
+  std::vector<debug::TypeProfile::TypeProfileEntryData> result;
+  for (const internal::TypeProfileEntry& entry : function_->entries) {
+    result.push_back(debug::TypeProfile::TypeProfileEntryData(&entry));
+  }
+
+  return result;
+}
+
+std::vector<MaybeLocal<String>>
+debug::TypeProfile::TypeProfileEntryData::Types() const {
+  std::vector<MaybeLocal<String>> result;
+  for (const internal::Handle<internal::String>& type : entry_->types) {
+    result.push_back(ToApiHandle<String>(type));
+  }
+  return result;
+}
+
+int debug::TypeProfile::TypeProfileEntryData::SourcePosition() const {
+  return entry_->position;
+}
+
 Local<debug::Script> debug::Coverage::ScriptData::GetScript() const {
   return ToApiHandle<debug::Script>(script_->script);
 }
 
+Local<debug::Script> debug::TypeProfile::ScriptData::GetScript() const {
+  return ToApiHandle<debug::Script>(script_->script);
+}
+
 size_t debug::Coverage::ScriptData::FunctionCount() const {
+  return script_->functions.size();
+}
+
+size_t debug::TypeProfile::ScriptData::FunctionCount() const {
   return script_->functions.size();
 }
 
@@ -9781,9 +9820,22 @@ debug::Coverage::FunctionData debug::Coverage::ScriptData::GetFunctionData(
   return FunctionData(&script_->functions.at(i));
 }
 
+debug::TypeProfile::FunctionData
+debug::TypeProfile::ScriptData::GetFunctionData(size_t i) const {
+  return FunctionData(&script_->functions.at(i));
+}
+
 debug::Coverage::~Coverage() { delete coverage_; }
+debug::TypeProfile::~TypeProfile() { delete type_profile_; }
 
 size_t debug::Coverage::ScriptCount() const { return coverage_->size(); }
+
+size_t debug::TypeProfile::ScriptCount() const { return type_profile_->size(); }
+
+debug::TypeProfile::ScriptData debug::TypeProfile::GetScriptData(
+    size_t i) const {
+  return ScriptData(&type_profile_->at(i));
+}
 
 debug::Coverage::ScriptData debug::Coverage::GetScriptData(size_t i) const {
   return ScriptData(&coverage_->at(i));
@@ -9801,6 +9853,11 @@ debug::Coverage debug::Coverage::CollectBestEffort(Isolate* isolate) {
 
 void debug::Coverage::SelectMode(Isolate* isolate, debug::Coverage::Mode mode) {
   i::Coverage::SelectMode(reinterpret_cast<i::Isolate*>(isolate), mode);
+}
+
+debug::TypeProfile debug::TypeProfile::Collect(Isolate* isolate) {
+  return TypeProfile(
+      i::TypeProfile::Collect(reinterpret_cast<i::Isolate*>(isolate)));
 }
 
 const char* CpuProfileNode::GetFunctionNameStr() const {
