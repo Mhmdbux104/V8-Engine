@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "28a40f62_5aae99e8",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3871,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T20:35:59Z",
+      "side": 1,
+      "message": "Removed the IsIndirect || IsExternal since that was causing failures in other code, which presumably calls MaybeDerefIndirectString with non-indirect strings (which should be harmless since it will just do nothing).",
+      "parentUuid": "004177e6_db653824",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fcd0956_f8f83846",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 9
