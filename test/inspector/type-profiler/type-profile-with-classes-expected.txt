@@ -1,0 +1,130 @@
+Test collecting type profile data with Profiler.takeTypeProfile.
+
+Running test: testTypeProfile
+{
+    id : <messageId>
+    result : {
+        result : [
+            [0] : {
+                functions : [
+                    [0] : {
+                        entries : [
+                        ]
+                        functionName :
+                    }
+                    [1] : {
+                        entries : [
+                            [0] : {
+                                sourcePosition : 224
+                                types : [
+                                    [0] : {
+                                        name : string
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName :
+                    }
+                    [2] : {
+                        entries : [
+                            [0] : {
+                                sourcePosition : 17
+                                types : [
+                                    [0] : {
+                                        name : undefined
+                                    }
+                                ]
+                            }
+                            [1] : {
+                                sourcePosition : 12
+                                types : [
+                                    [0] : {
+                                        name : number
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName : f
+                    }
+                    [3] : {
+                        entries : [
+                            [0] : {
+                                sourcePosition : 82
+                                types : [
+                                    [0] : {
+                                        name : Flower
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName : Flower
+                    }
+                    [4] : {
+                        entries : [
+                            [0] : {
+                                sourcePosition : 67
+                                types : [
+                                    [0] : {
+                                        name : undefined
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName : Tree
+                    }
+                    [5] : {
+                        entries : [
+                            [0] : {
+                                sourcePosition : 43
+                                types : [
+                                    [0] : {
+                                        name : Flower
+                                    }
+                                    [1] : {
+                                        name : Object
+                                    }
+                                ]
+                            }
+                            [1] : {
+                                sourcePosition : 37
+                                types : [
+                                    [0] : {
+                                        name : Object
+                                    }
+                                    [1] : {
+                                        name : number
+                                    }
+                                ]
+                            }
+                            [2] : {
+                                sourcePosition : 40
+                                types : [
+                                    [0] : {
+                                        name : Array
+                                    }
+                                    [1] : {
+                                        name : number
+                                    }
+                                ]
+                            }
+                            [3] : {
+                                sourcePosition : 64
+                                types : [
+                                    [0] : {
+                                        name : string
+                                    }
+                                    [1] : {
+                                        name : string
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName : g
+                    }
+                ]
+                scriptId : <scriptId>
+                url : testTypeProfile
+            }
+        ]
+    }
+}

@@ -33,6 +33,29 @@ struct CoverageScript {
   std::vector<CoverageFunction> functions;
 };
 
+struct TypeProfileEntry {
+  explicit TypeProfileEntry(
+      int pos, std::vector<v8::internal::Handle<internal::String>> t)
+      : position(pos), types(t) {}
+  int position;
+  std::vector<v8::internal::Handle<internal::String>> types;
+};
+
+struct TypeProfileFunction {
+  TypeProfileFunction(std::vector<int> s, Handle<String> n,
+                      std::vector<TypeProfileEntry> en)
+      : name(n), source_positions(s), entries(en) {}
+  Handle<String> name;
+  std::vector<int> source_positions;
+  const std::vector<TypeProfileEntry> entries;
+};
+
+struct TypeProfileScript {
+  explicit TypeProfileScript(Handle<Script> s) : script(s) {}
+  Handle<Script> script;
+  std::vector<TypeProfileFunction> functions;
+};
+
 class Coverage : public std::vector<CoverageScript> {
  public:
   // Collecting precise coverage only works if the modes kPreciseCount or
@@ -53,6 +76,14 @@ class Coverage : public std::vector<CoverageScript> {
                            v8::debug::Coverage::Mode collectionMode);
 
   Coverage() {}
+};
+
+class TypeProfile : public std::vector<TypeProfileScript> {
+ public:
+  static TypeProfile* Collect(Isolate* isolate);
+
+ private:
+  TypeProfile() {}
 };
 
 }  // namespace internal
