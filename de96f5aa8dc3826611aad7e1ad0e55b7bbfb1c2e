@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a733413_493d5d5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-18T11:40:28Z",
+      "side": 1,
+      "message": "nit: Missing whitespace (hard to parse).",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "de96f5aa8dc3826611aad7e1ad0e55b7bbfb1c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09470ee2_d4f2f744",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-18T11:40:28Z",
+      "side": 1,
+      "message": "nit: Missing \"the\"",
+      "range": {
+        "startLine": 11,
+        "startChar": 51,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "de96f5aa8dc3826611aad7e1ad0e55b7bbfb1c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d5eaeec_bf76f6b4",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-18T11:40:28Z",
+      "side": 1,
+      "message": "suggestion: We could just compute {candidate.can_inline_function} before this check and then use it here, instead of calling the predicate twice (easier to read and keeps it in sync). WDYT?",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 25
+      },
+      "revId": "de96f5aa8dc3826611aad7e1ad0e55b7bbfb1c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54a7e0b3_b6c6677d",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-18T11:40:28Z",
+      "side": 1,
+      "message": "I think this should also pass \"true\" to disregard the cumulative limit. Otherwise we might end up inlining other functions in the polymorphic dispatch, exhaust the cumulative limit and then end up not inlining the one function that actually \"forced\" it in the first place.\n\nAn alternative approach would be to store two boolean flag with each function in the candidate (one saying \"can_inline\" and the second one saying \"force_inline\"). That way we could force singe functions to ignore the cumulative limit. Also, the \"small_inline\" case would then just set the \"force_inline\" flag on all functions in the candidate, and we would not need the global boolean flag argument to {InlineCandidate}. I might be overdoing it here though and am fine with the first approach as well. WDYT?",
+      "range": {
+        "startLine": 120,
+        "startChar": 27,
+        "endLine": 120,
+        "endChar": 42
+      },
+      "revId": "de96f5aa8dc3826611aad7e1ad0e55b7bbfb1c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f521081f_b6cd0475",
+        "filename": "src/compiler/js-inlining-heuristic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-18T11:40:28Z",
+      "side": 1,
+      "message": "nit: can_inline_function",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "de96f5aa8dc3826611aad7e1ad0e55b7bbfb1c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec587d21_b1a9a069",
+        "filename": "src/compiler/js-inlining-heuristic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-18T11:40:28Z",
+      "side": 1,
+      "message": "nit: Since this is an internal function I would vote for not having a default argument and instead be explicit at all call sites.",
+      "range": {
+        "startLine": 64,
+        "startChar": 33,
+        "endLine": 64,
+        "endChar": 53
+      },
+      "revId": "de96f5aa8dc3826611aad7e1ad0e55b7bbfb1c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
