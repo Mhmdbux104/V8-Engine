@@ -317,15 +317,24 @@ class CompilationHelper {
   // The actual runnable task that performs compilations in the background.
   class CompilationTask : public CancelableTask {
    public:
-    CompilationHelper* helper_;
-    explicit CompilationTask(CompilationHelper* helper)
-        : CancelableTask(helper->isolate_), helper_(helper) {}
+    explicit CompilationTask(CompilationHelper* helper, size_t compilation_id)
+        : CancelableTask(helper->isolate_),
+          helper_(helper),
+          compilation_id_(compilation_id) {}
 
     void RunInternal() override {
-      while (helper_->FetchAndExecuteCompilationUnit()) {
+      while (helper_->FetchAndExecuteCompilationUnit() &&
+             !helper_->ShouldCompilationTaskStop(compilation_id_)) {
       }
+      helper_->running_tasks_--;
       helper_->module_->pending_tasks.get()->Signal();
     }
+
+    size_t compilation_id() const { return compilation_id_; }
+
+   private:
+    CompilationHelper* helper_;
+    size_t compilation_id_;
   };
 
   Isolate* isolate_;
@@ -336,7 +345,26 @@ class CompilationHelper {
   std::queue<std::unique_ptr<compiler::WasmCompilationUnit>> executed_units_;
   base::Mutex result_mutex_;
   base::AtomicNumber<size_t> next_unit_;
+  // The maximum number of background tasks running in parallel.
   size_t num_background_tasks_ = 0;
+  // The number of tasks started. We wait for all started tasks to finish.
+  size_t started_tasks_ = 0;
+  // The number of tasks currently running.
+  size_t running_tasks_ = 0;
+  std::unique_ptr<uint32_t[]> task_ids_;
+
+  // The size of the executed_units queue where we start shutting down
+  // compilation tasks. Each task has a separate limit, the limit of task i is
+  // kQueueLimit + i * kQueueLimitFactor.
+  const size_t kQueueLimit = 100;
+  const size_t kQueueLimitFactor = 20;
+
+  bool ShouldCompilationTaskStop(size_t compilation_id) {
+    // The compilation task should finish if there are too many tasks in the
+    // executed_units_ queue.
+    return (kQueueLimit + kQueueLimitFactor * compilation_id <
+            executed_units_.size());
+  }
 
   // Run by each compilation task and by the main thread.
   bool FetchAndExecuteCompilationUnit() {
@@ -383,28 +411,33 @@ class CompilationHelper {
     }
   }
 
-  uint32_t* StartCompilationTasks() {
+  std::unique_ptr<uint32_t[]> StartCompilationTasks() {
     num_background_tasks_ =
         Min(static_cast<size_t>(FLAG_wasm_num_compilation_tasks),
             V8::GetCurrentPlatform()->NumberOfAvailableBackgroundThreads());
     uint32_t* task_ids = new uint32_t[num_background_tasks_];
     for (size_t i = 0; i < num_background_tasks_; ++i) {
-      CompilationTask* task = new CompilationTask(this);
+      CompilationTask* task = new CompilationTask(this, i);
       task_ids[i] = task->id();
       V8::GetCurrentPlatform()->CallOnBackgroundThread(
           task, v8::Platform::kShortRunningTask);
     }
-    return task_ids;
+    started_tasks_ = num_background_tasks_;
+    running_tasks_ = num_background_tasks_;
+    return std::unique_ptr<uint32_t[]>(task_ids);
   }
 
   void WaitForCompilationTasks(uint32_t* task_ids) {
     for (size_t i = 0; i < num_background_tasks_; ++i) {
       // If the task has not started yet, then we abort it. Otherwise we wait
       // for it to finish.
-      if (isolate_->cancelable_task_manager()->TryAbort(task_ids[i]) !=
+      if (isolate_->cancelable_task_manager()->TryAbort(task_ids[i]) ==
           CancelableTaskManager::kTaskAborted) {
-        module_->pending_tasks.get()->Wait();
+        --started_tasks_;
       }
+    }
+    for (size_t i = 0; i < started_tasks_; ++i) {
+      module_->pending_tasks.get()->Wait();
     }
   }
 
@@ -418,14 +451,53 @@ class CompilationHelper {
     }
   }
 
+  void RestartCompilationTasks(size_t queue_size) {
+    // If all compilation units are in process, no tasks should be restarted.
+    if (compilation_units_.size() <= next_unit_.Value()) return;
+
+    // The limit where we consider restarting.
+    size_t restart_limit =
+        (kQueueLimit + kQueueLimitFactor * num_background_tasks_) / 2;
+    if (queue_size > restart_limit) return;
+
+    // The number of tasks which should run.
+    size_t target = (restart_limit - queue_size) / (kQueueLimitFactor / 2);
+    // We start no more than num_background_tasks tasks.
+    target = std::min(target, num_background_tasks_);
+
+    for (size_t i = running_tasks_; i < target; i++) {
+      size_t task_id = num_background_tasks_ - i - 1;
+      // Before we start a new task, we have to make sure that the old task with
+      // the same task id does actually not run anymore.
+      if (isolate_->cancelable_task_manager()->TryAbort(task_ids_[task_id]) ==
+          CancelableTaskManager::kTaskAborted) {
+        // We aborted a task successfully, so it actually never even started.
+        --started_tasks_;
+      }
+      // Start the new task.
+      CompilationTask* task = new CompilationTask(this, task_id);
+      task_ids_[task_id] = task->id();
+      V8::GetCurrentPlatform()->CallOnBackgroundThread(
+          task, v8::Platform::kShortRunningTask);
+      ++started_tasks_;
+      ++running_tasks_;
+    }
+  }
+
   Handle<Code> FinishCompilationUnit(ErrorThrower* thrower, int* func_index) {
     std::unique_ptr<compiler::WasmCompilationUnit> unit;
+    size_t queue_size;
     {
       base::LockGuard<base::Mutex> guard(&result_mutex_);
       if (executed_units_.empty()) return Handle<Code>::null();
       unit = std::move(executed_units_.front());
       executed_units_.pop();
+      queue_size = executed_units_.size();
     }
+
+    // Check if we should start new tasks.
+    RestartCompilationTasks(queue_size);
+
     *func_index = unit->func_index();
     Handle<Code> result = unit->FinishCompilation(thrower);
     return result;
@@ -468,7 +540,7 @@ class CompilationHelper {
 
     // 2) The main thread spawns {CompilationTask} instances which run on
     //    the background threads.
-    std::unique_ptr<uint32_t[]> task_ids(StartCompilationTasks());
+    task_ids_ = StartCompilationTasks();
 
     // 3.a) The background threads and the main thread pick one compilation
     //      unit at a time and execute the parallel phase of the compilation
@@ -483,7 +555,7 @@ class CompilationHelper {
     }
     // 4) After the parallel phase of all compilation units has started, the
     //    main thread waits for all {CompilationTask} instances to finish.
-    WaitForCompilationTasks(task_ids.get());
+    WaitForCompilationTasks(task_ids_.get());
     // Finish the compilation of the remaining compilation units.
     FinishCompilationUnits(results, thrower);
   }
