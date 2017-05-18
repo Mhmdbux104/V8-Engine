@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9672c1f7_dff88aff",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T21:01:09Z",
+      "side": 0,
+      "message": "I fixed up eval_gc_time.sh, I don\u0027t know of any other scripts - Hannes, are there any others?",
+      "parentUuid": "646e3936_52bd9458",
+      "range": {
+        "startLine": 467,
+        "startChar": 11,
+        "endLine": 467,
+        "endChar": 15
+      },
+      "revId": "98927ea51b0cd9df2c010b6020bbea2a40d13cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93be14df_9175fb46",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-18T10:44:51Z",
       "side": 0,
       "message": "nit: I think the {SharedFunctionInfoMarkingVisitor} is also unused by now and can be removed.",
+      "range": {
+        "startLine": 1343,
+        "startChar": 6,
+        "endLine": 1343,
+        "endChar": 38
+      },
+      "revId": "98927ea51b0cd9df2c010b6020bbea2a40d13cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e58d7b46_1ecb1a8b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T21:01:09Z",
+      "side": 0,
+      "message": "Good catch, done.",
+      "parentUuid": "93be14df_9175fb46",
       "range": {
         "startLine": 1343,
         "startChar": 6,
@@ -68,6 +116,30 @@
       "revId": "98927ea51b0cd9df2c010b6020bbea2a40d13cc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df8629b_a391298a",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-18T21:01:09Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "f3f2f280_e7bded12",
+      "range": {
+        "startLine": 299,
+        "startChar": 5,
+        "endLine": 299,
+        "endChar": 34
+      },
+      "revId": "98927ea51b0cd9df2c010b6020bbea2a40d13cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
