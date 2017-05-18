@@ -22,6 +22,30 @@
       "revId": "6494fc2fdedfb07c40f586c667b48c686550c7ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e185074f_db5af4e4",
+        "filename": "src/v8.gyp",
+        "patchSetId": 6
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1154620
+      },
+      "writtenOn": "2017-05-18T10:09:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3984846b_02169288",
+      "range": {
+        "startLine": 312,
+        "startChar": 8,
+        "endLine": 312,
+        "endChar": 27
+      },
+      "revId": "6494fc2fdedfb07c40f586c667b48c686550c7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
