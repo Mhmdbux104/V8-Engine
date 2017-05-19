@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "70d1bd28_912c1416",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-19T08:28:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28a40f62_5aae99e8",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fcd0956_f8f83846",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 9
@@ -122,6 +140,24 @@
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c9dfa83_5bbeebf4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4479,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-19T08:28:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f4b2e9f5_53e3e1a2",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -464,6 +500,24 @@
     },
     {
       "key": {
+        "uuid": "3bf5306e_793bed8f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-19T08:28:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65e6da12_c74c87ff",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ce559ea_db8a0186",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -496,6 +550,24 @@
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db4a656_e182b836",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-19T08:28:22Z",
+      "side": 1,
+      "message": "Sorry, just realized Factory::NewConsString actually contains code to handle shorter strings and could return e.g. flat strings instead. Confusing.. Anyways, both this and StringAdd should therefore be fine.",
+      "parentUuid": "339028f5_aaddd0e0",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -601,6 +673,24 @@
       "revId": "56932ff27374a2f35ebae19744492b08201643ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e6ec626_c06395ef",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-19T08:28:22Z",
+      "side": 1,
+      "message": "I see, makes sense.",
+      "parentUuid": "ff88621f_0d334227",
+      "revId": "56932ff27374a2f35ebae19744492b08201643ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
