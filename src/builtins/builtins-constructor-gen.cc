@@ -478,22 +478,7 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowArray(
   GotoIf(IsFixedArrayMap(elements_map), &fast_elements);
   {
     Comment("fast double elements path");
-    if (FLAG_debug_code) {
-      Label correct_elements_map(this), abort(this, Label::kDeferred);
-      Branch(IsFixedDoubleArrayMap(elements_map), &correct_elements_map,
-             &abort);
-
-      BIND(&abort);
-      {
-        Node* abort_id = SmiConstant(
-            Smi::FromInt(BailoutReason::kExpectedFixedDoubleArrayMap));
-        CallRuntime(Runtime::kAbort, context, abort_id);
-        result.Bind(UndefinedConstant());
-        Goto(&return_result);
-      }
-      BIND(&correct_elements_map);
-    }
-
+    if (FLAG_debug_code) CSA_CHECK(this, IsFixedDoubleArrayMap(elements_map));
     Node* array =
         NonEmptyShallowClone(boilerplate, boilerplate_map, boilerplate_elements,
                              allocation_site, capacity, FAST_DOUBLE_ELEMENTS);
@@ -617,7 +602,9 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
     }
     BIND(&allocate_object);
   }
-
+  // Ensure new-space allocation for a fresh JSObject so we can skip write
+  // barriers when copying all object fields.
+  STATIC_ASSERT(JSObject::kMaxInstanceSize < kMaxRegularHeapObjectSize);
   Node* instance_size = TimesPointerSize(LoadMapInstanceSize(boilerplate_map));
   Node* allocation_size = instance_size;
   if (FLAG_allocation_site_pretenuring) {
@@ -640,18 +627,35 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
 
   // Copy over in-object properties.
   Node* start_offset = IntPtrConstant(JSObject::kHeaderSize);
-  BuildFastLoop(start_offset, instance_size,
-                [=](Node* offset) {
-                  // The Allocate above guarantees that the copy lies in new
-                  // space. This allows us to skip write barriers. This is
-                  // necessary since we may also be copying unboxed doubles.
-                  // TODO(verwaest): Allocate and fill in double boxes.
-                  // TODO(cbruni): decode map information and support mutable
-                  // heap numbers.
-                  Node* field = LoadObjectField(boilerplate, offset);
-                  StoreObjectFieldNoWriteBarrier(copy, offset, field);
-                },
-                kPointerSize, INTPTR_PARAMETERS, IndexAdvanceMode::kPost);
+  BuildFastLoop(
+      start_offset, instance_size,
+      [=](Node* offset) {
+        VARIABLE(field, MachineRepresentation::kTagged,
+                 LoadObjectField(boilerplate, offset));
+        if (FLAG_unbox_double_fields && !Is64()) {
+          // On 32 we may encounter mutable heap numbers.
+          Label copy_mutable_heap_number(this, Label::kDeferred), done(this);
+          Branch(IsMutableHeapNumber(field.value()), &copy_mutable_heap_number,
+                 &done);
+          BIND(&copy_mutable_heap_number);
+          {
+            Node* double_value = LoadHeapNumberValue(field.value());
+            field.Bind(AllocateHeapNumberWithValue(double_value, MUTABLE));
+            Goto(&done);
+          }
+          BIND(&done);
+        }
+        // Skipping write barriers since {copy} is guaranted to be in
+        // new-space and we may have to copy unboxed doubles. However,
+        // in 32 we may have to allocate heap numbers and thus have to
+        // update the write barrier.
+        if (FLAG_unbox_double_fields && !Is64()) {
+          StoreObjectField(copy, offset, field.value());
+        } else {
+          StoreObjectFieldNoWriteBarrier(copy, offset, field.value());
+        }
+      },
+      kPointerSize, INTPTR_PARAMETERS, IndexAdvanceMode::kPost);
 
   if (FLAG_allocation_site_pretenuring) {
     Node* memento = InnerAllocate(copy, instance_size);
