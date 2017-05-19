@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3d28757_a63c362c",
+        "filename": "test/mjsunit/newline-in-string.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-19T09:39:42Z",
+      "side": 1,
+      "message": "This test doesn\u0027t test what the comment claims.",
+      "range": {
+        "startLine": 43,
+        "startChar": 73,
+        "endLine": 43,
+        "endChar": 76
+      },
+      "revId": "28d980ee1a07d2f9f554186a1ae8edcfb2551db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
