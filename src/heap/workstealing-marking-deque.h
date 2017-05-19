@@ -102,14 +102,8 @@ class SegmentedStack {
 
   StackSegment* Unlink(StackSegment* segment) {
     CHECK_NE(front_, back_);
-    if (segment == front_) {
-      front_ = front_->next();
-      front_->set_prev(nullptr);
-    }
-    if (segment == back_) {
-      back_ = back_->prev();
-      back_->set_next(nullptr);
-    }
+    if (segment == front_) front_ = front_->next();
+    if (segment == back_) back_ = back_->prev();
     segment->Unlink();
     return segment;
   }
@@ -123,19 +117,17 @@ class WorkStealingMarkingDeque {
  public:
   static const int kMaxNumTasks = 4;
 
-  bool Push(size_t task_id, HeapObject* object) {
+  bool Push(int task_id, HeapObject* object) {
     DCHECK_LT(task_id, kMaxNumTasks);
     return private_stacks_[task_id].Push(object);
   }
 
-  bool Pop(size_t task_id, HeapObject** object) {
+  bool Pop(int task_id, HeapObject** object) {
     DCHECK_LT(task_id, kMaxNumTasks);
     return private_stacks_[task_id].Pop(object);
   }
 
-  bool IsLocalEmpty(size_t task_id) {
-    return private_stacks_[task_id].IsEmpty();
-  }
+  bool IsLocalEmpty(int task_id) { return private_stacks_[task_id].IsEmpty(); }
 
  private:
   SegmentedStack private_stacks_[kMaxNumTasks];
@@ -143,7 +135,7 @@ class WorkStealingMarkingDeque {
 
 class LocalWorkStealingMarkingDeque {
  public:
-  LocalWorkStealingMarkingDeque(WorkStealingMarkingDeque* deque, size_t task_id)
+  LocalWorkStealingMarkingDeque(WorkStealingMarkingDeque* deque, int task_id)
       : deque_(deque), task_id_(task_id) {}
 
   // Pushes an object onto the marking deque.
@@ -166,7 +158,7 @@ class LocalWorkStealingMarkingDeque {
 
  private:
   WorkStealingMarkingDeque* deque_;
-  size_t task_id_;
+  int task_id_;
 };
 
 }  // namespace internal
