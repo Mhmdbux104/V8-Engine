@@ -18,6 +18,8 @@ using compiler::CodeAssemblerTester;
 using compiler::FunctionTester;
 using compiler::Node;
 
+#define BIND_LABEL(label) m.Bind(label CSA_DEBUG_INFO(label))
+
 namespace {
 
 void TestStubCacheOffsetCalculation(StubCache::Table table) {
@@ -140,18 +142,18 @@ TEST(TryProbeStubCache) {
 
     m.TryProbeStubCache(&stub_cache, receiver, name, &if_handler, &var_handler,
                         &if_miss);
-    m.Bind(&if_handler);
+    BIND_LABEL(&if_handler);
     m.Branch(m.WordEqual(expected_handler, var_handler.value()), &passed,
              &failed);
 
-    m.Bind(&if_miss);
+    BIND_LABEL(&if_miss);
     m.Branch(m.WordEqual(expected_handler, m.IntPtrConstant(0)), &passed,
              &failed);
 
-    m.Bind(&passed);
+    BIND_LABEL(&passed);
     m.Return(m.BooleanConstant(true));
 
-    m.Bind(&failed);
+    BIND_LABEL(&failed);
     m.Return(m.BooleanConstant(false));
   }
 
