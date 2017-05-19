@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cbaa29c_441d4f4f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3376,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-19T16:37:53Z",
+      "side": 1,
+      "message": "Maybe \"WebAssembly Instantiation for Testing\"?",
+      "revId": "154a98b766ecc3c9a563b8a3bb81f94fe342ac0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b3d290_bb534cdb",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-19T16:37:53Z",
+      "side": 1,
+      "message": "Huh... are those linking reasons insurmountable? Any attributes we are missing?",
+      "revId": "154a98b766ecc3c9a563b8a3bb81f94fe342ac0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc9af5e_15564c3d",
+        "filename": "test/fuzzer/wasm-async.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-19T16:37:53Z",
+      "side": 1,
+      "message": "You could avoid having the InstantiateCallbackForTesting, if you want, and just do a function call (meaning v8::Function, and call it) to Instantiate. That\u0027d avoid having yet another way of instantiating things.",
+      "revId": "154a98b766ecc3c9a563b8a3bb81f94fe342ac0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4004fa17_db58f422",
+        "filename": "test/fuzzer/wasm-async.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-19T16:37:53Z",
+      "side": 1,
+      "message": "why not use the signalling mechanism (see how we do it in d8):\n- more testing for that code path, which we use for mjsunit testing and so on\n- keep the CPU \"cold\", by avoiding the spinlock here.",
+      "revId": "154a98b766ecc3c9a563b8a3bb81f94fe342ac0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb689e2c_5ec5d3cb",
+        "filename": "test/fuzzer/wasm_async/foo",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-19T16:37:53Z",
+      "side": 1,
+      "message": "what\u0027s this file do?",
+      "revId": "154a98b766ecc3c9a563b8a3bb81f94fe342ac0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
