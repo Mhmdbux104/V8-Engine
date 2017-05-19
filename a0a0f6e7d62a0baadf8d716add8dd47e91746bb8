@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "a906f914_45660cec",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-19T13:47:06Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "a0a0f6e7d62a0baadf8d716add8dd47e91746bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba596c78_837ebdaa",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-19T13:47:06Z",
+      "side": 1,
+      "message": "I guess __ BIND(\u0026lower_case); will also be fine. As least in tests.",
+      "revId": "a0a0f6e7d62a0baadf8d716add8dd47e91746bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9391772_c0bde3f1",
         "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
         "patchSetId": 4
