@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b62c5347_1d5a916c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "nit: ToPrimitiveToString",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca3a465_98fd2c8e",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "nit: BranchIfCanDerefIndirectString",
+      "range": {
+        "startLine": 843,
+        "startChar": 7,
+        "endLine": 843,
+        "endChar": 29
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b13bf5a0_7a2aac15",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "string values?",
+      "range": {
+        "startLine": 362,
+        "startChar": 25,
+        "endLine": 362,
+        "endChar": 34
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf1371d3_68ce9970",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "update comment",
+      "range": {
+        "startLine": 534,
+        "startChar": 5,
+        "endLine": 534,
+        "endChar": 62
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85a46b5b_5bd72a86",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3281,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "is this check needed given the above DCHECK?",
+      "range": {
+        "startLine": 3280,
+        "startChar": 61,
+        "endLine": 3281,
+        "endChar": 68
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753b679e_6899e91a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "nit: ToPrimitiveToString",
+      "range": {
+        "startLine": 3286,
+        "startChar": 45,
+        "endLine": 3286,
+        "endChar": 56
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d64044c0_fa129331",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3297,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "Isn\u0027t this more \"ResultDeferredUntilConcat\" or something of that sort?",
+      "range": {
+        "startLine": 3297,
+        "startChar": 40,
+        "endLine": 3297,
+        "endChar": 66
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "921964fa_c16f51f7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "Maybe it\u0027d be nice to have a \"PopIntoAccumulator\" method, that loads and shrinks? Similar for below, a \"PopIntoRegister\" which does some register allocator magic to atomically shrink the list without releasing the register? Might be over the top for this one use case though.",
+      "range": {
+        "startLine": 3303,
+        "startChar": 43,
+        "endLine": 3303,
+        "endChar": 46
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9fe4a05_f0db49e5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3304,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "Maybe DCHECK that that last register \u003d\u003d rhs?",
+      "range": {
+        "startLine": 3304,
+        "startChar": 26,
+        "endLine": 3304,
+        "endChar": 44
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ddb303_70d620e9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3308,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "as above, with lhs",
+      "range": {
+        "startLine": 3308,
+        "startChar": 26,
+        "endLine": 3308,
+        "endChar": 44
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604598fd_7e35d5aa",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3338,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "GT?",
+      "range": {
+        "startLine": 3338,
+        "startChar": 15,
+        "endLine": 3338,
+        "endChar": 17
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d171db7_3d468892",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3790,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "Is the output register useful here, given that we always assume it\u0027s valid, and that it\u0027s the last one of the operands?",
+      "range": {
+        "startLine": 3790,
+        "startChar": 65,
+        "endLine": 3790,
+        "endChar": 77
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e786fa0_98ac0da9",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "nit: ToPrimitiveToString (or \"to primitive, then to string\")",
+      "range": {
+        "startLine": 161,
+        "startChar": 68,
+        "endLine": 161,
+        "endChar": 79
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32bfc438_0a2929f3",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "string?",
+      "range": {
+        "startLine": 1570,
+        "startChar": 20,
+        "endLine": 1570,
+        "endChar": 29
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cbc73d9_7a8a2e84",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "nit: current_string",
+      "range": {
+        "startLine": 1588,
+        "startChar": 11,
+        "endLine": 1588,
+        "endChar": 22
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c2fb0f9_0c106db6",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "nit: total_length",
+      "range": {
+        "startLine": 1590,
+        "startChar": 11,
+        "endLine": 1590,
+        "endChar": 21
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c91d359_2ca4a777",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "This concatenates the first N strings, but doesn\u0027t do any concatenations on the following ones (if I\u0027m interpreting it correctly). Shall we add a TODO for looping over the entire thing again for the other half of the ConsString?",
+      "range": {
+        "startLine": 1650,
+        "startChar": 2,
+        "endLine": 1652,
+        "endChar": 13
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e2e1b5d_deb2c5d1",
+        "filename": "test/cctest/interpreter/bytecode_expectations/StringConcat.golden",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "I almost asked \"Where\u0027s the concat?\" before I remembered that this is all behind a flag :)",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

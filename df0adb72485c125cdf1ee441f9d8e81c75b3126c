@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "779e4cc8_6ec8e0f6",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T11:11:55Z",
+      "side": 1,
+      "message": "nit: the/that primitive",
+      "range": {
+        "startLine": 1475,
+        "startChar": 15,
+        "endLine": 1475,
+        "endChar": 22
+      },
+      "revId": "df0adb72485c125cdf1ee441f9d8e81c75b3126c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
