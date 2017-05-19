@@ -666,6 +666,18 @@ void GlobalHandles::IterateNewSpaceWeakIndependentRoots(RootVisitor* v) {
   }
 }
 
+void GlobalHandles::IterateNewSpaceStrongAndDependentRootsAndIdentifyUnmodified(
+    RootVisitor* v) {
+  for (int i = 0; i < new_space_nodes_.length(); ++i) {
+    Node* node = new_space_nodes_[i];
+    if (node->IsStrongRetainer() ||
+        (node->IsWeakRetainer() && !node->is_independent() &&
+         HeapObject::IsUnmodified(node->location()))) {
+      if (node->IsWeakRetainer) node->set_active(true);
+      v->VisitRootPointer(Root::kGlobalHandles, node->location());
+    }
+  }
+}
 
 void GlobalHandles::IdentifyWeakUnmodifiedObjects(
     WeakSlotCallback is_unmodified) {

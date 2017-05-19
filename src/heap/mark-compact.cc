@@ -2786,7 +2786,7 @@ void MinorMarkCompactCollector::MarkRootSetInParallel() {
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_SEED);
     RootMarkingVisitorSeedOnly root_seed_visitor(&job);
-    heap()->IterateRoots(&root_seed_visitor, VISIT_ALL_IN_SCAVENGE);
+    heap()->IterateRoots(&root_seed_visitor, VISIT_ALL_IN_MINOR_MC_MARK);
     RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
         heap(), [&job](MemoryChunk* chunk) {
           job.AddItem(new PageMarkingItem(chunk));
@@ -2811,13 +2811,6 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   PostponeInterruptsScope postpone(isolate());
 
   RootMarkingVisitor root_visitor(this);
-
-  {
-    TRACE_GC(heap()->tracer(),
-             GCTracer::Scope::MINOR_MC_MARK_IDENTIFY_GLOBAL_HANDLES);
-    isolate()->global_handles()->IdentifyWeakUnmodifiedObjects(
-        &Heap::IsUnmodifiedHeapObject);
-  }
 
   MarkRootSetInParallel();
 

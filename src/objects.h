@@ -1665,6 +1665,8 @@ class MapWord BASE_EMBEDDED {
 // objects.
 class HeapObject: public Object {
  public:
+  static bool IsUnmodified(Object** object);
+
   // [map]: Contains a map which contains the object's reflective
   // information.
   inline Map* map() const;
