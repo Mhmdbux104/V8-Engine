@@ -24,9 +24,31 @@ void SetPrintStackTrace(void (*print_stack_trace)()) {
   g_print_stack_trace = print_stack_trace;
 }
 
+#define DEFINE_PRINT_CHECK_OPERAND_CHAR(type)         \
+  void PrintCheckOperand(std::ostream& os, type ch) { \
+    os << '\'';                                       \
+    if (std::isprint(ch)) {                           \
+      os << ch;                                       \
+    } else if (ch == 0) {                             \
+      os << "\\0";                                    \
+    } else {                                          \
+      os << "\\x";                                    \
+      auto flags = os.flags(std::ios_base::hex);      \
+      os << static_cast<unsigned int>(ch);            \
+      os.flags(flags);                                \
+    }                                                 \
+    os << '\'';                                       \
+  }
+DEFINE_PRINT_CHECK_OPERAND_CHAR(char)
+DEFINE_PRINT_CHECK_OPERAND_CHAR(signed char)
+DEFINE_PRINT_CHECK_OPERAND_CHAR(unsigned char)
+#undef DEFINE_PRINT_CHECK_OPERAND_CHAR
+
 // Explicit instantiations for commonly used comparisons.
-#define DEFINE_MAKE_CHECK_OP_STRING(type) \
-  template std::string* MakeCheckOpString<type, type>(type, type, char const*);
+#define DEFINE_MAKE_CHECK_OP_STRING(type)                           \
+  template std::string* MakeCheckOpString<type, type>(type, type,   \
+                                                      char const*); \
+  template void PrintCheckOperand<type>(std::ostream&, type);
 DEFINE_MAKE_CHECK_OP_STRING(int)
 DEFINE_MAKE_CHECK_OP_STRING(long)       // NOLINT(runtime/int)
 DEFINE_MAKE_CHECK_OP_STRING(long long)  // NOLINT(runtime/int)
