@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25aaae3a_6c5e19b7",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-05-19T09:47:39Z",
+      "side": 1,
+      "message": "Oh boy, this list should also be alphabetic order :/ If you want to re-order the whole list, please go ahead :)",
+      "revId": "3efd16cdf79ffcd492553cc243ae176f67f6d0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e6ae6f_8d6d4cdb",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-05-19T09:47:39Z",
+      "side": 1,
+      "message": "alphabetic order",
+      "range": {
+        "startLine": 379,
+        "startChar": 4,
+        "endLine": 379,
+        "endChar": 23
+      },
+      "revId": "3efd16cdf79ffcd492553cc243ae176f67f6d0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d39ac7a5_7b2181bd",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-05-19T09:47:39Z",
+      "side": 1,
+      "message": "You need to return true here only for pointer fields.",
+      "range": {
+        "startLine": 247,
+        "startChar": 18,
+        "endLine": 247,
+        "endChar": 41
+      },
+      "revId": "3efd16cdf79ffcd492553cc243ae176f67f6d0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
