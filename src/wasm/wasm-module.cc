@@ -3365,3 +3365,19 @@ Handle<Code> LazyCompilationOrchestrator::CompileLazy(
   DCHECK_EQ(Code::WASM_FUNCTION, ret->kind());
   return handle(ret, isolate);
 }
+
+MaybeHandle<WasmInstanceObject> testing::InstantiateCallbackForTesting(
+    const v8::FunctionCallbackInfo<v8::Value>& args, v8::Isolate* isolate) {
+  v8::MicrotasksScope does_not_run_microtasks(
+      isolate, v8::MicrotasksScope::kDoNotRunMicrotasks);
+  v8::HandleScope scope(isolate);
+  v8::Local<v8::Value> module = args[0];
+  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  ErrorThrower thrower(i_isolate, "WebAssembly Instantiation");
+  Handle<WasmModuleObject> module_obj = Handle<WasmModuleObject>::cast(
+      v8::Utils::OpenHandle(v8::Object::Cast(*module)));
+  MaybeHandle<WasmInstanceObject> maybe_instance = SyncInstantiate(
+      i_isolate, &thrower, module_obj, Handle<JSReceiver>::null(),  // imports
+      MaybeHandle<JSArrayBuffer>());                                // memory
+  return maybe_instance;
+}

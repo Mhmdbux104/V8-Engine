@@ -21,7 +21,6 @@ class WasmJs {
   // WebAssembly.Memory
   static bool IsWasmMemoryObject(Isolate* isolate, Handle<Object> value);
 };
-
 }  // namespace internal
 }  // namespace v8
 #endif

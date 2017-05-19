@@ -514,6 +514,11 @@ void ValidateInstancesChain(Isolate* isolate,
 void ValidateModuleState(Isolate* isolate, Handle<WasmModuleObject> module_obj);
 void ValidateOrphanedInstance(Isolate* isolate,
                               Handle<WasmInstanceObject> instance);
+
+// This callback is only used by the wasm-async fuzzer, but it cannot be
+// implemented in the fuzzer code because of linking reasons on Windows.
+MaybeHandle<WasmInstanceObject> InstantiateCallbackForTesting(
+    const v8::FunctionCallbackInfo<v8::Value>& args, v8::Isolate* isolate);
 }  // namespace testing
 }  // namespace wasm
 }  // namespace internal
