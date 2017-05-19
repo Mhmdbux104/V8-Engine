@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ec25454_958ab509",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-19T13:16:01Z",
+      "side": 1,
+      "message": "FYI (style comment): You can define all these default values at the field declarations directly, and omit this constructor.\nPersonally, I prefer that style, but I am not sure if that\u0027s consensus among the whole team.",
+      "revId": "c349f8e52efdd9cdc4bc2c82c3d2ef7bda1400dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f1b070_26a5a491",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-19T13:16:01Z",
+      "side": 1,
+      "message": "I think it would be safer to check \"count \u003e FLAG_wasm_max_table_size - index\". Potentially with a \"DCHECK_GE(FLAG_wasm_max_table_size, index)\" before.",
+      "range": {
+        "startLine": 276,
+        "startChar": 6,
+        "endLine": 276,
+        "endChar": 46
+      },
+      "revId": "c349f8e52efdd9cdc4bc2c82c3d2ef7bda1400dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
