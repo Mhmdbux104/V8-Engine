@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "537a9e77_da1c7a1e",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-19T13:49:51Z",
+      "side": 1,
+      "message": "nit/suggestion: Here one could use the handle constructor directly (which I find even more concise at times). No strong opinion, pick whichever you like better. :) ...\n\nHandle\u003cArrayList\u003e position_specific_types(ArrayList::cast(feedback-\u003eget(value_index)));",
+      "range": {
+        "startLine": 994,
+        "startChar": 24,
+        "endLine": 994,
+        "endChar": 47
+      },
+      "revId": "c54bac8e8a25ddcbf0d86071508549a494e07077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
