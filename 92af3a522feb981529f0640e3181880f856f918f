@@ -22,6 +22,30 @@
       "revId": "92af3a522feb981529f0640e3181880f856f918f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cbd514b_0e114f23",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-19T09:03:17Z",
+      "side": 1,
+      "message": "Done. As discussed offline, it would be more intuitive for this position to actually point to the instantiation site. This would inform users which linking site (in case there is more than one) caused the linking failure. In that case the position is no longer derived from the SharedFunctionInfo. I left a TODO in that regard.",
+      "parentUuid": "ab72dde0_ec2873c9",
+      "range": {
+        "startLine": 264,
+        "startChar": 3,
+        "endLine": 265,
+        "endChar": 42
+      },
+      "revId": "92af3a522feb981529f0640e3181880f856f918f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
