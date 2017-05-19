@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "ea56fdd1_73d20478",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4307,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-05-19T15:07:46Z",
+      "side": 1,
+      "message": "Is this part specific to the full collector?",
+      "range": {
+        "startLine": 4307,
+        "startChar": 22,
+        "endLine": 4307,
+        "endChar": 32
+      },
+      "revId": "274a45ff89d5123fdb64e67887f194770796e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e46fdc8_5438a498",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 7
