@@ -113,6 +113,12 @@ class ObjectMarking : public AllStatic {
     return true;
   }
 
+  template <MarkBit::AccessMode access_mode = MarkBit::NON_ATOMIC>
+  V8_INLINE static bool WhiteToGreyNoLiveBytes(HeapObject* obj,
+                                               const MarkingState& state) {
+    return Marking::WhiteToGrey<access_mode>(MarkBitFrom(obj, state));
+  }
+
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(ObjectMarking);
 };
@@ -274,6 +280,10 @@ class LiveObjectVisitor BASE_EMBEDDED {
   template <class Visitor>
   bool VisitBlackObjects(MemoryChunk* chunk, const MarkingState& state,
                          Visitor* visitor, IterationMode iteration_mode);
+
+  template <class Visitor>
+  bool VisitGreyObjects(MemoryChunk* chunk, const MarkingState& state,
+                        Visitor* visitor, IterationMode iteration_mode);
 
  private:
   void RecomputeLiveBytes(MemoryChunk* chunk, const MarkingState& state);
