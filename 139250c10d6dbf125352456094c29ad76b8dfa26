@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00ba9401_9433560d",
+        "filename": "src/v8.gyp",
+        "patchSetId": 10
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-05-19T13:06:26Z",
+      "side": 1,
+      "message": "you forgot this",
+      "range": {
+        "startLine": 624,
+        "startChar": 8,
+        "endLine": 624,
+        "endChar": 40
+      },
+      "revId": "139250c10d6dbf125352456094c29ad76b8dfa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90efb09c_3cdd60f3",
+        "filename": "src/v8.gyp",
+        "patchSetId": 10
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-05-19T13:06:26Z",
+      "side": 1,
+      "message": "and this",
+      "range": {
+        "startLine": 630,
+        "startChar": 8,
+        "endLine": 630,
+        "endChar": 40
+      },
+      "revId": "139250c10d6dbf125352456094c29ad76b8dfa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a828d94b_3415d0c2",
+        "filename": "test/fuzzer/fuzzer.gyp",
+        "patchSetId": 10
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-05-19T13:06:26Z",
+      "side": 1,
+      "message": "is this really needed?",
+      "range": {
+        "startLine": 471,
+        "startChar": 10,
+        "endLine": 471,
+        "endChar": 70
+      },
+      "revId": "139250c10d6dbf125352456094c29ad76b8dfa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b40dace6_f1bbf432",
+        "filename": "test/inspector/inspector.gyp",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-05-19T13:06:26Z",
+      "side": 1,
+      "message": "is this really needed?",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "139250c10d6dbf125352456094c29ad76b8dfa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
