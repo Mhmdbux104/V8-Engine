@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9391772_c0bde3f1",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-19T13:44:36Z",
+      "side": 1,
+      "message": "Aside from it being a terrible abuse of macros, would\n\n    __ BIND(\u0026abort)\n\nnot work in these cases? I would prefer it to this BIND_LABEL weirdness.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 12
+      },
+      "revId": "a0a0f6e7d62a0baadf8d716add8dd47e91746bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
