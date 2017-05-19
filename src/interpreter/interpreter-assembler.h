@@ -230,6 +230,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
 
  protected:
   Bytecode bytecode() const { return bytecode_; }
+  OperandScale operand_scale() const { return operand_scale_; }
   static bool TargetSupportsUnalignedAccess();
 
  private:
@@ -340,8 +341,6 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
       compiler::Node* handler_entry, compiler::Node* bytecode_offset);
 
   int CurrentBytecodeSize() const;
-
-  OperandScale operand_scale() const { return operand_scale_; }
 
   Bytecode bytecode_;
   OperandScale operand_scale_;
