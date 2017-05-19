@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31cd9be2_a9798adf",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-19T13:41:22Z",
+      "side": 1,
+      "message": "Done. I agree and also prefer that style. Historically the {VarInfo} had three constructors, which might explain the original choice for the constructor-based approach. It was simplified by now to only need the default constructor.",
+      "parentUuid": "0ec25454_958ab509",
+      "revId": "c349f8e52efdd9cdc4bc2c82c3d2ef7bda1400dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45f1b070_26a5a491",
         "filename": "src/wasm/wasm-module-builder.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "c349f8e52efdd9cdc4bc2c82c3d2ef7bda1400dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee4e24f_826508b4",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-19T13:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45f1b070_26a5a491",
+      "range": {
+        "startLine": 276,
+        "startChar": 6,
+        "endLine": 276,
+        "endChar": 46
+      },
+      "revId": "c349f8e52efdd9cdc4bc2c82c3d2ef7bda1400dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
