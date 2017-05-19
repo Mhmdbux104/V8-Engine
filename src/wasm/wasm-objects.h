@@ -44,7 +44,7 @@ class WasmInstanceWrapper;
   DECLARE_GETTER(name, type)
 
 // Representation of a WebAssembly.Module JavaScript-level object.
-class WasmModuleObject : public JSObject {
+class V8_EXPORT_PRIVATE WasmModuleObject : public JSObject {
  public:
   // If a second field is added, we need a kWrapperTracerHeader field as well.
   // TODO(titzer): add the brand as an embedder field instead of a property.
