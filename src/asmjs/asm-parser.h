@@ -82,7 +82,7 @@ class AsmJsParser {
     AsmType* type;
     WasmFunctionBuilder* function_builder;
     FunctionImportInfo* import;
-    int32_t mask;
+    uint32_t mask;
     uint32_t index;
     VarKind kind;
     bool mutable_variable;
