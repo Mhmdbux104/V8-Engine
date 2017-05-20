@@ -357,6 +357,8 @@ class MacroAssembler: public Assembler {
     Branch(L);
   }
 
+  void RandomNop() { nop(); }
+
   void Load(Register dst, const MemOperand& src, Representation r);
   void Store(Register src, const MemOperand& dst, Representation r);
 

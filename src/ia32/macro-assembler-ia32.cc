@@ -158,6 +158,8 @@ void MacroAssembler::PushCallerSaved(SaveFPRegsMode fp_mode,
   }
 }
 
+void MacroAssembler::RandomNop() { Nop(); }
+
 void MacroAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
                                     Register exclusion2, Register exclusion3) {
   if (fp_mode == kSaveFPRegs) {
