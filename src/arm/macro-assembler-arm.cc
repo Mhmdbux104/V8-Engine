@@ -44,6 +44,7 @@ void MacroAssembler::Jump(Register target, Condition cond) {
   bx(target, cond);
 }
 
+void MacroAssembler::RandomNop() { nop(ip.code()); }
 
 void MacroAssembler::Jump(intptr_t target, RelocInfo::Mode rmode,
                           Condition cond) {

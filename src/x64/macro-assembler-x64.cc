@@ -149,6 +149,7 @@ int MacroAssembler::LoadAddressSize(ExternalReference source) {
   return Assembler::kMoveAddressIntoScratchRegisterInstructionLength;
 }
 
+void MacroAssembler::RandomNop() { Nop(); }
 
 void MacroAssembler::PushAddress(ExternalReference source) {
   int64_t address = reinterpret_cast<int64_t>(source.address());

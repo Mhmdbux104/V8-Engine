@@ -108,6 +108,9 @@ class CodeGenerator final : public GapResolver::Assembler {
   SafepointTableBuilder* safepoints() { return &safepoints_; }
   Zone* zone() const { return code()->zone(); }
   CompilationInfo* info() const { return info_; }
+  base::RandomNumberGenerator* random_number_generator() {
+    return random_number_generator_;
+  }
 
   // Create the FrameAccessState object. The Frame is immutable from here on.
   void CreateFrameAccessState(Frame* frame);
@@ -321,6 +324,7 @@ class CodeGenerator final : public GapResolver::Assembler {
   int optimized_out_literal_id_;
   SourcePositionTableBuilder source_position_table_builder_;
   CodeGenResult result_;
+  base::RandomNumberGenerator* random_number_generator_;
 };
 
 }  // namespace compiler

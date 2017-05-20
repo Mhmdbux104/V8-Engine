@@ -123,6 +123,8 @@ class MacroAssembler: public Assembler {
                Condition cond = al);
   void Ret(Condition cond = al);
 
+  void RandomNop();
+
   // Used for patching in calls to the deoptimizer.
   void CallDeoptimizer(Address target);
   static int CallDeoptimizerSize();
