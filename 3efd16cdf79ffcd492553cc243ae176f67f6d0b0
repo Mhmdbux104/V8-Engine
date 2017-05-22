@@ -152,6 +152,30 @@
       "revId": "3efd16cdf79ffcd492553cc243ae176f67f6d0b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df060d6c_98501820",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-22T14:15:02Z",
+      "side": 1,
+      "message": "AH, sorry! Re-reading this, I just realized I didn\u0027t actually do the check against the offset :(\n\nptal",
+      "parentUuid": "080f06c9_40616e4b",
+      "range": {
+        "startLine": 247,
+        "startChar": 18,
+        "endLine": 247,
+        "endChar": 41
+      },
+      "revId": "3efd16cdf79ffcd492553cc243ae176f67f6d0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
