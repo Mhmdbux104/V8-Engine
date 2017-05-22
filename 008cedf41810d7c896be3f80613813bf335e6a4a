@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f94ec839_fc51536a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-22T14:55:00Z",
+      "side": 1,
+      "message": "I think the bots disagree and want you to look at mjsunit/wasm/unicode-validation.js.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "008cedf41810d7c896be3f80613813bf335e6a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca351749_d92b23a4",
+        "filename": "src/unicode.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-22T14:55:00Z",
+      "side": 1,
+      "message": "The generic name \u0027validate\u0027 doesn\u0027t really make sense as a function name if we have conflicting definitions of \u0027valid\u0027 within V8.\n\nPlease add a comment to the header declaration of this function; something like:\n\n// Validate the input is a valid utf-8 WASM module name.\n//\n// This method checks for:\n// - valid utf-8 endcoding (e.g. no over-long encodings),\n// - absence of surrogates,\n// - valid code point range.\n// Unlike JS source code, this will accept any unicode code point, including kBadChar and BOMs.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 55
+      },
+      "revId": "008cedf41810d7c896be3f80613813bf335e6a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
