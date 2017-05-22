@@ -33,6 +33,7 @@
 #include "src/basic-block-profiler.h"
 #include "src/debug/debug-interface.h"
 #include "src/interpreter/interpreter.h"
+#include "src/libplatform/default-platform.h"
 #include "src/list-inl.h"
 #include "src/msan.h"
 #include "src/objects-inl.h"
@@ -191,65 +192,38 @@ class MockArrayBufferAllocator : public ArrayBufferAllocatorBase {
   }
 };
 
-
-// Predictable v8::Platform implementation. All background and foreground
-// tasks are run immediately, delayed tasks are not executed at all.
-class PredictablePlatform : public Platform {
+// Predictable v8::Platform implementation. All background tasks are scheduled
+// as foreground tasks, and the time reported by {MonotonicallyIncreasingTime}
+// is deterministic.
+// This platform only supports a single isolate.
+class PredictablePlatform : public platform::DefaultPlatform {
  public:
-  PredictablePlatform() {}
+  PredictablePlatform() = default;
 
   void CallOnBackgroundThread(Task* task,
                               ExpectedRuntime expected_runtime) override {
-    task->Run();
-    delete task;
+    CHECK_NOT_NULL(main_isolate_);
+    CallOnForegroundThread(main_isolate_, task);
   }
 
   void CallOnForegroundThread(v8::Isolate* isolate, Task* task) override {
-    task->Run();
-    delete task;
+    CHECK_EQ(isolate, main_isolate_);
+    DefaultPlatform::CallOnForegroundThread(isolate, task);
   }
-
-  void CallDelayedOnForegroundThread(v8::Isolate* isolate, Task* task,
-                                     double delay_in_seconds) override {
-    delete task;
-  }
-
-  void CallIdleOnForegroundThread(v8::Isolate* isolate,
-                                  IdleTask* task) override {
-    UNREACHABLE();
-  }
-
-  bool IdleTasksEnabled(v8::Isolate* isolate) override { return false; }
 
   double MonotonicallyIncreasingTime() override {
     return synthetic_time_in_sec_ += 0.00001;
   }
 
-  using Platform::AddTraceEvent;
-  uint64_t AddTraceEvent(char phase, const uint8_t* categoryEnabledFlag,
-                         const char* name, const char* scope, uint64_t id,
-                         uint64_t bind_id, int numArgs, const char** argNames,
-                         const uint8_t* argTypes, const uint64_t* argValues,
-                         unsigned int flags) override {
-    return 0;
-  }
-
-  void UpdateTraceEventDuration(const uint8_t* categoryEnabledFlag,
-                                const char* name, uint64_t handle) override {}
-
-  const uint8_t* GetCategoryGroupEnabled(const char* name) override {
-    static uint8_t no = 0;
-    return &no;
-  }
-
-  const char* GetCategoryGroupName(
-      const uint8_t* categoryEnabledFlag) override {
-    static const char* dummy = "dummy";
-    return dummy;
+  void SetMainIsolate(v8::Isolate* isolate) {
+    CHECK_NULL(main_isolate_);
+    CHECK_NOT_NULL(isolate);
+    main_isolate_ = isolate;
   }
 
  private:
   double synthetic_time_in_sec_ = 0.0;
+  v8::Isolate* main_isolate_;
 
   DISALLOW_COPY_AND_ASSIGN(PredictablePlatform);
 };
@@ -2763,13 +2737,8 @@ void Shell::CollectGarbage(Isolate* isolate) {
 }
 
 void Shell::EnsureEventLoopInitialized(Isolate* isolate) {
-  // When using PredictablePlatform (i.e. FLAG_verify_predictable),
-  // we don't need event loop support, because tasks are completed
-  // immediately - both background and foreground ones.
-  if (!i::FLAG_verify_predictable) {
-    v8::platform::EnsureEventLoopInitialized(g_platform, isolate);
-    SetWaitUntilDone(isolate, false);
-  }
+  v8::platform::EnsureEventLoopInitialized(g_platform, isolate);
+  SetWaitUntilDone(isolate, false);
 }
 
 void Shell::SetWaitUntilDone(Isolate* isolate, bool value) {
@@ -2788,8 +2757,6 @@ bool Shell::IsWaitUntilDone(Isolate* isolate) {
 }
 
 void Shell::CompleteMessageLoop(Isolate* isolate) {
-  // See comment in EnsureEventLoopInitialized.
-  if (i::FLAG_verify_predictable) return;
   while (v8::platform::PumpMessageLoop(
       g_platform, isolate,
       Shell::IsWaitUntilDone(isolate)
@@ -2797,20 +2764,23 @@ void Shell::CompleteMessageLoop(Isolate* isolate) {
           : platform::MessageLoopBehavior::kDoNotWait)) {
     isolate->RunMicrotasks();
   }
-  v8::platform::RunIdleTasks(g_platform, isolate,
-                             50.0 / base::Time::kMillisecondsPerSecond);
+  if (g_platform->IdleTasksEnabled(isolate)) {
+    v8::platform::RunIdleTasks(g_platform, isolate,
+                               50.0 / base::Time::kMillisecondsPerSecond);
+  }
 }
 
 void Shell::EmptyMessageQueues(Isolate* isolate) {
-  if (i::FLAG_verify_predictable) return;
   // Pump the message loop until it is empty.
   while (v8::platform::PumpMessageLoop(
       g_platform, isolate, platform::MessageLoopBehavior::kDoNotWait)) {
     isolate->RunMicrotasks();
   }
   // Run the idle tasks.
-  v8::platform::RunIdleTasks(g_platform, isolate,
-                             50.0 / base::Time::kMillisecondsPerSecond);
+  if (g_platform->IdleTasksEnabled(isolate)) {
+    v8::platform::RunIdleTasks(g_platform, isolate,
+                               50.0 / base::Time::kMillisecondsPerSecond);
+  }
 }
 
 class Serializer : public ValueSerializer::Delegate {
@@ -3075,7 +3045,7 @@ int Shell::Main(int argc, char* argv[]) {
                          in_process_stack_dumping);
 
   platform::tracing::TracingController* tracing_controller;
-  if (options.trace_enabled) {
+  if (options.trace_enabled && !i::FLAG_verify_predictable) {
     trace_file.open("v8_trace.json");
     tracing_controller = new platform::tracing::TracingController();
     platform::tracing::TraceBuffer* trace_buffer =
@@ -3083,9 +3053,7 @@ int Shell::Main(int argc, char* argv[]) {
             platform::tracing::TraceBuffer::kRingBufferChunks,
             platform::tracing::TraceWriter::CreateJSONTraceWriter(trace_file));
     tracing_controller->Initialize(trace_buffer);
-    if (!i::FLAG_verify_predictable) {
-      platform::SetTracingController(g_platform, tracing_controller);
-    }
+    platform::SetTracingController(g_platform, tracing_controller);
   }
 
   v8::V8::InitializePlatform(g_platform);
@@ -3134,6 +3102,10 @@ int Shell::Main(int argc, char* argv[]) {
   }
 
   Isolate* isolate = Isolate::New(create_params);
+  if (i::FLAG_verify_predictable) {
+    static_cast<PredictablePlatform*>(g_platform)->SetMainIsolate(isolate);
+  }
+
   D8Console console(isolate);
   {
     Isolate::Scope scope(isolate);
@@ -3203,9 +3175,6 @@ int Shell::Main(int argc, char* argv[]) {
   V8::Dispose();
   V8::ShutdownPlatform();
   delete g_platform;
-  if (i::FLAG_verify_predictable) {
-    delete tracing_controller;
-  }
 
   return result;
 }
