@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "90f2e806_dfc458c6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3281,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-22T09:10:34Z",
+      "side": 1,
+      "message": "Good point, ack.",
+      "parentUuid": "9f86f867_4030a620",
+      "range": {
+        "startLine": 3280,
+        "startChar": 61,
+        "endLine": 3281,
+        "endChar": 68
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753b679e_6899e91a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 13
@@ -331,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "93c77210_67d4d49b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3297,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-22T09:10:34Z",
+      "side": 1,
+      "message": "I guess my issue here is that there isn\u0027t actually a result generated for the add itself, only recursion down the operands of the add -- hence deferred. I won\u0027t hold this CL up with bikeshedding names though.",
+      "parentUuid": "6719fcad_3419cb10",
+      "range": {
+        "startLine": 3297,
+        "startChar": 40,
+        "endLine": 3297,
+        "endChar": 66
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "921964fa_c16f51f7",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 13
@@ -375,6 +423,30 @@
       "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "240c2ba6_09ade57b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-22T09:10:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ff4670a_cfb91cbb",
+      "range": {
+        "startLine": 3303,
+        "startChar": 43,
+        "endLine": 3303,
+        "endChar": 46
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -563,6 +635,30 @@
       "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9a296f_9047a94c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3790,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-22T09:10:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a56fedb0_85325779",
+      "range": {
+        "startLine": 3790,
+        "startChar": 65,
+        "endLine": 3790,
+        "endChar": 77
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -789,6 +885,30 @@
       "side": 1,
       "message": "We could to, but I\u0027m not sure it would be worth it - once we end up going down the cons string route then we have to deal with it as a cons string anyway, and probably doesn\u0027t make much difference whether it\u0027s 6 cons strings or 3 larger cons strings. and doing so would cost more to allocate the new flat string here.",
       "parentUuid": "3c91d359_2ca4a777",
+      "range": {
+        "startLine": 1650,
+        "startChar": 2,
+        "endLine": 1652,
+        "endChar": 13
+      },
+      "revId": "fd582fa88bbd4f8d12717de21455e06ee5bd15a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27dac49_117b9e29",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-22T09:10:34Z",
+      "side": 1,
+      "message": "Well, in that case maybe we shouldn\u0027t be doing any flat string concatenation if we\u0027re above kMinLength? Or is this more of an opportunistic \"well, we\u0027ve calculated the length already...\" thing? I\u0027d add a comment either way, because right now this is a weird half-way between doing concatenations and using cons strings.",
+      "parentUuid": "d2039cfe_46e36fe3",
       "range": {
         "startLine": 1650,
         "startChar": 2,
