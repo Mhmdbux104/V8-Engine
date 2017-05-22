@@ -2518,7 +2518,7 @@ class RewritableExpression final : public Expression {
 // desired, must be done beforehand (see the parser).
 class Suspend final : public Expression {
  public:
-  enum OnException { kOnExceptionThrow, kOnExceptionRethrow };
+  enum OnException { kOnExceptionThrow, kOnExceptionRethrow, kNoControl };
 
   Expression* generator_object() const { return generator_object_; }
   Expression* expression() const { return expression_; }
@@ -2577,7 +2577,7 @@ class Suspend final : public Expression {
   Expression* expression_;
 
   class OnExceptionField
-      : public BitField<OnException, Expression::kNextBitFieldIndex, 1> {};
+      : public BitField<OnException, Expression::kNextBitFieldIndex, 2> {};
   class FlagsField
       : public BitField<SuspendFlags, OnExceptionField::kNext,
                         static_cast<int>(SuspendFlags::kBitWidth)> {};
