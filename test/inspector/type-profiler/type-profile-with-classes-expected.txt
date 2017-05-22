@@ -1,0 +1,130 @@
+Test collecting type profile data with Profiler.takeTypeProfile.
+
+Running test: testTypeProfile
+{
+    id : <messageId>
+    result : {
+        result : [
+            [0] : {
+                functions : [
+                    [0] : {
+                        entries : [
+                        ]
+                        functionName :
+                    }
+                    [1] : {
+                        entries : [
+                            [0] : {
+                                offset : 224
+                                types : [
+                                    [0] : {
+                                        name : string
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName :
+                    }
+                    [2] : {
+                        entries : [
+                            [0] : {
+                                offset : 17
+                                types : [
+                                    [0] : {
+                                        name : undefined
+                                    }
+                                ]
+                            }
+                            [1] : {
+                                offset : 12
+                                types : [
+                                    [0] : {
+                                        name : number
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName : f
+                    }
+                    [3] : {
+                        entries : [
+                            [0] : {
+                                offset : 82
+                                types : [
+                                    [0] : {
+                                        name : Flower
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName : Flower
+                    }
+                    [4] : {
+                        entries : [
+                            [0] : {
+                                offset : 67
+                                types : [
+                                    [0] : {
+                                        name : undefined
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName : Tree
+                    }
+                    [5] : {
+                        entries : [
+                            [0] : {
+                                offset : 43
+                                types : [
+                                    [0] : {
+                                        name : Flower
+                                    }
+                                    [1] : {
+                                        name : Object
+                                    }
+                                ]
+                            }
+                            [1] : {
+                                offset : 37
+                                types : [
+                                    [0] : {
+                                        name : Object
+                                    }
+                                    [1] : {
+                                        name : number
+                                    }
+                                ]
+                            }
+                            [2] : {
+                                offset : 40
+                                types : [
+                                    [0] : {
+                                        name : Array
+                                    }
+                                    [1] : {
+                                        name : number
+                                    }
+                                ]
+                            }
+                            [3] : {
+                                offset : 64
+                                types : [
+                                    [0] : {
+                                        name : string
+                                    }
+                                    [1] : {
+                                        name : string
+                                    }
+                                ]
+                            }
+                        ]
+                        functionName : g
+                    }
+                ]
+                scriptId : <scriptId>
+                url : testTypeProfile
+            }
+        ]
+    }
+}
