@@ -405,6 +405,8 @@
         {"name": "String-StrictEquals-True"},
         {"name": "String-StrictEquals-False"},
         {"name": "SmiString-StrictEquals"},
+        {"name": "Boolean-StrictEquals-True"},
+        {"name": "Boolean-StrictEquals-False"},
         {"name": "Smi-Equals-True"},
         {"name": "Smi-Equals-False"},
         {"name": "Number-Equals-True"},
