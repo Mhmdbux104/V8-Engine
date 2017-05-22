@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4636ebef_08119609",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-22T15:57:26Z",
+      "side": 1,
+      "message": "Maybe link to asm.js spec?",
+      "range": {
+        "startLine": 1561,
+        "startChar": 20,
+        "endLine": 1561,
+        "endChar": 76
+      },
+      "revId": "a4d38f8cfd8480a26a2db5f4c653d481113db11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08fbf3bb_7de0d2f3",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-22T15:57:26Z",
+      "side": 1,
+      "message": "Doesn\u0027t this contradict the comment above? Why not immediately report a link error?",
+      "range": {
+        "startLine": 1574,
+        "startChar": 8,
+        "endLine": 1574,
+        "endChar": 55
+      },
+      "revId": "a4d38f8cfd8480a26a2db5f4c653d481113db11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2480eaaf_dc804bf6",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-22T15:57:26Z",
+      "side": 1,
+      "message": "I think a ternary operator would look nicer here.",
+      "range": {
+        "startLine": 1669,
+        "startChar": 0,
+        "endLine": 1669,
+        "endChar": 33
+      },
+      "revId": "a4d38f8cfd8480a26a2db5f4c653d481113db11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
