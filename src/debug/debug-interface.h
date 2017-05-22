@@ -19,8 +19,12 @@ namespace v8 {
 namespace internal {
 struct CoverageFunction;
 struct CoverageScript;
+struct TypeProfileEntry;
+struct TypeProfileFunction;
+struct TypeProfileScript;
 class Coverage;
 class Script;
+class TypeProfile;
 }
 
 namespace debug {
@@ -292,6 +296,69 @@ class V8_EXPORT_PRIVATE Coverage {
  private:
   explicit Coverage(i::Coverage* coverage) : coverage_(coverage) {}
   i::Coverage* coverage_;
+};
+
+/*
+ * Provide API layer between inspector and type profile.
+ */
+class V8_EXPORT_PRIVATE TypeProfile {
+ public:
+  class ScriptData;    // Forward declaration.
+  class FunctionData;  // Forward declaration
+
+  class V8_EXPORT_PRIVATE TypeProfileEntryData {
+   public:
+    int SourcePosition() const;
+    std::vector<MaybeLocal<String>> Types() const;
+
+   private:
+    explicit TypeProfileEntryData(const i::TypeProfileEntry* entry)
+        : entry_(entry) {}
+    const i::TypeProfileEntry* entry_;
+
+    friend class v8::debug::TypeProfile::FunctionData;
+  };
+
+  class V8_EXPORT_PRIVATE FunctionData {
+   public:
+    std::vector<int> SourcePositions() const;
+    const std::vector<TypeProfileEntryData> Entries() const;
+    MaybeLocal<String> Name() const;
+
+   private:
+    explicit FunctionData(i::TypeProfileFunction* function)
+        : function_(function) {}
+    i::TypeProfileFunction* function_;
+
+    friend class v8::debug::TypeProfile::ScriptData;
+  };
+
+  class V8_EXPORT_PRIVATE ScriptData {
+   public:
+    Local<debug::Script> GetScript() const;
+    size_t FunctionCount() const;
+    FunctionData GetFunctionData(size_t i) const;
+
+   private:
+    explicit ScriptData(i::TypeProfileScript* script) : script_(script) {}
+    i::TypeProfileScript* script_;
+
+    friend class v8::debug::TypeProfile;
+  };
+
+  static TypeProfile Collect(Isolate* isolate);
+
+  size_t ScriptCount() const;
+  ScriptData GetScriptData(size_t i) const;
+
+  bool IsEmpty() const { return type_profile_ == nullptr; }
+
+  ~TypeProfile();
+
+ private:
+  explicit TypeProfile(i::TypeProfile* type_profile)
+      : type_profile_(type_profile) {}
+  i::TypeProfile* type_profile_;
 };
 }  // namespace debug
 }  // namespace v8
