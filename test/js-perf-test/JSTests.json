@@ -336,7 +336,7 @@
           "name": "Sort",
           "main": "run.js",
           "resources": ["sort.js"],
-          "test_flags": ["sort"]
+          "test_flags": ["sort"],
         }
       ]
     },
