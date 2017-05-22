@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8fd5f7bc_67fb537d",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-05-22T19:03:02Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "18205429_854db15b",
+      "revId": "3fc30fb7494123bbeaf5f623285277c81e502aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40a34b88_5f1be8f9",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "17950c8a_bb62bdb3",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-05-22T19:03:02Z",
+      "side": 1,
+      "message": "There\u0027s always an entry that corresponds to the return values and the end of the function.  If the function has parameters, there are entries for each parameters, and, in a future iteration, there are entries for local variables. \n\nThe entry for the return value is not necessarily the last in the list. Would you prefer the entries sorted?",
+      "parentUuid": "40a34b88_5f1be8f9",
+      "revId": "3fc30fb7494123bbeaf5f623285277c81e502aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "577c9a3c_0fdb729b",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2017-05-22T16:10:00Z",
       "side": 1,
       "message": "where is startTypeProfile method declared?",
+      "revId": "3fc30fb7494123bbeaf5f623285277c81e502aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4700fcfd_e1eee2df",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-05-22T19:03:02Z",
+      "side": 1,
+      "message": "Forgot to add the start() and stop() methods. Done.",
+      "parentUuid": "577c9a3c_0fdb729b",
       "revId": "3fc30fb7494123bbeaf5f623285277c81e502aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
