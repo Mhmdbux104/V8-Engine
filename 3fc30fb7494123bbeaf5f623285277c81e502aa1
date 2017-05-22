@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18205429_854db15b",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-05-22T16:10:00Z",
+      "side": 1,
+      "message": "\"name\": \"offset\" or \"sourceOffset\". In protocol we prefer to use location for line+column+scriptId and offset for script offsets (see CoverageRange).",
+      "revId": "3fc30fb7494123bbeaf5f623285277c81e502aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a34b88_5f1be8f9",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-05-22T16:10:00Z",
+      "side": 1,
+      "message": "Is it true that:\n- if this data exists then entries contain types for return value,\n- return value entry always has last sourcePosition?",
+      "revId": "3fc30fb7494123bbeaf5f623285277c81e502aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577c9a3c_0fdb729b",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-05-22T16:10:00Z",
+      "side": 1,
+      "message": "where is startTypeProfile method declared?",
+      "revId": "3fc30fb7494123bbeaf5f623285277c81e502aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
