@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5914aa79_4b105701",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-05-22T20:43:07Z",
+      "side": 1,
+      "message": "Just Entry?",
+      "range": {
+        "startLine": 309,
+        "startChar": 26,
+        "endLine": 309,
+        "endChar": 46
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90324901_2bce7e03",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-05-22T20:43:07Z",
+      "side": 1,
+      "message": "So we are going to have ids here later to resolve into RemoteObjects, right?",
+      "range": {
+        "startLine": 883,
+        "startChar": 17,
+        "endLine": 883,
+        "endChar": 27
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa20f54_dfc1b865",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-05-22T20:43:07Z",
+      "side": 1,
+      "message": "This function name does not give much. What if I have multiple ones with the same name?",
+      "range": {
+        "startLine": 901,
+        "startChar": 31,
+        "endLine": 901,
+        "endChar": 43
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d6561a4_78d7f348",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-05-22T20:43:07Z",
+      "side": 1,
+      "message": "ScriptTypeProfile",
+      "range": {
+        "startLine": 907,
+        "startChar": 23,
+        "endLine": 907,
+        "endChar": 43
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fab20e1_232592a4",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-05-22T20:43:07Z",
+      "side": 1,
+      "message": "Let\u0027s omit functions level, and just have an array of entries.",
+      "range": {
+        "startLine": 913,
+        "startChar": 31,
+        "endLine": 913,
+        "endChar": 40
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e9d2d0_9ec22389",
+        "filename": "test/inspector/type-profiler/type-profile-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-05-22T20:43:07Z",
+      "side": 1,
+      "message": "Why do we have 3 identical entries?",
+      "range": {
+        "startLine": 76,
+        "startChar": 47,
+        "endLine": 76,
+        "endChar": 53
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6cf4457_b0bf56a1",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-05-22T20:43:07Z",
+      "side": 1,
+      "message": "Alexei, could you help us with your nice test results formatter? It would be great to see something like this:\n\nfunction foo(|string| a) {\n}",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 10
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
