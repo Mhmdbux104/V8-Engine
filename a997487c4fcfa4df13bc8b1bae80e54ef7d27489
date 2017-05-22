@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a134720_114dd086",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-05-22T07:09:37Z",
+      "side": 1,
+      "message": "Drive by nit: I\u0027d suppose that the common case is foo \u003d\u003d\u003d true, not true \u003d\u003d\u003d foo, so it would make sense to check that first.",
+      "range": {
+        "startLine": 1034,
+        "startChar": 9,
+        "endLine": 1034,
+        "endChar": 39
+      },
+      "revId": "a997487c4fcfa4df13bc8b1bae80e54ef7d27489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
