@@ -16,6 +16,24 @@
       "revId": "937694497649522e02b3f8baf96002e8368f08a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35015dc1_de409f72",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-22T14:23:27Z",
+      "side": 0,
+      "message": "Nope, it was just for printing a Result\u003cDecodeStruct*\u003e. That\u0027s not needed any more.",
+      "parentUuid": "be77c1ee_0b12f7bf",
+      "revId": "937694497649522e02b3f8baf96002e8368f08a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
