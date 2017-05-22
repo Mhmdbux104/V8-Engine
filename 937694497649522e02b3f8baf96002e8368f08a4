@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be77c1ee_0b12f7bf",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-22T14:20:55Z",
+      "side": 0,
+      "message": "Is this operator also not used anywhere?",
+      "revId": "937694497649522e02b3f8baf96002e8368f08a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
