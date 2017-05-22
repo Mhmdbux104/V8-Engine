@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fefef2f_efc0e5d3",
+        "filename": "test/mjsunit/wasm/unicode-validation.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-22T16:00:45Z",
+      "side": 0,
+      "message": "Hmm. Why not leave it in with \u0027false\u0027 (as in: should not throw)? It looks like a useful unit test.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 76
+      },
+      "revId": "a5449b0fd65ab27f6ba6b5c95ba1328f24759230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
