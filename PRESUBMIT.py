@@ -277,6 +277,7 @@ def _CommonChecks(input_api, output_api):
   results.extend(
       _CheckNoInlineHeaderIncludesInNormalHeaders(input_api, output_api))
   results.extend(_CheckMissingFiles(input_api, output_api))
+  results.extend(_CheckJSONFiles(input_api, output_api))
   return results
 
 
@@ -313,6 +314,23 @@ def _CheckCommitMessageBugEntry(input_api, output_api):
         results.append(bogus_bug_msg % bug)
     elif not re.match(r'\w+:\d+', bug):
       results.append(bogus_bug_msg % bug)
+  return [output_api.PresubmitError(r) for r in results]
+
+
+def _CheckJSONFiles(input_api, output_api):
+  def FilterFile(affected_file):
+    return input_api.FilterSourceFile(
+        affected_file,
+        white_list=(r'.+\.json',))
+
+  results = []
+  for f in input_api.AffectedSourceFiles(FilterFile, include_deletes=False):
+    with open(f.LocalPath()) as j:
+      try:
+        json.load(j)
+      except Exception as e:
+        results.append('JSON validation failed. Error:\n%s' % e)
+
   return [output_api.PresubmitError(r) for r in results]
 
 
