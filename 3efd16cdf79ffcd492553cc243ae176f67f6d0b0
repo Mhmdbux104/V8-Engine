@@ -128,6 +128,30 @@
       "revId": "3efd16cdf79ffcd492553cc243ae176f67f6d0b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080f06c9_40616e4b",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-05-22T13:10:50Z",
+      "side": 1,
+      "message": "Yes, please check for alignments to match only the data table. The passed in slot can be an arbitrary slot offset.",
+      "parentUuid": "91925005_a128256d",
+      "range": {
+        "startLine": 247,
+        "startChar": 18,
+        "endLine": 247,
+        "endChar": 41
+      },
+      "revId": "3efd16cdf79ffcd492553cc243ae176f67f6d0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
