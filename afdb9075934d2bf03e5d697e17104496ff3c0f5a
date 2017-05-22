@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3944144_5370f557",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-22T11:41:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7c7b2aa_7cfc5e82",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "afdb9075934d2bf03e5d697e17104496ff3c0f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "decb1081_49b28fd9",
         "filename": "src/base/logging.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c4158cd2_8b258045",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-22T11:41:04Z",
+      "side": 1,
+      "message": "The whole change was mostly because \u0027\\0\u0027 caused the message to be truncated - std::string is converted to cstr for printing and the latter uses \u0027\\0\u0027 as terminator.\nBut yes, adding other common escapes might make it even nicer :)",
+      "parentUuid": "decb1081_49b28fd9",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "afdb9075934d2bf03e5d697e17104496ff3c0f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61c2cfa6_308fdbf8",
         "filename": "src/base/logging.h",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-22T07:44:13Z",
       "side": 1,
       "message": "Now there\u0027s CheckOp and CheckOperand -\u003e they should be named consistently too, either both CheckOperand or both CheckOp.",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 30
+      },
+      "revId": "afdb9075934d2bf03e5d697e17104496ff3c0f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf40c4a8_d9f61578",
+        "filename": "src/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1187715
+      },
+      "writtenOn": "2017-05-22T11:41:04Z",
+      "side": 1,
+      "message": "I though Op in CheckOp stands for operation and not operand...",
+      "parentUuid": "61c2cfa6_308fdbf8",
       "range": {
         "startLine": 111,
         "startChar": 13,
