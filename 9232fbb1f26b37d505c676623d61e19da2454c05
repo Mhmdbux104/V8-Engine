@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcb4a4a3_080922b3",
+        "filename": "src/objects.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-05-22T08:50:29Z",
+      "side": 1,
+      "message": "I think this function is misplaced here. HeapObject shouldn\u0027t know anything about JSObjects and API objects.\nCan you move it up to JSObject and rename to something more descriptive like IsUnmodifiedApiObject?",
+      "range": {
+        "startLine": 1668,
+        "startChar": 14,
+        "endLine": 1668,
+        "endChar": 26
+      },
+      "revId": "9232fbb1f26b37d505c676623d61e19da2454c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
