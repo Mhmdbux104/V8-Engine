@@ -1389,7 +1389,7 @@ bytecodes: [
                 B(StaCurrentContextSlot), U8(12),
                 B(Mov), R(context), R(4),
                 B(Mov), R(context), R(5),
-  /*   31 S> */ B(CreateObjectLiteral), U8(0), U8(3), U8(1), R(6),
+  /*   31 S> */ B(CreateObjectLiteral), U8(0), U8(3), U8(19), R(6),
                 B(Ldar), R(6),
   /*   31 E> */ B(StaCurrentContextSlot), U8(5),
                 B(LdaZero),
