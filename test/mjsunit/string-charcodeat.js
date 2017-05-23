@@ -141,20 +141,37 @@ function TestStringType(generator, sixteen) {
   assertEquals(116, g().charCodeAt(3.14159), 26 + t);
 }
 
+var strings = [
+  { str: Cons, sixteen: false },
+  { str: Deep, sixteen: false },
+  { str: Slice, sixteen: false },
+  { str: Flat, sixteen: false },
+  { str: NotAString, sixteen: false },
+  { str: Cons16, sixteen: true },
+  { str: Deep16, sixteen: true },
+  { str: Slice16Beginning, sixteen: true },
+  { str: Slice16Middle, sixteen: true },
+  { str: Slice16End, sixteen: true },
+  { str: Flat16, sixteen: true },
+  { str: NotAString16, sixteen: true }
+];
 
-TestStringType(Cons, false);
-TestStringType(Deep, false);
-TestStringType(Slice, false);
-TestStringType(Flat, false);
-TestStringType(NotAString, false);
-TestStringType(Cons16, true);
-TestStringType(Deep16, true);
-TestStringType(Slice16Beginning, true);
-TestStringType(Slice16Middle, true);
-TestStringType(Slice16End, true);
-TestStringType(Flat16, true);
-TestStringType(NotAString16, true);
+strings.forEach((config) => {
+  TestStringType(config.str, config.sixteen);
+  TestStringType(config.str, config.sixteen);
+  %OptimizeFunctionOnNextCall(TestStringType);
+  TestStringType(config.str, config.sixteen);
+});
 
+function Flat16Optimized() {
+  var str = Flat16();
+  return str.charCodeAt(2);
+}
+
+assertEquals(0x1234, Flat16Optimized());
+assertEquals(0x1234, Flat16Optimized());
+%OptimizeFunctionOnNextCall(Flat16Optimized);
+assertEquals(0x1234, Flat16Optimized());
 
 function ConsNotSmiIndex() {
   var str = Cons();
