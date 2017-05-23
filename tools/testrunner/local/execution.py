@@ -294,7 +294,7 @@ class Runner(object):
 
     # Always pass the test duration for the database update.
     test.duration = result[2]
-    if test.run == 1 and result[1].HasTimedOut():
+    if test.run == 1 and (result[1].HasTimedOut() or result[1].HasCrashed()):
       # If we get a timeout in the first run, we are already in an
       # unpredictable state. Just report it as a failure and don't rerun.
       test.output = result[1]

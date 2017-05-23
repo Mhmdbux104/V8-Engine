@@ -46,8 +46,7 @@ class Output(object):
       # Timed out tests will have exit_code -signal.SIGTERM.
       if self.timed_out:
         return False
-      return (self.exit_code < 0 and
-              self.exit_code != -signal.SIGABRT)
+      return self.exit_code < 0
 
   def HasTimedOut(self):
     return self.timed_out
