@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5aa397f2_7c34c5b2",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-23T18:11:15Z",
+      "side": 1,
+      "message": "Cool, so a comment would help, and then dropping the first parameter would, too :)",
+      "parentUuid": "5dd43f41_196ce7d4",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d68d8cf0_9f25573e",
         "filename": "src/safepoint-table.cc",
         "patchSetId": 7
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Is this actually something defined by any style guide?",
       "parentUuid": "d68d8cf0_9f25573e",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "206a2784_76fa3e8c",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-23T18:11:15Z",
+      "side": 1,
+      "message": "I was early on told about this as a \"v8 thing\" (Benedikt/Jaro?)\n\nIf we want to drop it, like Chrome does, let\u0027s - and we can discuss that separately, again, this here is a nit.",
+      "parentUuid": "e7d1d4b4_ae485d60",
       "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
