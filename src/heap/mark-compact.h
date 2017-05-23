@@ -314,7 +314,7 @@ class MinorMarkCompactCollector final : public MarkCompactCollectorBase {
   class RootMarkingVisitorSeedOnly;
   class RootMarkingVisitor;
 
-  static const int kNumMarkers = 4;
+  static const int kNumMarkers = 8;
   static const int kMainMarker = 0;
 
   inline WorkStealingMarkingDeque* marking_deque() { return marking_deque_; }

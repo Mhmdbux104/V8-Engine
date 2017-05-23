@@ -367,9 +367,14 @@ int MarkCompactCollectorBase::NumberOfPointerUpdateTasks(int pages) {
 }
 
 int MinorMarkCompactCollector::NumberOfMarkingTasks() {
-  return FLAG_minor_mc_parallel_marking
-             ? Min(NumberOfAvailableCores(), kNumMarkers)
-             : 1;
+  if (!FLAG_minor_mc_parallel_marking) return 1;
+  const int new_space_capacity =
+      static_cast<int>(heap()->new_space()->Capacity());
+  // Pages are not private to markers but we can still use them to estimate the
+  // amount of marking that is required.
+  const int pages_per_task = 1;
+  const int wanted_tasks = new_space_capacity / pages_per_task;
+  return Min(NumberOfAvailableCores(), Min(wanted_tasks, kNumMarkers));
 }
 
 MarkCompactCollector::MarkCompactCollector(Heap* heap)
@@ -2564,7 +2569,10 @@ MinorMarkCompactCollector::MinorMarkCompactCollector(Heap* heap)
       marking_deque_(new WorkStealingMarkingDeque()),
       main_marking_visitor_(
           new YoungGenerationMarkingVisitor(heap, marking_deque_, kMainMarker)),
-      page_parallel_job_semaphore_(0) {}
+      page_parallel_job_semaphore_(0) {
+  static_assert(kNumMarkers <= WorkStealingMarkingDeque::kMaxNumTasks,
+                "more marker tasks than marking deque can handle");
+}
 
 MinorMarkCompactCollector::~MinorMarkCompactCollector() {
   delete marking_deque_;
