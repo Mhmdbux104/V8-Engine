@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e41cd42_c54afc4b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-23T16:27:18Z",
+      "side": 1,
+      "message": "I like the end result of this, but I\u0027m slightly worried about the fact that it leaves the responsibility in the Execute function to make sure to call this if they are going to continue execution locally. What would you think of having a virtual function like ShouldPopContext(Command command) or even named to mention the command will cause local (as opposed to exiting) control flow, which by default returns true for BREAK and CONTINUE and false for the other commands, and is override by the TryFinally control flow scope to return true for all of them? I\u0027m not sure whether this is better my self, interested in your thoughts.",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 79
+      },
+      "revId": "245c9633e8f5f1cacd6f2d7b3cfdc999058ffcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406310fb_393cd828",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-23T16:27:18Z",
+      "side": 1,
+      "message": "Naming nit - how about PopContextToExpectedDepth",
+      "range": {
+        "startLine": 473,
+        "startChar": 38,
+        "endLine": 473,
+        "endChar": 57
+      },
+      "revId": "245c9633e8f5f1cacd6f2d7b3cfdc999058ffcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
