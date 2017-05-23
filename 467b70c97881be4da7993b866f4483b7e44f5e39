@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab5e7f61_d55f2a37",
+        "filename": "test/mjsunit/large-object-literal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-05-23T10:10:04Z",
+      "side": 1,
+      "message": "Note: This test got now very slow in gc_stress:\nhttps://build.chromium.org/p/client.v8/builders/V8%20Linux%20-%20gc%20stress/builds/10801/steps/Mjsunit/logs/durations\nhttps://build.chromium.org/p/client.v8.ports/builders/V8%20Arm%20GC%20Stress/builds/3287/steps/Mjsunit/logs/durations\n\nCould you split the test in parts? At least into old and new?\n\nAnd/or disable the whole test or just the slow part for gc stress.",
+      "revId": "467b70c97881be4da7993b866f4483b7e44f5e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
