@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0e0dcf3_a31dc7b8",
+        "filename": "tools/testrunner/objects/output.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-05-23T13:40:23Z",
+      "side": 0,
+      "message": "@Jakob: Any idea why we exclude SIGABRT here? Seems this excludes the crashes stemming from dchecks...",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "1da7c49cd8123333e2cc381ef8089cb7b42e1a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
