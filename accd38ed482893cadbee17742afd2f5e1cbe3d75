@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a7d1693_be2f7982",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-05-23T06:47:03Z",
+      "side": 1,
+      "message": "Trailing spaces.",
+      "revId": "accd38ed482893cadbee17742afd2f5e1cbe3d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a2409eb_648098e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-05-23T06:47:03Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "accd38ed482893cadbee17742afd2f5e1cbe3d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25ae009d_a6879119",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-05-23T06:47:03Z",
+      "side": 1,
+      "message": "Justin, does this mitigation make sense for non-x86?\nThe all zero 0x00000000 nop on arm has worse perf than a mov of r0 to r0, so it gets used instead.",
+      "revId": "accd38ed482893cadbee17742afd2f5e1cbe3d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3415a20_43f0ec6c",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-05-23T06:47:03Z",
+      "side": 1,
+      "message": "Would it be worth giving RandomNop a parameter now and having it inject multiple in one location?\nThis would give a worst case bound when each arch replaces them with variable width nops.",
+      "revId": "accd38ed482893cadbee17742afd2f5e1cbe3d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
