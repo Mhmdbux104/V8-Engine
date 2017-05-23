@@ -22,6 +22,30 @@
       "revId": "a5449b0fd65ab27f6ba6b5c95ba1328f24759230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a57a68f_e7797710",
+        "filename": "test/mjsunit/wasm/unicode-validation.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-23T08:02:37Z",
+      "side": 0,
+      "message": "This is already tested in wasm-spec-tests/tests/names. That\u0027s how I found the problem to begin with.",
+      "parentUuid": "1fefef2f_efc0e5d3",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 76
+      },
+      "revId": "a5449b0fd65ab27f6ba6b5c95ba1328f24759230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
