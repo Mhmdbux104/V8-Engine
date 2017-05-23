@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d68f624d_7b95ec2b",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3054,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-23T18:07:39Z",
+      "side": 1,
+      "message": "I was unsure whether this should be changed to kDisabled if FLAG_verify_predictable is set.\nI think it\u0027s not needed though since the PredictablePlatform reports no idle support anyway.\nDo you agree?",
+      "range": {
+        "startLine": 3054,
+        "startChar": 40,
+        "endLine": 3054,
+        "endChar": 48
+      },
+      "revId": "d48ea0eb57b9826928c8402229838be3162be811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
