@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e69f0b53_5a5607bb",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-05-23T18:20:23Z",
+      "side": 1,
+      "message": "I personally like it with the first parameter because it makes it clear what is compared to what. I do not have anything against comments :-)",
+      "parentUuid": "5aa397f2_7c34c5b2",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d68d8cf0_9f25573e",
         "filename": "src/safepoint-table.cc",
         "patchSetId": 7
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I was early on told about this as a \"v8 thing\" (Benedikt/Jaro?)\n\nIf we want to drop it, like Chrome does, let\u0027s - and we can discuss that separately, again, this here is a nit.",
       "parentUuid": "e7d1d4b4_ae485d60",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d4aa6e_27187493",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-05-23T18:20:23Z",
+      "side": 1,
+      "message": "I think we are not very pedantic about it these days. Benedikt would also write \"if (register1)\" (even though he was burnt by this recently). I would say \".. !\u003d nullptr\", but I would not insist on it.\n\n(I am sorry for hijacking your CL for this discussion, Clemens.)",
+      "parentUuid": "206a2784_76fa3e8c",
       "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
