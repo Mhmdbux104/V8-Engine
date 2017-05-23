@@ -22,6 +22,30 @@
       "revId": "1da7c49cd8123333e2cc381ef8089cb7b42e1a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f99c08_b4fbe998",
+        "filename": "tools/testrunner/objects/output.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-05-23T14:25:36Z",
+      "side": 0,
+      "message": "As discussed: the try jobs answer this question :-)\nFor the record, the issue is that in cctests, we use CHECKs to formulate expected test results. If we remove the SIGABRT handling here, then failing cctests will be reported as having crashed. However this has the unfortunate consequence that if an mjsunit test that\u0027s marked as FAIL starts running into a CHECK or DCHECK, the test driver will not notify us. Figuring out a good solution there is a topic for another day.",
+      "parentUuid": "b0e0dcf3_a31dc7b8",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "1da7c49cd8123333e2cc381ef8089cb7b42e1a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
