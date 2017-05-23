@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b197def2_08c30cd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-05-23T12:18:52Z",
+      "side": 1,
+      "message": "Maybe connect also to v8:6211 ?",
+      "revId": "e2d856c2536ebed32efaf621e141e88c999f7aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
