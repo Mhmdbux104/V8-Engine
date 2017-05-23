@@ -10,6 +10,20 @@
 namespace v8 {
 namespace internal {
 
+static ElementsKind ElementsKindForInstanceType(InstanceType type) {
+  switch (type) {
+#define INSTANCE_TYPE_TO_ELEMENTS_KIND(Type, type, TYPE, ctype, size) \
+  case FIXED_##TYPE##_ARRAY_TYPE:                                     \
+    return TYPE##_ELEMENTS;
+
+    TYPED_ARRAYS(INSTANCE_TYPE_TO_ELEMENTS_KIND)
+#undef INSTANCE_TYPE_TO_ELEMENTS_KIND
+
+    default:
+      UNREACHABLE();
+  }
+}
+
 class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
  public:
   explicit ArrayBuiltinCodeStubAssembler(compiler::CodeAssemblerState* state)
@@ -173,8 +187,6 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     // TODO(tebbi): Change this to a release mode check.
     CSA_ASSERT(
         this, WordEqual(len_, LoadObjectField(a, JSTypedArray::kLengthOffset)));
-    fast_typed_array_target_ = Word32Equal(LoadInstanceType(LoadElements(o_)),
-                                           LoadInstanceType(LoadElements(a)));
     a_.Bind(a);
   }
 
@@ -263,34 +275,12 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     // Since we know that A is a TypedArray, this always ends up in
     // #sec-integer-indexed-exotic-objects-set-p-v-receiver and then
     // tc39.github.io/ecma262/#sec-integerindexedelementset .
-    Branch(fast_typed_array_target_, &fast, &slow);
 
-    BIND(&fast);
     // #sec-integerindexedelementset 3. Let numValue be ? ToNumber(value).
     Node* num_value = ToNumber(context(), mappedValue);
-    // The only way how this can bailout is because of a detached buffer.
-    EmitElementStore(
-        a(), k, num_value, false, source_elements_kind_,
-        KeyedAccessStoreMode::STORE_NO_TRANSITION_IGNORE_OUT_OF_BOUNDS,
-        &detached);
-    Goto(&done);
 
-    BIND(&slow);
-    CallRuntime(Runtime::kSetProperty, context(), a(), k, mappedValue,
-                SmiConstant(STRICT));
-    Goto(&done);
-
-    BIND(&detached);
-    {
-      // tc39.github.io/ecma262/#sec-integerindexedelementset
-      // 5. If IsDetachedBuffer(buffer) is true, throw a TypeError exception.
-      CallRuntime(Runtime::kThrowTypeError, context_,
-                  SmiConstant(MessageTemplate::kDetachedOperation),
-                  name_string_);
-      Unreachable();
-    }
-
-    BIND(&done);
+    CallBuiltin(Builtins::kTypedArraySet, context(), a(), k, num_value,
+                name_string_);
     return a();
   }
 
@@ -451,10 +441,20 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     len_ = LoadObjectField(o_, JSTypedArray::kLengthOffset);
 
     Label throw_not_callable(this, Label::kDeferred);
-    Label distinguish_types(this);
     GotoIf(TaggedIsSmi(callbackfn_), &throw_not_callable);
-    Branch(IsCallableMap(LoadMap(callbackfn_)), &distinguish_types,
-           &throw_not_callable);
+    GotoIfNot(IsCallableMap(LoadMap(callbackfn_)), &throw_not_callable);
+
+    if (direction == ForEachDirection::kForward) {
+      k_.Bind(SmiConstant(0));
+    } else {
+      k_.Bind(NumberDec(len()));
+    }
+    generator(this);
+
+    VisitAllTypedArrayElements(processor, direction);
+
+    action(this);
+    ReturnFromBuiltin(a_.value());
 
     BIND(&throw_not_typed_array);
     {
@@ -477,52 +477,6 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
                   SmiConstant(MessageTemplate::kCalledNonCallable),
                   callbackfn_);
       Unreachable();
-    }
-
-    Label unexpected_instance_type(this);
-    BIND(&unexpected_instance_type);
-    Unreachable();
-
-    std::vector<int32_t> instance_types = {
-#define INSTANCE_TYPE(Type, type, TYPE, ctype, size) FIXED_##TYPE##_ARRAY_TYPE,
-        TYPED_ARRAYS(INSTANCE_TYPE)
-#undef INSTANCE_TYPE
-    };
-    std::vector<Label> labels;
-    for (size_t i = 0; i < instance_types.size(); ++i) {
-      labels.push_back(Label(this));
-    }
-    std::vector<Label*> label_ptrs;
-    for (Label& label : labels) {
-      label_ptrs.push_back(&label);
-    }
-
-    BIND(&distinguish_types);
-
-    if (direction == ForEachDirection::kForward) {
-      k_.Bind(SmiConstant(0));
-    } else {
-      k_.Bind(NumberDec(len()));
-    }
-    Node* instance_type = LoadInstanceType(LoadElements(o_));
-    Switch(instance_type, &unexpected_instance_type, instance_types.data(),
-           label_ptrs.data(), labels.size());
-
-    for (size_t i = 0; i < labels.size(); ++i) {
-      BIND(&labels[i]);
-      Label done(this);
-      source_elements_kind_ = ElementsKindForInstanceType(
-          static_cast<InstanceType>(instance_types[i]));
-      generator(this);
-      // TODO(tebbi): Silently cancelling the loop on buffer detachment is a
-      // spec violation. Should go to &throw_detached and throw a TypeError
-      // instead.
-      VisitAllTypedArrayElements(array_buffer, processor, &done, direction);
-      Goto(&done);
-      // No exception, return success
-      BIND(&done);
-      action(this);
-      ReturnFromBuiltin(a_.value());
     }
   }
 
@@ -580,37 +534,13 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     Return(a_.value());
   }
 
- private:
-  static ElementsKind ElementsKindForInstanceType(InstanceType type) {
-    switch (type) {
-#define INSTANCE_TYPE_TO_ELEMENTS_KIND(Type, type, TYPE, ctype, size) \
-  case FIXED_##TYPE##_ARRAY_TYPE:                                     \
-    return TYPE##_ELEMENTS;
-
-      TYPED_ARRAYS(INSTANCE_TYPE_TO_ELEMENTS_KIND)
-#undef INSTANCE_TYPE_TO_ELEMENTS_KIND
-
-      default:
-        UNREACHABLE();
-    }
-  }
-
-  void VisitAllTypedArrayElements(Node* array_buffer,
-                                  const CallResultProcessor& processor,
-                                  Label* detached, ForEachDirection direction) {
+  void VisitAllTypedArrayElements(const CallResultProcessor& processor,
+                                  ForEachDirection direction) {
     VariableList list({&a_, &k_, &to_}, zone());
 
     FastLoopBody body = [&](Node* index) {
-      GotoIf(IsDetachedBuffer(array_buffer), detached);
-      Node* elements = LoadElements(o_);
-      Node* base_ptr =
-          LoadObjectField(elements, FixedTypedArrayBase::kBasePointerOffset);
-      Node* external_ptr =
-          LoadObjectField(elements, FixedTypedArrayBase::kExternalPointerOffset,
-                          MachineType::Pointer());
-      Node* data_ptr = IntPtrAdd(BitcastTaggedToWord(base_ptr), external_ptr);
-      Node* value = LoadFixedTypedArrayElementAsTagged(
-          data_ptr, index, source_elements_kind_, SMI_PARAMETERS);
+      Node* value = CallBuiltin(Builtins::kTypedArrayGet, context(), o(), index,
+                                name_string_);
       k_.Bind(index);
       a_.Bind(processor(this, value, index));
     };
@@ -795,7 +725,6 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
   Node* receiver_ = nullptr;
   Node* new_target_ = nullptr;
   Node* argc_ = nullptr;
-  Node* fast_typed_array_target_ = nullptr;
   Node* name_string_ = nullptr;
   Variable k_;
   Variable a_;
@@ -2465,6 +2394,112 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
     Node* message = SmiConstant(MessageTemplate::kDetachedOperation);
     CallRuntime(Runtime::kThrowTypeError, context, message,
                 HeapConstant(operation));
+    Unreachable();
+  }
+}
+
+TF_BUILTIN(TypedArraySet, CodeStubAssembler) {
+  Node* array = Parameter(Descriptor::kArray);
+  Node* index = Parameter(Descriptor::kIndex);
+  Node* value = Parameter(Descriptor::kValue);
+  Node* function_name = Parameter(Descriptor::kFunctionName);
+  Node* context = Parameter(Descriptor::kContext);
+
+  Label unexpected_instance_type(this), detached(this);
+
+  std::vector<int32_t> instance_types = {
+#define INSTANCE_TYPE(Type, type, TYPE, ctype, size) FIXED_##TYPE##_ARRAY_TYPE,
+      TYPED_ARRAYS(INSTANCE_TYPE)
+#undef INSTANCE_TYPE
+  };
+  std::vector<Label> labels;
+  for (size_t i = 0; i < instance_types.size(); ++i) {
+    labels.push_back(Label(this));
+  }
+  std::vector<Label*> label_ptrs;
+  for (Label& label : labels) {
+    label_ptrs.push_back(&label);
+  }
+
+  Node* instance_type = LoadInstanceType(LoadElements(array));
+  Switch(instance_type, &unexpected_instance_type, instance_types.data(),
+         label_ptrs.data(), labels.size());
+
+  for (size_t i = 0; i < labels.size(); ++i) {
+    BIND(&labels[i]);
+    ElementsKind elements_kind = ElementsKindForInstanceType(
+        static_cast<InstanceType>(instance_types[i]));
+    EmitElementStore(
+        array, index, value, false, elements_kind,
+        KeyedAccessStoreMode::STORE_NO_TRANSITION_IGNORE_OUT_OF_BOUNDS,
+        &detached);
+    Return(value);
+  }
+
+  BIND(&unexpected_instance_type);
+  Unreachable();
+
+  BIND(&detached);
+  {
+    CallRuntime(Runtime::kThrowTypeError, context,
+                SmiConstant(MessageTemplate::kDetachedOperation),
+                function_name);
+    Unreachable();
+  }
+}
+
+TF_BUILTIN(TypedArrayGet, CodeStubAssembler) {
+  Node* array = Parameter(Descriptor::kArray);
+  Node* index = Parameter(Descriptor::kIndex);
+  Node* function_name = Parameter(Descriptor::kFunctionName);
+  Node* context = Parameter(Descriptor::kContext);
+
+  Label unexpected_instance_type(this), detached(this);
+
+  std::vector<int32_t> instance_types = {
+#define INSTANCE_TYPE(Type, type, TYPE, ctype, size) FIXED_##TYPE##_ARRAY_TYPE,
+      TYPED_ARRAYS(INSTANCE_TYPE)
+#undef INSTANCE_TYPE
+  };
+  std::vector<Label> labels;
+  for (size_t i = 0; i < instance_types.size(); ++i) {
+    labels.push_back(Label(this));
+  }
+  std::vector<Label*> label_ptrs;
+  for (Label& label : labels) {
+    label_ptrs.push_back(&label);
+  }
+
+  Node* array_buffer = LoadObjectField(array, JSTypedArray::kBufferOffset);
+  GotoIf(IsDetachedBuffer(array_buffer), &detached);
+  Node* elements = LoadElements(array);
+  Node* instance_type = LoadInstanceType(elements);
+  Switch(instance_type, &unexpected_instance_type, instance_types.data(),
+         label_ptrs.data(), labels.size());
+
+  for (size_t i = 0; i < labels.size(); ++i) {
+    BIND(&labels[i]);
+    ElementsKind elements_kind = ElementsKindForInstanceType(
+        static_cast<InstanceType>(instance_types[i]));
+    Node* base_ptr =
+        LoadObjectField(elements, FixedTypedArrayBase::kBasePointerOffset);
+    Node* external_ptr =
+        LoadObjectField(elements, FixedTypedArrayBase::kExternalPointerOffset,
+                        MachineType::Pointer());
+    Node* data_ptr = IntPtrAdd(BitcastTaggedToWord(base_ptr), external_ptr);
+    Node* value = LoadFixedTypedArrayElementAsTagged(
+        data_ptr, index, elements_kind, SMI_PARAMETERS);
+    Return(value);
+  }
+
+  BIND(&unexpected_instance_type);
+  Unreachable();
+
+  BIND(&detached);
+  {
+    CallRuntime(Runtime::kThrowTypeError, context,
+                SmiConstant(MessageTemplate::kDetachedOperation),
+                function_name);
     Unreachable();
   }
 }
