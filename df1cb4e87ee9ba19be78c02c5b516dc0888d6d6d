@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "ab3dc33e_63474a84",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-23T18:23:40Z",
+      "side": 1,
+      "message": "np ;)\nbut let\u0027s move this discussion to the new CL: https://chromium-review.googlesource.com/513202\nSince no style guide dictates anything here, I sticked to just \"if (!registers2)\" for now. But I am open for discussion.",
+      "parentUuid": "47d4aa6e_27187493",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14cb653d_e0b86db7",
         "filename": "src/safepoint-table.cc",
         "patchSetId": 7
