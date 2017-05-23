@@ -2213,6 +2213,7 @@ class YoungGenerationMarkingVisitor final
 
   void VisitPointer(HeapObject* host, Object** slot) final {
     Object* target = *slot;
+    target = ShortCircuitIfPossible(target, slot);
     if (heap_->InNewSpace(target)) {
       HeapObject* target_object = HeapObject::cast(target);
       MarkObjectViaMarkingDeque(target_object);
@@ -2257,6 +2258,25 @@ class YoungGenerationMarkingVisitor final
         MarkingState::External(object).bitmap() ==
         heap_->minor_mark_compact_collector()->marking_state(object).bitmap());
     return MarkingState::External(object);
+  }
+
+  inline Object* ShortCircuitIfPossible(Object* object, Object** slot) {
+    if (heap_->mark_compact_collector()->is_compacting()) return object;
+
+    if (object->IsConsString()) {
+      ConsString* cons_string = ConsString::cast(object);
+      if (cons_string->unchecked_second() == heap_->empty_string()) {
+        *slot = cons_string->unchecked_first();
+        return *slot;
+      }
+    }
+    if (object->IsThinString()) {
+      ThinString* thin_string = ThinString::cast(object);
+      *slot = thin_string->actual();
+      return *slot;
+    }
+
+    return object;
   }
 
   inline void MarkObjectViaMarkingDeque(HeapObject* object) {
