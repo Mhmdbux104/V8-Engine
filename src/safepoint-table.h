@@ -217,6 +217,9 @@ class SafepointTableBuilder BASE_EMBEDDED {
 
   uint32_t EncodeExceptPC(const DeoptimizationInfo& info, unsigned index);
 
+  bool IsIdenticalExceptForPc(int index1, int index2) const;
+  void RemoveDuplicates();
+
   ZoneList<DeoptimizationInfo> deoptimization_info_;
   ZoneList<unsigned> deopt_index_list_;
   ZoneList<ZoneList<int>*> indexes_;
