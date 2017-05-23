@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5dd43f41_196ce7d4",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-05-23T18:01:01Z",
+      "side": 1,
+      "message": "I think it is clear enough that IsIdenticalExceptForPc is transitive and symmetric, so comparing to the first index is sufficient.",
+      "parentUuid": "bc792ffb_4ca23f3f",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d68d8cf0_9f25573e",
         "filename": "src/safepoint-table.cc",
         "patchSetId": 7
@@ -30,6 +48,29 @@
       "writtenOn": "2017-05-23T15:44:14Z",
       "side": 1,
       "message": "nit: registers1 !\u003d nullptr.",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14cb653d_e0b86db7",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-05-23T18:01:01Z",
+      "side": 1,
+      "message": "I am wondering why we do not have to check for nullness of registers2 here?",
+      "range": {
+        "startLine": 261,
+        "startChar": 32,
+        "endLine": 261,
+        "endChar": 42
+      },
       "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
