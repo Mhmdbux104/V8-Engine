@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "673aa0f6_6ecebb0f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-23T09:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4636ebef_08119609",
+      "range": {
+        "startLine": 1561,
+        "startChar": 20,
+        "endLine": 1561,
+        "endChar": 76
+      },
+      "revId": "a4d38f8cfd8480a26a2db5f4c653d481113db11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fbf3bb_7de0d2f3",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "feb18232_70ddf48c",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-23T09:51:05Z",
+      "side": 1,
+      "message": "Done. As discussed offline: The spec isn\u0027t particularly clear about this (section 7 in the spec text is rather short in general and I am not aware of any errata about this part of the spec out there). But I cannot think of any case where accepting missing properties as \"undefined\" would cause an observable difference from JavaScript semantics. We do have test coverage for this case as well. I added a comment in that regard.",
+      "parentUuid": "08fbf3bb_7de0d2f3",
+      "range": {
+        "startLine": 1574,
+        "startChar": 8,
+        "endLine": 1574,
+        "endChar": 55
+      },
+      "revId": "a4d38f8cfd8480a26a2db5f4c653d481113db11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2480eaaf_dc804bf6",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "a4d38f8cfd8480a26a2db5f4c653d481113db11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86b28de_7741f27b",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-23T09:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2480eaaf_dc804bf6",
+      "range": {
+        "startLine": 1669,
+        "startChar": 0,
+        "endLine": 1669,
+        "endChar": 33
+      },
+      "revId": "a4d38f8cfd8480a26a2db5f4c653d481113db11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
