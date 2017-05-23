@@ -1887,10 +1887,12 @@ class InstantiationHelper {
             return -1;
           }
           if (module_->is_asm_js()) {
-            if (module_->globals[import.index].type == kWasmI32) {
-              value = Object::ToInt32(isolate_, value).ToHandleChecked();
-            } else {
-              value = Object::ToNumber(value).ToHandleChecked();
+            if (value->IsPrimitive() && !value->IsSymbol()) {
+              if (module_->globals[import.index].type == kWasmI32) {
+                value = Object::ToInt32(isolate_, value).ToHandleChecked();
+              } else {
+                value = Object::ToNumber(value).ToHandleChecked();
+              }
             }
           }
           if (!value->IsNumber()) {
