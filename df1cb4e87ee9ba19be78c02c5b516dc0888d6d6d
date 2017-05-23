@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc792ffb_4ca23f3f",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-23T15:44:14Z",
+      "side": 1,
+      "message": "Do we ever call this with a non-zero first index?\n\nIt is a bit unclear why comparing just with the first index is sufficient, a comment would help maintainability here.",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d68d8cf0_9f25573e",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-23T15:44:14Z",
+      "side": 1,
+      "message": "nit: registers1 !\u003d nullptr.",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a9f5b4_c6928088",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-05-23T15:44:14Z",
+      "side": 1,
+      "message": "same nit (registers2 !\u003d nullptr)",
+      "revId": "df1cb4e87ee9ba19be78c02c5b516dc0888d6d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
