@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "39518f86_7a7acf04",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-05-23T09:25:05Z",
+      "side": 1,
+      "message": "Predictable mode also needs to gate this out of course.",
+      "revId": "accd38ed482893cadbee17742afd2f5e1cbe3d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3415a20_43f0ec6c",
         "filename": "src/compiler/code-generator.cc",
         "patchSetId": 3
