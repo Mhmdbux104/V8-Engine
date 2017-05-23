@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc770ee_f2400370",
+        "filename": "src/safepoint-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-05-23T13:45:07Z",
+      "side": 1,
+      "message": "Just to be safe, could you check that pc_offset is not funny?\n\nDCHECK_NE(pc_offset, kMaxUInt32);",
+      "range": {
+        "startLine": 54,
+        "startChar": 78,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "0e784a37217bf41eafedbf31854f9ebd0934d6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
