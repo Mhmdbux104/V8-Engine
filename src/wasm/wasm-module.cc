@@ -291,21 +291,34 @@ bool compile_lazy(const WasmModule* module) {
          (FLAG_asm_wasm_lazy_compilation && module->is_asm_js());
 }
 
-class CodeGenerationSchedule {
+class CompilationSchedule {
  public:
-  explicit CodeGenerationSchedule(
+  explicit CompilationSchedule(
       base::RandomNumberGenerator* random_number_generator)
       : random_number_generator_(random_number_generator) {
     DCHECK_NOT_NULL(random_number_generator_);
   }
 
+  void Reserve(size_t size) { schedule_.reserve(size); }
+
   void Schedule(std::unique_ptr<compiler::WasmCompilationUnit>&& item) {
+    base::LockGuard<base::RecursiveMutex> lock(mutex());
     schedule_.push_back(std::move(item));
   }
 
+  // const members of vector don't require syncrhoization, however, if
+  // consistent view is required, the client may use the object's mutex()
+  // member.
   bool IsEmpty() const { return schedule_.empty(); }
+  size_t Size() const { return schedule_.size(); }
+
+  typedef std::vector<std::unique_ptr<compiler::WasmCompilationUnit>>::iterator
+      iterator;
+  iterator begin() { return schedule_.begin(); }
+  iterator end() { return schedule_.end(); }
 
   std::unique_ptr<compiler::WasmCompilationUnit> GetNext() {
+    base::LockGuard<base::RecursiveMutex> lock(mutex());
     DCHECK(!IsEmpty());
     size_t index = GetRandomIndexInSchedule();
     auto ret = std::move(schedule_[index]);
@@ -313,6 +326,8 @@ class CodeGenerationSchedule {
     schedule_.pop_back();
     return ret;
   }
+
+  base::RecursiveMutex* mutex() { return &mutex_; }
 
  private:
   size_t GetRandomIndexInSchedule() {
@@ -325,6 +340,7 @@ class CodeGenerationSchedule {
 
   base::RandomNumberGenerator* random_number_generator_ = nullptr;
   std::vector<std::unique_ptr<compiler::WasmCompilationUnit>> schedule_;
+  base::RecursiveMutex mutex_;
 };
 
 // A helper for compiling an entire module.
@@ -339,6 +355,7 @@ class CompilationHelper {
       : isolate_(isolate),
         module_(std::move(module)),
         is_sync_(is_sync),
+        compilation_units_(isolate->random_number_generator()),
         executed_units_(isolate->random_number_generator()) {}
 
   // The actual runnable task that performs compilations in the background.
@@ -358,19 +375,16 @@ class CompilationHelper {
   Isolate* isolate_;
   std::unique_ptr<WasmModule> module_;
   bool is_sync_;
-  std::vector<std::unique_ptr<compiler::WasmCompilationUnit>>
-      compilation_units_;
-  CodeGenerationSchedule executed_units_;
-  base::Mutex result_mutex_;
-  base::AtomicNumber<size_t> next_unit_;
+  CompilationSchedule compilation_units_;
+  CompilationSchedule executed_units_;
   size_t num_background_tasks_ = 0;
-  // This flag should only be set while holding result_mutex_.
+  // This flag should only be set while holding executed_units_.mutex().
   bool finisher_is_running_ = false;
 
   // Run by each compilation task and by the main thread. The
-  // no_finisher_callback is called within the result_mutex_ lock when no
-  // finishing task is running, i.e. when the finisher_is_running_ flag is not
-  // set.
+  // no_finisher_callback is called within the executed_units_._mutex() lock
+  // when no finishing task is running, i.e. when the finisher_is_running_ flag
+  // is not set.
   bool FetchAndExecuteCompilationUnit(
       std::function<void()> no_finisher_callback = [] {}) {
     DisallowHeapAllocation no_allocation;
@@ -378,17 +392,19 @@ class CompilationHelper {
     DisallowHandleDereference no_deref;
     DisallowCodeDependencyChange no_dependency_change;
 
-    // - 1 because AtomicIncrement returns the value after the atomic increment.
-    size_t index = next_unit_.Increment(1) - 1;
-    if (index >= compilation_units_.size()) {
-      return false;
+    std::unique_ptr<compiler::WasmCompilationUnit> unit;
+    {
+      base::LockGuard<base::RecursiveMutex> guard(compilation_units_.mutex());
+      if (compilation_units_.IsEmpty()) {
+        return false;
+      }
+      unit = compilation_units_.GetNext();
+      OFStream os(stdout);
+      os << unit->func_index() << std::endl;
     }
-
-    std::unique_ptr<compiler::WasmCompilationUnit> unit =
-        std::move(compilation_units_.at(index));
     unit->ExecuteCompilation();
     {
-      base::LockGuard<base::Mutex> guard(&result_mutex_);
+      base::LockGuard<base::RecursiveMutex> guard(executed_units_.mutex());
       executed_units_.Schedule(std::move(unit));
       if (!finisher_is_running_) {
         no_finisher_callback();
@@ -405,11 +421,11 @@ class CompilationHelper {
                      FLAG_skip_compiling_wasm_funcs;
     uint32_t num_funcs = static_cast<uint32_t>(functions.size());
     uint32_t funcs_to_compile = start > num_funcs ? 0 : num_funcs - start;
-    compilation_units_.reserve(funcs_to_compile);
+    compilation_units_.Reserve(funcs_to_compile);
     for (uint32_t i = start; i < num_funcs; ++i) {
       const WasmFunction* func = &functions[i];
       constexpr bool is_sync = true;
-      compilation_units_.push_back(
+      compilation_units_.Schedule(
           std::unique_ptr<compiler::WasmCompilationUnit>(
               new compiler::WasmCompilationUnit(isolate_, &module_env, func,
                                                 !is_sync)));
@@ -461,14 +477,14 @@ class CompilationHelper {
   }
 
   void SetFinisherIsRunning(bool value) {
-    base::LockGuard<base::Mutex> guard(&result_mutex_);
+    base::LockGuard<base::RecursiveMutex> guard(executed_units_.mutex());
     finisher_is_running_ = value;
   }
 
   Handle<Code> FinishCompilationUnit(ErrorThrower* thrower, int* func_index) {
     std::unique_ptr<compiler::WasmCompilationUnit> unit;
     {
-      base::LockGuard<base::Mutex> guard(&result_mutex_);
+      base::LockGuard<base::RecursiveMutex> lock(executed_units_.mutex());
       if (executed_units_.IsEmpty()) return Handle<Code>::null();
       unit = executed_units_.GetNext();
     }
@@ -486,7 +502,7 @@ class CompilationHelper {
     //-----------------------------------------------------------------------
     // For parallel compilation:
     // 1) The main thread allocates a compilation unit for each wasm function
-    //    and stores them in the vector {compilation_units}.
+    //    and schedules them in {compilation_units}.
     // 2) The main thread spawns {CompilationTask} instances which run on
     //    the background threads.
     // 3.a) The background threads and the main thread pick one compilation
@@ -504,13 +520,9 @@ class CompilationHelper {
     CanonicalHandleScope canonical(isolate_);
 
     // 1) The main thread allocates a compilation unit for each wasm function
-    //    and stores them in the vector {compilation_units}.
+    //    and schedules them in {compilation_units}.
     InitializeParallelCompilation(module->functions, *module_env);
     InitializeHandles();
-
-    // Objects for the synchronization with the background threads.
-    base::AtomicNumber<size_t> next_unit(
-        static_cast<size_t>(FLAG_skip_compiling_wasm_funcs));
 
     // 2) The main thread spawns {CompilationTask} instances which run on
     //    the background threads.
@@ -3012,9 +3024,6 @@ class AsyncCompileJob {
 
     void Run() override {
       TRACE_COMPILE("(4b) Waiting for background tasks...\n");
-      // Bump next_unit_, such that background tasks stop processing the queue.
-      job_->helper_->next_unit_.SetValue(
-          job_->helper_->compilation_units_.size());
       // Special handling for predictable mode, see above.
       if (!FLAG_verify_predictable) {
         for (size_t i = 0; i < job_->num_background_tasks_; ++i) {
