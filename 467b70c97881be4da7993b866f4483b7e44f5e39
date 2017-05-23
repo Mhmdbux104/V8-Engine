@@ -16,6 +16,24 @@
       "revId": "467b70c97881be4da7993b866f4483b7e44f5e39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f63fa9_48dc0644",
+        "filename": "test/mjsunit/large-object-literal.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-23T17:20:31Z",
+      "side": 1,
+      "message": "It\u0027s even running into a timeout from time to time, which closes the tree:\nhttps://build.chromium.org/p/client.v8.ports/builders/V8%20Arm%20GC%20Stress/builds/3279\nhttps://build.chromium.org/p/client.v8.ports/builders/V8%20Arm%20GC%20Stress/builds/3290\nhttps://build.chromium.org/p/client.v8.ports/builders/V8%20Arm%20GC%20Stress/builds/3292",
+      "parentUuid": "ab5e7f61_d55f2a37",
+      "revId": "467b70c97881be4da7993b866f4483b7e44f5e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
