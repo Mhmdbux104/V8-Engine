@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef686106_df0df3ba",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-23T19:26:15Z",
+      "side": 0,
+      "message": "This causes thrashing for #newspace pages \u003e platform cores, which happens a lot for benchmarks.",
+      "range": {
+        "startLine": 4385,
+        "startChar": 18,
+        "endLine": 4385,
+        "endChar": 46
+      },
+      "revId": "6128f2cf5940c0b39c33b46cd4f2f95116c73a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab0c3a0_324ff690",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-23T19:26:15Z",
+      "side": 0,
+      "message": "Decared but never defined or used.",
+      "range": {
+        "startLine": 270,
+        "startChar": 6,
+        "endLine": 270,
+        "endChar": 37
+      },
+      "revId": "6128f2cf5940c0b39c33b46cd4f2f95116c73a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
