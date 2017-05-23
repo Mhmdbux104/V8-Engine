@@ -52,9 +52,12 @@ SafepointTable::SafepointTable(Code* code) {
 
 SafepointEntry SafepointTable::FindEntry(Address pc) const {
   unsigned pc_offset = static_cast<unsigned>(pc - code_->instruction_start());
-  for (unsigned i = 0; i < length(); i++) {
+  unsigned len = length();
+  for (unsigned i = 0; i < len; i++) {
     // TODO(kasperl): Replace the linear search with binary search.
-    if (GetPcOffset(i) == pc_offset) return GetEntry(i);
+    if (GetPcOffset(i) <= pc_offset &&
+        (i == len - 1 || GetPcOffset(i + 1) > pc_offset))
+      return GetEntry(i);
   }
   return SafepointEntry();
 }
@@ -137,6 +140,8 @@ unsigned SafepointTableBuilder::GetCodeOffset() const {
 
 
 void SafepointTableBuilder::Emit(Assembler* assembler, int bits_per_entry) {
+  RemoveDuplicates();
+
   // Make sure the safepoint table is properly aligned. Pad with nops.
   assembler->Align(kIntSize);
   assembler->RecordComment(";;; Safepoint table.");
@@ -211,6 +216,64 @@ uint32_t SafepointTableBuilder::EncodeExceptPC(const DeoptimizationInfo& info,
   return encoding;
 }
 
+void SafepointTableBuilder::RemoveDuplicates() {
+  int length = deoptimization_info_.length();
+  DCHECK_EQ(length, deopt_index_list_.length());
+  DCHECK_EQ(length, indexes_.length());
+  DCHECK_EQ(length, registers_.length());
+
+  if (length < 2) return;
+
+  int new_length = 1;
+  for (int i = 1; i < length; ++i) {
+    DCHECK_LT(deoptimization_info_[i - 1].pc, deoptimization_info_[i].pc);
+    if (IsIdenticalExceptForPc(i - 1, i)) continue;
+    if (new_length != i) {
+      deoptimization_info_[new_length] = deoptimization_info_[i];
+      deopt_index_list_[new_length] = deopt_index_list_[i];
+      indexes_[new_length] = indexes_[i];
+      registers_[new_length] = registers_[i];
+    }
+    ++new_length;
+  }
+
+  if (length != new_length) {
+    deoptimization_info_.Rewind(new_length);
+    deopt_index_list_.Rewind(new_length);
+    indexes_.Rewind(new_length);
+    registers_.Rewind(new_length);
+  }
+}
+
+bool SafepointTableBuilder::IsIdenticalExceptForPc(int index1,
+                                                   int index2) const {
+  DeoptimizationInfo& deopt_info_1 = deoptimization_info_[index1];
+  DeoptimizationInfo& deopt_info_2 = deoptimization_info_[index2];
+  if (deopt_info_1.arguments != deopt_info_2.arguments) return false;
+  if (deopt_info_1.has_doubles != deopt_info_2.has_doubles) return false;
+
+  if (deopt_index_list_[index1] != deopt_index_list_[index2]) return false;
+
+  ZoneList<int>* indexes1 = indexes_[index1];
+  ZoneList<int>* indexes2 = indexes_[index2];
+  if (indexes1->length() != indexes2->length()) return false;
+  for (int i = 0; i < indexes1->length(); ++i) {
+    if (indexes1->at(i) != indexes2->at(i)) return false;
+  }
+
+  ZoneList<int>* registers1 = registers_[index1];
+  ZoneList<int>* registers2 = registers_[index2];
+  if (registers1) {
+    if (registers1->length() != registers2->length()) return false;
+    for (int i = 0; i < registers1->length(); ++i) {
+      if (registers1->at(i) != registers2->at(i)) return false;
+    }
+  } else if (registers2) {
+    return false;
+  }
+
+  return true;
+}
 
 }  // namespace internal
 }  // namespace v8
