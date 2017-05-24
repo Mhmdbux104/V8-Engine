@@ -16,6 +16,24 @@
       "revId": "2b4276a5c31c53febd0922abb32f26603825f118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7985f1df_ebbc18bb",
+        "filename": "src/objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 19049,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-05-24T12:12:48Z",
+      "side": 1,
+      "message": "+ulan, in-place compaction would be a shape change.",
+      "parentUuid": "7259db82_61af6f8d",
+      "revId": "2b4276a5c31c53febd0922abb32f26603825f118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
