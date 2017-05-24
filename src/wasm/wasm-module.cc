@@ -2741,7 +2741,9 @@ class AsyncCompileJob {
                            Handle<JSPromise> promise)
       : isolate_(isolate),
         bytes_copy_(std::move(bytes_copy)),
-        wire_bytes_(bytes_copy_.get(), bytes_copy_.get() + length) {
+        wire_bytes_(bytes_copy_.get(), bytes_copy_.get() + length),
+        unfinished_background_tasks_(0),
+        background_tasks_running_(0) {
     // The handles for the context and promise must be deferred.
     DeferredHandleScope deferred(isolate);
     context_ = Handle<Context>(*context);
@@ -2750,10 +2752,22 @@ class AsyncCompileJob {
   }
 
   void Start() {
+    aborted_.SetValue(false);
+    canceller_handle_ = isolate_->RegisterWasmJob([this] { Abort(); });
     DoAsync<DecodeModule>();  // --
   }
 
+  void Abort() {
+    aborted_.SetValue(true);
+    if (!FLAG_verify_predictable) {
+      WaitForBackgroundTasksToFinish();
+    }
+    delete this;
+  }
+
   ~AsyncCompileJob() {
+    isolate_->UnregisterFinishedWasmJob(canceller_handle_);
+
     for (auto d : deferred_handles_) delete d;
   }
 
@@ -2776,6 +2790,28 @@ class AsyncCompileJob {
   std::unique_ptr<WasmInstance> temp_instance_ = nullptr;
   size_t outstanding_units_ = 0;
   size_t num_background_tasks_ = 0;
+  // want an atomic to have a memory barrier.
+  base::AtomicValue<bool> aborted_;
+  base::AtomicNumber<int> unfinished_background_tasks_;
+  base::Semaphore background_tasks_running_;
+  std::list<std::function<void()>>::iterator canceller_handle_;
+
+  void NotifyBackgroundTaskFinished() {
+    int current_count = unfinished_background_tasks_.Decrement(1);
+    DCHECK_GE(current_count, 0);
+    if (current_count == 0) {
+      background_tasks_running_.Signal();
+    }
+  }
+
+  void WaitForBackgroundTasksToFinish() {
+    if (unfinished_background_tasks_.Value() == 0) return;
+    background_tasks_running_.Wait();
+  }
+
+  void NotifyBackgroundTaskScheduled() {
+    unfinished_background_tasks_.Increment(1);
+  }
 
   void ReopenHandlesInDeferredScope() {
     DeferredHandleScope deferred(isolate_);
@@ -2812,23 +2848,35 @@ class AsyncCompileJob {
     AsyncCompileJob* job_ = nullptr;
     CompileTask() {}
     void Run() override = 0;  // Force sub-classes to override Run().
-  };
-
-  class SyncCompileTask : public CompileTask<SYNC> {
-   public:
-    void Run() final {
-      SaveContext saved_context(job_->isolate_);
-      job_->isolate_->set_context(*job_->context_);
-      RunImpl();
-    }
 
    protected:
     virtual void RunImpl() = 0;
   };
 
+  class SyncCompileTask : public CompileTask<SYNC> {
+   public:
+    void Run() final {
+      if (job_->aborted_.Value()) return;
+      SaveContext saved_context(job_->isolate_);
+      job_->isolate_->set_context(*job_->context_);
+      RunImpl();
+    }
+  };
+
+  class AsyncCompileTask : public CompileTask<ASYNC> {
+   public:
+    void Run() final {
+      if (!job_->aborted_.Value()) {
+        RunImpl();
+      }
+      job_->NotifyBackgroundTaskFinished();
+    }
+  };
+
   template <typename Task, typename... Args>
   void DoSync(Args&&... args) {
     static_assert(Task::type == SYNC, "Scheduled type must be sync");
+    if (aborted_.Value()) return;
     Task* task = new Task(std::forward<Args>(args)...);
     task->job_ = this;
     V8::GetCurrentPlatform()->CallOnForegroundThread(
@@ -2838,8 +2886,10 @@ class AsyncCompileJob {
   template <typename Task, typename... Args>
   void DoAsync(Args&&... args) {
     static_assert(Task::type == ASYNC, "Scheduled type must be async");
+    if (aborted_.Value()) return;
     Task* task = new Task(std::forward<Args>(args)...);
     task->job_ = this;
+    NotifyBackgroundTaskScheduled();
     V8::GetCurrentPlatform()->CallOnBackgroundThread(
         task, v8::Platform::kShortRunningTask);
   }
@@ -2847,8 +2897,8 @@ class AsyncCompileJob {
   //==========================================================================
   // Step 1: (async) Decode the module.
   //==========================================================================
-  class DecodeModule : public CompileTask<ASYNC> {
-    void Run() override {
+  class DecodeModule : public AsyncCompileTask {
+    void RunImpl() override {
       ModuleResult result;
       {
         DisallowHandleAllocation no_handle;
@@ -2988,24 +3038,19 @@ class AsyncCompileJob {
   //==========================================================================
   // Step 3 (async x K tasks): Execute compilation units.
   //==========================================================================
-  class ExecuteCompilationUnits : public CompileTask<ASYNC> {
-    void Run() override {
+  class ExecuteCompilationUnits : public AsyncCompileTask {
+    void RunImpl() override {
       std::function<void()> StartFinishCompilationUnit = [this]() {
         job_->DoSync<FinishCompilationUnits>();
       };
 
       TRACE_COMPILE("(3) Compiling...\n");
-      for (;;) {
-        DisallowHandleAllocation no_handle;
-        DisallowHeapAllocation no_allocation;
-        if (!job_->helper_->FetchAndExecuteCompilationUnit(
-                StartFinishCompilationUnit)) {
-          break;
-        }
+      DisallowHandleAllocation no_handle;
+      DisallowHeapAllocation no_allocation;
+      if (job_->helper_->FetchAndExecuteCompilationUnit(
+              StartFinishCompilationUnit)) {
+        job_->DoAsync<ExecuteCompilationUnits>();
       }
-      // Special handling for predictable mode, see above.
-      if (!FLAG_verify_predictable)
-        job_->helper_->module_->pending_tasks.get()->Signal();
     }
   };
 
@@ -3072,7 +3117,7 @@ class AsyncCompileJob {
   //==========================================================================
   // Step 4b (async): Wait for all background tasks to finish.
   //==========================================================================
-  class WaitForBackgroundTasks : public CompileTask<ASYNC> {
+  class WaitForBackgroundTasks : public AsyncCompileTask {
    public:
     explicit WaitForBackgroundTasks(ErrorThrower thrower)
         : thrower_(std::move(thrower)) {}
@@ -3080,16 +3125,17 @@ class AsyncCompileJob {
    private:
     ErrorThrower thrower_;
 
-    void Run() override {
+    void RunImpl() override {
       TRACE_COMPILE("(4b) Waiting for background tasks...\n");
       // Bump next_unit_, such that background tasks stop processing the queue.
       job_->helper_->next_unit_.SetValue(
           job_->helper_->compilation_units_.size());
+
       // Special handling for predictable mode, see above.
       if (!FLAG_verify_predictable) {
-        for (size_t i = 0; i < job_->num_background_tasks_; ++i) {
-          // We wait for it to finish.
-          job_->helper_->module_->pending_tasks.get()->Wait();
+        if (job_->unfinished_background_tasks_.Value() > 1) {
+          job_->DoAsync<WaitForBackgroundTasks>(std::move(thrower_));
+          return;
         }
       }
       if (thrower_.error()) {

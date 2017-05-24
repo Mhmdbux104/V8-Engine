@@ -2475,6 +2475,7 @@ void Isolate::Deinit() {
   delete compiler_dispatcher_;
   compiler_dispatcher_ = nullptr;
 
+  CancelUnfinishedWasmJobs();
   cancelable_task_manager()->CancelAndWait();
 
   heap_.TearDown();

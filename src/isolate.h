@@ -5,6 +5,7 @@
 #ifndef V8_ISOLATE_H_
 #define V8_ISOLATE_H_
 
+#include <list>
 #include <memory>
 #include <queue>
 
@@ -1284,6 +1285,22 @@ class Isolate {
   ManagedObjectFinalizer* RegisterForReleaseAtTeardown(
       void* value, ManagedObjectFinalizer::Deleter deleter);
 
+  std::list<std::function<void()>>::iterator RegisterWasmJob(
+      std::function<void()> canceller) {
+    return active_wasm_jobs_.insert(active_wasm_jobs_.begin(), canceller);
+  }
+
+  void UnregisterFinishedWasmJob(
+      std::list<std::function<void()>>::iterator iter) {
+    active_wasm_jobs_.erase(iter);
+  }
+
+  void CancelUnfinishedWasmJobs() {
+    for (auto f : active_wasm_jobs_) {
+      f();
+    }
+  }
+
   // Unregister a previously registered value from release at
   // isolate teardown, deleting the ManagedObjectFinalizer.
   // This transfers the responsibility of the previously managed value's
@@ -1579,6 +1596,7 @@ class Isolate {
   bool allow_atomics_wait_;
 
   ManagedObjectFinalizer managed_object_finalizers_list_;
+  std::list<std::function<void()>> active_wasm_jobs_;
 
   size_t total_regexp_code_generated_;
 
