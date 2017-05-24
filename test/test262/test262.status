@@ -28,6 +28,17 @@
 [
 
 [ALWAYS, {
+
+  ############################ CRASHES ##############################
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=6322
+  'language/statements/for-of/scope-body-lex-close': [FAIL],
+  'language/statements/for-of/scope-body-lex-open': [FAIL],
+  'language/statements/for-of/scope-head-lex-close': [FAIL],
+  'language/statements/for-in/scope-body-lex-close': [FAIL],
+  'language/statements/for-in/scope-body-lex-open': [FAIL],
+  'language/statements/for-in/scope-head-lex-close': [FAIL],
+
   ###################### MISSING ES6 FEATURES #######################
 
   # https://code.google.com/p/v8/issues/detail?id=4248
