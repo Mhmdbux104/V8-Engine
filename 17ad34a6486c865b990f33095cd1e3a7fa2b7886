@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "678ca38d_97fe1d1c",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-24T09:09:53Z",
+      "side": 1,
+      "message": "Does this print the name of the variable?",
+      "range": {
+        "startLine": 1054,
+        "startChar": 38,
+        "endLine": 1054,
+        "endChar": 47
+      },
+      "revId": "17ad34a6486c865b990f33095cd1e3a7fa2b7886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
