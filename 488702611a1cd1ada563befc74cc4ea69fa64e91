@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "de001fe9_7f9982a5",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-24T13:14:02Z",
+      "side": 1,
+      "message": "I put this in a separate CL now.",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "697c85a6_cfd34229",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 8
@@ -16,6 +33,24 @@
       "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee294083_cf2ee6b1",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-24T13:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697c85a6_cfd34229",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -36,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "7cadc7db_f42e5eb3",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-24T13:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81775ef5_36c13254",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "691104b7_e361d201",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 8
@@ -50,6 +103,24 @@
       "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d0925c2_0c15324b",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-24T13:14:02Z",
+      "side": 1,
+      "message": "argh, forgot about that.\nDoing the following: \n1. replaced InitializeFieldsWithRoot with a copy from boilerplate loop.\n2. second loop only copies and stores boilerplates.",
+      "parentUuid": "691104b7_e361d201",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "6e7de30b_43c81e90",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-24T13:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18428f59_0019f930",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4f6488b_186f62c0",
         "filename": "src/objects-printer.cc",
         "patchSetId": 8
@@ -84,6 +173,24 @@
       "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2acf18fd_12777aa3",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-24T13:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4f6488b_186f62c0",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
