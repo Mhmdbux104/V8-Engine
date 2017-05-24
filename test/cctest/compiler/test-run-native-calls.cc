@@ -547,8 +547,7 @@ static void TestInt32Sub(CallDescriptor* desc) {
   Handle<Code> inner_code = CompileGraph("Int32Sub", desc, inner.graph());
   Handle<Code> wrapper = WrapWithCFunction(inner_code, desc);
   MachineSignature* msig = desc->GetMachineSignature(&zone);
-  CodeRunner<int32_t> runnable(isolate, wrapper,
-                               CSignature::FromMachine(&zone, msig));
+  CodeRunner<int32_t> runnable(isolate, wrapper, msig);
 
   FOR_INT32_INPUTS(i) {
     FOR_INT32_INPUTS(j) {

@@ -211,8 +211,7 @@ class BufferedRawMachineAssemblerTester
     return 4;
   }
 
-
-  CSignature* test_graph_signature_;
+  MachineSignature* test_graph_signature_;
   Node* parameter_nodes_[4];
   uint32_t return_parameter_index_;
 };
@@ -300,7 +299,7 @@ class BufferedRawMachineAssemblerTester<void>
   }
 
  private:
-  CSignature* test_graph_signature_;
+  MachineSignature* test_graph_signature_;
   Node* parameter_nodes_[4];
 };
 static const bool USE_RESULT_BUFFER = true;

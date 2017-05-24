@@ -13,12 +13,18 @@ namespace internal {
 
 // Describes the inputs and outputs of a function or call.
 template <typename T>
-class Signature : public ZoneObject {
+class Signature {
  public:
   Signature(size_t return_count, size_t parameter_count, const T* reps)
       : return_count_(return_count),
         parameter_count_(parameter_count),
         reps_(reps) {}
+
+  static Signature<T>* CreateInZone(Zone* zone, size_t return_count,
+                                    size_t parameter_count, const T* reps) {
+    void* memory = zone->New(sizeof(Signature<T>));
+    return new (memory) Signature<T>(return_count, parameter_count, reps);
+  }
 
   size_t return_count() const { return return_count_; }
   size_t parameter_count() const { return parameter_count_; }
@@ -81,7 +87,8 @@ class Signature : public ZoneObject {
     Signature<T>* Build() {
       DCHECK(rcursor_ == return_count_);
       DCHECK(pcursor_ == parameter_count_);
-      return new (zone_) Signature<T>(return_count_, parameter_count_, buffer_);
+      return Signature<T>::CreateInZone(zone_, return_count_, parameter_count_,
+                                        buffer_);
     }
 
    private:

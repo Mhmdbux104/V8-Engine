@@ -45,11 +45,7 @@ FOREACH_CTYPE_MACHINE_TYPE_MAPPING(DECLARE_TEMPLATE_SPECIALIZATION)
 #undef DECLARE_TEMPLATE_SPECIALIZATION
 
 // Helper for building machine signatures from C types.
-class CSignature : public MachineSignature {
- protected:
-  CSignature(size_t return_count, size_t parameter_count, MachineType* reps)
-      : MachineSignature(return_count, parameter_count, reps) {}
-
+class CSignature {
  public:
   template <typename P1 = void, typename P2 = void, typename P3 = void,
             typename P4 = void, typename P5 = void>
@@ -69,16 +65,12 @@ class CSignature : public MachineSignature {
     }
   }
 
-  static CSignature* FromMachine(Zone* zone, MachineSignature* msig) {
-    return reinterpret_cast<CSignature*>(msig);
-  }
-
-  static CSignature* New(Zone* zone, MachineType ret,
-                         MachineType p1 = MachineType::None(),
-                         MachineType p2 = MachineType::None(),
-                         MachineType p3 = MachineType::None(),
-                         MachineType p4 = MachineType::None(),
-                         MachineType p5 = MachineType::None()) {
+  static MachineSignature* New(Zone* zone, MachineType ret,
+                               MachineType p1 = MachineType::None(),
+                               MachineType p2 = MachineType::None(),
+                               MachineType p3 = MachineType::None(),
+                               MachineType p4 = MachineType::None(),
+                               MachineType p5 = MachineType::None()) {
     MachineType* buffer = zone->NewArray<MachineType>(6);
     int pos = 0;
     size_t return_count = 0;
@@ -102,19 +94,20 @@ class CSignature : public MachineSignature {
       // parameters.
       CHECK_NE(MachineType::None(), buffer[return_count + i]);
     }
-    return new (zone) CSignature(return_count, param_count, buffer);
+    return MachineSignature::CreateInZone(zone, return_count, param_count,
+                                          buffer);
   }
 };
 
-
 template <typename Ret, uint16_t kParamCount>
-class CSignatureOf : public CSignature {
+class CSignatureOf : public MachineSignature {
  protected:
   MachineType storage_[1 + kParamCount];
 
   CSignatureOf()
-      : CSignature(MachineTypeForC<Ret>() != MachineType::None() ? 1 : 0,
-                   kParamCount, reinterpret_cast<MachineType*>(&storage_)) {
+      : MachineSignature(MachineTypeForC<Ret>() != MachineType::None() ? 1 : 0,
+                         kParamCount,
+                         reinterpret_cast<MachineType*>(&storage_)) {
     if (return_count_ == 1) storage_[0] = MachineTypeForC<Ret>();
   }
   void Set(int index, MachineType type) {
