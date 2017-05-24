@@ -35,6 +35,9 @@
 // Copyright 2014 the V8 project authors. All rights reserved.
 
 #include "src/s390/assembler-s390.h"
+#include <fstream>
+#include <set>
+#include <string>
 
 #if V8_TARGET_ARCH_S390
 
@@ -55,6 +58,31 @@ namespace internal {
 static unsigned CpuFeaturesImpliedByCompiler() {
   unsigned answer = 0;
   return answer;
+}
+
+static bool supportsCPUFeature(const char* feature) {
+  static std::set<std::string> features;
+  static std::set<std::string> all_available_features = {
+      "iesan3", "zarch",  "stfle",    "msa", "ldisp", "eimm", "dfp",
+      "edat",   "etf3eh", "highgprs", "te",  "vx",    "sie"};
+  if (features.empty()) {
+#if V8_HOST_ARCH_S390
+    // initialize feature vector using /proc/cpuinfo
+    std::fstream cpuinfo("/proc/cpuinfo", std::fstream::in);
+    std::string value;
+    while (!cpuinfo.eof()) {
+      cpuinfo >> value;
+      if (all_available_features.find(value) != all_available_features.end())
+        features.insert(value);
+    }
+    cpuinfo.close();
+#else
+    // import all features
+    features.insert(all_available_features.begin(),
+                    all_available_features.end());
+#endif
+  }
+  return features.find(feature) != features.end();
 }
 
 // Check whether Store Facility STFLE instruction is available on the platform.
@@ -163,7 +191,8 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
       supported_ |= (1u << FLOATING_POINT_EXT);
     }
     // Test for Vector Facility - Bit 129
-    if (facilities[2] & (one << (63 - (129 - 128)))) {
+    if (facilities[2] & (one << (63 - (129 - 128))) &&
+        supportsCPUFeature("vx")) {
       supported_ |= (1u << VECTOR_FACILITY);
     }
     // Test for Miscellaneous Instruction Extension Facility - Bit 58
@@ -179,6 +208,7 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
   supported_ |= (1u << FLOATING_POINT_EXT);
   supported_ |= (1u << MISC_INSTR_EXT2);
   USE(performSTFLE);  // To avoid assert
+  USE(supportsCPUFeature);
   supported_ |= (1u << VECTOR_FACILITY);
 #endif
   supported_ |= (1u << FPU);
