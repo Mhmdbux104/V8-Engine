@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c42fbe38_c09fd85b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-24T11:28:07Z",
+      "side": 0,
+      "message": "Ack. As discussed offline, we are not really mucking with {generator()-\u003eexecution_context()} because the AST-visitation still remains in side the scope, we only emit a jump to a label. The label could be potentially inside another surrounding scope, which is why we emit the PopContext for a local control flow transfer here. I was dwelling over it some more and just couldn\u0027t find a nice way to insert the DCHECK. Not 100% happy myself to miss out on this useful DCHECK. But as discussed offline, I think I\u0027ll still go ahead and land this.",
+      "parentUuid": "b6c574a5_57330eb4",
+      "range": {
+        "startLine": 457,
+        "startChar": 6,
+        "endLine": 457,
+        "endChar": 12
+      },
+      "revId": "44e4bb5225894d0df2880c56b4709f2e88728c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe454e1d_a02a1578",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
         "patchSetId": 5
