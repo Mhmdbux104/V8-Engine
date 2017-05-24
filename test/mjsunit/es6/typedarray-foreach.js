@@ -93,11 +93,13 @@ function TestTypedArrayForEach(constructor) {
   // the Khronos spec.
   a = new constructor(3);
   count = 0;
-  a.forEach(function (n, index, array) {
-    if (count > 0) %ArrayBufferNeuter(array.buffer);
-    array[index] = n + 1;
-    count++;
-  });
+  assertThrows(function(){
+    a.forEach(function (n, index, array) {
+      if (count > 0) %ArrayBufferNeuter(array.buffer);
+      array[index] = n + 1;
+      count++;
+    })
+  }, TypeError);
   assertEquals(2, count);
   CheckTypedArrayIsNeutered(a);
   assertEquals(undefined, a[0]);

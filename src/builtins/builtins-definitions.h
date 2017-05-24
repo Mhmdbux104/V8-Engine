@@ -903,6 +903,12 @@ namespace internal {
   TFS(TypedArrayInitialize, kHolder, kLength, kElementSize, kInitialize)       \
   TFS(TypedArrayInitializeWithBuffer, kHolder, kLength, kBuffer, kElementSize, \
       kByteOffset)                                                             \
+  /* ES6 #sec-integerindexedelementget with the additional assumption that */  \
+  /* {kIndex} is a Smi within the arrray length. */                            \
+  TFS(UnsafeIntegerIndexedElementGet, kArray, kIndex, kFunctionName)           \
+  /* ES6 #sec-integerindexedelementset with the additional assumption that */  \
+  /* {kIndex} is a Smi. */                                                     \
+  TFS(IntegerIndexedElementSet, kArray, kIndex, kValue, kFunctionName)         \
   /* ES6 #sec-typedarray-buffer-byteoffset-length */                           \
   TFJ(TypedArrayConstructByArrayBuffer, 5, kHolder, kBuffer, kByteOffset,      \
       kLength, kElementSize)                                                   \

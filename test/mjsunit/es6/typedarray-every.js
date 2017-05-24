@@ -86,15 +86,16 @@ function TestTypedArrayForEach(constructor) {
   // empty after neutering it.
   count = 0;
   a = new constructor(3);
-  result = a.every(function (n, index, array) {
-    assertFalse(array[index] === undefined);  // don't get here if neutered
-    if (count > 0) %ArrayBufferNeuter(array.buffer);
-    array[index] = n + 1;
-    count++;
-    return count > 1 ? array[index] === undefined : true;
-  });
+  assertThrows(function () {
+    a.every(function (n, index, array) {
+      assertFalse(array[index] === undefined);  // don't get here if neutered
+      if (count > 0) %ArrayBufferNeuter(array.buffer);
+      array[index] = n + 1;
+      count++;
+      return count > 1 ? array[index] === undefined : true;
+    });
+  }, TypeError);
   assertEquals(2, count);
-  assertEquals(true, result);
   CheckTypedArrayIsNeutered(a);
   assertEquals(undefined, a[0]);
 
