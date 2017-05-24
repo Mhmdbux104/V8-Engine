@@ -57,6 +57,10 @@
   # Issue 5495: enable the test when the constant field tracking in enabled.
   'const-field-tracking': [SKIP],
 
+  # Issue 6322: Pushing contexts in non-context registers.
+  'harmony/for-await-of': [FAIL],
+  'es6/regress/regress-6322': [FAIL],
+
   ##############################################################################
   # Too slow in debug mode with --stress-opt mode.
   'regress/regress-create-exception': [PASS, ['mode == debug', SKIP]],
