@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7259db82_61af6f8d",
+        "filename": "src/objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 19049,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-24T07:46:25Z",
+      "side": 1,
+      "message": "I just realized that the GC folks might not be too happy about this given there plans for concurrent marking.",
+      "revId": "2b4276a5c31c53febd0922abb32f26603825f118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
