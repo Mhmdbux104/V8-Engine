@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "697c85a6_cfd34229",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-24T09:24:45Z",
+      "side": 1,
+      "message": "\u003d FLAG_track_double_fields \u0026\u0026 !FLAG_unbox_double_fields;",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81775ef5_36c13254",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-24T09:24:45Z",
+      "side": 1,
+      "message": "Branch(IsMutableHeapNumber(field), ...);",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691104b7_e361d201",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-24T09:24:45Z",
+      "side": 1,
+      "message": "If the allocation of a mutable heap number cause a GC then JSObjectVerify will report an error because undefined value is not expected for double fields - only the mutable heap number is allowed. Similar issue may happen for the smi fields for which undefined value is also not expected.\n\nHow about the following:\n1) copy everything from the boilerplate as is without write barriers  and while doing that figure out the offset of the first and last double fields if any.\n2) if there were mutable heap numbers, do another pass from first to last double fields and reallocate the mutable heap numbers.",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18428f59_0019f930",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-24T09:24:45Z",
+      "side": 1,
+      "message": "Branch(IsMutableHeapNumber(field), ...);",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f6488b_186f62c0",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-24T09:24:45Z",
+      "side": 1,
+      "message": "field_index makes sense only for properties with kField location, for kDescriptor location it\u0027s always zero. So if nof_inobject_properties is zero the code below will print stuff for non-field properties.",
+      "revId": "488702611a1cd1ada563befc74cc4ea69fa64e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
