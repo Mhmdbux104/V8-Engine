@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3c9e8be_d00bb20e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-24T08:09:52Z",
+      "side": 0,
+      "message": "Done (halfway). I removed the accessor function {ShouldPopContext}. The internal field however is still used in the destructor of {ContextScope}. Removing it would cause stray PopContext bytecodes to be emitted when popping the {local_function_context} before the implicit return. I hence left the constructor argument and the internal field in place.",
+      "parentUuid": "44d0bd40_5638759d",
+      "range": {
+        "startLine": 452,
+        "startChar": 48,
+        "endLine": 452,
+        "endChar": 64
+      },
+      "revId": "44e4bb5225894d0df2880c56b4709f2e88728c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe454e1d_a02a1578",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "44e4bb5225894d0df2880c56b4709f2e88728c12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc2ada9_a97e7a01",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-24T08:09:52Z",
+      "side": 0,
+      "message": "Ack. :)",
+      "parentUuid": "fe454e1d_a02a1578",
+      "range": {
+        "startLine": 253,
+        "startChar": 16,
+        "endLine": 255,
+        "endChar": 36
+      },
+      "revId": "44e4bb5225894d0df2880c56b4709f2e88728c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
