@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "334298a3_e436285e",
+        "filename": "tools/testrunner/local/execution.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-05-24T09:07:05Z",
+      "side": 1,
+      "message": "This was yet another bug. In the old version we\u0027d also rerun the timed out tests as we\u0027d always end up in the else block.",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 6
+      },
+      "revId": "28ac17bfc9f89489e561c488a2d4ef6c1bf0108d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
