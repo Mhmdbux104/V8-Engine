@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "b6c574a5_57330eb4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-24T09:23:34Z",
+      "side": 0,
+      "message": "How about adding a similar ShouldPopContext function as mentioned above and DCHECKing here that the generator()-\u003eexecution_context() \u003d\u003d current-\u003econtext() || !ShoudPopContext() ?",
+      "range": {
+        "startLine": 457,
+        "startChar": 6,
+        "endLine": 457,
+        "endChar": 12
+      },
+      "revId": "44e4bb5225894d0df2880c56b4709f2e88728c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe454e1d_a02a1578",
         "filename": "test/cctest/interpreter/bytecode_expectations/ForAwaitOf.golden",
         "patchSetId": 5

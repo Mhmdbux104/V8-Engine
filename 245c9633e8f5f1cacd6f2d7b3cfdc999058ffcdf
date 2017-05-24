@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3ece6a57_9e110fd7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-24T09:23:34Z",
+      "side": 1,
+      "message": "Ahh right, makes sense. I have one more suggestion for using such a ShoudPopContext for a DCHECK (which would only be checked if Execute returned true).",
+      "parentUuid": "b563f72e_bda68aaf",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 79
+      },
+      "revId": "245c9633e8f5f1cacd6f2d7b3cfdc999058ffcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "406310fb_393cd828",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 5
