@@ -1215,7 +1215,7 @@ class ModuleDecoder : public Decoder {
     for (uint32_t i = 0; i < return_count; ++i) buffer[b++] = returns[i];
     for (uint32_t i = 0; i < param_count; ++i) buffer[b++] = params[i];
 
-    return new (zone) FunctionSig(return_count, param_count, buffer);
+    return FunctionSig::New(zone, return_count, param_count, buffer);
   }
 };
 

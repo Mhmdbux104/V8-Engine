@@ -730,7 +730,7 @@ class WasmRunnerBase : public HandleAndZoneScope {
       CHECK_NE(MachineType::None(), param);
       sig_types[idx++] = WasmOpcodes::ValueTypeFor(param);
     }
-    return new (&zone_) FunctionSig(return_count, param_count, sig_types);
+    return FunctionSig::New(&zone_, return_count, param_count, sig_types);
   }
 
   template <typename ReturnType, typename... ParamTypes>

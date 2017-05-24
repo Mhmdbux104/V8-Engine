@@ -61,7 +61,7 @@ MachineSignature* CallDescriptor::GetMachineSignature(Zone* zone) const {
   for (size_t i = 0; i < param_count; ++i) {
     types[current++] = GetParameterType(i);
   }
-  return new (zone) MachineSignature(return_count, param_count, types);
+  return MachineSignature::New(zone, return_count, param_count, types);
 }
 
 bool CallDescriptor::HasSameReturnLocationsAs(
