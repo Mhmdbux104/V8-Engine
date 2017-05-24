@@ -576,6 +576,7 @@ class ParserBase {
 
       ExpressionT pattern;
       int initializer_position;
+      int initializer_start_position = kNoSourcePosition;
       ExpressionT initializer;
     };
 
@@ -3807,7 +3808,10 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
 
     ExpressionT value = impl()->EmptyExpression();
     int initializer_position = kNoSourcePosition;
+    int initializer_start_position = kNoSourcePosition;
     if (Check(Token::ASSIGN)) {
+      initializer_start_position = peek_position();
+
       ExpressionClassifier classifier(this);
       value = ParseAssignmentExpression(var_context != kForStatement,
                                         CHECK_OK_CUSTOM(NullBlock));
@@ -3855,6 +3859,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
 
     typename DeclarationParsingResult::Declaration decl(
         pattern, initializer_position, value);
+    decl.initializer_start_position = initializer_start_position;
     if (var_context == kForStatement) {
       // Save the declaration for further handling in ParseForStatement.
       parsing_result->declarations.Add(decl);
