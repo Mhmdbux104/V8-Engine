@@ -7,6 +7,7 @@
 #include "src/factory.h"
 #include "src/isolate.h"
 #include "src/objects-inl.h"
+#include "src/objects/literal-objects-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -49,6 +50,27 @@ void BoilerplateDescription::set_backing_store_size(Isolate* isolate,
 
 bool BoilerplateDescription::has_number_of_properties() const {
   return length() % 2 != 0;
+}
+
+Handle<ClassBoilerplate> ClassBoilerplate::New(Isolate* isolate,
+                                               int static_methods_count,
+                                               int static_accessor_methods_count,
+                                               int instance_methods_count,
+                                               int instance_accessor_methods_count,
+                                               int start_position,
+                                               int end_position) {
+  int size = kDataStartIndex +
+             (static_methods_count + instance_methods_count) * kEntrySize;
+
+  Handle<ClassBoilerplate> desc =
+      Handle<ClassBoilerplate>::cast(isolate->factory()->NewFixedArray(size));
+  desc->set(kStaticMethodsCountIndex, Smi::FromInt(static_methods_count));
+  desc->set(kStaticAccessorMethodsCountIndex, Smi::FromInt(static_accessor_methods_count));
+  desc->set(kInstanceMethodsCountIndex, Smi::FromInt(instance_methods_count));
+  desc->set(kInstanceAccessorMethodsCountIndex, Smi::FromInt(instance_accessor_methods_count));
+  desc->set(kStartPositionIndex, Smi::FromInt(start_position));
+  desc->set(kEndPositionIndex, Smi::FromInt(end_position));
+  return desc;
 }
 
 }  // namespace internal

@@ -62,6 +62,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void GenerateBytecodeBody();
   void AllocateDeferredConstants(Isolate* isolate);
 
+  size_t AllocateSharedFunctionInfoEntry(FunctionLiteral* expr);
+
   DEFINE_AST_VISITOR_SUBCLASS_MEMBERS();
 
   // Dispatched from VisitBinaryOperation.
@@ -141,8 +143,10 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitArgumentsObject(Variable* variable);
   void VisitRestArgumentsArray(Variable* rest);
   void VisitCallSuper(Call* call);
-  void VisitClassLiteralProperties(ClassLiteral* expr, Register constructor,
-                                   Register prototype);
+  Handle<ClassBoilerplate> BuildClassBoilerplate(Isolate* isolate,
+                                                 ClassLiteral* expr);
+  void VisitClassLiteralProperties(ClassLiteral* expr,
+                                   const RegisterList& args);
   void BuildClassLiteralNameProperty(ClassLiteral* expr, Register constructor);
   void BuildClassLiteral(ClassLiteral* expr);
   void VisitThisFunctionVariable(Variable* variable);
@@ -237,6 +241,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       native_function_literals_;
   ZoneVector<std::pair<ObjectLiteral*, size_t>> object_literals_;
   ZoneVector<std::pair<ArrayLiteral*, size_t>> array_literals_;
+  ZoneVector<std::pair<ClassLiteral*, size_t>> class_literals_;
 
   ControlScope* execution_control_;
   ContextScope* execution_context_;

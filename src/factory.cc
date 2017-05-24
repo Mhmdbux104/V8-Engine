@@ -2922,16 +2922,20 @@ void Factory::SetStrictFunctionInstanceDescriptor(Handle<Map> map,
 }
 
 Handle<Map> Factory::CreateClassFunctionMap(Handle<JSFunction> empty_function) {
-  Handle<Map> map = NewMap(JS_FUNCTION_TYPE, JSFunction::kSize);
+  const int kInobjectPropertiesCount = 0;
+  Handle<Map> map = NewMap(
+      JS_FUNCTION_TYPE,
+      JSFunction::kSize + kInobjectPropertiesCount * kPointerSize);
   SetClassFunctionInstanceDescriptor(map);
   map->set_is_constructor(true);
   map->set_is_callable();
+  map->SetInObjectProperties(kInobjectPropertiesCount);
   Map::SetPrototype(map, empty_function);
   return map;
 }
 
 void Factory::SetClassFunctionInstanceDescriptor(Handle<Map> map) {
-  Map::EnsureDescriptorSlack(map, 2);
+  Map::EnsureDescriptorSlack(map, 5);
 
   PropertyAttributes rw_attribs =
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE);
@@ -2955,6 +2959,19 @@ void Factory::SetClassFunctionInstanceDescriptor(Handle<Map> map) {
         Handle<Name>(Name::cast(prototype->name())), prototype, rw_attribs);
     map->AppendDescriptor(&d);
   }
+//  int field_index = 0;
+//  {
+//    PropertyAttributes attribs = DONT_ENUM;
+//    Handle<FieldType> type_any = FieldType::Any(isolate());
+//    Descriptor d = Descriptor::DataField(class_start_position_symbol(),
+//                                         field_index++, attribs, kConst,
+//                                         Representation::Smi(), type_any);
+//    map->AppendDescriptor(&d);
+//    d = Descriptor::DataField(class_end_position_symbol(),
+//                              field_index++, attribs, kConst,
+//                              Representation::Smi(), type_any);
+//    map->AppendDescriptor(&d);
+//  }
 }
 
 }  // namespace internal

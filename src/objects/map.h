@@ -490,7 +490,8 @@ class Map : public HeapObject {
 
   // Returns a copy of the map, with all transitions dropped from the
   // instance descriptors.
-  static Handle<Map> Copy(Handle<Map> map, const char* reason);
+  static Handle<Map> Copy(Handle<Map> map, const char* reason,
+                          int descriptor_slack = 0);
   static Handle<Map> Create(Isolate* isolate, int inobject_properties);
 
   // Returns the next free property index (only valid for FAST MODE).

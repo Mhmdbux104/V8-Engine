@@ -16,6 +16,7 @@
 #include "src/interpreter/bytecode-register-allocator.h"
 #include "src/interpreter/control-flow-builders.h"
 #include "src/objects-inl.h"
+#include "src/objects/literal-objects-inl.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/token.h"
 
@@ -719,6 +720,7 @@ BytecodeGenerator::BytecodeGenerator(CompilationInfo* info)
       native_function_literals_(0, info->zone()),
       object_literals_(0, info->zone()),
       array_literals_(0, info->zone()),
+      class_literals_(0, info->zone()),
       execution_control_(nullptr),
       execution_context_(nullptr),
       execution_result_(nullptr),
@@ -784,6 +786,14 @@ void BytecodeGenerator::AllocateDeferredConstants(Isolate* isolate) {
     Handle<ConstantElementsPair> constant_elements =
         array_literal->GetOrBuildConstantElements(isolate);
     builder()->SetDeferredConstantPoolEntry(literal.second, constant_elements);
+  }
+
+  // Build class literal boilerplates.
+  for (std::pair<ClassLiteral*, size_t> literal : class_literals_) {
+    ClassLiteral* class_literal = literal.first;
+    Handle<ClassBoilerplate> class_boilerplate =
+        BuildClassBoilerplate(isolate, class_literal);
+    builder()->SetDeferredConstantPoolEntry(literal.second, class_boilerplate);
   }
 }
 
@@ -1554,43 +1564,59 @@ void BytecodeGenerator::VisitDebuggerStatement(DebuggerStatement* stmt) {
   builder()->Debugger();
 }
 
+size_t BytecodeGenerator::AllocateSharedFunctionInfoEntry(
+    FunctionLiteral* expr) {
+  size_t entry = builder()->AllocateDeferredConstantPoolEntry();
+  function_literals_.push_back(std::make_pair(expr, entry));
+  return entry;
+}
+
 void BytecodeGenerator::VisitFunctionLiteral(FunctionLiteral* expr) {
   uint8_t flags = CreateClosureFlags::Encode(
       expr->pretenure(), closure_scope()->is_function_scope());
-  size_t entry = builder()->AllocateDeferredConstantPoolEntry();
+  size_t entry = AllocateSharedFunctionInfoEntry(expr);
   int slot_index = feedback_index(expr->LiteralFeedbackSlot());
   builder()->CreateClosure(entry, slot_index, flags);
-  function_literals_.push_back(std::make_pair(expr, entry));
 }
 
 void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
+  size_t class_boilerplate_entry =
+      builder()->AllocateDeferredConstantPoolEntry();
+  class_literals_.push_back(std::make_pair(expr, class_boilerplate_entry));
+
   VisitDeclarations(expr->scope()->declarations());
-  Register constructor = VisitForRegisterValue(expr->constructor());
+
+  int dynamic_arguments_count = 0;
+  for (int i = 0; i < expr->properties()->length(); i++) {
+    ClassLiteral::Property* property = expr->properties()->at(i);
+    if (property->is_computed_name()) {
+      ++dynamic_arguments_count;
+    }
+    ++dynamic_arguments_count;
+  }
+
   {
     RegisterAllocationScope register_scope(this);
-    RegisterList args = register_allocator()->NewRegisterList(4);
+    RegisterList args =
+        register_allocator()->NewRegisterList(3 + dynamic_arguments_count);
     VisitForAccumulatorValueOrTheHole(expr->extends());
+    builder()->StoreAccumulatorInRegister(args[2]);
+
+    VisitClassLiteralProperties(expr, args);
+
+    VisitForRegisterValue(expr->constructor(), args[1]);
+    // TODO(ishell): pass FunctionLiteral::NeedsHomeObject(expr->constructor())
+    // to DefineClass.
+
     builder()
-        ->StoreAccumulatorInRegister(args[0])
-        .MoveRegister(constructor, args[1])
-        .LoadLiteral(Smi::FromInt(expr->start_position()))
-        .StoreAccumulatorInRegister(args[2])
-        .LoadLiteral(Smi::FromInt(expr->end_position()))
-        .StoreAccumulatorInRegister(args[3])
+        ->LoadConstantPoolEntry(class_boilerplate_entry)
+        .StoreAccumulatorInRegister(args[0])
         .CallRuntime(Runtime::kDefineClass, args);
   }
-  Register prototype = register_allocator()->NewRegister();
-  builder()->StoreAccumulatorInRegister(prototype);
 
-  if (FunctionLiteral::NeedsHomeObject(expr->constructor())) {
-    // Prototype is already in the accumulator.
-    builder()->StoreHomeObjectProperty(
-        constructor, feedback_index(expr->HomeObjectSlot()), language_mode());
-  }
+  //  BuildClassLiteralNameProperty(expr, constructor);
+  //  builder()->CallRuntime(Runtime::kToFastProperties, constructor);
 
-  VisitClassLiteralProperties(expr, constructor, prototype);
-  BuildClassLiteralNameProperty(expr, constructor);
-  builder()->CallRuntime(Runtime::kToFastProperties, constructor);
   // Assign to class variable.
   if (expr->class_variable_proxy() != nullptr) {
     VariableProxy* proxy = expr->class_variable_proxy();
@@ -1613,81 +1639,118 @@ void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr) {
   }
 }
 
-void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
-                                                    Register constructor,
-                                                    Register prototype) {
-  RegisterAllocationScope register_scope(this);
-  RegisterList args = register_allocator()->NewRegisterList(4);
-  Register receiver = args[0], key = args[1], value = args[2], attr = args[3];
+Handle<ClassBoilerplate> BytecodeGenerator::BuildClassBoilerplate(
+    Isolate* isolate, ClassLiteral* expr) {
+  int static_methods_count = 0;
+  int static_accessor_methods_count = 0;
+  int instance_methods_count = 0;
+  int instance_accessor_methods_count = 0;
 
-  bool attr_assigned = false;
-  Register old_receiver = Register::invalid_value();
+  for (int i = 0; i < expr->properties()->length(); i++) {
+    ClassLiteral::Property* property = expr->properties()->at(i);
+    ClassLiteral::Property::Kind kind = property->kind();
+    if (property->is_static()) {
+      ++static_methods_count;
+      if (kind == ClassLiteral::Property::GETTER ||
+          kind == ClassLiteral::Property::SETTER) {
+        ++static_accessor_methods_count;
+      }
+    } else {
+      ++instance_methods_count;
+      if (kind == ClassLiteral::Property::GETTER ||
+          kind == ClassLiteral::Property::SETTER) {
+        ++instance_accessor_methods_count;
+      }
+    }
+  }
 
-  // Create nodes to store method values into the literal.
+  Handle<ClassBoilerplate> class_boilerplate = ClassBoilerplate::New(
+      isolate, static_methods_count, static_accessor_methods_count,
+      instance_methods_count, instance_accessor_methods_count,
+      expr->start_position(), expr->end_position());
+
+  // Fill in class boilerplate.
+  int dynamic_argument_index = 0;
+  int static_methods_index = 0;
+  int instance_methods_index = 0;
+  Handle<Object> undefined_value = isolate->factory()->undefined_value();
+
   for (int i = 0; i < expr->properties()->length(); i++) {
     ClassLiteral::Property* property = expr->properties()->at(i);
 
-    // Set-up receiver.
-    Register new_receiver = property->is_static() ? constructor : prototype;
-    if (new_receiver != old_receiver) {
-      builder()->MoveRegister(new_receiver, receiver);
-      old_receiver = new_receiver;
-    }
+    DCHECK(property->value()->IsFunctionLiteral());
+    FunctionLiteral* method_literal = property->value()->AsFunctionLiteral();
 
-    BuildLoadPropertyKey(property, key);
-    if (property->is_static() && property->is_computed_name()) {
-      // The static prototype property is read only. We handle the non computed
-      // property name case in the parser. Since this is the only case where we
-      // need to check for an own read only property we special case this so we
-      // do not need to do this for every property.
-      BytecodeLabel done;
-      builder()
-          ->LoadLiteral(ast_string_constants()->prototype_string())
-          .CompareOperation(Token::Value::EQ_STRICT, key)
-          .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &done)
-          .CallRuntime(Runtime::kThrowStaticPrototypeError)
-          .Bind(&done);
-    }
-
-    VisitForRegisterValue(property->value(), value);
-    VisitSetHomeObject(value, receiver, property);
-
-    if (!attr_assigned) {
-      builder()
-          ->LoadLiteral(Smi::FromInt(DONT_ENUM))
-          .StoreAccumulatorInRegister(attr);
-      attr_assigned = true;
-    }
-
+    MethodFlags::MethodKind method_kind;
     switch (property->kind()) {
-      case ClassLiteral::Property::METHOD: {
-        DataPropertyInLiteralFlags flags = DataPropertyInLiteralFlag::kDontEnum;
-        if (property->NeedsSetFunctionName()) {
-          flags |= DataPropertyInLiteralFlag::kSetFunctionName;
-        }
-
-        FeedbackSlot slot = property->GetStoreDataPropertySlot();
-        DCHECK(!slot.IsInvalid());
-
-        builder()
-            ->LoadAccumulatorWithRegister(value)
-            .StoreDataPropertyInLiteral(receiver, key, flags,
-                                        feedback_index(slot));
+      case ClassLiteral::Property::METHOD:
+        method_kind = MethodFlags::kNormal;
         break;
-      }
-      case ClassLiteral::Property::GETTER: {
-        builder()->CallRuntime(Runtime::kDefineGetterPropertyUnchecked, args);
+      case ClassLiteral::Property::GETTER:
+        method_kind = MethodFlags::kGetter;
         break;
-      }
-      case ClassLiteral::Property::SETTER: {
-        builder()->CallRuntime(Runtime::kDefineSetterPropertyUnchecked, args);
+      case ClassLiteral::Property::SETTER:
+        method_kind = MethodFlags::kSetter;
         break;
-      }
-      case ClassLiteral::Property::FIELD: {
+      case ClassLiteral::Property::FIELD:
+        // method_kind = MethodFlags::kNormal;  // To please the compiler.
         UNREACHABLE();
         break;
+    }
+
+    Handle<Object> name;
+    unsigned computed_name_index = MethodFlags::kInvalidComputedNameIndex;
+    if (property->is_computed_name()) {
+      computed_name_index = dynamic_argument_index++;
+      name = undefined_value;
+    } else {
+      name = property->key()->AsLiteral()->value();
+    }
+
+    int flags = MethodFlags::Encode(
+        FunctionLiteral::NeedsHomeObject(method_literal), method_kind,
+        property->NeedsSetFunctionName(), computed_name_index);
+
+    if (property->is_static()) {
+      class_boilerplate->set_static_method(static_methods_index++, flags, *name,
+                                           dynamic_argument_index++);
+    } else {
+      class_boilerplate->set_instance_method(instance_methods_index++, flags,
+                                             *name, dynamic_argument_index++);
+    }
+  }
+  DCHECK_EQ(static_methods_count, static_methods_index);
+  DCHECK_EQ(instance_methods_count, instance_methods_index);
+  return class_boilerplate;
+}
+
+void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
+                                                    const RegisterList& args) {
+  const int kFirstComputedNameIndex = 3;
+  int dynamic_argument_index = 0;
+
+  // Create nodes to compute method names that are not known at compile time.
+  for (int i = 0; i < expr->properties()->length(); i++) {
+    ClassLiteral::Property* property = expr->properties()->at(i);
+    if (property->is_computed_name()) {
+      Register key = args[kFirstComputedNameIndex + dynamic_argument_index++];
+      BuildLoadPropertyKey(property, key);
+      if (property->is_static()) {
+        // The static prototype property is read only. We handle the non
+        // computed property name case in the parser. Since this is the only
+        // case where we need to check for an own read only property we special
+        // case this so we do not need to do this for every property.
+        BytecodeLabel done;
+        builder()
+            ->LoadLiteral(ast_string_constants()->prototype_string())
+            .CompareOperation(Token::Value::EQ_STRICT, key)
+            .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &done)
+            .CallRuntime(Runtime::kThrowStaticPrototypeError)
+            .Bind(&done);
       }
     }
+    Register value = args[kFirstComputedNameIndex + dynamic_argument_index++];
+    VisitForRegisterValue(property->value(), value);
   }
 }
 

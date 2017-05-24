@@ -6,6 +6,7 @@
 
 #include <stdlib.h>
 #include <limits>
+#include <unordered_map>
 
 #include "src/accessors.h"
 #include "src/arguments.h"
@@ -14,6 +15,7 @@
 #include "src/frames-inl.h"
 #include "src/isolate-inl.h"
 #include "src/messages.h"
+#include "src/objects/literal-objects-inl.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {
@@ -105,10 +107,362 @@ RUNTIME_FUNCTION(Runtime_HomeObjectSymbol) {
   return isolate->heap()->home_object_symbol();
 }
 
-static MaybeHandle<Object> DefineClass(Isolate* isolate,
-                                       Handle<Object> super_class,
-                                       Handle<JSFunction> constructor,
-                                       int start_position, int end_position) {
+namespace {
+
+const int kFirstComputedNameArgumentIndex = 3;
+
+enum PropertiesKind {
+  kStaticProperties,
+  kInstanceProperties,
+};
+
+class AccessorPairAllocator {
+ public:
+  AccessorPairAllocator(Isolate* isolate, int capacity)
+    : isolate_(isolate),
+      index_(0) {
+    if (capacity > 0) {
+      storage_ = isolate->factory()->NewFixedArray(
+          capacity * kAccessorPairSizeInWords);
+    }
+  }
+
+  ~AccessorPairAllocator() {
+    if (!storage_.is_null()) {
+      int elements_to_trim = storage_->length() - index_;
+      Heap* heap = isolate_->heap();
+      heap->RightTrimFixedArray(*storage_, elements_to_trim);
+      STATIC_ASSERT(FixedArray::kHeaderSize == 2 * kPointerSize);
+      storage_->set_map_no_write_barrier(heap->two_pointer_filler_map());
+    }
+  }
+
+  AccessorPair* NewAccessorPair() {
+    // Since we are "allocating" objects inside fixed array no GC is allowed.
+    DCHECK(!AllowHeapAllocation::IsAllowed());
+    DCHECK(!storage_.is_null());
+    DCHECK_LE(index_ + kAccessorPairSizeInWords, storage_->length());
+    int offset = storage_->OffsetOfElementAt(index_);
+    Address tagged_storage_address = reinterpret_cast<byte*>(*storage_);
+    AccessorPair* pair =
+        reinterpret_cast<AccessorPair*>(tagged_storage_address + offset);
+    index_ += kAccessorPairSizeInWords;
+    pair->set_map_no_write_barrier(isolate_->heap()->accessor_pair_map());
+    return pair;
+  }
+
+ private:
+  static const int kAccessorPairSizeInWords = 3;
+  STATIC_ASSERT(AccessorPair::kSize == kAccessorPairSizeInWords * kPointerSize);
+
+  Isolate* isolate_;
+  Handle<FixedArray> storage_;
+  int index_;
+};
+
+
+template<PropertiesKind properties_kind>
+void AddDescriptorsByTemplate(Isolate* isolate, Handle<Map> map,
+                              Handle<ClassBoilerplate> class_boilerplate,
+                              Handle<JSObject> receiver,
+                              PropertiesKind properties_kind1, Arguments& args) {
+//  Factory* factory = isolate->factory();
+  Handle<DescriptorArray> descriptors(map->instance_descriptors(), isolate);
+
+  int properties_count = properties_kind == kStaticProperties
+                             ? class_boilerplate->static_methods_count()
+                             : class_boilerplate->instance_methods_count();
+
+  int accessor_methods_count = properties_kind == kStaticProperties
+                             ? class_boilerplate->static_accessor_methods_count()
+                             : class_boilerplate->instance_accessor_methods_count();
+
+  AccessorPairAllocator accessor_pair_allocator(isolate,
+                                                accessor_methods_count);
+  // Since we put raw pointers into the hash table.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+
+  std::unordered_map<Name*, int> descriptor_table;
+
+  bool have_seen_computed_name = false;
+  int number_of_own_descriptors = map->NumberOfOwnDescriptors();
+
+  // Add existing descriptors to the table.
+  for (int i = 0; i < number_of_own_descriptors; i++) {
+    Name* name = descriptors->GetKey(i);
+    descriptor_table.insert(std::make_pair(name, i));
+  }
+  descriptors->SetNumberOfDescriptors(number_of_own_descriptors + properties_count);
+
+  for (int i = 0; i < properties_count; i++) {
+    HandleScope scope(isolate);
+    int flags;
+    Object* raw_name;
+    Handle<Object> maybe_name;
+    int closure_argument_index;
+    {
+      std::tie(flags, raw_name, closure_argument_index) =
+          properties_kind == kStaticProperties
+              ? class_boilerplate->static_method(i)
+              : class_boilerplate->instance_method(i);
+
+      unsigned computed_name_index =
+          MethodFlags::ComputedNameIndexBits::decode(flags);
+
+      if (computed_name_index != MethodFlags::kInvalidComputedNameIndex) {
+        have_seen_computed_name = true;
+        maybe_name =
+            args.at(computed_name_index + kFirstComputedNameArgumentIndex);
+      } else {
+        maybe_name = Handle<Object>(&raw_name);
+      }
+    }
+    if (!maybe_name->IsName()) {
+      // TODO(ishell): handle this case.
+      continue;
+    }
+    Handle<Name> name = Handle<Name>::cast(maybe_name);
+
+    MethodFlags::MethodKind method_kind =
+        MethodFlags::MethodKindBits::decode(flags);
+
+    PropertyAttributes attribs = DONT_ENUM;
+
+    Handle<JSFunction> method = args.at<JSFunction>(
+        closure_argument_index + kFirstComputedNameArgumentIndex);
+
+//    if (MethodFlags::NeedsSetFunctionNameBits::decode(flags)) {
+//      JSFunction::SetName(method, name, isolate->factory()->empty_string());
+//    }
+//    if (MethodFlags::NeedsHomeObjectBits::decode(flags)) {
+//      JSObject::DefinePropertyOrElementIgnoreAttributes(
+//          method, factory->home_object_symbol(), receiver, DONT_ENUM)
+//          .Check();
+//    }
+
+    Descriptor d;
+    AccessorPair* raw_pair;
+    if (have_seen_computed_name || method_kind != MethodFlags::kNormal) {
+      DCHECK_EQ(*descriptors, map->instance_descriptors());
+      auto iter = descriptor_table.find(*name);
+      if (iter != descriptor_table.end()) {
+        int descriptor = iter->second;
+
+        // Replace existing descriptor.
+        if (method_kind != MethodFlags::kNormal) {
+          {
+            Object* value = descriptors->GetValue(descriptor);
+            if (value->IsAccessorPair()) {
+              // Update existing accessor pair in-place.
+              raw_pair = AccessorPair::cast(value);
+            } else {
+              // Create new accessor pair.
+              raw_pair = accessor_pair_allocator.NewAccessorPair();
+            }
+          }
+          if (method_kind == MethodFlags::kGetter) {
+            raw_pair->set_getter(*method);
+          } else {
+            DCHECK_EQ(MethodFlags::kSetter, method_kind);
+            raw_pair->set_setter(*method);
+          }
+          Handle<AccessorPair> pair(&raw_pair);
+          d = Descriptor::AccessorConstant(name, pair, attribs);
+
+        } else {
+          d = Descriptor::DataConstant(name, method, attribs);
+        }
+        // Update existing descriptor preserving the sorted key index.
+//        int sorted_key_index = descriptors->GetSortedKeyIndex(descriptor);
+        descriptors->Set(descriptor, &d);
+//        descriptors->SetSortedKey(descriptor, sorted_key_index);
+        continue;
+      }
+      // Proceed appending a new descriptor.
+    }
+
+    if (method_kind == MethodFlags::kNormal) {
+      d = Descriptor::DataConstant(name, method, attribs);
+    } else {
+      raw_pair = accessor_pair_allocator.NewAccessorPair();
+      if (method_kind == MethodFlags::kGetter) {
+        raw_pair->set_getter(*method);
+      } else {
+        DCHECK_EQ(MethodFlags::kSetter, method_kind);
+        raw_pair->set_setter(*method);
+      }
+      Handle<AccessorPair> pair(&raw_pair);
+      d = Descriptor::AccessorConstant(name, pair, attribs);
+    }
+    DCHECK_EQ(number_of_own_descriptors, descriptor_table.size());
+    descriptor_table.insert(std::make_pair(*name, number_of_own_descriptors));
+    descriptors->Set(number_of_own_descriptors++, &d);
+  }
+
+//  if (properties_kind == kStaticProperties) {
+//    DCHECK_EQ(*descriptors, map->instance_descriptors());
+//    // Set class name accessor if the "name" method was not added yet.
+//    Handle<String> name = factory->name_string();
+//    auto iter = descriptor_table.find(*name);
+//    if (iter != descriptor_table.end()) {
+//      int descriptor = iter->second;
+//      PropertyAttributes attribs =
+//          static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
+//      Handle<AccessorInfo> accessor_info =
+//          Accessors::FunctionNameInfo(isolate, attribs);
+//      DCHECK_EQ(*name, accessor_info->name());
+//      Descriptor d = Descriptor::AccessorConstant(name, accessor_info, attribs);
+//
+//      DCHECK_EQ(number_of_own_descriptors, descriptor_table.size());
+//      descriptor_table.insert(std::make_pair(*name, number_of_own_descriptors));
+//      descriptors->Set(number_of_own_descriptors++, &d);
+//    }
+//  }
+
+  descriptors->SetNumberOfDescriptors(number_of_own_descriptors);
+  map->SetNumberOfOwnDescriptors(number_of_own_descriptors);
+  descriptors->Sort();
+}
+
+Handle<JSObject> CreateClassPrototype(
+    Isolate* isolate, Handle<ClassBoilerplate> class_boilerplate,
+    Handle<Object> prototype_parent, Handle<JSFunction> constructor,
+    Arguments& args) {
+  Factory* factory = isolate->factory();
+
+  // Reserve in-object space for "constructor" property.
+  const int kInobjectFields = 1;
+
+  Handle<Map> map = factory->NewMap(
+      JS_OBJECT_TYPE, JSObject::kHeaderSize + kInobjectFields * kPointerSize);
+  map->set_is_prototype_map(true);
+  map->SetInObjectProperties(kInobjectFields);
+  Map::SetPrototype(map, prototype_parent);
+  map->SetConstructor(*constructor);
+
+  // Reserve descriptor space for "constructor" and instance methods.
+  Map::EnsureDescriptorSlack(map,
+                             1 + class_boilerplate->instance_methods_count());
+
+  int field_index = 0;
+  {
+    // Add constructor field.
+    PropertyAttributes attribs = DONT_ENUM;
+    Handle<FieldType> type_any = FieldType::Any(isolate);
+    Descriptor d = Descriptor::DataField(factory->constructor_string(),
+                                         field_index++, attribs, kConst,
+                                         Representation::Tagged(), type_any);
+    map->AppendDescriptor(&d);
+  }
+
+  // The size of the prototype object is known at this point.
+  // So we can create it now and then add the rest instance methods to the map.
+  Handle<JSObject> prototype = factory->NewJSObjectFromMap(map);
+  {
+    FieldIndex field_index = FieldIndex::ForDescriptor(*map, 0);
+    prototype->RawFastPropertyAtPut(field_index, *constructor);
+  }
+
+  AddDescriptorsByTemplate<kInstanceProperties>(isolate, map, class_boilerplate, prototype,
+                           kInstanceProperties, args);
+  return prototype;
+}
+
+Handle<JSFunction> CreateClassConstructor(
+    Isolate* isolate, Handle<ClassBoilerplate> class_boilerplate,
+    Handle<JSFunction> constructor, Handle<Object> constructor_parent,
+    Arguments& args) {
+  Factory* factory = isolate->factory();
+
+  int static_methods_count = class_boilerplate->static_methods_count();
+
+  // Reserve in-object space for "start_position" and "end_position" properties.
+  const int kInobjectFields = 0;
+
+  Handle<Map> map;
+  if (static_methods_count == 0) {
+    Handle<Map> class_function_map(
+        isolate->native_context()->class_function_map(), isolate);
+    map = Map::Copy(class_function_map, "New Class definition", 1);
+    if (!constructor_parent.is_null()) {
+      Map::SetPrototype(map, constructor_parent);
+    }
+
+  } else {
+    map = factory->NewMap(JS_FUNCTION_TYPE,
+                          JSFunction::kSize + kInobjectFields * kPointerSize);
+    map->set_is_constructor(true);
+    map->set_is_callable();
+    map->SetInObjectProperties(kInobjectFields);
+    if (!constructor_parent.is_null()) {
+      Map::SetPrototype(map, constructor_parent);
+    } else {
+      Handle<Object> empty_function(
+          isolate->native_context()->class_function_map()->prototype(), isolate);
+      Map::SetPrototype(map, empty_function);
+    }
+
+    // Reserve descriptor space for "length", "prototype", "start_position",
+    // "end_position", "name" and static methods.
+    Map::EnsureDescriptorSlack(map, 5 + static_methods_count);
+
+    int field_index = 0;
+    STATIC_ASSERT(JSFunction::kLengthDescriptorIndex == 0);
+    {
+      // Add length.
+      PropertyAttributes attribs =
+          static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
+      Handle<AccessorInfo> length =
+          Accessors::FunctionLengthInfo(isolate, attribs);
+      Descriptor d = Descriptor::AccessorConstant(
+          handle(Name::cast(length->name())), length, attribs);
+      map->AppendDescriptor(&d);
+    }
+    {
+      // Add prototype.
+      PropertyAttributes attribs =
+          static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
+      Handle<AccessorInfo> prototype =
+          Accessors::FunctionPrototypeInfo(isolate, attribs);
+      Descriptor d = Descriptor::AccessorConstant(
+          Handle<Name>(Name::cast(prototype->name())), prototype, attribs);
+      map->AppendDescriptor(&d);
+    }
+    {
+      PropertyAttributes attribs = DONT_ENUM;
+      Handle<FieldType> type_any = FieldType::Any(isolate);
+      Descriptor d = Descriptor::DataField(factory->class_start_position_symbol(),
+                                           field_index++, attribs, kConst,
+                                           Representation::Smi(), type_any);
+      map->AppendDescriptor(&d);
+      d = Descriptor::DataField(factory->class_end_position_symbol(),
+                                field_index++, attribs, kConst,
+                                Representation::Smi(), type_any);
+      map->AppendDescriptor(&d);
+    }
+  }
+
+//  // The size of the function object is known at this point.
+//  // So we can create it now and then add the rest static methods to the map.
+//  Handle<Context> context(isolate->context(), isolate);
+//  Handle<JSFunction> constructor =
+//      isolate->factory()->NewFunctionFromSharedFunctionInfo(
+//          map, constructor_shared_info, context);
+
+  AddDescriptorsByTemplate<kStaticProperties>(isolate, map, class_boilerplate, constructor,
+                           kStaticProperties, args);
+
+  DCHECK_EQ(constructor->map()->instance_size(), map->instance_size());
+  JSObject::MigrateToMap(constructor, map);
+
+  return constructor;
+}
+
+MaybeHandle<Object> DefineClass(
+    Isolate* isolate, Handle<ClassBoilerplate> class_boilerplate,
+    Handle<JSFunction> constructor, Handle<Object> super_class,
+    Arguments& args) {
   Handle<Object> prototype_parent;
   Handle<Object> constructor_parent;
 
@@ -142,59 +496,42 @@ static MaybeHandle<Object> DefineClass(Isolate* isolate,
     }
   }
 
-  Handle<Map> map =
-      isolate->factory()->NewMap(JS_OBJECT_TYPE, JSObject::kHeaderSize);
-  map->set_is_prototype_map(true);
-  Map::SetPrototype(map, prototype_parent);
-  map->SetConstructor(*constructor);
-  Handle<JSObject> prototype = isolate->factory()->NewJSObjectFromMap(map);
+  CreateClassConstructor(isolate, class_boilerplate, constructor,
+                         constructor_parent, args);
 
-  JSFunction::SetPrototype(constructor, prototype);
-  PropertyAttributes attribs =
-      static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
-  RETURN_ON_EXCEPTION(isolate,
-                      JSObject::SetOwnPropertyIgnoreAttributes(
-                          constructor, isolate->factory()->prototype_string(),
-                          prototype, attribs),
-                      Object);
-
-  if (!constructor_parent.is_null()) {
-    MAYBE_RETURN_NULL(JSObject::SetPrototype(constructor, constructor_parent,
-                                             false, Object::THROW_ON_ERROR));
-  }
-
-  JSObject::AddProperty(prototype, isolate->factory()->constructor_string(),
-                        constructor, DONT_ENUM);
+  Handle<JSObject> prototype = CreateClassPrototype(
+      isolate, class_boilerplate, prototype_parent, constructor, args);
+  constructor->set_prototype_or_initial_map(*prototype);
 
   // Install private properties that are used to construct the FunctionToString.
-  RETURN_ON_EXCEPTION(
-      isolate,
-      Object::SetProperty(
-          constructor, isolate->factory()->class_start_position_symbol(),
-          handle(Smi::FromInt(start_position), isolate), STRICT),
-      Object);
-  RETURN_ON_EXCEPTION(
-      isolate, Object::SetProperty(
-                   constructor, isolate->factory()->class_end_position_symbol(),
-                   handle(Smi::FromInt(end_position), isolate), STRICT),
-      Object);
-
-  // Caller already has access to constructor, so return the prototype.
-  return prototype;
+//  int start_position = class_boilerplate->start_position();
+//  RETURN_ON_EXCEPTION(
+//      isolate,
+//      Object::SetProperty(
+//          constructor, isolate->factory()->class_start_position_symbol(),
+//          handle(Smi::FromInt(start_position), isolate), STRICT),
+//      Object);
+//  int end_position = class_boilerplate->end_position();
+//  RETURN_ON_EXCEPTION(
+//      isolate, Object::SetProperty(
+//                   constructor, isolate->factory()->class_end_position_symbol(),
+//                   handle(Smi::FromInt(end_position), isolate), STRICT),
+//      Object);
+  return constructor;
 }
 
+}  // namespace
 
 RUNTIME_FUNCTION(Runtime_DefineClass) {
   HandleScope scope(isolate);
-  DCHECK_EQ(4, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, super_class, 0);
+  DCHECK_LE(kFirstComputedNameArgumentIndex, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(ClassBoilerplate, class_boilerplate, 0);
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, constructor, 1);
-  CONVERT_SMI_ARG_CHECKED(start_position, 2);
-  CONVERT_SMI_ARG_CHECKED(end_position, 3);
+  CONVERT_ARG_HANDLE_CHECKED(Object, super_class, 2);
 
-  RETURN_RESULT_OR_FAILURE(
-      isolate, DefineClass(isolate, super_class, constructor, start_position,
-                           end_position));
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           DefineClass(isolate, class_boilerplate, constructor,
+                                       super_class, args));
 }
 
 namespace {

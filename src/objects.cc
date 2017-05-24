@@ -9104,11 +9104,13 @@ Handle<Map> Map::CopyForTransition(Handle<Map> map, const char* reason) {
 }
 
 
-Handle<Map> Map::Copy(Handle<Map> map, const char* reason) {
+Handle<Map> Map::Copy(Handle<Map> map, const char* reason,
+                      int descriptor_slack) {
   Handle<DescriptorArray> descriptors(map->instance_descriptors());
   int number_of_own_descriptors = map->NumberOfOwnDescriptors();
   Handle<DescriptorArray> new_descriptors =
-      DescriptorArray::CopyUpTo(descriptors, number_of_own_descriptors);
+      DescriptorArray::CopyUpTo(descriptors, number_of_own_descriptors,
+                                descriptor_slack);
   Handle<LayoutDescriptor> new_layout_descriptor(map->GetLayoutDescriptor(),
                                                  map->GetIsolate());
   return CopyReplaceDescriptors(map, new_descriptors, new_layout_descriptor,
