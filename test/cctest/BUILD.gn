@@ -93,6 +93,7 @@ v8_executable("cctest") {
     "interpreter/test-source-positions.cc",
     "libplatform/test-tracing.cc",
     "libsampler/test-sampler.cc",
+    "liftoff/test-run-liftoff.cc",
     "parsing/test-parse-decision.cc",
     "parsing/test-preparser.cc",
     "parsing/test-scanner-streams.cc",

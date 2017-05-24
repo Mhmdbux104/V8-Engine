@@ -8,6 +8,7 @@
 #include "src/interpreter/interpreter.h"
 #include "src/interpreter/setup-interpreter.h"
 #include "src/isolate.h"
+#include "src/wasm/interpreter/setup-liftoff.h"
 
 namespace v8 {
 namespace internal {
@@ -27,6 +28,15 @@ void SetupIsolateDelegate::SetupInterpreter(
     interpreter::SetupInterpreter::InstallBytecodeHandlers(interpreter);
   } else {
     DCHECK(interpreter->IsDispatchTableInitialized());
+  }
+}
+
+void SetupIsolateDelegate::SetupLiftoff(wasm::Liftoff* liftoff,
+                                        bool create_heap_objects) {
+  if (create_heap_objects) {
+    wasm::SetupLiftoff::InstallOpcodeHandlers(liftoff);
+  } else {
+    DCHECK(liftoff->IsDispatchTableInitialized());
   }
 }
 

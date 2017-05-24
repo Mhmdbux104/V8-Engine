@@ -30,6 +30,13 @@ const Register kJavaScriptCallArgCountRegister = {Register::kCode_rax};
 const Register kJavaScriptCallNewTargetRegister = {Register::kCode_rdx};
 const Register kRuntimeCallFunctionRegister = {Register::kCode_rbx};
 const Register kRuntimeCallArgCountRegister = {Register::kCode_rax};
+const Register kLiftoffAccumulatorGpRegister = rax;
+const XMMRegister kLiftoffAccumulatorFpRegister = xmm0;
+const Register kLiftoffPcRegister = rbx;
+const Register kLiftoffSpRegister = rcx;
+const Register kLiftoffDispatchTableRegister = rdx;
+const Register kLiftoffSideTableRegister = rdi;
+const Register kLiftoffStackSizeRegister = kLiftoffSpRegister;
 
 // Default scratch register used by MacroAssembler (and other code that needs
 // a spare register). The register isn't callee save, and not used by the

@@ -51,6 +51,7 @@
 #include "src/v8.h"
 #include "src/v8threads.h"
 #include "src/vm-state-inl.h"
+#include "src/wasm/interpreter/liftoff.h"
 
 namespace v8 {
 namespace internal {
@@ -5135,6 +5136,7 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
     isolate_->builtins()->IterateBuiltins(v);
     v->Synchronize(VisitorSynchronization::kBuiltins);
     isolate_->interpreter()->IterateDispatchTable(v);
+    isolate_->liftoff()->IterateDispatchTable(v);
     v->Synchronize(VisitorSynchronization::kDispatchTable);
   }
 

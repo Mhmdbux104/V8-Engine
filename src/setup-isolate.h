@@ -2,6 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifndef V8_SETUP_ISOLATE_H
+#define V8_SETUP_ISOLATE_H
+
 namespace v8 {
 namespace internal {
 
@@ -12,6 +15,10 @@ class Isolate;
 namespace interpreter {
 class Interpreter;
 }  // namespace interpreter
+
+namespace wasm {
+class Liftoff;
+}  // namespace wasm
 
 // This class is an abstraction layer around initialization of components
 // that are either deserialized from the snapshot or generated from scratch.
@@ -36,6 +43,8 @@ class SetupIsolateDelegate {
   virtual void SetupInterpreter(interpreter::Interpreter* interpreter,
                                 bool create_heap_objects);
 
+  virtual void SetupLiftoff(wasm::Liftoff* liftoff, bool create_heap_objects);
+
  protected:
   static void SetupBuiltinsInternal(Isolate* isolate);
   static void AddBuiltin(Builtins* builtins, int index, Code* code);
@@ -43,3 +52,5 @@ class SetupIsolateDelegate {
 
 }  // namespace internal
 }  // namespace v8
+
+#endif  // V8_SETUP_ISOLATE_H
