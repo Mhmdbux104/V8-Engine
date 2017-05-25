@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "881d798c_fe7e8f25",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-25T16:41:16Z",
+      "side": 1,
+      "message": "I\u0027m not keen on relying on that fact implicitly here, but will leave TF reviewers to make the call.",
+      "parentUuid": "b42bd921_e7755d42",
+      "range": {
+        "startLine": 2109,
+        "startChar": 2,
+        "endLine": 2112,
+        "endChar": 3
+      },
+      "revId": "e9da145059ee0c9f754a4a2fe8467a70507f7e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8858d416_4d2ec60b",
         "filename": "src/v8.gyp",
         "patchSetId": 4
