@@ -244,6 +244,7 @@ Callable CodeFactory::StringFromCharCode(Isolate* isolate) {
   }
 
 TFS_BUILTIN(ToString)
+TFS_BUILTIN(ToPrimitiveToString)
 TFS_BUILTIN(Add)
 TFS_BUILTIN(Subtract)
 TFS_BUILTIN(Multiply)
@@ -294,6 +295,7 @@ TFS_BUILTIN(RegExpReplace)
 TFS_BUILTIN(RegExpSplit)
 TFS_BUILTIN(StringCharAt)
 TFS_BUILTIN(StringCharCodeAt)
+TFS_BUILTIN(StringConcat)
 TFS_BUILTIN(StringEqual)
 TFS_BUILTIN(StringLessThan)
 TFS_BUILTIN(StringLessThanOrEqual)
