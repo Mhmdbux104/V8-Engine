@@ -1134,7 +1134,8 @@ Reduction JSTypedLowering::ReduceJSToNumber(Node* node) {
 }
 
 Reduction JSTypedLowering::ReduceJSToStringInput(Node* input) {
-  if (input->opcode() == IrOpcode::kJSToString) {
+  if (input->opcode() == IrOpcode::kJSToString ||
+      input->opcode() == IrOpcode::kJSToPrimitiveToString) {
     // Recursively try to reduce the input first.
     Reduction result = ReduceJSToString(input);
     if (result.Changed()) return result;
@@ -1161,6 +1162,9 @@ Reduction JSTypedLowering::ReduceJSToStringInput(Node* input) {
 }
 
 Reduction JSTypedLowering::ReduceJSToString(Node* node) {
+  // Both JSToString and JSToPrimitiveToString applies this reduction.
+  DCHECK(node->opcode() == IrOpcode::kJSToString ||
+         node->opcode() == IrOpcode::kJSToPrimitiveToString);
   // Try to reduce the input first.
   Node* const input = node->InputAt(0);
   Reduction reduction = ReduceJSToStringInput(input);
@@ -2241,6 +2245,7 @@ Reduction JSTypedLowering::Reduce(Node* node) {
     case IrOpcode::kJSToNumber:
       return ReduceJSToNumber(node);
     case IrOpcode::kJSToString:
+    case IrOpcode::kJSToPrimitiveToString:
       return ReduceJSToString(node);
     case IrOpcode::kJSToObject:
       return ReduceJSToObject(node);
