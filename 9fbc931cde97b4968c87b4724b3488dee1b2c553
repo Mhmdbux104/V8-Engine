@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "009617e8_ef942d9f",
+        "filename": "test/inspector/debugger/step-into-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-05-25T23:04:10Z",
+      "side": 0,
+      "message": "A lot of steps gone. Let me play with it locally to get a feel.",
+      "range": {
+        "startLine": 818,
+        "startChar": 27,
+        "endLine": 818,
+        "endChar": 31
+      },
+      "revId": "9fbc931cde97b4968c87b4724b3488dee1b2c553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
