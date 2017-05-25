@@ -630,6 +630,7 @@
         'builtins/builtins-callsite.cc',
         'builtins/builtins-console.cc',
         'builtins/builtins-constructor.h',
+        'builtins/builtins-conversion-gen.h',
         'builtins/builtins-dataview.cc',
         'builtins/builtins-date.cc',
         'builtins/builtins-definitions.h',

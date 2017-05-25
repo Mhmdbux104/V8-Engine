@@ -67,6 +67,7 @@ class PlatformInterfaceDescriptor;
   V(StringCharAt)                          \
   V(StringCharCodeAt)                      \
   V(StringCompare)                         \
+  V(StringConcat)                          \
   V(SubString)                             \
   V(ForInPrepare)                          \
   V(GetProperty)                           \
@@ -275,6 +276,23 @@ static const int kMaxBuiltinRegisterParams = 5;
     data->InitializePlatformSpecific(0, nullptr);                       \
   }                                                                     \
                                                                         \
+ public:
+
+#define DECLARE_DESCRIPTOR_WITH_VARARGS(name, base)                            \
+  DECLARE_DESCRIPTOR_WITH_BASE(name, base)                                     \
+ protected:                                                                    \
+  void InitializePlatformIndependent(CallInterfaceDescriptorData* data)        \
+      override {                                                               \
+    MachineType machine_types[] = {MachineType::Int32()};                      \
+    data->InitializePlatformIndependent(arraysize(machine_types), arg_count(), \
+                                        NULL);                                 \
+  }                                                                            \
+  void InitializePlatformSpecific(CallInterfaceDescriptorData* data)           \
+      override {                                                               \
+    Register registers[] = {ArgumentsCountRegister()};                         \
+    data->InitializePlatformSpecific(arraysize(registers), registers);         \
+  }                                                                            \
+                                                                               \
  public:
 
 #define DEFINE_EMPTY_PARAMETERS()                       \
@@ -690,7 +708,6 @@ class ArrayNArgumentsConstructorDescriptor : public CallInterfaceDescriptor {
       ArrayNArgumentsConstructorDescriptor, CallInterfaceDescriptor)
 };
 
-
 class CompareDescriptor : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS(kLeft, kRight)
@@ -751,6 +768,15 @@ class StringCompareDescriptor : public CallInterfaceDescriptor {
 
   static const Register LeftRegister();
   static const Register RightRegister();
+};
+
+class StringConcatDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kArgumentsCount)
+  DECLARE_DESCRIPTOR_WITH_CUSTOM_FUNCTION_TYPE(StringConcatDescriptor,
+                                               CallInterfaceDescriptor)
+
+  static const Register ArgumentsCountRegister();
 };
 
 class SubStringDescriptor : public CallInterfaceDescriptor {
