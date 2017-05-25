@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b42bd921_e7755d42",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-05-25T15:51:14Z",
+      "side": 1,
+      "message": "technically, we don\u0027t need this new array or loop, because we could just return\n\n    \u0026environment()-\u003eLookupRegister(interpreter::Register(operand_base))\n\nand rely on the fact that the environment stores registers in sequential storage. Up to you (or TurboFan people) whether that\u0027s cleaner.",
+      "range": {
+        "startLine": 2109,
+        "startChar": 2,
+        "endLine": 2112,
+        "endChar": 3
+      },
+      "revId": "e9da145059ee0c9f754a4a2fe8467a70507f7e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8858d416_4d2ec60b",
         "filename": "src/v8.gyp",
         "patchSetId": 4
