@@ -6,6 +6,7 @@
 #include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/code-stub-assembler.h"
+#include "src/objects/hash-table.h"
 
 namespace v8 {
 namespace internal {
@@ -19,7 +20,53 @@ class CollectionsBuiltinsAssembler : public CodeStubAssembler {
 
  protected:
   Node* AllocateJSMap(Node* js_map_function);
+
+  template <typename CollectionType>
+  Node* AllocateOrderedHashTable();
 };
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler::AllocateOrderedHashTable() {
+  static const int kCapacity = CollectionType::kMinCapacity;
+  static const int kBucketCount = kCapacity / CollectionType::kLoadFactor;
+  static const int kFixedArrayLength = CollectionType::kHashTableStartIndex +
+                                       kBucketCount +
+                                       (kCapacity * CollectionType::kEntrySize);
+
+  // Allocate the table and add the proper map.
+  const ElementsKind elements_kind = FAST_HOLEY_ELEMENTS;
+  Node* const length_intptr = IntPtrConstant(kFixedArrayLength);
+  Node* const table = AllocateFixedArray(elements_kind, length_intptr);
+  Heap::RootListIndex map_index = Heap::kOrderedHashTableMapRootIndex;
+  DCHECK(Heap::RootIsImmortalImmovable(map_index));
+  StoreMapNoWriteBarrier(table, map_index);
+
+  // Initialize the OrderedHashTable fields.
+  const WriteBarrierMode barrier_mode = SKIP_WRITE_BARRIER;
+  StoreFixedArrayElement(table, CollectionType::kNumberOfElementsIndex,
+                         SmiConstant(0), barrier_mode);
+  StoreFixedArrayElement(table, CollectionType::kNumberOfDeletedElementsIndex,
+                         SmiConstant(0), barrier_mode);
+  StoreFixedArrayElement(table, CollectionType::kNumberOfBucketsIndex,
+                         SmiConstant(kBucketCount), barrier_mode);
+
+  // Fill the buckets with kNotFound.
+  Node* const not_found = SmiConstant(CollectionType::kNotFound);
+  for (int i = 0; i < kBucketCount; i++) {
+    StoreFixedArrayElement(table, CollectionType::kHashTableStartIndex + i,
+                           not_found, barrier_mode);
+  }
+
+  // Fill the data table with undefined.
+  static const int kDataTableIndex =
+      CollectionType::kHashTableStartIndex + kBucketCount;
+  for (int i = 0; i < kCapacity * CollectionType::kEntrySize; i++) {
+    StoreFixedArrayElement(table, kDataTableIndex + i, UndefinedConstant(),
+                           barrier_mode);
+  }
+
+  return table;
+}
 
 Node* CollectionsBuiltinsAssembler::AllocateJSMap(Node* js_map_function) {
   Node* const initial_map = LoadObjectField(
@@ -69,8 +116,9 @@ TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
   }
 
   BIND(&init);
-  // TODO(gsathya): Remove runtime call once OrderedHashTable is ported.
-  CallRuntime(Runtime::kMapInitialize, context, var_result.value());
+  Node* table = AllocateOrderedHashTable<OrderedHashMap>();
+  StoreObjectFieldNoWriteBarrier(var_result.value(), JSCollection::kTableOffset,
+                                 table);
 
   GotoIf(Word32Or(IsUndefined(iterable), IsNull(iterable)), &exit);
 
