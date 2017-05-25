@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8858d416_4d2ec60b",
+        "filename": "src/v8.gyp",
+        "patchSetId": 4
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1154620
+      },
+      "writtenOn": "2017-05-25T12:44:08Z",
+      "side": 1,
+      "message": "Move this to v8_builtins_generators like BUILD.gn",
+      "revId": "e9da145059ee0c9f754a4a2fe8467a70507f7e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
