@@ -77,5 +77,19 @@ TEST(Heap, OldGenerationSize) {
   }
 }
 
+TEST(Heap, RandomSeed) {
+  v8::Isolate::CreateParams create_params;
+  std::unique_ptr<v8::ArrayBuffer::Allocator> array_buffer_allocator(
+      v8::ArrayBuffer::Allocator::NewDefaultAllocator());
+  create_params.array_buffer_allocator = array_buffer_allocator.get();
+  v8::Isolate* isolate_a = v8::Isolate::New(create_params);
+  v8::Isolate* isolate_b = v8::Isolate::New(create_params);
+  EXPECT_NE(
+      reinterpret_cast<v8::internal::Isolate*>(isolate_a)->heap()->hash_seed(),
+      reinterpret_cast<v8::internal::Isolate*>(isolate_b)->heap()->hash_seed());
+  isolate_a->Dispose();
+  isolate_b->Dispose();
+}
+
 }  // namespace internal
 }  // namespace v8

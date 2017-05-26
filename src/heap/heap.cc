@@ -4785,6 +4785,11 @@ void Heap::Verify() {
 
   VerifySmisVisitor smis_visitor;
   IterateSmiRoots(&smis_visitor);
+  // IterateSmiRoots won't touch the hash seed, so it doesn't get serialized.
+  // Verify it anyways.
+  smis_visitor.VisitRootPointers(Root::kSmiRootList,
+                                 &roots_[kHashSeedRootIndex],
+                                 &roots_[kHashSeedRootIndex + 1]);
 
   new_space_->Verify();
 
@@ -5043,7 +5048,10 @@ void Heap::IterateWeakRoots(RootVisitor* v, VisitMode mode) {
 void Heap::IterateSmiRoots(RootVisitor* v) {
   // Acquire execution access since we are going to read stack limit values.
   ExecutionAccess access(isolate());
+  // Don't visit the hash seed, as this shouldn't be part of the snapshot ever.
   v->VisitRootPointers(Root::kSmiRootList, &roots_[kSmiRootsStart],
+                       &roots_[kHashSeedRootIndex]);
+  v->VisitRootPointers(Root::kSmiRootList, &roots_[kHashSeedRootIndex + 1],
                        &roots_[kRootListLength]);
   v->Synchronize(VisitorSynchronization::kSmiRootList);
 }
