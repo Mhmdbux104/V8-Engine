@@ -7885,8 +7885,7 @@ class JSObjectWalkVisitor {
  public:
   JSObjectWalkVisitor(ContextObject* site_context,
                       JSObject::DeepCopyHints hints)
-    : site_context_(site_context),
-      hints_(hints) {}
+      : site_context_(site_context), hints_(hints) {}
 
   MUST_USE_RESULT MaybeHandle<JSObject> StructureWalk(Handle<JSObject> object);
 
@@ -8043,14 +8042,13 @@ MaybeHandle<JSObject> JSObjectWalkVisitor<ContextObject>::StructureWalk(
       UNREACHABLE();
       break;
 
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size)                        \
-    case TYPE##_ELEMENTS:                                                    \
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype, size) case TYPE##_ELEMENTS:
 
-    TYPED_ARRAYS(TYPED_ARRAY_CASE)
+      TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
-    // Typed elements cannot be created using an object literal.
-    UNREACHABLE();
-    break;
+      // Typed elements cannot be created using an object literal.
+      UNREACHABLE();
+      break;
 
     case FAST_SMI_ELEMENTS:
     case FAST_HOLEY_SMI_ELEMENTS:
