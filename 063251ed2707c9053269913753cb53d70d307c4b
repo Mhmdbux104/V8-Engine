@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd813a1c_1d3098cd",
+        "filename": "src/base/logging.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1154620
+      },
+      "writtenOn": "2017-05-26T14:49:24Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 18
+      },
+      "revId": "063251ed2707c9053269913753cb53d70d307c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
