@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "847fff84_576efa50",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7970,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-26T09:15:49Z",
+      "side": 1,
+      "message": "Given that |copy| already contains all the data from |object| maybe it makes sense to stop touching the latter to improve memory access pattern.",
+      "revId": "5ae93e1ef50444793b713d6c7ef4fdc7eb5d8ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
