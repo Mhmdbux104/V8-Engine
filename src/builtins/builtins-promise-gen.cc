@@ -102,6 +102,8 @@ PromiseBuiltinsAssembler::CreatePromiseResolvingFunctions(
 Node* PromiseBuiltinsAssembler::NewPromiseCapability(Node* context,
                                                      Node* constructor,
                                                      Node* debug_event) {
+  CSA_ASSERT(this, IsConstructorMap(LoadMap(constructor)));
+
   if (debug_event == nullptr) {
     debug_event = TrueConstant();
   }
@@ -312,6 +314,7 @@ Node* PromiseBuiltinsAssembler::SpeciesConstructor(Node* context, Node* object,
 
   // 7. If IsConstructor(S) is true, return S.
   Label throw_error(this);
+  GotoIf(TaggedIsSmi(species), &throw_error);
   Node* species_bitfield = LoadMapBitField(LoadMap(species));
   GotoIfNot(Word32Equal(Word32And(species_bitfield,
                                   Int32Constant((1 << Map::kIsConstructor))),
