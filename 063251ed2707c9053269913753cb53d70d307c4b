@@ -22,6 +22,30 @@
       "revId": "063251ed2707c9053269913753cb53d70d307c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f307890_02e2d2d9",
+        "filename": "src/base/logging.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-26T16:06:30Z",
+      "side": 1,
+      "message": "Thanks!\n\nYou seem to be interested in such nasty C++11 corner cases, so feel free to comment on all the changes here.",
+      "parentUuid": "fd813a1c_1d3098cd",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 18
+      },
+      "revId": "063251ed2707c9053269913753cb53d70d307c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
