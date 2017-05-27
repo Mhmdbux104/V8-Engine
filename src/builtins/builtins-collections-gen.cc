@@ -6,6 +6,7 @@
 #include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/code-stub-assembler.h"
+#include "src/objects/hash-table.h"
 
 namespace v8 {
 namespace internal {
@@ -19,7 +20,153 @@ class CollectionsBuiltinsAssembler : public CodeStubAssembler {
 
  protected:
   Node* AllocateJSMap(Node* js_map_function);
+  Node* GetBucketCount(Node* table);
+  Node* GetExistingHash(Node* context, Node* key);
+  Node* EntryToIndex(Node* entry, Node* numBuckets);
+  Node* HashToEntry(Node* table, Node* hash, Node* numBuckets);
+  Node* MapGetKey(Node* table, Node* entry, Node* numBuckets);
+  Node* MapGetNext(Node* table, Node* entry, Node* numBuckets);
+  Node* MapGetEntry(Node* table, Node* numBuckets, Node* key, Node* hash);
+  Node* MapGetValue(Node* table, Node* entry, Node* numBuckets);
 };
+
+Node* CollectionsBuiltinsAssembler::GetBucketCount(Node* table) {
+  Node* const kNumberOfBucketsIndex =
+      IntPtrConstant(OrderedHashMap::kNumberOfBucketsIndex);
+  return LoadFixedArrayElement(table, kNumberOfBucketsIndex);
+}
+
+Node* CollectionsBuiltinsAssembler::EntryToIndex(Node* entry,
+                                                 Node* numBuckets) {
+  CSA_ASSERT(this, TaggedIsSmi(entry));
+  Node* const HashTableStartIndex =
+      SmiConstant(OrderedHashMap::kHashTableStartIndex);
+  Node* const DataTableStartIndex = SmiAdd(HashTableStartIndex, numBuckets);
+
+  Node* const EntrySize = SmiConstant(OrderedHashMap::kEntrySize);
+  Node* const DataTableEntryIndex = SmiMul(entry, EntrySize);
+
+  Node* const index = SmiAdd(DataTableStartIndex, DataTableEntryIndex);
+
+  return index;
+}
+
+Node* CollectionsBuiltinsAssembler::HashToEntry(Node* table, Node* hash,
+                                                Node* numBuckets) {
+  Node* const bucket = SmiAnd(hash, SmiSub(numBuckets, SmiConstant(1)));
+  Node* const index =
+      SmiAdd(SmiConstant(OrderedHashMap::kHashTableStartIndex), bucket);
+  const ParameterMode mode = SMI_PARAMETERS;
+  return LoadFixedArrayElement(table, index, 0, mode);
+}
+
+Node* CollectionsBuiltinsAssembler::MapGetValue(Node* table, Node* entry,
+                                                Node* numBuckets) {
+  CSA_ASSERT(this, TaggedIsSmi(entry));
+  Node* const index = EntryToIndex(entry, numBuckets);
+  const ParameterMode mode = SMI_PARAMETERS;
+  Node* const value =
+      LoadFixedArrayElement(table, SmiAdd(index, SmiConstant(1)), 0, mode);
+  return value;
+}
+
+Node* CollectionsBuiltinsAssembler::MapGetKey(Node* table, Node* entry,
+                                              Node* numBuckets) {
+  CSA_ASSERT(this, TaggedIsSmi(entry));
+  Node* const index = EntryToIndex(entry, numBuckets);
+  const ParameterMode mode = SMI_PARAMETERS;
+  Node* const value = LoadFixedArrayElement(table, index, 0, mode);
+  return value;
+}
+
+Node* CollectionsBuiltinsAssembler::MapGetNext(Node* table, Node* entry,
+                                               Node* numBuckets) {
+  CSA_ASSERT(this, TaggedIsSmi(entry));
+  Node* const index = EntryToIndex(entry, numBuckets);
+  const ParameterMode mode = SMI_PARAMETERS;
+  Node* const value =
+      LoadFixedArrayElement(table, SmiAdd(index, SmiConstant(2)), 0, mode);
+  return value;
+}
+
+Node* CollectionsBuiltinsAssembler::GetExistingHash(Node* context, Node* key) {
+  VARIABLE(var_hash, MachineRepresentation::kTagged);
+
+  Label if_smi(this), if_name(this), if_jsobject(this), exit(this);
+  // TODO(gsathya): Smi should be the fast case with no branches.
+  GotoIf(TaggedIsSmi(key), &if_smi);
+
+  Node* const map = LoadMap(key);
+  Node* const instance_type = LoadMapInstanceType(map);
+  GotoIf(IsNameInstanceType(instance_type), &if_name);
+  GotoIf(IsJSObjectInstanceType(instance_type), &if_jsobject);
+
+  Node* const hash = CallRuntime(Runtime::kGenericHash, context, key);
+  var_hash.Bind(hash);
+  Goto(&exit);
+
+  BIND(&if_smi);
+  {
+    Node* const seed = Int32Constant(kZeroHashSeed);
+    var_hash.Bind(SmiTag(ComputeIntegerHash(SmiUntag(key), seed)));
+    Goto(&exit);
+  }
+
+  BIND(&if_name);
+  {
+    Node* const hash = CallRuntime(Runtime::kNameGetHash, context, key);
+    var_hash.Bind(hash);
+    Goto(&exit);
+  }
+
+  BIND(&if_jsobject);
+  {
+    Node* const hash =
+        GetProperty(context, key, isolate()->factory()->hash_code_symbol());
+    var_hash.Bind(hash);
+    Goto(&exit);
+  }
+
+  BIND(&exit);
+  return var_hash.value();
+}
+
+Node* CollectionsBuiltinsAssembler::MapGetEntry(Node* table, Node* numBuckets,
+                                                Node* key, Node* hash) {
+  Node* entry = HashToEntry(table, hash, numBuckets);
+  VARIABLE(var_entry, MachineRepresentation::kTagged, entry);
+
+  Label exit(this);
+  GotoIfNot(IsNumberPositive(entry), &exit);
+
+  Node* candidate = MapGetKey(table, entry, numBuckets);
+  GotoIf(WordEqual(candidate, key), &exit);
+
+  Node* key_is_nan = WordEqual(NanConstant(), key);
+
+  Label loop(this, &var_entry);
+  Goto(&loop);
+
+  BIND(&loop);
+  {
+    Node* is_nan = WordEqual(NanConstant(), candidate);
+    GotoIf(Word32And(key_is_nan, is_nan), &exit);
+
+    entry = MapGetNext(table, var_entry.value(), numBuckets);
+    var_entry.Bind(entry);
+
+    GotoIfNot(IsNumberPositive(entry), &exit);
+
+    candidate = MapGetKey(table, entry, numBuckets);
+
+    // DebugBreak();
+    GotoIf(WordEqual(candidate, key), &exit);
+    Goto(&loop);
+  }
+
+  BIND(&exit);
+  return var_entry.value();
+}
 
 Node* CollectionsBuiltinsAssembler::AllocateJSMap(Node* js_map_function) {
   Node* const initial_map = LoadObjectField(
@@ -150,6 +297,33 @@ TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
 
   BIND(&exit);
   Return(var_result.value());
+}
+
+TF_BUILTIN(MapGet, CollectionsBuiltinsAssembler) {
+  Node* const receiver = Parameter(Descriptor::kReceiver);
+  Node* const key = Parameter(Descriptor::kKey);
+  Node* const context = Parameter(Descriptor::kContext);
+
+  ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.get");
+
+  Label exit(this);
+  VARIABLE(var_value, MachineRepresentation::kTagged, UndefinedConstant());
+
+  Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
+  Node* const numBuckets = GetBucketCount(table);
+
+  Node* const hash = GetExistingHash(context, key);
+  GotoIf(IsUndefined(hash), &exit);
+
+  Node* const entry = MapGetEntry(table, numBuckets, key, hash);
+  GotoIfNot(IsNumberPositive(entry), &exit);
+
+  Node* const value = MapGetValue(table, entry, numBuckets);
+  var_value.Bind(value);
+  Goto(&exit);
+
+  BIND(&exit);
+  Return(var_value.value());
 }
 
 }  // namespace internal
