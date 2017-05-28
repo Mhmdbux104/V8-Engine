@@ -6,12 +6,14 @@
 #include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/code-stub-assembler.h"
+#include "src/objects/hash-table.h"
 
 namespace v8 {
 namespace internal {
 
 using compiler::Node;
 
+template <typename CollectionType>
 class CollectionsBuiltinsAssembler : public CodeStubAssembler {
  public:
   explicit CollectionsBuiltinsAssembler(compiler::CodeAssemblerState* state)
@@ -19,9 +21,228 @@ class CollectionsBuiltinsAssembler : public CodeStubAssembler {
 
  protected:
   Node* AllocateJSMap(Node* js_map_function);
+
+  Node* EntryToIndex(Node* entry, Node* numBuckets);
+  Node* HashToEntry(Node* table, Node* hash, Node* numBuckets);
+
+  Node* GetBucketCount(Node* table);
+  Node* GetExistingHash(Node* context, Node* key);
+
+  Node* GetKey(Node* table, Node* entry, Node* numBuckets);
+  Node* GetNext(Node* table, Node* entry, Node* numBuckets);
+  Node* GetValue(Node* table, Node* entry, Node* numBuckets);
+
+  Node* FindEntry(Node* table, Node* numBuckets, Node* key, Node* hash);
 };
 
-Node* CollectionsBuiltinsAssembler::AllocateJSMap(Node* js_map_function) {
+class MapBuiltinsAssembler
+    : public CollectionsBuiltinsAssembler<OrderedHashMap> {
+ public:
+  explicit MapBuiltinsAssembler(compiler::CodeAssemblerState* state)
+      : CollectionsBuiltinsAssembler(state) {}
+};
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler<CollectionType>::GetBucketCount(
+    Node* table) {
+  CSA_ASSERT(this, WordEqual(LoadMap(table), OrderedHashTableMapConstant()));
+
+  Node* const kNumberOfBucketsIndex =
+      IntPtrConstant(CollectionType::kNumberOfBucketsIndex);
+
+  return LoadFixedArrayElement(table, kNumberOfBucketsIndex);
+}
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler<CollectionType>::EntryToIndex(
+    Node* entry, Node* numBuckets) {
+  CSA_ASSERT(this, TaggedIsSmi(entry));
+  CSA_ASSERT(this, TaggedIsSmi(numBuckets));
+
+  Node* const HashTableStartIndex =
+      SmiConstant(CollectionType::kHashTableStartIndex);
+  Node* const DataTableStartIndex = SmiAdd(HashTableStartIndex, numBuckets);
+
+  Node* const EntrySize = SmiConstant(CollectionType::kEntrySize);
+  Node* const DataTableEntryIndex = SmiMul(entry, EntrySize);
+  Node* const index = SmiAdd(DataTableStartIndex, DataTableEntryIndex);
+
+  return index;
+}
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler<CollectionType>::HashToEntry(
+    Node* table, Node* hash, Node* numBuckets) {
+  CSA_ASSERT(this, TaggedIsSmi(hash));
+  CSA_ASSERT(this, TaggedIsSmi(numBuckets));
+  CSA_ASSERT(this, WordEqual(LoadMap(table), OrderedHashTableMapConstant()));
+
+  Node* const bucket = SmiAnd(hash, SmiSub(numBuckets, SmiConstant(1)));
+
+  Node* const index =
+      SmiAdd(SmiConstant(CollectionType::kHashTableStartIndex), bucket);
+  CSA_ASSERT(this, SmiLessThan(index, LoadFixedArrayBaseLength(table)));
+
+  const ParameterMode mode = SMI_PARAMETERS;
+  Node* const entry = LoadFixedArrayElement(table, index, 0, mode);
+  CSA_ASSERT(this, TaggedIsSmi(entry));
+
+  return entry;
+}
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler<CollectionType>::GetValue(Node* table,
+                                                             Node* entry,
+                                                             Node* numBuckets) {
+  CSA_ASSERT(this, TaggedIsPositiveSmi(entry));
+  CSA_ASSERT(this, TaggedIsSmi(numBuckets));
+  CSA_ASSERT(this, WordEqual(LoadMap(table), OrderedHashTableMapConstant()));
+
+  Node* const index = EntryToIndex(entry, numBuckets);
+  CSA_ASSERT(this, SmiLessThan(index, LoadFixedArrayBaseLength(table)));
+
+  const ParameterMode mode = SMI_PARAMETERS;
+  Node* const offset = SmiAdd(index, SmiConstant(CollectionType::kValueOffset));
+  CSA_ASSERT(this, SmiLessThan(offset, LoadFixedArrayBaseLength(table)));
+
+  Node* const value = LoadFixedArrayElement(table, offset, 0, mode);
+  return value;
+}
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler<CollectionType>::GetKey(Node* table,
+                                                           Node* entry,
+                                                           Node* numBuckets) {
+  CSA_ASSERT(this, TaggedIsPositiveSmi(entry));
+  CSA_ASSERT(this, TaggedIsSmi(numBuckets));
+  CSA_ASSERT(this, WordEqual(LoadMap(table), OrderedHashTableMapConstant()));
+
+  Node* const index = EntryToIndex(entry, numBuckets);
+  CSA_ASSERT(this, SmiLessThan(index, LoadFixedArrayBaseLength(table)));
+
+  const ParameterMode mode = SMI_PARAMETERS;
+  Node* const key = LoadFixedArrayElement(table, index, 0, mode);
+
+  return key;
+}
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler<CollectionType>::GetNext(Node* table,
+                                                            Node* entry,
+                                                            Node* numBuckets) {
+  CSA_ASSERT(this, TaggedIsPositiveSmi(entry));
+  CSA_ASSERT(this, TaggedIsSmi(numBuckets));
+  CSA_ASSERT(this, WordEqual(LoadMap(table), OrderedHashTableMapConstant()));
+
+  Node* const index = EntryToIndex(entry, numBuckets);
+  CSA_ASSERT(this, SmiLessThan(index, LoadFixedArrayBaseLength(table)));
+
+  const ParameterMode mode = SMI_PARAMETERS;
+  Node* const offset = SmiAdd(index, SmiConstant(CollectionType::kChainOffset));
+  CSA_ASSERT(this, SmiLessThan(offset, LoadFixedArrayBaseLength(table)));
+
+  Node* const next = LoadFixedArrayElement(table, offset, 0, mode);
+  CSA_ASSERT(this, TaggedIsSmi(next));
+
+  return next;
+}
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler<CollectionType>::GetExistingHash(
+    Node* context, Node* key) {
+  VARIABLE(var_hash, MachineRepresentation::kTagged);
+
+  Label if_smi(this), if_name(this), if_jsobject(this), exit(this);
+  // TODO(gsathya): Smi should be the fast case with no branches.
+  GotoIf(TaggedIsSmi(key), &if_smi);
+
+  Node* const map = LoadMap(key);
+  Node* const instance_type = LoadMapInstanceType(map);
+  GotoIf(IsNameInstanceType(instance_type), &if_name);
+  GotoIf(IsJSObjectInstanceType(instance_type), &if_jsobject);
+
+  Node* const hash = CallRuntime(Runtime::kGenericHash, context, key);
+  var_hash.Bind(hash);
+  Goto(&exit);
+
+  BIND(&if_smi);
+  {
+    Node* const seed = Int32Constant(kZeroHashSeed);
+    Node* const hash =
+        SmiTag(ChangeUint32ToWord(ComputeIntegerHash(SmiUntag(key), seed)));
+    var_hash.Bind(hash);
+    Goto(&exit);
+  }
+
+  BIND(&if_name);
+  {
+    Node* const hash = CallRuntime(Runtime::kNameGetHash, context, key);
+    var_hash.Bind(hash);
+    Goto(&exit);
+  }
+
+  BIND(&if_jsobject);
+  {
+    Node* const hash =
+        GetProperty(context, key, isolate()->factory()->hash_code_symbol());
+    var_hash.Bind(hash);
+    Goto(&exit);
+  }
+
+  BIND(&exit);
+  CSA_ASSERT(this, Word32Or(IsUndefined(var_hash.value()),
+                            TaggedIsSmi(var_hash.value())));
+  return var_hash.value();
+}
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler<CollectionType>::FindEntry(Node* table,
+                                                              Node* numBuckets,
+                                                              Node* key,
+                                                              Node* hash) {
+  CSA_ASSERT(this, TaggedIsSmi(hash));
+  CSA_ASSERT(this, TaggedIsSmi(numBuckets));
+  CSA_ASSERT(this, WordEqual(LoadMap(table), OrderedHashTableMapConstant()));
+
+  Node* entry = HashToEntry(table, hash, numBuckets);
+  CSA_ASSERT(this, TaggedIsSmi(entry));
+  VARIABLE(var_entry, MachineRepresentation::kTagged, entry);
+
+  Label exit(this);
+  GotoIfNot(TaggedIsPositiveSmi(entry), &exit);
+
+  Node* candidate = GetKey(table, entry, numBuckets);
+  Node* const true_boolean = BooleanConstant(true);
+  GotoIf(WordEqual(StrictEqual(candidate, key), true_boolean), &exit);
+
+  Node* const key_is_nan = WordEqual(NanConstant(), key);
+
+  Label loop(this, &var_entry);
+  Goto(&loop);
+
+  BIND(&loop);
+  {
+    Node* is_nan = WordEqual(NanConstant(), candidate);
+    GotoIf(Word32And(key_is_nan, is_nan), &exit);
+
+    entry = GetNext(table, var_entry.value(), numBuckets);
+    CSA_ASSERT(this, TaggedIsSmi(entry));
+    var_entry.Bind(entry);
+
+    GotoIfNot(TaggedIsPositiveSmi(entry), &exit);
+
+    candidate = GetKey(table, entry, numBuckets);
+    GotoIf(WordEqual(StrictEqual(candidate, key), true_boolean), &exit);
+    Goto(&loop);
+  }
+
+  BIND(&exit);
+  return var_entry.value();
+}
+
+template <typename CollectionType>
+Node* CollectionsBuiltinsAssembler<CollectionType>::AllocateJSMap(
+    Node* js_map_function) {
   Node* const initial_map = LoadObjectField(
       js_map_function, JSFunction::kPrototypeOrInitialMapOffset);
   Node* const instance = AllocateJSObjectFromMap(initial_map);
@@ -32,7 +253,7 @@ Node* CollectionsBuiltinsAssembler::AllocateJSMap(Node* js_map_function) {
   return instance;
 }
 
-TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
+TF_BUILTIN(MapConstructor, MapBuiltinsAssembler) {
   // TODO(gsathya): Don't use arguments adaptor
   Node* const iterable = Parameter(Descriptor::kIterable);
   Node* const new_target = Parameter(Descriptor::kNewTarget);
@@ -150,6 +371,38 @@ TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
 
   BIND(&exit);
   Return(var_result.value());
+}
+
+TF_BUILTIN(MapGet, MapBuiltinsAssembler) {
+  Node* const receiver = Parameter(Descriptor::kReceiver);
+  Node* const key = Parameter(Descriptor::kKey);
+  Node* const context = Parameter(Descriptor::kContext);
+
+  ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.get");
+
+  Label exit(this);
+  VARIABLE(var_value, MachineRepresentation::kTagged, UndefinedConstant());
+
+  Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
+  CSA_ASSERT(this, WordEqual(LoadMap(table), OrderedHashTableMapConstant()));
+
+  Node* const numBuckets = GetBucketCount(table);
+  CSA_ASSERT(this, TaggedIsSmi(numBuckets));
+
+  Node* const hash = GetExistingHash(context, key);
+  CSA_ASSERT(this, Word32Or(IsUndefined(hash), TaggedIsSmi(hash)));
+  GotoIf(IsUndefined(hash), &exit);
+
+  Node* const entry = FindEntry(table, numBuckets, key, hash);
+  CSA_ASSERT(this, TaggedIsSmi(entry));
+  GotoIfNot(TaggedIsPositiveSmi(entry), &exit);
+
+  Node* const value = GetValue(table, entry, numBuckets);
+  var_value.Bind(value);
+  Goto(&exit);
+
+  BIND(&exit);
+  Return(var_value.value());
 }
 
 }  // namespace internal
