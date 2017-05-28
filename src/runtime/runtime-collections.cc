@@ -19,6 +19,12 @@ RUNTIME_FUNCTION(Runtime_StringGetRawHashField) {
   return *isolate->factory()->NewNumberFromUint(string->hash_field());
 }
 
+RUNTIME_FUNCTION(Runtime_NameGetHash) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Name, key, 0);
+  return *isolate->factory()->NewNumberFromUint(key->Hash());
+}
 
 RUNTIME_FUNCTION(Runtime_TheHole) {
   SealHandleScope shs(isolate);
