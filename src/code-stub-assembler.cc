@@ -3201,11 +3201,16 @@ Node* CodeStubAssembler::IsJSReceiver(Node* object) {
   return IsJSReceiverMap(LoadMap(object));
 }
 
+Node* CodeStubAssembler::IsJSObjectInstanceType(Node* instance_type) {
+  STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
+  return Int32GreaterThanOrEqual(instance_type,
+                                 Int32Constant(FIRST_JS_OBJECT_TYPE));
+}
+
 Node* CodeStubAssembler::IsJSObjectMap(Node* map) {
   STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
   CSA_ASSERT(this, IsMap(map));
-  return Int32GreaterThanOrEqual(LoadMapInstanceType(map),
-                                 Int32Constant(FIRST_JS_OBJECT_TYPE));
+  return IsJSObjectInstanceType(LoadMapInstanceType(map));
 }
 
 Node* CodeStubAssembler::IsJSObject(Node* object) {
@@ -3274,8 +3279,11 @@ Node* CodeStubAssembler::IsFeedbackVector(Node* object) {
 }
 
 Node* CodeStubAssembler::IsName(Node* object) {
-  return Int32LessThanOrEqual(LoadInstanceType(object),
-                              Int32Constant(LAST_NAME_TYPE));
+  return IsNameInstanceType(LoadInstanceType(object));
+}
+
+Node* CodeStubAssembler::IsNameInstanceType(Node* instance_type) {
+  return Int32LessThanOrEqual(instance_type, Int32Constant(LAST_NAME_TYPE));
 }
 
 Node* CodeStubAssembler::IsString(Node* object) {
