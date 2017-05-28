@@ -401,9 +401,14 @@ TF_BUILTIN(MapConstructor, MapBuiltinsAssembler) {
 }
 
 TF_BUILTIN(MapGet, MapBuiltinsAssembler) {
-  Node* const receiver = Parameter(Descriptor::kReceiver);
-  Node* const key = Parameter(Descriptor::kKey);
-  Node* const context = Parameter(Descriptor::kContext);
+  const int kKeyArg = 0;
+
+  Node* argc = Parameter(BuiltinDescriptor::kArgumentsCount);
+  CodeStubArguments args(this, ChangeInt32ToIntPtr(argc));
+
+  Node* const receiver = args.GetReceiver();
+  Node* const key = args.GetOptionalArgumentValue(kKeyArg, UndefinedConstant());
+  Node* const context = Parameter(BuiltinDescriptor::kContext);
 
   ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.get");
 
@@ -429,7 +434,7 @@ TF_BUILTIN(MapGet, MapBuiltinsAssembler) {
   Goto(&exit);
 
   BIND(&exit);
-  Return(var_value.value());
+  args.PopAndReturn(var_value.value());
 }
 
 }  // namespace internal
