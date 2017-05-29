@@ -22,6 +22,23 @@
       "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7bea8c0_24efece6",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-05-29T04:29:54Z",
+      "side": 1,
+      "message": "Maybe it\u0027s cleaner to have a separate rule for JSToPrimitiveToString, which turns the node into JSToString if the input is already a Primitive, and the re-reduces the node.",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
