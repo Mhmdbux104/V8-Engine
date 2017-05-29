@@ -154,9 +154,12 @@ Node* CodeStubAssembler::NoContextConstant() { return NumberConstant(0); }
 HEAP_CONSTANT_LIST(HEAP_CONSTANT_ACCESSOR);
 #undef HEAP_CONSTANT_ACCESSOR
 
-#define HEAP_CONSTANT_TEST(rootName, name)         \
-  Node* CodeStubAssembler::Is##name(Node* value) { \
-    return WordEqual(value, name##Constant());     \
+#define HEAP_CONSTANT_TEST(rootName, name)            \
+  Node* CodeStubAssembler::Is##name(Node* value) {    \
+    return WordEqual(value, name##Constant());        \
+  }                                                   \
+  Node* CodeStubAssembler::IsNot##name(Node* value) { \
+    return WordNotEqual(value, name##Constant());     \
   }
 HEAP_CONSTANT_LIST(HEAP_CONSTANT_TEST);
 #undef HEAP_CONSTANT_TEST
@@ -1708,6 +1711,31 @@ void CodeStubAssembler::BuildAppendJSArray(ElementsKind kind, Node* array,
 
   Node* length = ParameterToTagged(var_length.value(), mode);
   StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
+}
+
+Node* CodeStubAssembler::AllocateCellWithValue(Node* value,
+                                               WriteBarrierMode mode) {
+  Node* result = Allocate(Cell::kSize, kNone);
+  StoreMapNoWriteBarrier(result, Heap::kCellMapRootIndex);
+  StoreCellValue(result, value, mode);
+  return result;
+}
+
+Node* CodeStubAssembler::LoadCellValue(Node* cell) {
+  CSA_SLOW_ASSERT(this, HasInstanceType(cell, CELL_TYPE));
+  return LoadObjectField(cell, Cell::kValueOffset);
+}
+
+Node* CodeStubAssembler::StoreCellValue(Node* cell, Node* value,
+                                        WriteBarrierMode mode) {
+  CSA_SLOW_ASSERT(this, HasInstanceType(cell, CELL_TYPE));
+  DCHECK(mode == SKIP_WRITE_BARRIER || mode == UPDATE_WRITE_BARRIER);
+
+  if (mode == UPDATE_WRITE_BARRIER) {
+    return StoreObjectField(cell, Cell::kValueOffset, value);
+  } else {
+    return StoreObjectFieldNoWriteBarrier(cell, Cell::kValueOffset, value);
+  }
 }
 
 Node* CodeStubAssembler::AllocateHeapNumber(MutableMode mode) {
@@ -4687,6 +4715,147 @@ Node* CodeStubAssembler::ToInteger(Node* context, Node* input,
 
   BIND(&out);
   return var_arg.value();
+}
+
+Node* CodeStubAssembler::GetIterator(Node* context, Node* object,
+                                     Label* if_exception, Variable* exception) {
+  Node* method = GetProperty(context, object, factory()->iterator_symbol());
+  GotoIfException(method, if_exception, exception);
+
+  Callable callable = CodeFactory::Call(isolate());
+  Node* iterator = CallJS(callable, context, method, object);
+  GotoIfException(iterator, if_exception, exception);
+
+  Label done(this), if_notobject(this, Label::kDeferred);
+  GotoIf(TaggedIsSmi(iterator), &if_notobject);
+  Branch(IsJSReceiver(iterator), &done, &if_notobject);
+
+  BIND(&if_notobject);
+  {
+    Node* ret =
+        CallRuntime(Runtime::kThrowTypeError, context,
+                    SmiConstant(MessageTemplate::kNotAnIterator), iterator);
+    GotoIfException(ret, if_exception, exception);
+    Unreachable();
+  }
+
+  BIND(&done);
+  return iterator;
+}
+
+Node* CodeStubAssembler::IteratorStep(Node* context, Node* iterator,
+                                      Label* if_done,
+                                      Node* fast_iterator_result_map,
+                                      Label* if_exception,
+                                      Variable* exception) {
+  DCHECK_NOT_NULL(if_done);
+  Node* next_method = GetProperty(context, iterator, factory()->next_string());
+  GotoIfException(next_method, if_exception, exception);
+
+  Callable callable = CodeFactory::Call(isolate());
+  Node* result = CallJS(callable, context, next_method, iterator);
+  GotoIfException(result, if_exception, exception);
+
+  Label if_notobject(this, Label::kDeferred), return_result(this);
+  GotoIf(TaggedIsSmi(result), &if_notobject);
+  GotoIfNot(IsJSReceiver(result), &if_notobject);
+
+  VARIABLE(var_done, MachineRepresentation::kTagged);
+  if (fast_iterator_result_map != nullptr) {
+    // Fast iterator result case:
+    Label if_isgeneric(this);
+    Node* map = LoadMap(result);
+    GotoIf(WordNotEqual(map, fast_iterator_result_map), &if_isgeneric);
+    {
+      var_done.Bind(LoadObjectField(result, JSIteratorResult::kDoneOffset));
+      CSA_SLOW_ASSERT(this, IsBoolean(var_done.value()));
+      Goto(&return_result);
+    }
+    BIND(&if_isgeneric);
+  }
+
+  // Generic iterator result case:
+  {
+    Node* done = GetProperty(context, result, factory()->done_string());
+    GotoIfException(done, if_exception, exception);
+    var_done.Bind(done);
+    Label to_boolean(this, Label::kDeferred);
+    GotoIf(TaggedIsSmi(done), &to_boolean);
+    Branch(IsBoolean(done), &return_result, &to_boolean);
+    BIND(&to_boolean);
+    var_done.Bind(CallStub(CodeFactory::ToBoolean(isolate()), context, done));
+    Goto(&return_result);
+  }
+
+  BIND(&if_notobject);
+  {
+    Node* ret =
+        CallRuntime(Runtime::kThrowIteratorResultNotAnObject, context, result);
+    GotoIfException(ret, if_exception, exception);
+    Unreachable();
+  }
+
+  BIND(&return_result);
+  GotoIf(IsTrue(var_done.value()), if_done);
+  return result;
+}
+
+Node* CodeStubAssembler::IteratorValue(Node* context, Node* result,
+                                       Node* fast_iterator_result_map,
+                                       Label* if_exception,
+                                       Variable* exception) {
+  CSA_ASSERT(this, IsJSReceiver(result));
+  Label return_result(this);
+  VARIABLE(var_value, MachineRepresentation::kTagged);
+  if (fast_iterator_result_map != nullptr) {
+    // Fast iterator result case:
+    Label if_isgeneric(this);
+    Node* map = LoadMap(result);
+    GotoIf(WordNotEqual(map, fast_iterator_result_map), &if_isgeneric);
+
+    var_value.Bind(LoadObjectField(result, JSIteratorResult::kValueOffset));
+    Goto(&return_result);
+
+    BIND(&if_isgeneric);
+  }
+
+  // Generic iterator result case:
+  {
+    Node* value = GetProperty(context, result, factory()->value_string());
+    GotoIfException(value, if_exception, exception);
+    var_value.Bind(value);
+    Goto(&return_result);
+  }
+
+  BIND(&return_result);
+  return var_value.value();
+}
+
+void CodeStubAssembler::IteratorCloseOnThrow(Node* context, Node* iterator,
+                                             Label* if_exception,
+                                             Variable* exception) {
+  // Perform ES #sec-iteratorclose when
+  DCHECK_NOT_NULL(if_exception);
+  CSA_ASSERT(this, IsJSReceiver(iterator));
+
+  // Let return be ? GetMethod(iterator, "return").
+  Node* method = GetProperty(context, iterator, factory()->return_string());
+  GotoIfException(method, if_exception, exception);
+
+  // If return is undefined, return Completion(completion).
+  GotoIf(IsNull(method), if_exception);
+  GotoIf(IsUndefined(method), if_exception);
+
+  {
+    // Let innerResult be Call(return, iterator, « »).
+    // If an exception occurs, the original exception remains bound
+    Node* inner_result =
+        CallJS(CodeFactory::Call(isolate()), context, method, iterator);
+    GotoIfException(inner_result, if_exception, nullptr);
+
+    // (If completion.[[Type]] is throw) return Completion(completion).
+    Goto(if_exception);
+  }
 }
 
 Node* CodeStubAssembler::DecodeWord32(Node* word32, uint32_t shift,
