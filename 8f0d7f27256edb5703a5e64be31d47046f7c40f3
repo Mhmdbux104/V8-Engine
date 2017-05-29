@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5a944aa_4af46a4f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T11:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0439d935_89e1a6e2",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4043555c_f3a19b2b",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648698d1_221c0347",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T11:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4043555c_f3a19b2b",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ba7f0aff_f30125a3",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T11:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f404a0e6_c8a3aa00",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58c519bc_7f3faed1",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03f9f3f_9badcefb",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T11:53:10Z",
+      "side": 1,
+      "message": "Agreed, added a TODO for now. Both the crankshaft and c++ don\u0027t omit the first map store, but this would be a nice to have",
+      "parentUuid": "58c519bc_7f3faed1",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9aeb711a_df4f19d2",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T11:53:10Z",
+      "side": 1,
+      "message": "Added all except the first kNumberOf .. \u003d\u003d 0 check. not sure if that\u0027s super useful",
+      "parentUuid": "9b53c9b3_89600abd",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16aa0db2_967f4eca",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 3
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "9d9bc273_bf8914f5",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T11:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16aa0db2_967f4eca",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecf94f9e_e823ad94",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 3
@@ -118,6 +226,24 @@
       "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4e306fb_5395d52a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T11:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf94f9e_e823ad94",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
