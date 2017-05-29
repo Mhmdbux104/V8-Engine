@@ -65,7 +65,7 @@ TF_BUILTIN(NumberIsFinite, CodeStubAssembler) {
   GotoIf(TaggedIsSmi(number), &return_true);
 
   // Check if {number} is a HeapNumber.
-  GotoIfNot(IsHeapNumberMap(LoadMap(number)), &return_false);
+  GotoIfNot(IsHeapNumber(number), &return_false);
 
   // Check if {number} contains a finite, non-NaN value.
   Node* number_value = LoadHeapNumberValue(number);
@@ -89,7 +89,7 @@ TF_BUILTIN(NumberIsInteger, CodeStubAssembler) {
   GotoIf(TaggedIsSmi(number), &return_true);
 
   // Check if {number} is a HeapNumber.
-  GotoIfNot(IsHeapNumberMap(LoadMap(number)), &return_false);
+  GotoIfNot(IsHeapNumber(number), &return_false);
 
   // Load the actual value of {number}.
   Node* number_value = LoadHeapNumberValue(number);
@@ -118,7 +118,7 @@ TF_BUILTIN(NumberIsNaN, CodeStubAssembler) {
   GotoIf(TaggedIsSmi(number), &return_false);
 
   // Check if {number} is a HeapNumber.
-  GotoIfNot(IsHeapNumberMap(LoadMap(number)), &return_false);
+  GotoIfNot(IsHeapNumber(number), &return_false);
 
   // Check if {number} contains a NaN value.
   Node* number_value = LoadHeapNumberValue(number);
@@ -141,7 +141,7 @@ TF_BUILTIN(NumberIsSafeInteger, CodeStubAssembler) {
   GotoIf(TaggedIsSmi(number), &return_true);
 
   // Check if {number} is a HeapNumber.
-  GotoIfNot(IsHeapNumberMap(LoadMap(number)), &return_false);
+  GotoIfNot(IsHeapNumber(number), &return_false);
 
   // Load the actual value of {number}.
   Node* number_value = LoadHeapNumberValue(number);
@@ -753,12 +753,9 @@ TF_BUILTIN(Subtract, CodeStubAssembler) {
 
       BIND(&if_rhsisnotsmi);
       {
-        // Load the map of the {rhs}.
-        Node* rhs_map = LoadMap(rhs);
-
         // Check if {rhs} is a HeapNumber.
         Label if_rhsisnumber(this), if_rhsisnotnumber(this, Label::kDeferred);
-        Branch(IsHeapNumberMap(rhs_map), &if_rhsisnumber, &if_rhsisnotnumber);
+        Branch(IsHeapNumber(rhs), &if_rhsisnumber, &if_rhsisnotnumber);
 
         BIND(&if_rhsisnumber);
         {
@@ -780,12 +777,9 @@ TF_BUILTIN(Subtract, CodeStubAssembler) {
 
     BIND(&if_lhsisnotsmi);
     {
-      // Load the map of the {lhs}.
-      Node* lhs_map = LoadMap(lhs);
-
       // Check if the {lhs} is a HeapNumber.
       Label if_lhsisnumber(this), if_lhsisnotnumber(this, Label::kDeferred);
-      Branch(IsHeapNumberMap(lhs_map), &if_lhsisnumber, &if_lhsisnotnumber);
+      Branch(IsHeapNumber(lhs), &if_lhsisnumber, &if_lhsisnotnumber);
 
       BIND(&if_lhsisnumber);
       {
@@ -803,12 +797,9 @@ TF_BUILTIN(Subtract, CodeStubAssembler) {
 
         BIND(&if_rhsisnotsmi);
         {
-          // Load the map of the {rhs}.
-          Node* rhs_map = LoadMap(rhs);
-
           // Check if the {rhs} is a HeapNumber.
           Label if_rhsisnumber(this), if_rhsisnotnumber(this, Label::kDeferred);
-          Branch(IsHeapNumberMap(rhs_map), &if_rhsisnumber, &if_rhsisnotnumber);
+          Branch(IsHeapNumber(rhs), &if_rhsisnumber, &if_rhsisnotnumber);
 
           BIND(&if_rhsisnumber);
           {
@@ -892,11 +883,9 @@ TF_BUILTIN(Multiply, CodeStubAssembler) {
 
       BIND(&rhs_is_not_smi);
       {
-        Node* rhs_map = LoadMap(rhs);
-
         // Check if {rhs} is a HeapNumber.
         Label rhs_is_number(this), rhs_is_not_number(this, Label::kDeferred);
-        Branch(IsHeapNumberMap(rhs_map), &rhs_is_number, &rhs_is_not_number);
+        Branch(IsHeapNumber(rhs), &rhs_is_number, &rhs_is_not_number);
 
         BIND(&rhs_is_number);
         {
@@ -918,11 +907,9 @@ TF_BUILTIN(Multiply, CodeStubAssembler) {
 
     BIND(&lhs_is_not_smi);
     {
-      Node* lhs_map = LoadMap(lhs);
-
       // Check if {lhs} is a HeapNumber.
       Label lhs_is_number(this), lhs_is_not_number(this, Label::kDeferred);
-      Branch(IsHeapNumberMap(lhs_map), &lhs_is_number, &lhs_is_not_number);
+      Branch(IsHeapNumber(lhs), &lhs_is_number, &lhs_is_not_number);
 
       BIND(&lhs_is_number);
       {
@@ -940,11 +927,9 @@ TF_BUILTIN(Multiply, CodeStubAssembler) {
 
         BIND(&rhs_is_not_smi);
         {
-          Node* rhs_map = LoadMap(rhs);
-
           // Check if {rhs} is a HeapNumber.
           Label rhs_is_number(this), rhs_is_not_number(this, Label::kDeferred);
-          Branch(IsHeapNumberMap(rhs_map), &rhs_is_number, &rhs_is_not_number);
+          Branch(IsHeapNumber(rhs), &rhs_is_number, &rhs_is_not_number);
 
           BIND(&rhs_is_number);
           {
@@ -1080,12 +1065,10 @@ TF_BUILTIN(Divide, CodeStubAssembler) {
 
       BIND(&divisor_is_not_smi);
       {
-        Node* divisor_map = LoadMap(divisor);
-
         // Check if {divisor} is a HeapNumber.
         Label divisor_is_number(this),
             divisor_is_not_number(this, Label::kDeferred);
-        Branch(IsHeapNumberMap(divisor_map), &divisor_is_number,
+        Branch(IsHeapNumber(divisor), &divisor_is_number,
                &divisor_is_not_number);
 
         BIND(&divisor_is_number);
@@ -1109,12 +1092,10 @@ TF_BUILTIN(Divide, CodeStubAssembler) {
 
     BIND(&dividend_is_not_smi);
     {
-      Node* dividend_map = LoadMap(dividend);
-
       // Check if {dividend} is a HeapNumber.
       Label dividend_is_number(this),
           dividend_is_not_number(this, Label::kDeferred);
-      Branch(IsHeapNumberMap(dividend_map), &dividend_is_number,
+      Branch(IsHeapNumber(dividend), &dividend_is_number,
              &dividend_is_not_number);
 
       BIND(&dividend_is_number);
@@ -1134,12 +1115,10 @@ TF_BUILTIN(Divide, CodeStubAssembler) {
 
         BIND(&divisor_is_not_smi);
         {
-          Node* divisor_map = LoadMap(divisor);
-
           // Check if {divisor} is a HeapNumber.
           Label divisor_is_number(this),
               divisor_is_not_number(this, Label::kDeferred);
-          Branch(IsHeapNumberMap(divisor_map), &divisor_is_number,
+          Branch(IsHeapNumber(divisor), &divisor_is_number,
                  &divisor_is_not_number);
 
           BIND(&divisor_is_number);
@@ -1226,12 +1205,10 @@ TF_BUILTIN(Modulus, CodeStubAssembler) {
 
       BIND(&divisor_is_not_smi);
       {
-        Node* divisor_map = LoadMap(divisor);
-
         // Check if {divisor} is a HeapNumber.
         Label divisor_is_number(this),
             divisor_is_not_number(this, Label::kDeferred);
-        Branch(IsHeapNumberMap(divisor_map), &divisor_is_number,
+        Branch(IsHeapNumber(divisor), &divisor_is_number,
                &divisor_is_not_number);
 
         BIND(&divisor_is_number);
@@ -1255,12 +1232,10 @@ TF_BUILTIN(Modulus, CodeStubAssembler) {
 
     BIND(&dividend_is_not_smi);
     {
-      Node* dividend_map = LoadMap(dividend);
-
       // Check if {dividend} is a HeapNumber.
       Label dividend_is_number(this),
           dividend_is_not_number(this, Label::kDeferred);
-      Branch(IsHeapNumberMap(dividend_map), &dividend_is_number,
+      Branch(IsHeapNumber(dividend), &dividend_is_number,
              &dividend_is_not_number);
 
       BIND(&dividend_is_number);
@@ -1280,12 +1255,10 @@ TF_BUILTIN(Modulus, CodeStubAssembler) {
 
         BIND(&divisor_is_not_smi);
         {
-          Node* divisor_map = LoadMap(divisor);
-
           // Check if {divisor} is a HeapNumber.
           Label divisor_is_number(this),
               divisor_is_not_number(this, Label::kDeferred);
-          Branch(IsHeapNumberMap(divisor_map), &divisor_is_number,
+          Branch(IsHeapNumber(divisor), &divisor_is_number,
                  &divisor_is_not_number);
 
           BIND(&divisor_is_number);
