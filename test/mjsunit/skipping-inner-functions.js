@@ -35,3 +35,16 @@
   lazy(9)();
   assertEquals(19, result);
 })();
+
+// Skippable top level functions.
+let result = 0;
+function lazy_top_level(ctxt_alloc_param) {
+  let ctxt_alloc_var = 24;
+  function skip_me() {
+    result = ctxt_alloc_var;
+  }
+  skip_me();
+}
+
+lazy_top_level(10);
+assertEquals(34, result);
