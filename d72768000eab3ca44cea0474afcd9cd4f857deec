@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36983dd6_a6ada3b8",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-29T08:16:16Z",
+      "side": 0,
+      "message": "Why is this no longer undefed?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 19
+      },
+      "revId": "d72768000eab3ca44cea0474afcd9cd4f857deec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
