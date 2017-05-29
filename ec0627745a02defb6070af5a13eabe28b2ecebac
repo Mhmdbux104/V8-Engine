@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66f052b5_07360573",
+        "filename": "gypfiles/standalone.gypi",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-05-29T12:36:29Z",
+      "side": 1,
+      "message": "No idea how to make a foreach equivalent of GN in gyp, so I wrapped it in a script.",
+      "range": {
+        "startLine": 707,
+        "startChar": 18,
+        "endLine": 707,
+        "endChar": 77
+      },
+      "revId": "ec0627745a02defb6070af5a13eabe28b2ecebac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
