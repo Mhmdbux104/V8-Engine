@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ca123652_beec81cc",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-29T09:13:00Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 684,
+        "startChar": 11,
+        "endLine": 684,
+        "endChar": 31
+      },
+      "revId": "d79e2eac4bcec05883380605f5ec2e4353632053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb13fc24_46cf6ac6",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 19
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "I\u0027m not sure. I was just going off of FixedArray::get which does the same. Hannes/Ulan?",
       "parentUuid": "cb13fc24_46cf6ac6",
+      "range": {
+        "startLine": 690,
+        "startChar": 11,
+        "endLine": 690,
+        "endChar": 31
+      },
+      "revId": "d79e2eac4bcec05883380605f5ec2e4353632053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159014bb_8bb3af7b",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-29T09:13:00Z",
+      "side": 1,
+      "message": "Yeah, for FixedArray there are some cases where the accessors are actually called off the main thread (by the GC jobs itself IIRC). Lets change this here to be a normale accessor (i.e. normal READ_FIELD instead of NOBARRIER_READ_FIELD).",
+      "parentUuid": "5d71daad_c773d177",
       "range": {
         "startLine": 690,
         "startChar": 11,
