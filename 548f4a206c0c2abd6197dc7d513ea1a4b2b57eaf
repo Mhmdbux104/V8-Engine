@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ff69f38_033e8442",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-29T07:20:28Z",
+      "side": 1,
+      "message": "Add a IsOrderedHashTable on CSA and then IsOrderedHashTable(table), and replace all the occurences below.",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4225d001_2635ccec",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-29T07:20:28Z",
+      "side": 1,
+      "message": "Here and below, TaggedIsPositiveSmi(num_buckets).",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74933439_01070078",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-29T07:20:28Z",
+      "side": 1,
+      "message": "TaggedIsPositiveSmi ?",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a73500b_18174a0e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-29T07:20:28Z",
+      "side": 1,
+      "message": "Given that you call the runtime for every Name key, performance is not going to be so nice :).\nHow about directly calling Object::GetHash (maybe rename that even to GetExistingHash).\nIn this case you could drop your complete CSA implementation.\n\nWhich leads me to the second thought, how fast would a pure C++ implementation of this algorithm be?\nUnlike set, Map.prototype.get will never allocate, so we\u0027re fine.",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1018edf2_55e9d1cc",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-29T07:20:28Z",
+      "side": 1,
+      "message": "There\u0027s and CodeStubAssembler::IsNan already",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3229ee1_972244e8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-29T07:20:28Z",
+      "side": 1,
+      "message": "GotoIf(IsTrue(StrictEqual(candidate, key)), \u0026exit);",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "117ef32c_96da2f65",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-29T07:20:28Z",
+      "side": 1,
+      "message": "GotoIf(IsTrue(StrictEqual(candidate, key)), \u0026exit);",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
