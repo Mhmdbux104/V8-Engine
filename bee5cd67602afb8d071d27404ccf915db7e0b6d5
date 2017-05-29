@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2004ed75_126cd7e4",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-29T12:57:22Z",
+      "side": 1,
+      "message": "Who uses this?",
+      "range": {
+        "startLine": 737,
+        "startChar": 7,
+        "endLine": 737,
+        "endChar": 24
+      },
+      "revId": "bee5cd67602afb8d071d27404ccf915db7e0b6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
