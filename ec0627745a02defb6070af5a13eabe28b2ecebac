@@ -22,6 +22,30 @@
       "revId": "ec0627745a02defb6070af5a13eabe28b2ecebac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c6cbe9_d3768fa1",
+        "filename": "gypfiles/standalone.gypi",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-29T12:52:43Z",
+      "side": 1,
+      "message": "it\u0027s just gyp, so it\u0027s fine",
+      "parentUuid": "66f052b5_07360573",
+      "range": {
+        "startLine": 707,
+        "startChar": 18,
+        "endLine": 707,
+        "endChar": 77
+      },
+      "revId": "ec0627745a02defb6070af5a13eabe28b2ecebac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
