@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0439d935_89e1a6e2",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T07:39:17Z",
+      "side": 1,
+      "message": "Please add this as kDataTableLength.",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4043555c_f3a19b2b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T07:39:17Z",
+      "side": 1,
+      "message": "Nit: kDataTableStartIndex to be consistent.",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f404a0e6_c8a3aa00",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T07:39:17Z",
+      "side": 1,
+      "message": "STATIC_ASSERT(IsPowerOfTwo32(kCapacity))\nSTATIC_ASSERT(kCapacity \u003c\u003d CollectionType::kMaxCapacity)",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c519bc_7f3faed1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T07:39:17Z",
+      "side": 1,
+      "message": "Nit: We could omit the first map store within AllocateFixedArray.",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b53c9b3_89600abd",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T07:39:17Z",
+      "side": 1,
+      "message": "Please add a couple of STATIC_ASSERTs to ensure we don\u0027t forget to initialize any fixed array slots.\n\nkNumberOf... \u003d\u003d 0\nkHashTableStartIndex \u003d\u003d kNumberOf... + 1\n\nand below maybe\n\nkDataTableIndex \u003d\u003d kHashTableStartIndex + kBucketCount\nkDataTableIndex + kDataTableLength \u003d\u003d kFixedArrayLength",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16aa0db2_967f4eca",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T07:39:17Z",
+      "side": 1,
+      "message": "Nit: Could also be a static assert.",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf94f9e_e823ad94",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T07:39:17Z",
+      "side": 1,
+      "message": "Nit: Could also be a static assert.",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
