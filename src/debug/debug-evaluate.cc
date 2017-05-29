@@ -314,6 +314,7 @@ bool IntrinsicHasNoSideEffect(Runtime::FunctionId id) {
   V(GenericHash)                     \
   V(MapIteratorInitialize)           \
   V(MapInitialize)                   \
+  V(NameGetHash)                     \
   /* Called from builtins */         \
   V(StringParseFloat)                \
   V(StringParseInt)                  \
@@ -529,6 +530,7 @@ bool BuiltinHasNoSideEffect(Builtins::Name id) {
     case Builtins::kDatePrototypeValueOf:
     // Map builtins.
     case Builtins::kMapConstructor:
+    case Builtins::kMapGet:
     // Math builtins.
     case Builtins::kMathAbs:
     case Builtins::kMathAcos:

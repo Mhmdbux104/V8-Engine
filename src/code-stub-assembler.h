@@ -42,6 +42,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(HeapNumberMap, HeapNumberMap)                     \
   V(NoClosuresCellMap, NoClosuresCellMap)             \
   V(OneClosureCellMap, OneClosureCellMap)             \
+  V(OrderedHashTableMap, OrderedHashTableMap)         \
   V(ManyClosuresCellMap, ManyClosuresCellMap)         \
   V(MinusZeroValue, MinusZero)                        \
   V(NanValue, Nan)                                    \
@@ -761,6 +762,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsConsStringInstanceType(Node* instance_type);
   Node* IsIndirectStringInstanceType(Node* instance_type);
   Node* IsString(Node* object);
+  Node* IsJSObjectInstanceType(Node* instance_type);
   Node* IsJSObjectMap(Node* map);
   Node* IsJSObject(Node* object);
   Node* IsJSGlobalProxy(Node* object);
@@ -777,6 +779,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsAccessorPair(Node* object);
   Node* IsHeapNumber(Node* object);
   Node* IsName(Node* object);
+  Node* IsNameInstanceType(Node* instance_type);
   Node* IsSymbolInstanceType(Node* instance_type);
   Node* IsSymbol(Node* object);
   Node* IsPrivateSymbol(Node* object);
@@ -801,6 +804,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsFixedTypedArray(Node* object);
   Node* IsJSRegExp(Node* object);
   Node* IsFeedbackVector(Node* object);
+  Node* IsOrderedHashTable(Node* object);
 
   // True iff |object| is a Smi or a HeapNumber.
   Node* IsNumber(Node* object);

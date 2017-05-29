@@ -92,6 +92,7 @@ namespace internal {
   F(GetSuperConstructor, 1, 1)
 
 #define FOR_EACH_INTRINSIC_COLLECTIONS(F) \
+  F(NameGetHash, 1, 1)                    \
   F(StringGetRawHashField, 1, 1)          \
   F(TheHole, 0, 1)                        \
   F(JSCollectionGetTable, 1, 1)           \
