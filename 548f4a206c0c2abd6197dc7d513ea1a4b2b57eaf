@@ -262,6 +262,40 @@
       "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a864c27_898d031d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3211,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Nit: The static assert can be removed here.",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b08bdd11_95630cb3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "STATIC_ASSERT( FIRST_NAME_TYPE \u003d\u003d FIRST_TYPE)",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

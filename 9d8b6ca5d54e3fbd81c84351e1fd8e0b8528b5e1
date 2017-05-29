@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcd8c9f2_b7b448c8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Is this intended to be used for collections with non-power-of-2 entry sizes?",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "985ee3f7_0cba390f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Maybe it\u0027d be more natural to let EntryToIndex return an intptr?",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951d6251_3a30087e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Nit: This is still an index - the offset naming is confusing to me.",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6a5db8_af88c90a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4561fbf_f292ac94",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Nit: LoadInstanceType(key)",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40893595_37c76fa6",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Simpler: Word32BinaryNot(Float64Equal())",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d05994fa_240e59ac",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "This implementation seems a bit weird to me. \n* Does it make sense to manually unroll the first loop iteration? \n* Why mess around with StrictEqual when the spec just wants SameValueZero (we have SameValue, SameValueZero is just a minor variant).\n* Why return True/FalseConstant from StrictEquals just to convert those back to int32 0/1 afterwards?\n\nAll of these come from the JS implementation, but it would be nice to clean this up as part of this port :)",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31b1266c_7b51bdab",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "var_candidate wouldn\u0027t be needed if we wouldn\u0027t unroll the first iteration.",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e32f978c_24ae6730",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Unrelated nit: Assert IsJSFunction here.",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fea4546_99ea49a1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Here and elsewhere, could you explicitly check for NOT_FOUND instead?",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d85349f_be9a851a",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "Can this be removed now that the runtime call is gone?",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43d485d_79d3efe9",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T09:58:56Z",
+      "side": 1,
+      "message": "No longer used?",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
