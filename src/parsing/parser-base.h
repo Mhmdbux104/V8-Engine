@@ -4293,7 +4293,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
         DCHECK((kind & FunctionKind::kArrowFunction) != 0);
         LazyParsingResult result =
             impl()->SkipFunction(kind, formal_parameters.scope,
-                                 &dummy_num_parameters, false, true, CHECK_OK);
+                                 &dummy_num_parameters, false, false, CHECK_OK);
         formal_parameters.scope->ResetAfterPreparsing(
             ast_value_factory_, result == kLazyParsingAborted);
 
