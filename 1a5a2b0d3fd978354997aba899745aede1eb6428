@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79989c8a_58ad0658",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4300,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-05-29T14:11:38Z",
+      "side": 1,
+      "message": "Is this branch ever taken if the `may_abort` parameter is false?",
+      "revId": "1a5a2b0d3fd978354997aba899745aede1eb6428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
