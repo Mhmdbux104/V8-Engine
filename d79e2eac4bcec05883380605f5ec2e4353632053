@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb13fc24_46cf6ac6",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-29T08:04:33Z",
+      "side": 1,
+      "message": "Why NOBARRIER? Is this used concurrently by multiple threads?",
+      "range": {
+        "startLine": 690,
+        "startChar": 11,
+        "endLine": 690,
+        "endChar": 31
+      },
+      "revId": "d79e2eac4bcec05883380605f5ec2e4353632053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e41ad1d7_0f609ee9",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-29T08:04:33Z",
+      "side": 1,
+      "message": "Please follow note 1 above and undef these macros in the object-macros-undef.h file. Also, some of these seem to already be defined below. Please remove the duplicate definitions and move the other further down to be grouped with the existing ones.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "d79e2eac4bcec05883380605f5ec2e4353632053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d05784_6455f7e6",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-29T08:04:33Z",
+      "side": 1,
+      "message": "Why not just use the existing READ_[U]INT8_FIELD?",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "d79e2eac4bcec05883380605f5ec2e4353632053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
