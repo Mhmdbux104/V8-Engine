@@ -46,6 +46,63 @@
       "revId": "063251ed2707c9053269913753cb53d70d307c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4ffcd0e_5cd0d78a",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-29T11:02:16Z",
+      "side": 1,
+      "message": "As discussed offline, the {N} here and the {N} above have different meaning. I would prefer if they had different names.",
+      "revId": "063251ed2707c9053269913753cb53d70d307c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d94db74_407e25f7",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-29T11:02:16Z",
+      "side": 1,
+      "message": "I think this value should also have the kSigEnum_ prefix to show that it belongs to this enum.",
+      "range": {
+        "startLine": 320,
+        "startChar": 28,
+        "endLine": 320,
+        "endChar": 33
+      },
+      "revId": "063251ed2707c9053269913753cb53d70d307c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2428758_8dbdb97a",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-29T11:02:16Z",
+      "side": 1,
+      "message": "Please add a comment why you don\u0027t use a switch case here. Same below.",
+      "revId": "063251ed2707c9053269913753cb53d70d307c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
