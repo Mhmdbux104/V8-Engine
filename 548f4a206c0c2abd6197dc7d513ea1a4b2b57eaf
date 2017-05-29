@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a5f8723_bf96653d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T08:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff69f38_033e8442",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4225d001_2635ccec",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49936fff_e93c27f5",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T08:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4225d001_2635ccec",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fb8b2f3b_9f51d4fe",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T08:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74933439_01070078",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a73500b_18174a0e",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 10
@@ -64,6 +118,24 @@
       "writtenOn": "2017-05-29T07:20:28Z",
       "side": 1,
       "message": "Given that you call the runtime for every Name key, performance is not going to be so nice :).\nHow about directly calling Object::GetHash (maybe rename that even to GetExistingHash).\nIn this case you could drop your complete CSA implementation.\n\nWhich leads me to the second thought, how fast would a pure C++ implementation of this algorithm be?\nUnlike set, Map.prototype.get will never allocate, so we\u0027re fine.",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b521c9_c34ed552",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T08:33:48Z",
+      "side": 1,
+      "message": "\u003e Given that you call the runtime for every Name key, performance is not going to be so nice :).\n\u003e How about directly calling Object::GetHash (maybe rename that even to GetExistingHash).\n\u003e In this case you could drop your complete CSA implementation.\n\nRemoved the runtime call.\n\n\u003e Which leads me to the second thought, how fast would a pure C++ implementation of this algorithm be?\n\u003e Unlike set, Map.prototype.get will never allocate, so we\u0027re fine.\n\nYep, I was going to do that initially as we discussed, but I need all of this boilerplate for Map.p.set anyway. The only piece of code I will save is the ten lines of CSA in MapGet -- although this would save memory in snapshot. Do you think it\u0027s worth it?",
+      "parentUuid": "2a73500b_18174a0e",
       "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c639e710_c5235508",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T08:33:48Z",
+      "side": 1,
+      "message": "I did that initially, but that checks against the NaNValue constant which seems to fail:\n  assertEquals(42, new Map([[NaN, 42]]).get(NaN));",
+      "parentUuid": "1018edf2_55e9d1cc",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3229ee1_972244e8",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 10
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "55f42e4e_da32a469",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T08:33:48Z",
+      "side": 1,
+      "message": "Same reason as below; will change if not worth it",
+      "parentUuid": "f3229ee1_972244e8",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "117ef32c_96da2f65",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 10
@@ -115,6 +223,24 @@
       "writtenOn": "2017-05-29T07:20:28Z",
       "side": 1,
       "message": "GotoIf(IsTrue(StrictEqual(candidate, key)), \u0026exit);",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2f6b937_1dddc76c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T08:33:48Z",
+      "side": 1,
+      "message": "Hmm i thought about this but, IsTrue loads the boolean constant on every call in this loop right? isn\u0027t this better?",
+      "parentUuid": "117ef32c_96da2f65",
       "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
