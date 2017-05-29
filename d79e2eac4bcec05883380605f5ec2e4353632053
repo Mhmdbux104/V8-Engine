@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d71daad_c773d177",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T09:08:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure. I was just going off of FixedArray::get which does the same. Hannes/Ulan?",
+      "parentUuid": "cb13fc24_46cf6ac6",
+      "range": {
+        "startLine": 690,
+        "startChar": 11,
+        "endLine": 690,
+        "endChar": 31
+      },
+      "revId": "d79e2eac4bcec05883380605f5ec2e4353632053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e41ad1d7_0f609ee9",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 19
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8f0c2920_12643854",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T09:08:27Z",
+      "side": 1,
+      "message": "Thanks! I guess all this changed underneath me, didn\u0027t realize it during rebase. I removed all of these.",
+      "parentUuid": "e41ad1d7_0f609ee9",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "d79e2eac4bcec05883380605f5ec2e4353632053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71d05784_6455f7e6",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 19
@@ -68,6 +116,30 @@
       "revId": "d79e2eac4bcec05883380605f5ec2e4353632053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "697d278c_61213bae",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-29T09:08:27Z",
+      "side": 1,
+      "message": "Removed this and used an existing READ_BYTE_FIELD, unless you\u0027d prefer me to use the [u]int8 equivalent?",
+      "parentUuid": "71d05784_6455f7e6",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "d79e2eac4bcec05883380605f5ec2e4353632053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
