@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04fd6f48_b354aa1a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-29T14:18:41Z",
+      "side": 1,
+      "message": "I\u0027d smash all these const properties on the actual CollectionType... seems a bit weird to have them only in here, given that the C++ would use similar constants to create a new Map/Set ?",
+      "revId": "c7d3eab2b0b6c619235511e38015ace8a7a43eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

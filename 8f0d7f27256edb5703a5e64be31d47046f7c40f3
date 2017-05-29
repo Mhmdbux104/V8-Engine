@@ -107,6 +107,23 @@
     },
     {
       "key": {
+        "uuid": "c9eb9023_81ebd7df",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-29T14:18:41Z",
+      "side": 1,
+      "message": "You optimistically skip write barriers below (which is probably safe), however, you have to guarantee that you allocated in new-space.\nAllocateFixedArray could potentially allocate in large-object space. Either CSA assert FixedArray::kMaxRegularLength and/or add another AllocationFlags::kNewSpace and encforce it in CodeStubAssembler::Allocate",
+      "revId": "8f0d7f27256edb5703a5e64be31d47046f7c40f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58c519bc_7f3faed1",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 3
