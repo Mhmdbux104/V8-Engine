@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "547f0117_b2add37c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-29T08:47:31Z",
+      "side": 1,
+      "message": "Yeah that\u0027s a bit unfortunate.. IsNan should really extract the float value and compare it to itself.",
+      "parentUuid": "c639e710_c5235508",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3229ee1_972244e8",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 10
