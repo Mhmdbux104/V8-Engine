@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "ffc21fa6_e12213da",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-30T09:00:40Z",
+      "side": 1,
+      "message": "Nit: Why not IntPtrSub?",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8275880d_3c108241",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-30T09:00:40Z",
+      "side": 1,
+      "message": "Nit: IntPtrSub",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b87bdaf_ecb89bbb",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-30T09:00:40Z",
+      "side": 1,
+      "message": "Nit: IntPtrSub",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6268e7cc_cd72bc15",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-30T09:00:40Z",
+      "side": 1,
+      "message": "Not needed now that the implementation lives in StringBuiltinsAssembler.",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a31a14_efcbf2f5",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 6
@@ -25,6 +93,64 @@
     },
     {
       "key": {
+        "uuid": "ca505f20_8afea0ab",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-30T09:00:40Z",
+      "side": 1,
+      "message": "WDYT about adding PopAndReturnNoReceiver (or similar) to CodeStubArguments?",
+      "parentUuid": "73a31a14_efcbf2f5",
+      "range": {
+        "startLine": 2075,
+        "startChar": 2,
+        "endLine": 2077,
+        "endChar": 26
+      },
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b55b40a6_6498e29f",
+        "filename": "src/code-factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-30T09:00:40Z",
+      "side": 1,
+      "message": "Not needed, callables for TFC builtins are accessible through Builtins::CallableFor.",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc335a84_ba47adaa",
+        "filename": "src/code-factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-30T09:00:40Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7bea8c0_24efece6",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 6
@@ -36,6 +162,23 @@
       "writtenOn": "2017-05-29T04:29:54Z",
       "side": 1,
       "message": "Maybe it\u0027s cleaner to have a separate rule for JSToPrimitiveToString, which turns the node into JSToString if the input is already a Primitive, and the re-reduces the node.",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a56f0c_2a750ebe",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-30T09:00:40Z",
+      "side": 1,
+      "message": "Have you considered calling the builtin here? The overhead is fairly low and we\u0027d avoid inlining everything into the bytecode handler.",
       "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
