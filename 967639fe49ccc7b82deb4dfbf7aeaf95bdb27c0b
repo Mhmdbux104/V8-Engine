@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13bcb40e_9c62546d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4359,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-30T11:15:08Z",
+      "side": 1,
+      "message": "OLD-\u003eOLD may have updated a pointer already and so we end up in the InToSpace branch.\n- If the page has been moved, we need to check markbits to determine whether the object is alive or dead.\n- Since we filter out slots upon layout changes eagerly we can keep all other references.",
+      "range": {
+        "startLine": 4359,
+        "startChar": 13,
+        "endLine": 4359,
+        "endChar": 22
+      },
+      "revId": "967639fe49ccc7b82deb4dfbf7aeaf95bdb27c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
