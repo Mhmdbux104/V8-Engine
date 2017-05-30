@@ -24636,6 +24636,10 @@ class TestSourceStream : public v8::ScriptCompiler::ExternalSourceStream {
     }
     // Copy the data, since the caller takes ownership of it.
     size_t len = strlen(chunks_[index_]);
+    // Allow injecting '\0' as separate chunks
+    if (len == 0) {
+      len = 1;
+    }
     // We don't need to zero-terminate since we return the length.
     uint8_t* copy = new uint8_t[len];
     memcpy(copy, chunks_[index_], len);
@@ -24646,7 +24650,7 @@ class TestSourceStream : public v8::ScriptCompiler::ExternalSourceStream {
 
   // Helper for constructing a string from chunks (the compilation needs it
   // too).
-  static char* FullSourceString(const char** chunks) {
+  static char* FullSourceString(const char** chunks, int* length = nullptr) {
     size_t total_len = 0;
     for (size_t i = 0; chunks[i] != NULL; ++i) {
       total_len += strlen(chunks[i]);
@@ -24655,10 +24659,17 @@ class TestSourceStream : public v8::ScriptCompiler::ExternalSourceStream {
     size_t offset = 0;
     for (size_t i = 0; chunks[i] != NULL; ++i) {
       size_t len = strlen(chunks[i]);
+      // Allow injecting '\0' as separate chunks
+      if (len == 0) {
+        len = 1;
+      }
       memcpy(full_string + offset, chunks[i], len);
       offset += len;
     }
     full_string[total_len] = 0;
+    if (length) {
+      *length = static_cast<int>(total_len);
+    }
     return full_string;
   }
 
@@ -24694,9 +24705,10 @@ void RunStreamingTest(const char** chunks,
   CHECK(!try_catch.HasCaught());
 
   v8::ScriptOrigin origin(v8_str("http://foo.com"));
-  char* full_source = TestSourceStream::FullSourceString(chunks);
+  int length;
+  char* full_source = TestSourceStream::FullSourceString(chunks, &length);
   v8::MaybeLocal<Script> script = v8::ScriptCompiler::Compile(
-      env.local(), &source, v8_str(full_source), origin);
+      env.local(), &source, v8_str(full_source, length), origin);
   if (expected_success) {
     CHECK(!script.IsEmpty());
     v8::Local<Value> result(
@@ -24709,6 +24721,17 @@ void RunStreamingTest(const char** chunks,
     CHECK(script.IsEmpty());
     CHECK(try_catch.HasCaught());
   }
+  delete[] full_source;
+}
+
+void RunNonStreamingTest(const char** chunks) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+
+  int length;
+  char* full_source = TestSourceStream::FullSourceString(chunks, &length);
+  CHECK_EQ(v8_run_int32value(v8_compile(v8_str(full_source, length))), 13);
   delete[] full_source;
 }
 
@@ -24934,6 +24957,19 @@ TEST(StreamingUtf8ScriptWithSplitCharactersInvalidEdgeCases) {
   RunStreamingTest(chunks, v8::ScriptCompiler::StreamedSource::UTF8);
 }
 
+TEST(APIRegressXXXXX) {
+  const char* chunks[] = {
+      "//\xe3 \n"
+      "(function foo() {\n"
+      "  var str = '",
+      "\0",
+      "';\n"
+      "  return str.length == 1 ? 13 : 0;\n"
+      "})();",
+      NULL};
+  RunNonStreamingTest(chunks);
+  RunStreamingTest(chunks, v8::ScriptCompiler::StreamedSource::UTF8);
+}
 
 TEST(StreamingProducesParserCache) {
   const char* chunks[] = {"function foo() { ret", "urn 13; } f", "oo(); ",
