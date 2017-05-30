@@ -91,13 +91,29 @@ struct PassType : public std::conditional<
                       std::is_scalar<typename std::decay<T>::type>::value,
                       typename std::decay<T>::type, T const&> {};
 
+// Helper to determine how to print values: Convert different kinds of char
+// pointers to void pointers, to avoid printing them as string. They sometimes
+// don't even point to valid memory, causing a memory fault which hides the
+// check failure.
+template <typename T>
+struct PrintType {
+  using decay = typename std::decay<T>::type;
+  static constexpr bool is_char_ptr =
+      std::is_same<decay, char*>::value ||
+      std::is_same<decay, const char*>::value ||
+      std::is_same<decay, unsigned char*>::value ||
+      std::is_same<decay, const unsigned char*>::value;
+  using type = typename std::conditional<is_char_ptr, const void*,
+                                         typename PassType<T>::type>::type;
+};
+
 // Build the error message string.  This is separate from the "Impl"
 // function template because it is not performance critical and so can
 // be out of line, while the "Impl" code should be inline. Caller
 // takes ownership of the returned string.
 template <typename Lhs, typename Rhs>
-std::string* MakeCheckOpString(typename PassType<Lhs>::type lhs,
-                               typename PassType<Rhs>::type rhs,
+std::string* MakeCheckOpString(typename PrintType<Lhs>::type lhs,
+                               typename PrintType<Rhs>::type rhs,
                                char const* msg) {
   std::ostringstream ss;
   ss << msg << " (" << lhs << " vs. " << rhs << ")";
@@ -106,9 +122,9 @@ std::string* MakeCheckOpString(typename PassType<Lhs>::type lhs,
 
 // Commonly used instantiations of MakeCheckOpString<>. Explicitly instantiated
 // in logging.cc.
-#define DEFINE_MAKE_CHECK_OP_STRING(type)                                    \
-  extern template V8_BASE_EXPORT std::string* MakeCheckOpString<type, type>( \
-      type, type, char const*);
+#define DEFINE_MAKE_CHECK_OP_STRING(T)                                 \
+  extern template V8_BASE_EXPORT std::string* MakeCheckOpString<T, T>( \
+      PrintType<T>::type, PrintType<T>::type, char const*);
 DEFINE_MAKE_CHECK_OP_STRING(int)
 DEFINE_MAKE_CHECK_OP_STRING(long)       // NOLINT(runtime/int)
 DEFINE_MAKE_CHECK_OP_STRING(long long)  // NOLINT(runtime/int)
