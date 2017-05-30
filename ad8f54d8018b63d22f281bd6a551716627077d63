@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1375bba6_d2d5e4ec",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-30T09:08:21Z",
+      "side": 1,
+      "message": "Right. The static_cast is removed with that CL.",
+      "parentUuid": "4c1393ba_1ec113c0",
+      "range": {
+        "startLine": 396,
+        "startChar": 42,
+        "endLine": 396,
+        "endChar": 61
+      },
+      "revId": "ad8f54d8018b63d22f281bd6a551716627077d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e4a181f_4c9d24c4",
         "filename": "src/wasm/wasm-opcodes.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "ad8f54d8018b63d22f281bd6a551716627077d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d31ab11_9821a251",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-30T09:08:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e4a181f_4c9d24c4",
+      "range": {
+        "startLine": 403,
+        "startChar": 45,
+        "endLine": 403,
+        "endChar": 64
+      },
+      "revId": "ad8f54d8018b63d22f281bd6a551716627077d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
