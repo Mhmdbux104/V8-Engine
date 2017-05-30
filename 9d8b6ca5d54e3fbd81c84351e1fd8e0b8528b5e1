@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7256119b_fd196263",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Yes, Set has entry size \u003d 1",
+      "parentUuid": "bcd8c9f2_b7b448c8",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "985ee3f7_0cba390f",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2852e440_e2c5bae8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Currently all the methods return a Smi, so it\u0027s easier to keep track.",
+      "parentUuid": "985ee3f7_0cba390f",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9678c186_7c2ccf6c",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951d6251_3a30087e",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f6a5db8_af88c90a",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 12
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "7e177af5_4de02d0f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f6a5db8_af88c90a",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4561fbf_f292ac94",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 12
@@ -81,6 +153,47 @@
       "writtenOn": "2017-05-29T09:58:56Z",
       "side": 1,
       "message": "Nit: LoadInstanceType(key)",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e13b451_5687fede",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4561fbf_f292ac94",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b51c899_577734b2",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Changing to LoadNameHash fails most of the inspector tests, but changing to the Runtime call makes it pass. All the other mjsunit and test262 tests for Map.p.get pass for both. :/",
+      "range": {
+        "startLine": 183,
+        "startChar": 49,
+        "endLine": 183,
+        "endChar": 61
+      },
       "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +217,24 @@
     },
     {
       "key": {
+        "uuid": "6f70b5b7_6fa5737b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "40893595_37c76fa6",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d05994fa_240e59ac",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 12
@@ -118,6 +249,24 @@
       "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d2ff99_cdf9a91b",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "\u003e This implementation seems a bit weird to me. \n\u003e * Does it make sense to manually unroll the first loop iteration? \n\nI\u0027m pretty confident this was perf hack which is why I left it in. I guess the code is cleaner without it. \n\n\u003e * Why mess around with StrictEqual when the spec just wants SameValueZero (we have SameValue, SameValueZero is just a minor variant).\n\nBecause there was an existing StrictEqual, but no SameValueZero. Added.\n\n\u003e * Why return True/FalseConstant from StrictEquals just to convert those back to int32 0/1 afterwards?\n\nBecause that\u0027s what the existing StrictEqual\u0027s returned.",
+      "parentUuid": "d05994fa_240e59ac",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +287,24 @@
     },
     {
       "key": {
+        "uuid": "236e3336_db9b7e11",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b1266c_7b51bdab",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e32f978c_24ae6730",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 12
@@ -155,6 +322,24 @@
     },
     {
       "key": {
+        "uuid": "e093286e_de4f2e7e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e32f978c_24ae6730",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fea4546_99ea49a1",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 12
@@ -166,6 +351,24 @@
       "writtenOn": "2017-05-29T09:58:56Z",
       "side": 1,
       "message": "Here and elsewhere, could you explicitly check for NOT_FOUND instead?",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a3d6454_e4d7221a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this faster? I could have a helper function call IsNotFound that does this internally, if that makes it clearer",
+      "parentUuid": "0fea4546_99ea49a1",
       "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +392,24 @@
     },
     {
       "key": {
+        "uuid": "d90b6ab6_91eced4e",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "Still here",
+      "parentUuid": "3d85349f_be9a851a",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b43d485d_79d3efe9",
         "filename": "src/runtime/runtime.h",
         "patchSetId": 12
@@ -203,6 +424,24 @@
       "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eedb509_f2bba102",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-05-30T18:35:59Z",
+      "side": 1,
+      "message": "still used",
+      "parentUuid": "b43d485d_79d3efe9",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
