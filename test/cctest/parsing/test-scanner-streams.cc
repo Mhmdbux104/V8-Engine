@@ -7,6 +7,7 @@
 #include "src/objects-inl.h"
 #include "src/parsing/scanner-character-streams.h"
 #include "src/parsing/scanner.h"
+#include "src/unicode.h"
 #include "test/cctest/cctest.h"
 
 namespace {
@@ -440,7 +441,7 @@ TEST(Regress651333) {
   const uint8_t bytes[] =
       "A\xf1"
       "ad";  // Anad, with n == n-with-tilde.
-  const uint16_t unicode[] = {65, 65533, 97, 100};
+  const uint16_t unicode[] = {65, unibrow::Utf8::kBadChar, 97, 100};
 
   // Run the test for all sub-strings 0..N of bytes, to make sure we hit the
   // error condition in and at chunk boundaries.
@@ -494,5 +495,21 @@ TEST(Regress6377) {
       CHECK_EQ(unicode[c][i], stream->Advance());
     }
     CHECK_EQ(i::Utf16CharacterStream::kEndOfInput, stream->Advance());
+  }
+}
+
+TEST(StreamsRegress6445) {
+  uint8_t source[] =
+      "// Comment with invalid utf8 \xc2ggg\n"
+      "var s = \"a\0a\";";
+  ChunkSource chunk_source(source, arraysize(source), false);
+  std::unique_ptr<i::Utf16CharacterStream> stream(i::ScannerStream::For(
+      &chunk_source, v8::ScriptCompiler::StreamedSource::UTF8, nullptr));
+  for (size_t i = 0; i < arraysize(source); ++i) {
+    if (source[i] == 0xc2) {
+      CHECK_EQ(unibrow::Utf8::kBadChar, stream->Advance());
+    } else {
+      CHECK_EQ(source[i], stream->Advance());
+    }
   }
 }
