@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187e1064_5f66af85",
+        "filename": "src/layout-descriptor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-30T10:46:21Z",
+      "side": 1,
+      "message": "Maybe add a comment that LayoutDescriptor should not contain any pointers as this would create a race for the GC which requires these objects to be in a consistent state (wrt. reading and writing from different tasks).",
+      "range": {
+        "startLine": 25,
+        "startChar": 32,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "35fb8b1a99844d1e3f6c3d236e6f6519d346c495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4453f1_baa73a7f",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-30T10:46:21Z",
+      "side": 1,
+      "message": "spurious change",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "35fb8b1a99844d1e3f6c3d236e6f6519d346c495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
