@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2be4992a_ebffcaff",
+        "filename": "include/APIDesign.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-30T16:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c372f85_f988fa59",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "53ef925aca3b9528010b3f67415abb551a5b6564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cefb5f9b_26b1e38b",
         "filename": "include/APIDesign.md",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "53ef925aca3b9528010b3f67415abb551a5b6564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303d8ddd_5c7ea687",
+        "filename": "include/APIDesign.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-30T16:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cefb5f9b_26b1e38b",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "53ef925aca3b9528010b3f67415abb551a5b6564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
