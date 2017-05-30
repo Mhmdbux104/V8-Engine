@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f582ac07_e07d9718",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4296,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-30T12:57:05Z",
+      "side": 1,
+      "message": "Maybe CHECK_NE. (Not sure, but since the check itself should be cheap...)",
+      "range": {
+        "startLine": 4296,
+        "startChar": 8,
+        "endLine": 4296,
+        "endChar": 17
+      },
+      "revId": "0d04abd5f7cb8606bcd5ed13e091a00fc5d316f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ce3ed7_219af4ce",
+        "filename": "test/mjsunit/regress/regress-727218.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-05-30T12:57:05Z",
+      "side": 1,
+      "message": "That\u0027s mighty odd naming. Why not x,y, z, ... (or something).",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 9
+      },
+      "revId": "0d04abd5f7cb8606bcd5ed13e091a00fc5d316f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
