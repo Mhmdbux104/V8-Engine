@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a8cabfb_91696f85",
+        "filename": "src/heap/array-buffer-tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-05-30T13:02:46Z",
+      "side": 1,
+      "message": "do you want to add a comment that says that while this set contains heap pointers, we know that they are in the page owning this tracker, and the GC system ensures that they\u0027re removed from the tracker before the array buffer is moved?",
+      "revId": "e6fc4f5ed3dac772cc89fff9411c41425a76f1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
