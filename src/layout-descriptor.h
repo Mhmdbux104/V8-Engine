@@ -21,8 +21,10 @@ namespace internal {
 // Otherwise the field is considered tagged. If the queried bit lays "outside"
 // of the descriptor then the field is also considered tagged.
 // Once a layout descriptor is created it is allowed only to append properties
-// to it.
-class LayoutDescriptor : public FixedTypedArray<Uint32ArrayTraits> {
+// to it. GC uses layout descriptors to iterate objects. Avoid heap pointers
+// in a layout descriptor because they can lead to data races in GC when
+// GC moves objects in parallel.
+class LayoutDescriptor : public ByteArray {
  public:
   V8_INLINE bool IsTagged(int field_index);
 
@@ -93,8 +95,14 @@ class LayoutDescriptor : public FixedTypedArray<Uint32ArrayTraits> {
   static Handle<LayoutDescriptor> NewForTesting(Isolate* isolate, int length);
   LayoutDescriptor* SetTaggedForTesting(int field_index, bool tagged);
 
+  static const int kWordSize = kUInt32Size;
+  int number_of_words() { return length() / kWordSize; }
+
  private:
-  static const int kNumberOfBits = 32;
+  static const int kBitsPerWord = 32;
+  int DataSize() { return length(); }
+  uint32_t get_word(int index) { return get_uint32(index); }
+  void set_word(int index, uint32_t value) { set_uint32(index, value); }
 
   V8_INLINE static Handle<LayoutDescriptor> New(Isolate* isolate, int length);
   V8_INLINE static LayoutDescriptor* FromSmi(Smi* smi);
@@ -109,7 +117,7 @@ class LayoutDescriptor : public FixedTypedArray<Uint32ArrayTraits> {
 
   // Calculates the length of the slow-mode backing store array by given layout
   // descriptor length.
-  V8_INLINE static int GetSlowModeBackingStoreLength(int length);
+  V8_INLINE static int CalculateNumberOfWords(int length);
 
   // Fills in clean |layout_descriptor| according to given |map|, |descriptors|
   // and |num_descriptors|.
