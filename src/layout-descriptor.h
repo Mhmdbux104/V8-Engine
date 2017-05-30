@@ -22,7 +22,7 @@ namespace internal {
 // of the descriptor then the field is also considered tagged.
 // Once a layout descriptor is created it is allowed only to append properties
 // to it.
-class LayoutDescriptor : public FixedTypedArray<Uint32ArrayTraits> {
+class LayoutDescriptor : public ByteArray {
  public:
   V8_INLINE bool IsTagged(int field_index);
 
@@ -94,7 +94,12 @@ class LayoutDescriptor : public FixedTypedArray<Uint32ArrayTraits> {
   LayoutDescriptor* SetTaggedForTesting(int field_index, bool tagged);
 
  private:
-  static const int kNumberOfBits = 32;
+  static const int kBitsPerWord = 32;
+  static const int kWordSize = sizeof(uint32_t);
+  int DataSize() { return length(); }
+  int number_of_words() { return length() / kWordSize; }
+  uint32_t get_word(int index) { return get_uint32(index); }
+  void set_word(int index, uint32_t value) { set_uint32(index, value); }
 
   V8_INLINE static Handle<LayoutDescriptor> New(Isolate* isolate, int length);
   V8_INLINE static LayoutDescriptor* FromSmi(Smi* smi);
@@ -109,7 +114,7 @@ class LayoutDescriptor : public FixedTypedArray<Uint32ArrayTraits> {
 
   // Calculates the length of the slow-mode backing store array by given layout
   // descriptor length.
-  V8_INLINE static int GetSlowModeBackingStoreLength(int length);
+  V8_INLINE static int CalculateNumberOfWords(int length);
 
   // Fills in clean |layout_descriptor| according to given |map|, |descriptors|
   // and |num_descriptors|.

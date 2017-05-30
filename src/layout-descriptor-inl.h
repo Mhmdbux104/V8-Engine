@@ -20,9 +20,11 @@ Handle<LayoutDescriptor> LayoutDescriptor::New(Isolate* isolate, int length) {
     // The whole bit vector fits into a smi.
     return handle(LayoutDescriptor::FromSmi(Smi::kZero), isolate);
   }
-  length = GetSlowModeBackingStoreLength(length);
-  return Handle<LayoutDescriptor>::cast(isolate->factory()->NewFixedTypedArray(
-      length, kExternalUint32Array, true));
+  int num_words = CalculateNumberOfWords(length);
+  Handle<ByteArray> array =
+      isolate->factory()->NewByteArray(num_words * kWordSize);
+  memset(array->GetDataStartAddress(), 0, array->DataSize());
+  return Handle<LayoutDescriptor>::cast(array);
 }
 
 
@@ -47,11 +49,11 @@ bool LayoutDescriptor::GetIndexes(int field_index, int* layout_word_index,
     return false;
   }
 
-  *layout_word_index = field_index / kNumberOfBits;
+  *layout_word_index = field_index / kBitsPerWord;
   CHECK((!IsSmi() && (*layout_word_index < length())) ||
         (IsSmi() && (*layout_word_index < 1)));
 
-  *layout_bit_index = field_index % kNumberOfBits;
+  *layout_bit_index = field_index % kBitsPerWord;
   return true;
 }
 
@@ -72,13 +74,13 @@ LayoutDescriptor* LayoutDescriptor::SetTagged(int field_index, bool tagged) {
   uint32_t layout_mask = static_cast<uint32_t>(1) << layout_bit_index;
 
   if (IsSlowLayout()) {
-    uint32_t value = get_scalar(layout_word_index);
+    uint32_t value = get_word(layout_word_index);
     if (tagged) {
       value &= ~layout_mask;
     } else {
       value |= layout_mask;
     }
-    set(layout_word_index, value);
+    set_word(layout_word_index, value);
     return this;
   } else {
     uint32_t value = static_cast<uint32_t>(Smi::cast(this)->value());
@@ -105,7 +107,7 @@ bool LayoutDescriptor::IsTagged(int field_index) {
   uint32_t layout_mask = static_cast<uint32_t>(1) << layout_bit_index;
 
   if (IsSlowLayout()) {
-    uint32_t value = get_scalar(layout_word_index);
+    uint32_t value = get_word(layout_word_index);
     return (value & layout_mask) == 0;
   } else {
     uint32_t value = static_cast<uint32_t>(Smi::cast(this)->value());
@@ -128,7 +130,7 @@ bool LayoutDescriptor::IsSlowLayout() { return !IsSmi(); }
 
 
 int LayoutDescriptor::capacity() {
-  return IsSlowLayout() ? (length() * kNumberOfBits) : kSmiValueSize;
+  return IsSlowLayout() ? (number_of_words() * kBitsPerWord) : kSmiValueSize;
 }
 
 
@@ -147,20 +149,18 @@ LayoutDescriptor* LayoutDescriptor::cast_gc_safe(Object* object) {
   return LayoutDescriptor::cast(object);
 }
 
-
-int LayoutDescriptor::GetSlowModeBackingStoreLength(int length) {
-  length = (length + kNumberOfBits - 1) / kNumberOfBits;
+int LayoutDescriptor::CalculateNumberOfWords(int length) {
   DCHECK_LT(0, length);
+  int number_of_words = (length + kBitsPerWord - 1) / kBitsPerWord;
 
-  if (SmiValuesAre32Bits() && (length & 1)) {
-    // On 64-bit systems if the length is odd then the half-word space would be
-    // lost anyway (due to alignment and the fact that we are allocating
-    // uint32-typed array), so we increase the length of allocated array
-    // to utilize that "lost" space which could also help to avoid layout
-    // descriptor reallocations.
-    ++length;
+  if (kPointerSize > kWordSize && (number_of_words & 1)) {
+    // On 64-bit systems if the number of words is odd then the half-pointer
+    // space would be lost anyway due to alignment so we increase the length
+    // of allocated array to utilize that "lost" space which could also help
+    // to avoid layout descriptor reallocations.
+    ++number_of_words;
   }
-  return length;
+  return number_of_words;
 }
 
 

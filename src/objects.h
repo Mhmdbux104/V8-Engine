@@ -3195,6 +3195,9 @@ class ByteArray: public FixedArrayBase {
   inline int get_int(int index);
   inline void set_int(int index, int value);
 
+  inline uint32_t get_uint32(int index);
+  inline void set_uint32(int index, uint32_t value);
+
   static int SizeFor(int length) {
     return OBJECT_POINTER_ALIGN(kHeaderSize + length);
   }
