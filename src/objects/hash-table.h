@@ -528,6 +528,7 @@ class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
                                     Handle<Object> value);
   static Handle<FixedArray> ConvertToKeysArray(Handle<OrderedHashSet> table,
                                                GetKeysConversion convert);
+  static const int kValueOffset = 0;
 };
 
 class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
