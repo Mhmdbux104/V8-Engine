@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6411b4d9_fe49dd0c",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-30T08:22:27Z",
+      "side": 1,
+      "message": "suggestion: In asm.js there is no nesting of function declarations, hence having exactly one such vector in the parser should suffice. We could just add a plain ZoneVector called \"current_function_parameters_\" to the parser and simply clear it when we leave the function body. This would be in sync with existing fields (e.g. \"current_function_builder_\"). The clearing should happen below around line 791 where we clear the \"local_var_info_\" vector as well. WDYT?",
+      "range": {
+        "startLine": 733,
+        "startChar": 32,
+        "endLine": 733,
+        "endChar": 58
+      },
+      "revId": "88766d92e56d377170c21e32fa59baef649fb208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0cc0140_a05cb26d",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-05-30T08:22:27Z",
+      "side": 1,
+      "message": "suggestion: Likewise.",
+      "range": {
+        "startLine": 735,
+        "startChar": 33,
+        "endLine": 735,
+        "endChar": 58
+      },
+      "revId": "88766d92e56d377170c21e32fa59baef649fb208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
