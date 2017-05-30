@@ -3756,6 +3756,16 @@ void ByteArray::set_int(int index, int value) {
   WRITE_INT_FIELD(this, kHeaderSize + index * kIntSize, value);
 }
 
+uint32_t ByteArray::get_uint32(int index) {
+  DCHECK(index >= 0 && index < this->length() / sizeof(uint32_t));
+  return READ_UINT32_FIELD(this, kHeaderSize + index * sizeof(uint32_t));
+}
+
+void ByteArray::set_uint32(int index, uint32_t value) {
+  DCHECK(index >= 0 && index < this->length() / sizeof(uint32_t));
+  WRITE_UINT32_FIELD(this, kHeaderSize + index * sizeof(uint32_t), value);
+}
+
 ByteArray* ByteArray::FromDataStartAddress(Address address) {
   DCHECK_TAG_ALIGNED(address);
   return reinterpret_cast<ByteArray*>(address - kHeaderSize + kHeapObjectTag);
