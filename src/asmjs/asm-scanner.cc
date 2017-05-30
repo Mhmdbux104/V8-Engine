@@ -19,7 +19,8 @@ static const int kMaxIdentifierCount = 0xf000000;
 };
 
 AsmJsScanner::AsmJsScanner()
-    : token_(kUninitialized),
+    : stream_(nullptr),
+      token_(kUninitialized),
       preceding_token_(kUninitialized),
       next_token_(kUninitialized),
       position_(0),
@@ -46,8 +47,8 @@ AsmJsScanner::AsmJsScanner()
 #undef V
 }
 
-void AsmJsScanner::SetStream(std::unique_ptr<Utf16CharacterStream> stream) {
-  stream_ = std::move(stream);
+void AsmJsScanner::SetStream(Utf16CharacterStream* stream) {
+  stream_ = stream;
   Next();
 }
 

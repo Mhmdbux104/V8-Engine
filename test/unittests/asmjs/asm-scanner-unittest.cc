@@ -16,7 +16,8 @@ namespace internal {
 class AsmJsScannerTest : public ::testing::Test {
  protected:
   void SetupSource(const char* source) {
-    scanner.SetStream(ScannerStream::ForTesting(source));
+    stream = ScannerStream::ForTesting(source);
+    scanner.SetStream(stream.get());
   }
 
   void Skip(AsmJsScanner::token_t t) {
@@ -41,6 +42,7 @@ class AsmJsScannerTest : public ::testing::Test {
   }
 
   AsmJsScanner scanner;
+  std::unique_ptr<Utf16CharacterStream> stream;
 };
 
 TEST_F(AsmJsScannerTest, SimpleFunction) {

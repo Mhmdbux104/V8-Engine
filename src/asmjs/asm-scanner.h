@@ -5,7 +5,6 @@
 #ifndef V8_ASMJS_ASM_SCANNER_H_
 #define V8_ASMJS_ASM_SCANNER_H_
 
-#include <memory>
 #include <string>
 #include <unordered_map>
 
@@ -32,8 +31,10 @@ class V8_EXPORT_PRIVATE AsmJsScanner {
   typedef int32_t token_t;
 
   AsmJsScanner();
-  // Pick the stream to parse (must be called before anything else).
-  void SetStream(std::unique_ptr<Utf16CharacterStream> stream);
+
+  // Pick the stream to parse (must be called before anything else). The caller
+  // retains ownership of the given {stream} and is responsible for freeing it.
+  void SetStream(Utf16CharacterStream* stream);
 
   // Get current token.
   token_t Token() const { return token_; }
@@ -138,7 +139,7 @@ class V8_EXPORT_PRIVATE AsmJsScanner {
   // clang-format on
 
  private:
-  std::unique_ptr<Utf16CharacterStream> stream_;
+  Utf16CharacterStream* stream_;
   token_t token_;
   token_t preceding_token_;
   token_t next_token_;         // Only set when in {rewind} state.
