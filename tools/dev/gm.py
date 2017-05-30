@@ -23,7 +23,7 @@ import subprocess
 import sys
 
 BUILD_OPTS_DEFAULT = ""
-BUILD_OPTS_GOMA = "-j1000 -l50"
+BUILD_OPTS_GOMA = "-j10"
 BUILD_TARGETS_TEST = ["d8", "cctest", "unittests"]
 BUILD_TARGETS_ALL = ["all"]
 
