@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "479377be_ad81c476",
+        "filename": "src/base/logging.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-30T09:59:33Z",
+      "side": 1,
+      "message": "I am just rebasing my CL (https://chromium-review.googlesource.com/c/517166) to this one, and I am wondering whether there is a reason to declare this function in the header. Can I just move it to an anonymous namespace in logging.cc, or do you plan to call it from anywhere else?",
+      "revId": "959c569fe8f41109a3b91f7c444e33b7f721ace8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
