@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3df377fe_af04c348",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-30T13:21:07Z",
+      "side": 1,
+      "message": "FYI the code executed by both this and ProcessDebugEvent below is controlled by the embedder.",
+      "revId": "a689c9ae97396651942277b4defc18bd9372daa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
