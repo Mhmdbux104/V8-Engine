@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59554661_0d4b8932",
+        "filename": "src/layout-descriptor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-31T12:26:43Z",
+      "side": 1,
+      "message": "It\u0027s a const method.",
+      "range": {
+        "startLine": 101,
+        "startChar": 11,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "eef7aaf5ab9b2a0c4742ee2a7326a3bb65db7ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
