@@ -46,6 +46,8 @@ AsmJsScanner::AsmJsScanner()
 #undef V
 }
 
+AsmJsScanner::~AsmJsScanner() {}
+
 void AsmJsScanner::SetStream(std::unique_ptr<Utf16CharacterStream> stream) {
   stream_ = std::move(stream);
   Next();
