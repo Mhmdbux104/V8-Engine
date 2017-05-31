@@ -78,6 +78,7 @@ class V8_EXPORT_PRIVATE CodeFactory final {
   static Callable ToNumber(Isolate* isolate);
   static Callable NonNumberToNumber(Isolate* isolate);
   static Callable StringToNumber(Isolate* isolate);
+  static Callable ToPrimitiveToString(Isolate* isolate);
   static Callable ToInteger(Isolate* isolate);
   static Callable ToLength(Isolate* isolate);
   static Callable NonPrimitiveToPrimitive(
@@ -107,6 +108,7 @@ class V8_EXPORT_PRIVATE CodeFactory final {
   static Callable StringAdd(Isolate* isolate,
                             StringAddFlags flags = STRING_ADD_CHECK_NONE,
                             PretenureFlag pretenure_flag = NOT_TENURED);
+  static Callable StringConcat(Isolate* isolate);
   static Callable StringCompare(Isolate* isolate, Token::Value token);
   static Callable SubString(Isolate* isolate);
   static Callable StringIndexOf(Isolate* isolate);
