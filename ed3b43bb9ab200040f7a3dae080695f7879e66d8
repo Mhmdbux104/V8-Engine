@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9d45434_b77b3c5b",
+        "filename": "src/layout-descriptor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-05-31T12:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7452cfdf_797c2623",
+      "range": {
+        "startLine": 151,
+        "startChar": 44,
+        "endLine": 151,
+        "endChar": 56
+      },
+      "revId": "ed3b43bb9ab200040f7a3dae080695f7879e66d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b12e1b2_996d1d07",
         "filename": "src/layout-descriptor.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a4dc4425_610b025d",
+        "filename": "src/layout-descriptor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-05-31T12:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b12e1b2_996d1d07",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "ed3b43bb9ab200040f7a3dae080695f7879e66d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9054bd32_ef4d2b30",
         "filename": "src/layout-descriptor.cc",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "ed3b43bb9ab200040f7a3dae080695f7879e66d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe1cc1da_4b245e5b",
+        "filename": "src/layout-descriptor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-05-31T12:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9054bd32_ef4d2b30",
+      "range": {
+        "startLine": 165,
+        "startChar": 35,
+        "endLine": 165,
+        "endChar": 47
+      },
+      "revId": "ed3b43bb9ab200040f7a3dae080695f7879e66d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
