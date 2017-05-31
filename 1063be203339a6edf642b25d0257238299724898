@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c3149f_c3f13aab",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-05-31T12:12:57Z",
+      "side": 1,
+      "message": "nit: you could just use the lower-case handle function, i.e.\nhandle(reinterpret_cast\u003cCode**\u003e(builtin_address(name)));",
+      "revId": "1063be203339a6edf642b25d0257238299724898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
