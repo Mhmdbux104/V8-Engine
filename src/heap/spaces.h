@@ -351,6 +351,7 @@ class MemoryChunk {
       + kPointerSize      // Heap* heap_
       + kIntptrSize       // intptr_t progress_bar_
       + kIntptrSize       // intptr_t live_byte_count_
+      + kSizetSize        // size_t uncommitted_bytes_
       + kPointerSize * NUMBER_OF_REMEMBERED_SET_TYPES  // SlotSet* array
       + kPointerSize * NUMBER_OF_REMEMBERED_SET_TYPES  // TypedSlotSet* array
       + kPointerSize                                   // SkipList* skip_list_
@@ -437,6 +438,8 @@ class MemoryChunk {
 
   size_t size() const { return size_; }
   void set_size(size_t size) { size_ = size; }
+
+  size_t uncommitted_bytes() const { return uncommitted_bytes_; }
 
   inline Heap* heap() const { return heap_; }
 
@@ -611,6 +614,9 @@ class MemoryChunk {
 
   // Count of bytes marked black on page.
   intptr_t live_byte_count_;
+
+  // Uncommitted bytes on this page.
+  size_t uncommitted_bytes_;
 
   // A single slot set for small pages (of size kPageSize) or an array of slot
   // set for large pages. In the latter case the number of entries in the array
@@ -829,6 +835,8 @@ class Page : public MemoryChunk {
     available_in_free_list_.Decrement(available);
   }
 
+  // Shrinks the page to the high water mark. Returns the bytes that have been
+  // uncommitted.
   size_t ShrinkToHighWaterMark();
 
   V8_EXPORT_PRIVATE void CreateBlackArea(Address start, Address end);
