@@ -16,6 +16,24 @@
       "revId": "bcf939cb55b75ce5ed6e3b96d9b7d714bd9a23a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5026c31_0a410618",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-31T14:09:33Z",
+      "side": 1,
+      "message": "Unfortunately not. An instantiation for \u003ctype*\u003e would still choose the default implementation.",
+      "parentUuid": "4d3376ac_9e045937",
+      "revId": "bcf939cb55b75ce5ed6e3b96d9b7d714bd9a23a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
