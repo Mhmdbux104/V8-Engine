@@ -16,6 +16,24 @@
       "revId": "0f3ce0c2736d4cb8e056a4316545dd5f647a0ba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc5d97c_6e85d670",
+        "filename": "test/cctest/test-unboxed-doubles.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-05-31T11:51:07Z",
+      "side": 0,
+      "message": "Added CHECK(layout_desc-\u003eIsSlowLayout()) instead.",
+      "parentUuid": "fdc21b5b_cf55b12b",
+      "revId": "0f3ce0c2736d4cb8e056a4316545dd5f647a0ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
