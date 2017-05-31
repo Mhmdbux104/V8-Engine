@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "80a09d07_d2dcd0e6",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-31T08:33:50Z",
+      "side": 1,
+      "message": "I\u0027d say:\n- implement \"get\" fully in C++\n- implement the GetExistingHash by means of calling the C++ function directly.\n\nWDYT?",
+      "parentUuid": "f7b521c9_c34ed552",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1018edf2_55e9d1cc",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 10
@@ -259,6 +277,24 @@
       "side": 1,
       "message": "Hmm i thought about this but, IsTrue loads the boolean constant on every call in this loop right? isn\u0027t this better?",
       "parentUuid": "117ef32c_96da2f65",
+      "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa6df71_ba76b5fa",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-05-31T08:33:50Z",
+      "side": 1,
+      "message": "From what I\u0027ve seen, it get\u0027s treated as a heap constant anyway, so you should be fine.",
+      "parentUuid": "d2f6b937_1dddc76c",
       "revId": "548f4a206c0c2abd6197dc7d513ea1a4b2b57eaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
