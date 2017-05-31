@@ -16,7 +16,7 @@ snippet: "
 "
 frame size: 29
 parameter count: 1
-bytecode array length: 724
+bytecode array length: 725
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(25),
@@ -68,11 +68,12 @@ bytecodes: [
                 B(LdaSmi), I8(79),
                 B(Star), R(24),
                 B(CallRuntime), U16(Runtime::kAbort), R(24), U8(1),
-  /*   40 S> */ B(LdaNamedProperty), R(4), U8(7), U8(14),
+  /*   40 S> */ B(Nop),
+  /*   40 E> */ B(LdaNamedProperty), R(4), U8(7), U8(14),
                 B(Star), R(25),
                 B(CallProperty0), R(25), R(4), U8(12),
                 B(Star), R(7),
-  /*   40 S> */ B(LdaUndefined),
+                B(LdaUndefined),
                 B(Star), R(25),
                 B(Mov), R(2), R(26),
                 B(Mov), R(7), R(27),
@@ -105,7 +106,7 @@ bytecodes: [
                 B(Star), R(20),
                 B(Jump), U8(101),
                 B(Ldar), R(25),
-                B(ReThrow),
+  /*   40 E> */ B(ReThrow),
                 B(Mov), R(25), R(5),
   /*   40 E> */ B(InvokeIntrinsic), U8(Runtime::k_IsJSReceiver), R(5), U8(1),
                 B(ToBooleanLogicalNot),
@@ -122,7 +123,7 @@ bytecodes: [
                 B(Mov), R(3), R(0),
                 B(LdaZero),
                 B(Star), R(6),
-                B(JumpLoop), U8(150), I8(0),
+                B(JumpLoop), U8(151), I8(0),
                 B(Jump), U8(40),
                 B(Star), R(24),
                 B(Ldar), R(closure),
@@ -335,12 +336,12 @@ bytecodes: [
 ]
 constant pool: [
   Smi [99],
-  Smi [401],
-  Smi [514],
+  Smi [402],
+  Smi [515],
   TUPLE2_TYPE,
   SYMBOL_TYPE,
   SYMBOL_TYPE,
-  Smi [60],
+  Smi [61],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["next"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["done"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["value"],
@@ -357,11 +358,11 @@ constant pool: [
   Smi [9],
 ]
 handlers: [
-  [56, 679, 685],
-  [59, 634, 636],
-  [65, 306, 312],
-  [68, 266, 268],
-  [373, 464, 466],
+  [56, 680, 686],
+  [59, 635, 637],
+  [65, 307, 313],
+  [68, 267, 269],
+  [374, 465, 467],
 ]
 
 ---
@@ -373,7 +374,7 @@ snippet: "
 "
 frame size: 29
 parameter count: 1
-bytecode array length: 752
+bytecode array length: 753
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(25),
@@ -425,11 +426,12 @@ bytecodes: [
                 B(LdaSmi), I8(79),
                 B(Star), R(24),
                 B(CallRuntime), U16(Runtime::kAbort), R(24), U8(1),
-  /*   40 S> */ B(LdaNamedProperty), R(4), U8(7), U8(14),
+  /*   40 S> */ B(Nop),
+  /*   40 E> */ B(LdaNamedProperty), R(4), U8(7), U8(14),
                 B(Star), R(25),
                 B(CallProperty0), R(25), R(4), U8(12),
                 B(Star), R(7),
-  /*   40 S> */ B(LdaUndefined),
+                B(LdaUndefined),
                 B(Star), R(25),
                 B(Mov), R(2), R(26),
                 B(Mov), R(7), R(27),
@@ -462,7 +464,7 @@ bytecodes: [
                 B(Star), R(20),
                 B(Jump), U8(104),
                 B(Ldar), R(25),
-                B(ReThrow),
+  /*   40 E> */ B(ReThrow),
                 B(Mov), R(25), R(5),
   /*   40 E> */ B(InvokeIntrinsic), U8(Runtime::k_IsJSReceiver), R(5), U8(1),
                 B(ToBooleanLogicalNot),
@@ -704,12 +706,12 @@ bytecodes: [
 ]
 constant pool: [
   Smi [99],
-  Smi [404],
-  Smi [517],
+  Smi [405],
+  Smi [518],
   TUPLE2_TYPE,
   SYMBOL_TYPE,
   SYMBOL_TYPE,
-  Smi [60],
+  Smi [61],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["next"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["done"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["value"],
@@ -728,11 +730,11 @@ constant pool: [
   Smi [25],
 ]
 handlers: [
-  [56, 691, 697],
-  [59, 646, 648],
-  [65, 309, 315],
-  [68, 269, 271],
-  [376, 467, 469],
+  [56, 692, 698],
+  [59, 647, 649],
+  [65, 310, 316],
+  [68, 270, 272],
+  [377, 468, 470],
 ]
 
 ---
@@ -747,7 +749,7 @@ snippet: "
 "
 frame size: 29
 parameter count: 1
-bytecode array length: 742
+bytecode array length: 743
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(25),
@@ -799,11 +801,12 @@ bytecodes: [
                 B(LdaSmi), I8(79),
                 B(Star), R(24),
                 B(CallRuntime), U16(Runtime::kAbort), R(24), U8(1),
-  /*   40 S> */ B(LdaNamedProperty), R(4), U8(7), U8(14),
+  /*   40 S> */ B(Nop),
+  /*   40 E> */ B(LdaNamedProperty), R(4), U8(7), U8(14),
                 B(Star), R(25),
                 B(CallProperty0), R(25), R(4), U8(12),
                 B(Star), R(7),
-  /*   40 S> */ B(LdaUndefined),
+                B(LdaUndefined),
                 B(Star), R(25),
                 B(Mov), R(2), R(26),
                 B(Mov), R(7), R(27),
@@ -836,7 +839,7 @@ bytecodes: [
                 B(Star), R(20),
                 B(Jump), U8(119),
                 B(Ldar), R(25),
-                B(ReThrow),
+  /*   40 E> */ B(ReThrow),
                 B(Mov), R(25), R(5),
   /*   40 E> */ B(InvokeIntrinsic), U8(Runtime::k_IsJSReceiver), R(5), U8(1),
                 B(ToBooleanLogicalNot),
@@ -861,7 +864,7 @@ bytecodes: [
   /*  103 S> */ B(Jump), U8(8),
                 B(LdaZero),
                 B(Star), R(6),
-                B(JumpLoop), U8(168), I8(0),
+                B(JumpLoop), U8(169), I8(0),
                 B(Jump), U8(40),
                 B(Star), R(24),
                 B(Ldar), R(closure),
@@ -1074,12 +1077,12 @@ bytecodes: [
 ]
 constant pool: [
   Smi [99],
-  Smi [419],
-  Smi [532],
+  Smi [420],
+  Smi [533],
   TUPLE2_TYPE,
   SYMBOL_TYPE,
   SYMBOL_TYPE,
-  Smi [60],
+  Smi [61],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["next"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["done"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["value"],
@@ -1096,11 +1099,11 @@ constant pool: [
   Smi [9],
 ]
 handlers: [
-  [56, 697, 703],
-  [59, 652, 654],
-  [65, 324, 330],
-  [68, 284, 286],
-  [391, 482, 484],
+  [56, 698, 704],
+  [59, 653, 655],
+  [65, 325, 331],
+  [68, 285, 287],
+  [392, 483, 485],
 ]
 
 ---

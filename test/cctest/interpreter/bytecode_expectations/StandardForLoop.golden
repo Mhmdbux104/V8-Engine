@@ -717,7 +717,7 @@ snippet: "
 "
 frame size: 19
 parameter count: 1
-bytecode array length: 369
+bytecode array length: 368
 bytecodes: [
                 B(Ldar), R(new_target),
                 B(JumpIfUndefined), U8(25),
@@ -772,7 +772,7 @@ bytecodes: [
   /*   41 E> */ B(TestLessThan), R(0), U8(5),
                 B(JumpIfFalse), U8(4),
                 B(Jump), U8(4),
-                B(Jump), U8(134),
+                B(Jump), U8(133),
                 B(Ldar), R(8),
                 B(SwitchOnSmiNoFeedback), U8(2), U8(1), I8(0),
                 B(LdaSmi), I8(-2),
@@ -783,16 +783,15 @@ bytecodes: [
                 B(CallRuntime), U16(Runtime::kAbort), R(14), U8(1),
                 B(LdaSmi), I8(1),
                 B(TestEqual), R(7), U8(6),
-                B(JumpIfFalse), U8(94),
+                B(JumpIfFalse), U8(93),
   /*   23 E> */ B(StackCheck),
-  /*   52 S> */ B(Nop),
-  /*   58 S> */ B(Mov), R(0), R(3),
-  /*   52 S> */ B(LdaUndefined),
+  /*   52 S> */ B(Mov), R(0), R(3),
+                B(LdaUndefined),
                 B(Star), R(15),
                 B(Mov), R(2), R(16),
                 B(Mov), R(0), R(17),
                 B(Mov), R(4), R(18),
-                B(CallJSRuntime), U8(%async_function_await_uncaught), R(15), U8(4),
+  /*   58 E> */ B(CallJSRuntime), U8(%async_function_await_uncaught), R(15), U8(4),
                 B(LdaZero),
                 B(Mov), R(2), R(14),
                 B(Mov), R(4), R(15),
@@ -820,17 +819,17 @@ bytecodes: [
                 B(Star), R(10),
                 B(Jump), U8(106),
                 B(Ldar), R(15),
-                B(ReThrow),
+  /*   52 E> */ B(ReThrow),
                 B(LdaZero),
                 B(Star), R(7),
                 B(Mov), R(0), R(5),
                 B(Ldar), R(0),
-                B(JumpLoop), U8(117), I8(1),
+                B(JumpLoop), U8(116), I8(1),
                 B(LdaSmi), I8(1),
   /*   59 E> */ B(TestEqual), R(7), U8(7),
                 B(JumpIfFalse), U8(4),
                 B(Jump), U8(5),
-                B(JumpLoop), U8(187), I8(0),
+                B(JumpLoop), U8(186), I8(0),
                 B(LdaUndefined),
                 B(Star), R(14),
                 B(LdaUndefined),
@@ -891,14 +890,14 @@ bytecodes: [
 constant pool: [
   Smi [54],
   Smi [56],
-  Smi [60],
+  Smi [59],
   ONE_BYTE_INTERNALIZED_STRING_TYPE [".catch"],
   FIXED_ARRAY_TYPE,
   Smi [6],
   Smi [9],
 ]
 handlers: [
-  [56, 324, 330],
-  [59, 279, 281],
+  [56, 323, 329],
+  [59, 278, 280],
 ]
 
