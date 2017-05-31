@@ -39,6 +39,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(GlobalPropertyCellMap, PropertyCellMap)           \
   V(has_instance_symbol, HasInstanceSymbol)           \
   V(HeapNumberMap, HeapNumberMap)                     \
+  V(OrderedHashTableMap, OrderedHashTableMap)         \
   V(length_string, LengthString)                      \
   V(ManyClosuresCellMap, ManyClosuresCellMap)         \
   V(MetaMap, MetaMap)                                 \
@@ -765,6 +766,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsConsStringInstanceType(Node* instance_type);
   Node* IsIndirectStringInstanceType(Node* instance_type);
   Node* IsString(Node* object);
+  Node* IsJSObjectInstanceType(Node* instance_type);
   Node* IsJSObjectMap(Node* map);
   Node* IsJSObject(Node* object);
   Node* IsJSGlobalProxy(Node* object);
@@ -783,6 +785,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsHeapNumber(Node* object);
   Node* IsMutableHeapNumber(Node* object);
   Node* IsName(Node* object);
+  Node* IsNameInstanceType(Node* instance_type);
   Node* IsSymbolInstanceType(Node* instance_type);
   Node* IsSymbol(Node* object);
   Node* IsPrivateSymbol(Node* object);
@@ -810,6 +813,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsFixedTypedArray(Node* object);
   Node* IsJSRegExp(Node* object);
   Node* IsFeedbackVector(Node* object);
+  Node* IsOrderedHashTable(Node* object);
 
   // True iff |object| is a Smi or a HeapNumber.
   Node* IsNumber(Node* object);
@@ -1397,6 +1401,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // Unlike Equal and StrictEqual, returns a value suitable for use in Branch
   // instructions, e.g. Branch(SameValue(...), &label).
   Node* SameValue(Node* lhs, Node* rhs);
+  // ECMA#sec-samevaluezero
+  Node* SameValueZero(Node* lhs, Node* rhs);
 
   Node* HasProperty(
       Node* object, Node* key, Node* context,
@@ -1517,6 +1523,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* CollectFeedbackForString(Node* instance_type);
   void GenerateEqual_Same(Node* value, Label* if_equal, Label* if_notequal,
                           Variable* var_type_feedback = nullptr);
+  Node* Generate_SameValue(Node* lhs, Node* rhs, bool is_same_value_zero);
   Node* AllocAndCopyStringCharacters(Node* context, Node* from,
                                      Node* from_instance_type, Node* from_index,
                                      Node* character_count);

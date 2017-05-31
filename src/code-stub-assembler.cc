@@ -3277,11 +3277,15 @@ Node* CodeStubAssembler::IsJSReceiver(Node* object) {
   return IsJSReceiverMap(LoadMap(object));
 }
 
-Node* CodeStubAssembler::IsJSObjectMap(Node* map) {
+Node* CodeStubAssembler::IsJSObjectInstanceType(Node* instance_type) {
   STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
-  CSA_ASSERT(this, IsMap(map));
-  return Int32GreaterThanOrEqual(LoadMapInstanceType(map),
+  return Int32GreaterThanOrEqual(instance_type,
                                  Int32Constant(FIRST_JS_OBJECT_TYPE));
+}
+
+Node* CodeStubAssembler::IsJSObjectMap(Node* map) {
+  CSA_ASSERT(this, IsMap(map));
+  return IsJSObjectInstanceType(LoadMapInstanceType(map));
 }
 
 Node* CodeStubAssembler::IsJSObject(Node* object) {
@@ -3395,8 +3399,12 @@ Node* CodeStubAssembler::IsFeedbackVector(Node* object) {
 }
 
 Node* CodeStubAssembler::IsName(Node* object) {
-  return Int32LessThanOrEqual(LoadInstanceType(object),
-                              Int32Constant(LAST_NAME_TYPE));
+  return IsNameInstanceType(LoadInstanceType(object));
+}
+
+Node* CodeStubAssembler::IsNameInstanceType(Node* instance_type) {
+  STATIC_ASSERT(FIRST_NAME_TYPE == FIRST_TYPE);
+  return Int32LessThanOrEqual(instance_type, Int32Constant(LAST_NAME_TYPE));
 }
 
 Node* CodeStubAssembler::IsString(Node* object) {
@@ -3517,6 +3525,10 @@ Node* CodeStubAssembler::IsNumberPositive(Node* number) {
                   return Float64GreaterThanOrEqual(v, float_zero);
                 },
                 MachineRepresentation::kWord32);
+}
+
+Node* CodeStubAssembler::IsOrderedHashTable(Node* object) {
+  return WordEqual(LoadMap(object), OrderedHashTableMapConstant());
 }
 
 Node* CodeStubAssembler::StringCharCodeAt(Node* string, Node* index,
@@ -8449,7 +8461,8 @@ Node* CodeStubAssembler::StrictEqual(Node* lhs, Node* rhs,
 // ECMA#sec-samevalue
 // This algorithm differs from the Strict Equality Comparison Algorithm in its
 // treatment of signed zeroes and NaNs.
-Node* CodeStubAssembler::SameValue(Node* lhs, Node* rhs) {
+Node* CodeStubAssembler::Generate_SameValue(Node* lhs, Node* rhs,
+                                            bool is_same_value_zero) {
   VARIABLE(var_result, MachineRepresentation::kWord32);
   Label strict_equal(this), out(this);
 
@@ -8492,31 +8505,39 @@ Node* CodeStubAssembler::SameValue(Node* lhs, Node* rhs) {
 
     BIND(&if_lhsnotnan);
     {
-      Label if_floatisequal(this), if_floatnotequal(this);
-      Branch(Float64Equal(lhs_float, rhs_float), &if_floatisequal,
-             &if_floatnotequal);
-
-      BIND(&if_floatisequal);
-      {
-        // We still need to handle the case when {lhs} and {rhs} are -0.0 and
-        // 0.0 (or vice versa). Compare the high word to
-        // distinguish between the two.
-
-        Node* const lhs_hi_word = Float64ExtractHighWord32(lhs_float);
-        Node* const rhs_hi_word = Float64ExtractHighWord32(rhs_float);
-
-        // If x is +0 and y is -0, return false.
-        // If x is -0 and y is +0, return false.
-
-        Node* const result = Word32Equal(lhs_hi_word, rhs_hi_word);
+      if (is_same_value_zero) {
+        Node* const result =
+            SelectConstant(Float64Equal(rhs_float, lhs_float), int_true,
+                           int_false, MachineRepresentation::kWord32);
         var_result.Bind(result);
         Goto(&out);
-      }
+      } else {
+        Label if_floatisequal(this), if_floatnotequal(this);
+        Branch(Float64Equal(lhs_float, rhs_float), &if_floatisequal,
+               &if_floatnotequal);
 
-      BIND(&if_floatnotequal);
-      {
-        var_result.Bind(int_false);
-        Goto(&out);
+        BIND(&if_floatisequal);
+        {
+          // We still need to handle the case when {lhs} and {rhs} are -0.0 and
+          // 0.0 (or vice versa). Compare the high word to
+          // distinguish between the two.
+
+          Node* const lhs_hi_word = Float64ExtractHighWord32(lhs_float);
+          Node* const rhs_hi_word = Float64ExtractHighWord32(rhs_float);
+
+          // If x is +0 and y is -0, return false.
+          // If x is -0 and y is +0, return false.
+
+          Node* const result = Word32Equal(lhs_hi_word, rhs_hi_word);
+          var_result.Bind(result);
+          Goto(&out);
+        }
+
+        BIND(&if_floatnotequal);
+        {
+          var_result.Bind(int_false);
+          Goto(&out);
+        }
       }
     }
   }
@@ -8531,6 +8552,14 @@ Node* CodeStubAssembler::SameValue(Node* lhs, Node* rhs) {
 
   BIND(&out);
   return var_result.value();
+}
+
+Node* CodeStubAssembler::SameValue(Node* lhs, Node* rhs) {
+  return Generate_SameValue(lhs, rhs, false);
+}
+
+Node* CodeStubAssembler::SameValueZero(Node* lhs, Node* rhs) {
+  return Generate_SameValue(lhs, rhs, true);
 }
 
 Node* CodeStubAssembler::HasProperty(

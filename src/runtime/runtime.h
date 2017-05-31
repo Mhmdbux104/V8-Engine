@@ -93,6 +93,7 @@ namespace internal {
 
 #define FOR_EACH_INTRINSIC_COLLECTIONS(F) \
   F(StringGetRawHashField, 1, 1)          \
+  F(NameGetHash, 1, 1)                    \
   F(TheHole, 0, 1)                        \
   F(JSCollectionGetTable, 1, 1)           \
   F(GenericHash, 1, 1)                    \
