@@ -34,6 +34,24 @@
       "revId": "e32f0077638413e7f0b734ffde415abe13a6dc7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35b986c_f5b16b47",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T11:50:32Z",
+      "side": 1,
+      "message": "Hmm I see. Do you know if there\u0027s a particular reason Blink uses negative offsets? Maybe it\u0027d make sense to clamp line/column_offset to \u003e\u003d 0 in the first place?",
+      "parentUuid": "f02b0ac2_80ff714b",
+      "revId": "e32f0077638413e7f0b734ffde415abe13a6dc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
