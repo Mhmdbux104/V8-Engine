@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1ef9e3f_d35187b9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 8461,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T07:04:22Z",
+      "side": 1,
+      "message": "Comment needs to be moved down to the SameValue/SameValueZero functions.",
+      "revId": "79e862f2a62f61bb9dc7bb15fda454a4bb88c601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872b3de7_c2e54345",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 8489,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T07:04:22Z",
+      "side": 1,
+      "message": "At some point we should look into making SameValue faster. Right now it\u0027s probably pretty slow in the smi case.",
+      "revId": "79e862f2a62f61bb9dc7bb15fda454a4bb88c601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9a76b6_5960118a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 8510,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T07:04:22Z",
+      "side": 1,
+      "message": "SelectConstant is not needed here.",
+      "revId": "79e862f2a62f61bb9dc7bb15fda454a4bb88c601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

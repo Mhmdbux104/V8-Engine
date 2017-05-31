@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a8690be3_3f76d9c3",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T07:04:22Z",
+      "side": 1,
+      "message": "That\u0027s 2^0 ;)",
+      "parentUuid": "7256119b_fd196263",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "985ee3f7_0cba390f",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 12
@@ -369,6 +387,24 @@
       "side": 1,
       "message": "Isn\u0027t this faster? I could have a helper function call IsNotFound that does this internally, if that makes it clearer",
       "parentUuid": "0fea4546_99ea49a1",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6349e75f_8822b172",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T07:04:22Z",
+      "side": 1,
+      "message": "Both ways sound good to me. I don\u0027t think the overhead of comparing against a constant will be measurable but I haven\u0027t actually checked.",
+      "parentUuid": "8a3d6454_e4d7221a",
       "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
