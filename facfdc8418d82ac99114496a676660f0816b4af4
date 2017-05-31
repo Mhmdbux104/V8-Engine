@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17035374_76d463ac",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T14:24:38Z",
+      "side": 1,
+      "message": "Just noticed that argc_ could be a smi here, depending on argc_mode_.",
+      "revId": "facfdc8418d82ac99114496a676660f0816b4af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

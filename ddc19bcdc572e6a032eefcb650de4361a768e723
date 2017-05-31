@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5a528867_4f8f818e",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T14:24:38Z",
+      "side": 1,
+      "message": "lgtm!",
+      "parentUuid": "2d2faaa5_2e844071",
+      "range": {
+        "startLine": 2075,
+        "startChar": 2,
+        "endLine": 2077,
+        "endChar": 26
+      },
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b55b40a6_6498e29f",
         "filename": "src/code-factory.h",
         "patchSetId": 6
@@ -242,6 +266,24 @@
       "side": 1,
       "message": "I can\u0027t use the REPLACE_STUB_CALL() macro in js-generic-lowering if I don\u0027t provide these functions.",
       "parentUuid": "b55b40a6_6498e29f",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90586a0d_58ad90f4",
+        "filename": "src/code-factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T14:24:38Z",
+      "side": 1,
+      "message": "Coincidentally I just changed the REPLACE_STUB_CALL macro to use Builtins::CallableFor earlier today: https://codereview.chromium.org/2913783002/diff/40001/src/compiler/js-generic-lowering.cc\n\nSo it should now be possible to remove these factory methods.",
+      "parentUuid": "6c465964_968bff09",
       "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -350,6 +392,24 @@
       "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4e4d3f_eaff53e6",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T14:24:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76eec830_b85fb09e",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
