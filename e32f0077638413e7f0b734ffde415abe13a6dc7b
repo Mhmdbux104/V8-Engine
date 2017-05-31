@@ -16,6 +16,24 @@
       "revId": "e32f0077638413e7f0b734ffde415abe13a6dc7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f02b0ac2_80ff714b",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-05-31T11:35:56Z",
+      "side": 1,
+      "message": "it adds offset later in this function and offset can be negative [1].\n\n[1] https://cs.chromium.org/chromium/src/v8/src/objects.cc?rcl\u003d22ee407e08a0609f3fe1c9112f7adb7f5ad60ad0\u0026l\u003d13181",
+      "parentUuid": "616a6a42_62f1aff6",
+      "revId": "e32f0077638413e7f0b734ffde415abe13a6dc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
