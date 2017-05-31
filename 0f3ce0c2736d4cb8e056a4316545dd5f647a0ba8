@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdc21b5b_cf55b12b",
+        "filename": "test/cctest/test-unboxed-doubles.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-05-31T09:39:15Z",
+      "side": 0,
+      "message": "CHECK(layout_descriptor-\u003eIsByteArray());",
+      "revId": "0f3ce0c2736d4cb8e056a4316545dd5f647a0ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
