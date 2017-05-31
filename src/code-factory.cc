@@ -243,6 +243,7 @@ Callable CodeFactory::StringFromCharCode(Isolate* isolate) {
     return Callable(code, Builtin_##Name##_InterfaceDescriptor(isolate)); \
   }
 
+TFS_BUILTIN(ToPrimitiveToString)
 TFS_BUILTIN(Add)
 TFS_BUILTIN(BitwiseAnd)
 TFS_BUILTIN(BitwiseOr)
@@ -278,6 +279,7 @@ TFS_BUILTIN(OrdinaryHasInstance)
 TFS_BUILTIN(ShiftLeft)
 TFS_BUILTIN(ShiftRight)
 TFS_BUILTIN(ShiftRightLogical)
+TFS_BUILTIN(StringConcat)
 TFS_BUILTIN(StrictEqual)
 TFS_BUILTIN(StringToNumber)
 TFS_BUILTIN(Subtract)
