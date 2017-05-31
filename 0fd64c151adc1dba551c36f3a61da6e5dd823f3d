@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "821d4cf1_5b609f16",
+        "filename": "src/asmjs/asm-scanner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-05-31T11:21:00Z",
+      "side": 1,
+      "message": "A short comment why we instantiate this empty constructor here might help.",
+      "revId": "0fd64c151adc1dba551c36f3a61da6e5dd823f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
