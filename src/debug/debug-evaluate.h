@@ -62,6 +62,7 @@ class DebugEvaluate : public AllStatic {
     struct ContextChainElement {
       Handle<ScopeInfo> scope_info;
       Handle<Context> wrapped_context;
+      Handle<Module> module;
       Handle<JSObject> materialized_object;
       Handle<StringSet> whitelist;
     };
