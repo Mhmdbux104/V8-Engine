@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "616a6a42_62f1aff6",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-05-31T11:31:04Z",
+      "side": 1,
+      "message": "Does GetPositionInfo ever produce negative line/columns? I thought these cases were covered by https://cs.chromium.org/chromium/src/v8/src/objects.cc?type\u003dcs\u0026q\u003dScript::GetPositionInfo+package:%5Echromium$\u0026l\u003d13137.",
+      "revId": "e32f0077638413e7f0b734ffde415abe13a6dc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
