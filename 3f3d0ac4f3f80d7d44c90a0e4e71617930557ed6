@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83884906_af8ed953",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-05-31T16:23:18Z",
+      "side": 1,
+      "message": "Let\u0027s check for page alignment here or in platform.",
+      "range": {
+        "startLine": 874,
+        "startChar": 24,
+        "endLine": 874,
+        "endChar": 29
+      },
+      "revId": "3f3d0ac4f3f80d7d44c90a0e4e71617930557ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
