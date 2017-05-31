@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fd46207_ec319e2f",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-31T09:10:00Z",
+      "side": 1,
+      "message": "nit: if you like bit-hackery and make all of them uintptr_t, you could do\n\n  if ((addr-top) \u003c (limit-top)) { deque_-\u003e... }\n\nNot sure the trade is worth it though, so use whatever you like.",
+      "range": {
+        "startLine": 261,
+        "startChar": 10,
+        "endLine": 261,
+        "endChar": 23
+      },
+      "revId": "af53b6fef266116c879953f348b593d7896cc6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "491636f6_44d51a4d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-05-31T09:10:00Z",
+      "side": 1,
+      "message": "Do we need a bailout in StartBlackAllocation? I assume the other call site is still somewhere at the end of incremental marking?",
+      "range": {
+        "startLine": 587,
+        "startChar": 4,
+        "endLine": 587,
+        "endChar": 24
+      },
+      "revId": "af53b6fef266116c879953f348b593d7896cc6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
