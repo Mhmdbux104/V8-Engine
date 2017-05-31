@@ -45,6 +45,30 @@
       "revId": "af53b6fef266116c879953f348b593d7896cc6d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "246c5450_ba69a85c",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-05-31T11:08:30Z",
+      "side": 1,
+      "message": "Yeah, you would need to bail out on if(black_allocation_)",
+      "parentUuid": "491636f6_44d51a4d",
+      "range": {
+        "startLine": 587,
+        "startChar": 4,
+        "endLine": 587,
+        "endChar": 24
+      },
+      "revId": "af53b6fef266116c879953f348b593d7896cc6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
