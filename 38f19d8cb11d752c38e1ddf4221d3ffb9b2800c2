@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92aae67b_4fb0f8fa",
+        "filename": "include/APIDesign.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-05-31T09:25:01Z",
+      "side": 1,
+      "message": "\"to implement\" (not implemented)",
+      "revId": "38f19d8cb11d752c38e1ddf4221d3ffb9b2800c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8278077_f05ae56a",
+        "filename": "include/APIDesign.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-05-31T09:25:01Z",
+      "side": 1,
+      "message": "Hmm, here we say the instance is called a v8::Isolate, but later a v8::Isolate is spoken of as something referred to by an instance of v8. Perhaps we shouldn\u0027t say that an instance of v8 *is* a v8::Isolate.",
+      "revId": "38f19d8cb11d752c38e1ddf4221d3ffb9b2800c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02482184_28bc56e5",
+        "filename": "include/APIDesign.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-05-31T09:25:01Z",
+      "side": 1,
+      "message": "I think \"Another implication of this is\" is unnecessary. Just state that the API should be pleasant to use. Because I don\u0027t see how exposing capabilities implies that the API should be pleasant to use.\n\nIf an explicit implication is really required (to motivate the reader), it should be the other way around -- that is, because the API should be pleasant to use, it makes sense to expose ECMAScript standard capabilities by default.",
+      "revId": "38f19d8cb11d752c38e1ddf4221d3ffb9b2800c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "709e1785_9095b523",
+        "filename": "include/APIDesign.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-05-31T09:25:01Z",
+      "side": 1,
+      "message": "s/Instead/Therefore/",
+      "revId": "38f19d8cb11d752c38e1ddf4221d3ffb9b2800c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
