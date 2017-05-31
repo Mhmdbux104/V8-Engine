@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a186421a_0df1647c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-31T14:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc21fa6_e12213da",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8275880d_3c108241",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a6a3e71_7d144efa",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-31T14:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8275880d_3c108241",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "99c73e7c_bbc41338",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-31T14:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b87bdaf_ecb89bbb",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6268e7cc_cd72bc15",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2017-05-30T09:00:40Z",
       "side": 1,
       "message": "Not needed now that the implementation lives in StringBuiltinsAssembler.",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec3c899_83bf6752",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-31T14:08:01Z",
+      "side": 1,
+      "message": "Ahh yes, meant to do this but forgot :). Done.",
+      "parentUuid": "6268e7cc_cd72bc15",
       "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "2d2faaa5_2e844071",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-31T14:08:01Z",
+      "side": 1,
+      "message": "I\u0027d prefer to pass an reciever mode to CodeStubArguments so that we can also DCHECK we don\u0027t call Receiver on these arguments. Made that change in the latest patchset - WDYT?",
+      "parentUuid": "ca505f20_8afea0ab",
+      "range": {
+        "startLine": 2075,
+        "startChar": 2,
+        "endLine": 2077,
+        "endChar": 26
+      },
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b55b40a6_6498e29f",
         "filename": "src/code-factory.h",
         "patchSetId": 6
@@ -134,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "6c465964_968bff09",
+        "filename": "src/code-factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-31T14:08:01Z",
+      "side": 1,
+      "message": "I can\u0027t use the REPLACE_STUB_CALL() macro in js-generic-lowering if I don\u0027t provide these functions.",
+      "parentUuid": "b55b40a6_6498e29f",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc335a84_ba47adaa",
         "filename": "src/code-factory.h",
         "patchSetId": 6
@@ -145,6 +259,24 @@
       "writtenOn": "2017-05-30T09:00:40Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3df4af_ddca4cf9",
+        "filename": "src/code-factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-31T14:08:01Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "bc335a84_ba47adaa",
       "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -168,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "10fb52bd_707ccb67",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-31T14:08:01Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "f7bea8c0_24efece6",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43a56f0c_2a750ebe",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 6
@@ -179,6 +329,24 @@
       "writtenOn": "2017-05-30T09:00:40Z",
       "side": 1,
       "message": "Have you considered calling the builtin here? The overhead is fairly low and we\u0027d avoid inlining everything into the bytecode handler.",
+      "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76eec830_b85fb09e",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-05-31T14:08:01Z",
+      "side": 1,
+      "message": "I considered it, but we can\u0027t really do it because the operands are not being pushed like stack arguments in the interpreter (they are in the register file within the current function\u0027s stack frame) so the popping of the arguments by the builtin would be wrong. The only alternative would be to actually push these arguments, and that would be expensive.",
+      "parentUuid": "43a56f0c_2a750ebe",
       "revId": "ddc19bcdc572e6a032eefcb650de4361a768e723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
