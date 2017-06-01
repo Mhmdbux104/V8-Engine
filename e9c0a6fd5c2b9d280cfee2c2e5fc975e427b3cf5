@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6dcf3907_6ad36bd4",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-01T09:28:04Z",
+      "side": 1,
+      "message": "I\u0027m still trying to understand how this works.\n\nContextBuilder builds an artificial context chain for top contexts. See https://cs.chromium.org/chromium/src/v8/src/debug/debug-evaluate.h?q\u003dContextBuilder+package:%5Echromium$\u0026l\u003d37.\n\nI\u0027m not sure it\u0027s valid to lift the module context into this position. Wouldn\u0027t it be the case that in resolution it will then come before the function stack and the outer context?",
+      "parentUuid": "7c4125cf_b3165157",
+      "revId": "e9c0a6fd5c2b9d280cfee2c2e5fc975e427b3cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66c0c90d_51ecf5ac",
         "filename": "src/debug/debug-evaluate.h",
         "patchSetId": 2
