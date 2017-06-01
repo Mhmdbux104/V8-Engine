@@ -196,6 +196,21 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
     }
   }
 
+  // To make current module-allocated variables visible, we materialize them.
+  for (ScopeIterator it(isolate, &frame_inspector); !it.Done(); it.Next()) {
+    ScopeIterator::ScopeType scope_type = it.Type();
+    if (scope_type == ScopeIterator::ScopeTypeModule) {
+      Handle<JSObject> materialized = it.ScopeObject().ToHandleChecked();
+      ContextChainElement context_chain_element;
+      context_chain_element.scope_info = it.CurrentScopeInfo();
+      DCHECK(it.HasContext());
+      context_chain_element.wrapped_context = it.CurrentContext();
+      context_chain_element.materialized_object = materialized;
+      context_chain_.Add(context_chain_element);
+      break;
+    }
+  }
+
   for (int i = context_chain_.length() - 1; i >= 0; i--) {
     Handle<ScopeInfo> scope_info(ScopeInfo::CreateForWithScope(
         isolate, evaluation_context_->IsNativeContext()
@@ -212,15 +227,18 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
 void DebugEvaluate::ContextBuilder::UpdateValues() {
   for (int i = 0; i < context_chain_.length(); i++) {
     ContextChainElement element = context_chain_[i];
-    if (!element.materialized_object.is_null()) {
+    if (element.materialized_object.is_null()) continue;
+    if (element.wrapped_context.is_null() ||
+        !element.wrapped_context->IsModuleContext()) {
       // Write back potential changes to materialized stack locals to the stack.
       FrameInspector(frame_, inlined_jsframe_index_, isolate_)
           .UpdateStackLocalsFromMaterializedObject(element.materialized_object,
                                                    element.scope_info);
+    } else {
+      // TODO(kozyatinskiy): implement update of module variables.
     }
   }
 }
-
 
 void DebugEvaluate::ContextBuilder::MaterializeArgumentsObject(
     Handle<JSObject> target, Handle<JSFunction> function) {
