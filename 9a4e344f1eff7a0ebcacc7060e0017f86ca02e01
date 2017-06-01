@@ -22,6 +22,30 @@
       "revId": "9a4e344f1eff7a0ebcacc7060e0017f86ca02e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce6afa6_0d23d9c5",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3577,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-01T21:43:16Z",
+      "side": 1,
+      "message": "Oh! OK, in that case, yes, no need to spend cycles in production on this one.",
+      "parentUuid": "a0a76bc1_5dbbf03d",
+      "range": {
+        "startLine": 3577,
+        "startChar": 6,
+        "endLine": 3577,
+        "endChar": 11
+      },
+      "revId": "9a4e344f1eff7a0ebcacc7060e0017f86ca02e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
