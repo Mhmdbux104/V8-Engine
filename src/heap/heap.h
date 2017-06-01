@@ -2438,6 +2438,7 @@ class Heap {
   friend class Scavenger;
   friend class StoreBuffer;
   friend class TestMemoryAllocatorScope;
+  friend class YoungWeakRefsUpdatingItem;
 
   // The allocator interface.
   friend class Factory;

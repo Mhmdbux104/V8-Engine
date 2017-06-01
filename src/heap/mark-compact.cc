@@ -1361,32 +1361,6 @@ class YoungGenerationExternalStringTableCleaner : public RootVisitor {
   const MinorMarkCompactCollector& collector_;
 };
 
-// Marked young generation objects and all old generation objects will be
-// retained.
-class MinorMarkCompactWeakObjectRetainer : public WeakObjectRetainer {
- public:
-  explicit MinorMarkCompactWeakObjectRetainer(
-      const MinorMarkCompactCollector& collector)
-      : collector_(collector) {}
-
-  virtual Object* RetainAs(Object* object) {
-    HeapObject* heap_object = HeapObject::cast(object);
-    if (!collector_.heap()->InNewSpace(heap_object)) return object;
-
-    // Young generation marking only marks to grey instead of black.
-    DCHECK(!ObjectMarking::IsBlack(heap_object,
-                                   collector_.marking_state(heap_object)));
-    if (ObjectMarking::IsGrey(heap_object,
-                              collector_.marking_state(heap_object))) {
-      return object;
-    }
-    return nullptr;
-  }
-
- private:
-  const MinorMarkCompactCollector& collector_;
-};
-
 // Implementation of WeakObjectRetainer for mark compact GCs. All marked objects
 // are retained.
 class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
@@ -2804,13 +2778,6 @@ void MinorMarkCompactCollector::ClearNonLiveReferences() {
     YoungGenerationExternalStringTableCleaner external_visitor(*this);
     heap()->external_string_table_.IterateNewSpaceStrings(&external_visitor);
     heap()->external_string_table_.CleanUpNewSpaceStrings();
-  }
-
-  {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_CLEAR_WEAK_LISTS);
-    // Process the weak references.
-    MinorMarkCompactWeakObjectRetainer retainer(*this);
-    heap()->ProcessYoungWeakReferences(&retainer);
   }
 }
 
@@ -4409,6 +4376,43 @@ class RememberedSetUpdatingItem : public UpdatingItem {
   MemoryChunk* chunk_;
 };
 
+class YoungWeakRefsUpdatingItem : public UpdatingItem {
+ public:
+  explicit YoungWeakRefsUpdatingItem(Heap* heap) : heap_(heap) {}
+  virtual ~YoungWeakRefsUpdatingItem() {}
+
+  void Process() override {
+    MinorMarkCompactWeakObjectRetainer retainer(heap_);
+    heap_->ProcessYoungWeakReferences(&retainer);
+  }
+
+ private:
+  // Copied young generation objects and all old generation objects will be
+  // retained.
+  class MinorMarkCompactWeakObjectRetainer : public WeakObjectRetainer {
+   public:
+    explicit MinorMarkCompactWeakObjectRetainer(Heap* heap) : heap_(heap) {}
+
+    virtual Object* RetainAs(Object* object) {
+      // Cannot DCHECK object colors in this method as we already cleared
+      // colors during copying.
+      HeapObject* heap_object = HeapObject::cast(object);
+      if (!heap_->InFromSpace(heap_object)) return object;
+
+      MapWord map_word = HeapObject::cast(heap_object)->map_word();
+      if (map_word.IsForwardingAddress()) {
+        return map_word.ToForwardingAddress();
+      }
+      return nullptr;
+    }
+
+   private:
+    Heap* heap_;
+  };
+
+  Heap* heap_;
+};
+
 int MarkCompactCollectorBase::CollectToSpaceUpdatingItems(
     ItemParallelJob* job) {
   // Seed to space pages.
@@ -4490,6 +4494,7 @@ void MinorMarkCompactCollector::UpdatePointersAfterEvacuation() {
   ItemParallelJob updating_job(isolate()->cancelable_task_manager(),
                                &page_parallel_job_semaphore_);
 
+  updating_job.AddItem(new YoungWeakRefsUpdatingItem(heap()));
   const int to_space_tasks = CollectToSpaceUpdatingItems(&updating_job);
   const int remembered_set_tasks =
       CollectRememberedSetUpdatingItems<OLD_TO_NEW>(&updating_job);
