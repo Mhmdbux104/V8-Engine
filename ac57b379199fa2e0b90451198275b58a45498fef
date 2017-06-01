@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f701f365_c3cd4b47",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-01T08:21:21Z",
+      "side": 1,
+      "message": "please add\n\n DisallowHeapAllocation no_gc();",
+      "revId": "ac57b379199fa2e0b90451198275b58a45498fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
