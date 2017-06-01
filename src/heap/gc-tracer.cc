@@ -534,7 +534,6 @@ void GCTracer::PrintNVP() const {
           "mark.global_handles=%.2f "
           "clear=%.2f "
           "clear.string_table=%.2f "
-          "clear.weak_lists=%.2f "
           "evacuate=%.2f "
           "evacuate.copy=%.2f "
           "evacuate.update_pointers=%.2f "
@@ -552,7 +551,6 @@ void GCTracer::PrintNVP() const {
           current_.scopes[Scope::MINOR_MC_MARK_GLOBAL_HANDLES],
           current_.scopes[Scope::MINOR_MC_CLEAR],
           current_.scopes[Scope::MINOR_MC_CLEAR_STRING_TABLE],
-          current_.scopes[Scope::MINOR_MC_CLEAR_WEAK_LISTS],
           current_.scopes[Scope::MINOR_MC_EVACUATE],
           current_.scopes[Scope::MINOR_MC_EVACUATE_COPY],
           current_.scopes[Scope::MINOR_MC_EVACUATE_UPDATE_POINTERS],

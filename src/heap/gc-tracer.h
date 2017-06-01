@@ -83,7 +83,6 @@ enum ScavengeSpeedMode { kForAllObjects, kForSurvivedObjects };
   F(MINOR_MC)                                       \
   F(MINOR_MC_CLEAR)                                 \
   F(MINOR_MC_CLEAR_STRING_TABLE)                    \
-  F(MINOR_MC_CLEAR_WEAK_LISTS)                      \
   F(MINOR_MC_EVACUATE)                              \
   F(MINOR_MC_EVACUATE_CLEAN_UP)                     \
   F(MINOR_MC_EVACUATE_COPY)                         \
