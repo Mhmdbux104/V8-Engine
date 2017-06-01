@@ -520,25 +520,25 @@ action("js2c") {
 
   # NOSORT
   sources = [
-    "src/js/macros.py",
-    "src/messages.h",
-    "src/js/prologue.js",
-    "src/js/max-min.js",
-    "src/js/v8natives.js",
-    "src/js/array.js",
-    "src/js/string.js",
-    "src/js/typedarray.js",
-    "src/js/collection.js",
-    "src/js/weak-collection.js",
-    "src/js/collection-iterator.js",
-    "src/js/promise.js",
-    "src/js/messages.js",
-    "src/js/templates.js",
-    "src/js/spread.js",
-    "src/js/proxy.js",
-    "src/debug/mirrors.js",
     "src/debug/debug.js",
     "src/debug/liveedit.js",
+    "src/debug/mirrors.js",
+    "src/js/array.js",
+    "src/js/collection-iterator.js",
+    "src/js/collection.js",
+    "src/js/macros.py",
+    "src/js/max-min.js",
+    "src/js/messages.js",
+    "src/js/prologue.js",
+    "src/js/promise.js",
+    "src/js/proxy.js",
+    "src/js/spread.js",
+    "src/js/string.js",
+    "src/js/templates.js",
+    "src/js/typedarray.js",
+    "src/js/v8natives.js",
+    "src/js/weak-collection.js",
+    "src/messages.h",
   ]
 
   outputs = [
@@ -680,8 +680,8 @@ if (v8_use_external_startup_data) {
     # NOSORT
     sources = [
       "$target_gen_dir/libraries.bin",
-      "$target_gen_dir/libraries_extras.bin",
       "$target_gen_dir/libraries_experimental_extras.bin",
+      "$target_gen_dir/libraries_extras.bin",
     ]
 
     outputs = [
@@ -706,14 +706,14 @@ action("postmortem-metadata") {
 
   # NOSORT
   sources = [
-    "src/objects.h",
     "src/objects-inl.h",
-    "src/objects/map.h",
+    "src/objects.h",
     "src/objects/map-inl.h",
-    "src/objects/script.h",
+    "src/objects/map.h",
     "src/objects/script-inl.h",
-    "src/objects/shared-function-info.h",
+    "src/objects/script.h",
     "src/objects/shared-function-info-inl.h",
+    "src/objects/shared-function-info.h",
   ]
 
   outputs = [
@@ -2501,7 +2501,6 @@ v8_component("v8_libbase") {
     "src/base/platform/condition-variable.cc",
     "src/base/platform/condition-variable.h",
     "src/base/platform/elapsed-timer.h",
-    "src/base/platform/mutex.cc",
     "src/base/platform/mutex.h",
     "src/base/platform/platform.h",
     "src/base/platform/semaphore.cc",
