@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0a76bc1_5dbbf03d",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3577,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2017-06-01T21:40:11Z",
+      "side": 1,
+      "message": "Should this be DCHECK instead of CHECK? The bots have dcheck_always_on set to true. Not sure whether this check is desired in the product.",
+      "range": {
+        "startLine": 3577,
+        "startChar": 6,
+        "endLine": 3577,
+        "endChar": 11
+      },
+      "revId": "9a4e344f1eff7a0ebcacc7060e0017f86ca02e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
