@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e27317e0_2647ccd1",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-01T09:59:56Z",
+      "side": 1,
+      "message": "In current implementation we stop materialize any scope variables as soon as we reach module scope - it sounds reasonable to me. It means that module scope if presented - always last in context chain so I don\u0027t actually move it before any other materialized variables.",
+      "parentUuid": "6dcf3907_6ad36bd4",
+      "revId": "e9c0a6fd5c2b9d280cfee2c2e5fc975e427b3cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66c0c90d_51ecf5ac",
         "filename": "src/debug/debug-evaluate.h",
         "patchSetId": 2
