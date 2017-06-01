@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a48e1646_3984d0bb",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 18753,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-01T14:48:39Z",
+      "side": 1,
+      "message": "Since this is now called through CSA, should we add DCHECKs to verify the types of table and key?",
+      "revId": "912fc91d234d6a59ed8f2cc7b3ed7736ed24411f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aef4ad8_09dbd051",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 18755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-01T14:48:39Z",
+      "side": 1,
+      "message": "Question: why do we need a HandleScope if allocation is disallowed? Could we ensure (maybe in another CL) that we don\u0027t create handles along this path?",
+      "revId": "912fc91d234d6a59ed8f2cc7b3ed7736ed24411f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8386ab_e46914bd",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-01T14:48:39Z",
+      "side": 1,
+      "message": "Likewise here.",
+      "revId": "912fc91d234d6a59ed8f2cc7b3ed7736ed24411f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
