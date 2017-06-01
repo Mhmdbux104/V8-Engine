@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee915592_34d832b9",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-01T08:03:31Z",
+      "side": 1,
+      "message": "Could we add this case to the ScopeIterator loop above?",
+      "revId": "e9c0a6fd5c2b9d280cfee2c2e5fc975e427b3cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c0c90d_51ecf5ac",
+        "filename": "src/debug/debug-evaluate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-01T08:03:31Z",
+      "side": 1,
+      "message": "Would it be sufficient to check wrapped_context-\u003eIsModuleContext() instead?",
+      "revId": "e9c0a6fd5c2b9d280cfee2c2e5fc975e427b3cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
