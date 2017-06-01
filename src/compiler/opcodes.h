@@ -306,6 +306,9 @@
 
 #define SIMPLIFIED_SPECULATIVE_NUMBER_UNOP_LIST(V) V(SpeculativeToNumber)
 
+#define SIMPLIFIED_SPECULATIVE_TO_PRIMITIVE_TO_STRING_UNOP_LIST(V) \
+  V(SpeculativeToPrimitiveToString)
+
 #define SIMPLIFIED_OTHER_OP_LIST(V) \
   V(PlainPrimitiveToNumber)         \
   V(PlainPrimitiveToWord32)         \
@@ -357,14 +360,15 @@
   V(MaybeGrowFastElements)          \
   V(TransitionElementsKind)
 
-#define SIMPLIFIED_OP_LIST(V)                 \
-  SIMPLIFIED_CHANGE_OP_LIST(V)                \
-  SIMPLIFIED_CHECKED_OP_LIST(V)               \
-  SIMPLIFIED_COMPARE_BINOP_LIST(V)            \
-  SIMPLIFIED_NUMBER_BINOP_LIST(V)             \
-  SIMPLIFIED_SPECULATIVE_NUMBER_BINOP_LIST(V) \
-  SIMPLIFIED_NUMBER_UNOP_LIST(V)              \
-  SIMPLIFIED_SPECULATIVE_NUMBER_UNOP_LIST(V)  \
+#define SIMPLIFIED_OP_LIST(V)                                \
+  SIMPLIFIED_CHANGE_OP_LIST(V)                               \
+  SIMPLIFIED_CHECKED_OP_LIST(V)                              \
+  SIMPLIFIED_COMPARE_BINOP_LIST(V)                           \
+  SIMPLIFIED_NUMBER_BINOP_LIST(V)                            \
+  SIMPLIFIED_SPECULATIVE_NUMBER_BINOP_LIST(V)                \
+  SIMPLIFIED_NUMBER_UNOP_LIST(V)                             \
+  SIMPLIFIED_SPECULATIVE_NUMBER_UNOP_LIST(V)                 \
+  SIMPLIFIED_SPECULATIVE_TO_PRIMITIVE_TO_STRING_UNOP_LIST(V) \
   SIMPLIFIED_OTHER_OP_LIST(V)
 
 // Opcodes for Machine-level operators.

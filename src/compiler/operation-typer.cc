@@ -991,6 +991,13 @@ Type* OperationTyper::SpeculativeToNumber(Type* type) {
   return ToNumber(Type::Intersect(type, Type::NumberOrOddball(), zone()));
 }
 
+Type* OperationTyper::SpeculativeToPrimitiveToString(Type* type) {
+  if (type->Is(Type::String()) && !type->Maybe(Type::Receiver())) {
+    return type;
+  }
+  return Type::String();
+}
+
 Type* OperationTyper::ToPrimitive(Type* type) {
   if (type->Is(Type::Primitive()) && !type->Maybe(Type::Receiver())) {
     return type;

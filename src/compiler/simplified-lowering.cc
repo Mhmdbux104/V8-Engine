@@ -460,6 +460,16 @@ class RepresentationSelector {
       SIMPLIFIED_SPECULATIVE_NUMBER_UNOP_LIST(DECLARE_CASE)
 #undef DECLARE_CASE
 
+#define DECLARE_CASE(Name)                                                \
+  case IrOpcode::k##Name: {                                               \
+    new_type =                                                            \
+        Type::Intersect(op_typer_.Name(FeedbackTypeOf(node->InputAt(0))), \
+                        info->restriction_type(), graph_zone());          \
+    break;                                                                \
+  }
+      SIMPLIFIED_SPECULATIVE_TO_PRIMITIVE_TO_STRING_UNOP_LIST(DECLARE_CASE)
+#undef DECLARE_CASE
+
       case IrOpcode::kPlainPrimitiveToNumber:
         new_type = op_typer_.ToNumber(FeedbackTypeOf(node->InputAt(0)));
         break;
@@ -2644,6 +2654,21 @@ class RepresentationSelector {
             break;
         }
         if (lower()) DeferReplacement(node, node->InputAt(0));
+        return;
+      }
+      case IrOpcode::kSpeculativeToPrimitiveToString: {
+        ToPrimitiveToStringHint const hint =
+            ToPrimitiveToStringHintOf(node->op());
+        switch (hint) {
+          case ToPrimitiveToStringHint::kString:
+            NodeProperties::ChangeOp(node, simplified()->CheckString());
+            VisitCheck(node, Type::String(), lowering);
+            break;
+          case ToPrimitiveToStringHint::kAny:
+          case ToPrimitiveToStringHint::kNone:
+            UNREACHABLE();
+            break;
+        }
         return;
       }
       case IrOpcode::kObjectIsDetectableCallable: {
