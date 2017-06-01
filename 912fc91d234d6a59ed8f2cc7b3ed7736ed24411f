@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f201ea1b_b283d1a0",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 18753,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-01T15:33:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a48e1646_3984d0bb",
+      "revId": "912fc91d234d6a59ed8f2cc7b3ed7736ed24411f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8aef4ad8_09dbd051",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4bc589a7_94980694",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 18755,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-01T15:33:32Z",
+      "side": 1,
+      "message": "We don\u0027t allocate, but we do a property lookup for the hash_code_symbol (.. which doesn\u0027t need a handle because it doesn\u0027t allocate). We have DisallowHeapAllocation no_gc to protect against allocations.",
+      "parentUuid": "8aef4ad8_09dbd051",
+      "revId": "912fc91d234d6a59ed8f2cc7b3ed7736ed24411f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc8386ab_e46914bd",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2017-06-01T14:48:39Z",
       "side": 1,
       "message": "Likewise here.",
+      "revId": "912fc91d234d6a59ed8f2cc7b3ed7736ed24411f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd23d6f_31d29fc9",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-01T15:33:32Z",
+      "side": 1,
+      "message": "There\u0027s no allocation after this. I have a DisallowHeapAllocation no_gc in stack above this.",
+      "parentUuid": "fc8386ab_e46914bd",
       "revId": "912fc91d234d6a59ed8f2cc7b3ed7736ed24411f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
