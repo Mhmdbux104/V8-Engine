@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90484d0c_0d806542",
+        "filename": "tools/foozzie/v8_mock_archs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-02T08:39:21Z",
+      "side": 1,
+      "message": "As discussed offline: Doesn\u0027t this also apply to the other typed arrays as well?",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "a25da765f5a567669eaacb54b2ec101a6517608b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
