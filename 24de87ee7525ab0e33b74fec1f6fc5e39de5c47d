@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "027f8e9d_a10e46cf",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1136302
+      },
+      "writtenOn": "2017-06-02T15:13:24Z",
+      "side": 1,
+      "message": "Not sure what you mean regarding WithContext but I agree that this context extension stuff is a mess and should be cleaned up. I\u0027ve added a TODO for now.",
+      "parentUuid": "73777ff4_568fb97f",
+      "revId": "24de87ee7525ab0e33b74fec1f6fc5e39de5c47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63e90e43_28e5bd76",
         "filename": "test/debugger/debug/debug-modules-set-variable-value.js",
         "patchSetId": 2
