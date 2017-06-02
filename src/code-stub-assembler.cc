@@ -6189,14 +6189,36 @@ Node* CodeStubAssembler::LoadFeedbackVectorForStub() {
 }
 
 void CodeStubAssembler::UpdateFeedback(Node* feedback, Node* feedback_vector,
-                                       Node* slot_id) {
+                                       Node* slot_id, Node* function) {
   // This method is used for binary op and compare feedback. These
   // vector nodes are initialized with a smi 0, so we can simply OR
   // our new feedback in place.
   Node* previous_feedback = LoadFixedArrayElement(feedback_vector, slot_id);
   Node* combined_feedback = SmiOr(previous_feedback, feedback);
+  Label end(this);
   StoreFixedArrayElement(feedback_vector, slot_id, combined_feedback,
                          SKIP_WRITE_BARRIER);
+  GotoIf(SmiEqual(previous_feedback, combined_feedback), &end);
+  {
+    // Reset profiler ticks.
+    Node* shared_info =
+        LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset);
+    if (Is64()) {
+      // On 64 bit architectures, ProfilerTicksOffset + AstNodeCount are stored
+      // in one 64-bit value.
+      // TODO(mythria): Have a static assert that the above assumption is true.
+      StoreObjectFieldNoWriteBarrier(
+          shared_info, SharedFunctionInfo::kProfilerTicksOffset,
+          Int32Constant(0), MachineRepresentation::kWord32);
+    } else {
+      StoreObjectFieldNoWriteBarrier(
+          shared_info, SharedFunctionInfo::kProfilerTicksOffset, SmiConstant(0),
+          MachineRepresentation::kTagged);
+    }
+    Goto(&end);
+  }
+
+  BIND(&end);
 }
 
 void CodeStubAssembler::CombineFeedback(Variable* existing_feedback,
