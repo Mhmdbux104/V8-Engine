@@ -106,7 +106,10 @@ void IsolateData::RegisterModule(v8::Local<v8::Context> context,
     return;
   }
   v8::Local<v8::Value> result;
-  if (!module->Evaluate(context).ToLocal(&result)) return;
+  if (!module->Evaluate(context).ToLocal(&result)) {
+    fprintf(stderr, "couldnt evaluate\n");
+    return;
+  }
   modules_[name] = v8::Global<v8::Module>(isolate_, module);
 }
 

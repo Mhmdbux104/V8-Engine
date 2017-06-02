@@ -212,15 +212,18 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
 void DebugEvaluate::ContextBuilder::UpdateValues() {
   for (int i = 0; i < context_chain_.length(); i++) {
     ContextChainElement element = context_chain_[i];
-    if (!element.materialized_object.is_null()) {
+    if (element.materialized_object.is_null()) continue;
+    if (element.wrapped_context.is_null() ||
+        !element.wrapped_context->IsModuleContext()) {
       // Write back potential changes to materialized stack locals to the stack.
       FrameInspector(frame_, inlined_jsframe_index_, isolate_)
           .UpdateStackLocalsFromMaterializedObject(element.materialized_object,
                                                    element.scope_info);
+    } else {
+      // TODO(kozyatinskiy): implement update of module variables.
     }
   }
 }
-
 
 void DebugEvaluate::ContextBuilder::MaterializeArgumentsObject(
     Handle<JSObject> target, Handle<JSFunction> function) {
