@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6b0008d4_d57e9e25",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-02T15:21:15Z",
+      "side": 1,
+      "message": "Thanks. \n\nI meant: Context::extension_object() only expects to be called on certain context kinds. The IsModuleContext check here doesn\u0027t seem sufficient to ensure the extension_object() call below is valid.",
+      "parentUuid": "027f8e9d_a10e46cf",
+      "revId": "24de87ee7525ab0e33b74fec1f6fc5e39de5c47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63e90e43_28e5bd76",
         "filename": "test/debugger/debug/debug-modules-set-variable-value.js",
         "patchSetId": 2
