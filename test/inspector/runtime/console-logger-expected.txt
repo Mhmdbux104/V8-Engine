@@ -1,0 +1,83 @@
+Tests console.logger
+
+Running test: testLoggerMethod
+console.logger description:
+{
+    className : Function
+    description : function logger() { [native code] }
+    objectId : <objectId>
+    type : function
+}
+console.logger() methods:
+[
+    [0] : debug
+    [1] : error
+    [2] : info
+    [3] : log
+    [4] : warn
+    [5] : dir
+    [6] : dirXml
+    [7] : table
+    [8] : trace
+    [9] : group
+    [10] : groupCollapsed
+    [11] : groupEnd
+    [12] : clear
+    [13] : count
+    [14] : assert
+    [15] : markTimeline
+    [16] : profile
+    [17] : profileEnd
+    [18] : timeline
+    [19] : timelineEnd
+    [20] : time
+    [21] : timeEnd
+    [22] : timeStamp
+]
+
+Running test: testDefaultLogger
+default
+default
+default
+
+Running test: testAnonymousLogger
+anonymous#2
+anonymous#3
+anonymous#4
+
+Running test: testNamedLogger
+named-logger#6
+named-logger#6
+named-logger#6
+
+Running test: testTwoLoggersWithTheSameName
+named-logger#7
+named-logger#8
+
+Running test: testConsoleCountInDifferentLoggers
+[
+    [0] : {
+        type : string
+        value : 239: 1
+    }
+]
+[
+    [0] : {
+        type : string
+        value : 239: 1
+    }
+]
+
+Running test: testConsoleCountForNamedLogger
+[
+    [0] : {
+        type : string
+        value : 239: 1
+    }
+]
+[
+    [0] : {
+        type : string
+        value : 239: 2
+    }
+]

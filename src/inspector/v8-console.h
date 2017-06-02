@@ -49,29 +49,52 @@ class V8Console : public v8::debug::ConsoleDelegate {
   explicit V8Console(V8InspectorImpl* inspector);
 
  private:
-  void Debug(const v8::debug::ConsoleCallArguments&) override;
-  void Error(const v8::debug::ConsoleCallArguments&) override;
-  void Info(const v8::debug::ConsoleCallArguments&) override;
-  void Log(const v8::debug::ConsoleCallArguments&) override;
-  void Warn(const v8::debug::ConsoleCallArguments&) override;
-  void Dir(const v8::debug::ConsoleCallArguments&) override;
-  void DirXml(const v8::debug::ConsoleCallArguments&) override;
-  void Table(const v8::debug::ConsoleCallArguments&) override;
-  void Trace(const v8::debug::ConsoleCallArguments&) override;
-  void Group(const v8::debug::ConsoleCallArguments&) override;
-  void GroupCollapsed(const v8::debug::ConsoleCallArguments&) override;
-  void GroupEnd(const v8::debug::ConsoleCallArguments&) override;
-  void Clear(const v8::debug::ConsoleCallArguments&) override;
-  void Count(const v8::debug::ConsoleCallArguments&) override;
-  void Assert(const v8::debug::ConsoleCallArguments&) override;
-  void MarkTimeline(const v8::debug::ConsoleCallArguments&) override;
-  void Profile(const v8::debug::ConsoleCallArguments&) override;
-  void ProfileEnd(const v8::debug::ConsoleCallArguments&) override;
-  void Timeline(const v8::debug::ConsoleCallArguments&) override;
-  void TimelineEnd(const v8::debug::ConsoleCallArguments&) override;
-  void Time(const v8::debug::ConsoleCallArguments&) override;
-  void TimeEnd(const v8::debug::ConsoleCallArguments&) override;
-  void TimeStamp(const v8::debug::ConsoleCallArguments&) override;
+  void Debug(const v8::debug::ConsoleCallArguments&,
+             const v8::debug::Logger& logger) override;
+  void Error(const v8::debug::ConsoleCallArguments&,
+             const v8::debug::Logger& logger) override;
+  void Info(const v8::debug::ConsoleCallArguments&,
+            const v8::debug::Logger& logger) override;
+  void Log(const v8::debug::ConsoleCallArguments&,
+           const v8::debug::Logger& logger) override;
+  void Warn(const v8::debug::ConsoleCallArguments&,
+            const v8::debug::Logger& logger) override;
+  void Dir(const v8::debug::ConsoleCallArguments&,
+           const v8::debug::Logger& logger) override;
+  void DirXml(const v8::debug::ConsoleCallArguments&,
+              const v8::debug::Logger& logger) override;
+  void Table(const v8::debug::ConsoleCallArguments&,
+             const v8::debug::Logger& logger) override;
+  void Trace(const v8::debug::ConsoleCallArguments&,
+             const v8::debug::Logger& logger) override;
+  void Group(const v8::debug::ConsoleCallArguments&,
+             const v8::debug::Logger& logger) override;
+  void GroupCollapsed(const v8::debug::ConsoleCallArguments&,
+                      const v8::debug::Logger& logger) override;
+  void GroupEnd(const v8::debug::ConsoleCallArguments&,
+                const v8::debug::Logger& logger) override;
+  void Clear(const v8::debug::ConsoleCallArguments&,
+             const v8::debug::Logger& logger) override;
+  void Count(const v8::debug::ConsoleCallArguments&,
+             const v8::debug::Logger& logger) override;
+  void Assert(const v8::debug::ConsoleCallArguments&,
+              const v8::debug::Logger& logger) override;
+  void MarkTimeline(const v8::debug::ConsoleCallArguments&,
+                    const v8::debug::Logger& logger) override;
+  void Profile(const v8::debug::ConsoleCallArguments&,
+               const v8::debug::Logger& logger) override;
+  void ProfileEnd(const v8::debug::ConsoleCallArguments&,
+                  const v8::debug::Logger& logger) override;
+  void Timeline(const v8::debug::ConsoleCallArguments&,
+                const v8::debug::Logger& logger) override;
+  void TimelineEnd(const v8::debug::ConsoleCallArguments&,
+                   const v8::debug::Logger& logger) override;
+  void Time(const v8::debug::ConsoleCallArguments&,
+            const v8::debug::Logger& logger) override;
+  void TimeEnd(const v8::debug::ConsoleCallArguments&,
+               const v8::debug::Logger& logger) override;
+  void TimeStamp(const v8::debug::ConsoleCallArguments&,
+                 const v8::debug::Logger& logger) override;
 
   template <void (V8Console::*func)(const v8::FunctionCallbackInfo<v8::Value>&)>
   static void call(const v8::FunctionCallbackInfo<v8::Value>& info) {
@@ -79,12 +102,13 @@ class V8Console : public v8::debug::ConsoleDelegate {
         static_cast<V8Console*>(info.Data().As<v8::External>()->Value());
     (console->*func)(info);
   }
-  template <void (V8Console::*func)(const v8::debug::ConsoleCallArguments&)>
+  template <void (V8Console::*func)(const v8::debug::ConsoleCallArguments&,
+                                    const v8::debug::Logger&)>
   static void call(const v8::FunctionCallbackInfo<v8::Value>& info) {
     V8Console* console =
         static_cast<V8Console*>(info.Data().As<v8::External>()->Value());
     v8::debug::ConsoleCallArguments args(info);
-    (console->*func)(args);
+    (console->*func)(args, v8::debug::Logger());
   }
 
   // TODO(foolip): There is no spec for the Memory Info API, see blink-dev:
