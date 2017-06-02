@@ -277,6 +277,7 @@ class ScopeInfo : public FixedArray {
   //    For a module scope, this part contains the ModuleInfo, the number of
   //    MODULE-allocated variables, and the metadata of those variables.  For
   //    non-module scopes it is empty.
+ public:
   int ParameterNamesIndex();
   int StackLocalFirstSlotIndex();
   int StackLocalNamesIndex();

@@ -379,7 +379,7 @@ Handle<ScopeInfo> ScopeIterator::CurrentScopeInfo() {
   if (!nested_scope_chain_.is_empty()) {
     return nested_scope_chain_.last().scope_info;
   } else if (context_->IsBlockContext() || context_->IsFunctionContext() ||
-             context_->IsEvalContext()) {
+             context_->IsEvalContext() || context_->IsModuleContext()) {
     return Handle<ScopeInfo>(context_->scope_info());
   }
   return Handle<ScopeInfo>::null();

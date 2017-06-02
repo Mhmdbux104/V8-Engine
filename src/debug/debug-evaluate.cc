@@ -221,7 +221,6 @@ void DebugEvaluate::ContextBuilder::UpdateValues() {
   }
 }
 
-
 void DebugEvaluate::ContextBuilder::MaterializeArgumentsObject(
     Handle<JSObject> target, Handle<JSFunction> function) {
   // Do not materialize the arguments object for eval or top-level code.
