@@ -4,6 +4,7 @@
 
 #include "src/contexts.h"
 
+#include "src/ast/modules.h"
 #include "src/bootstrapper.h"
 #include "src/debug/debug.h"
 #include "src/isolate-inl.h"
@@ -305,10 +306,31 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
 
     // 2. Check the context proper if it has slots.
     if (context->IsFunctionContext() || context->IsBlockContext() ||
-        context->IsScriptContext() || context->IsEvalContext()) {
+        context->IsScriptContext() || context->IsEvalContext() ||
+        context->IsModuleContext()) {
       // Use serialized scope information of functions and blocks to search
       // for the context index.
       Handle<ScopeInfo> scope_info(context->scope_info());
+      if (context->IsModuleContext()) {
+        int module_variable_count =
+            Smi::cast(scope_info->get(scope_info->ModuleVariableCountIndex()))
+                ->value();
+        // context->module()->Print();
+        // context->module()->exports()->Print();
+        for (int i = 0; i < module_variable_count; ++i) {
+          String* module_variable_name;
+          int cell_index = 0;
+          scope_info->ModuleVariable(i, &module_variable_name, &cell_index);
+          fprintf(stderr, "cell_index: %d\n", cell_index);
+          if (ModuleDescriptor::GetCellIndexKind(cell_index) ==
+                  ModuleDescriptor::kExport &&
+              module_variable_name->Equals(*name)) {
+            Handle<Object> value = Module::LoadVariable(
+                handle(context->module(), isolate), cell_index);
+            if (!value->IsTheHole(isolate)) return value;
+          }
+        }
+      }
       VariableMode mode;
       InitializationFlag flag;
       MaybeAssignedFlag maybe_assigned_flag;
