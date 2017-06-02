@@ -649,6 +649,9 @@ void Accessors::ScriptEvalFromFunctionNameGetter(
     Handle<SharedFunctionInfo> shared(
         SharedFunctionInfo::cast(script->eval_from_shared()));
     // Find the name of the function calling eval.
+    // TODO(ishell): shouldn't we just use shared->DebugName() here instead of
+    // !IsUndefined() check which is always true?
+    // Note, that name() is guaranteed to be a String.
     if (!shared->name()->IsUndefined(isolate)) {
       result = Handle<Object>(shared->name(), isolate);
     } else {
