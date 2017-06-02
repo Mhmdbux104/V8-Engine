@@ -41,6 +41,7 @@ will reconnect..
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -90,6 +91,7 @@ will reconnect..
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {

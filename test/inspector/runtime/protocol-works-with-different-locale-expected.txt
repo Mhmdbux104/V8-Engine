@@ -12,6 +12,7 @@ Running test: consoleLogWithDefaultLocale
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -40,6 +41,7 @@ set locale to fr_CA.UTF-8 (has comma as separator)
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -69,6 +71,7 @@ set locale to fr_CA.UTF-8 (has comma as separator)
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -98,6 +101,7 @@ set locale to fr_CA.UTF-8 (has comma as separator)
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -123,6 +127,7 @@ set locale to fr_CA.UTF-8 (has comma as separator)
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {

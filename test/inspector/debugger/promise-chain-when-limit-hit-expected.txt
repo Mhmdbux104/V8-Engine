@@ -12,6 +12,7 @@ Run expression 'console.trace()' with async chain len: 3
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -50,6 +51,7 @@ Run expression 'console.trace()' with async chain len: 3
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -89,6 +91,7 @@ Run expression 'console.trace()' with async chain len: 3
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -128,6 +131,7 @@ Run expression 'console.trace()' with async chain len: 3
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -167,6 +171,7 @@ Run expression 'console.trace()' with async chain len: 3
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -206,6 +211,7 @@ Run expression 'console.trace()' with async chain len: 3
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {

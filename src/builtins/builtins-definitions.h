@@ -369,6 +369,7 @@ namespace internal {
   CPP(ConsoleTime)                                                             \
   CPP(ConsoleTimeEnd)                                                          \
   CPP(ConsoleTimeStamp)                                                        \
+  CPP(ConsoleLogger)                                                           \
                                                                                \
   /* DataView */                                                               \
   CPP(DataViewConstructor)                                                     \

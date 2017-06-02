@@ -326,6 +326,7 @@ Running test: testDir
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -352,6 +353,7 @@ Running test: testDir
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -386,6 +388,7 @@ Running test: testDir
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -433,6 +436,7 @@ Running test: testDirXML
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -459,6 +463,7 @@ Running test: testDirXML
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -506,6 +511,7 @@ Running test: testTable
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -532,6 +538,7 @@ Running test: testTable
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -570,6 +577,7 @@ Running test: testClear
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
@@ -595,6 +603,7 @@ Running test: testClear
             }
         ]
         executionContextId : <executionContextId>
+        logger : default
         stackTrace : {
             callFrames : [
                 [0] : {
