@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "73efb63e_6265ca0b",
+        "filename": "tools/foozzie/v8_mock_archs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-02T13:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf8b1a0_7d985f90",
+      "range": {
+        "startLine": 47,
+        "startChar": 58,
+        "endLine": 47,
+        "endChar": 60
+      },
+      "revId": "007b45f6efb6d31da913e7d5cf98bd56be96626a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "358a331f_fa18db59",
         "filename": "tools/foozzie/v8_mock_archs.js",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-02T13:31:10Z",
       "side": 1,
       "message": "You just fell victim to one of the \"nice\" pieces of JavaScript semantics. You need s/var/let/ here. Otherwise strange things start to happen ...\n\nvar xs \u003d [ {i:1}, {i:2}, {i:3} ]\nfor (let x of xs) {\n  var i \u003d x.i\n  x.f \u003d function() { return i };\n}\nprint(xs[0].i, \"\u003d\u003d\", xs[0].f());\nprint(xs[1].i, \"\u003d\u003d\", xs[1].f());\nprint(xs[2].i, \"\u003d\u003d\", xs[2].f());",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "007b45f6efb6d31da913e7d5cf98bd56be96626a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39830ef_39a1bae8",
+        "filename": "tools/foozzie/v8_mock_archs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-02T13:39:45Z",
+      "side": 1,
+      "message": "meh, done, thanks",
+      "parentUuid": "358a331f_fa18db59",
       "range": {
         "startLine": 61,
         "startChar": 4,
