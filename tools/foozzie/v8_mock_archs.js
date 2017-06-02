@@ -43,3 +43,11 @@
   Float32Array = mock(Float32Array);
   Float64Array = mock(Float64Array);
 })();
+
+// Mock set function of Uint8ClampedArray and limit maximum offset to to 1MiB.
+(function () {
+  var set = Uint8ClampedArray.prototype.set
+  Uint8ClampedArray.prototype.set = function(array, offset) {
+    set.apply(this, [array, offset > 1048576 ? 1048576 : offset])
+  };
+})();
