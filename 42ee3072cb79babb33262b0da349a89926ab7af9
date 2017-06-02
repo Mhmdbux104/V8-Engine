@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1703734_d309c3dc",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-06-02T20:59:53Z",
+      "side": 1,
+      "message": "Do we need unique ids? Perhaps, it would be impractical for framework author to pass a single instance all around, and instead do something like console.logger(\u0027foo\u0027).warn(\u0027bar\u0027) ? This way, we should not distinguish between different instances.",
+      "revId": "42ee3072cb79babb33262b0da349a89926ab7af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
