@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86fb1bce_92123a99",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-02T13:18:07Z",
+      "side": 1,
+      "message": "Nit: It\u0027s implicit in GetFrame(), but please add DCHECK_NOT_NULL(frame_inspector_) at the beginning here. It could be null when inspecting suspended generators and off-stack functions.",
+      "revId": "7992449461d60159c62bc15aa9d3e58a4394f50b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

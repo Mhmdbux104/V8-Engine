@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73777ff4_568fb97f",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-02T13:18:07Z",
+      "side": 1,
+      "message": "I think it would be cleaner to add a Context::has_extension_object methods. Here, it\u0027s not clear why module contexts are special-cased, and it\u0027s also not 100% correct in that we still try to get the extension_object even if we have, e.g., a WithContext. For this CL I\u0027d also be fine with just adding a TODO here.",
+      "revId": "24de87ee7525ab0e33b74fec1f6fc5e39de5c47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e90e43_28e5bd76",
+        "filename": "test/debugger/debug/debug-modules-set-variable-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-02T13:18:07Z",
+      "side": 1,
+      "message": "Nit: Maybe easier to refer to the scope index directly (I guess it\u0027ll be 1 since it\u0027s just below global scope)?",
+      "revId": "24de87ee7525ab0e33b74fec1f6fc5e39de5c47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
