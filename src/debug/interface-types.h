@@ -106,33 +106,53 @@ class ConsoleCallArguments : private v8::FunctionCallbackInfo<v8::Value> {
   explicit ConsoleCallArguments(internal::BuiltinArguments&);
 };
 
-// v8::FunctionCallbackInfo could be used for getting arguments only. Calling
-// of any other getter will produce a crash.
+class Logger {
+ public:
+  Logger(int id, v8::Local<v8::String> name) : id_(id), name_(name) {}
+  Logger() : id_(0) {}
+
+  int id() const { return id_; }
+  v8::Local<v8::String> name() const { return name_; }
+
+ private:
+  int id_;
+  v8::Local<v8::String> name_;
+};
+
 class ConsoleDelegate {
  public:
-  virtual void Debug(const ConsoleCallArguments& args) {}
-  virtual void Error(const ConsoleCallArguments& args) {}
-  virtual void Info(const ConsoleCallArguments& args) {}
-  virtual void Log(const ConsoleCallArguments& args) {}
-  virtual void Warn(const ConsoleCallArguments& args) {}
-  virtual void Dir(const ConsoleCallArguments& args) {}
-  virtual void DirXml(const ConsoleCallArguments& args) {}
-  virtual void Table(const ConsoleCallArguments& args) {}
-  virtual void Trace(const ConsoleCallArguments& args) {}
-  virtual void Group(const ConsoleCallArguments& args) {}
-  virtual void GroupCollapsed(const ConsoleCallArguments& args) {}
-  virtual void GroupEnd(const ConsoleCallArguments& args) {}
-  virtual void Clear(const ConsoleCallArguments& args) {}
-  virtual void Count(const ConsoleCallArguments& args) {}
-  virtual void Assert(const ConsoleCallArguments& args) {}
-  virtual void MarkTimeline(const ConsoleCallArguments& args) {}
-  virtual void Profile(const ConsoleCallArguments& args) {}
-  virtual void ProfileEnd(const ConsoleCallArguments& args) {}
-  virtual void Timeline(const ConsoleCallArguments& args) {}
-  virtual void TimelineEnd(const ConsoleCallArguments& args) {}
-  virtual void Time(const ConsoleCallArguments& args) {}
-  virtual void TimeEnd(const ConsoleCallArguments& args) {}
-  virtual void TimeStamp(const ConsoleCallArguments& args) {}
+  virtual void Debug(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Error(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Info(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Log(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Warn(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Dir(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void DirXml(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Table(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Trace(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Group(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void GroupCollapsed(const ConsoleCallArguments& args,
+                              const Logger& logger) {}
+  virtual void GroupEnd(const ConsoleCallArguments& args,
+                        const Logger& logger) {}
+  virtual void Clear(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Count(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void Assert(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void MarkTimeline(const ConsoleCallArguments& args,
+                            const Logger& logger) {}
+  virtual void Profile(const ConsoleCallArguments& args, const Logger& logger) {
+  }
+  virtual void ProfileEnd(const ConsoleCallArguments& args,
+                          const Logger& logger) {}
+  virtual void Timeline(const ConsoleCallArguments& args,
+                        const Logger& logger) {}
+  virtual void TimelineEnd(const ConsoleCallArguments& args,
+                           const Logger& logger) {}
+  virtual void Time(const ConsoleCallArguments& args, const Logger& logger) {}
+  virtual void TimeEnd(const ConsoleCallArguments& args, const Logger& logger) {
+  }
+  virtual void TimeStamp(const ConsoleCallArguments& args,
+                         const Logger& logger) {}
   virtual ~ConsoleDelegate() = default;
 };
 
