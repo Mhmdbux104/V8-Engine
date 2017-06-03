@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbf10bdc_441df337",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-03T09:23:45Z",
+      "side": 1,
+      "message": "I am confused, how is ToPrimitiveToString a binary-op?",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 17
+      },
+      "revId": "5e8f7a9893b24ab4f60460e96648be210da4c4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
