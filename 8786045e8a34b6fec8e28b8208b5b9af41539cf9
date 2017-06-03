@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6217ec88_1196f513",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-03T09:09:49Z",
+      "side": 1,
+      "message": "I have no idea what this means. To my understanding, there is no notion of stack in Turbofan graphs. Could you explain?",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 68
+      },
+      "revId": "8786045e8a34b6fec8e28b8208b5b9af41539cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
