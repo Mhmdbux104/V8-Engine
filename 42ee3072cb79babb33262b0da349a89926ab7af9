@@ -16,6 +16,24 @@
       "revId": "42ee3072cb79babb33262b0da349a89926ab7af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69fd87ab_bb508ec9",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-03T11:04:53Z",
+      "side": 1,
+      "message": "Do we still need id for anonymous loggers (actually console contexts- I\u0027ll rename everything on Monday based on Pavel\u0027s proposal)? And what to do if different frameworks accidentally use the same name?",
+      "parentUuid": "b1703734_d309c3dc",
+      "revId": "42ee3072cb79babb33262b0da349a89926ab7af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
