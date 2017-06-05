@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b86ac7_478f1275",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-05T12:48:36Z",
+      "side": 1,
+      "message": "High level question - do we need to do this update on leaving an equivalence? I\u0027d prefer to overapproximate such that AddToEquivalenceSet (which is called more often than flush) can remain cheap. Maybe wen could just push any registers that need flushing into the set and walk that set once we flush, then we wouldn\u0027t need the extra \"address_in_representative_stack\"?",
+      "range": {
+        "startLine": 392,
+        "startChar": 32,
+        "endLine": 392,
+        "endChar": 71
+      },
+      "revId": "07a331dc6492ceeb6103b9cbc0a1dc0202b6aa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
