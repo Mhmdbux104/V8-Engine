@@ -22,6 +22,30 @@
       "revId": "5e8f7a9893b24ab4f60460e96648be210da4c4c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62322b9_e49c2ab6",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-05T07:52:44Z",
+      "side": 1,
+      "message": "It\u0027s not, but it needs to use the same feedback slot as Add since the generator desugers add operations into ToPrimitiveToString followed by StringConcat, and the feedback slots have already been allocated by then.",
+      "parentUuid": "fbf10bdc_441df337",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 17
+      },
+      "revId": "5e8f7a9893b24ab4f60460e96648be210da4c4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
