@@ -191,6 +191,14 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
         context_chain_element.wrapped_context = it.CurrentContext();
       }
       context_chain_.Add(context_chain_element);
+    } else if (scope_type == ScopeIterator::ScopeTypeModule) {
+      Handle<JSObject> materialized = it.ScopeObject().ToHandleChecked();
+      ContextChainElement context_chain_element;
+      context_chain_element.scope_info = it.CurrentScopeInfo();
+      DCHECK(it.HasContext());
+      context_chain_element.wrapped_context = it.CurrentContext();
+      context_chain_element.materialized_object = materialized;
+      context_chain_.Add(context_chain_element);
     } else {
       break;
     }

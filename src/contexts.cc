@@ -4,6 +4,7 @@
 
 #include "src/contexts.h"
 
+#include "src/ast/modules.h"
 #include "src/bootstrapper.h"
 #include "src/debug/debug.h"
 #include "src/isolate-inl.h"
@@ -305,7 +306,8 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
 
     // 2. Check the context proper if it has slots.
     if (context->IsFunctionContext() || context->IsBlockContext() ||
-        context->IsScriptContext() || context->IsEvalContext()) {
+        context->IsScriptContext() || context->IsEvalContext() ||
+        context->IsModuleContext()) {
       // Use serialized scope information of functions and blocks to search
       // for the context index.
       Handle<ScopeInfo> scope_info(context->scope_info());
@@ -345,7 +347,35 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
           return context;
         }
       }
+      if (context->IsModuleContext()) {
+        int module_variable_count =
+            Smi::cast(scope_info->get(scope_info->ModuleVariableCountIndex()))
+                ->value();
+        for (int i = 0; i < module_variable_count; ++i) {
+          Handle<String> local_name;
+          Handle<Object> value;
+          {
+            String* name;
+            int index;
+            scope_info->ModuleVariable(i, &name, &index);
+            CHECK(!ScopeInfo::VariableIsSynthetic(name));
+            local_name = handle(name, isolate);
+            value =
+                Module::LoadVariable(handle(context->module(), isolate), index);
+          }
 
+          // Reflect variables under TDZ as undefined in scope object.
+          if (value->IsTheHole(isolate)) continue;
+          // This should always succeed.
+          if (!local_name->Equals(*name)) continue;
+          Handle<JSObject> module_scope =
+              isolate->factory()->NewJSObjectWithNullProto();
+          JSObject::SetOwnPropertyIgnoreAttributes(module_scope, local_name,
+                                                   value, NONE)
+              .Check();
+          return module_scope;
+        }
+      }
     } else if (context->IsCatchContext()) {
       // Catch contexts have the variable name in the extension slot.
       if (String::Equals(name, handle(context->catch_name()))) {
