@@ -403,7 +403,7 @@ class OrderedHashTable : public FixedArray {
 
   // Returns a value if the OrderedHashTable contains the key,
   // otherwise returns undefined.
-  static Object* Get(Isolate* isolate, Derived* table, Object* key);
+  static Object* Get(Isolate* isolate, Derived* table, Object* key, Smi* hash);
 
   int NumberOfElements() {
     return Smi::cast(get(kNumberOfElementsIndex))->value();
@@ -435,13 +435,6 @@ class OrderedHashTable : public FixedArray {
   }
 
   int KeyToFirstEntry(Isolate* isolate, Object* key) {
-    // This special cases for Smi, so that we avoid the HandleScope
-    // creation below.
-    if (key->IsSmi()) {
-      uint32_t hash =
-          ComputeIntegerHash(Smi::cast(key)->value(), kZeroHashSeed);
-      return HashToEntry(hash & Smi::kMaxValue);
-    }
     HandleScope scope(isolate);
     Object* hash = key->GetHash();
     // If the object does not have an identity hash, it was never used as a key

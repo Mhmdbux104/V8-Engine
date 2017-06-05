@@ -18769,10 +18769,11 @@ Object* OrderedHashTable<Derived, entrysize>::HasKey(Isolate* isolate,
 
 template <class Derived, int entrysize>
 Object* OrderedHashTable<Derived, entrysize>::Get(Isolate* isolate,
-                                                  Derived* table, Object* key) {
+                                                  Derived* table, Object* key,
+                                                  Smi* hash) {
   DCHECK(table->IsOrderedHashTable());
   DisallowHeapAllocation no_gc;
-  int entry = table->KeyToFirstEntry(isolate, key);
+  int entry = table->HashToEntry(hash->value());
   // Walk the chain in the bucket to find the key.
   while (entry != kNotFound) {
     Object* candidate_key = table->KeyAt(entry);
@@ -18900,7 +18901,8 @@ template Object* OrderedHashTable<OrderedHashSet, 1>::HasKey(
 
 template Object* OrderedHashTable<OrderedHashSet, 1>::Get(Isolate* isolate,
                                                           OrderedHashSet* table,
-                                                          Object* key);
+                                                          Object* key,
+                                                          Smi* hash);
 
 template Handle<OrderedHashMap> OrderedHashTable<OrderedHashMap, 2>::Allocate(
     Isolate* isolate, int capacity, PretenureFlag pretenure);
@@ -18919,7 +18921,8 @@ template Object* OrderedHashTable<OrderedHashMap, 2>::HasKey(
 
 template Object* OrderedHashTable<OrderedHashMap, 2>::Get(Isolate* isolate,
                                                           OrderedHashMap* table,
-                                                          Object* key);
+                                                          Object* key,
+                                                          Smi* hash);
 template <>
 Handle<SmallOrderedHashSet>
 SmallOrderedHashTable<SmallOrderedHashSet>::Allocate(Isolate* isolate,
