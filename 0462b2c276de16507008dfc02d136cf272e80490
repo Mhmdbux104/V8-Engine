@@ -1,0 +1,434 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8115eb34_29d23928",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "go into a bit more detail in the commit message",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40632652_5ead5a54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "nit: use v8:6432 to reference v8 bugs (instead of chromium bugs)",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c5f5d5_ce7b0939",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "Here and below, add DCHECKs that *address_in_representative_stack_ \u003d this",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de14fcb7_86fe8c27",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "this is tricky, so add a comment explaining what it\u0027s for and why it\u0027s used.",
+      "range": {
+        "startLine": 82,
+        "startChar": 17,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "510255f6_b801d0ec",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "add a comment that this works for both next_ \u003d\u003d nullptr and next_ \u003d\u003d some other reg info",
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565e7f1c_929589d8",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "nit: use nullptr\n\nalso, let\u0027s pack the \"top,pop and set null\" into a private helper method, e.g. PopFromEquivalenceStack",
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be2cec4_4101dd27",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "is this call needed in the cases where reg_info is already materialized?",
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69387b4c_9db9040b",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "why this check? When will it not be true?",
+      "range": {
+        "startLine": 258,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 20
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddcd796b_76724d43",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "maybe add a #if DEBUG block which checks that all the reg_infos have a null equivalence representative pointer.",
+      "range": {
+        "startLine": 272,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 0
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "343e3e8d_02405ffa",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "package up as private helper",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 53
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f647568_61fef76c",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "The fact that it\u0027s a stack is irrelevant, doesn\u0027t need to be in the name",
+      "range": {
+        "startLine": 392,
+        "startChar": 32,
+        "endLine": 392,
+        "endChar": 71
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e40ef5_63d03bcd",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "no need for separate variable",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 394,
+        "endChar": 21
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47130e8a_d23b4628",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "add comment that there are more than two elements, so removing one won\u0027t change the fact that we need a representative",
+      "range": {
+        "startLine": 395,
+        "startChar": 24,
+        "endLine": 395,
+        "endChar": 0
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3ba33b_d4910c13",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "Add a comment that you need to pick a new representative because this one is going away.",
+      "range": {
+        "startLine": 397,
+        "startChar": 8,
+        "endLine": 397,
+        "endChar": 19
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19840d0_6aa51cc5",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "add a comment that if this is false, we are removing from a set that has exactly two members, and so the equivalence set should be removed from the stack.",
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92025b9d_468c260f",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "!\u003d nullptr, don\u0027t rely on nullptr evaluating to false. Also above.",
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59387784_13ec5931",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 409,
+        "startChar": 8,
+        "endLine": 409,
+        "endChar": 26
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07045a5_f44e5cbe",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "package this up in a private helper, e.g. RemoveFromNonUnitEquivalenceSets",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 47
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff333a2_60767139",
+        "filename": "src/interpreter/bytecode-register-optimizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "move this above public so that it\u0027s not externally visible.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc958e6_bb288b18",
+        "filename": "src/interpreter/bytecode-register-optimizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-05T11:30:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure I like this name, maybe \"non_unit_equivalence_sets_\", with a comment that each equivalence is represented by a RegInfo?",
+      "range": {
+        "startLine": 198,
+        "startChar": 27,
+        "endLine": 198,
+        "endChar": 63
+      },
+      "revId": "0462b2c276de16507008dfc02d136cf272e80490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
