@@ -34,6 +34,24 @@
       "revId": "42ee3072cb79babb33262b0da349a89926ab7af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efdf4b9f_339a6866",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-05T10:04:33Z",
+      "side": 1,
+      "message": "And it would be hard to avoid big overhead for console.context(\u0027foo\u0027).warn(\u0027bar\u0027), since at point of console.context we don\u0027t know what method would be called and need to create object with all methods and setup at least context_name on all functions.\n(console.log(239) is ~20 times faster then console.context(\u0027foo\u0027).log(239) in current implementation).\n\nInstead we can provide syntax like following - when user dump an object we check does this object contains special symbol and if so then use value by this symbol as consoleContext.\nconsole.log({args: [1,2,3], [console.contextSymbol]: \"foo\")\nconsole.log({msg: \"msg\", [console.contextSymbol]: \"foo\")\n\nIt\u0027s probably less intuitive but much easier to implement fast version.",
+      "parentUuid": "69fd87ab_bb508ec9",
+      "revId": "42ee3072cb79babb33262b0da349a89926ab7af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
