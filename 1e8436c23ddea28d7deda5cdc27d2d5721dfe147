@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd17dc54_5e5947bb",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-05T11:17:01Z",
+      "side": 1,
+      "message": "If this code is mostly used for Debug::Evaluate then this hack looks not bad to me, if it\u0027s used somewhere else and should be fast then we definitely would like to add a way to insert materialized module exported variables into the middle of context chain.\n\nJacob and Georg, WDYT?",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
