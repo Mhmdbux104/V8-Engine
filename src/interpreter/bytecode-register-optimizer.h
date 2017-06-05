@@ -21,6 +21,7 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
     : public NON_EXPORTED_BASE(BytecodeRegisterAllocator::Observer),
       public NON_EXPORTED_BASE(ZoneObject) {
  public:
+  class RegisterInfo;
   class BytecodeWriter {
    public:
     BytecodeWriter() {}
@@ -57,6 +58,10 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
     RegisterInfo* output_info = GetRegisterInfo(output);
     RegisterTransfer(input_info, output_info);
   }
+
+  // Keep or remove a representative for the equivalence class which loses a
+  // register, if needed.
+  void UpdateEquivalencestackOnRegisterLeaving(RegisterInfo* reg_leaving);
 
   // Materialize all live registers and flush equivalence sets.
   void Flush();
@@ -110,8 +115,6 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
 
  private:
   static const uint32_t kInvalidEquivalenceId;
-
-  class RegisterInfo;
 
   // BytecodeRegisterAllocator::Observer interface.
   void RegisterAllocateEvent(Register reg) override;
@@ -188,6 +191,11 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   // Direct mapping to register info.
   ZoneVector<RegisterInfo*> register_info_table_;
   int register_info_table_offset_;
+
+  // Storing at least one representative for each non-unit-sized register
+  // equivalence class. The representative does not need to be materialized, and
+  // can be unallocated.
+  ZoneStack<RegisterInfo*> register_equivalence_representative_;
 
   // Counter for equivalence sets identifiers.
   int equivalence_id_;
