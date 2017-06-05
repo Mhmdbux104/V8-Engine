@@ -19,10 +19,12 @@ class CollectionsBuiltinsAssembler : public CodeStubAssembler {
 
  protected:
   Node* AllocateJSMap(Node* js_map_function);
+  Node* GetSimpleHash(Node* context, Node* object, Label* if_not_found);
+
   template <typename CollectionType, int entrysize>
-  Node* CallGetRaw(Node* const table, Node* const key);
+  Node* CallGetRaw(Node* const table, Node* const key, Node* const hash);
   template <typename CollectionType, int entrysize>
-  Node* CallHasRaw(Node* const table, Node* const key);
+  Node* CallHasRaw(Node* const table, Node* const key, Node* const hash);
 };
 
 Node* CollectionsBuiltinsAssembler::AllocateJSMap(Node* js_map_function) {
@@ -158,7 +160,8 @@ TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
 
 template <typename CollectionType, int entrysize>
 Node* CollectionsBuiltinsAssembler::CallGetRaw(Node* const table,
-                                               Node* const key) {
+                                               Node* const key,
+                                               Node* const hash) {
   Node* const function_addr = ExternalConstant(
       ExternalReference::orderedhashtable_get_raw<CollectionType, entrysize>(
           isolate()));
@@ -169,15 +172,16 @@ Node* CollectionsBuiltinsAssembler::CallGetRaw(Node* const table,
   MachineType type_tagged = MachineType::AnyTagged();
 
   Node* const result =
-      CallCFunction3(type_tagged, type_ptr, type_tagged, type_tagged,
-                     function_addr, isolate_ptr, table, key);
+      CallCFunction4(type_tagged, type_ptr, type_tagged, type_tagged,
+                     type_tagged, function_addr, isolate_ptr, table, key, hash);
 
   return result;
 }
 
 template <typename CollectionType, int entrysize>
 Node* CollectionsBuiltinsAssembler::CallHasRaw(Node* const table,
-                                               Node* const key) {
+                                               Node* const key,
+                                               Node* const hash) {
   Node* const function_addr = ExternalConstant(
       ExternalReference::orderedhashtable_has_raw<CollectionType, entrysize>(
           isolate()));
@@ -188,10 +192,61 @@ Node* CollectionsBuiltinsAssembler::CallHasRaw(Node* const table,
   MachineType type_tagged = MachineType::AnyTagged();
 
   Node* const result =
-      CallCFunction3(type_tagged, type_ptr, type_tagged, type_tagged,
-                     function_addr, isolate_ptr, table, key);
+      CallCFunction4(type_tagged, type_ptr, type_tagged, type_tagged,
+                     type_tagged, function_addr, isolate_ptr, table, key, hash);
 
   return result;
+}
+
+Node* CollectionsBuiltinsAssembler::GetSimpleHash(Node* const context,
+                                                  Node* const object,
+                                                  Label* if_not_found) {
+  VARIABLE(var_hash, MachineRepresentation::kTagged);
+  Label if_not_smi(this), if_name(this), if_jsobject(this), if_generic(this),
+      exit(this);
+  GotoIfNot(TaggedIsSmi(object), &if_not_smi);
+
+  Node* const seed = Int32Constant(kZeroHashSeed);
+  Node* const hash =
+      SmiTag(ChangeUint32ToWord(ComputeIntegerHash(SmiUntag(object), seed)));
+  var_hash.Bind(hash);
+  Goto(&exit);
+
+  BIND(&if_not_smi);
+  {
+    Node* const map = LoadMap(object);
+    Node* const instance_type = LoadMapInstanceType(map);
+    GotoIf(IsNameInstanceType(instance_type), &if_name);
+    GotoIf(IsJSObjectInstanceType(instance_type), &if_jsobject);
+    Goto(&if_generic);
+  }
+
+  BIND(&if_name);
+  {
+    Node* const hash =
+        SmiTag(ChangeUint32ToWord(LoadNameHash(object, &if_generic)));
+    var_hash.Bind(hash);
+    Goto(&exit);
+  }
+
+  BIND(&if_jsobject);
+  {
+    Node* const hash =
+        GetProperty(context, object, isolate()->factory()->hash_code_symbol());
+    GotoIf(IsUndefined(hash), if_not_found);
+    var_hash.Bind(hash);
+    Goto(&exit);
+  }
+
+  BIND(&if_generic);
+  {
+    Node* const hash = CallRuntime(Runtime::kGenericHash, context, object);
+    var_hash.Bind(hash);
+    Goto(&exit);
+  }
+
+  BIND(&exit);
+  return var_hash.value();
 }
 
 TF_BUILTIN(MapGet, CollectionsBuiltinsAssembler) {
@@ -201,8 +256,16 @@ TF_BUILTIN(MapGet, CollectionsBuiltinsAssembler) {
 
   ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.get");
 
+  VARIABLE(var_result, MachineRepresentation::kTagged, UndefinedConstant());
+  Label exit(this);
+
+  Node* const hash = GetSimpleHash(context, key, &exit);
   Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
-  Return(CallGetRaw<OrderedHashMap, 2>(table, key));
+  var_result.Bind(CallGetRaw<OrderedHashMap, 2>(table, key, hash));
+  Goto(&exit);
+
+  BIND(&exit);
+  Return(var_result.value());
 }
 
 TF_BUILTIN(MapHas, CollectionsBuiltinsAssembler) {
@@ -212,8 +275,16 @@ TF_BUILTIN(MapHas, CollectionsBuiltinsAssembler) {
 
   ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.has");
 
+  VARIABLE(var_result, MachineRepresentation::kTagged, FalseConstant());
+  Label exit(this);
+
+  Node* const hash = GetSimpleHash(context, key, &exit);
   Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
-  Return(CallHasRaw<OrderedHashMap, 2>(table, key));
+  var_result.Bind(CallHasRaw<OrderedHashMap, 2>(table, key, hash));
+  Goto(&exit);
+
+  BIND(&exit);
+  Return(var_result.value());
 }
 
 TF_BUILTIN(SetHas, CollectionsBuiltinsAssembler) {
@@ -223,8 +294,16 @@ TF_BUILTIN(SetHas, CollectionsBuiltinsAssembler) {
 
   ThrowIfNotInstanceType(context, receiver, JS_SET_TYPE, "Set.prototype.has");
 
+  VARIABLE(var_result, MachineRepresentation::kTagged, FalseConstant());
+  Label exit(this);
+
+  Node* const hash = GetSimpleHash(context, key, &exit);
   Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
-  Return(CallHasRaw<OrderedHashSet, 1>(table, key));
+  var_result.Bind(CallHasRaw<OrderedHashSet, 1>(table, key, hash));
+  Goto(&exit);
+
+  BIND(&exit);
+  Return(var_result.value());
 }
 
 }  // namespace internal
