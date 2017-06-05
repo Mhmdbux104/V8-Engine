@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "src/interpreter/bytecode-register-optimizer.h"
-
 namespace v8 {
 namespace internal {
 namespace interpreter {
@@ -21,12 +20,14 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
         equivalence_id_(equivalence_id),
         materialized_(materialized),
         allocated_(allocated),
+        address_in_representative_stack_(NULL),
         next_(this),
         prev_(this) {}
 
   void AddToEquivalenceSetOf(RegisterInfo* info);
   void MoveToNewEquivalenceSet(uint32_t equivalence_id, bool materialized);
   bool IsOnlyMemberOfEquivalenceSet() const;
+  bool IsEquivalenceSetSizeAtMostTwo() const;
   bool IsOnlyMaterializedMemberOfEquivalenceSet() const;
   bool IsInSameEquivalenceSet(RegisterInfo* info) const;
 
@@ -64,6 +65,13 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   void set_equivalence_id(uint32_t equivalence_id) {
     equivalence_id_ = equivalence_id;
   }
+  RegisterInfo** address_in_representative_stack() const {
+    return address_in_representative_stack_;
+  }
+  void set_address_in_representative_stack(RegisterInfo** address) {
+    address_in_representative_stack_ = address;
+  }
+
   uint32_t equivalence_id() const { return equivalence_id_; }
 
  private:
@@ -71,6 +79,7 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
   uint32_t equivalence_id_;
   bool materialized_;
   bool allocated_;
+  RegisterInfo** address_in_representative_stack_;
 
   // Equivalence set pointers.
   RegisterInfo* next_;
@@ -106,6 +115,11 @@ void BytecodeRegisterOptimizer::RegisterInfo::MoveToNewEquivalenceSet(
 bool BytecodeRegisterOptimizer::RegisterInfo::IsOnlyMemberOfEquivalenceSet()
     const {
   return this->next_ == this;
+}
+
+bool BytecodeRegisterOptimizer::RegisterInfo::IsEquivalenceSetSizeAtMostTwo()
+    const {
+  return this->next_ == this->prev_;
 }
 
 bool BytecodeRegisterOptimizer::RegisterInfo::
@@ -199,6 +213,7 @@ BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
       temporary_base_(fixed_registers_count),
       max_register_index_(fixed_registers_count - 1),
       register_info_table_(zone),
+      register_equivalence_representative_(zone),
       equivalence_id_(0),
       bytecode_writer_(bytecode_writer),
       flush_required_(false),
@@ -232,20 +247,27 @@ void BytecodeRegisterOptimizer::Flush() {
   }
 
   // Materialize all live registers and break equivalences.
-  size_t count = register_info_table_.size();
+  size_t count = register_equivalence_representative_.size();
   for (size_t i = 0; i < count; ++i) {
-    RegisterInfo* reg_info = register_info_table_[i];
-    if (reg_info->materialized()) {
-      // Walk equivalents of materialized registers, materializing
-      // each equivalent register as necessary and placing in their
-      // own equivalence set.
-      RegisterInfo* equivalent;
-      while ((equivalent = reg_info->GetEquivalent()) != reg_info) {
-        if (equivalent->allocated() && !equivalent->materialized()) {
-          OutputRegisterTransfer(reg_info, equivalent);
-        }
-        equivalent->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
+    RegisterInfo* reg_info = register_equivalence_representative_.top();
+    register_equivalence_representative_.pop();
+
+    reg_info->set_address_in_representative_stack(NULL);
+    RegisterInfo* materialized = reg_info->GetMaterializedEquivalent();
+
+    if (materialized) {
+      reg_info = materialized;
+    }
+
+    // Walk equivalents of materialized registers, materializing
+    // each equivalent register as necessary and placing in their
+    // own equivalence set.
+    RegisterInfo* equivalent;
+    while ((equivalent = reg_info->GetEquivalent()) != reg_info) {
+      if (equivalent->allocated() && !equivalent->materialized()) {
+        OutputRegisterTransfer(reg_info, equivalent);
       }
+      equivalent->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
     }
   }
 
@@ -310,6 +332,17 @@ void BytecodeRegisterOptimizer::Materialize(RegisterInfo* info) {
 
 void BytecodeRegisterOptimizer::AddToEquivalenceSet(
     RegisterInfo* set_member, RegisterInfo* non_set_member) {
+  // We change/remove representatives if non_set_member was a representative,
+  // or if it leaves the equivalence class with one element.
+  UpdateEquivalencestackOnRegisterLeaving(non_set_member);
+
+  // The equivalence set is no longer of size one, it will need to be
+  // processed when flushing.
+  if (set_member->IsOnlyMemberOfEquivalenceSet()) {
+    register_equivalence_representative_.push(set_member);
+    set_member->set_address_in_representative_stack(
+        &register_equivalence_representative_.top());
+  }
   non_set_member->AddToEquivalenceSetOf(set_member);
   // Flushing is only required when two or more registers are placed
   // in the same equivalence set.
@@ -353,11 +386,41 @@ void BytecodeRegisterOptimizer::RegisterTransfer(RegisterInfo* input_info,
   }
 }
 
+// When the register removed from its class is the representative we find a new
+// one, when it leaves the class of size one, we make sure no representative is
+// left inside.
+void BytecodeRegisterOptimizer::UpdateEquivalencestackOnRegisterLeaving(
+    RegisterInfo* reg_leaving) {
+  bool is_at_most_two = reg_leaving->IsEquivalenceSetSizeAtMostTwo();
+  if (!is_at_most_two) {
+    RegisterInfo** cur_address = reg_leaving->address_in_representative_stack();
+    if (cur_address) {
+      RegisterInfo* new_representative = reg_leaving->GetEquivalent();
+      new_representative->set_address_in_representative_stack(cur_address);
+      *cur_address = new_representative;
+      reg_leaving->set_address_in_representative_stack(NULL);
+    }
+  } else if (!reg_leaving->IsOnlyMemberOfEquivalenceSet()) {
+    RegisterInfo* cur_representative =
+        reg_leaving->address_in_representative_stack()
+            ? reg_leaving
+            : reg_leaving->GetEquivalent();
+    RegisterInfo** cur_address =
+        cur_representative->address_in_representative_stack();
+    RegisterInfo* reg_top_stack = register_equivalence_representative_.top();
+    *cur_address = reg_top_stack;
+    reg_top_stack->set_address_in_representative_stack(cur_address);
+    cur_representative->set_address_in_representative_stack(NULL);
+    register_equivalence_representative_.pop();
+  }
+}
+
 void BytecodeRegisterOptimizer::PrepareOutputRegister(Register reg) {
   RegisterInfo* reg_info = GetRegisterInfo(reg);
   if (reg_info->materialized()) {
     CreateMaterializedEquivalent(reg_info);
   }
+  UpdateEquivalencestackOnRegisterLeaving(reg_info);
   reg_info->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
   max_register_index_ =
       std::max(max_register_index_, reg_info->register_value().index());
