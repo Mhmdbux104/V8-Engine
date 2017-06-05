@@ -22,6 +22,30 @@
       "revId": "8786045e8a34b6fec8e28b8208b5b9af41539cf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899f8c6e_0375fe3c",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-05T07:45:09Z",
+      "side": 1,
+      "message": "It means that it tail calls the runtime passing the same arguments as the builtin was called with (which are already on the stack). I.e., we pass |argc| so that we can set the correct argc count for the runtime linkage, but don\u0027t actually push any arguments onto the stack since they are already there.",
+      "parentUuid": "6217ec88_1196f513",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 68
+      },
+      "revId": "8786045e8a34b6fec8e28b8208b5b9af41539cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
