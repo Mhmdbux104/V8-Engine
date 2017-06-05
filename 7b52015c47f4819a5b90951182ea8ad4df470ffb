@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c679dcb_b38bc584",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-05T14:48:54Z",
+      "side": 1,
+      "message": "Thanks, Done",
+      "parentUuid": "b7d97dac_001e40b1",
+      "range": {
+        "startLine": 397,
+        "startChar": 56,
+        "endLine": 397,
+        "endChar": 66
+      },
+      "revId": "7b52015c47f4819a5b90951182ea8ad4df470ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45759f69_dfec61fa",
         "filename": "test/js-perf-test/JSTests.json",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "7b52015c47f4819a5b90951182ea8ad4df470ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe49dcfd_e9eab2fa",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-05T14:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45759f69_dfec61fa",
+      "range": {
+        "startLine": 458,
+        "startChar": 22,
+        "endLine": 458,
+        "endChar": 30
+      },
+      "revId": "7b52015c47f4819a5b90951182ea8ad4df470ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
