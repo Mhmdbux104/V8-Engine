@@ -22,6 +22,30 @@
       "revId": "45efbdbeec1c61837d174ea046322bce919a1797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8af6785_93e14939",
+        "filename": "src/PRESUBMIT.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-06T10:33:16Z",
+      "side": 1,
+      "message": "Seems like a potential possibility, but I\u0027ve never had a test262 roll where I didn\u0027t need to update test262.status. For those rare cases, I suppose we can add the noi18n bot manually--not sure if I want to force the bot to change on all DEPS rolls.",
+      "parentUuid": "60f6bc23_f9844bcb",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "45efbdbeec1c61837d174ea046322bce919a1797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
