@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60f6bc23_f9844bcb",
+        "filename": "src/PRESUBMIT.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-06T09:54:36Z",
+      "side": 1,
+      "message": "Also: the condition \u0027test262\u0027 in f.LocalPath() will probably not suffice for pure DEPS changes. E.g. a test262 roll that doesn\u0027t require any status file changes.",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "45efbdbeec1c61837d174ea046322bce919a1797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
