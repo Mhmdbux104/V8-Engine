@@ -223,7 +223,6 @@
   V(CheckedTaggedToFloat64)           \
   V(CheckedTaggedToTaggedSigned)      \
   V(CheckedTaggedToTaggedPointer)     \
-  V(CheckTaggedHole)                  \
   V(CheckNotTaggedHole)
 
 #define SIMPLIFIED_COMPARE_BINOP_LIST(V) \
