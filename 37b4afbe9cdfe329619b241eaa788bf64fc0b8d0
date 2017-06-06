@@ -22,6 +22,30 @@
       "revId": "37b4afbe9cdfe329619b241eaa788bf64fc0b8d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9312d9_63e2aa07",
+        "filename": "test/mjsunit/regress/wasm/regression-729991.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-06T15:53:58Z",
+      "side": 1,
+      "message": "It simply does not matter.",
+      "parentUuid": "64dcce21_473ffeaf",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "37b4afbe9cdfe329619b241eaa788bf64fc0b8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
