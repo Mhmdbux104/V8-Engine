@@ -518,7 +518,7 @@ bytecodes: [
                 B(Mov), R(10), R(5),
   /*   20 E> */ B(StackCheck),
                 B(Mov), R(5), R(6),
-                B(Ldar), R(5),
+                B(Ldar), R(6),
                 B(JumpIfUndefined), U8(6),
                 B(Ldar), R(6),
                 B(JumpIfNotNull), U8(16),

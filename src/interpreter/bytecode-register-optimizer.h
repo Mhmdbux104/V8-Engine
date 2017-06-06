@@ -131,6 +131,12 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   void AddToEquivalenceSet(RegisterInfo* set_member,
                            RegisterInfo* non_set_member);
 
+  // Manages the que of registers needing flush and also updates their
+  // flushable value. The pop version also returns the next flushable register
+  // or nullptr if it no longer needs flushing.
+  RegisterInfo* PopFromRegistersNeedingFlush();
+  void PushToRegistersNeedingFlush(RegisterInfo* reg);
+
   // Methods for finding and creating metadata for each register.
   RegisterInfo* GetRegisterInfo(Register reg) {
     size_t index = GetRegisterInfoTableIndex(reg);
@@ -188,6 +194,8 @@ class V8_EXPORT_PRIVATE BytecodeRegisterOptimizer final
   // Direct mapping to register info.
   ZoneVector<RegisterInfo*> register_info_table_;
   int register_info_table_offset_;
+
+  ZoneQueue<RegisterInfo*> registers_needing_flush_;
 
   // Counter for equivalence sets identifiers.
   int equivalence_id_;
