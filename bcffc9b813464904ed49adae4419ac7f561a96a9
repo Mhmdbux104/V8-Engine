@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0930ca10_529e0ff0",
+        "filename": "test/inspector/runtime/console-context.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-06-06T17:46:03Z",
+      "side": 1,
+      "message": "Let\u0027s test that console.clear() clears them all? In fact, that sounds very strange to me. Perhaps, we should revisit this and the bug which wants clear to be per-frame in a follow up?",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "bcffc9b813464904ed49adae4419ac7f561a96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
