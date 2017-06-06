@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71c5238b_21795ee1",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-06T12:42:16Z",
+      "side": 1,
+      "message": "Nit: Could you replace all the mentions of reg or register with arg or some such?",
+      "range": {
+        "startLine": 1889,
+        "startChar": 49,
+        "endLine": 1889,
+        "endChar": 58
+      },
+      "revId": "262c61c5521536068bd58256319c20a2afb4870a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "416ffcee_ff012819",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-06T12:42:16Z",
+      "side": 1,
+      "message": "Please add a comment explaining why we do not have to check for overflow.",
+      "range": {
+        "startLine": 1916,
+        "startChar": 4,
+        "endLine": 1916,
+        "endChar": 67
+      },
+      "revId": "262c61c5521536068bd58256319c20a2afb4870a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
