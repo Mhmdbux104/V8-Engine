@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b6aa044_f2c1aa10",
+        "filename": "src/factory.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-06T16:07:05Z",
+      "side": 1,
+      "message": "if (name.ToHandle(\u0026raw_name)) raw_name \u003d String::Flatten(raw_name, TENURED);",
+      "revId": "9b4090e969a48973f3ab51d227574582f374472c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
