@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4962661_138c606d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-06T09:33:09Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 25,
+        "startChar": 65,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48670009_ea23cab1",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-06T09:33:09Z",
+      "side": 1,
+      "message": "Looks like two newlines in the new code; thought such things were corrected by clang-format?",
+      "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8a917f_e2fec538",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-06T09:33:09Z",
+      "side": 1,
+      "message": "Who is calling this method? Could you avoid exporting {UnwrapImportWrapper} and {GetWasmFunctionForImportWrapper} if you inline it to each caller?",
+      "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd2da7e9_89c0558a",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-06T09:33:09Z",
+      "side": 1,
+      "message": "Since this is externally available now, it should say something about the live time / ownership of the returned pointer.",
+      "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
