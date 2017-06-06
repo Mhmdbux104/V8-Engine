@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8dd1711_bfc9d45d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "The ModuleCompiler",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541ca74f_eceb2129",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "helper -\u003e module_compiler",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3272c21_311d8398",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "We can remove the word \"helper\".",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ec63f55_2c9676a6",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "here, too - The ModuleCompiler",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7560760_170236a1",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "helper_ -\u003e module_compiler",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d35d4f2_bb048412",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "helper -\u003e module_compiler",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0451d65_1e14fb27",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "We could rename it to InstanceBuilder?",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0887c67f_3740c03f",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "Not for this CL: do we plan to sever the relation between AsyncCompileJob and ModuleCompiler, eventually? I think that would help clarify the design - ModuleCompiler is, then, a SyncCompileJob. \n\nI realize they both utilize some of the same underpinnings for doing parallel and async, respectively. That may be refactorable out in a few stand-alone tasks, maybe?",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b068ff_5f41fab6",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "helper_ -\u003e module_compiler_",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5b4056_0953719a",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "helper -\u003e module_compiler",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b69ca79_72d56636",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "helper -\u003e module_compiler",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac8cee5a_c0ada8d6",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-06T15:09:14Z",
+      "side": 1,
+      "message": "Should these just go, without exposing in a .h, in module-compiler.cc?",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
