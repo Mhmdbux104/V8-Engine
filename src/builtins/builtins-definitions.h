@@ -816,6 +816,7 @@ namespace internal {
   TFJ(RegExpPrototypeSplit, SharedFunctionInfo::kDontAdaptArgumentsSentinel)   \
                                                                                \
   /* Set */                                                                    \
+  TFJ(SetConstructor, 1, kIterable)                                            \
   TFJ(SetHas, 1, kKey)                                                         \
                                                                                \
   /* SharedArrayBuffer */                                                      \
@@ -1051,6 +1052,7 @@ namespace internal {
 
 #define BUILTIN_EXCEPTION_UNCAUGHT_PREDICTION_LIST(V) \
   V(MapConstructor)                                   \
+  V(SetConstructor)                                   \
   V(GeneratorPrototypeNext)                           \
   V(GeneratorPrototypeReturn)                         \
   V(GeneratorPrototypeThrow)
