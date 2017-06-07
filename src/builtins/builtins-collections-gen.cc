@@ -22,6 +22,10 @@ class CollectionsBuiltinsAssembler : public CodeStubAssembler {
   Node* CallGetRaw(Node* const table, Node* const key);
   template <typename CollectionType, int entrysize>
   Node* CallHasRaw(Node* const table, Node* const key);
+  void BranchIfFastPath(Node* native_context, Node* collection,
+                        int collection_fun_map_index,
+                        int collection_fun_proto_map_index,
+                        Label* if_isunmodified, Label* if_ismodified);
 };
 
 Node* CollectionsBuiltinsAssembler::AllocateJSCollection(
@@ -35,6 +39,30 @@ Node* CollectionsBuiltinsAssembler::AllocateJSCollection(
                        Heap::kUndefinedValueRootIndex);
 
   return instance;
+}
+
+void CollectionsBuiltinsAssembler::BranchIfFastPath(
+    Node* native_context, Node* collection, int collection_fun_map_index,
+    int collection_fun_proto_map_index, Label* if_isunmodified,
+    Label* if_ismodified) {
+  CSA_ASSERT(this, IsNativeContext(native_context));
+
+  GotoIf(TaggedIsSmi(collection), if_ismodified);
+
+  Node* const map = LoadMap(collection);
+  Node* const initial_map =
+      LoadContextElement(native_context, collection_fun_map_index);
+  Node* const has_initialmap = WordEqual(map, initial_map);
+
+  GotoIfNot(has_initialmap, if_ismodified);
+
+  Node* const initial_proto_initial_map =
+      LoadContextElement(native_context, collection_fun_proto_map_index);
+  Node* const proto_map = LoadMap(LoadMapPrototype(map));
+  Node* const proto_has_initialmap =
+      WordEqual(proto_map, initial_proto_initial_map);
+
+  Branch(proto_has_initialmap, if_isunmodified, if_ismodified);
 }
 
 TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
@@ -74,9 +102,17 @@ TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
   }
 
   BIND(&init);
+
+  // Fast path if the iterable is a JSMap. We can skip the
+  // initialization and the iterator protocol dance.
+  Label if_iterable_is_map(this), if_iterable_is_not_map(this);
+  BranchIfFastPath(native_context, iterable, Context::JS_MAP_MAP_INDEX,
+                   Context::JS_MAP_PROTOTYPE_MAP_INDEX, &if_iterable_is_map,
+                   &if_iterable_is_not_map);
+
+  BIND(&if_iterable_is_not_map);
   // TODO(gsathya): Remove runtime call once OrderedHashTable is ported.
   CallRuntime(Runtime::kMapInitialize, context, var_result.value());
-
   GotoIf(Word32Or(IsUndefined(iterable), IsNull(iterable)), &exit);
 
   Label if_notcallable(this);
@@ -134,6 +170,26 @@ TF_BUILTIN(MapConstructor, CollectionsBuiltinsAssembler) {
   BIND(&if_exception);
   {
     iterator_assembler.IteratorClose(context, iterator, var_exception.value());
+  }
+
+  BIND(&if_iterable_is_map);
+  {
+    Node* const from = LoadObjectField(iterable, JSMap::kTableOffset);
+    CSA_ASSERT(this, IsFixedArray(from));
+
+    Node* const length = LoadAndUntagFixedArrayBaseLength(from);
+    CSA_ASSERT(this,
+               IntPtrLessThanOrEqual(
+                   length, IntPtrConstant(FixedArray::kMaxRegularLength)));
+
+    const ElementsKind elements_kind = FAST_ELEMENTS;
+    Node* const to = AllocateFixedArray(elements_kind, length);
+    Heap::RootListIndex map_index = Heap::kOrderedHashTableMapRootIndex;
+    StoreMapNoWriteBarrier(to, map_index);
+
+    CopyFixedArrayElements(elements_kind, from, to, length);
+    StoreObjectField(var_result.value(), JSMap::kTableOffset, to);
+    Goto(&exit);
   }
 
   BIND(&if_notcallable);
@@ -195,6 +251,14 @@ TF_BUILTIN(SetConstructor, CollectionsBuiltinsAssembler) {
   }
 
   BIND(&init);
+  // Fast path if the iterable is a JSSet. We can skip the
+  // initialization and the iterator protocol dance.
+  Label if_iterable_is_set(this), if_iterable_is_not_set(this);
+  BranchIfFastPath(native_context, iterable, Context::JS_SET_MAP_INDEX,
+                   Context::JS_SET_PROTOTYPE_MAP_INDEX, &if_iterable_is_set,
+                   &if_iterable_is_not_set);
+
+  BIND(&if_iterable_is_not_set);
   // TODO(gsathya): Remove runtime call once OrderedHashTable is ported.
   CallRuntime(Runtime::kSetInitialize, context, var_result.value());
 
@@ -237,6 +301,26 @@ TF_BUILTIN(SetConstructor, CollectionsBuiltinsAssembler) {
   BIND(&if_exception);
   {
     iterator_assembler.IteratorClose(context, iterator, var_exception.value());
+  }
+
+  BIND(&if_iterable_is_set);
+  {
+    Node* const from = LoadObjectField(iterable, JSSet::kTableOffset);
+    CSA_ASSERT(this, IsFixedArray(from));
+
+    Node* const length = LoadAndUntagFixedArrayBaseLength(from);
+    CSA_ASSERT(this,
+               IntPtrLessThanOrEqual(
+                   length, IntPtrConstant(FixedArray::kMaxRegularLength)));
+
+    const ElementsKind elements_kind = FAST_ELEMENTS;
+    Node* const to = AllocateFixedArray(elements_kind, length);
+    Heap::RootListIndex set_index = Heap::kOrderedHashTableMapRootIndex;
+    StoreMapNoWriteBarrier(to, set_index);
+
+    CopyFixedArrayElements(elements_kind, from, to, length);
+    StoreObjectField(var_result.value(), JSSet::kTableOffset, to);
+    Goto(&exit);
   }
 
   BIND(&if_notcallable);
