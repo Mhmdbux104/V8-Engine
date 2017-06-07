@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8b50319d_f252c4d1",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-07T10:58:43Z",
+      "side": 1,
+      "message": "+1 (and field)",
+      "parentUuid": "18169144_41dc4cd9",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e34d7360_28fd0a84",
         "filename": "src/interpreter/bytecode-register-optimizer.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-07T10:48:41Z",
       "side": 1,
       "message": "maybe you can simplify this to\n\n    for(RegisterInfo* reg_info : registers_needing_flush_) {\n      ...\n    }\n    registers_needing_flush_.clear();\n\nand get rid of the idea of \"popping\"?",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 5
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3dd14ad_4481cff8",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-07T10:58:43Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "e34d7360_28fd0a84",
       "range": {
         "startLine": 258,
         "startChar": 2,
@@ -64,6 +112,69 @@
         "startChar": 6,
         "endLine": 268,
         "endChar": 7
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07ad9903_e04b508f",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-07T10:58:43Z",
+      "side": 1,
+      "message": "nit - make this a helper function (e.g., EnsureNoRegistersNeedFlushed) and just call it within a DCHECK to avoid #ifdef.",
+      "range": {
+        "startLine": 284,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 8
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d9c14bf_29ff6928",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-07T10:58:43Z",
+      "side": 1,
+      "message": "nit - please use braces (only real exception is for single line if statements)",
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d286b9f_3ae4c343",
+        "filename": "src/interpreter/bytecode-register-optimizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-07T10:58:43Z",
+      "side": 1,
+      "message": "nit - registers_needing_flushed_",
+      "range": {
+        "startLine": 198,
+        "startChar": 27,
+        "endLine": 198,
+        "endChar": 51
       },
       "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
