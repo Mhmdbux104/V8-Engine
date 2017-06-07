@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "898542fe_3385009d",
+        "filename": "test/debugger/debugger.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-07T11:25:52Z",
+      "side": 1,
+      "message": "nit: space too much",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "8c6eef98fc7ed740ccba81bab90769f63491a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
