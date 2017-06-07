@@ -22,6 +22,30 @@
       "revId": "9fef8fd21ffb220b20f309b1e72635a5bf329edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5e8664_01212e81",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-07T15:08:37Z",
+      "side": 0,
+      "message": "Ack. Agreed. Will mark this one as WontFix after this CL lands. The other bugs are still referenced at multiple other places.",
+      "parentUuid": "5df2d673_6c191700",
+      "range": {
+        "startLine": 407,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 16
+      },
+      "revId": "9fef8fd21ffb220b20f309b1e72635a5bf329edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
