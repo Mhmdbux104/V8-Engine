@@ -909,6 +909,11 @@ intptr_t IncrementalMarking::ProcessMarkingDeque(
                                          completion == FORCE_COMPLETION)) {
     HeapObject* obj = marking_deque()->Pop();
 
+    if (FLAG_concurrent_marking && obj == nullptr) {
+      // The concurrent marking deque was emptied by the background thread.
+      continue;
+    }
+
     // Left trimming may result in white, grey, or black filler objects on the
     // marking deque. Ignore these objects.
     if (obj->IsFiller()) {
