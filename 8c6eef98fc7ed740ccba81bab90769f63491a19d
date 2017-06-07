@@ -22,6 +22,30 @@
       "revId": "8c6eef98fc7ed740ccba81bab90769f63491a19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f6b7f6_9476fdaf",
+        "filename": "test/debugger/debugger.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-07T11:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "898542fe_3385009d",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "8c6eef98fc7ed740ccba81bab90769f63491a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
