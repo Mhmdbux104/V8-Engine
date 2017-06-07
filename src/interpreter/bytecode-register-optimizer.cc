@@ -21,6 +21,7 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
         equivalence_id_(equivalence_id),
         materialized_(materialized),
         allocated_(allocated),
+        flushable_(false),
         next_(this),
         prev_(this) {}
 
@@ -65,12 +66,16 @@ class BytecodeRegisterOptimizer::RegisterInfo final : public ZoneObject {
     equivalence_id_ = equivalence_id;
   }
   uint32_t equivalence_id() const { return equivalence_id_; }
+  // Indicates if a register should be processed when calling Flush().
+  bool flushable() const { return flushable_; }
+  void set_flushable(bool flushable) { flushable_ = flushable; }
 
  private:
   Register register_;
   uint32_t equivalence_id_;
   bool materialized_;
   bool allocated_;
+  bool flushable_;
 
   // Equivalence set pointers.
   RegisterInfo* next_;
@@ -199,6 +204,7 @@ BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
       temporary_base_(fixed_registers_count),
       max_register_index_(fixed_registers_count - 1),
       register_info_table_(zone),
+      registers_needing_flush_(zone),
       equivalence_id_(0),
       bytecode_writer_(bytecode_writer),
       flush_required_(false),
@@ -226,28 +232,60 @@ BytecodeRegisterOptimizer::BytecodeRegisterOptimizer(
   DCHECK(accumulator_info_->register_value() == accumulator_);
 }
 
+void BytecodeRegisterOptimizer::PushToRegistersNeedingFlush(RegisterInfo* reg) {
+  if (!reg->flushable()) {
+    reg->set_flushable(true);
+    registers_needing_flush_.push(reg);
+  }
+}
+
+BytecodeRegisterOptimizer::RegisterInfo*
+BytecodeRegisterOptimizer::PopFromRegistersNeedingFlush() {
+  RegisterInfo* ret = registers_needing_flush_.front();
+  registers_needing_flush_.pop();
+  bool is_flushable = ret->flushable();
+  ret->set_flushable(false);
+  return is_flushable ? ret : nullptr;
+}
+
 void BytecodeRegisterOptimizer::Flush() {
   if (!flush_required_) {
     return;
   }
 
   // Materialize all live registers and break equivalences.
-  size_t count = register_info_table_.size();
+  size_t count = registers_needing_flush_.size();
   for (size_t i = 0; i < count; ++i) {
-    RegisterInfo* reg_info = register_info_table_[i];
-    if (reg_info->materialized()) {
-      // Walk equivalents of materialized registers, materializing
-      // each equivalent register as necessary and placing in their
-      // own equivalence set.
-      RegisterInfo* equivalent;
-      while ((equivalent = reg_info->GetEquivalent()) != reg_info) {
-        if (equivalent->allocated() && !equivalent->materialized()) {
-          OutputRegisterTransfer(reg_info, equivalent);
-        }
-        equivalent->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
+    RegisterInfo* reg_info = PopFromRegistersNeedingFlush();
+    if (reg_info == nullptr) continue;
+    reg_info->set_flushable(false);
+
+    if (!reg_info->materialized()) {
+      RegisterInfo* materialized = reg_info->GetMaterializedEquivalent();
+
+      if (materialized != nullptr) {
+        reg_info = materialized;
       }
     }
+
+    // Walk equivalents of materialized registers, materializing
+    // each equivalent register as necessary and placing in their
+    // own equivalence set.
+    RegisterInfo* equivalent;
+    while ((equivalent = reg_info->GetEquivalent()) != reg_info) {
+      if (equivalent->allocated() && !equivalent->materialized()) {
+        OutputRegisterTransfer(reg_info, equivalent);
+      }
+      equivalent->MoveToNewEquivalenceSet(NextEquivalenceId(), true);
+      reg_info->set_flushable(false);
+    }
   }
+
+#if DEBUG
+  count = register_info_table_.size();
+  for (size_t i = 0; i < count; ++i)
+    DCHECK(register_info_table_[i]->flushable());
+#endif
 
   flush_required_ = false;
 }
@@ -311,6 +349,9 @@ void BytecodeRegisterOptimizer::Materialize(RegisterInfo* info) {
 
 void BytecodeRegisterOptimizer::AddToEquivalenceSet(
     RegisterInfo* set_member, RegisterInfo* non_set_member) {
+  // set_member is now in a class of size >= 2, so we make sure this class will
+  // be flushed.
+  PushToRegistersNeedingFlush(non_set_member);
   non_set_member->AddToEquivalenceSetOf(set_member);
   // Flushing is only required when two or more registers are placed
   // in the same equivalence set.
