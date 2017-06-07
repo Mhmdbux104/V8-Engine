@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18169144_41dc4cd9",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-07T10:48:41Z",
+      "side": 1,
+      "message": "nit: I would prefer \"needs_flush\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34d7360_28fd0a84",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-07T10:48:41Z",
+      "side": 1,
+      "message": "maybe you can simplify this to\n\n    for(RegisterInfo* reg_info : registers_needing_flush_) {\n      ...\n    }\n    registers_needing_flush_.clear();\n\nand get rid of the idea of \"popping\"?",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 5
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48766af_8aafb26e",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-07T10:48:41Z",
+      "side": 1,
+      "message": "if materialized \u003d\u003d nullptr, can we abort this iteration early?",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 7
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
