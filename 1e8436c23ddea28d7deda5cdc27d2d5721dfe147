@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "51bb180a_5bdfd342",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "neis@ added this a while ago (https://codereview.chromium.org/2302783002). Not sure if this is intended to show that Lookup should never reach module contexts, or if it only applies to the current context. In any case, this DCHECK fails when running the new test.\n\nI\u0027m a bit confused as to why Context::Lookup didn\u0027t handle module-scope variables up to now. neis@, do you know more about that?",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e693e4ce_59be675d",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "Nit: a short comment explaining when this block becomes relevant would be nice. AFAIK it\u0027s for export variables? Or maybe better: extract this whole block to a helper function with a good name.",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb71589b_5c42230c",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "Please use a different name here, I was very confused here for a while since \u0027name\u0027 is shadowed here and then the outer \u0027name is used below. Likewise for index.",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a32cc6e_2b4d77f4",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "See LoadLookupSlot:\n\n    // No need to unhole the value here.  This is taken care of by the\n    // GetProperty function.",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc3e974_cadbae59",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "Could we turn it into a DCHECK?",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd17dc54_5e5947bb",
         "filename": "src/contexts.cc",
         "patchSetId": 9
@@ -13,6 +98,92 @@
       "writtenOn": "2017-06-05T11:17:01Z",
       "side": 1,
       "message": "If this code is mostly used for Debug::Evaluate then this hack looks not bad to me, if it\u0027s used somewhere else and should be fast then we definitely would like to add a way to insert materialized module exported variables into the middle of context chain.\n\nJacob and Georg, WDYT?",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdd3b4df_335c225e",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "It\u0027s used in Load/StoreLookupSlot runtime functions which are called from a couple of interpreter bytecodes. Not sure how often those bytecodes occur in practice.\n\nIf we end up going with this solution, documentation in the header file and at call sites (e.g. LoadLookupSlot) needs to be updated, and a TODO(kozyatinskiy) here would be nice as well.",
+      "parentUuid": "cd17dc54_5e5947bb",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8191979_fb577bf1",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "I still think this isn\u0027t the right place to fix module-scope lookups for debug-evaluate.\n\nHere\u0027s my understanding of the ContextBuilder: we need it only for DebugEvaluate::Local to act like we\u0027re evaluating at a specific point within a function. For this we need to reconstruct scopes that are on top of the function scope (e.g. with, catch, block, eval, ...) - that\u0027s what ContextBuilder does. \n\nScopes below the function context, up to and including the global context (and module contexts as well), are there anyways and don\u0027t need to be reconstructed.\n\nThings seem to work just fine without this change locally in the test I tried.",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ebc27c_b2164350",
+        "filename": "test/inspector/debugger/evaluate-on-call-frame-in-module.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "Please add a test where a and b are not used within the closure.",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74128002_76283e47",
+        "filename": "test/inspector/debugger/evaluate-on-call-frame-in-module.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "Nit: here and below, 80 char lines.",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cee49a3_6b41a05c",
+        "filename": "test/inspector/debugger/evaluate-on-call-frame-in-module.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-07T09:27:49Z",
+      "side": 1,
+      "message": "Nit: We could extract some common code with the above function.",
       "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
