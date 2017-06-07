@@ -905,10 +905,10 @@ void IncrementalMarking::VisitObject(Map* map, HeapObject* obj, int size) {
 intptr_t IncrementalMarking::ProcessMarkingDeque(
     intptr_t bytes_to_process, ForceCompletionAction completion) {
   intptr_t bytes_processed = 0;
-  while (!marking_deque()->IsEmpty() && (bytes_processed < bytes_to_process ||
-                                         completion == FORCE_COMPLETION)) {
-    HeapObject* obj = marking_deque()->Pop();
-
+  HeapObject* obj;
+  while (
+      (obj = marking_deque()->Pop()) != nullptr &&
+      (bytes_processed < bytes_to_process || completion == FORCE_COMPLETION)) {
     // Left trimming may result in white, grey, or black filler objects on the
     // marking deque. Ignore these objects.
     if (obj->IsFiller()) {
