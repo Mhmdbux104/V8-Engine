@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5df2d673_6c191700",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-07T15:00:08Z",
+      "side": 0,
+      "message": "Bonus points: Go through the removed BUG entries, and check if the bugs are still valid/actionable now.\n\nE.g. https://cs.chromium.org/chromium/src/v8/test/cctest/cctest.status?type\u003dcs\u0026q\u003d%22BUG(v8:5457)%22+package:%5Echromium$\u0026l\u003d407\n\nhttp://crbug.com/v8/5457 - might be just wontfixable now?",
+      "range": {
+        "startLine": 407,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 16
+      },
+      "revId": "9fef8fd21ffb220b20f309b1e72635a5bf329edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
