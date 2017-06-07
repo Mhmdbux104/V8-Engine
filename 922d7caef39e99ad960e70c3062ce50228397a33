@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "332156e0_ed39f188",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8dd1711_bfc9d45d",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "541ca74f_eceb2129",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2918be6_20d58a62",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "541ca74f_eceb2129",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5926f373_530425f2",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3272c21_311d8398",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ec63f55_2c9676a6",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d09a8485_fe56af98",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ec63f55_2c9676a6",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "805b8777_fcf97756",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7560760_170236a1",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d35d4f2_bb048412",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5101bc20_22aee07a",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d35d4f2_bb048412",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "b1817693_8eb9d20c",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0451d65_1e14fb27",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0887c67f_3740c03f",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2017-06-06T15:09:14Z",
       "side": 1,
       "message": "Not for this CL: do we plan to sever the relation between AsyncCompileJob and ModuleCompiler, eventually? I think that would help clarify the design - ModuleCompiler is, then, a SyncCompileJob. \n\nI realize they both utilize some of the same underpinnings for doing parallel and async, respectively. That may be refactorable out in a few stand-alone tasks, maybe?",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b51ba4_76065ad8",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Everything which somehow touches wasm-module.cc is not as nice as we would like it to be, I think.",
+      "parentUuid": "0887c67f_3740c03f",
       "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -152,6 +296,24 @@
       "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f33ea6c6_15bf146b",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19b068ff_5f41fab6",
+      "revId": "922d7caef39e99ad960e70c3062ce50228397a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

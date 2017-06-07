@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b01532e_ebd55ff5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4962661_138c606d",
+      "range": {
+        "startLine": 25,
+        "startChar": 65,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48670009_ea23cab1",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-06-06T09:33:09Z",
       "side": 1,
       "message": "Looks like two newlines in the new code; thought such things were corrected by clang-format?",
+      "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960b6266_4acf885d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "y u not work clang-format?\nFixed manually now.",
+      "parentUuid": "48670009_ea23cab1",
       "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "a19af2c7_599e8175",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "{UnwrapImportWrapper} and {GetWasmFunctionForImportWrapper} are needed during instantiation when we process imports, and when the dispatch table is changed from JavaScript with WebAssembly.Table.Set. The implementation of Table.Set is in wasm-module.cc, but the instantiation is in module-compiler.cc. Therefore they have to be exported one way or another, and I think they belong to wasm-module.cc because they are useful after compilation. We could duplicate the code, but I don\u0027t think that\u0027s a good idea.",
+      "parentUuid": "ef8a917f_e2fec538",
+      "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd2da7e9_89c0558a",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96b883f0_c406ac3a",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-07T15:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd2da7e9_89c0558a",
+      "revId": "009a20de7b7c33fc843a2ba3dd19f8e79d69876f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
