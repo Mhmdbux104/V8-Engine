@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "051b1ef3_4a87f783",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-07T11:34:52Z",
+      "side": 1,
+      "message": "In my understanding CheckTaggedHole still need not produce any value. Since it actually checks if the input is a Hole. This does not have the risk of leaking hole values. So I have retained this as is.",
+      "range": {
+        "startLine": 529,
+        "startChar": 2,
+        "endLine": 529,
+        "endChar": 3
+      },
+      "revId": "d37a62b8b4f7ac12eaf5028e4954a44c26a66d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
