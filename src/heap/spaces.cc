@@ -1504,9 +1504,11 @@ void PagedSpace::EmptyAllocationInfo() {
 
     // Clear the bits in the unused black area.
     if (current_top != current_limit) {
-      MarkingState::Internal(page).bitmap()->ClearRange(
-          page->AddressToMarkbitIndex(current_top),
-          page->AddressToMarkbitIndex(current_limit));
+      MarkingState::Internal(page)
+          .bitmap()
+          ->ClearRange<IncrementalMarking::kAtomicity>(
+              page->AddressToMarkbitIndex(current_top),
+              page->AddressToMarkbitIndex(current_limit));
       MarkingState::Internal(page)
           .IncrementLiveBytes<IncrementalMarking::kAtomicity>(
               -static_cast<int>(current_limit - current_top));
