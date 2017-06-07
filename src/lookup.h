@@ -113,6 +113,49 @@ class V8_EXPORT_PRIVATE LookupIterator final BASE_EMBEDDED {
     return LookupIterator(receiver, name, configuration);
   }
 
+  static Object* OwnProperty(Isolate* isolate, JSReceiver* holder, Name* name) {
+    DisallowHeapAllocation no_gc;
+    Map* map = holder->map();
+    uint32_t number_;
+    PropertyDetails property_details_(PropertyDetails::Empty());
+    Object* result;
+
+    if (!map->is_dictionary_map()) {
+      DescriptorArray* descriptors = map->instance_descriptors();
+      int number = descriptors->SearchWithCache(isolate, name, map);
+      if (number == DescriptorArray::kNotFound)
+        return isolate->heap()->undefined_value();
+      number_ = static_cast<uint32_t>(number);
+      property_details_ = descriptors->GetDetails(number_);
+    } else {
+      NameDictionary* dict = holder->property_dictionary();
+      int number = dict->FindEntry(name);
+      if (number == NameDictionary::kNotFound)
+        return isolate->heap()->undefined_value();
+      number_ = static_cast<uint32_t>(number);
+      property_details_ = dict->DetailsAt(number_);
+    }
+
+    if (holder->IsJSGlobalObject()) {
+      result = JSObject::cast(holder)->global_dictionary()->ValueAt(number_);
+      DCHECK(result->IsPropertyCell());
+      result = PropertyCell::cast(result)->value();
+    } else if (!holder->HasFastProperties()) {
+      result = holder->property_dictionary()->ValueAt(number_);
+    } else if (property_details_.location() == kField) {
+      DCHECK_EQ(kData, property_details_.kind());
+      FieldIndex field_index =
+          FieldIndex::ForDescriptor(holder->map(), number_);
+      return JSObject::FastPropertyAt(JSObject::cast(holder),
+                                      property_details_.representation(),
+                                      field_index);
+    } else {
+      result = holder->map()->instance_descriptors()->GetValue(number_);
+    }
+
+    return result;
+  }
+
   static LookupIterator PropertyOrElement(
       Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
       Handle<JSReceiver> holder, Configuration configuration = DEFAULT) {

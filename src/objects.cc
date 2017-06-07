@@ -16444,6 +16444,36 @@ int NameDictionaryBase<Derived, Shape>::FindEntry(Handle<Name> key) {
   return Derived::kNotFound;
 }
 
+// Find entry for key otherwise return kNotFound.
+template <typename Derived, typename Shape>
+int NameDictionaryBase<Derived, Shape>::FindEntry(Name key) {
+  if (!key->IsUniqueName()) {
+    return DerivedDictionary::FindEntry(key);
+  }
+
+  // Optimized for unique names. Knowledge of the key type allows:
+  // 1. Move the check if the key is unique out of the loop.
+  // 2. Avoid comparing hash codes in unique-to-unique comparison.
+  // 3. Detect a case when a dictionary key is not unique but the key is.
+  //    In case of positive result the dictionary key may be replaced by the
+  //    internalized string with minimal performance penalty. It gives a chance
+  //    to perform further lookups in code stubs (and significant performance
+  //    boost a certain style of code).
+
+  // EnsureCapacity will guarantee the hash table is never full.
+  uint32_t capacity = this->Capacity();
+  uint32_t entry = Derived::FirstProbe(key->Hash(), capacity);
+  uint32_t count = 1;
+  Isolate* isolate = this->GetIsolate();
+  while (true) {
+    Object* element = this->KeyAt(entry);
+    if (element->IsUndefined(isolate)) break;  // Empty entry.
+    if (key == element) return entry;
+    DCHECK(element->IsTheHole(isolate) || element->IsUniqueName());
+    entry = Derived::NextProbe(entry, count++, capacity);
+  }
+  return Derived::kNotFound;
+}
 
 template<typename Derived, typename Shape, typename Key>
 void HashTable<Derived, Shape, Key>::Rehash(
@@ -16794,6 +16824,8 @@ Dictionary<NameDictionary, NameDictionaryShape, Handle<Name> >::
 
 template int NameDictionaryBase<NameDictionary, NameDictionaryShape>::FindEntry(
     Handle<Name>);
+template int NameDictionaryBase<NameDictionary, NameDictionaryShape>::FindEntry(
+    Name);
 
 template int Dictionary<GlobalDictionary, GlobalDictionaryShape, Handle<Name>>::
     NumberOfElementsFilterAttributes(PropertyFilter filter);
