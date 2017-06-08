@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c181035_83b99fdf",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3718,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-06-08T01:10:12Z",
+      "side": 1,
+      "message": "CHECK_NOT_NULL?",
+      "revId": "3aa41e6e11602b814891726dc34b70d898c5ee4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
