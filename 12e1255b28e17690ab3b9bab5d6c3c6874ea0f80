@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "90aa7817_f7a1df69",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-08T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18169144_41dc4cd9",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e34d7360_28fd0a84",
         "filename": "src/interpreter/bytecode-register-optimizer.cc",
         "patchSetId": 3
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "aa887dc5_537536d3",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-08T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e34d7360_28fd0a84",
+      "range": {
+        "startLine": 258,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 5
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d48766af_8aafb26e",
         "filename": "src/interpreter/bytecode-register-optimizer.cc",
         "patchSetId": 3
@@ -107,6 +155,30 @@
       "writtenOn": "2017-06-07T10:48:41Z",
       "side": 1,
       "message": "if materialized \u003d\u003d nullptr, can we abort this iteration early?",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 7
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8673802_c4f5d17b",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-08T11:30:09Z",
+      "side": 1,
+      "message": "Yes. In case of equivalence classes containing only unallocated registers getting materialized afterwards.",
+      "parentUuid": "d48766af_8aafb26e",
       "range": {
         "startLine": 268,
         "startChar": 6,
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "113c24b0_f5c312c1",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-08T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07ad9903_e04b508f",
+      "range": {
+        "startLine": 284,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 8
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9c14bf_29ff6928",
         "filename": "src/interpreter/bytecode-register-optimizer.cc",
         "patchSetId": 3
@@ -156,6 +252,24 @@
       "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a41ec3c_e561bff3",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-08T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d9c14bf_29ff6928",
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -179,6 +293,30 @@
       "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cae194b4_654e11ca",
+        "filename": "src/interpreter/bytecode-register-optimizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-08T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d286b9f_3ae4c343",
+      "range": {
+        "startLine": 198,
+        "startChar": 27,
+        "endLine": 198,
+        "endChar": 51
+      },
+      "revId": "12e1255b28e17690ab3b9bab5d6c3c6874ea0f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
