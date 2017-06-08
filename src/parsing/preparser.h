@@ -22,6 +22,8 @@ namespace internal {
 // interface as AstNodeFactory, so ParserBase doesn't need to care which one is
 // used.
 
+class ProducedPreParsedScopeData;
+
 class PreParserIdentifier {
  public:
   PreParserIdentifier() : type_(kUnknownIdentifier) {}
@@ -908,7 +910,8 @@ class PreParser : public ParserBase<PreParser> {
                               preparsed_scope_data, parsing_on_main_thread),
         use_counts_(nullptr),
         track_unresolved_variables_(false),
-        pending_error_handler_(pending_error_handler) {}
+    pending_error_handler_(pending_error_handler),
+    produced_preparsed_scope_data_(nullptr) {}
 
   static bool IsPreParser() { return true; }
 
@@ -932,7 +935,16 @@ class PreParser : public ParserBase<PreParser> {
                                   DeclarationScope* function_scope,
                                   bool parsing_module,
                                   bool track_unresolved_variables,
-                                  bool may_abort, int* use_counts);
+                                  bool may_abort, int* use_counts,
+                                  ProducedPreParsedScopeData** produced_preparser_scope_data);
+
+  ProducedPreParsedScopeData* produced_preparsed_scope_data() const {
+    return produced_preparsed_scope_data_;
+  }
+
+  void set_produced_preparsed_scope_data(ProducedPreParsedScopeData* produced_preparsed_scope_data) {
+    produced_preparsed_scope_data_ = produced_preparsed_scope_data;
+  }
 
  private:
   // These types form an algebra over syntactic categories that is just
@@ -953,6 +965,7 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE LazyParsingResult SkipFunction(FunctionKind kind,
                                            DeclarationScope* function_scope,
                                            int* num_parameters,
+                                           ProducedPreParsedScopeData** produced_preparsed_scope_data,
                                            bool is_inner_function,
                                            bool may_abort, bool* ok) {
     UNREACHABLE();
@@ -1710,6 +1723,8 @@ class PreParser : public ParserBase<PreParser> {
   bool track_unresolved_variables_;
   PreParserLogger log_;
   PendingCompilationErrorHandler* pending_error_handler_;
+
+  ProducedPreParsedScopeData* produced_preparsed_scope_data_;
 };
 
 PreParserExpression PreParser::SpreadCall(PreParserExpression function,

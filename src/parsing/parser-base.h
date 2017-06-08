@@ -4325,11 +4325,13 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
         // For arrow functions, we don't need to retrieve data about function
         // parameters.
         int dummy_num_parameters = -1;
+        ProducedPreParsedScopeData* dummy_produced_preparsed_scope_data = nullptr;
         DCHECK((kind & FunctionKind::kArrowFunction) != 0);
         LazyParsingResult result =
             impl()->SkipFunction(kind, formal_parameters.scope,
-                                 &dummy_num_parameters, false, false, CHECK_OK);
+                                 &dummy_num_parameters, &dummy_produced_preparsed_scope_data, false, false, CHECK_OK);
         DCHECK_NE(result, kLazyParsingAborted);
+        DCHECK_NULL(dummy_produced_preparsed_scope_data);
         USE(result);
         formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
                                                       false);

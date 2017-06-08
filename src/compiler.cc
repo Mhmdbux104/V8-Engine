@@ -1100,6 +1100,7 @@ MaybeHandle<Code> GetLazyCode(Handle<JSFunction> function) {
     Zone compile_zone(isolate->allocator(), ZONE_NAME);
     CompilationInfo info(&compile_zone, &parse_info, isolate, function);
     if (FLAG_experimental_preparser_scope_analysis) {
+      // FIXME: deserialize here
       Handle<SharedFunctionInfo> shared(function->shared());
       Handle<Script> script(Script::cast(function->shared()->script()));
       if (script->HasPreparsedScopeData()) {
@@ -1199,11 +1200,6 @@ Handle<SharedFunctionInfo> CompileToplevel(CompilationInfo* info) {
 
     if (!script.is_null()) {
       script->set_compilation_state(Script::COMPILATION_STATE_COMPILED);
-      if (FLAG_experimental_preparser_scope_analysis) {
-        Handle<PodArray<uint32_t>> data =
-            parse_info->preparsed_scope_data()->Serialize(isolate);
-        script->set_preparsed_scope_data(*data);
-      }
     }
   }
 

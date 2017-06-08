@@ -132,7 +132,7 @@ PreParser::PreParseResult PreParser::PreParseProgram(bool is_module) {
 
 PreParser::PreParseResult PreParser::PreParseFunction(
     FunctionKind kind, DeclarationScope* function_scope, bool parsing_module,
-    bool is_inner_function, bool may_abort, int* use_counts) {
+    bool is_inner_function, bool may_abort, int* use_counts, ProducedPreParsedScopeData** produced_preparsed_scope_data) {
   DCHECK_EQ(FUNCTION_SCOPE, function_scope->scope_type());
   parsing_module_ = parsing_module;
   use_counts_ = use_counts;
@@ -142,6 +142,9 @@ PreParser::PreParseResult PreParser::PreParseFunction(
 #ifdef DEBUG
   function_scope->set_is_being_lazily_parsed(true);
 #endif
+
+  // Start collecting data for a new function which might contain skippable functions.
+  ProducedPreParsedScopeData::DataGatheringScope produced_preparsed_scope_data_scope(function_scope, this);
 
   // In the preparser, we use the function literal ids to count how many
   // FunctionLiterals were encountered. The PreParser doesn't actually persist
@@ -212,22 +215,14 @@ PreParser::PreParseResult PreParser::PreParseFunction(
     // masks the arguments object. Declare arguments before declaring the
     // function var since the arguments object masks 'function arguments'.
     function_scope->DeclareArguments(ast_value_factory());
-
-    if (FLAG_experimental_preparser_scope_analysis &&
-        preparsed_scope_data_ != nullptr && result != kLazyParsingAborted) {
-      // We're not going to skip this function, but it might contain skippable
-      // functions inside it.
-      preparsed_scope_data_->AddFunction(
-          scope()->start_position(),
-          PreParseData::FunctionData(
-              scanner()->peek_location().end_pos, scope()->num_parameters(),
-              GetLastFunctionLiteralId(), scope()->language_mode(),
-              scope()->AsDeclarationScope()->uses_super_property()));
-    }
   }
 
   use_counts_ = nullptr;
   track_unresolved_variables_ = false;
+
+  DCHECK_IMPLIES(FLAG_experimental_preparser_scope_analysis, produced_preparsed_scope_data_ != nullptr);
+
+  *produced_preparsed_scope_data = produced_preparsed_scope_data_;
 
   if (result == kLazyParsingAborted) {
     return kPreParseAbort;
@@ -294,6 +289,9 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   ExpressionClassifier formals_classifier(this, &duplicate_finder);
   int func_id = GetNextFunctionLiteralId();
 
+  // Start collecting data for a new function which might contain skippable functions.
+  ProducedPreParsedScopeData::DataGatheringScope produced_preparsed_scope_data_scope(function_scope, this);
+
   Expect(Token::LPAREN, CHECK_OK);
   int start_position = scanner()->location().beg_pos;
   function_scope->set_start_position(start_position);
@@ -336,12 +334,7 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
 
   if (FLAG_experimental_preparser_scope_analysis &&
       track_unresolved_variables_ && preparsed_scope_data_ != nullptr) {
-    preparsed_scope_data_->AddSkippableFunction(
-        start_position,
-        PreParseData::FunctionData(
-            end_position, scope()->num_parameters(),
-            GetLastFunctionLiteralId() - func_id, scope()->language_mode(),
-            scope()->AsDeclarationScope()->uses_super_property()));
+    produced_preparsed_scope_data_scope.MarkFunctionAsSkippable(end_position, GetLastFunctionLiteralId() - func_id);
   }
   if (FLAG_trace_preparse) {
     PrintF("  [%s]: %i-%i\n",

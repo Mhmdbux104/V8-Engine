@@ -314,6 +314,7 @@ void DeclarationScope::SetDefaults() {
   should_eager_compile_ = false;
   was_lazily_parsed_ = false;
   is_skipped_function_ = false;
+  produced_preparsed_scope_data_ = nullptr;
 #ifdef DEBUG
   DeclarationScope* outer_declaration_scope =
       outer_scope_ ? outer_scope_->GetDeclarationScope() : nullptr;
@@ -1525,6 +1526,14 @@ void DeclarationScope::ResetAfterPreparsing(AstValueFactory* ast_value_factory,
   was_lazily_parsed_ = !aborted;
 }
 
+void DeclarationScope::SavePreparsedScopeData() {
+  if (produced_preparsed_scope_data_ != nullptr) {
+    DCHECK(FLAG_experimental_preparser_scope_analysis);
+    produced_preparsed_scope_data_->SaveScopeAllocationData(this);
+    produced_preparsed_scope_data_ = nullptr;
+  }
+}
+
 void DeclarationScope::AnalyzePartially(
     AstNodeFactory* ast_node_factory,
     PreParsedScopeData* preparsed_scope_data) {
@@ -2081,6 +2090,10 @@ VariableProxy* Scope::FetchFreeVariables(DeclarationScope* max_outer_scope,
 
   // Clear unresolved_ as it's in an inconsistent state.
   unresolved_ = nullptr;
+
+  if (scope_type() == ScopeType::FUNCTION_SCOPE && !AsDeclarationScope()->is_arrow_scope()) {
+    AsDeclarationScope()->SavePreparsedScopeData();
+  }
 
   for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
     stack = scope->FetchFreeVariables(max_outer_scope, info, stack);

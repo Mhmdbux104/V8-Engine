@@ -560,7 +560,9 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // in order to force the function to be eagerly parsed, after all.
   LazyParsingResult SkipFunction(FunctionKind kind,
                                  DeclarationScope* function_scope,
-                                 int* num_parameters, bool is_inner_function,
+                                 int* num_parameters,
+                                 ProducedPreParsedScopeData** produced_preparsed_scope_data,
+                                 bool is_inner_function,
                                  bool may_abort, bool* ok);
 
   Block* BuildParameterInitializationBlock(

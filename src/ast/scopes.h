@@ -20,6 +20,7 @@ class AstRawString;
 class Declaration;
 class ParseInfo;
 class PreParsedScopeData;
+class ProducedPreParsedScopeData;
 class SloppyBlockFunctionStatement;
 class Statement;
 class StringSet;
@@ -892,12 +893,21 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 
   void ResetAfterPreparsing(AstValueFactory* ast_value_factory, bool aborted);
 
+  // FIXME: these are probably not needed!
   bool is_skipped_function() const { return is_skipped_function_; }
   void set_is_skipped_function(bool is_skipped_function) {
     is_skipped_function_ = is_skipped_function;
   }
 
- private:
+  void SavePreparsedScopeData();
+
+#ifdef DEBUG
+  ProducedPreParsedScopeData* produced_preparsed_scope_data() const {
+    return produced_preparsed_scope_data_;
+  }
+#endif
+
+private:
   void AllocateParameter(Variable* var, int index);
 
   // Resolve and fill in the allocation information for all variables
@@ -947,6 +957,9 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   Variable* new_target_;
   // Convenience variable; function scopes only.
   Variable* arguments_;
+
+  // For producing the data needed for scope allocation during preparsing.
+  ProducedPreParsedScopeData* produced_preparsed_scope_data_;
 
   struct RareData : public ZoneObject {
     // Convenience variable; Subclass constructor only

@@ -10,9 +10,10 @@
 #include <vector>
 
 #include "src/globals.h"
+#include "src/handles.h"
 #include "src/objects.h"
 #include "src/parsing/preparse-data.h"
-
+#include "src/zone/zone-chunk-list.h"
 namespace v8 {
 namespace internal {
 
@@ -53,9 +54,79 @@ class Handle;
   For each Scope:
   - inner_scope_calls_eval_.
 
-  PreParsedScopeData implements storing and restoring the above mentioned data.
+  ProducedPreParsedScopeData implements storing the above mentioned data and
+  ConsumedPreParsedScopeData implements restoring it.
 
  */
+
+// Remove from ParseInfo
+// Remove from Script
+
+class PreParser;
+
+class ProducedPreParsedScopeData : public ZoneObject {
+ public:
+  ProducedPreParsedScopeData(Zone* zone)
+      : backing_store_(zone), data_for_inner_functions_(zone) {}
+
+  class DataGatheringScope {
+   public:
+    DataGatheringScope(DeclarationScope* function_scope, PreParser* preparser);
+    ~DataGatheringScope();
+
+    void MarkFunctionAsSkippable(int end_position, int num_inner_functions);
+
+   private:
+    DeclarationScope* function_scope_;
+    PreParser* preparser_;
+    ProducedPreParsedScopeData* parent_data_;
+  };
+
+  // Saves the information needed for allocating the Scope's (and its
+  // subscopes') variables.
+  void SaveScopeAllocationData(Scope* scope);
+
+  Handle<PodArray<uint32_t>> Serialize(Isolate* isolate) const;
+
+ private:
+  void AddSkippableFunction(int start_position, int end_position, int num_parameters, int num_inner_functions, LanguageMode language_mode, bool uses_super_property);
+
+  void SaveDataForVariable(Variable* var);
+  void SaveDataForInnerScopes(Scope* scope);
+
+  static bool ScopeNeedsData(Scope* scope);
+
+  // TODO(marja): Make the backing store more efficient once we know exactly
+  // what data is needed.
+  ZoneChunkList<uint32_t> backing_store_;
+
+  ZoneChunkList<ProducedPreParsedScopeData*> data_for_inner_functions_;
+
+  DISALLOW_COPY_AND_ASSIGN(ProducedPreParsedScopeData);
+};
+
+
+
+
+class ConsumedPreParsedScopeData {
+ public:
+  ConsumedPreParsedScopeData(Handle<PodArray<uint32_t>> data)
+      : data_(data) {}
+
+  ~ConsumedPreParsedScopeData() {}
+
+  // Restores the information needed for allocating the Scopes's (and its
+  // subscopes') variables.
+  void RestoreData(DeclarationScope* scope) const;
+
+ private:
+  void RestoreData(Scope* scope, uint32_t* index_ptr) const;
+
+  Handle<PodArray<uint32_t>> data_;
+
+  DISALLOW_COPY_AND_ASSIGN(ConsumedPreParsedScopeData);
+};
+
 
 class PreParsedScopeData {
  public:

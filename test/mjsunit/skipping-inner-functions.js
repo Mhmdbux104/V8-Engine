@@ -93,3 +93,5 @@ function lazy_top_level(ctxt_alloc_param) {
 
 lazy_top_level(10);
 assertEquals(34, result);
+
+// TODO: add a test that we repeatedly skip a deep inner function.

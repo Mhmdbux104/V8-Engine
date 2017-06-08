@@ -2649,6 +2649,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   int function_length = -1;
   bool has_duplicate_parameters = false;
   int function_literal_id = GetNextFunctionLiteralId();
+  ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr;
 
   Expect(Token::LPAREN, CHECK_OK);
 
@@ -2715,7 +2716,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
       Scanner::BookmarkScope bookmark(scanner());
       bookmark.Set();
       LazyParsingResult result =
-          SkipFunction(kind, scope, &num_parameters, is_lazy_inner_function,
+          SkipFunction(kind, scope, &num_parameters, &produced_preparsed_scope_data, is_lazy_inner_function,
                        is_lazy_top_level_function, CHECK_OK);
 
       if (result == kLazyParsingAborted) {
@@ -2791,7 +2792,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   FunctionLiteral* function_literal = factory()->NewFunctionLiteral(
       function_name, scope, body, expected_property_count, num_parameters,
       function_length, duplicate_parameters, function_type, eager_compile_hint,
-      pos, true, function_literal_id);
+      pos, true, function_literal_id, produced_preparsed_scope_data);
   if (should_use_parse_task) {
     literals_to_stitch_.emplace_back(function_literal);
   }
@@ -2809,6 +2810,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
 Parser::LazyParsingResult Parser::SkipFunction(FunctionKind kind,
                                                DeclarationScope* function_scope,
                                                int* num_parameters,
+                                               ProducedPreParsedScopeData** produced_preparsed_scope_data,
                                                bool is_inner_function,
                                                bool may_abort, bool* ok) {
   FunctionState function_state(&function_state_, &scope_, function_scope);
@@ -2879,7 +2881,7 @@ Parser::LazyParsingResult Parser::SkipFunction(FunctionKind kind,
 
   PreParser::PreParseResult result = reusable_preparser()->PreParseFunction(
       kind, function_scope, parsing_module_, is_inner_function, may_abort,
-      use_counts_);
+      use_counts_, produced_preparsed_scope_data);
 
   // Return immediately if pre-parser decided to abort parsing.
   if (result == PreParser::kPreParseAbort) return kLazyParsingAborted;
