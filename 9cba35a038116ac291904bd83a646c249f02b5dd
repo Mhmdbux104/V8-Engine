@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3c83621_358a50b9",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-06-08T16:58:19Z",
+      "side": 1,
+      "message": "This seems to prevent -fsanitize-recover\u003dcfi from being added, while the old config would explicitly add a -fno-sanitize-recover\u003dcfi. Is that the same?",
+      "range": {
+        "startLine": 528,
+        "startChar": 19,
+        "endLine": 528,
+        "endChar": 40
+      },
+      "revId": "9cba35a038116ac291904bd83a646c249f02b5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
