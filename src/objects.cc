@@ -18889,6 +18889,20 @@ Object* OrderedHashMap::Get(Isolate* isolate, OrderedHashMap* table,
                             Object* key) {
   DCHECK(table->IsOrderedHashMap());
   DisallowHeapAllocation no_gc;
+
+  int nof = table->NumberOfElements();
+  if (nof < 16) {
+    int index = table->EntryToIndex(0);
+    for (int i = 0; i < nof; i++) {
+      Object* candidate_key = table->get(index);
+      if (candidate_key->SameValueZero(key)) {
+        return table->get(index + kValueOffset);
+      }
+      index = index + kEntrySize;
+    }
+    return isolate->heap()->undefined_value();
+  }
+
   int entry = table->KeyToFirstEntry(isolate, key);
   // Walk the chain in the bucket to find the key.
   while (entry != kNotFound) {
