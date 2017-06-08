@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e888ec9_b3cc89b5",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-08T14:53:07Z",
+      "side": 1,
+      "message": "nit: empty line between functions",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 1
+      },
+      "revId": "4c188a7a45e18e8f53fafaa359c981a4428abf64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "791f7f52_8eecfe3d",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-08T14:53:07Z",
+      "side": 1,
+      "message": "delete this part of the sentence, since there\u0027s other reasons to move them to new equivalence classes (e.g. not having false equivalences when they become allocated again).",
+      "range": {
+        "startLine": 289,
+        "startChar": 36,
+        "endLine": 290,
+        "endChar": 43
+      },
+      "revId": "4c188a7a45e18e8f53fafaa359c981a4428abf64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9b9a14_c6d7ab24",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-08T14:53:07Z",
+      "side": 1,
+      "message": "nit: there\u0027s a DCHECK_IMPLIES which you can use here.",
+      "range": {
+        "startLine": 291,
+        "startChar": 6,
+        "endLine": 291,
+        "endChar": 12
+      },
+      "revId": "4c188a7a45e18e8f53fafaa359c981a4428abf64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775c9d03_9a8f9ea4",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-08T14:53:07Z",
+      "side": 1,
+      "message": "maybe also DCHECK that everything that\u0027s allocated is materialised?",
+      "revId": "4c188a7a45e18e8f53fafaa359c981a4428abf64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c319ff_4b5190e7",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-08T14:53:07Z",
+      "side": 1,
+      "message": "we could save on pushes here if we also test set_member for needs flush",
+      "range": {
+        "startLine": 374,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 29
+      },
+      "revId": "4c188a7a45e18e8f53fafaa359c981a4428abf64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
