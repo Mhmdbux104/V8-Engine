@@ -45,6 +45,30 @@
       "revId": "705f1d068711b3d3ec7e2f3e7f90e1c9b618794b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a563b2c5_ffaafe77",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-08T15:41:20Z",
+      "side": 1,
+      "message": "You still need the loop over equivalences though, no? So you\u0027d be duplicating the code for the equivalence walk.",
+      "parentUuid": "85c0a65c_076c0d3c",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 7
+      },
+      "revId": "705f1d068711b3d3ec7e2f3e7f90e1c9b618794b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
