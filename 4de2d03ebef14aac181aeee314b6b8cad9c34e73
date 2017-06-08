@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b72b292d_423c259a",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-06-08T09:37:21Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "5914aa79_4b105701",
+      "range": {
+        "startLine": 309,
+        "startChar": 26,
+        "endLine": 309,
+        "endChar": 46
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90324901_2bce7e03",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3821b46e_1f9de2e4",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-06-08T09:37:21Z",
+      "side": 1,
+      "message": "Deleted. The offsets are enough to correctly identify the entries, right?",
+      "parentUuid": "8fa20f54_dfc1b865",
+      "range": {
+        "startLine": 901,
+        "startChar": 31,
+        "endLine": 901,
+        "endChar": 43
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d6561a4_78d7f348",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 4
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "cdaf06cd_12c3b098",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-06-08T09:37:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7d6561a4_78d7f348",
+      "range": {
+        "startLine": 907,
+        "startChar": 23,
+        "endLine": 907,
+        "endChar": 43
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fab20e1_232592a4",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 4
@@ -114,6 +186,30 @@
       "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4478235a_182c4ddc",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-06-08T09:37:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7fab20e1_232592a4",
+      "range": {
+        "startLine": 913,
+        "startChar": 31,
+        "endLine": 913,
+        "endChar": 40
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
