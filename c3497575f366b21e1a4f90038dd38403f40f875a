@@ -22,6 +22,30 @@
       "revId": "c3497575f366b21e1a4f90038dd38403f40f875a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46073856_ccdc0a5b",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-08T09:36:06Z",
+      "side": 1,
+      "message": "I think it is still OK, because the --ignition flag itself is not set to {true} by default. Only the existing (positive) implication from --turbo to --ignition enable it by default. But I agree that adding --no-ignition here makes sense and I plan to do so in a follow-up.",
+      "parentUuid": "ded36bd5_eb2c3b00",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "c3497575f366b21e1a4f90038dd38403f40f875a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
