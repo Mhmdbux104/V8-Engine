@@ -17,9 +17,9 @@ function test() {
 }
 
 Debugger.stepInto called
-
-function foo1() {#}
-function foo2() {}
+function foo1() {}
+function foo2() {#}
+function foo3() {}
 
 Breakpoint at:
 function test() {
@@ -42,9 +42,9 @@ function test() {
 }
 
 Debugger.stepInto called
-
-function foo1() {#}
-function foo2() {}
+function foo1() {}
+function foo2() {#}
+function foo3() {}
 
 
 Running test: testFunctionCallAsArgument
@@ -64,9 +64,9 @@ function test() {
 }
 
 Debugger.stepInto called
-
-function foo1() {#}
-function foo2() {}
+function foo1() {}
+function foo2() {#}
+function foo3() {}
 
 Breakpoint at:
 function test() {
@@ -89,9 +89,9 @@ function test() {
 }
 
 Debugger.stepInto called
-
-function foo1() {#}
-function foo2() {}
+function foo1() {}
+function foo2() {#}
+function foo3() {}
 
 
 Running test: testFunctionCallAsArguments
@@ -111,9 +111,8 @@ function test() {
 }
 
 Debugger.stepInto called
-
-function foo1() {#}
 function foo2() {}
+function foo3() {#}
 
 Breakpoint at:
 function test() {
@@ -151,9 +150,8 @@ function test() {
 }
 
 Debugger.stepInto called
-
-function foo1() {#}
 function foo2() {}
+function foo3() {#}
 
 
 Running test: testFunctionCallInBinaryExpression
@@ -173,9 +171,8 @@ function test() {
 }
 
 Debugger.stepInto called
-
-function foo1() {#}
 function foo2() {}
+function foo3() {#}
 
 Breakpoint at:
 function test() {
@@ -213,7 +210,6 @@ function test() {
 }
 
 Debugger.stepInto called
-
-function foo1() {#}
 function foo2() {}
+function foo3() {#}
 

@@ -24,16 +24,16 @@ function returnTrue() {
 
 function testIf() {
   var a;
-  if (true) |_|a = true;
+  |_|if (true) a |_|= true;
   |_|if (!a) {
-    |_|a = true;
+    a |_|= true;
   } else {
-    |_|a = false;
+    a |_|= false;
   }
   |_|if (|C|returnTrue()) {
-    |_|a = false;
+    a |_|= false;
   } else {
-    |_|a = true;
+    a |_|= true;
   }
 |R|}
 
@@ -90,13 +90,13 @@ function testWith() {
 
 function testForLoop() {
   for (var i = |_|0; i |_|< 1; ++|_|i) {}
-  for (var i = |_|0; i |_|< 1; ++|_|i) |_|i;
+  for (var i = |_|0; i |_|< 1; ++|_|i) i;
   for (var i = |_|0; i |_|< 0; ++|_|i) {}
 |R|}
 
 function testForOfLoop() {
   for (var |_|k of |_|[]) {}
-  for (var |_|k of |_|[1]) |_|k;
+  for (var |_|k of |_|[1]) k;
   var a = |_|[];
   for (var |_|k of |_|a) {}
 |R|}
@@ -104,16 +104,16 @@ function testForOfLoop() {
 function testForInLoop() {
   var o = |_|{};
   for (var |_|k in |_|o) {}
-  for (var |_|k in |_|o) |_|k;
+  for (var |_|k in |_|o) k;
   for (var |_|k in |_|{ a:1 }) {}
-  for (var |_|k in |_|{ a:1 }) |_|k;
+  for (var |_|k in |_|{ a:1 }) k;
 |R|}
 
 function testSimpleExpressions() {
   1 + 2 + 3;
   var a = |_|1;
-  |_|++a;
-  |_|a--;
+  ++|_|a;
+  a|_|--;
 |R|}
 
 Object.defineProperty(this, 'getterFoo', {
@@ -131,11 +131,11 @@ var obj = {
 };
 
 function testChainedCalls() {
-  |_|obj.|C|foo().|C|boo()|C|();
+  obj.|C|foo().|C|boo()|C|();
 |R|}
 
 function testChainedWithNative() {
-  |_|Array.|C|from([1]).|C|concat([2]).|C|map(v => v |_|* 2|R|);
+  Array.|C|from([1]).|C|concat([2]).|C|map(v => v |_|* 2|R|);
 |R|}
 
 function testPromiseThen() {
@@ -161,17 +161,17 @@ function* idMaker() {
 function testGenerator() {
   var gen = |C|idMaker();
   |C|return42();
-  |_|gen.|C|next().value;
+  gen.|C|next().value;
   |D|debugger;
-  |_|gen.|C|next().value;
+  gen.|C|next().value;
   |C|return42();
-  |_|gen.|C|next().value;
+  gen.|C|next().value;
   |C|return42();
-  |_|gen.|C|next().value;
+  gen.|C|next().value;
 |R|}
 
 function throwException() {
-  |_|throw |C|new Error();
+  throw |C|new Error();
 }
 
 function testCaughtException() {
@@ -185,7 +185,7 @@ function testCaughtException() {
 function testClasses() {
   class Cat {
     constructor(name) {
-      |_|this.name = name;
+      this.name |_|= name;
     |R|}
 
     speak() {
@@ -197,7 +197,7 @@ function testClasses() {
     |R|}
 
     speak() {
-      |_|super.|C|speak();
+      super.|C|speak();
     |R|}
   }
   |C|new Lion().|C|speak();

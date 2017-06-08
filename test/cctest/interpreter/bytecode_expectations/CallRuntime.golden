@@ -16,7 +16,7 @@ parameter count: 1
 bytecode array length: 8
 bytecodes: [
   /*   10 E> */ B(StackCheck),
-  /*   15 S> */ B(CallRuntime), U16(Runtime::kTheHole), R(0), U8(0),
+                B(CallRuntime), U16(Runtime::kTheHole), R(0), U8(0),
                 B(LdaUndefined),
   /*   26 S> */ B(Return),
 ]

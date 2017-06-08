@@ -43,8 +43,8 @@ bytecodes: [
                 B(Ldar), R(arg0),
                 B(StaCurrentContextSlot), U8(4),
   /*   10 E> */ B(StackCheck),
-  /*   27 S> */ B(CreateClosure), U8(0), U8(3), U8(2),
-                B(Star), R(0),
+                B(CreateClosure), U8(0), U8(3), U8(2),
+  /*   27 S> */ B(Star), R(0),
   /*   53 S> */ B(LdaCurrentContextSlot), U8(4),
   /*   66 S> */ B(Return),
 ]
@@ -91,8 +91,8 @@ bytecodes: [
                 B(CreateFunctionContext), U8(1),
                 B(PushContext), R(0),
   /*   10 E> */ B(StackCheck),
-  /*   26 S> */ B(Ldar), R(this),
-  /*   26 E> */ B(StaCurrentContextSlot), U8(4),
+                B(Ldar), R(this),
+  /*   26 S> */ B(StaCurrentContextSlot), U8(4),
   /*   32 S> */ B(CreateClosure), U8(0), U8(3), U8(2),
   /*   65 S> */ B(Return),
 ]

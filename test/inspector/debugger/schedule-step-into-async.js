@@ -132,6 +132,10 @@ InspectorTest.runAsyncTestSuite([
     await waitPauseAndDumpLocation();
     Protocol.Debugger.stepOver();
     await waitPauseAndDumpLocation();
+    Protocol.Debugger.stepOver();
+    await waitPauseAndDumpLocation();
+    Protocol.Debugger.stepOver();
+    await waitPauseAndDumpLocation();
     Protocol.Debugger.scheduleStepIntoAsync().then(InspectorTest.logMessage);
     Protocol.Debugger.stepOver();
     await waitPauseAndDumpLocation();

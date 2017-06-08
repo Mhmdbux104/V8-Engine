@@ -6,7 +6,7 @@ Running test: testAwaitAny
 asyncFact (test.js:9:2)
 (anonymous) (expr.js:0:0)
 
-asyncFact (test.js:11:2)
+asyncFact (test.js:11:10)
 -- async function --
 asyncFact (test.js:8:24)
 asyncFact (test.js:10:20)
@@ -21,7 +21,7 @@ Running test: testAwaitCurrent
 asyncFact (test.js:9:2)
 (anonymous) (expr.js:0:0)
 
-asyncFact (test.js:11:2)
+asyncFact (test.js:11:10)
 -- async function --
 asyncFact (test.js:8:24)
 (anonymous) (expr.js:0:0)
@@ -33,7 +33,7 @@ Running test: testAny
 fact (test.js:16:2)
 (anonymous) (expr.js:0:0)
 
-fact (test.js:18:2)
+fact (test.js:18:10)
 fact (test.js:17:14)
 fact (test.js:17:14)
 fact (test.js:17:14)
@@ -46,7 +46,7 @@ Running test: testCurrent
 fact (test.js:16:2)
 (anonymous) (expr.js:0:0)
 
-fact (test.js:18:2)
+fact (test.js:18:10)
 (anonymous) (expr.js:0:0)
 
 

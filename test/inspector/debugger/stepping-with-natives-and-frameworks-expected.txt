@@ -5,6 +5,9 @@ Debugger.pause called
 #[1,2].map(v => v);
 
 Debugger.stepInto called
+[1,2].#map(v => v);
+
+Debugger.stepInto called
 [1,2].map(v => #v);
 
 Debugger.stepOut called
@@ -15,6 +18,9 @@ Debugger.resume called
 Running test: testNativeCodeStepOver
 Debugger.pause called
 #[1,2].map(v => v);
+
+Debugger.stepInto called
+[1,2].#map(v => v);
 
 Debugger.stepInto called
 [1,2].map(v => #v);
@@ -36,6 +42,9 @@ Debugger.resume called
 Running test: testNativeCodeStepInto
 Debugger.pause called
 #[1,2].map(v => v);
+
+Debugger.stepInto called
+[1,2].#map(v => v);
 
 Debugger.stepInto called
 [1,2].map(v => #v);
@@ -116,6 +125,12 @@ Debugger.pause called
 #callAll(() => 1, callAll.bind(null, () => 2));
 
 Debugger.stepInto called
+callAll(() => 1, callAll.#bind(null, () => 2));
+
+Debugger.stepInto called
+#callAll(() => 1, callAll.bind(null, () => 2));
+
+Debugger.stepInto called
 callAll(() => #1, callAll.bind(null, () => 2));
 
 Debugger.stepOut called
@@ -131,6 +146,12 @@ Debugger.pause called
 #callAll(foo, callAll.bind(null, foo));
 
 Debugger.stepInto called
+callAll(foo, callAll.#bind(null, foo));
+
+Debugger.stepInto called
+#callAll(foo, callAll.bind(null, foo));
+
+Debugger.stepInto called
 foo = () => #1
 
 Debugger.stepOut called
@@ -140,6 +161,12 @@ Debugger.resume called
 
 Running test: testFrameworkNextCallDeeperStepInto
 Debugger.pause called
+#callAll(() => 1, callAll.bind(null, () => 2));
+
+Debugger.stepInto called
+callAll(() => 1, callAll.#bind(null, () => 2));
+
+Debugger.stepInto called
 #callAll(() => 1, callAll.bind(null, () => 2));
 
 Debugger.stepInto called
@@ -164,6 +191,12 @@ Debugger.pause called
 #callAll(() => 1, callAll.bind(null, () => 2));
 
 Debugger.stepInto called
+callAll(() => 1, callAll.#bind(null, () => 2));
+
+Debugger.stepInto called
+#callAll(() => 1, callAll.bind(null, () => 2));
+
+Debugger.stepInto called
 callAll(() => #1, callAll.bind(null, () => 2));
 
 Debugger.stepOver called
@@ -185,6 +218,12 @@ Debugger.pause called
 #callAll(callAll.bind(null, () => 1), () => 2);
 
 Debugger.stepInto called
+callAll(callAll.#bind(null, () => 1), () => 2);
+
+Debugger.stepInto called
+#callAll(callAll.bind(null, () => 1), () => 2);
+
+Debugger.stepInto called
 callAll(callAll.bind(null, () => #1), () => 2);
 
 Debugger.stepOut called
@@ -200,6 +239,12 @@ Debugger.pause called
 #callAll(callAll.bind(null, foo), foo);
 
 Debugger.stepInto called
+callAll(callAll.#bind(null, foo), foo);
+
+Debugger.stepInto called
+#callAll(callAll.bind(null, foo), foo);
+
+Debugger.stepInto called
 foo = () => #1
 
 Debugger.stepOut called
@@ -209,6 +254,12 @@ Debugger.resume called
 
 Running test: testFrameworkCurrentCallDeeperStepOver
 Debugger.pause called
+#callAll(callAll.bind(null, () => 1), () => 2);
+
+Debugger.stepInto called
+callAll(callAll.#bind(null, () => 1), () => 2);
+
+Debugger.stepInto called
 #callAll(callAll.bind(null, () => 1), () => 2);
 
 Debugger.stepInto called
@@ -233,6 +284,12 @@ Debugger.pause called
 #callAll(callAll.bind(null, () => 1), () => 2);
 
 Debugger.stepInto called
+callAll(callAll.#bind(null, () => 1), () => 2);
+
+Debugger.stepInto called
+#callAll(callAll.bind(null, () => 1), () => 2);
+
+Debugger.stepInto called
 callAll(callAll.bind(null, () => #1), () => 2);
 
 Debugger.stepInto called
@@ -240,12 +297,6 @@ callAll(callAll.bind(null, () => 1#), () => 2);
 
 Debugger.stepInto called
 callAll(callAll.bind(null, () => 1), () => #2);
-
-Debugger.stepInto called
-callAll(callAll.bind(null, () => 1), () => 2#);
-
-Debugger.stepInto called
-callAll(callAll.bind(null, () => 1), () => 2)#;
 
 Debugger.resume called
 

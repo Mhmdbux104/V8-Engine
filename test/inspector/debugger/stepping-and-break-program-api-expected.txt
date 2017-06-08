@@ -6,7 +6,7 @@ function callBreakProgram() {
 
 paused at:
   debugger;
-  #inspector.breakProgram('reason', '');
+  inspector.#breakProgram('reason', '');
 }
 
 paused at:

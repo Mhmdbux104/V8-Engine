@@ -21,7 +21,7 @@ bytecodes: [
                 B(Mov), R(closure), R(3),
                 B(CallRuntime), U16(Runtime::kDeclareGlobalsForInterpreter), R(1), U8(3),
   /*    0 E> */ B(StackCheck),
-  /*    8 S> */ B(LdaConstant), U8(1),
+                B(LdaConstant), U8(1),
                 B(Star), R(1),
                 B(LdaZero),
                 B(CreateObjectLiteral), U8(2), U8(6), U8(19), R(3),

@@ -73,8 +73,8 @@ parameter count: 1
 bytecode array length: 13
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaZero),
-                B(Star), R(0),
+                B(LdaZero),
+  /*   42 S> */ B(Star), R(0),
   /*   45 S> */ B(JumpIfToBooleanFalse), U8(6),
                 B(LdaSmi), I8(2),
                 B(Jump), U8(4),

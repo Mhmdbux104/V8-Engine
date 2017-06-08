@@ -442,13 +442,26 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
 
   void InitializeReturnPosition(FunctionLiteral* literal);
 
+  void PushStatementForPosition() {
+    stmt_looking_for_position_.push_back(true);
+  }
+
+  void PopStatementForPosition() {
+    stmt_looking_for_position_.pop_back();
+  }
+
   void SetStatementPosition(Statement* stmt) {
     if (stmt->position() == kNoSourcePosition) return;
     latest_source_info_.MakeStatementPosition(stmt->position());
   }
 
-  void SetExpressionPosition(Expression* expr) {
+  void SetExpressionPosition(Expression* expr, bool never_use_as_stmt = false) {
     if (expr->position() == kNoSourcePosition) return;
+    if (!never_use_as_stmt && !stmt_looking_for_position_.empty() && stmt_looking_for_position_.back()) {
+      stmt_looking_for_position_.back() = false;
+      latest_source_info_.MakeStatementPosition(expr->position());
+      return;
+    }
     if (!latest_source_info_.is_statement()) {
       // Ensure the current expression position is overwritten with the
       // latest value.
@@ -564,6 +577,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   BytecodeRegisterOptimizer* register_optimizer_;
   BytecodeSourceInfo latest_source_info_;
   BytecodeSourceInfo deferred_source_info_;
+  ZoneVector<bool> stmt_looking_for_position_;
 
   static int const kNoFeedbackSlot = 0;
 

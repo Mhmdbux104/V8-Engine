@@ -2524,7 +2524,7 @@ TEST(DebugStepNamedLoadLoop) {
   foo->Call(context, env->Global(), 0, NULL).ToLocalChecked();
 
   // With stepping all break locations are hit.
-  CHECK_EQ(65, break_point_hit_count);
+  CHECK_EQ(35, break_point_hit_count);
 
   SetDebugEventListener(env->GetIsolate(), nullptr);
   CheckDebuggerUnloaded(env->GetIsolate());
@@ -4826,9 +4826,9 @@ TEST(DebuggerUnload) {
     // Make sure that the break points are there.
     break_point_hit_count = 0;
     foo->Call(context, env->Global(), 0, NULL).ToLocalChecked();
-    CHECK_EQ(2, break_point_hit_count);
+    CHECK_EQ(1, break_point_hit_count);
     bar->Call(context, env->Global(), 0, NULL).ToLocalChecked();
-    CHECK_EQ(4, break_point_hit_count);
+    CHECK_EQ(2, break_point_hit_count);
   }
 
   // Remove the debug event listener without clearing breakpoints. Do this
@@ -6412,9 +6412,6 @@ TEST(BreakLocationIterator) {
     auto iterator = i::BreakIterator::GetIterator(debug_info, abstract_code);
     CHECK(iterator->GetBreakLocation().IsDebuggerStatement());
     CHECK_EQ(17, iterator->GetBreakLocation().position());
-    iterator->Next();
-    CHECK(iterator->GetBreakLocation().IsDebugBreakSlot());
-    CHECK_EQ(32, iterator->GetBreakLocation().position());
     iterator->Next();
     CHECK(iterator->GetBreakLocation().IsCall());
     CHECK_EQ(32, iterator->GetBreakLocation().position());

@@ -14,8 +14,8 @@ parameter count: 1
 bytecode array length: 7
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaSmi), I8(10),
-                B(Star), R(0),
+                B(LdaSmi), I8(10),
+  /*   42 S> */ B(Star), R(0),
                 B(LdaUndefined),
   /*   46 S> */ B(Return),
 ]
@@ -33,8 +33,8 @@ parameter count: 1
 bytecode array length: 7
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaSmi), I8(10),
-                B(Star), R(0),
+                B(LdaSmi), I8(10),
+  /*   42 S> */ B(Star), R(0),
   /*   46 S> */ B(Nop),
   /*   56 S> */ B(Return),
 ]
@@ -54,10 +54,10 @@ bytecodes: [
                 B(LdaTheHole),
                 B(Star), R(0),
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaSmi), I8(20),
-                B(Star), R(1),
+                B(LdaSmi), I8(20),
+  /*   45 S> */ B(Star), R(1),
                 B(Ldar), R(0),
-  /*   45 E> */ B(ThrowReferenceErrorIfHole), U8(0),
+                B(ThrowReferenceErrorIfHole), U8(0),
                 B(Mov), R(1), R(0),
                 B(LdaUndefined),
   /*   52 S> */ B(Return),
@@ -77,10 +77,10 @@ parameter count: 1
 bytecode array length: 11
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaSmi), I8(10),
-                B(Star), R(0),
-  /*   46 S> */ B(LdaSmi), I8(20),
-                B(Star), R(0),
+                B(LdaSmi), I8(10),
+  /*   42 S> */ B(Star), R(0),
+                B(LdaSmi), I8(20),
+  /*   48 S> */ B(Star), R(0),
                 B(LdaUndefined),
   /*   54 S> */ B(Return),
 ]

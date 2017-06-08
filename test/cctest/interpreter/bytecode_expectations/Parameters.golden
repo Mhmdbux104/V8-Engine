@@ -106,8 +106,8 @@ parameter count: 2
 bytecode array length: 7
 bytecodes: [
   /*   10 E> */ B(StackCheck),
-  /*   19 S> */ B(LdaSmi), I8(1),
-                B(Star), R(arg0),
+                B(LdaSmi), I8(1),
+  /*   24 S> */ B(Star), R(arg0),
                 B(LdaUndefined),
   /*   29 S> */ B(Return),
 ]
@@ -126,8 +126,8 @@ parameter count: 5
 bytecode array length: 7
 bytecodes: [
   /*   10 E> */ B(StackCheck),
-  /*   37 S> */ B(LdaSmi), I8(1),
-                B(Star), R(arg1),
+                B(LdaSmi), I8(1),
+  /*   42 S> */ B(Star), R(arg1),
                 B(LdaUndefined),
   /*   47 S> */ B(Return),
 ]

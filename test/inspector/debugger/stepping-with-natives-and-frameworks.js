@@ -27,6 +27,8 @@ InspectorTest.runAsyncTestSuite([
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepOut();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     await Protocol.Debugger.resume();
@@ -35,6 +37,8 @@ InspectorTest.runAsyncTestSuite([
   async function testNativeCodeStepOver() {
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({expression: '[1,2].map(v => v);'});
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
@@ -52,6 +56,8 @@ InspectorTest.runAsyncTestSuite([
   async function testNativeCodeStepInto() {
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({expression: '[1,2].map(v => v);'});
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
@@ -120,6 +126,10 @@ InspectorTest.runAsyncTestSuite([
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepOut();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepOut();
@@ -135,6 +145,10 @@ InspectorTest.runAsyncTestSuite([
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepOut();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     await Protocol.Debugger.resume();
@@ -144,6 +158,10 @@ InspectorTest.runAsyncTestSuite([
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({
       expression: 'callAll(() => 1, callAll.bind(null, () => 2));'});
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
@@ -165,6 +183,10 @@ InspectorTest.runAsyncTestSuite([
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepOver();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepOver();
@@ -183,6 +205,10 @@ InspectorTest.runAsyncTestSuite([
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepOut();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepOut();
@@ -198,6 +224,10 @@ InspectorTest.runAsyncTestSuite([
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepOut();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     await Protocol.Debugger.resume();
@@ -207,6 +237,10 @@ InspectorTest.runAsyncTestSuite([
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({
       expression: 'callAll(callAll.bind(null, () => 1), () => 2);'});
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
+    await logPauseLocation(await Protocol.Debugger.oncePaused());
+    Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());
     Protocol.Debugger.stepInto();
     await logPauseLocation(await Protocol.Debugger.oncePaused());

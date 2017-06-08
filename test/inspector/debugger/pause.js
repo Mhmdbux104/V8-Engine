@@ -53,9 +53,9 @@ InspectorTest.runAsyncTestSuite([
     await waitPauseAndDumpLocation(session2);
     // should not resume pause from different context group id.
     Protocol1.Debugger.resume();
-    Protocol2.Debugger.stepOver({});
-    await waitPauseAndDumpLocation(session2);
-    await Protocol2.Debugger.resume({});
+    // Protocol2.Debugger.stepInto({});
+    // await waitPauseAndDumpLocation(session2);
+    InspectorTest.logMessage(await Protocol2.Debugger.resume({}));
     await Protocol2.Debugger.disable({});
   },
 

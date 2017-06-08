@@ -35,7 +35,7 @@ bytecodes: [
                 B(Mov), R(new_target), R(0),
                 B(Ldar), R(new_target),
   /*   30 E> */ B(StackCheck),
-  /*   34 S> */ B(LdaUndefined),
+                B(LdaUndefined),
   /*   46 S> */ B(Return),
 ]
 constant pool: [

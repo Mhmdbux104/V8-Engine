@@ -35,7 +35,7 @@ bytecodes: [
                 B(Mov), R(1), R(3),
                 B(Mov), R(2), R(4),
                 B(Mov), R(closure), R(5),
-                B(CallRuntime), U16(Runtime::kResolvePossiblyDirectEval), R(3), U8(6),
+  /*   41 E> */ B(CallRuntime), U16(Runtime::kResolvePossiblyDirectEval), R(3), U8(6),
                 B(Star), R(1),
   /*   41 E> */ B(CallUndefinedReceiver1), R(1), R(2), U8(3),
   /*   53 S> */ B(Return),

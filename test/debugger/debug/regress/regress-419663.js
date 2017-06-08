@@ -29,4 +29,4 @@ function assertLocation(p, l, c) {
 }
 
 assertLocation(p, 8, 0);
-assertLocation(q, 8, 4);
+assertLocation(q, 8, 6);

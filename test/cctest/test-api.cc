@@ -17820,7 +17820,7 @@ TEST(PromiseRejectCallback) {
   CHECK_EQ(0, promise_revoke_counter);
   CHECK_EQ(2, promise_reject_frame_count);
   CHECK_EQ(5, promise_reject_line_number);
-  CHECK_EQ(10, promise_reject_column_number);
+  CHECK_EQ(5, promise_reject_column_number);
   CHECK_EQ(2, promise_reject_msg_line_number);
   CHECK_EQ(7, promise_reject_msg_column_number);
 }

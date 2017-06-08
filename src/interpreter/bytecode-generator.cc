@@ -1225,8 +1225,9 @@ void BytecodeGenerator::VisitStatements(ZoneList<Statement*>* statements) {
 }
 
 void BytecodeGenerator::VisitExpressionStatement(ExpressionStatement* stmt) {
-  builder()->SetStatementPosition(stmt);
+  if (stmt->position() != kNoSourcePosition) builder()->PushStatementForPosition();
   VisitForEffect(stmt->expression());
+  if (stmt->position() != kNoSourcePosition) builder()->PopStatementForPosition();
 }
 
 void BytecodeGenerator::VisitEmptyStatement(EmptyStatement* stmt) {
@@ -2124,7 +2125,7 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
 }
 
 void BytecodeGenerator::VisitVariableProxy(VariableProxy* proxy) {
-  builder()->SetExpressionPosition(proxy);
+  builder()->SetExpressionPosition(proxy, true);
   BuildVariableLoad(proxy->var(), proxy->VariableFeedbackSlot(),
                     proxy->hole_check_mode());
 }
@@ -2706,7 +2707,7 @@ void BytecodeGenerator::VisitThrow(Throw* expr) {
 void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* expr) {
   LhsKind property_kind = Property::GetAssignType(expr);
   FeedbackSlot slot = expr->PropertyFeedbackSlot();
-  builder()->SetExpressionPosition(expr);
+  builder()->SetExpressionPosition(expr, true);
   switch (property_kind) {
     case VARIABLE:
       UNREACHABLE();
@@ -2921,6 +2922,8 @@ void BytecodeGenerator::VisitCall(Call* expr) {
         .StoreAccumulatorInRegister(runtime_call_args[4])
         .LoadLiteral(Smi::FromInt(expr->position()))
         .StoreAccumulatorInRegister(runtime_call_args[5]);
+    // ResolvePossiblyDirectEval uses current location to generate error, so this runtime call should always has a source position.
+    builder()->SetExpressionPosition(expr);
 
     // Call ResolvePossiblyDirectEval and modify the callee.
     builder()
@@ -2992,8 +2995,9 @@ void BytecodeGenerator::VisitCallNew(CallNew* expr) {
 
   // The accumulator holds new target which is the same as the
   // constructor for CallNew.
-  builder()->SetExpressionPosition(expr);
   builder()->LoadAccumulatorWithRegister(constructor);
+
+  builder()->SetExpressionPosition(expr);
 
   if (expr->only_last_arg_is_spread()) {
     // TODO(petermarshall): Collect type on the feedback slot.

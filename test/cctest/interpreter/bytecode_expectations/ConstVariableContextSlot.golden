@@ -20,8 +20,8 @@ bytecodes: [
                 B(CreateClosure), U8(0), U8(3), U8(2),
                 B(Star), R(0),
   /*   30 E> */ B(StackCheck),
-  /*   44 S> */ B(LdaSmi), I8(10),
-  /*   44 E> */ B(StaCurrentContextSlot), U8(4),
+                B(LdaSmi), I8(10),
+  /*   44 S> */ B(StaCurrentContextSlot), U8(4),
                 B(LdaUndefined),
   /*   74 S> */ B(Return),
 ]
@@ -46,8 +46,8 @@ bytecodes: [
                 B(CreateClosure), U8(0), U8(3), U8(2),
                 B(Star), R(0),
   /*   30 E> */ B(StackCheck),
-  /*   44 S> */ B(LdaSmi), I8(10),
-  /*   44 E> */ B(StaCurrentContextSlot), U8(4),
+                B(LdaSmi), I8(10),
+  /*   44 S> */ B(StaCurrentContextSlot), U8(4),
   /*   74 S> */ B(LdaImmutableCurrentContextSlot), U8(4),
   /*   84 S> */ B(Return),
 ]
@@ -72,10 +72,10 @@ bytecodes: [
                 B(CreateClosure), U8(0), U8(3), U8(2),
                 B(Star), R(0),
   /*   30 E> */ B(StackCheck),
-  /*   44 S> */ B(LdaSmi), I8(20),
-                B(Star), R(2),
+                B(LdaSmi), I8(20),
+  /*   47 S> */ B(Star), R(2),
                 B(LdaCurrentContextSlot), U8(4),
-  /*   47 E> */ B(ThrowReferenceErrorIfHole), U8(1),
+                B(ThrowReferenceErrorIfHole), U8(1),
                 B(CallRuntime), U16(Runtime::kThrowConstAssignError), R(0), U8(0),
   /*   44 E> */ B(StaCurrentContextSlot), U8(4),
                 B(LdaUndefined),
@@ -94,7 +94,7 @@ snippet: "
 "
 frame size: 2
 parameter count: 1
-bytecode array length: 27
+bytecode array length: 25
 bytecodes: [
                 B(CreateFunctionContext), U8(1),
                 B(PushContext), R(1),
@@ -103,10 +103,9 @@ bytecodes: [
                 B(CreateClosure), U8(0), U8(3), U8(2),
                 B(Star), R(0),
   /*   30 E> */ B(StackCheck),
-  /*   44 S> */ B(LdaSmi), I8(10),
-  /*   44 E> */ B(StaCurrentContextSlot), U8(4),
-  /*   48 S> */ B(LdaSmi), I8(20),
-  /*   50 E> */ B(CallRuntime), U16(Runtime::kThrowConstAssignError), R(0), U8(0),
+                B(LdaSmi), I8(10),
+  /*   44 S> */ B(StaCurrentContextSlot), U8(4),
+  /*   50 S> */ B(CallRuntime), U16(Runtime::kThrowConstAssignError), R(0), U8(0),
                 B(LdaUndefined),
   /*   82 S> */ B(Return),
 ]

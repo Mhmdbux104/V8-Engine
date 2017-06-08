@@ -14,10 +14,10 @@ parameter count: 1
 bytecode array length: 12
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaSmi), I8(1),
-                B(Star), R(0),
-  /*   45 S> */ B(AddSmi), I8(2), U8(3),
-                B(Star), R(0),
+                B(LdaSmi), I8(1),
+  /*   42 S> */ B(Star), R(0),
+                B(AddSmi), I8(2), U8(3),
+  /*   47 S> */ B(Star), R(0),
                 B(LdaUndefined),
   /*   53 S> */ B(Return),
 ]
@@ -35,10 +35,10 @@ parameter count: 1
 bytecode array length: 12
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaSmi), I8(1),
-                B(Star), R(0),
-  /*   45 S> */ B(DivSmi), I8(2), U8(3),
-                B(Star), R(0),
+                B(LdaSmi), I8(1),
+  /*   42 S> */ B(Star), R(0),
+                B(DivSmi), I8(2), U8(3),
+  /*   47 S> */ B(Star), R(0),
                 B(LdaUndefined),
   /*   53 S> */ B(Return),
 ]
@@ -56,11 +56,11 @@ parameter count: 1
 bytecode array length: 22
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(CreateObjectLiteral), U8(0), U8(3), U8(19), R(1),
-                B(Mov), R(1), R(0),
-  /*   54 S> */ B(LdaNamedProperty), R(1), U8(1), U8(4),
+                B(CreateObjectLiteral), U8(0), U8(3), U8(19), R(1),
+  /*   42 S> */ B(Mov), R(1), R(0),
+  /*   54 E> */ B(LdaNamedProperty), R(1), U8(1), U8(4),
                 B(MulSmi), I8(2), U8(6),
-  /*   61 E> */ B(StaNamedPropertySloppy), R(1), U8(1), U8(7),
+  /*   61 S> */ B(StaNamedPropertySloppy), R(1), U8(1), U8(7),
                 B(LdaUndefined),
   /*   67 S> */ B(Return),
 ]
@@ -80,13 +80,13 @@ parameter count: 1
 bytecode array length: 25
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(CreateObjectLiteral), U8(0), U8(3), U8(19), R(1),
-                B(Mov), R(1), R(0),
-  /*   52 S> */ B(LdaSmi), I8(1),
+                B(CreateObjectLiteral), U8(0), U8(3), U8(19), R(1),
+  /*   42 S> */ B(Mov), R(1), R(0),
+                B(LdaSmi), I8(1),
                 B(Star), R(2),
-                B(LdaKeyedProperty), R(1), U8(4),
+  /*   52 E> */ B(LdaKeyedProperty), R(1), U8(4),
                 B(BitwiseXorSmi), I8(2), U8(6),
-  /*   57 E> */ B(StaKeyedPropertySloppy), R(1), R(2), U8(7),
+  /*   57 S> */ B(StaKeyedPropertySloppy), R(1), R(2), U8(7),
                 B(LdaUndefined),
   /*   63 S> */ B(Return),
 ]
@@ -107,12 +107,12 @@ bytecodes: [
                 B(CreateFunctionContext), U8(1),
                 B(PushContext), R(0),
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaSmi), I8(1),
-  /*   42 E> */ B(StaCurrentContextSlot), U8(4),
-  /*   45 S> */ B(CreateClosure), U8(0), U8(3), U8(2),
-  /*   75 S> */ B(LdaCurrentContextSlot), U8(4),
+                B(LdaSmi), I8(1),
+  /*   42 S> */ B(StaCurrentContextSlot), U8(4),
+                B(CreateClosure), U8(0), U8(3), U8(2),
+                B(LdaCurrentContextSlot), U8(4),
                 B(BitwiseOrSmi), I8(24), U8(4),
-  /*   77 E> */ B(StaCurrentContextSlot), U8(4),
+  /*   77 S> */ B(StaCurrentContextSlot), U8(4),
                 B(LdaUndefined),
   /*   84 S> */ B(Return),
 ]

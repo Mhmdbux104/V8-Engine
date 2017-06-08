@@ -15,8 +15,8 @@ parameter count: 1
 bytecode array length: 7
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaSmi), I8(1),
-                B(Star), R(0),
+                B(LdaSmi), I8(1),
+  /*   42 S> */ B(Star), R(0),
   /*   45 S> */ B(TestNull),
   /*   64 S> */ B(Return),
 ]
@@ -35,8 +35,8 @@ parameter count: 1
 bytecode array length: 6
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaUndefined),
-                B(Star), R(0),
+                B(LdaUndefined),
+  /*   42 S> */ B(Star), R(0),
   /*   53 S> */ B(TestUndefined),
   /*   77 S> */ B(Return),
 ]
@@ -55,8 +55,8 @@ parameter count: 1
 bytecode array length: 7
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaUndefined),
-                B(Star), R(0),
+                B(LdaUndefined),
+  /*   42 S> */ B(Star), R(0),
   /*   53 S> */ B(TestUndefined),
   /*   70 E> */ B(LogicalNot),
   /*   77 S> */ B(Return),
@@ -76,8 +76,8 @@ parameter count: 1
 bytecode array length: 8
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaSmi), I8(2),
-                B(Star), R(0),
+                B(LdaSmi), I8(2),
+  /*   42 S> */ B(Star), R(0),
   /*   45 S> */ B(TestUndetectable),
   /*   54 E> */ B(LogicalNot),
   /*   63 S> */ B(Return),
@@ -97,8 +97,8 @@ parameter count: 1
 bytecode array length: 6
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaUndefined),
-                B(Star), R(0),
+                B(LdaUndefined),
+  /*   42 S> */ B(Star), R(0),
   /*   53 S> */ B(TestUndetectable),
   /*   76 S> */ B(Return),
 ]
@@ -117,8 +117,8 @@ parameter count: 1
 bytecode array length: 13
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaUndefined),
-                B(Star), R(0),
+                B(LdaUndefined),
+  /*   42 S> */ B(Star), R(0),
   /*   53 S> */ B(JumpIfNotUndefined), U8(6),
                 B(LdaSmi), I8(1),
                 B(Jump), U8(4),
@@ -140,8 +140,8 @@ parameter count: 1
 bytecode array length: 14
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaZero),
-                B(Star), R(0),
+                B(LdaZero),
+  /*   42 S> */ B(Star), R(0),
   /*   45 S> */ B(TestUndetectable),
                 B(JumpIfFalse), U8(6),
                 B(LdaSmi), I8(1),
@@ -164,8 +164,8 @@ parameter count: 1
 bytecode array length: 13
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaZero),
-                B(Star), R(0),
+                B(LdaZero),
+  /*   42 S> */ B(Star), R(0),
   /*   45 S> */ B(JumpIfUndefined), U8(6),
                 B(LdaSmi), I8(1),
                 B(Jump), U8(4),
@@ -187,8 +187,8 @@ parameter count: 1
 bytecode array length: 13
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaZero),
-                B(Star), R(0),
+                B(LdaZero),
+  /*   42 S> */ B(Star), R(0),
   /*   45 S> */ B(JumpIfNotNull), U8(6),
                 B(LdaSmi), I8(1),
                 B(Jump), U8(4),
@@ -214,8 +214,8 @@ parameter count: 1
 bytecode array length: 14
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaZero),
-                B(Star), R(0),
+                B(LdaZero),
+  /*   42 S> */ B(Star), R(0),
   /*   45 S> */ B(JumpIfNotNull), U8(5),
   /*   65 S> */ B(LdaSmi), I8(1),
   /*   98 S> */ B(Return),
@@ -241,8 +241,8 @@ parameter count: 1
 bytecode array length: 12
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaZero),
-                B(Star), R(0),
+                B(LdaZero),
+  /*   42 S> */ B(Star), R(0),
   /*   45 S> */ B(TestUndetectable),
                 B(JumpIfTrue), U8(5),
   /*   69 S> */ B(LdaSmi), I8(1),
@@ -268,16 +268,16 @@ parameter count: 1
 bytecode array length: 23
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /*   42 S> */ B(LdaUndefined),
-                B(Star), R(0),
-  /*   61 S> */ B(LdaZero),
-                B(Star), R(1),
+                B(LdaUndefined),
+  /*   42 S> */ B(Star), R(0),
+                B(LdaZero),
+  /*   61 S> */ B(Star), R(1),
   /*   73 S> */ B(Ldar), R(0),
                 B(JumpIfUndefined), U8(12),
   /*   64 E> */ B(StackCheck),
-  /*   92 S> */ B(Ldar), R(1),
+                B(Ldar), R(1),
                 B(Inc), U8(6),
-                B(Star), R(1),
+  /*   93 S> */ B(Star), R(1),
                 B(JumpLoop), U8(11), I8(0),
                 B(LdaUndefined),
   /*   99 S> */ B(Return),

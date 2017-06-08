@@ -172,7 +172,7 @@ parameter count: 1
 bytecode array length: 10
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /* 1494 S> */ B(Wide), B(Mov), R16(127), R16(0),
+  /* 1497 S> */ B(Wide), B(Mov), R16(127), R16(0),
   /* 1505 S> */ B(Ldar), R(0),
   /* 1516 S> */ B(Return),
 ]
@@ -348,7 +348,7 @@ parameter count: 1
 bytecode array length: 12
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /* 1494 S> */ B(Wide), B(Mov), R16(126), R16(127),
+  /* 1499 S> */ B(Wide), B(Mov), R16(126), R16(127),
   /* 1507 S> */ B(Wide), B(Ldar), R16(127),
   /* 1520 S> */ B(Return),
 ]
@@ -706,8 +706,8 @@ parameter count: 1
 bytecode array length: 37
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /* 1503 S> */ B(LdaZero),
-                B(Star), R(0),
+                B(LdaZero),
+  /* 1503 S> */ B(Star), R(0),
   /* 1506 S> */ B(LdaSmi), I8(3),
   /* 1515 E> */ B(Wide), B(TestEqual), R16(129), U16(3),
                 B(JumpIfFalse), U8(10),
@@ -894,23 +894,23 @@ parameter count: 1
 bytecode array length: 56
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /* 1503 S> */ B(LdaZero),
-                B(Star), R(0),
-  /* 1515 S> */ B(LdaZero),
-                B(Star), R(1),
-  /* 1523 S> */ B(LdaZero),
-                B(Wide), B(Star), R16(128),
+                B(LdaZero),
+  /* 1503 S> */ B(Star), R(0),
+                B(LdaZero),
+  /* 1515 S> */ B(Star), R(1),
+                B(LdaZero),
+  /* 1528 S> */ B(Wide), B(Star), R16(128),
   /* 1538 S> */ B(LdaSmi), I8(64),
   /* 1538 E> */ B(Wide), B(TestLessThan), R16(128), U16(3),
                 B(JumpIfFalse), U8(31),
   /* 1518 E> */ B(StackCheck),
-  /* 1555 S> */ B(Wide), B(Ldar), R16(128),
+                B(Wide), B(Ldar), R16(128),
   /* 1561 E> */ B(Add), R(1), U8(5),
-                B(Wide), B(Mov), R16(1), R16(157),
+  /* 1558 S> */ B(Wide), B(Mov), R16(1), R16(157),
                 B(Star), R(1),
   /* 1548 S> */ B(Wide), B(Ldar), R16(128),
                 B(Inc), U8(4),
-                B(Wide), B(Star), R16(128),
+  /* 1548 S> */ B(Wide), B(Star), R16(128),
                 B(JumpLoop), U8(36), I8(0),
   /* 1567 S> */ B(Wide), B(Ldar), R16(128),
   /* 1580 S> */ B(Return),
@@ -1088,10 +1088,10 @@ parameter count: 1
 bytecode array length: 85
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /* 1503 S> */ B(Wide), B(LdaSmi), I16(1234),
-                B(Star), R(0),
-  /* 1518 S> */ B(LdaZero),
-                B(Star), R(1),
+                B(Wide), B(LdaSmi), I16(1234),
+  /* 1503 S> */ B(Star), R(0),
+                B(LdaZero),
+  /* 1518 S> */ B(Star), R(1),
   /* 1534 S> */ B(Ldar), R(0),
                 B(JumpIfUndefined), U8(70),
                 B(JumpIfNull), U8(68),
@@ -1105,11 +1105,11 @@ bytecodes: [
                 B(JumpIfUndefined), U8(22),
                 B(Wide), B(Star), R16(128),
   /* 1521 E> */ B(StackCheck),
-  /* 1541 S> */ B(Wide), B(Ldar), R16(128),
+                B(Wide), B(Ldar), R16(128),
   /* 1547 E> */ B(Add), R(1), U8(3),
-                B(Wide), B(Mov), R16(1), R16(162),
+  /* 1544 S> */ B(Wide), B(Mov), R16(1), R16(162),
                 B(Star), R(1),
-  /* 1544 E> */ B(Wide), B(ForInStep), R16(161),
+                B(Wide), B(ForInStep), R16(161),
                 B(Wide), B(Star), R16(161),
                 B(JumpLoop), U8(48), I8(0),
   /* 1553 S> */ B(Ldar), R(1),
@@ -1289,15 +1289,15 @@ parameter count: 1
 bytecode array length: 53
 bytecodes: [
   /*   30 E> */ B(StackCheck),
-  /* 1494 S> */ B(Wide), B(Mov), R16(64), R16(157),
+                B(Wide), B(Mov), R16(64), R16(157),
                 B(Wide), B(Mov), R16(63), R16(158),
   /* 1509 E> */ B(Wide), B(CallRuntime), U16(Runtime::kAdd), R16(157), U16(2),
-                B(Star), R(0),
-  /* 1515 S> */ B(Wide), B(Mov), R16(27), R16(157),
+  /* 1497 S> */ B(Star), R(0),
+                B(Wide), B(Mov), R16(27), R16(157),
                 B(Wide), B(Mov), R16(143), R16(158),
   /* 1530 E> */ B(Wide), B(CallRuntime), U16(Runtime::kAdd), R16(157), U16(2),
-                B(Star), R(1),
-  /* 1537 S> */ B(CallRuntime), U16(Runtime::kTheHole), R(0), U8(0),
+  /* 1518 S> */ B(Star), R(1),
+                B(CallRuntime), U16(Runtime::kTheHole), R(0), U8(0),
   /* 1549 S> */ B(Ldar), R(1),
   /* 1560 S> */ B(Return),
 ]

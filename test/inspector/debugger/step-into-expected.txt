@@ -54,7 +54,12 @@ break at:
 Running test: testIf
 break at:
   var a;
-  if (true) #a = true;
+  #if (true) a = true;
+  if (!a) {
+
+break at:
+  var a;
+  if (true) a #= true;
   if (!a) {
 
 break at:
@@ -64,7 +69,7 @@ break at:
 
 break at:
   } else {
-    #a = false;
+    a #= false;
   }
 
 break at:
@@ -84,7 +89,7 @@ break at:
 
 break at:
   if (returnTrue()) {
-    #a = false;
+    a #= false;
   } else {
 
 break at:
@@ -113,7 +118,7 @@ break at:
 Running test: testCallArguments
 break at:
 function testCallArguments() {
-  #twoArguments(emptyFunction(), emptyFunction());
+  twoArguments(#emptyFunction(), emptyFunction());
 }
 
 break at:
@@ -301,11 +306,6 @@ break at:
 
 break at:
   for (var i = 0; i < 1; ++i) {}
-  for (var i = 0; i < 1; ++i) #i;
-  for (var i = 0; i < 0; ++i) {}
-
-break at:
-  for (var i = 0; i < 1; ++i) {}
   for (var i = 0; i < 1; ++#i) i;
   for (var i = 0; i < 0; ++i) {}
 
@@ -344,16 +344,6 @@ function testForOfLoop() {
 break at:
   for (var k of []) {}
   for (var k of #[1]) k;
-  var a = [];
-
-break at:
-  for (var k of []) {}
-  for (var #k of [1]) k;
-  var a = [];
-
-break at:
-  for (var k of []) {}
-  for (var k of [1]) #k;
   var a = [];
 
 break at:
@@ -429,16 +419,6 @@ break at:
 }
 
 break at:
-  for (var k in { a:1 }) {}
-  for (var k in { a:1 }) #k;
-}
-
-break at:
-  for (var k in { a:1 }) {}
-  for (var #k in { a:1 }) k;
-}
-
-break at:
   for (var k in { a:1 }) k;
 #}
 
@@ -452,12 +432,12 @@ break at:
 
 break at:
   var a = 1;
-  #++a;
+  ++#a;
   a--;
 
 break at:
   ++a;
-  #a--;
+  a#--;
 }
 
 break at:
@@ -467,11 +447,6 @@ break at:
 
 
 Running test: testGetter
-break at:
-function testGetter() {
-  #getterFoo();
-}
-
 break at:
 Object.defineProperty(this, 'getterFoo', {
   get: () => #return42
@@ -506,7 +481,7 @@ break at:
 Running test: testChainedCalls
 break at:
 function testChainedCalls() {
-  #obj.foo().boo()();
+  obj.#foo().boo()();
 }
 
 break at:
@@ -558,7 +533,7 @@ break at:
 Running test: testChainedWithNative
 break at:
 function testChainedWithNative() {
-  #Array.from([1]).concat([2]).map(v => v * 2);
+  Array.#from([1]).concat([2]).map(v => v * 2);
 }
 
 break at:
@@ -699,7 +674,7 @@ break at:
 
 break at:
   debugger;
-  #gen.next().value;
+  gen.#next().value;
   return42();
 
 break at:
@@ -731,7 +706,7 @@ break at:
 
 break at:
 function throwException() {
-  #throw new Error();
+  throw #new Error();
 }
 
 break at:
@@ -758,7 +733,7 @@ break at:
 
 break at:
     constructor(name) {
-      #this.name = name;
+      this.name #= name;
     }
 
 break at:
@@ -778,7 +753,7 @@ break at:
 
 break at:
     speak() {
-      #super.speak();
+      super.#speak();
     }
 
 break at:
@@ -939,7 +914,7 @@ break at:
 
 break at:
     var y = 2;
-    #returnFunction(emptyFunction(), x++, --y, x => 2 * x, returnCall())().a = await foo((a => 2 *a)(5));
+    returnFunction(#emptyFunction(), x++, --y, x => 2 * x, returnCall())().a = await foo((a => 2 *a)(5));
     nextTest();
 
 break at:
