@@ -515,6 +515,22 @@ IGNITION_HANDLER(StaLookupSlotSloppy, InterpreterAssembler) {
   Dispatch();
 }
 
+// StaLookupSlotSloppyHoisting <name_index>
+//
+// Store the object in accumulator to the object with the name in constant
+// pool entry |name_index| in sloppy mode, for sloppy-mode block-scoped
+// function hoisting.
+IGNITION_HANDLER(StaLookupSlotSloppyHoisting, InterpreterAssembler) {
+  Node* value = GetAccumulator();
+  Node* index = BytecodeOperandIdx(0);
+  Node* name = LoadConstantPoolEntry(index);
+  Node* context = GetContext();
+  Node* result = CallRuntime(Runtime::kStoreLookupSlot_SloppyHoisting, context,
+                             name, value);
+  SetAccumulator(result);
+  Dispatch();
+}
+
 // StaLookupSlotStrict <name_index>
 //
 // Store the object in accumulator to the object with the name in constant

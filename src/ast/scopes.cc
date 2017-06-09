@@ -581,8 +581,10 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
 
       if (factory) {
         DCHECK(!is_being_lazily_parsed_);
+        VariableProxy* target = NewUnresolved(factory, name);
+        target->set_is_sloppy_hoisting();
         Expression* assignment = factory->NewAssignment(
-            Token::ASSIGN, NewUnresolved(factory, name),
+            Token::ASSIGN, target,
             delegate->scope()->NewUnresolved(factory, name), kNoSourcePosition);
         Statement* statement =
             factory->NewExpressionStatement(assignment, kNoSourcePosition);

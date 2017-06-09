@@ -780,9 +780,13 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupGlobalSlot(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreLookupSlot(
-    const AstRawString* name, LanguageMode language_mode) {
+    const AstRawString* name, LanguageMode language_mode,
+    bool is_sloppy_hoisting) {
   size_t name_index = GetConstantPoolEntry(name);
-  if (language_mode == SLOPPY) {
+  if (is_sloppy_hoisting) {
+    DCHECK(language_mode == SLOPPY);
+    OutputStaLookupSlotSloppyHoisting(name_index);
+  } else if (language_mode == SLOPPY) {
     OutputStaLookupSlotSloppy(name_index);
   } else {
     DCHECK_EQ(language_mode, STRICT);

@@ -1690,6 +1690,13 @@ class VariableProxy final : public Expression {
         HoleCheckModeField::update(bit_field_, HoleCheckMode::kRequired);
   }
 
+  bool is_sloppy_hoisting() const {
+    return IsSloppyHoistingField::decode(bit_field_);
+  }
+  void set_is_sloppy_hoisting() {
+    bit_field_ = IsSloppyHoistingField::update(bit_field_, true);
+  }
+
   // Bind this proxy to the variable var.
   void BindTo(Variable* var);
 
@@ -1725,6 +1732,8 @@ class VariableProxy final : public Expression {
   class IsNewTargetField : public BitField<bool, IsResolvedField::kNext, 1> {};
   class HoleCheckModeField
       : public BitField<HoleCheckMode, IsNewTargetField::kNext, 1> {};
+  class IsSloppyHoistingField
+      : public BitField<bool, HoleCheckModeField::kNext, 1> {};
 
   FeedbackSlot variable_feedback_slot_;
   union {
