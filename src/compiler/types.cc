@@ -170,7 +170,7 @@ Type::bitset BitsetType::Lub(i::Map* map) {
       return kInternalizedNonSeqString;
     case INTERNALIZED_STRING_TYPE:
     case ONE_BYTE_INTERNALIZED_STRING_TYPE:
-      return kInternalizedSeqString;
+      return kInternalizedSeqString | kEmptyString;
     case SYMBOL_TYPE:
       return kSymbol;
     case ODDBALL_TYPE: {
