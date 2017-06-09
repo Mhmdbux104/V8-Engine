@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa3dcc51_599f043f",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-09T13:26:20Z",
+      "side": 1,
+      "message": "This would not work, the bitset types must be disjoint. Why can\u0027t you have EmptyString and InternalizedNonEmptySeqString? Or is there some overlap that needs to be accounted for? If yes, then you\u0027d have to introduce a new bit type (ouch).",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "a00c39c0cb804df39603b3d5dd9d6098389240b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
