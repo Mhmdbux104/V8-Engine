@@ -489,7 +489,9 @@ Handle<Code> EnsureTableExportLazyDeoptData(
   return code;
 }
 
-bool in_bounds(uint32_t offset, uint32_t size, uint32_t upper) {
+template <typename OffsetT = uint32_t, typename SizeT = uint32_t,
+          typename UpperT = uint32_t>
+bool in_bounds(OffsetT offset, SizeT size, UpperT upper) {
   return offset + size <= upper && offset + size >= offset;
 }
 
@@ -915,8 +917,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     uint32_t base = EvalUint32InitExpr(table_init.offset);
     uint32_t table_size =
         table_instances_[table_init.table_index].function_table->length();
-    if (!in_bounds(base, static_cast<uint32_t>(table_init.entries.size()),
-                   table_size)) {
+    if (!in_bounds(base, table_init.entries.size(), table_size)) {
       thrower_->LinkError("table initializer is out of bounds");
       return {};
     }
@@ -926,11 +927,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   // Check that memory segments are within bounds.
   //--------------------------------------------------------------------------
   for (WasmDataSegment& seg : module_->data_segments) {
-    uint32_t base = EvalUint32InitExpr(seg.dest_addr);
-    uint32_t mem_size =
-        memory_.is_null()
-            ? 0
-            : static_cast<uint32_t>(memory_->byte_length()->Number());
+    uintptr_t base = EvalUint32InitExpr(seg.dest_addr);
+    size_t mem_size = memory_.is_null() ? 0 : memory_->byte_length();
     if (!in_bounds(base, seg.source_size, mem_size)) {
       thrower_->LinkError("data segment is out of bounds");
       return {};
@@ -942,8 +940,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   if (!memory_.is_null()) {
     Address mem_start = static_cast<Address>(memory_->backing_store());
-    uint32_t mem_size;
-    CHECK(memory_->byte_length()->ToUint32(&mem_size));
+    DCHECK(memory_->byte_length() <= std::numeric_limits<uint32_t>::max());
+    uint32_t mem_size = static_cast<uint32_t>(memory_->byte_length());
     LoadDataSegments(mem_start, mem_size);
 
     uint32_t old_mem_size = compiled_module_->mem_size();
@@ -1378,7 +1376,7 @@ int InstanceBuilder::ProcessImports(Handle<FixedArray> code_table,
         instance->set_memory_object(*memory);
         memory_ = Handle<JSArrayBuffer>(memory->buffer(), isolate_);
         uint32_t imported_cur_pages = static_cast<uint32_t>(
-            memory_->byte_length()->Number() / WasmModule::kPageSize);
+            memory_->byte_length() / WasmModule::kPageSize);
         if (imported_cur_pages < module_->min_mem_pages) {
           thrower_->LinkError(
               "memory import %d is smaller than maximum %u, got %u", index,
@@ -1774,8 +1772,9 @@ void InstanceBuilder::LoadTableSegments(Handle<FixedArray> code_table,
     // since initializations are not sorted by table index.
     for (auto table_init : module_->table_inits) {
       uint32_t base = EvalUint32InitExpr(table_init.offset);
-      DCHECK(in_bounds(base, static_cast<uint32_t>(table_init.entries.size()),
-                       table_instance.function_table->length()));
+      DCHECK(in_bounds(
+          base, table_init.entries.size(),
+          static_cast<unsigned>(table_instance.function_table->length())));
       for (int i = 0, e = static_cast<int>(table_init.entries.size()); i < e;
            ++i) {
         uint32_t func_index = table_init.entries[i];

@@ -7596,7 +7596,8 @@ class JSArrayBuffer: public JSObject {
   DECL_ACCESSORS(backing_store, void)
 
   // [byte_length]: length in bytes
-  DECL_ACCESSORS(byte_length, Object)
+  inline size_t byte_length() const;
+  inline void set_byte_length(size_t length);
 
   // [allocation_base]: the start of the memory allocation for this array,
   // normally equal to backing_store
