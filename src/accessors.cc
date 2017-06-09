@@ -1225,5 +1225,17 @@ Handle<AccessorInfo> Accessors::ErrorStackInfo(Isolate* isolate,
   return info;
 }
 
+#define MY_FIELDS(V, _)   \
+  V(IsAbcBit, bool, 1, _) \
+  V(IsBcdBit, bool, 1, _) \
+  V(CdeBits, int, 5, _)   \
+  V(DefBits, MutableMode, 1, _)
+
+DEFINE_BIT_FIELDS(MY_FIELDS)
+
+// STATIC_ASSERT(IsNamedExpressionBit::kShift == 0);
+// STATIC_ASSERT(IsTopLevelBit::kShift == 1);
+// STATIC_ASSERT(StartPositionBits::kShift == 2);
+
 }  // namespace internal
 }  // namespace v8
