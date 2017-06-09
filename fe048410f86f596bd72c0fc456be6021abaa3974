@@ -16,6 +16,24 @@
       "revId": "fe048410f86f596bd72c0fc456be6021abaa3974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cf973f1_86c415c0",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-09T09:27:12Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3e17e80b_2b9deb4b",
+      "revId": "fe048410f86f596bd72c0fc456be6021abaa3974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
