@@ -22,6 +22,30 @@
       "revId": "a00c39c0cb804df39603b3d5dd9d6098389240b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e158c780_fcfd81fb",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-09T13:55:05Z",
+      "side": 1,
+      "message": "Ahh right, sorry misunderstood your previous comments. Done with InternalizedNonEmptySeqString now, PTAL.",
+      "parentUuid": "fa3dcc51_599f043f",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "a00c39c0cb804df39603b3d5dd9d6098389240b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
