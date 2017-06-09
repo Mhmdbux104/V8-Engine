@@ -36,7 +36,7 @@ testFunction(123, true);
 testFunction('hello');
 testFunction(123);
 
-expected = `{\"506\":[\"Object\",\"number\",\"string\",\"number\"],\"513\":[\"undefined\",\"boolean\",\"undefined\",\"undefined\"],\"702\":[\"Object\",\"number\",\"string\",\"number\"]}`;
+expected = `{\"506\":[\"Object\",\"number\",\"string\"],\"513\":[\"undefined\",\"boolean\"],\"702\":[\"Object\",\"number\",\"string\"]}`;
 check_collect_types(testFunction, expected);
 
 testFunction(undefined);
@@ -45,7 +45,7 @@ testFunction({x: 12}, true);
 testFunction({x: 12});
 testFunction(new MyClass());
 
-expected = `{\"506\":[\"Object\",\"number\",\"string\",\"number\",\"undefined\",\"string\",\"Object\",\"Object\",\"MyClass\"],\"513\":[\"undefined\",\"boolean\",\"undefined\",\"undefined\",\"undefined\",\"boolean\",\"boolean\",\"undefined\",\"undefined\"],\"702\":[\"Object\",\"number\",\"string\",\"number\",\"undefined\",\"string\",\"Object\",\"Object\",\"MyClass\"]}`;
+expected = `{\"506\":[\"Object\",\"number\",\"string\",\"undefined\",\"MyClass\"],\"513\":[\"undefined\",\"boolean\"],\"702\":[\"Object\",\"number\",\"string\",\"undefined\",\"MyClass\"]}`;
 check_collect_types(testFunction, expected);
 
 
@@ -53,7 +53,7 @@ function testReturnOfNonVariable() {
   return 32;
 }
 testReturnOfNonVariable();
-expected = `{\"1735\":[\"number\"]}`;
+expected = `{\"1503\":[\"number\"]}`;
 check_collect_types(testReturnOfNonVariable, expected);
 
 // Return statement is reached but its expression is never really returned.
@@ -65,7 +65,7 @@ function try_finally() {
   }
 }
 try_finally();
-expected = `{\"2037\":[\"string\"]}`;
+expected = `{\"1805\":[\"string\"]}`;
 check_collect_types(try_finally, expected);
 
 // Fall-off return.
@@ -73,7 +73,7 @@ function fall_off() {
   //nothing
 }
 fall_off();
-expected = `{\"2191\":[\"undefined\"]}`;
+expected = `{\"1959\":[\"undefined\"]}`;
 check_collect_types(fall_off, expected);
 
 // Do not collect types when the function is never run.
@@ -86,5 +86,5 @@ function several_params(a, b, c, d) {
   //nothing
 }
 several_params(2, 'foo', {}, new MyClass());
-expected = `{\"2459\":[\"number\"],\"2462\":[\"string\"],\"2465\":[\"Object\"],\"2468\":[\"MyClass\"],\"2485\":[\"undefined\"]}`;
+expected = `{\"2227\":[\"number\"],\"2230\":[\"string\"],\"2233\":[\"Object\"],\"2236\":[\"MyClass\"],\"2253\":[\"undefined\"]}`;
 check_collect_types(several_params, expected);
