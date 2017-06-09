@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a849d45_50afaa6e",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-09T07:52:13Z",
+      "side": 1,
+      "message": "Leftover from debugging? Please remove.",
+      "revId": "9768ff08d1932bc445a307e88994fbe10e1c437c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed85a986_c40b2fed",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-09T07:52:13Z",
+      "side": 1,
+      "message": "nit - you can do this on a single line (without curly braces) if you like. I\u0027m easy either way.",
+      "revId": "9768ff08d1932bc445a307e88994fbe10e1c437c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2672fe8_5eb927d8",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-09T07:52:13Z",
+      "side": 1,
+      "message": "Delete second \"contain\"",
+      "revId": "9768ff08d1932bc445a307e88994fbe10e1c437c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3293f5d2_345ae36d",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-09T07:52:13Z",
+      "side": 1,
+      "message": "Replace \"set_member is now in a class of\" with \"Equivalence class is now of\"",
+      "revId": "9768ff08d1932bc445a307e88994fbe10e1c437c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

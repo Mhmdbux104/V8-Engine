@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e17e80b_2b9deb4b",
+        "filename": "src/interpreter/bytecode-register-optimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-09T07:52:13Z",
+      "side": 0,
+      "message": "Please add back newline.",
+      "revId": "fe048410f86f596bd72c0fc456be6021abaa3974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
