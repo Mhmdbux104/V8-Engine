@@ -25,10 +25,21 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+function processStack(stack) {
+  stack = stack.split("\n");
+  // We start at line 1 because the 0th line is always "Error"
+  for (var start_index = 1; start_index < stack.length; start_index++) {
+    if (stack[start_index].indexOf("mjsunit.js") === -1){
+      return "\n" + stack.slice(start_index, stack.length).join("\n");
+    }
+  }
+  return stack;
+}
+
 function MjsUnitAssertionError(message) {
   this.message = message;
   // This allows fetching the stack trace using TryCatch::StackTrace.
-  this.stack = new Error("").stack;
+  this.stack = processStack(new Error("").stack);
 }
 
 /*
