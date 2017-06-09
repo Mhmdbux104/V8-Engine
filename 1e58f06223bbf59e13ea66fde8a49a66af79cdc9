@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e71dc1a9_b1b24e06",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5121,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-09T13:09:59Z",
+      "side": 1,
+      "message": "Hmm, why is [ handled differently...\n\nShouldn\u0027t we be able to have:\n\nL: let\n[x]\n\nAlso I had to stare at this code for a long time - would it be clearer if we wrote:\n\nif ((next_next \u003d\u003d LBRACK || next_next \u003d\u003d LBRACE || .. ) \u0026\u0026 !scanner-\u003eHasAnyLineTerminatorAfterNext()) {\n  report error;\n}\nbreak;",
+      "range": {
+        "startLine": 5121,
+        "startChar": 6,
+        "endLine": 5121,
+        "endChar": 8
+      },
+      "revId": "1e58f06223bbf59e13ea66fde8a49a66af79cdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
