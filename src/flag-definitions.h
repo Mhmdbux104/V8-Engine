@@ -189,7 +189,7 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
 DEFINE_IMPLICATION(es_staging, harmony)
 
 // Features that are still work in progress (behind individual flags).
-#define HARMONY_INPROGRESS(V)                                         \
+#define HARMONY_INPROGRESS_BASE(V)                                    \
   V(harmony_array_prototype_values, "harmony Array.prototype.values") \
   V(harmony_function_sent, "harmony function.sent")                   \
   V(harmony_tailcalls, "harmony tail calls")                          \
@@ -227,8 +227,13 @@ DEFINE_IMPLICATION(es_staging, harmony)
 #define HARMONY_SHIPPING(V)                                        \
   HARMONY_SHIPPING_BASE(V)                                         \
   V(icu_case_mapping, "case mapping with ICU rather than Unibrow")
+
+#define HARMONY_INPROGRESS(V)                                  \
+  V(number_format_to_parts, "Intl.NumberFormat.formatToParts") \
+  HARMONY_INPROGRESS_BASE(V)
 #else
 #define HARMONY_SHIPPING(V) HARMONY_SHIPPING_BASE(V)
+#define HARMONY_INPROGRESS(V) HARMONY_INPROGRESS_BASE(V)
 #endif
 
 // Once a shipping feature has proved stable in the wild, it will be dropped
