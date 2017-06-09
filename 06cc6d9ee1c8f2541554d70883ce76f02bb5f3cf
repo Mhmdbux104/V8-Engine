@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f619a36c_63e46e04",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6188,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-09T13:17:04Z",
+      "side": 1,
+      "message": "kProfilerTicksOffsite is of size kIntSize (sizeof(int)). So, I think kWord32 is safe. To be very sure I can add a static assert that sizeof(int) is 4 bytes.",
+      "revId": "06cc6d9ee1c8f2541554d70883ce76f02bb5f3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
