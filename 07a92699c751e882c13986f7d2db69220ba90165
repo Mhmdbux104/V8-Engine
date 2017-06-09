@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a9ca31f_966f9b58",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-09T13:37:04Z",
+      "side": 0,
+      "message": "Drive-by, as this doesn\u0027t seem to be required any more.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "07a92699c751e882c13986f7d2db69220ba90165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

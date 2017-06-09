@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb85ad48_6dfa7dc9",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-09T13:37:04Z",
+      "side": 1,
+      "message": "This makes this CL very unexciting, but it\u0027s needed for JSObject funcs.",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "e25a45baadd15cce024838ee71c9721e9cd0ebe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
