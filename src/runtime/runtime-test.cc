@@ -864,7 +864,8 @@ RUNTIME_FUNCTION(Runtime_DeserializeWasmModule) {
   CONVERT_ARG_HANDLE_CHECKED(JSArrayBuffer, wire_bytes, 1);
 
   Address mem_start = static_cast<Address>(buffer->backing_store());
-  int mem_size = static_cast<int>(buffer->byte_length()->Number());
+  DCHECK(buffer->byte_length() <= std::numeric_limits<uint32_t>::max());
+  uint32_t mem_size = static_cast<uint32_t>(buffer->byte_length());
 
   // DeserializeWasmModule will allocate. We assume JSArrayBuffer doesn't
   // get relocated.
@@ -879,7 +880,7 @@ RUNTIME_FUNCTION(Runtime_DeserializeWasmModule) {
           isolate, &sc,
           Vector<const uint8_t>(
               reinterpret_cast<uint8_t*>(wire_bytes->backing_store()),
-              static_cast<int>(wire_bytes->byte_length()->Number())));
+              wire_bytes->byte_length()));
   if (!already_external) {
     wire_bytes->set_is_external(false);
     isolate->heap()->RegisterNewArrayBuffer(*wire_bytes);

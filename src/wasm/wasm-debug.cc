@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <limits>
 #include <unordered_map>
 
 #include "src/assembler-inl.h"
@@ -404,8 +405,8 @@ class InterpreterHandle {
 
   void UpdateMemory(JSArrayBuffer* new_memory) {
     byte* mem_start = reinterpret_cast<byte*>(new_memory->backing_store());
-    uint32_t mem_size;
-    CHECK(new_memory->byte_length()->ToUint32(&mem_size));
+    CHECK(new_memory->byte_length() <= std::numeric_limits<uint32_t>::max());
+    uint32_t mem_size = static_cast<uint32_t>(new_memory->byte_length());
     interpreter()->UpdateMemory(mem_start, mem_size);
   }
 
@@ -428,8 +429,7 @@ class InterpreterHandle {
       Handle<String> name = isolate_->factory()->InternalizeOneByteString(
           STATIC_CHAR_VECTOR("memory"));
       Handle<JSArrayBuffer> memory_buffer(instance->memory_buffer(), isolate_);
-      uint32_t byte_length;
-      CHECK(memory_buffer->byte_length()->ToUint32(&byte_length));
+      size_t byte_length = memory_buffer->byte_length();
       Handle<JSTypedArray> uint8_array = isolate_->factory()->NewJSTypedArray(
           kExternalUint8Array, memory_buffer, 0, byte_length);
       JSObject::SetOwnPropertyIgnoreAttributes(global_scope_object, name,

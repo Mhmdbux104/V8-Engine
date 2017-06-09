@@ -54,7 +54,7 @@ BUILTIN(DataViewConstructor_ConstructStub) {
 
   // 6. Let bufferByteLength be the value of buffer's [[ArrayBufferByteLength]]
   // internal slot.
-  double const buffer_byte_length = array_buffer->byte_length()->Number();
+  double const buffer_byte_length = array_buffer->byte_length();
 
   // 7. If offset > bufferByteLength, throw a RangeError exception
   if (offset->Number() > buffer_byte_length) {
@@ -188,7 +188,7 @@ MaybeHandle<Object> GetViewValue(Isolate* isolate, Handle<JSDataView> data_view,
     uint8_t bytes[sizeof(T)];
   } v;
   size_t const buffer_offset = data_view_byte_offset + get_index;
-  DCHECK_GE(NumberToSize(buffer->byte_length()), buffer_offset + sizeof(T));
+  DCHECK_GE(buffer->byte_length(), buffer_offset + sizeof(T));
   uint8_t const* const source =
       static_cast<uint8_t*>(buffer->backing_store()) + buffer_offset;
   if (NeedToFlipBytes(is_little_endian)) {
@@ -276,7 +276,7 @@ MaybeHandle<Object> SetViewValue(Isolate* isolate, Handle<JSDataView> data_view,
   } v;
   v.data = DataViewConvertValue<T>(value->Number());
   size_t const buffer_offset = data_view_byte_offset + get_index;
-  DCHECK(NumberToSize(buffer->byte_length()) >= buffer_offset + sizeof(T));
+  DCHECK(buffer->byte_length() >= buffer_offset + sizeof(T));
   uint8_t* const target =
       static_cast<uint8_t*>(buffer->backing_store()) + buffer_offset;
   if (NeedToFlipBytes(is_little_endian)) {
