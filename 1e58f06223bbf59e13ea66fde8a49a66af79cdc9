@@ -22,6 +22,30 @@
       "revId": "1e58f06223bbf59e13ea66fde8a49a66af79cdc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5cf118c_a0656518",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5121,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-09T13:30:56Z",
+      "side": 1,
+      "message": "This is specifically written in the spec: ExpressionStatement cannot start with `let [`. Otherwise, there would be a serious ambiguity. See https://tc39.github.io/ecma262/#sec-expression-statement .",
+      "parentUuid": "e71dc1a9_b1b24e06",
+      "range": {
+        "startLine": 5121,
+        "startChar": 6,
+        "endLine": 5121,
+        "endChar": 8
+      },
+      "revId": "1e58f06223bbf59e13ea66fde8a49a66af79cdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
