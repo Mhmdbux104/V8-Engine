@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "818bdfd7_28989448",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-09T12:48:55Z",
+      "side": 1,
+      "message": "yes :), if you have motivation, please update all the users of this in a separate CL, otherwise this helper will not spread...",
+      "revId": "331c5984599560dfdb4fa7a0d75d36dc151cfb93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
