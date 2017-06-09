@@ -6127,8 +6127,14 @@ void JSArrayBuffer::set_backing_store(void* value, WriteBarrierMode mode) {
   WRITE_INTPTR_FIELD(this, kBackingStoreOffset, ptr);
 }
 
+size_t JSArrayBuffer::byte_length() const {
+  return *reinterpret_cast<const size_t*>(
+      FIELD_ADDR_CONST(this, kByteLengthOffset));
+}
 
-ACCESSORS(JSArrayBuffer, byte_length, Object, kByteLengthOffset)
+void JSArrayBuffer::set_byte_length(size_t length) {
+  (*reinterpret_cast<size_t*>(FIELD_ADDR(this, kByteLengthOffset))) = length;
+}
 
 void* JSArrayBuffer::allocation_base() const {
   intptr_t ptr = READ_INTPTR_FIELD(this, kAllocationBaseOffset);

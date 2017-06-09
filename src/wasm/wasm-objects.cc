@@ -345,13 +345,13 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
                                        Handle<JSArrayBuffer> old_buffer,
                                        uint32_t pages, uint32_t max_pages) {
   Address old_mem_start = nullptr;
-  uint32_t old_size = 0;
+  size_t old_size = 0;
   if (!old_buffer.is_null()) {
     old_mem_start = static_cast<Address>(old_buffer->backing_store());
-    CHECK(old_buffer->byte_length()->ToUint32(&old_size));
+    old_size = old_buffer->byte_length();
   }
   DCHECK_EQ(0, old_size % WasmModule::kPageSize);
-  uint32_t old_pages = old_size / WasmModule::kPageSize;
+  size_t old_pages = old_size / WasmModule::kPageSize;
   DCHECK_GE(std::numeric_limits<uint32_t>::max(),
             old_size + pages * WasmModule::kPageSize);
   if (old_pages > max_pages || pages > max_pages - old_pages) {
@@ -389,7 +389,8 @@ void UncheckedUpdateInstanceMemory(Isolate* isolate,
                                    Address old_mem_start, uint32_t old_size) {
   DCHECK(instance->has_memory_buffer());
   Handle<JSArrayBuffer> mem_buffer(instance->memory_buffer());
-  uint32_t new_size = mem_buffer->byte_length()->Number();
+  DCHECK(mem_buffer->byte_length() <= std::numeric_limits<uint32_t>::max());
+  uint32_t new_size = static_cast<uint32_t>(mem_buffer->byte_length());
   Address new_mem_start = static_cast<Address>(mem_buffer->backing_store());
   DCHECK_NOT_NULL(new_mem_start);
   Zone specialization_zone(isolate->allocator(), ZONE_NAME);
@@ -427,9 +428,9 @@ DEFINE_OPTIONAL_OBJ_ACCESSORS(WasmMemoryObject, instances_link, kInstancesLink,
                               WasmInstanceWrapper)
 
 uint32_t WasmMemoryObject::current_pages() {
-  uint32_t byte_length;
-  CHECK(buffer()->byte_length()->ToUint32(&byte_length));
-  return byte_length / wasm::WasmModule::kPageSize;
+  size_t num_pages = buffer()->byte_length() / wasm::WasmModule::kPageSize;
+  DCHECK(num_pages <= std::numeric_limits<uint32_t>::max());
+  return static_cast<uint32_t>(num_pages);
 }
 
 bool WasmMemoryObject::has_maximum_pages() {
@@ -470,8 +471,8 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
                                Handle<WasmMemoryObject> memory_object,
                                uint32_t pages) {
   Handle<JSArrayBuffer> old_buffer(memory_object->buffer());
-  uint32_t old_size = 0;
-  CHECK(old_buffer->byte_length()->ToUint32(&old_size));
+  size_t old_size = old_buffer->byte_length();
+  DCHECK(old_size <= std::numeric_limits<uint32_t>::max());
   Handle<JSArrayBuffer> new_buffer;
   // Return current size if grow by 0.
   if (pages == 0) {
@@ -485,7 +486,7 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
       memory_object->set_buffer(*new_buffer);
     }
     DCHECK_EQ(0, old_size % WasmModule::kPageSize);
-    return old_size / WasmModule::kPageSize;
+    return static_cast<int32_t>(old_size / WasmModule::kPageSize);
   }
   if (!memory_object->has_instances_link()) {
     // Memory object does not have an instance associated with it, just grow
@@ -513,19 +514,21 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
     DCHECK(!instance_wrapper->has_previous());
     SetInstanceMemory(isolate, instance, new_buffer);
     Address old_mem_start = static_cast<Address>(old_buffer->backing_store());
-    UncheckedUpdateInstanceMemory(isolate, instance, old_mem_start, old_size);
+    UncheckedUpdateInstanceMemory(isolate, instance, old_mem_start,
+                                  static_cast<uint32_t>(old_size));
     while (instance_wrapper->has_next()) {
       instance_wrapper = instance_wrapper->next_wrapper();
       DCHECK(WasmInstanceWrapper::IsWasmInstanceWrapper(*instance_wrapper));
       Handle<WasmInstanceObject> instance = instance_wrapper->instance_object();
       DCHECK(IsWasmInstance(*instance));
       SetInstanceMemory(isolate, instance, new_buffer);
-      UncheckedUpdateInstanceMemory(isolate, instance, old_mem_start, old_size);
+      UncheckedUpdateInstanceMemory(isolate, instance, old_mem_start,
+                                    static_cast<uint32_t>(old_size));
     }
   }
   memory_object->set_buffer(*new_buffer);
   DCHECK_EQ(0, old_size % WasmModule::kPageSize);
-  return old_size / WasmModule::kPageSize;
+  return static_cast<int32_t>(old_size / WasmModule::kPageSize);
 }
 
 DEFINE_OBJ_ACCESSORS(WasmInstanceObject, compiled_module, kCompiledModule,
@@ -604,9 +607,10 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
 
 int32_t WasmInstanceObject::GetMemorySize() {
   if (!has_memory_buffer()) return 0;
-  uint32_t bytes = memory_buffer()->byte_length()->Number();
+  size_t bytes = memory_buffer()->byte_length();
   DCHECK_EQ(0, bytes % WasmModule::kPageSize);
-  return bytes / WasmModule::kPageSize;
+  DCHECK(bytes <= std::numeric_limits<int32_t>::max());
+  return static_cast<int32_t>(bytes / WasmModule::kPageSize);
 }
 
 int32_t WasmInstanceObject::GrowMemory(Isolate* isolate,
@@ -619,12 +623,12 @@ int32_t WasmInstanceObject::GrowMemory(Isolate* isolate,
   }
 
   // No other instances to grow, grow just the one.
-  uint32_t old_size = 0;
+  size_t old_size = 0;
   Address old_mem_start = nullptr;
   Handle<JSArrayBuffer> old_buffer;
   if (instance->has_memory_buffer()) {
     old_buffer = handle(instance->memory_buffer(), isolate);
-    old_size = old_buffer->byte_length()->Number();
+    old_size = old_buffer->byte_length();
     old_mem_start = static_cast<Address>(old_buffer->backing_store());
   }
   uint32_t max_pages = instance->GetMaxMemoryPages();
@@ -632,9 +636,10 @@ int32_t WasmInstanceObject::GrowMemory(Isolate* isolate,
       GrowMemoryBuffer(isolate, old_buffer, pages, max_pages);
   if (buffer.is_null()) return -1;
   SetInstanceMemory(isolate, instance, buffer);
-  UncheckedUpdateInstanceMemory(isolate, instance, old_mem_start, old_size);
+  UncheckedUpdateInstanceMemory(isolate, instance, old_mem_start,
+                                static_cast<uint32_t>(old_size));
   DCHECK_EQ(0, old_size % WasmModule::kPageSize);
-  return old_size / WasmModule::kPageSize;
+  return static_cast<int32_t>(old_size / WasmModule::kPageSize);
 }
 
 uint32_t WasmInstanceObject::GetMaxMemoryPages() {
@@ -1100,17 +1105,18 @@ void WasmCompiledModule::SetSpecializationMemInfoFrom(
     Factory* factory, Handle<WasmCompiledModule> compiled_module,
     Handle<JSArrayBuffer> buffer) {
   DCHECK(!buffer.is_null());
-  size_t start_address = reinterpret_cast<size_t>(buffer->backing_store());
-  uint32_t size = static_cast<uint32_t>(buffer->byte_length()->Number());
+  uintptr_t start_address = reinterpret_cast<size_t>(buffer->backing_store());
+  size_t size = buffer->byte_length();
+  DCHECK(size <= std::numeric_limits<uint32_t>::max());
   if (!compiled_module->has_embedded_mem_start()) {
     DCHECK(!compiled_module->has_embedded_mem_size());
     WasmCompiledModule::recreate_embedded_mem_start(compiled_module, factory,
                                                     start_address);
     WasmCompiledModule::recreate_embedded_mem_size(compiled_module, factory,
-                                                   size);
+                                                   static_cast<uint32_t>(size));
   } else {
     compiled_module->set_embedded_mem_start(start_address);
-    compiled_module->set_embedded_mem_size(size);
+    compiled_module->set_embedded_mem_size(static_cast<uint32_t>(size));
   }
 }
 

@@ -468,10 +468,7 @@ bool wasm::IsWasmCodegenAllowed(Isolate* isolate, Handle<Context> context) {
 void wasm::DetachWebAssemblyMemoryBuffer(Isolate* isolate,
                                          Handle<JSArrayBuffer> buffer,
                                          bool free_memory) {
-  int64_t byte_length =
-      buffer->byte_length()->IsNumber()
-          ? static_cast<uint32_t>(buffer->byte_length()->Number())
-          : 0;
+  size_t byte_length = buffer->byte_length();
   if (buffer.is_null() || byte_length == 0) return;
   const bool is_external = buffer->is_external();
   DCHECK(!buffer->is_neuterable());
@@ -1015,7 +1012,11 @@ void LazyCompilationOrchestrator::CompileFunction(
   if (instance->has_memory_buffer()) {
     Address mem_start =
         reinterpret_cast<Address>(instance->memory_buffer()->backing_store());
-    int mem_size = instance->memory_buffer()->byte_length()->Number();
+
+    DCHECK(instance->memory_buffer()->byte_length() <=
+           std::numeric_limits<uint32_t>::max());
+    uint32_t mem_size =
+        static_cast<uint32_t>(instance->memory_buffer()->byte_length());
     DCHECK_IMPLIES(mem_size == 0, mem_start == nullptr);
     if (mem_size > 0) {
       code_specialization.RelocateMemoryReferences(nullptr, 0, mem_start,
