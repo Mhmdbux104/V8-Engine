@@ -45,6 +45,8 @@ static const int kOSRCodeSizeAllowancePerTick =
     4 * FullCodeGenerator::kCodeSizeMultiplier;
 static const int kOSRCodeSizeAllowancePerTickIgnition =
     2 * interpreter::Interpreter::kCodeSizeMultiplier;
+static const int kCodeSizeAllowancePerTickIgnition =
+    30 * interpreter::Interpreter::kCodeSizeMultiplier;
 
 // Maximum size in bytes of generated code for a function to be optimized
 // the very first time it is seen on the stack.
@@ -57,7 +59,7 @@ static const int kMaxSizeEarlyOptIgnition =
 // We aren't using the code size multiplier here because there is no
 // "kMaxSizeOpt" with which we would need to normalize. This constant is
 // only for optimization decisions coming into TurboFan from Ignition.
-static const int kMaxSizeOptIgnition = 60 * KB;
+// static const int kMaxSizeOptIgnition = 60 * KB;
 
 #define OPTIMIZATION_REASON_LIST(V)                            \
   V(DoNotOptimize, "do not optimize")                          \
@@ -372,29 +374,11 @@ OptimizationReason RuntimeProfiler::ShouldOptimizeIgnition(
   SharedFunctionInfo* shared = function->shared();
   int ticks = shared->profiler_ticks();
 
-  if (shared->bytecode_array()->Size() > kMaxSizeOptIgnition) {
-    return OptimizationReason::kDoNotOptimize;
-  }
-
-  if (ticks >= kProfilerTicksBeforeOptimization) {
-    int typeinfo, generic, total, type_percentage, generic_percentage;
-    GetICCounts(function, &typeinfo, &generic, &total, &type_percentage,
-                &generic_percentage);
-    if (type_percentage >= FLAG_type_info_threshold) {
-      // If this particular function hasn't had any ICs patched for enough
-      // ticks, optimize it now.
-      return OptimizationReason::kHotAndStable;
-    } else if (ticks >= kTicksWhenNotEnoughTypeInfo) {
-      return OptimizationReason::kHotWithoutMuchTypeInfo;
-    } else {
-      if (FLAG_trace_opt_verbose) {
-        PrintF("[not yet optimizing ");
-        function->PrintName();
-        PrintF(", not enough type info: %d/%d (%d%%)]\n", typeinfo, total,
-               type_percentage);
-      }
-      return OptimizationReason::kDoNotOptimize;
-    }
+  int ticks_for_optimization =
+      kProfilerTicksBeforeOptimization +
+      (shared->bytecode_array()->Size() / kCodeSizeAllowancePerTickIgnition);
+  if (ticks >= ticks_for_optimization) {
+    return OptimizationReason::kHotAndStable;
   } else if (!any_ic_changed_ &&
              shared->bytecode_array()->Size() < kMaxSizeEarlyOptIgnition) {
     // If no IC was patched since the last tick and this function is very
