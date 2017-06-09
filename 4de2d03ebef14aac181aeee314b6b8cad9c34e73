@@ -236,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "ce5d0d91_f0835011",
+        "filename": "test/inspector/type-profiler/type-profile-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-06-09T12:34:56Z",
+      "side": 1,
+      "message": "Fixed it, we now do not collect duplicates.",
+      "parentUuid": "31e9d2d0_9ec22389",
+      "range": {
+        "startLine": 76,
+        "startChar": 47,
+        "endLine": 76,
+        "endChar": 53
+      },
+      "revId": "4de2d03ebef14aac181aeee314b6b8cad9c34e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6cf4457_b0bf56a1",
         "filename": "test/inspector/type-profiler/type-profile-with-classes-expected.txt",
         "patchSetId": 4
