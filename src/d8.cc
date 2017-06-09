@@ -2683,7 +2683,7 @@ bool Shell::SetOptions(int argc, char* argv[]) {
       } else if (strncmp(value, "=none", 6) == 0) {
         options.compile_options = v8::ScriptCompiler::kNoCompileOptions;
       } else {
-        printf("Unknown option to --cache.\n");
+        printf("Unknown option to --cache\n");
         return false;
       }
       argv[i] = NULL;
@@ -2720,7 +2720,12 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     } else if (strcmp(str, "--module") == 0) {
       // Pass on to SourceGroup, which understands this option.
     } else if (strncmp(argv[i], "--", 2) == 0) {
+#ifdef DEBUG
+      printf("Error: unknown flag %s\n", argv[i]);
+      Shell::Exit(1);
+#else
       printf("Warning: unknown flag %s.\nTry --help for options\n", argv[i]);
+#endif
     } else if (strcmp(str, "-e") == 0 && i + 1 < argc) {
       options.script_executed = true;
     } else if (strncmp(str, "-", 1) != 0) {
