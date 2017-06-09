@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cba154f9_5fd6ed42",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-09T17:00:56Z",
+      "side": 1,
+      "message": "Bug on big endian platforms: kCompilerHintsSize was removed.",
+      "range": {
+        "startLine": 604,
+        "startChar": 26,
+        "endLine": 604,
+        "endChar": 44
+      },
+      "revId": "3b16f6769f1abba21c3afe61c113832f35b56d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
