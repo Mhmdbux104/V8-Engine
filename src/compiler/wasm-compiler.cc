@@ -3929,7 +3929,7 @@ WasmCompilationUnit::WasmCompilationUnit(Isolate* isolate,
       func_body_(body),
       func_name_(name),
       is_sync_(is_sync),
-      graph_zone_(new Zone(isolate->allocator(), ZONE_NAME)),
+      graph_zone_(new Zone(isolate->allocator(), ZONE_NAME, 0)),
       jsgraph_(new (graph_zone()) JSGraph(
           isolate, new (graph_zone()) Graph(graph_zone()),
           new (graph_zone()) CommonOperatorBuilder(graph_zone()), nullptr,
@@ -3938,7 +3938,7 @@ WasmCompilationUnit::WasmCompilationUnit(Isolate* isolate,
               graph_zone(), MachineType::PointerRepresentation(),
               InstructionSelector::SupportedMachineOperatorFlags(),
               InstructionSelector::AlignmentRequirements()))),
-      compilation_zone_(isolate->allocator(), ZONE_NAME),
+      compilation_zone_(isolate->allocator(), ZONE_NAME, 0),
       info_(GetDebugName(&compilation_zone_, name, index), isolate,
             &compilation_zone_, Code::ComputeFlags(Code::WASM_FUNCTION)),
       func_index_(index),
@@ -3956,6 +3956,9 @@ void WasmCompilationUnit::InitializeHandles() {
 
 void WasmCompilationUnit::ExecuteCompilation() {
   DCHECK(handles_initialized_);
+  graph_zone()->ResetMinSegmentSize();
+  compilation_zone_.ResetMinSegmentSize();
+
   if (is_sync_) {
     // TODO(karlschimpf): Make this work when asynchronous.
     // https://bugs.chromium.org/p/v8/issues/detail?id=6361
@@ -4020,6 +4023,8 @@ void WasmCompilationUnit::ExecuteCompilationInternal() {
         static_cast<unsigned>(func_body_.end - func_body_.start), decode_ms,
         node_count, pipeline_ms);
   }
+  // The graph zone is about to get out of scope. Avoid invalid references.
+  jsgraph_ = nullptr;
 }
 
 Handle<Code> WasmCompilationUnit::FinishCompilation(
