@@ -76,8 +76,8 @@ class WasmCompilationUnit final {
   // The graph zone is deallocated at the end of ExecuteCompilation.
   std::unique_ptr<Zone> graph_zone_;
   JSGraph* jsgraph_;
-  Zone compilation_zone_;
-  CompilationInfo info_;
+  std::unique_ptr<Zone> compilation_zone_;
+  std::unique_ptr<CompilationInfo> info_;
   std::unique_ptr<CompilationJob> job_;
   int func_index_;
   wasm::Result<wasm::DecodeStruct*> graph_construction_result_;
@@ -85,9 +85,6 @@ class WasmCompilationUnit final {
 #if DEBUG
   bool handles_initialized_ = false;
 #endif  // DEBUG
-  ZoneVector<trap_handler::ProtectedInstructionData>
-      protected_instructions_;  // Instructions that are protected by the signal
-                                // handler.
 
   void ExecuteCompilationInternal();
 
