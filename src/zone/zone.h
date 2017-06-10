@@ -37,7 +37,8 @@ namespace internal {
 // from multi-threaded code.
 class V8_EXPORT_PRIVATE Zone final {
  public:
-  Zone(AccountingAllocator* allocator, const char* name);
+  Zone(AccountingAllocator* allocator, const char* name,
+       size_t min_size = kMinimumSegmentSize);
   ~Zone();
 
   // Allocate 'size' bytes of memory in the Zone; expands the Zone by
@@ -64,6 +65,7 @@ class V8_EXPORT_PRIVATE Zone final {
   size_t allocation_size() const { return allocation_size_; }
 
   AccountingAllocator* allocator() const { return allocator_; }
+  void ResetMinSegmentSize() { min_segment_size_ = kMinimumSegmentSize; }
 
  private:
   // All pointers returned from New() are 8-byte aligned.
@@ -110,6 +112,7 @@ class V8_EXPORT_PRIVATE Zone final {
   Segment* segment_head_;
   const char* name_;
   bool sealed_;
+  size_t min_segment_size_;
 };
 
 // ZoneObject is an abstraction that helps define classes of objects

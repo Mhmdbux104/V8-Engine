@@ -3894,6 +3894,7 @@ Vector<const char> GetDebugName(Zone* zone, wasm::WasmName name, int index) {
   if (!name.is_empty()) {
     return name;
   }
+#if DEBUG
   constexpr int kBufferLength = 15;
 
   EmbeddedVector<char, kBufferLength> name_vector;
@@ -3903,6 +3904,9 @@ Vector<const char> GetDebugName(Zone* zone, wasm::WasmName name, int index) {
   char* index_name = zone->NewArray<char>(name_len);
   memcpy(index_name, name_vector.start(), name_len);
   return Vector<const char>(index_name, name_len);
+#else
+  return {nullptr, 0};
+#endif
 }
 }  // namespace
 
@@ -3929,7 +3933,7 @@ WasmCompilationUnit::WasmCompilationUnit(Isolate* isolate,
       func_body_(body),
       func_name_(name),
       is_sync_(is_sync),
-      graph_zone_(new Zone(isolate->allocator(), ZONE_NAME)),
+      graph_zone_(new Zone(isolate->allocator(), ZONE_NAME, 0)),
       jsgraph_(new (graph_zone()) JSGraph(
           isolate, new (graph_zone()) Graph(graph_zone()),
           new (graph_zone()) CommonOperatorBuilder(graph_zone()), nullptr,
@@ -3938,11 +3942,9 @@ WasmCompilationUnit::WasmCompilationUnit(Isolate* isolate,
               graph_zone(), MachineType::PointerRepresentation(),
               InstructionSelector::SupportedMachineOperatorFlags(),
               InstructionSelector::AlignmentRequirements()))),
-      compilation_zone_(isolate->allocator(), ZONE_NAME),
-      info_(GetDebugName(&compilation_zone_, name, index), isolate,
-            &compilation_zone_, Code::ComputeFlags(Code::WASM_FUNCTION)),
-      func_index_(index),
-      protected_instructions_(&compilation_zone_) {}
+      compilation_zone_(nullptr),
+      info_(nullptr),
+      func_index_(index) {}
 
 void WasmCompilationUnit::InitializeHandles() {
   // Create and cache this node in the main thread, which contains a handle to
@@ -3956,6 +3958,7 @@ void WasmCompilationUnit::InitializeHandles() {
 
 void WasmCompilationUnit::ExecuteCompilation() {
   DCHECK(handles_initialized_);
+  graph_zone()->ResetMinSegmentSize();
   if (is_sync_) {
     // TODO(karlschimpf): Make this work when asynchronous.
     // https://bugs.chromium.org/p/v8/issues/detail?id=6361
@@ -3994,16 +3997,24 @@ void WasmCompilationUnit::ExecuteCompilationInternal() {
     pipeline_timer.Start();
   }
 
+  compilation_zone_.reset(new Zone(isolate_->allocator(), ZONE_NAME));
+
   // Run the compiler pipeline to generate machine code.
   CallDescriptor* descriptor = wasm::ModuleEnv::GetWasmCallDescriptor(
-      &compilation_zone_, func_body_.sig);
+      compilation_zone_.get(), func_body_.sig);
   if (jsgraph_->machine()->Is32()) {
-    descriptor =
-        module_env_->GetI32WasmCallDescriptor(&compilation_zone_, descriptor);
+    descriptor = module_env_->GetI32WasmCallDescriptor(compilation_zone_.get(),
+                                                       descriptor);
   }
+  info_.reset(new CompilationInfo(
+      GetDebugName(compilation_zone_.get(), func_name_, func_index_), isolate_,
+      compilation_zone_.get(), Code::ComputeFlags(Code::WASM_FUNCTION)));
+  ZoneVector<trap_handler::ProtectedInstructionData> protected_instructions(
+      compilation_zone_.get());
+
   job_.reset(Pipeline::NewWasmCompilationJob(
-      &info_, jsgraph_, descriptor, source_positions, &protected_instructions_,
-      !module_env_->module->is_wasm()));
+      info_.get(), jsgraph_, descriptor, source_positions,
+      &protected_instructions, !module_env_->module->is_wasm()));
   ok_ = job_->ExecuteJob() == CompilationJob::SUCCEEDED;
   // TODO(bradnelson): Improve histogram handling of size_t.
   if (is_sync_)
@@ -4020,6 +4031,8 @@ void WasmCompilationUnit::ExecuteCompilationInternal() {
         static_cast<unsigned>(func_body_.end - func_body_.start), decode_ms,
         node_count, pipeline_ms);
   }
+  // The graph zone is about to get out of scope. Avoid invalid references.
+  jsgraph_ = nullptr;
 }
 
 Handle<Code> WasmCompilationUnit::FinishCompilation(
@@ -4047,7 +4060,7 @@ Handle<Code> WasmCompilationUnit::FinishCompilation(
   if (job_->FinalizeJob() != CompilationJob::SUCCEEDED) {
     return Handle<Code>::null();
   }
-  Handle<Code> code = info_.code();
+  Handle<Code> code = info_->code();
   DCHECK(!code.is_null());
 
   if (isolate_->logger()->is_logging_code_events() ||
