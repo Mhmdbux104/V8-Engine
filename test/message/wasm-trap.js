@@ -8,6 +8,7 @@ load("test/mjsunit/wasm/wasm-constants.js");
 load("test/mjsunit/wasm/wasm-module-builder.js");
 
 var builder = new WasmModuleBuilder();
+builder.setName('trap-test');
 builder.addFunction('main', kSig_i_v)
     .addBody([kExprI32Const, 2, kExprI32Const, 0, kExprI32DivU])
     .exportFunc();
