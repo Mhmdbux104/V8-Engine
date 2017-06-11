@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a0e5a3f_492a124c",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7785,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-11T11:07:48Z",
+      "side": 1,
+      "message": "For consistency, please just use {self-\u003ebyte_length()} below (there is only this single use).",
+      "revId": "25dfdc0c124f238f83ad897d6154d5df54271647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa580e83_378c3b52",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7996,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-11T11:07:48Z",
+      "side": 1,
+      "message": "For consistency, you should either also extract {selc-\u003ebacking_store} up here, or use {self-\u003ebyte_length()} directly below.",
+      "revId": "25dfdc0c124f238f83ad897d6154d5df54271647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a10075ef_772a9707",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-11T11:07:48Z",
+      "side": 1,
+      "message": "This can allocate, so you should replace the SealHandleScope by a HandleScope.\nOr (if performance matters), check if it fits in a Smi first, and only create the HandleScope if not.",
+      "revId": "25dfdc0c124f238f83ad897d6154d5df54271647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8612a4_488e5a96",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-11T11:07:48Z",
+      "side": 1,
+      "message": "I think you don\u0027t need the default template arguments. The compiler should always be able to deduce this from the actual arguments.\nAlso, we have to be very careful about integer overflows here. Especially if the types are not guaranteed to be unsigned any more. For signed offset and unsigned size, for example, \"offset + size \u003e\u003d offset\" if always true.\nWhat about:\noffset \u003c\u003d upper \u0026\u0026 size \u003c\u003d upper - offset",
+      "revId": "25dfdc0c124f238f83ad897d6154d5df54271647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4895f55f_ae6aebb3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-11T11:07:48Z",
+      "side": 1,
+      "message": "{WasmMemoryObject::maximum_pages} sais:\n  int32_t maximum_pages();  // Returns \u003c 0 if there is no maximum.\nI think we should not rely on the fact that the wrapped-around value is probably \u003e FLAG_wasm_max_mem_pages.\nSo you should additionally check for {receiver-\u003ehas_maximum_pages()} in the condition below.",
+      "revId": "25dfdc0c124f238f83ad897d6154d5df54271647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87820695_24fa0ebc",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-11T11:07:48Z",
+      "side": 1,
+      "message": "This will fail if we raise the memory limit to 2GB. Above, you just check against the uint32_t limit, I think this would also be enough here.",
+      "revId": "25dfdc0c124f238f83ad897d6154d5df54271647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c70c919_2598c6a9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-11T11:07:48Z",
+      "side": 1,
+      "message": "Please add another bounds check before this cast.",
+      "revId": "25dfdc0c124f238f83ad897d6154d5df54271647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5253669_b6a28b54",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-11T11:07:48Z",
+      "side": 1,
+      "message": "Why did you change the type of {start_address}? It\u0027s inconsistent with the reinterpret_cast now.",
+      "revId": "25dfdc0c124f238f83ad897d6154d5df54271647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
