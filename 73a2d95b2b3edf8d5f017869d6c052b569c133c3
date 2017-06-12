@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c70667dc_b901f135",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18910,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-12T08:41:07Z",
+      "side": 1,
+      "message": "performance nit: deref the key and wrap the whole loop in\n\n{\n  DissallowHeapAllocation no_gc;\n  Object* raw_key \u003d *key;\n  while(...) \n  ...\n}",
+      "revId": "73a2d95b2b3edf8d5f017869d6c052b569c133c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97fd615d_b37d5d85",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-12T08:41:07Z",
+      "side": 1,
+      "message": "not a real issue, but NumberOfBuckets should probably protected as it\u0027s an internal property of Map/Set.",
+      "revId": "73a2d95b2b3edf8d5f017869d6c052b569c133c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8384c221_16ec8dfd",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-12T08:41:07Z",
+      "side": 1,
+      "message": "Can you add an example with an object which has the same hash? (yes, yes I\u0027m always asking for the same things :P)",
+      "revId": "73a2d95b2b3edf8d5f017869d6c052b569c133c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
