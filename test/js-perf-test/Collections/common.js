@@ -26,6 +26,7 @@ function SetupStringKeys() {
 function SetupObjectKeys() {
   keys = new Array(N * 2);
   for (var i = 0; i < N * 2; i++) {
-    keys[i] = {};
+    // Give each key its own shape.
+    keys[i] = {['a' + i]: i};
   }
 }
