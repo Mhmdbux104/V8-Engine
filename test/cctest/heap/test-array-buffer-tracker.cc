@@ -114,7 +114,7 @@ TEST(ArrayBuffer_ScavengeAndMC) {
 }
 
 TEST(ArrayBuffer_Compaction) {
-  if (!FLAG_never_compact) return;
+  if (FLAG_never_compact) return;
   FLAG_concurrent_marking = false;
   FLAG_stress_incremental_marking = false;
   FLAG_manual_evacuation_candidates_selection = true;
