@@ -48,6 +48,7 @@ class V8_EXPORT_PRIVATE JSGraph : public NON_EXPORTED_BASE(ZoneObject) {
                            SaveFPRegsMode save_doubles = kDontSaveFPRegs,
                            ArgvMode argv_mode = kArgvOnStack,
                            bool builtin_exit_frame = false);
+  void CacheCEntryStub1Constant(Handle<Code> code);
   Node* EmptyFixedArrayConstant();
   Node* EmptyStringConstant();
   Node* FixedArrayMapConstant();

@@ -53,7 +53,6 @@ class WasmCompilationUnit final {
                       wasm::FunctionBody body, wasm::WasmName name, int index,
                       bool is_sync = true);
 
-  Zone* graph_zone() { return graph_zone_.get(); }
   int func_index() const { return func_index_; }
 
   void InitializeHandles();
@@ -74,20 +73,14 @@ class WasmCompilationUnit final {
   wasm::WasmName func_name_;
   bool is_sync_;
   // The graph zone is deallocated at the end of ExecuteCompilation.
-  std::unique_ptr<Zone> graph_zone_;
-  JSGraph* jsgraph_;
-  Zone compilation_zone_;
-  CompilationInfo info_;
+  JSGraph* jsgraph_ = nullptr;
+  std::unique_ptr<Zone> compilation_zone_;
+  std::unique_ptr<CompilationInfo> info_;
   std::unique_ptr<CompilationJob> job_;
+  Handle<Code> centry_stub_;
   int func_index_;
   wasm::Result<wasm::DecodeStruct*> graph_construction_result_;
   bool ok_ = true;
-#if DEBUG
-  bool handles_initialized_ = false;
-#endif  // DEBUG
-  ZoneVector<trap_handler::ProtectedInstructionData>
-      protected_instructions_;  // Instructions that are protected by the signal
-                                // handler.
 
   void ExecuteCompilationInternal();
 
