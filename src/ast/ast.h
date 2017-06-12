@@ -183,7 +183,8 @@ class AstProperties final BASE_EMBEDDED {
 DEFINE_OPERATORS_FOR_FLAGS(AstProperties::Flags)
 
 struct SourceRange {
-  SourceRange() : start(kNoSourcePosition), end(kNoSourcePosition) {}
+  SourceRange() : SourceRange(kNoSourcePosition, kNoSourcePosition) {}
+  SourceRange(int start, int end) : start(start), end(end) {}
   bool IsEmpty() const { return start == kNoSourcePosition; }
   int32_t start, end;
 };
@@ -547,6 +548,11 @@ class IterationStatement : public BreakableStatement {
   void set_body(Statement* s) { body_ = s; }
 
   SourceRange body_range() const { return body_range_; }
+  SourceRange continuation_range() const {
+    return body_range_.IsEmpty()
+               ? SourceRange()
+               : SourceRange(body_range_.end + 1, kNoSourcePosition);
+  }
 
   int suspend_count() const { return suspend_count_; }
   int first_suspend_id() const { return first_suspend_id_; }
@@ -1014,6 +1020,13 @@ class IfStatement final : public Statement {
 
   SourceRange then_range() const { return then_range_; }
   SourceRange else_range() const { return else_range_; }
+  SourceRange continuation_range() const {
+    SourceRange trailing_range =
+        HasElseStatement() ? else_range() : then_range();
+    return trailing_range.IsEmpty()
+               ? SourceRange()
+               : SourceRange(trailing_range.end + 1, kNoSourcePosition);
+  }
 
   void set_condition(Expression* e) { condition_ = e; }
   void set_then_statement(Statement* s) { then_statement_ = s; }
