@@ -22,6 +22,30 @@
       "revId": "a55cc2ea18036d46614d5d102e7f1c23300f3b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e18317ca_c95f94ee",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-12T21:17:23Z",
+      "side": 1,
+      "message": "Done-ish.\n\nThis helper function was more useful in a previous version of the CL, before I factored out the other helpers below. I\u0027ve replaced both calls with direct calls to JSReceiver::GetIdentityHash().",
+      "parentUuid": "703eb2d3_1a8db947",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "a55cc2ea18036d46614d5d102e7f1c23300f3b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
