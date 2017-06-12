@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59c0465e_ce6ae88f",
+        "filename": "src/contexts.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-12T14:53:55Z",
+      "side": 1,
+      "message": "Please add a comment: \n/* All *_FUNCTION_MAP_INDEX definitions must remain together. */\nWhat about WASM_FUNCTION_MAP_INDEX?",
+      "range": {
+        "startLine": 346,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 29
+      },
+      "revId": "b8e1b959259aa85e7cb713ec774a5901e397d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a5e57b0_bbc7b125",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-12T14:53:55Z",
+      "side": 1,
+      "message": "DECL_INT_ACCESSORS?",
+      "range": {
+        "startLine": 334,
+        "startChar": 2,
+        "endLine": 334,
+        "endChar": 39
+      },
+      "revId": "b8e1b959259aa85e7cb713ec774a5901e397d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
