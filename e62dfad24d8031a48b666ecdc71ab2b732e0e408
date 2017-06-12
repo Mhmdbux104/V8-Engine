@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5783aed1_5bcb538e",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-12T16:01:37Z",
+      "side": 1,
+      "message": "this was in line 733 on the left.",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 20
+      },
+      "revId": "e62dfad24d8031a48b666ecdc71ab2b732e0e408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f1c07ed_e746f1b6",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-12T16:01:37Z",
+      "side": 1,
+      "message": "this was in line 1029 on the left, taken over verbatim.",
+      "range": {
+        "startLine": 697,
+        "startChar": 2,
+        "endLine": 697,
+        "endChar": 20
+      },
+      "revId": "e62dfad24d8031a48b666ecdc71ab2b732e0e408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03deda11_daa1c0c3",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-12T16:01:37Z",
+      "side": 0,
+      "message": "this corresponds to line 491 now.",
+      "range": {
+        "startLine": 543,
+        "startChar": 8,
+        "endLine": 543,
+        "endChar": 30
+      },
+      "revId": "f555a6922dd1b425ed845370cd01428b3ba46f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c27ab19_3e74b710",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-12T16:01:37Z",
+      "side": 0,
+      "message": "line 502",
+      "range": {
+        "startLine": 568,
+        "startChar": 12,
+        "endLine": 568,
+        "endChar": 34
+      },
+      "revId": "f555a6922dd1b425ed845370cd01428b3ba46f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad4c38d0_72124209",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-12T16:01:37Z",
+      "side": 0,
+      "message": "line 521",
+      "range": {
+        "startLine": 613,
+        "startChar": 12,
+        "endLine": 613,
+        "endChar": 37
+      },
+      "revId": "f555a6922dd1b425ed845370cd01428b3ba46f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
