@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e704fcda_98e28b30",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9562,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-12T11:59:26Z",
+      "side": 1,
+      "message": "Done. WireBytesRef is a class now.",
+      "parentUuid": "2242f8a3_976094c4",
+      "revId": "822b5c005274d94433ca48cecbc2c7a25b18492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5946b550_b424b344",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "822b5c005274d94433ca48cecbc2c7a25b18492e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab56105_d099d6a1",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-12T11:59:26Z",
+      "side": 1,
+      "message": "Agreed. I just saw that the style guide also forbids this.",
+      "parentUuid": "5946b550_b424b344",
+      "revId": "822b5c005274d94433ca48cecbc2c7a25b18492e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
