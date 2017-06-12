@@ -30,6 +30,10 @@ class WasmInstanceWrapper;
   static bool Is##name(Object* object); \
   static name* cast(Object* object)
 
+#define DECLARE_EXPORTS_CASTS(name)                       \
+  V8_EXPORT_PRIVATE static bool Is##name(Object* object); \
+  V8_EXPORT_PRIVATE static name* cast(Object* object)
+
 #define DECLARE_GETTER(name, type) type* name()
 
 #define DECLARE_ACCESSORS(name, type) \
@@ -51,7 +55,7 @@ class WasmModuleObject : public JSObject {
   // TODO(titzer): add the brand as an embedder field instead of a property.
   enum Fields { kCompiledModule, kFieldCount };
 
-  DECLARE_CASTS(WasmModuleObject);
+  DECLARE_EXPORTS_CASTS(WasmModuleObject);
 
   WasmCompiledModule* compiled_module();
 
