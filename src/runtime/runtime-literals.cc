@@ -14,14 +14,33 @@
 namespace v8 {
 namespace internal {
 
-static Handle<Object> CreateLiteralBoilerplate(
+namespace {
+
+bool IsUninitializedLiteralSite(Isolate* isolate, Handle<Object> literal_site) {
+  return literal_site->IsUndefined(isolate);
+}
+
+bool HasBoilerplate(Isolate* isolate, Handle<Object> literal_site) {
+  return !IsUninitializedLiteralSite(isolate, literal_site) &&
+         !literal_site->IsSmi();
+}
+
+void PreInitializeLiteralSite(Handle<FeedbackVector> vector,
+                              FeedbackSlot slot) {
+  vector->Set(slot, Smi::FromInt(1));
+}
+
+Handle<Object> InnerCreateLiteralBoilerplate(
     Isolate* isolate, Handle<FeedbackVector> vector,
     Handle<FixedArray> compile_time_value);
 
-static Handle<Object> CreateObjectLiteralBoilerplate(
-    Isolate* isolate, Handle<FeedbackVector> vector,
-    Handle<BoilerplateDescription> boilerplate_description,
-    bool use_fast_elements, bool has_null_prototype) {
+Handle<JSObject> CreateObjectLiteralBoilerplate(Isolate* isolate,
+                                                Handle<FeedbackVector> vector,
+                                                Handle<HeapObject> description,
+                                                bool use_fast_elements,
+                                                bool has_null_prototype) {
+  Handle<BoilerplateDescription> boilerplate_description =
+      Handle<BoilerplateDescription>::cast(description);
   Handle<Context> native_context = isolate->native_context();
 
   // In case we have function literals, we want the object to be in
@@ -60,7 +79,8 @@ static Handle<Object> CreateObjectLiteralBoilerplate(
       // The value contains the CompileTimeValue with the boilerplate properties
       // of a simple object or array literal.
       Handle<FixedArray> compile_time_value = Handle<FixedArray>::cast(value);
-      value = CreateLiteralBoilerplate(isolate, vector, compile_time_value);
+      value =
+          InnerCreateLiteralBoilerplate(isolate, vector, compile_time_value);
     }
     uint32_t element_index = 0;
     if (key->ToArrayIndex(&element_index)) {
@@ -89,9 +109,16 @@ static Handle<Object> CreateObjectLiteralBoilerplate(
   return boilerplate;
 }
 
-static Handle<Object> CreateArrayLiteralBoilerplate(
-    Isolate* isolate, Handle<FeedbackVector> vector,
-    Handle<ConstantElementsPair> elements) {
+Handle<JSObject> CreateArrayLiteralBoilerplate(Isolate* isolate,
+                                               Handle<FeedbackVector> vector,
+                                               Handle<HeapObject> description,
+                                               bool use_fast_elements,
+                                               bool has_null_prototype) {
+  // Unused parameters.
+  DCHECK(!use_fast_elements);
+  DCHECK(!has_null_prototype);
+  Handle<ConstantElementsPair> elements =
+      Handle<ConstantElementsPair>::cast(description);
   // Create the JSArray.
   Handle<JSFunction> constructor = isolate->array_function();
 
@@ -145,8 +172,8 @@ static Handle<Object> CreateArrayLiteralBoilerplate(
               // array literal.
               Handle<FixedArray> compile_time_value(
                   FixedArray::cast(fixed_array_values->get(i)));
-              Handle<Object> result =
-                  CreateLiteralBoilerplate(isolate, vector, compile_time_value);
+              Handle<Object> result = InnerCreateLiteralBoilerplate(
+                  isolate, vector, compile_time_value);
               fixed_array_values_copy->set(i, *result);
             }
           });
@@ -159,144 +186,103 @@ static Handle<Object> CreateArrayLiteralBoilerplate(
   return object;
 }
 
-static Handle<Object> CreateLiteralBoilerplate(
+Handle<Object> InnerCreateLiteralBoilerplate(
     Isolate* isolate, Handle<FeedbackVector> vector,
     Handle<FixedArray> compile_time_value) {
   Handle<HeapObject> elements =
       CompileTimeValue::GetElements(compile_time_value);
   int flags = CompileTimeValue::GetLiteralTypeFlags(compile_time_value);
   if (flags == CompileTimeValue::kArrayLiteralFlag) {
-    Handle<ConstantElementsPair> elems =
-        Handle<ConstantElementsPair>::cast(elements);
-    return CreateArrayLiteralBoilerplate(isolate, vector, elems);
+    return CreateArrayLiteralBoilerplate(isolate, vector, elements, false,
+                                         false);
   }
-  Handle<BoilerplateDescription> props =
-      Handle<BoilerplateDescription>::cast(elements);
   bool use_fast_elements = (flags & ObjectLiteral::kFastElements) != 0;
   bool has_null_prototype = (flags & ObjectLiteral::kHasNullPrototype) != 0;
-  return CreateObjectLiteralBoilerplate(isolate, vector, props,
+  return CreateObjectLiteralBoilerplate(isolate, vector, elements,
                                         use_fast_elements, has_null_prototype);
 }
 
-
-RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(4, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, closure, 0);
-  CONVERT_SMI_ARG_CHECKED(index, 1);
-  CONVERT_ARG_HANDLE_CHECKED(String, pattern, 2);
-  CONVERT_SMI_ARG_CHECKED(flags, 3);
-  FeedbackSlot literal_slot(FeedbackVector::ToSlot(index));
-
-  // Check if boilerplate exists. If not, create it first.
-  Handle<Object> boilerplate(closure->feedback_vector()->Get(literal_slot),
-                             isolate);
-  if (boilerplate->IsUndefined(isolate)) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, boilerplate, JSRegExp::New(pattern, JSRegExp::Flags(flags)));
-    closure->feedback_vector()->Set(literal_slot, *boilerplate);
-  }
-  return *JSRegExp::Copy(Handle<JSRegExp>::cast(boilerplate));
-}
-
-
-RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(4, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, closure, 0);
-  CONVERT_SMI_ARG_CHECKED(literals_index, 1);
-  CONVERT_ARG_HANDLE_CHECKED(BoilerplateDescription, boilerplate_description,
-                             2);
-  CONVERT_SMI_ARG_CHECKED(flags, 3);
+typedef Handle<JSObject> (*Helper)(Isolate*, Handle<FeedbackVector>,
+                                   Handle<HeapObject>, bool, bool);
+template <Helper CreateLiteralBoilerplate>
+MaybeHandle<JSObject> CreateLiteralImpl(
+    Isolate* isolate, Handle<JSFunction> closure, int literals_index,
+    Handle<HeapObject> description, bool enable_mementos,
+    bool use_fast_elements, bool has_null_prototype,
+    JSObject::DeepCopyHints hints) {
   Handle<FeedbackVector> vector(closure->feedback_vector(), isolate);
-  bool use_fast_elements = (flags & ObjectLiteral::kFastElements) != 0;
-  bool enable_mementos = (flags & ObjectLiteral::kDisableMementos) == 0;
-  bool has_null_prototype = (flags & ObjectLiteral::kHasNullPrototype) != 0;
-
   FeedbackSlot literals_slot(FeedbackVector::ToSlot(literals_index));
   CHECK(literals_slot.ToInt() < vector->slot_count());
-
-  // Check if boilerplate exists. If not, create it first.
   Handle<Object> literal_site(vector->Get(literals_slot), isolate);
   Handle<AllocationSite> site;
   Handle<JSObject> boilerplate;
-  if (literal_site->IsUndefined(isolate)) {
-    Handle<Object> raw_boilerplate =
-        CreateObjectLiteralBoilerplate(isolate, vector, boilerplate_description,
-                                       use_fast_elements, has_null_prototype);
-    boilerplate = Handle<JSObject>::cast(raw_boilerplate);
+  if (!HasBoilerplate(isolate, literal_site)) {
+    // Instantiate a JSArray or JSObject literal from the given {description}.
+    boilerplate = CreateLiteralBoilerplate(
+        isolate, vector, description, use_fast_elements, has_null_prototype);
+    if (IsUninitializedLiteralSite(isolate, literal_site)) {
+      PreInitializeLiteralSite(vector, literals_slot);
+      return boilerplate;
+    }
 
     AllocationSiteCreationContext creation_context(isolate);
     site = creation_context.EnterNewScope();
-    RETURN_FAILURE_ON_EXCEPTION(
-        isolate, JSObject::DeepWalk(boilerplate, &creation_context));
+    if (JSObject::DeepWalk(boilerplate, &creation_context).is_null()) {
+      return MaybeHandle<JSObject>();
+    }
     creation_context.ExitScope(site, boilerplate);
 
-    // Update the functions literal and return the boilerplate.
     vector->Set(literals_slot, *site);
   } else {
     site = Handle<AllocationSite>::cast(literal_site);
     boilerplate =
         Handle<JSObject>(JSObject::cast(site->transition_info()), isolate);
   }
-
+  // Copy the existing boilerplate.
   AllocationSiteUsageContext usage_context(isolate, site, enable_mementos);
   usage_context.EnterNewScope();
-  MaybeHandle<Object> maybe_copy =
-      JSObject::DeepCopy(boilerplate, &usage_context);
-  usage_context.ExitScope(site, boilerplate);
-  RETURN_RESULT_OR_FAILURE(isolate, maybe_copy);
-}
-
-MUST_USE_RESULT static MaybeHandle<AllocationSite> GetLiteralAllocationSite(
-    Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot literals_slot,
-    Handle<ConstantElementsPair> elements) {
-  // Check if boilerplate exists. If not, create it first.
-  Handle<Object> literal_site(vector->Get(literals_slot), isolate);
-  Handle<AllocationSite> site;
-  if (literal_site->IsUndefined(isolate)) {
-    Handle<Object> boilerplate =
-        CreateArrayLiteralBoilerplate(isolate, vector, elements);
-
-    AllocationSiteCreationContext creation_context(isolate);
-    site = creation_context.EnterNewScope();
-    if (JSObject::DeepWalk(Handle<JSObject>::cast(boilerplate),
-                           &creation_context).is_null()) {
-      return Handle<AllocationSite>::null();
-    }
-    creation_context.ExitScope(site, Handle<JSObject>::cast(boilerplate));
-
-    vector->Set(literals_slot, *site);
-  } else {
-    site = Handle<AllocationSite>::cast(literal_site);
-  }
-
-  return site;
-}
-
-static MaybeHandle<JSObject> CreateArrayLiteralImpl(
-    Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot literals_slot,
-    Handle<ConstantElementsPair> elements, int flags) {
-  CHECK(literals_slot.ToInt() < vector->slot_count());
-  Handle<AllocationSite> site;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, site,
-      GetLiteralAllocationSite(isolate, vector, literals_slot, elements),
-      JSObject);
-
-  bool enable_mementos = (flags & ArrayLiteral::kDisableMementos) == 0;
-  Handle<JSObject> boilerplate(JSObject::cast(site->transition_info()));
-  AllocationSiteUsageContext usage_context(isolate, site, enable_mementos);
-  usage_context.EnterNewScope();
-  JSObject::DeepCopyHints hints = (flags & ArrayLiteral::kShallowElements) == 0
-                                      ? JSObject::kNoHints
-                                      : JSObject::kObjectIsShallow;
   MaybeHandle<JSObject> copy =
       JSObject::DeepCopy(boilerplate, &usage_context, hints);
   usage_context.ExitScope(site, boilerplate);
   return copy;
 }
 
+MaybeHandle<JSObject> CreateObjectLiteralImpl(
+    Isolate* isolate, Handle<JSFunction> closure, int literals_index,
+    Handle<BoilerplateDescription> description, int flags) {
+  bool enable_mementos = (flags & ObjectLiteral::kDisableMementos) == 0;
+  bool use_fast_elements = (flags & ObjectLiteral::kFastElements) != 0;
+  bool has_null_prototype = (flags & ObjectLiteral::kHasNullPrototype) != 0;
+
+  return CreateLiteralImpl<CreateObjectLiteralBoilerplate>(
+      isolate, closure, literals_index, description, enable_mementos,
+      use_fast_elements, has_null_prototype, JSObject::kNoHints);
+}
+
+MaybeHandle<JSObject> CreateArrayLiteralImpl(
+    Isolate* isolate, Handle<JSFunction> closure, int literals_index,
+    Handle<ConstantElementsPair> elements, int flags) {
+  bool enable_mementos = (flags & ArrayLiteral::kDisableMementos) == 0;
+  JSObject::DeepCopyHints hints = (flags & ArrayLiteral::kShallowElements) == 0
+                                      ? JSObject::kNoHints
+                                      : JSObject::kObjectIsShallow;
+  return CreateLiteralImpl<CreateArrayLiteralBoilerplate>(
+      isolate, closure, literals_index, elements, enable_mementos, false, false,
+      hints);
+}
+}  // namespace
+
+RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSFunction, closure, 0);
+  CONVERT_SMI_ARG_CHECKED(literals_index, 1);
+  CONVERT_ARG_HANDLE_CHECKED(BoilerplateDescription, description, 2);
+  CONVERT_SMI_ARG_CHECKED(flags, 3);
+  RETURN_RESULT_OR_FAILURE(
+      isolate, CreateObjectLiteralImpl(isolate, closure, literals_index,
+                                       description, flags));
+}
 
 RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
   HandleScope scope(isolate);
@@ -305,12 +291,9 @@ RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
   CONVERT_SMI_ARG_CHECKED(literals_index, 1);
   CONVERT_ARG_HANDLE_CHECKED(ConstantElementsPair, elements, 2);
   CONVERT_SMI_ARG_CHECKED(flags, 3);
-
-  FeedbackSlot literals_slot(FeedbackVector::ToSlot(literals_index));
-  Handle<FeedbackVector> vector(closure->feedback_vector(), isolate);
   RETURN_RESULT_OR_FAILURE(
-      isolate,
-      CreateArrayLiteralImpl(isolate, vector, literals_slot, elements, flags));
+      isolate, CreateArrayLiteralImpl(isolate, closure, literals_index,
+                                      elements, flags));
 }
 
 
@@ -320,12 +303,36 @@ RUNTIME_FUNCTION(Runtime_CreateArrayLiteralStubBailout) {
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, closure, 0);
   CONVERT_SMI_ARG_CHECKED(literals_index, 1);
   CONVERT_ARG_HANDLE_CHECKED(ConstantElementsPair, elements, 2);
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      CreateArrayLiteralImpl(isolate, closure, literals_index, elements,
+                             ArrayLiteral::kShallowElements));
+}
+
+RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSFunction, closure, 0);
+  CONVERT_SMI_ARG_CHECKED(index, 1);
+  CONVERT_ARG_HANDLE_CHECKED(String, pattern, 2);
+  CONVERT_SMI_ARG_CHECKED(flags, 3);
 
   Handle<FeedbackVector> vector(closure->feedback_vector(), isolate);
-  FeedbackSlot literals_slot(FeedbackVector::ToSlot(literals_index));
-  RETURN_RESULT_OR_FAILURE(
-      isolate, CreateArrayLiteralImpl(isolate, vector, literals_slot, elements,
-                                      ArrayLiteral::kShallowElements));
+  FeedbackSlot literal_slot(FeedbackVector::ToSlot(index));
+
+  // Check if boilerplate exists. If not, create it first.
+  Handle<Object> literal_site(vector->Get(literal_slot), isolate);
+  Handle<Object> boilerplate;
+  if (!HasBoilerplate(isolate, literal_site)) {
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, boilerplate, JSRegExp::New(pattern, JSRegExp::Flags(flags)));
+    if (IsUninitializedLiteralSite(isolate, literal_site)) {
+      PreInitializeLiteralSite(vector, literal_slot);
+      return *boilerplate;
+    }
+    vector->Set(literal_slot, *boilerplate);
+  }
+  return *JSRegExp::Copy(Handle<JSRegExp>::cast(boilerplate));
 }
 
 }  // namespace internal
