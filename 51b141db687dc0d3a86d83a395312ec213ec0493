@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9fdb871d_d3fd578e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-12T15:09:08Z",
+      "side": 1,
+      "message": "Moved this to Assignment. You\u0027re right; it makes more sense here.",
+      "parentUuid": "72ea6049_141d5934",
+      "revId": "51b141db687dc0d3a86d83a395312ec213ec0493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74b91f77_d1132ce7",
         "filename": "src/ast/ast.h",
         "patchSetId": 1
@@ -30,6 +48,42 @@
       "writtenOn": "2017-06-09T17:57:10Z",
       "side": 1,
       "message": "Please add a comment for this field explaining what this is for. I don\u0027t think the name stands on its own, but I also don\u0027t have a recommended name that would, so I think a comment is the right approach.",
+      "revId": "51b141db687dc0d3a86d83a395312ec213ec0493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "083cb335_0c6210ea",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-12T15:09:08Z",
+      "side": 1,
+      "message": "I was using is_sloppy_block_function_hoisting in an earlier draft, but it seemed like that was a combination of long and still confusing. Added a comment before this definition.",
+      "parentUuid": "74b91f77_d1132ce7",
+      "revId": "51b141db687dc0d3a86d83a395312ec213ec0493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baff934d_133e666e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-12T15:09:08Z",
+      "side": 1,
+      "message": "I was using is_sloppy_block_function_hoisting in an earlier draft, but it seemed like that was a combination of long and still confusing. Added a comment before this definition.",
+      "parentUuid": "74b91f77_d1132ce7",
       "revId": "51b141db687dc0d3a86d83a395312ec213ec0493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "3a1f3b31_1d78e698",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-12T15:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc300afd_3710faf6",
+      "revId": "51b141db687dc0d3a86d83a395312ec213ec0493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cd3f2c0_4a2f4a66",
         "filename": "src/runtime/runtime-scopes.cc",
         "patchSetId": 1
@@ -64,6 +136,30 @@
       "writtenOn": "2017-06-09T17:57:10Z",
       "side": 1,
       "message": "The name \"LEXICAL_TEST\" was originally chosen based on how it was used. Given that you\u0027re using it in a new place (which has nothing to do with a \"lexical test\"), and for consistency with the rest of the enum values, it seems like a new name would be good.\n\nSo what would be a good name? That might be hard to find something that fits in 80 chars :). Alternatively, you could avoid naming and just change this usage to be more explicit, e.g.:\n\nconst ContextLookupFlags lookup_flags \u003d static_cast\u003cContextLookupFlags\u003e(\n   FOLLOW_CONTEXT_CHAIN | STOP_AT_DECLARATION_SCOPE | SKIP_WITH_CONTEXT);",
+      "range": {
+        "startLine": 1026,
+        "startChar": 64,
+        "endLine": 1026,
+        "endChar": 76
+      },
+      "revId": "51b141db687dc0d3a86d83a395312ec213ec0493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee89ef35_2adb4165",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-12T15:09:08Z",
+      "side": 1,
+      "message": "The two usages are actually getting at more or less the same thing--they\u0027re both about leaking var declarations. Anyway, I can\u0027t think of a better name either, so I took your suggestion (for both usage sites--since LEXICAL_TEST doesn\u0027t mean so much in general, no need to define it so broadly).",
+      "parentUuid": "3cd3f2c0_4a2f4a66",
       "range": {
         "startLine": 1026,
         "startChar": 64,
