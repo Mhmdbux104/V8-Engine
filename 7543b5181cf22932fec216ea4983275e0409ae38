@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "934f3349_f821416d",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-12T11:17:32Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 632,
+        "startChar": 2,
+        "endLine": 632,
+        "endChar": 6
+      },
+      "revId": "7543b5181cf22932fec216ea4983275e0409ae38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
