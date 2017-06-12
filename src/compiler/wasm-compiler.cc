@@ -3894,6 +3894,9 @@ Vector<const char> GetDebugName(Zone* zone, wasm::WasmName name, int index) {
   if (!name.is_empty()) {
     return name;
   }
+#ifndef DEBUG
+  return {};
+#endif
   constexpr int kBufferLength = 15;
 
   EmbeddedVector<char, kBufferLength> name_vector;
@@ -3929,40 +3932,15 @@ WasmCompilationUnit::WasmCompilationUnit(Isolate* isolate,
       func_body_(body),
       func_name_(name),
       is_sync_(is_sync),
-      graph_zone_(new Zone(isolate->allocator(), ZONE_NAME)),
-      jsgraph_(new (graph_zone()) JSGraph(
-          isolate, new (graph_zone()) Graph(graph_zone()),
-          new (graph_zone()) CommonOperatorBuilder(graph_zone()), nullptr,
-          nullptr,
-          new (graph_zone()) MachineOperatorBuilder(
-              graph_zone(), MachineType::PointerRepresentation(),
-              InstructionSelector::SupportedMachineOperatorFlags(),
-              InstructionSelector::AlignmentRequirements()))),
-      compilation_zone_(isolate->allocator(), ZONE_NAME),
-      info_(GetDebugName(&compilation_zone_, name, index), isolate,
-            &compilation_zone_, Code::ComputeFlags(Code::WASM_FUNCTION)),
-      func_index_(index),
-      protected_instructions_(&compilation_zone_) {}
-
-void WasmCompilationUnit::InitializeHandles() {
-  // Create and cache this node in the main thread, which contains a handle to
-  // the code object of the c-entry stub.
-  jsgraph_->CEntryStubConstant(1);
-  DCHECK(!handles_initialized_);
-#if DEBUG
-  handles_initialized_ = true;
-#endif  // DEBUG
-}
+      centry_stub_(CEntryStub(isolate, 1).GetCode()),
+      func_index_(index) {}
 
 void WasmCompilationUnit::ExecuteCompilation() {
-  DCHECK(handles_initialized_);
   if (is_sync_) {
     // TODO(karlschimpf): Make this work when asynchronous.
     // https://bugs.chromium.org/p/v8/issues/detail?id=6361
     HistogramTimerScope wasm_compile_function_time_scope(
         isolate_->counters()->wasm_compile_function_time());
-    ExecuteCompilationInternal();
-    return;
   }
   ExecuteCompilationInternal();
 }
@@ -3980,7 +3958,16 @@ void WasmCompilationUnit::ExecuteCompilationInternal() {
   double decode_ms = 0;
   size_t node_count = 0;
 
-  std::unique_ptr<Zone> graph_zone(graph_zone_.release());
+  Zone graph_zone(isolate_->allocator(), ZONE_NAME);
+  jsgraph_ = new (&graph_zone) JSGraph(
+      isolate_, new (&graph_zone) Graph(&graph_zone),
+      new (&graph_zone) CommonOperatorBuilder(&graph_zone), nullptr, nullptr,
+      new (&graph_zone) MachineOperatorBuilder(
+          &graph_zone, MachineType::PointerRepresentation(),
+          InstructionSelector::SupportedMachineOperatorFlags(),
+          InstructionSelector::AlignmentRequirements()));
+  jsgraph_->CacheCEntryStub1Constant(centry_stub_);
+
   SourcePositionTable* source_positions = BuildGraphForWasmFunction(&decode_ms);
 
   if (graph_construction_result_.failed()) {
@@ -3994,16 +3981,24 @@ void WasmCompilationUnit::ExecuteCompilationInternal() {
     pipeline_timer.Start();
   }
 
+  compilation_zone_.reset(new Zone(isolate_->allocator(), ZONE_NAME));
+
   // Run the compiler pipeline to generate machine code.
   CallDescriptor* descriptor = wasm::ModuleEnv::GetWasmCallDescriptor(
-      &compilation_zone_, func_body_.sig);
+      compilation_zone_.get(), func_body_.sig);
   if (jsgraph_->machine()->Is32()) {
-    descriptor =
-        module_env_->GetI32WasmCallDescriptor(&compilation_zone_, descriptor);
+    descriptor = module_env_->GetI32WasmCallDescriptor(compilation_zone_.get(),
+                                                       descriptor);
   }
+  info_.reset(new CompilationInfo(
+      GetDebugName(compilation_zone_.get(), func_name_, func_index_), isolate_,
+      compilation_zone_.get(), Code::ComputeFlags(Code::WASM_FUNCTION)));
+  ZoneVector<trap_handler::ProtectedInstructionData> protected_instructions(
+      compilation_zone_.get());
+
   job_.reset(Pipeline::NewWasmCompilationJob(
-      &info_, jsgraph_, descriptor, source_positions, &protected_instructions_,
-      !module_env_->module->is_wasm()));
+      info_.get(), jsgraph_, descriptor, source_positions,
+      &protected_instructions, !module_env_->module->is_wasm()));
   ok_ = job_->ExecuteJob() == CompilationJob::SUCCEEDED;
   // TODO(bradnelson): Improve histogram handling of size_t.
   if (is_sync_)
@@ -4020,6 +4015,8 @@ void WasmCompilationUnit::ExecuteCompilationInternal() {
         static_cast<unsigned>(func_body_.end - func_body_.start), decode_ms,
         node_count, pipeline_ms);
   }
+  // The graph zone is about to get out of scope. Avoid invalid references.
+  jsgraph_ = nullptr;
 }
 
 Handle<Code> WasmCompilationUnit::FinishCompilation(
@@ -4047,7 +4044,7 @@ Handle<Code> WasmCompilationUnit::FinishCompilation(
   if (job_->FinalizeJob() != CompilationJob::SUCCEEDED) {
     return Handle<Code>::null();
   }
-  Handle<Code> code = info_.code();
+  Handle<Code> code = info_->code();
   DCHECK(!code.is_null());
 
   if (isolate_->logger()->is_logging_code_events() ||
@@ -4072,7 +4069,6 @@ Handle<Code> WasmCompilationUnit::CompileWasmFunction(
     wasm::ErrorThrower* thrower, Isolate* isolate,
     wasm::ModuleBytesEnv* module_env, const wasm::WasmFunction* function) {
   WasmCompilationUnit unit(isolate, module_env, function);
-  unit.InitializeHandles();
   unit.ExecuteCompilation();
   return unit.FinishCompilation(thrower);
 }

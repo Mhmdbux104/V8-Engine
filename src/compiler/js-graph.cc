@@ -31,6 +31,10 @@ Node* JSGraph::ToNumberBuiltinConstant() {
                 HeapConstant(isolate()->builtins()->ToNumber()));
 }
 
+void JSGraph::CacheCEntryStub1Constant(Handle<Code> code) {
+  USE(CACHED(kCEntryStub1Constant, HeapConstant(code)));
+}
+
 Node* JSGraph::CEntryStubConstant(int result_size, SaveFPRegsMode save_doubles,
                                   ArgvMode argv_mode, bool builtin_exit_frame) {
   if (save_doubles == kDontSaveFPRegs && argv_mode == kArgvOnStack) {
