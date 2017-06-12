@@ -1237,6 +1237,8 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
 
   int then_slot = AllocateBlockCoverageSlotIfEnabled(stmt->then_range());
   int else_slot = AllocateBlockCoverageSlotIfEnabled(stmt->else_range());
+  int continuation_slot =
+      AllocateBlockCoverageSlotIfEnabled(stmt->continuation_range());
 
   if (stmt->condition()->ToBooleanIsTrue()) {
     // Generate then block unconditionally as always true.
@@ -1271,6 +1273,7 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
     }
     builder()->Bind(&end_label);
   }
+  BuildIncrementBlockCoverageCounterIfEnabled(continuation_slot);
 }
 
 void BytecodeGenerator::VisitSloppyBlockFunctionStatement(
@@ -1369,27 +1372,33 @@ void BytecodeGenerator::VisitIterationBody(IterationStatement* stmt,
 
 void BytecodeGenerator::VisitDoWhileStatement(DoWhileStatement* stmt) {
   int body_slot = AllocateBlockCoverageSlotIfEnabled(stmt->body_range());
+  int continuation_slot =
+      AllocateBlockCoverageSlotIfEnabled(stmt->continuation_range());
 
-  LoopBuilder loop_builder(builder());
-  if (stmt->cond()->ToBooleanIsFalse()) {
-    BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
-    VisitIterationBody(stmt, &loop_builder);
-  } else if (stmt->cond()->ToBooleanIsTrue()) {
-    VisitIterationHeader(stmt, &loop_builder);
-    BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
-    VisitIterationBody(stmt, &loop_builder);
-    loop_builder.JumpToHeader(loop_depth_);
-  } else {
-    VisitIterationHeader(stmt, &loop_builder);
-    BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
-    VisitIterationBody(stmt, &loop_builder);
-    builder()->SetExpressionAsStatementPosition(stmt->cond());
-    BytecodeLabels loop_backbranch(zone());
-    VisitForTest(stmt->cond(), &loop_backbranch, loop_builder.break_labels(),
-                 TestFallthrough::kThen);
-    loop_backbranch.Bind(builder());
-    loop_builder.JumpToHeader(loop_depth_);
+  {
+    LoopBuilder loop_builder(builder());
+    if (stmt->cond()->ToBooleanIsFalse()) {
+      BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
+      VisitIterationBody(stmt, &loop_builder);
+    } else if (stmt->cond()->ToBooleanIsTrue()) {
+      VisitIterationHeader(stmt, &loop_builder);
+      BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
+      VisitIterationBody(stmt, &loop_builder);
+      loop_builder.JumpToHeader(loop_depth_);
+    } else {
+      VisitIterationHeader(stmt, &loop_builder);
+      BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
+      VisitIterationBody(stmt, &loop_builder);
+      builder()->SetExpressionAsStatementPosition(stmt->cond());
+      BytecodeLabels loop_backbranch(zone());
+      VisitForTest(stmt->cond(), &loop_backbranch, loop_builder.break_labels(),
+                   TestFallthrough::kThen);
+      loop_backbranch.Bind(builder());
+      loop_builder.JumpToHeader(loop_depth_);
+    }
   }
+
+  BuildIncrementBlockCoverageCounterIfEnabled(continuation_slot);
 }
 
 void BytecodeGenerator::VisitWhileStatement(WhileStatement* stmt) {
@@ -1400,18 +1409,24 @@ void BytecodeGenerator::VisitWhileStatement(WhileStatement* stmt) {
     return;
   }
 
-  LoopBuilder loop_builder(builder());
-  VisitIterationHeader(stmt, &loop_builder);
-  if (!stmt->cond()->ToBooleanIsTrue()) {
-    builder()->SetExpressionAsStatementPosition(stmt->cond());
-    BytecodeLabels loop_body(zone());
-    VisitForTest(stmt->cond(), &loop_body, loop_builder.break_labels(),
-                 TestFallthrough::kThen);
-    loop_body.Bind(builder());
+  {
+    LoopBuilder loop_builder(builder());
+    VisitIterationHeader(stmt, &loop_builder);
+    if (!stmt->cond()->ToBooleanIsTrue()) {
+      builder()->SetExpressionAsStatementPosition(stmt->cond());
+      BytecodeLabels loop_body(zone());
+      VisitForTest(stmt->cond(), &loop_body, loop_builder.break_labels(),
+                   TestFallthrough::kThen);
+      loop_body.Bind(builder());
+    }
+    BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
+    VisitIterationBody(stmt, &loop_builder);
+    loop_builder.JumpToHeader(loop_depth_);
   }
-  BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
-  VisitIterationBody(stmt, &loop_builder);
-  loop_builder.JumpToHeader(loop_depth_);
+
+  int continuation_slot =
+      AllocateBlockCoverageSlotIfEnabled(stmt->continuation_range());
+  BuildIncrementBlockCoverageCounterIfEnabled(continuation_slot);
 }
 
 void BytecodeGenerator::VisitForStatement(ForStatement* stmt) {
@@ -1426,22 +1441,28 @@ void BytecodeGenerator::VisitForStatement(ForStatement* stmt) {
     return;
   }
 
-  LoopBuilder loop_builder(builder());
-  VisitIterationHeader(stmt, &loop_builder);
-  if (stmt->cond() && !stmt->cond()->ToBooleanIsTrue()) {
-    builder()->SetExpressionAsStatementPosition(stmt->cond());
-    BytecodeLabels loop_body(zone());
-    VisitForTest(stmt->cond(), &loop_body, loop_builder.break_labels(),
-                 TestFallthrough::kThen);
-    loop_body.Bind(builder());
+  {
+    LoopBuilder loop_builder(builder());
+    VisitIterationHeader(stmt, &loop_builder);
+    if (stmt->cond() && !stmt->cond()->ToBooleanIsTrue()) {
+      builder()->SetExpressionAsStatementPosition(stmt->cond());
+      BytecodeLabels loop_body(zone());
+      VisitForTest(stmt->cond(), &loop_body, loop_builder.break_labels(),
+                   TestFallthrough::kThen);
+      loop_body.Bind(builder());
+    }
+    BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
+    VisitIterationBody(stmt, &loop_builder);
+    if (stmt->next() != nullptr) {
+      builder()->SetStatementPosition(stmt->next());
+      Visit(stmt->next());
+    }
+    loop_builder.JumpToHeader(loop_depth_);
   }
-  BuildIncrementBlockCoverageCounterIfEnabled(body_slot);
-  VisitIterationBody(stmt, &loop_builder);
-  if (stmt->next() != nullptr) {
-    builder()->SetStatementPosition(stmt->next());
-    Visit(stmt->next());
-  }
-  loop_builder.JumpToHeader(loop_depth_);
+
+  int continuation_slot =
+      AllocateBlockCoverageSlotIfEnabled(stmt->continuation_range());
+  BuildIncrementBlockCoverageCounterIfEnabled(continuation_slot);
 }
 
 void BytecodeGenerator::VisitForInAssignment(Expression* expr,
