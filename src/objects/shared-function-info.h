@@ -329,6 +329,13 @@ class SharedFunctionInfo : public HeapObject {
   inline FunctionKind kind() const;
   inline void set_kind(FunctionKind kind);
 
+  // Defines the index in a native context of closure's map instantiated using
+  // this shared function info.
+  inline int map_index() const;
+  inline void set_map_index(int index);
+  // Recalculates the |map_index| value after shared info modifications.
+  void UpdateMapIndex();
+
   // Indicates whether or not the code in the shared function support
   // deoptimization.
   inline bool has_deoptimization_support() const;
@@ -525,7 +532,8 @@ class SharedFunctionInfo : public HeapObject {
   V(IsDeclarationBit, bool, 1, _)                \
   V(IsAsmWasmBrokenBit, bool, 1, _)              \
   V(HasConcurrentOptimizationJobBit, bool, 1, _) \
-  /* Bits 24-31 are unused. */
+  V(MapIndexBits, int, 4, _)                     \
+  /* Bits 28-31 are unused. */
 
   DEFINE_BIT_FIELDS(COMPILER_HINTS_BIT_FIELDS)
 
