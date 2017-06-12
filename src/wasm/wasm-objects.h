@@ -30,6 +30,10 @@ class WasmInstanceWrapper;
   static bool Is##name(Object* object); \
   static name* cast(Object* object)
 
+#define DECLARE_EXPORTS_CASTS(name)                       \
+  V8_EXPORT_PRIVATE static bool Is##name(Object* object); \
+  static name* cast(Object* object)
+
 #define DECLARE_GETTER(name, type) type* name()
 
 #define DECLARE_ACCESSORS(name, type) \
