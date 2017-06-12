@@ -166,7 +166,13 @@ class Bitmap {
   }
 
   void Clear() {
-    for (int i = 0; i < CellsCount(); i++) cells()[i] = 0;
+    base::Atomic32* cell_base = reinterpret_cast<base::Atomic32*>(cells());
+    for (int i = 0; i < CellsCount(); i++) {
+      base::Relaxed_Store(cell_base + i, 0);
+    }
+    // This fence prevents re-ordering of publishing stores with the mark-bit
+    // clearing stores.
+    base::MemoryFence();
   }
 
   // Clears bits in the given cell. The mask specifies bits to clear: if a
@@ -206,6 +212,11 @@ class Bitmap {
     } else {
       SetBitsInCell<mode>(start_cell_index, end_index_mask - start_index_mask);
     }
+    if (mode == MarkBit::ATOMIC) {
+      // This fence prevents re-ordering of publishing stores with the mark-
+      // bit setting stores.
+      base::MemoryFence();
+    }
   }
 
   // Clears all bits in the range [start_index, end_index).
@@ -235,6 +246,11 @@ class Bitmap {
     } else {
       ClearBitsInCell<mode>(start_cell_index,
                             (end_index_mask - start_index_mask));
+    }
+    if (mode == MarkBit::ATOMIC) {
+      // This fence prevents re-ordering of publishing stores with the mark-
+      // bit clearing stores.
+      base::MemoryFence();
     }
   }
 
