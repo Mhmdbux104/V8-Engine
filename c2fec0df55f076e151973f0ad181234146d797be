@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b10e56db_f3598ef6",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-12T10:38:39Z",
+      "side": 1,
+      "message": "Please #undef COMPILER_HINTS_BIT_FIELDS after this line, and add similar #undefs for all the new macros below.",
+      "range": {
+        "startLine": 535,
+        "startChar": 20,
+        "endLine": 535,
+        "endChar": 45
+      },
+      "revId": "c2fec0df55f076e151973f0ad181234146d797be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
