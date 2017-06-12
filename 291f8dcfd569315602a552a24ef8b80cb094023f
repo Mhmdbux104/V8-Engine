@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94195cf4_b3e9dd53",
+        "filename": "src/wasm/compilation-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-12T18:04:22Z",
+      "side": 1,
+      "message": "Will CompilationManager also have a \"StartSyncCompileJob\"?",
+      "revId": "291f8dcfd569315602a552a24ef8b80cb094023f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a47b00fa_742bb83d",
+        "filename": "src/wasm/compilation-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-12T18:04:22Z",
+      "side": 1,
+      "message": "Could you rename this (in a next CL) as \"AbortJob\" - because that captures more completely the value the API brings to the user. \"Removal\" is an implementation detail.\n\nAlso, it pairs up with \"Start\".",
+      "revId": "291f8dcfd569315602a552a24ef8b80cb094023f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
