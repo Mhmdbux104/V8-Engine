@@ -113,8 +113,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       Variable* variable, FeedbackSlot slot, HoleCheckMode hole_check_mode,
       TypeofMode typeof_mode = NOT_INSIDE_TYPEOF);
   void BuildVariableAssignment(Variable* variable, Token::Value op,
-                               FeedbackSlot slot,
-                               HoleCheckMode hole_check_mode);
+                               FeedbackSlot slot, HoleCheckMode hole_check_mode,
+                               bool is_sloppy_hoisting = false);
   void BuildLiteralCompareNil(Token::Value compare_op, NilValue nil);
   void BuildReturn();
   void BuildAsyncReturn();
