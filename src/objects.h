@@ -1454,7 +1454,7 @@ class Object {
   // +0 and -0 are treated equal. Everything else is the same as SameValue.
   // This function is implemented according to ES6, section 7.2.4 and is used
   // by ES6 Map and Set.
-  bool SameValueZero(Object* other);
+  inline bool SameValueZero(Object* other);
 
   // ES6 section 9.4.2.3 ArraySpeciesCreate (part of it)
   MUST_USE_RESULT static MaybeHandle<Object> ArraySpeciesConstructor(
