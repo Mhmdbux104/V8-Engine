@@ -37,6 +37,12 @@ class BinaryOpAssembler : public CodeStubAssembler {
   Node* Generate_ModulusWithFeedback(Node* context, Node* dividend,
                                      Node* divisor, Node* slot_id,
                                      Node* feedback_vector);
+
+ private:
+  void HandleWhenLhsIsNotSmi(Node* lhs, Node* rhs, Variable* var_type_feedback,
+                             Variable* var_lhs_float, Variable* var_rhs_float,
+                             Variable* result, Label* do_float_operation,
+                             Label* call_stub, Label* collect_rhs_feedback);
 };
 
 }  // namespace internal

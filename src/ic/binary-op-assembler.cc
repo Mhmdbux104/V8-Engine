@@ -199,13 +199,104 @@ Node* BinaryOpAssembler::Generate_AddWithFeedback(Node* context, Node* lhs,
   return var_result.value();
 }
 
+void BinaryOpAssembler::HandleWhenLhsIsNotSmi(
+    Node* lhs, Node* rhs, Variable* var_type_feedback, Variable* var_lhs_float,
+    Variable* var_rhs_float, Variable* var_result, Label* check_rhsisoddball,
+    Label* call_stub, Label* do_float_operation) {
+  Label if_lhsisnotnumber(this), call_with_any_feedback(this);
+
+  // Load the map of the {lhs}.
+  Node* lhs_map = LoadMap(lhs);
+
+  // Check if the {lhs} is a HeapNumber.
+  GotoIfNot(IsHeapNumberMap(lhs_map), &if_lhsisnotnumber);
+
+  // Check if the {rhs} is a Smi.
+  Label if_rhsissmi(this), if_rhsisnotsmi(this);
+  Branch(TaggedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
+
+  BIND(&if_rhsissmi);
+  {
+    // Perform a floating point subtraction.
+    var_lhs_float->Bind(LoadHeapNumberValue(lhs));
+    var_rhs_float->Bind(SmiToFloat64(rhs));
+    Goto(do_float_operation);
+  }
+
+  BIND(&if_rhsisnotsmi);
+  {
+    // Load the map of the {rhs}.
+    Node* rhs_map = LoadMap(rhs);
+
+    // Check if the {rhs} is a HeapNumber.
+    GotoIfNot(IsHeapNumberMap(rhs_map), check_rhsisoddball);
+
+    // Perform a floating point subtraction.
+    var_lhs_float->Bind(LoadHeapNumberValue(lhs));
+    var_rhs_float->Bind(LoadHeapNumberValue(rhs));
+    Goto(do_float_operation);
+  }
+
+  BIND(&if_lhsisnotnumber);
+  {
+    // No checks on rhs are done yet. We just know lhs is not a number or Smi.
+    // Check if lhs is an oddball.
+    Node* lhs_instance_type = LoadInstanceType(lhs);
+    Node* lhs_is_oddball =
+        Word32Equal(lhs_instance_type, Int32Constant(ODDBALL_TYPE));
+    GotoIfNot(lhs_is_oddball, &call_with_any_feedback);
+
+    Label if_rhsissmi(this), if_rhsisnotsmi(this);
+    Branch(TaggedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
+
+    BIND(&if_rhsissmi);
+    {
+      var_type_feedback->Bind(
+          SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
+      Goto(call_stub);
+    }
+
+    BIND(&if_rhsisnotsmi);
+    {
+      // Load the map of the {rhs}.
+      Node* rhs_map = LoadMap(rhs);
+
+      // Check if {rhs} is a HeapNumber.
+      GotoIfNot(IsHeapNumberMap(rhs_map), check_rhsisoddball);
+
+      var_type_feedback->Bind(
+          SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
+      Goto(call_stub);
+    }
+  }
+
+  BIND(check_rhsisoddball);
+  {
+    // Check if rhs is an oddball. At this point we know lhs is either a
+    // Smi or number or oddball and rhs is not a number or Smi.
+    Node* rhs_instance_type = LoadInstanceType(rhs);
+    Node* rhs_is_oddball =
+        Word32Equal(rhs_instance_type, Int32Constant(ODDBALL_TYPE));
+    GotoIfNot(rhs_is_oddball, &call_with_any_feedback);
+
+    var_type_feedback->Bind(
+        SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
+    Goto(call_stub);
+  }
+
+  BIND(&call_with_any_feedback);
+  {
+    var_type_feedback->Bind(SmiConstant(BinaryOperationFeedback::kAny));
+    Goto(call_stub);
+  }
+}
+
 Node* BinaryOpAssembler::Generate_SubtractWithFeedback(Node* context, Node* lhs,
                                                        Node* rhs, Node* slot_id,
                                                        Node* feedback_vector) {
   // Shared entry for floating point subtraction.
-  Label do_fsub(this), end(this), call_subtract_stub(this),
-      if_lhsisnotnumber(this), check_rhsisoddball(this),
-      call_with_any_feedback(this);
+  Label do_fsub(this), check_rhsisoddball(this), call_subtract_stub(this),
+      end(this);
   VARIABLE(var_fsub_lhs, MachineRepresentation::kFloat64);
   VARIABLE(var_fsub_rhs, MachineRepresentation::kFloat64);
   VARIABLE(var_type_feedback, MachineRepresentation::kTaggedSigned);
@@ -265,39 +356,9 @@ Node* BinaryOpAssembler::Generate_SubtractWithFeedback(Node* context, Node* lhs,
   }
 
   BIND(&if_lhsisnotsmi);
-  {
-    // Load the map of the {lhs}.
-    Node* lhs_map = LoadMap(lhs);
-
-    // Check if the {lhs} is a HeapNumber.
-    GotoIfNot(IsHeapNumberMap(lhs_map), &if_lhsisnotnumber);
-
-    // Check if the {rhs} is a Smi.
-    Label if_rhsissmi(this), if_rhsisnotsmi(this);
-    Branch(TaggedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
-
-    BIND(&if_rhsissmi);
-    {
-      // Perform a floating point subtraction.
-      var_fsub_lhs.Bind(LoadHeapNumberValue(lhs));
-      var_fsub_rhs.Bind(SmiToFloat64(rhs));
-      Goto(&do_fsub);
-    }
-
-    BIND(&if_rhsisnotsmi);
-    {
-      // Load the map of the {rhs}.
-      Node* rhs_map = LoadMap(rhs);
-
-      // Check if the {rhs} is a HeapNumber.
-      GotoIfNot(IsHeapNumberMap(rhs_map), &check_rhsisoddball);
-
-      // Perform a floating point subtraction.
-      var_fsub_lhs.Bind(LoadHeapNumberValue(lhs));
-      var_fsub_rhs.Bind(LoadHeapNumberValue(rhs));
-      Goto(&do_fsub);
-    }
-  }
+  HandleWhenLhsIsNotSmi(lhs, rhs, &var_type_feedback, &var_fsub_lhs,
+                        &var_fsub_rhs, &var_result, &check_rhsisoddball,
+                        &call_subtract_stub, &do_fsub);
 
   BIND(&do_fsub);
   {
@@ -307,59 +368,6 @@ Node* BinaryOpAssembler::Generate_SubtractWithFeedback(Node* context, Node* lhs,
     Node* value = Float64Sub(lhs_value, rhs_value);
     var_result.Bind(AllocateHeapNumberWithValue(value));
     Goto(&end);
-  }
-
-  BIND(&if_lhsisnotnumber);
-  {
-    // No checks on rhs are done yet. We just know lhs is not a number or Smi.
-    // Check if lhs is an oddball.
-    Node* lhs_instance_type = LoadInstanceType(lhs);
-    Node* lhs_is_oddball =
-        Word32Equal(lhs_instance_type, Int32Constant(ODDBALL_TYPE));
-    GotoIfNot(lhs_is_oddball, &call_with_any_feedback);
-
-    Label if_rhsissmi(this), if_rhsisnotsmi(this);
-    Branch(TaggedIsSmi(rhs), &if_rhsissmi, &if_rhsisnotsmi);
-
-    BIND(&if_rhsissmi);
-    {
-      var_type_feedback.Bind(
-          SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
-      Goto(&call_subtract_stub);
-    }
-
-    BIND(&if_rhsisnotsmi);
-    {
-      // Load the map of the {rhs}.
-      Node* rhs_map = LoadMap(rhs);
-
-      // Check if {rhs} is a HeapNumber.
-      GotoIfNot(IsHeapNumberMap(rhs_map), &check_rhsisoddball);
-
-      var_type_feedback.Bind(
-          SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
-      Goto(&call_subtract_stub);
-    }
-  }
-
-  BIND(&check_rhsisoddball);
-  {
-    // Check if rhs is an oddball. At this point we know lhs is either a
-    // Smi or number or oddball and rhs is not a number or Smi.
-    Node* rhs_instance_type = LoadInstanceType(rhs);
-    Node* rhs_is_oddball =
-        Word32Equal(rhs_instance_type, Int32Constant(ODDBALL_TYPE));
-    GotoIfNot(rhs_is_oddball, &call_with_any_feedback);
-
-    var_type_feedback.Bind(
-        SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
-    Goto(&call_subtract_stub);
-  }
-
-  BIND(&call_with_any_feedback);
-  {
-    var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kAny));
-    Goto(&call_subtract_stub);
   }
 
   BIND(&call_subtract_stub);
@@ -378,9 +386,7 @@ Node* BinaryOpAssembler::Generate_MultiplyWithFeedback(Node* context, Node* lhs,
                                                        Node* rhs, Node* slot_id,
                                                        Node* feedback_vector) {
   // Shared entry point for floating point multiplication.
-  Label do_fmul(this), if_lhsisnotnumber(this, Label::kDeferred),
-      check_rhsisoddball(this, Label::kDeferred),
-      call_with_oddball_feedback(this), call_with_any_feedback(this),
+  Label do_fmul(this), check_rhsisoddball(this, Label::kDeferred),
       call_multiply_stub(this), end(this);
   VARIABLE(var_lhs_float64, MachineRepresentation::kFloat64);
   VARIABLE(var_rhs_float64, MachineRepresentation::kFloat64);
@@ -422,38 +428,9 @@ Node* BinaryOpAssembler::Generate_MultiplyWithFeedback(Node* context, Node* lhs,
   }
 
   BIND(&lhs_is_not_smi);
-  {
-    Node* lhs_map = LoadMap(lhs);
-
-    // Check if {lhs} is a HeapNumber.
-    GotoIfNot(IsHeapNumberMap(lhs_map), &if_lhsisnotnumber);
-
-    // Check if {rhs} is a Smi.
-    Label rhs_is_smi(this), rhs_is_not_smi(this);
-    Branch(TaggedIsSmi(rhs), &rhs_is_smi, &rhs_is_not_smi);
-
-    BIND(&rhs_is_smi);
-    {
-      // Convert {rhs} to a double and multiply it with the value of {lhs}.
-      var_lhs_float64.Bind(LoadHeapNumberValue(lhs));
-      var_rhs_float64.Bind(SmiToFloat64(rhs));
-      Goto(&do_fmul);
-    }
-
-    BIND(&rhs_is_not_smi);
-    {
-      Node* rhs_map = LoadMap(rhs);
-
-      // Check if {rhs} is a HeapNumber.
-      GotoIfNot(IsHeapNumberMap(rhs_map), &check_rhsisoddball);
-
-      // Both {lhs} and {rhs} are HeapNumbers. Load their values and
-      // multiply them.
-      var_lhs_float64.Bind(LoadHeapNumberValue(lhs));
-      var_rhs_float64.Bind(LoadHeapNumberValue(rhs));
-      Goto(&do_fmul);
-    }
-  }
+  HandleWhenLhsIsNotSmi(lhs, rhs, &var_type_feedback, &var_lhs_float64,
+                        &var_rhs_float64, &var_result, &check_rhsisoddball,
+                        &call_multiply_stub, &do_fmul);
 
   BIND(&do_fmul);
   {
@@ -462,49 +439,6 @@ Node* BinaryOpAssembler::Generate_MultiplyWithFeedback(Node* context, Node* lhs,
     Node* result = AllocateHeapNumberWithValue(value);
     var_result.Bind(result);
     Goto(&end);
-  }
-
-  BIND(&if_lhsisnotnumber);
-  {
-    // No checks on rhs are done yet. We just know lhs is not a number or Smi.
-    // Check if lhs is an oddball.
-    Node* lhs_instance_type = LoadInstanceType(lhs);
-    Node* lhs_is_oddball =
-        Word32Equal(lhs_instance_type, Int32Constant(ODDBALL_TYPE));
-    GotoIfNot(lhs_is_oddball, &call_with_any_feedback);
-
-    GotoIf(TaggedIsSmi(rhs), &call_with_oddball_feedback);
-
-    // Load the map of the {rhs}.
-    Node* rhs_map = LoadMap(rhs);
-
-    // Check if {rhs} is a HeapNumber.
-    Branch(IsHeapNumberMap(rhs_map), &call_with_oddball_feedback,
-           &check_rhsisoddball);
-  }
-
-  BIND(&check_rhsisoddball);
-  {
-    // Check if rhs is an oddball. At this point we know lhs is either a
-    // Smi or number or oddball and rhs is not a number or Smi.
-    Node* rhs_instance_type = LoadInstanceType(rhs);
-    Node* rhs_is_oddball =
-        Word32Equal(rhs_instance_type, Int32Constant(ODDBALL_TYPE));
-    Branch(rhs_is_oddball, &call_with_oddball_feedback,
-           &call_with_any_feedback);
-  }
-
-  BIND(&call_with_oddball_feedback);
-  {
-    var_type_feedback.Bind(
-        SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
-    Goto(&call_multiply_stub);
-  }
-
-  BIND(&call_with_any_feedback);
-  {
-    var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kAny));
-    Goto(&call_multiply_stub);
   }
 
   BIND(&call_multiply_stub);
@@ -525,9 +459,7 @@ Node* BinaryOpAssembler::Generate_DivideWithFeedback(Node* context,
                                                      Node* slot_id,
                                                      Node* feedback_vector) {
   // Shared entry point for floating point division.
-  Label do_fdiv(this), dividend_is_not_number(this, Label::kDeferred),
-      check_divisor_for_oddball(this, Label::kDeferred),
-      call_with_oddball_feedback(this), call_with_any_feedback(this),
+  Label do_fdiv(this), check_divisor_for_oddball(this, Label::kDeferred),
       call_divide_stub(this), end(this);
   VARIABLE(var_dividend_float64, MachineRepresentation::kFloat64);
   VARIABLE(var_divisor_float64, MachineRepresentation::kFloat64);
@@ -575,42 +507,13 @@ Node* BinaryOpAssembler::Generate_DivideWithFeedback(Node* context,
       var_divisor_float64.Bind(LoadHeapNumberValue(divisor));
       Goto(&do_fdiv);
     }
-
-    BIND(&dividend_is_not_smi);
-    {
-      Node* dividend_map = LoadMap(dividend);
-
-      // Check if {dividend} is a HeapNumber.
-      GotoIfNot(IsHeapNumberMap(dividend_map), &dividend_is_not_number);
-
-      // Check if {divisor} is a Smi.
-      Label divisor_is_smi(this), divisor_is_not_smi(this);
-      Branch(TaggedIsSmi(divisor), &divisor_is_smi, &divisor_is_not_smi);
-
-      BIND(&divisor_is_smi);
-      {
-        // Convert {divisor} to a double and use it for a floating point
-        // division.
-        var_dividend_float64.Bind(LoadHeapNumberValue(dividend));
-        var_divisor_float64.Bind(SmiToFloat64(divisor));
-        Goto(&do_fdiv);
-      }
-
-      BIND(&divisor_is_not_smi);
-      {
-        Node* divisor_map = LoadMap(divisor);
-
-        // Check if {divisor} is a HeapNumber.
-        GotoIfNot(IsHeapNumberMap(divisor_map), &check_divisor_for_oddball);
-
-        // Both {dividend} and {divisor} are HeapNumbers. Load their values
-        // and divide them.
-        var_dividend_float64.Bind(LoadHeapNumberValue(dividend));
-        var_divisor_float64.Bind(LoadHeapNumberValue(divisor));
-        Goto(&do_fdiv);
-      }
-    }
   }
+
+  BIND(&dividend_is_not_smi);
+  HandleWhenLhsIsNotSmi(dividend, divisor, &var_type_feedback,
+                        &var_dividend_float64, &var_divisor_float64,
+                        &var_result, &check_divisor_for_oddball,
+                        &call_divide_stub, &do_fdiv);
 
   BIND(&do_fdiv);
   {
@@ -619,49 +522,6 @@ Node* BinaryOpAssembler::Generate_DivideWithFeedback(Node* context,
         Float64Div(var_dividend_float64.value(), var_divisor_float64.value());
     var_result.Bind(AllocateHeapNumberWithValue(value));
     Goto(&end);
-  }
-
-  BIND(&dividend_is_not_number);
-  {
-    // We just know dividend is not a number or Smi. No checks on divisor yet.
-    // Check if dividend is an oddball.
-    Node* dividend_instance_type = LoadInstanceType(dividend);
-    Node* dividend_is_oddball =
-        Word32Equal(dividend_instance_type, Int32Constant(ODDBALL_TYPE));
-    GotoIfNot(dividend_is_oddball, &call_with_any_feedback);
-
-    GotoIf(TaggedIsSmi(divisor), &call_with_oddball_feedback);
-
-    // Load the map of the {divisor}.
-    Node* divisor_map = LoadMap(divisor);
-
-    // Check if {divisor} is a HeapNumber.
-    Branch(IsHeapNumberMap(divisor_map), &call_with_oddball_feedback,
-           &check_divisor_for_oddball);
-  }
-
-  BIND(&check_divisor_for_oddball);
-  {
-    // Check if divisor is an oddball. At this point we know dividend is either
-    // a Smi or number or oddball and divisor is not a number or Smi.
-    Node* divisor_instance_type = LoadInstanceType(divisor);
-    Node* divisor_is_oddball =
-        Word32Equal(divisor_instance_type, Int32Constant(ODDBALL_TYPE));
-    Branch(divisor_is_oddball, &call_with_oddball_feedback,
-           &call_with_any_feedback);
-  }
-
-  BIND(&call_with_oddball_feedback);
-  {
-    var_type_feedback.Bind(
-        SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
-    Goto(&call_divide_stub);
-  }
-
-  BIND(&call_with_any_feedback);
-  {
-    var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kAny));
-    Goto(&call_divide_stub);
   }
 
   BIND(&call_divide_stub);
@@ -682,9 +542,7 @@ Node* BinaryOpAssembler::Generate_ModulusWithFeedback(Node* context,
                                                       Node* slot_id,
                                                       Node* feedback_vector) {
   // Shared entry point for floating point division.
-  Label do_fmod(this), dividend_is_not_number(this, Label::kDeferred),
-      check_divisor_for_oddball(this, Label::kDeferred),
-      call_with_oddball_feedback(this), call_with_any_feedback(this),
+  Label do_fmod(this), check_divisor_for_oddball(this, Label::kDeferred),
       call_modulus_stub(this), end(this);
   VARIABLE(var_dividend_float64, MachineRepresentation::kFloat64);
   VARIABLE(var_divisor_float64, MachineRepresentation::kFloat64);
@@ -725,39 +583,10 @@ Node* BinaryOpAssembler::Generate_ModulusWithFeedback(Node* context,
   }
 
   BIND(&dividend_is_not_smi);
-  {
-    Node* dividend_map = LoadMap(dividend);
-
-    // Check if {dividend} is a HeapNumber.
-    GotoIfNot(IsHeapNumberMap(dividend_map), &dividend_is_not_number);
-
-    // Check if {divisor} is a Smi.
-    Label divisor_is_smi(this), divisor_is_not_smi(this);
-    Branch(TaggedIsSmi(divisor), &divisor_is_smi, &divisor_is_not_smi);
-
-    BIND(&divisor_is_smi);
-    {
-      // Convert {divisor} to a double and use it for a floating point
-      // division.
-      var_dividend_float64.Bind(LoadHeapNumberValue(dividend));
-      var_divisor_float64.Bind(SmiToFloat64(divisor));
-      Goto(&do_fmod);
-    }
-
-    BIND(&divisor_is_not_smi);
-    {
-      Node* divisor_map = LoadMap(divisor);
-
-      // Check if {divisor} is a HeapNumber.
-      GotoIfNot(IsHeapNumberMap(divisor_map), &check_divisor_for_oddball);
-
-      // Both {dividend} and {divisor} are HeapNumbers. Load their values
-      // and divide them.
-      var_dividend_float64.Bind(LoadHeapNumberValue(dividend));
-      var_divisor_float64.Bind(LoadHeapNumberValue(divisor));
-      Goto(&do_fmod);
-    }
-  }
+  HandleWhenLhsIsNotSmi(dividend, divisor, &var_type_feedback,
+                        &var_dividend_float64, &var_divisor_float64,
+                        &var_result, &check_divisor_for_oddball,
+                        &call_modulus_stub, &do_fmod);
 
   BIND(&do_fmod);
   {
@@ -766,49 +595,6 @@ Node* BinaryOpAssembler::Generate_ModulusWithFeedback(Node* context,
         Float64Mod(var_dividend_float64.value(), var_divisor_float64.value());
     var_result.Bind(AllocateHeapNumberWithValue(value));
     Goto(&end);
-  }
-
-  BIND(&dividend_is_not_number);
-  {
-    // No checks on divisor yet. We just know dividend is not a number or Smi.
-    // Check if dividend is an oddball.
-    Node* dividend_instance_type = LoadInstanceType(dividend);
-    Node* dividend_is_oddball =
-        Word32Equal(dividend_instance_type, Int32Constant(ODDBALL_TYPE));
-    GotoIfNot(dividend_is_oddball, &call_with_any_feedback);
-
-    GotoIf(TaggedIsSmi(divisor), &call_with_oddball_feedback);
-
-    // Load the map of the {divisor}.
-    Node* divisor_map = LoadMap(divisor);
-
-    // Check if {divisor} is a HeapNumber.
-    Branch(IsHeapNumberMap(divisor_map), &call_with_oddball_feedback,
-           &check_divisor_for_oddball);
-  }
-
-  BIND(&check_divisor_for_oddball);
-  {
-    // Check if divisor is an oddball. At this point we know dividend is either
-    // a Smi or number or oddball and divisor is not a number or Smi.
-    Node* divisor_instance_type = LoadInstanceType(divisor);
-    Node* divisor_is_oddball =
-        Word32Equal(divisor_instance_type, Int32Constant(ODDBALL_TYPE));
-    Branch(divisor_is_oddball, &call_with_oddball_feedback,
-           &call_with_any_feedback);
-  }
-
-  BIND(&call_with_oddball_feedback);
-  {
-    var_type_feedback.Bind(
-        SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
-    Goto(&call_modulus_stub);
-  }
-
-  BIND(&call_with_any_feedback);
-  {
-    var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kAny));
-    Goto(&call_modulus_stub);
   }
 
   BIND(&call_modulus_stub);
