@@ -5340,11 +5340,10 @@ void HOptimizedGraphBuilder::VisitArrayLiteral(ArrayLiteral* expr) {
   Handle<AllocationSite> site;
   Handle<FeedbackVector> vector(environment()->closure()->feedback_vector(),
                                 isolate());
-  Handle<Object> literals_cell(vector->Get(expr->literal_slot()), isolate());
+  Handle<Object> literal_site(vector->Get(expr->literal_slot()), isolate());
   Handle<JSObject> boilerplate_object;
-  if (!literals_cell->IsUndefined(isolate())) {
-    DCHECK(literals_cell->IsAllocationSite());
-    site = Handle<AllocationSite>::cast(literals_cell);
+  if (literal_site->IsAllocationSite()) {
+    site = Handle<AllocationSite>::cast(literal_site);
     boilerplate_object = Handle<JSObject>(
         JSObject::cast(site->transition_info()), isolate());
   }
