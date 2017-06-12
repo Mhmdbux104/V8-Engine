@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "703eb2d3_1a8db947",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-12T21:08:46Z",
+      "side": 1,
+      "message": "Can you use Object::GetHash? It doesn\u0027t create a hash",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "a55cc2ea18036d46614d5d102e7f1c23300f3b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
