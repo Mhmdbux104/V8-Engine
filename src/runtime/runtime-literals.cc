@@ -14,6 +14,24 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+
+bool IsUninitializedLiteralSite(Isolate* isolate, Handle<Object> literal_site) {
+  return literal_site->IsUndefined(isolate);
+}
+
+bool HasBoilerplate(Isolate* isolate, Handle<Object> literal_site) {
+  return !IsUninitializedLiteralSite(isolate, literal_site) &&
+         !literal_site->IsSmi();
+}
+
+void PreInitializeLiteralSite(Handle<FeedbackVector> vector,
+                              FeedbackSlot slot) {
+  vector->Set(slot, Smi::FromInt(1));
+}
+
+}  // namespace
+
 static Handle<Object> CreateLiteralBoilerplate(
     Isolate* isolate, Handle<FeedbackVector> vector,
     Handle<FixedArray> compile_time_value);
@@ -186,15 +204,21 @@ RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
   CONVERT_SMI_ARG_CHECKED(index, 1);
   CONVERT_ARG_HANDLE_CHECKED(String, pattern, 2);
   CONVERT_SMI_ARG_CHECKED(flags, 3);
+
+  Handle<FeedbackVector> vector(closure->feedback_vector(), isolate);
   FeedbackSlot literal_slot(FeedbackVector::ToSlot(index));
 
   // Check if boilerplate exists. If not, create it first.
-  Handle<Object> boilerplate(closure->feedback_vector()->Get(literal_slot),
-                             isolate);
-  if (boilerplate->IsUndefined(isolate)) {
+  Handle<Object> literal_site(vector->Get(literal_slot), isolate);
+  Handle<Object> boilerplate;
+  if (!HasBoilerplate(isolate, literal_site)) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, boilerplate, JSRegExp::New(pattern, JSRegExp::Flags(flags)));
-    closure->feedback_vector()->Set(literal_slot, *boilerplate);
+    if (IsUninitializedLiteralSite(isolate, literal_site)) {
+      PreInitializeLiteralSite(vector, literal_slot);
+      return *boilerplate;
+    }
+    vector->Set(literal_slot, *boilerplate);
   }
   return *JSRegExp::Copy(Handle<JSRegExp>::cast(boilerplate));
 }
@@ -220,11 +244,14 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
   Handle<Object> literal_site(vector->Get(literals_slot), isolate);
   Handle<AllocationSite> site;
   Handle<JSObject> boilerplate;
-  if (literal_site->IsUndefined(isolate)) {
-    Handle<Object> raw_boilerplate =
+  if (!HasBoilerplate(isolate, literal_site)) {
+    boilerplate = Handle<JSObject>::cast(
         CreateObjectLiteralBoilerplate(isolate, vector, boilerplate_description,
-                                       use_fast_elements, has_null_prototype);
-    boilerplate = Handle<JSObject>::cast(raw_boilerplate);
+                                       use_fast_elements, has_null_prototype));
+    if (IsUninitializedLiteralSite(isolate, literal_site)) {
+      PreInitializeLiteralSite(vector, literals_slot);
+      return *boilerplate;
+    }
 
     AllocationSiteCreationContext creation_context(isolate);
     site = creation_context.EnterNewScope();
@@ -248,21 +275,25 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
   RETURN_RESULT_OR_FAILURE(isolate, maybe_copy);
 }
 
-MUST_USE_RESULT static MaybeHandle<AllocationSite> GetLiteralAllocationSite(
+static MaybeHandle<JSObject> CreateArrayLiteralImpl(
     Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot literals_slot,
-    Handle<ConstantElementsPair> elements) {
-  // Check if boilerplate exists. If not, create it first.
+    Handle<ConstantElementsPair> elements, int flags) {
+  CHECK(literals_slot.ToInt() < vector->slot_count());
   Handle<Object> literal_site(vector->Get(literals_slot), isolate);
   Handle<AllocationSite> site;
-  if (literal_site->IsUndefined(isolate)) {
-    Handle<Object> boilerplate =
-        CreateArrayLiteralBoilerplate(isolate, vector, elements);
+  if (!HasBoilerplate(isolate, literal_site)) {
+    Handle<JSObject> boilerplate = Handle<JSObject>::cast(
+        CreateArrayLiteralBoilerplate(isolate, vector, elements));
+    if (IsUninitializedLiteralSite(isolate, literal_site)) {
+      PreInitializeLiteralSite(vector, literals_slot);
+      return boilerplate;
+    }
 
     AllocationSiteCreationContext creation_context(isolate);
     site = creation_context.EnterNewScope();
     if (JSObject::DeepWalk(Handle<JSObject>::cast(boilerplate),
                            &creation_context).is_null()) {
-      return Handle<AllocationSite>::null();
+      site = Handle<AllocationSite>::null();
     }
     creation_context.ExitScope(site, Handle<JSObject>::cast(boilerplate));
 
@@ -270,19 +301,6 @@ MUST_USE_RESULT static MaybeHandle<AllocationSite> GetLiteralAllocationSite(
   } else {
     site = Handle<AllocationSite>::cast(literal_site);
   }
-
-  return site;
-}
-
-static MaybeHandle<JSObject> CreateArrayLiteralImpl(
-    Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot literals_slot,
-    Handle<ConstantElementsPair> elements, int flags) {
-  CHECK(literals_slot.ToInt() < vector->slot_count());
-  Handle<AllocationSite> site;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, site,
-      GetLiteralAllocationSite(isolate, vector, literals_slot, elements),
-      JSObject);
 
   bool enable_mementos = (flags & ArrayLiteral::kDisableMementos) == 0;
   Handle<JSObject> boilerplate(JSObject::cast(site->transition_info()));
