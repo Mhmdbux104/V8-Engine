@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13855746_eca1ee52",
+        "filename": "src/builtins/builtins-console.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-12T10:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d3cb216_3f02f09f",
+      "revId": "f6a985713378c3895dfce77cf93c898252704b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "350b55ae_5032abe7",
         "filename": "src/builtins/builtins-console.cc",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-09T15:57:35Z",
       "side": 1,
       "message": "The performance can be improved later if we setup context objects so that the context_id and context_name are internal in-object fields. Then we can read from/write to these fields directly. \nJSDate, for example has a lot of internal fields.",
+      "revId": "f6a985713378c3895dfce77cf93c898252704b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93a9f89_57afbf99",
+        "filename": "src/builtins/builtins-console.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-12T10:02:56Z",
+      "side": 1,
+      "message": "SGTM, will do it later if needed.",
+      "parentUuid": "350b55ae_5032abe7",
       "revId": "f6a985713378c3895dfce77cf93c898252704b97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
