@@ -89,6 +89,18 @@ class SuspendGeneratorBytecodeFlags {
   DISALLOW_IMPLICIT_CONSTRUCTORS(SuspendGeneratorBytecodeFlags);
 };
 
+class StoreLookupSlotFlags {
+ public:
+  class LanguageModeBit : public BitField8<bool, 0, 1> {};
+  class IsSloppyHoistingBit
+      : public BitField8<bool, LanguageModeBit::kNext, 1> {};
+
+  static uint8_t Encode(LanguageMode language_mode, bool is_sloppy_hoisting);
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(StoreLookupSlotFlags);
+};
+
 }  // namespace interpreter
 }  // namespace internal
 }  // namespace v8
