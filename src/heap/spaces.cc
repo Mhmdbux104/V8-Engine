@@ -554,7 +554,11 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   if (reservation != nullptr) {
     chunk->reservation_.TakeControl(reservation);
   }
-
+  if (FLAG_concurrent_marking) {
+    // This fence prevents re-ordering of an object publishing store with the
+    // the mark-bit initializing store.
+    base::MemoryFence();
+  }
   return chunk;
 }
 
@@ -855,6 +859,11 @@ void Page::CreateBlackArea(Address start, Address end) {
   MarkingState::Internal(this)
       .IncrementLiveBytes<IncrementalMarking::kAtomicity>(
           static_cast<int>(end - start));
+  if (FLAG_concurrent_marking) {
+    // This fence prevents re-ordering of a publishing store of a black
+    // allocated object with the store that sets the mark-bits black.
+    base::MemoryFence();
+  }
 }
 
 void Page::DestroyBlackArea(Address start, Address end) {
