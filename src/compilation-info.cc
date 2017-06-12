@@ -106,7 +106,13 @@ CompilationInfo::CompilationInfo(ParseInfo* parse_info,
       parameter_count_(0),
       optimization_id_(-1),
       osr_expr_stack_height_(-1),
-      debug_name_(debug_name) {}
+      debug_name_(debug_name) {
+  if (has_shared_info() && shared_info()->HasBytecodeArray()) {
+    BytecodeArray* bytecode_array = shared_info()->bytecode_array();
+    bytecode_parameter_count_ = bytecode_array->parameter_count();
+    bytecode_register_count_ = bytecode_array->register_count();
+  }
+}
 
 CompilationInfo::~CompilationInfo() {
   if (GetFlag(kDisableFutureOptimization) && has_shared_info()) {

@@ -283,6 +283,16 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
     osr_expr_stack_height_ = height;
   }
 
+  int bytecode_parameter_count() const {
+    DCHECK_GE(bytecode_parameter_count_, 0);
+    return bytecode_parameter_count_;
+  }
+
+  int bytecode_register_count() const {
+    DCHECK_GE(bytecode_register_count_, 0);
+    return bytecode_register_count_;
+  }
+
   bool has_simple_parameters();
 
   struct InlinedFunctionHolder {
@@ -390,6 +400,9 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
   int optimization_id_;
 
   int osr_expr_stack_height_;
+
+  int bytecode_parameter_count_ = -1;
+  int bytecode_register_count_ = -1;
 
   // The current OSR frame for specialization or {nullptr}.
   JavaScriptFrame* osr_frame_ = nullptr;
