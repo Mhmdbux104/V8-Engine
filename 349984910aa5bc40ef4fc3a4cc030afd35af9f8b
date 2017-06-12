@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa46b8b0_71ccdb6d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-12T17:05:47Z",
+      "side": 1,
+      "message": "I\u0027d prefer this the other way round (language check first, then hosting mode). Also could you add a DCHECK that we don\u0027t see strict mode with hoisting.",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b52611e_c44b9284",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-12T17:05:47Z",
+      "side": 1,
+      "message": "Could we make this an enum (in globals.h probably) for clarity.",
+      "range": {
+        "startLine": 2346,
+        "startChar": 48,
+        "endLine": 2346,
+        "endChar": 52
+      },
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a8a3c5_431462bc",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-12T17:05:47Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s worth making this deferred, both cases call the runtime anyway and I\u0027m not sure sloppy would be more likely than strict anyways.",
+      "range": {
+        "startLine": 514,
+        "startChar": 35,
+        "endLine": 514,
+        "endChar": 40
+      },
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9356c9_1bcf1f26",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-12T17:05:47Z",
+      "side": 1,
+      "message": "Please CSA_ASSERT the hoisting mode isn\u0027t set.",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1482f58b_73c8450c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-12T17:05:47Z",
+      "side": 1,
+      "message": "Same comment with deferred.",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98497ff1_9e1eda3e",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-12T17:05:47Z",
+      "side": 1,
+      "message": "Add a label for the end (and a Variable for the result) and have each branch call that label to only do SetAccumulator and Dispatch once.",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37247fb_f61f06f8",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-12T17:05:47Z",
+      "side": 1,
+      "message": "Nit - move next to sloppy.",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8510fae6_732b14ea",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-12T17:05:47Z",
+      "side": 1,
+      "message": "Nit - move next to Sloppy",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
