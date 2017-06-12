@@ -84,6 +84,14 @@ SuspendFlags SuspendGeneratorBytecodeFlags::Decode(uint8_t flags) {
   return FlagsBits::decode(flags);
 }
 
+// static
+uint8_t StoreLookupSlotFlags::Encode(LanguageMode language_mode,
+                                     bool is_sloppy_hoisting) {
+  DCHECK_IMPLIES(is_sloppy_hoisting, language_mode == SLOPPY);
+  return LanguageModeBit::encode(language_mode) |
+         IsSloppyHoistingBit::encode(is_sloppy_hoisting);
+}
+
 }  // namespace interpreter
 }  // namespace internal
 }  // namespace v8
