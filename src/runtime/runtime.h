@@ -530,7 +530,8 @@ namespace internal {
   F(LoadLookupSlot, 1, 1)               \
   F(LoadLookupSlotInsideTypeof, 1, 1)   \
   F(StoreLookupSlot_Sloppy, 2, 1)       \
-  F(StoreLookupSlot_Strict, 2, 1)
+  F(StoreLookupSlot_Strict, 2, 1)       \
+  F(StoreLookupSlot_SloppyHoisting, 2, 1)
 
 #define FOR_EACH_INTRINSIC_STRINGS(F)     \
   F(GetSubstitution, 5, 1)                \

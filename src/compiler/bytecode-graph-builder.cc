@@ -1004,14 +1004,17 @@ void BytecodeGraphBuilder::VisitLdaLookupGlobalSlotInsideTypeof() {
   BuildLdaLookupGlobalSlot(TypeofMode::INSIDE_TYPEOF);
 }
 
-void BytecodeGraphBuilder::BuildStaLookupSlot(LanguageMode language_mode) {
+void BytecodeGraphBuilder::BuildStaLookupSlot(LanguageMode language_mode,
+                                              bool is_sloppy_hoisting) {
   PrepareEagerCheckpoint();
   Node* value = environment()->LookupAccumulator();
   Node* name =
       jsgraph()->Constant(bytecode_iterator().GetConstantForIndexOperand(0));
   const Operator* op = javascript()->CallRuntime(
-      is_strict(language_mode) ? Runtime::kStoreLookupSlot_Strict
-                               : Runtime::kStoreLookupSlot_Sloppy);
+      is_sloppy_hoisting
+          ? Runtime::kStoreLookupSlot_SloppyHoisting
+          : is_strict(language_mode) ? Runtime::kStoreLookupSlot_Strict
+                                     : Runtime::kStoreLookupSlot_Sloppy);
   Node* store = NewNode(op, name, value);
   environment()->BindAccumulator(store, Environment::kAttachFrameState);
 }
@@ -1022,6 +1025,10 @@ void BytecodeGraphBuilder::VisitStaLookupSlotSloppy() {
 
 void BytecodeGraphBuilder::VisitStaLookupSlotStrict() {
   BuildStaLookupSlot(LanguageMode::STRICT);
+}
+
+void BytecodeGraphBuilder::VisitStaLookupSlotSloppyHoisting() {
+  BuildStaLookupSlot(LanguageMode::SLOPPY, true);
 }
 
 void BytecodeGraphBuilder::VisitLdaNamedProperty() {
