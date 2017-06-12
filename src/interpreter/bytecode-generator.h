@@ -30,7 +30,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void GenerateBytecode(uintptr_t stack_limit);
   Handle<BytecodeArray> FinalizeBytecode(Isolate* isolate);
 
-#define DECLARE_VISIT(type) void Visit##type(type* node);
+#define DECLARE_VISIT(type) NO_INLINE(void Visit##type(type* node));
   AST_NODE_LIST(DECLARE_VISIT)
 #undef DECLARE_VISIT
 
@@ -67,10 +67,10 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   DEFINE_AST_VISITOR_SUBCLASS_MEMBERS();
 
   // Dispatched from VisitBinaryOperation.
-  void VisitArithmeticExpression(BinaryOperation* binop);
-  void VisitCommaExpression(BinaryOperation* binop);
-  void VisitLogicalOrExpression(BinaryOperation* binop);
-  void VisitLogicalAndExpression(BinaryOperation* binop);
+  NO_INLINE(void VisitArithmeticExpression(BinaryOperation* binop));
+  NO_INLINE(void VisitCommaExpression(BinaryOperation* binop));
+  NO_INLINE(void VisitLogicalOrExpression(BinaryOperation* binop));
+  NO_INLINE(void VisitLogicalAndExpression(BinaryOperation* binop));
 
   // Dispatched from VisitUnaryOperation.
   void VisitVoid(UnaryOperation* expr);
