@@ -939,8 +939,8 @@ class FrameDropperTrampolineDescriptor final : public CallInterfaceDescriptor {
 class WasmRuntimeCallDescriptor final : public CallInterfaceDescriptor {
  public:
   DEFINE_EMPTY_PARAMETERS()
-  DECLARE_DEFAULT_DESCRIPTOR(WasmRuntimeCallDescriptor, CallInterfaceDescriptor,
-                             0)
+  DECLARE_CONTEXT_FREE_DEFAULT_DESCRIPTOR(WasmRuntimeCallDescriptor,
+                                          CallInterfaceDescriptor, 0)
 };
 
 #define DEFINE_TFS_BUILTIN_DESCRIPTOR(Name, ...)                          \
