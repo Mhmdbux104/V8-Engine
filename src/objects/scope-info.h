@@ -337,6 +337,7 @@ class ScopeInfo : public FixedArray {
   class InitFlagField : public BitField<InitializationFlag, 3, 1> {};
   class MaybeAssignedFlagField : public BitField<MaybeAssignedFlag, 4, 1> {};
 
+  friend class Context;
   friend class ScopeIterator;
 };
 

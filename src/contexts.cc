@@ -4,6 +4,7 @@
 
 #include "src/contexts.h"
 
+#include "src/ast/modules.h"
 #include "src/bootstrapper.h"
 #include "src/debug/debug.h"
 #include "src/isolate-inl.h"
@@ -199,7 +200,6 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
                                int* index, PropertyAttributes* attributes,
                                InitializationFlag* init_flag,
                                VariableMode* variable_mode) {
-  DCHECK(!IsModuleContext());
   Isolate* isolate = GetIsolate();
   Handle<Context> context(this, isolate);
 
@@ -305,7 +305,8 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
 
     // 2. Check the context proper if it has slots.
     if (context->IsFunctionContext() || context->IsBlockContext() ||
-        context->IsScriptContext() || context->IsEvalContext()) {
+        context->IsScriptContext() || context->IsEvalContext() ||
+        context->IsModuleContext()) {
       // Use serialized scope information of functions and blocks to search
       // for the context index.
       Handle<ScopeInfo> scope_info(context->scope_info());
@@ -345,7 +346,32 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
           return context;
         }
       }
-
+      // Lookup variable in module exported variable.
+      if (context->IsModuleContext()) {
+        int module_variable_count =
+            Smi::cast(scope_info->get(scope_info->ModuleVariableCountIndex()))
+                ->value();
+        for (int i = 0; i < module_variable_count; ++i) {
+          Handle<String> module_variable_name;
+          int cell_index = 0;
+          {
+            String* raw_module_variable_name;
+            scope_info->ModuleVariable(i, &raw_module_variable_name,
+                                       &cell_index);
+            CHECK(!ScopeInfo::VariableIsSynthetic(raw_module_variable_name));
+            module_variable_name = handle(raw_module_variable_name, isolate);
+          }
+          if (!module_variable_name->Equals(*name)) continue;
+          if (FLAG_trace_contexts) {
+            PrintF("=> found in exported from module variables\n");
+          }
+          *index = cell_index;
+          *attributes = NONE;
+          *init_flag = kCreatedInitialized;
+          *variable_mode = VAR;
+          return handle(context->module(), isolate);
+        }
+      }
     } else if (context->IsCatchContext()) {
       // Catch contexts have the variable name in the extension slot.
       if (String::Equals(name, handle(context->catch_name()))) {
@@ -398,9 +424,11 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
       do {
         context = Handle<Context>(context->previous(), isolate);
         // If we come across a whitelist context, and the name is not
-        // whitelisted, then only consider with, script or native contexts.
+        // whitelisted, then only consider with, script, module or native
+        // contexts.
       } while (failed_whitelist && !context->IsScriptContext() &&
-               !context->IsNativeContext() && !context->IsWithContext());
+               !context->IsNativeContext() && !context->IsWithContext() &&
+               !context->IsModuleContext());
     }
   } while (follow_context_chain);
 
