@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b3eb3fe_df01568a",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-13T08:29:21Z",
+      "side": 1,
+      "message": "AFAICT ObjectHashTable::Lookup does the very same check already and you can avoid the handlification of the hash table.\n\n return ObjectHashTable::cast(collection-\u003etable())-\u003eLookup(key);",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5551df7_c135d047",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-13T08:29:21Z",
+      "side": 1,
+      "message": "nit: no need to handlify, only to do the hole check below.\n\nreturn isolate-\u003eheap()-\u003eToBoolean(\n  !WeakCollectionLookup(isolate, collection, key)-\u003eIsTheHole(isolate));",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ca9a4a_928ad2e7",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-13T08:29:21Z",
+      "side": 1,
+      "message": "How about cleaning up the methods a bit and not take the hash anymore from the outside?\nSince you replaced the original RT calls there is no need anymore to provide that interface on JSWeakCollection.\nPassing-in the hash makes way more sense on the ObjectHashTable directly though.",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bde1221_e950c8f7",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-13T08:29:21Z",
+      "side": 1,
+      "message": "Same here... and then you probably don\u0027t need these helpers anymore either.",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52232a21_746ef5be",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-13T08:29:21Z",
+      "side": 1,
+      "message": "nit: no need to handlify just for IsTheHole and derefing :).",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
