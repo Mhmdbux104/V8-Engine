@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21437d61_9f6ac0e8",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2721,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-13T22:11:37Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed: all it does is make sure |name| is a String.\n\nIf you want to avoid the confusion of passing these two names, you could also handle the instance class name stuff in CreateArrayBuffer, by adding something like:\n\n  array_buffer_fun-\u003eshared()-\u003eset_instance_class_name(name);\n\nand then just use JSObject::AddProperty() here.",
+      "revId": "784fffcfe6e6015bc466a339fd5b420881521f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82e864f_76d8beaf",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4027,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-13T22:11:37Z",
+      "side": 1,
+      "message": "FYI, you can get a handlified version of any native context field from the Isolate, e.g., you could call \"isolate-\u003eshared_array_buffer_fun()\" here and avoid creating a separate variable for it.",
+      "range": {
+        "startLine": 4027,
+        "startChar": 34,
+        "endLine": 4027,
+        "endChar": 57
+      },
+      "revId": "784fffcfe6e6015bc466a339fd5b420881521f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93d173b_1d716dea",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4028,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-13T22:11:37Z",
+      "side": 1,
+      "message": "Same note here as above.",
+      "revId": "784fffcfe6e6015bc466a339fd5b420881521f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f883f011_e14c049e",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4032,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-13T22:11:37Z",
+      "side": 1,
+      "message": "Same note here about handle and isolate-\u003eatomics_object().",
+      "revId": "784fffcfe6e6015bc466a339fd5b420881521f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
