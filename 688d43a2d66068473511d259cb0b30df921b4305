@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7010072_567444c4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4401,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2017-06-13T08:20:22Z",
+      "side": 1,
+      "message": "DCHECK(!heap_-\u003eInNewSpace(heap_object));",
+      "revId": "688d43a2d66068473511d259cb0b30df921b4305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
