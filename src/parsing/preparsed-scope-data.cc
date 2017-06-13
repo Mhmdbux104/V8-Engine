@@ -8,11 +8,16 @@
 #include "src/ast/variables.h"
 #include "src/handles.h"
 #include "src/objects-inl.h"
+#include "src/objects/shared-function-info.h"
+#include "src/parsing/preparser.h"
 
 namespace v8 {
 namespace internal {
 
 namespace {
+
+// FIXME: delete the data when we no longer need it (when we have compiled the
+// lazy function).
 
 class VariableIsUsedField : public BitField16<bool, 0, 1> {};
 class VariableMaybeAssignedField
@@ -20,7 +25,7 @@ class VariableMaybeAssignedField
 class VariableContextAllocatedField
     : public BitField16<bool, VariableMaybeAssignedField::kNext, 1> {};
 
-const int kFunctionDataSize = 8;
+const int magic_value = 0xc0de;
 
 }  // namespace
 
@@ -28,310 +33,139 @@ const int kFunctionDataSize = 8;
 
   Internal data format for the backing store:
 
+  Skippable function data:
+  ------------------------------------
+  | data for inner function 1        |
+  | ...                              |
+  ------------------------------------
+  | data for inner function n        |
+  | ...                              |
+  ------------------------------------
+  magic value
+  ------------------------------------
+  Scope allocation data:
   ------------------------------------
   | scope type << only in debug      |
   | inner_scope_calls_eval_          |
-  | data end index                   |
   | ----------------------           |
   | | data for variables |           |
   | | ...                |           |
   | ----------------------           |
   ------------------------------------
   ------------------------------------
-  | data for inner scope_1           |
+  | data for inner scope 1           | << but not for function scopes
   | ...                              |
   ------------------------------------
   ...
   ------------------------------------
-  | data for inner scope_n           |
+  | data for inner scope m           |
   | ...                              |
   ------------------------------------
-  << data end index points here
  */
 
-void PreParsedScopeData::SaveData(Scope* scope) {
-  DCHECK(!has_data_);
-  DCHECK_NE(scope->end_position(), kNoSourcePosition);
-
-  // We're not trying to save data for default constructors because the
-  // PreParser doesn't construct them.
-  DCHECK_IMPLIES(scope->scope_type() == ScopeType::FUNCTION_SCOPE,
-                 (scope->AsDeclarationScope()->function_kind() &
-                  kDefaultConstructor) == 0);
-
-  if (scope->scope_type() == ScopeType::FUNCTION_SCOPE &&
-      !scope->AsDeclarationScope()->is_arrow_scope()) {
-    // This cast is OK since we're not going to have more than 2^32 elements in
-    // the data. FIXME(marja): Implement limits for the data size.
-    function_data_positions_[scope->start_position()] =
-        static_cast<uint32_t>(backing_store_.size());
-  }
-
-  if (!ScopeNeedsData(scope)) {
-    return;
-  }
-
-#ifdef DEBUG
-  backing_store_.push_back(scope->scope_type());
-#endif
-  backing_store_.push_back(scope->inner_scope_calls_eval());
-  // Reserve space for the data end index (which we don't know yet). The end
-  // index is needed for skipping over data for a function scope when we skip
-  // parsing of the corresponding function.
-  size_t data_end_index = backing_store_.size();
-  backing_store_.push_back(0);
-
-  if (!scope->is_hidden()) {
-    for (Variable* var : *scope->locals()) {
-      if (IsDeclaredVariableMode(var->mode())) {
-        SaveDataForVariable(var);
-      }
+ProducedPreParsedScopeData::DataGatheringScope::DataGatheringScope(DeclarationScope* function_scope, PreParser* preparser)
+    : function_scope_(function_scope), preparser_(preparser), parent_data_(preparser->produced_preparsed_scope_data()) {
+  if (FLAG_experimental_preparser_scope_analysis) {
+    Zone* main_zone = preparser->main_zone();
+    auto* new_data = new (main_zone) ProducedPreParsedScopeData(main_zone);
+    if (parent_data_ != nullptr) {
+      parent_data_->data_for_inner_functions_.push_back(new_data);
     }
+    preparser->set_produced_preparsed_scope_data(new_data);
+    function_scope->set_produced_preparsed_scope_data(new_data);
   }
-
-  SaveDataForInnerScopes(scope);
-
-  // FIXME(marja): see above.
-  backing_store_[data_end_index] = static_cast<uint32_t>(backing_store_.size());
 }
 
-void PreParsedScopeData::AddSkippableFunction(
-    int start_position, const PreParseData::FunctionData& function_data) {
-  AddFunction(start_position, function_data);
-  skippable_functions_.insert(start_position);
+ProducedPreParsedScopeData::DataGatheringScope::~DataGatheringScope() {
+  if (FLAG_experimental_preparser_scope_analysis) {
+    preparser_->set_produced_preparsed_scope_data(parent_data_);
+  }
 }
 
-void PreParsedScopeData::AddFunction(
-    int start_position, const PreParseData::FunctionData& function_data) {
-  DCHECK(function_data.is_valid());
-  function_index_.AddFunctionData(start_position, function_data);
+void ProducedPreParsedScopeData::DataGatheringScope::MarkFunctionAsSkippable(int end_position, int num_inner_functions) {
+  DCHECK(FLAG_experimental_preparser_scope_analysis);
+  DCHECK_NOT_NULL(parent_data_);
+  parent_data_->AddSkippableFunction(
+      function_scope_->start_position(),
+      end_position, function_scope_->num_parameters(),
+      num_inner_functions, function_scope_->language_mode(),
+      function_scope_->uses_super_property());
 }
 
-void PreParsedScopeData::RestoreData(DeclarationScope* scope) const {
-  uint32_t index = 0;
-
-  DCHECK_EQ(scope->scope_type(), ScopeType::FUNCTION_SCOPE);
-
-  bool success = FindFunctionData(scope->start_position(), &index);
-  DCHECK(success);
-  USE(success);
-
-  RestoreData(scope, &index);
+void ProducedPreParsedScopeData::AddSkippableFunction(int start_position, int end_position, int num_parameters, int num_inner_functions, LanguageMode language_mode, bool uses_super_property) {
+  backing_store_.push_back(start_position);
+  backing_store_.push_back(end_position);
+  backing_store_.push_back(num_parameters);
+  backing_store_.push_back(num_inner_functions);
+  // FIXME: add an assert that the language mode fits
+  backing_store_.push_back(is_strict(language_mode) << 1 | uses_super_property);
 }
 
-void PreParsedScopeData::RestoreData(Scope* scope, uint32_t* index_ptr) const {
-  // It's possible that scope is not present in the data at all (since PreParser
-  // doesn't create the corresponding scope). In this case, the Scope won't
-  // contain any variables for which we need the data.
-  if (!ScopeNeedsData(scope) && !IsSkippedFunctionScope(scope)) {
+// FIXME: check somewhere that we haven't aborted... or can that ever happen... only for the top-level lazy... but like... that should be solved already... we might have produced some data but we just discard it, right?
+void ProducedPreParsedScopeData::SaveScopeAllocationData(DeclarationScope* scope) {
+  DCHECK(FLAG_experimental_preparser_scope_analysis);
+  fprintf(stderr, "saving for scope\n");
+  // If there are no skippable inner functions, we don't need to save anything.
+  // FIXME: for top level lazy funcs, we shouldn't even analyze!
+  if (backing_store_.size() == 0) {
+    fprintf(stderr, "early return\n");
     return;
   }
 
-  uint32_t& index = *index_ptr;
+  fprintf(stderr, "magic value\n");
+  backing_store_.push_back(magic_value);
 
-#ifdef DEBUG
-  // Data integrity check.
-  if (scope->scope_type() == ScopeType::FUNCTION_SCOPE &&
-      !scope->AsDeclarationScope()->is_arrow_scope()) {
-    const PreParseData::FunctionData& data =
-        function_index_.GetFunctionData(scope->start_position());
-    DCHECK(data.is_valid());
-    DCHECK_EQ(data.end, scope->end_position());
-    DCHECK_EQ(data.num_parameters, scope->num_parameters());
-    DCHECK_EQ(data.language_mode, scope->language_mode());
-    DCHECK_EQ(data.uses_super_property,
-              scope->AsDeclarationScope()->uses_super_property());
-    uint32_t index_from_data = 0;
-    DCHECK(FindFunctionData(scope->start_position(), &index_from_data));
-    DCHECK_EQ(index_from_data, index);
-  }
-#endif
-
-  if (IsSkippedFunctionScope(scope)) {
-    // This scope is a function scope representing a function we want to
-    // skip. So just skip over its data.
-    DCHECK(!scope->must_use_preparsed_scope_data());
-    // Check that we're moving forward (not backward) in the data.
-    DCHECK_GT(backing_store_[index + 2], index);
-    index = backing_store_[index + 2];
-    return;
-  }
-
-  DCHECK_GE(backing_store_.size(), index + 3);
-  DCHECK_EQ(backing_store_[index++], scope->scope_type());
-
-  if (backing_store_[index++]) {
-    scope->RecordEvalCall();
-  }
-  uint32_t data_end_index = backing_store_[index++];
-  USE(data_end_index);
-
-  if (!scope->is_hidden()) {
-    for (Variable* var : *scope->locals()) {
-      if (var->mode() == VAR || var->mode() == LET || var->mode() == CONST) {
-        RestoreDataForVariable(var, index_ptr);
-      }
-    }
-  }
-
-  RestoreDataForInnerScopes(scope, index_ptr);
-
-  DCHECK_EQ(data_end_index, index);
+  // For a data integrity check, write a value between data about skipped inner
+  // funcs and data about variables.
+  SaveDataForScope(scope);
 }
 
-Handle<PodArray<uint32_t>> PreParsedScopeData::Serialize(
-    Isolate* isolate) const {
+Handle<PreParsedScopeDataOnHeap> ProducedPreParsedScopeData::Serialize(Isolate* isolate) {
+  fprintf(stderr, "serialize\n");
+  if (!previously_produced_preparsed_scope_data_.is_null()) {
+    fprintf(stderr, "got some previously existing data\n");
+    return previously_produced_preparsed_scope_data_;
+  }
   // FIXME(marja): save space by using a byte array and converting
-  // function_index_ to bytes.
-  size_t length =
-      function_index_.size() * kFunctionDataSize + backing_store_.size() + 1;
-  Handle<PodArray<uint32_t>> array =
+  // function data to bytes.
+  size_t length = backing_store_.size();
+  if (length == 0) {
+    fprintf(stderr, "returning empty\n");
+    return Handle<PreParsedScopeDataOnHeap>();
+  }
+
+  Handle<PodArray<uint32_t>> data_array =
       PodArray<uint32_t>::New(isolate, static_cast<int>(length), TENURED);
 
-  array->set(0, static_cast<uint32_t>(function_index_.size()));
-  int i = 1;
-  for (const auto& item : function_index_) {
-    const auto& it = function_data_positions_.find(item.first);
-    DCHECK(it != function_data_positions_.end());
-    const PreParseData::FunctionData& function_data = item.second;
-    array->set(i++, item.first);  // start position
-    array->set(i++, it->second);  // position in data
-    array->set(i++, function_data.end);
-    array->set(i++, function_data.num_parameters);
-    array->set(i++, function_data.num_inner_functions);
-    array->set(i++, function_data.language_mode);
-    array->set(i++, function_data.uses_super_property);
-    array->set(i++, skippable_functions_.find(item.first) !=
-                        skippable_functions_.end());
+  int i = 0;
+  for (const auto& item : backing_store_) {
+    data_array->set(i++, item);
   }
 
-  for (size_t j = 0; j < backing_store_.size(); ++j) {
-    array->set(i++, static_cast<uint32_t>(backing_store_[j]));
-  }
-  DCHECK_EQ(array->length(), length);
-  return array;
-}
+  Handle<PreParsedScopeDataOnHeap> data = PreParsedScopeDataOnHeap::New(isolate);
 
-void PreParsedScopeData::Deserialize(PodArray<uint32_t>* array) {
-  has_data_ = true;
-  DCHECK_NOT_NULL(array);
-  if (array->length() == 0) {
-    return;
-  }
-  int function_count = array->get(0);
-  CHECK(array->length() > function_count * kFunctionDataSize);
-  if (function_count == 0) {
-    return;
-  }
-  int i = 1;
-  for (; i < function_count * kFunctionDataSize + 1; i += kFunctionDataSize) {
-    int start = array->get(i);
-    function_data_positions_[start] = array->get(i + 1);
-    function_index_.AddFunctionData(
-        start, PreParseData::FunctionData(
-                   array->get(i + 2), array->get(i + 3), array->get(i + 4),
-                   LanguageMode(array->get(i + 5)), array->get(i + 6)));
-    if (array->get(i + 7)) {
-      skippable_functions_.insert(start);
+  int child_data_length = static_cast<int>(data_for_inner_functions_.size());
+  if (child_data_length == 0) {
+    data->set_child_data(*(isolate->factory()->empty_fixed_array()));
+  } else {
+    Handle<FixedArray> child_array = isolate->factory()->NewFixedArray(child_data_length, TENURED);
+    i = 0;
+    for (const auto& item : data_for_inner_functions_) {
+      Handle<PreParsedScopeDataOnHeap> child_data = item->Serialize(isolate);
+      if (child_data.is_null()) {
+        child_array->set(i++, *(isolate->factory()->empty_fixed_array()));
+      } else {
+        child_array->set(i++, *child_data);
+      }
     }
+    data->set_child_data(*child_array);
   }
-  CHECK_EQ(function_index_.size(), function_count);
 
-  backing_store_.reserve(array->length() - i);
-  for (; i < array->length(); ++i) {
-    backing_store_.push_back(array->get(i));
-  }
+  data->set_scope_data(*data_array);
+  return data;
 }
 
-PreParseData::FunctionData PreParsedScopeData::FindSkippableFunction(
-    int start_pos) const {
-  if (skippable_functions_.find(start_pos) == skippable_functions_.end()) {
-    return PreParseData::FunctionData();
-  }
-  return function_index_.GetFunctionData(start_pos);
-}
-
-void PreParsedScopeData::SaveDataForVariable(Variable* var) {
-#ifdef DEBUG
-  // Store the variable name in debug mode; this way we can check that we
-  // restore data to the correct variable.
-  const AstRawString* name = var->raw_name();
-  backing_store_.push_back(name->length());
-  for (int i = 0; i < name->length(); ++i) {
-    backing_store_.push_back(name->raw_data()[i]);
-  }
-#endif
-  // FIXME(marja): Only 3 bits needed, not a full byte.
-  byte variable_data = VariableIsUsedField::encode(var->is_used()) |
-                       VariableMaybeAssignedField::encode(
-                           var->maybe_assigned() == kMaybeAssigned) |
-                       VariableContextAllocatedField::encode(
-                           var->has_forced_context_allocation());
-
-  backing_store_.push_back(variable_data);
-}
-
-void PreParsedScopeData::RestoreDataForVariable(Variable* var,
-                                                uint32_t* index_ptr) const {
-  uint32_t& index = *index_ptr;
-#ifdef DEBUG
-  const AstRawString* name = var->raw_name();
-  DCHECK_GT(backing_store_.size(), index + name->length());
-  DCHECK_EQ(backing_store_[index++], static_cast<uint32_t>(name->length()));
-  for (int i = 0; i < name->length(); ++i) {
-    DCHECK_EQ(backing_store_[index++], name->raw_data()[i]);
-  }
-#endif
-  DCHECK_GT(backing_store_.size(), index);
-  byte variable_data = backing_store_[index++];
-  if (VariableIsUsedField::decode(variable_data)) {
-    var->set_is_used();
-  }
-  if (VariableMaybeAssignedField::decode(variable_data)) {
-    var->set_maybe_assigned();
-  }
-  if (VariableContextAllocatedField::decode(variable_data)) {
-    var->ForceContextAllocation();
-  }
-}
-
-void PreParsedScopeData::SaveDataForInnerScopes(Scope* scope) {
-  // Inner scopes are stored in the reverse order, but we'd like to write the
-  // data in the logical order. There might be many inner scopes, so we don't
-  // want to recurse here.
-  std::vector<Scope*> scopes;
-  for (Scope* inner = scope->inner_scope(); inner != nullptr;
-       inner = inner->sibling()) {
-    scopes.push_back(inner);
-  }
-  for (int i = static_cast<int>(scopes.size()) - 1; i >= 0; --i) {
-    SaveData(scopes[i]);
-  }
-}
-
-void PreParsedScopeData::RestoreDataForInnerScopes(Scope* scope,
-                                                   uint32_t* index_ptr) const {
-  std::vector<Scope*> scopes;
-  for (Scope* inner = scope->inner_scope(); inner != nullptr;
-       inner = inner->sibling()) {
-    scopes.push_back(inner);
-  }
-  for (int i = static_cast<int>(scopes.size()) - 1; i >= 0; --i) {
-    RestoreData(scopes[i], index_ptr);
-  }
-}
-
-bool PreParsedScopeData::FindFunctionData(int start_pos,
-                                          uint32_t* index) const {
-  auto it = function_data_positions_.find(start_pos);
-  if (it == function_data_positions_.end()) {
-    return false;
-  }
-  *index = it->second;
-  return true;
-}
-
-bool PreParsedScopeData::ScopeNeedsData(Scope* scope) {
+bool ProducedPreParsedScopeData::ScopeNeedsData(Scope* scope) {
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
     // Default constructors don't need data (they cannot contain inner functions
     // defined by the user). Other functions do.
@@ -353,9 +187,187 @@ bool PreParsedScopeData::ScopeNeedsData(Scope* scope) {
   return false;
 }
 
-bool PreParsedScopeData::IsSkippedFunctionScope(Scope* scope) {
-  return scope->is_declaration_scope() &&
-         scope->AsDeclarationScope()->is_skipped_function();
+bool ProducedPreParsedScopeData::ScopeIsSkippableFunctionScope(Scope* scope) {
+  return scope->scope_type() == ScopeType::FUNCTION_SCOPE &&
+      !scope->AsDeclarationScope()->is_arrow_scope();
+}
+
+void ProducedPreParsedScopeData::SaveDataForScope(Scope* scope) {
+  fprintf(stderr, "saving for scope\n"); // FIXME:assert we don't have the previously produced data
+
+  DCHECK_NE(scope->end_position(), kNoSourcePosition);
+
+  // We're not trying to save data for default constructors because the
+  // PreParser doesn't construct them.
+  DCHECK_IMPLIES(scope->scope_type() == ScopeType::FUNCTION_SCOPE,
+                 (scope->AsDeclarationScope()->function_kind() &
+                  kDefaultConstructor) == 0);
+
+  if (!ScopeNeedsData(scope)) {
+    return;
+  }
+
+#ifdef DEBUG
+  backing_store_.push_back(scope->scope_type());
+#endif
+  backing_store_.push_back(scope->inner_scope_calls_eval());
+
+  if (!scope->is_hidden()) {
+    for (Variable* var : *scope->locals()) {
+      if (IsDeclaredVariableMode(var->mode())) {
+        SaveDataForVariable(var);
+      }
+    }
+  }
+
+  SaveDataForInnerScopes(scope);
+}
+
+void ProducedPreParsedScopeData::SaveDataForVariable(Variable* var) {
+#ifdef DEBUG
+  // Store the variable name in debug mode; this way we can check that we
+  // restore data to the correct variable.
+  const AstRawString* name = var->raw_name();
+  backing_store_.push_back(name->length());
+  for (int i = 0; i < name->length(); ++i) {
+    backing_store_.push_back(name->raw_data()[i]);
+  }
+#endif
+  // FIXME(marja): Only 3 bits needed, not a full byte.
+  byte variable_data = VariableIsUsedField::encode(var->is_used()) |
+                       VariableMaybeAssignedField::encode(
+                           var->maybe_assigned() == kMaybeAssigned) |
+                       VariableContextAllocatedField::encode(
+                           var->has_forced_context_allocation());
+
+  backing_store_.push_back(variable_data);
+}
+
+void ProducedPreParsedScopeData::SaveDataForInnerScopes(Scope* scope) {
+  // Inner scopes are stored in the reverse order, but we'd like to write the
+  // data in the logical order. There might be many inner scopes, so we don't
+  // want to recurse here.
+  std::vector<Scope*> scopes;
+  for (Scope* inner = scope->inner_scope(); inner != nullptr;
+       inner = inner->sibling()) {
+    if (ScopeIsSkippableFunctionScope(scope)) {
+      // Don't save data about function scopes, since they'll have their own
+      // ProducedPreParsedScopeData where their data is saved.
+      DCHECK(scope->AsDeclarationScope()->produced_preparsed_scope_data() != nullptr);
+      continue;
+    }
+    scopes.push_back(inner);
+  }
+  for (int i = static_cast<int>(scopes.size()) - 1; i >= 0; --i) {
+    SaveDataForScope(scopes[i]);
+  }
+}
+
+// FIXME: this needs to return the subdata too!
+void ConsumedPreParsedScopeData::GetDataForSkippableFunction(int start_position, int* end_position, int* num_parameters, int* num_inner_functions, bool* uses_super_property, LanguageMode* language_mode, ProducedPreParsedScopeData** produced_preparsed_scope_data, Zone* zone) {
+  DisallowHeapAllocation no_gc;
+  PodArray<uint32_t>* scope_data = data_->scope_data();
+
+  // The skippable function *must* be the next function in the data. Use the
+  // start position as a sanity check.
+  CHECK_GE(scope_data->length(), index_ + 5);
+  int start_position_from_data = scope_data->get(index_++);
+  CHECK_EQ(start_position, start_position_from_data);
+
+  *end_position = scope_data->get(index_++);
+  *num_parameters = scope_data->get(index_++);
+  *num_inner_functions = scope_data->get(index_++);
+
+  int data = scope_data->get(index_++);
+  *uses_super_property = data & 1;
+  // FIXME: add an assert that the language mode fits
+  *language_mode = LanguageMode(data >> 1);
+
+  // Retrieve the corresponding PreParsedScopeDataOnHeap and associate it to the
+  // skipped function. If the skipped functions contains inner functions, those
+  // can be skipped when the skipped function is eagerly parsed.
+  FixedArray* children = data_->child_data();
+  CHECK_GT(children->length(), child_index_);
+  PreParsedScopeDataOnHeap* child_data = PreParsedScopeDataOnHeap::cast(children->get(child_index_++));
+  Handle<PreParsedScopeDataOnHeap> child_data_handle(child_data);
+  *produced_preparsed_scope_data = new (zone) ProducedPreParsedScopeData(child_data_handle, zone);
+}
+
+void ConsumedPreParsedScopeData::RestoreScopeAllocationData(DeclarationScope* scope) {
+  fprintf(stderr, "restoring\n");
+  DCHECK(FLAG_experimental_preparser_scope_analysis);
+  DCHECK_EQ(scope->scope_type(), ScopeType::FUNCTION_SCOPE);
+
+  DisallowHeapAllocation no_gc;
+  PodArray<uint32_t>* scope_data = data_->scope_data();
+  int magic_value_from_data = scope_data->get(index_++);
+  CHECK_EQ(magic_value_from_data, magic_value);
+
+  RestoreData(scope, scope_data, true);
+}
+
+void ConsumedPreParsedScopeData::RestoreData(Scope* scope, PodArray<uint32_t>* scope_data, bool root_scope) {
+  if (!root_scope && ProducedPreParsedScopeData::ScopeIsSkippableFunctionScope(scope)) {
+    return;
+  }
+
+  // It's possible that scope is not present in the data at all (since PreParser
+  // doesn't create the corresponding scope). In this case, the Scope won't
+  // contain any variables for which we need the data.
+  if (!ProducedPreParsedScopeData::ScopeNeedsData(scope)) {
+    return;
+  }
+
+  CHECK_GE(scope_data->length(), index_ + 2);
+  DCHECK_EQ(scope_data->get(index_++), scope->scope_type());
+
+  if (scope_data->get(index_++)) {
+    scope->RecordEvalCall();
+  }
+
+  if (!scope->is_hidden()) {
+    for (Variable* var : *scope->locals()) {
+      if (var->mode() == VAR || var->mode() == LET || var->mode() == CONST) {
+        RestoreDataForVariable(var, scope_data);
+      }
+    }
+  }
+
+  RestoreDataForInnerScopes(scope, scope_data);
+}
+
+void ConsumedPreParsedScopeData::RestoreDataForVariable(Variable* var, PodArray<uint32_t>* scope_data) {
+#ifdef DEBUG
+  const AstRawString* name = var->raw_name();
+  DCHECK_GT(scope_data->length(), index_ + name->length());
+  DCHECK_EQ(scope_data->get(index_++), static_cast<uint32_t>(name->length()));
+  for (int i = 0; i < name->length(); ++i) {
+    DCHECK_EQ(scope_data->get(index_++), name->raw_data()[i]);
+  }
+#endif
+  fprintf(stderr, "restoring data for variable\n");
+  CHECK_GT(scope_data->length(), index_);
+  byte variable_data = scope_data->get(index_++);
+  if (VariableIsUsedField::decode(variable_data)) {
+    var->set_is_used();
+  }
+  if (VariableMaybeAssignedField::decode(variable_data)) {
+    var->set_maybe_assigned();
+  }
+  if (VariableContextAllocatedField::decode(variable_data)) {
+    var->ForceContextAllocation();
+  }
+}
+
+void ConsumedPreParsedScopeData::RestoreDataForInnerScopes(Scope* scope, PodArray<uint32_t>* scope_data) {
+  std::vector<Scope*> scopes;
+  for (Scope* inner = scope->inner_scope(); inner != nullptr;
+       inner = inner->sibling()) {
+    scopes.push_back(inner);
+  }
+  for (int i = static_cast<int>(scopes.size()) - 1; i >= 0; --i) {
+    RestoreData(scopes[i], scope_data, false);
+  }
 }
 
 }  // namespace internal
