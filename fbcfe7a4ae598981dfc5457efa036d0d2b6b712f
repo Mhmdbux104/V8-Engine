@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b9925a8_abb37161",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-13T14:03:41Z",
+      "side": 1,
+      "message": "While you are here, why is the order of checks not symmetric? In the code above we start with heap number check (IsHeapNumberMap) and then check if it\u0027s a string and this order seems better to me.",
+      "revId": "fbcfe7a4ae598981dfc5457efa036d0d2b6b712f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116dc529_e2f7e9c7",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-13T14:03:41Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "fbcfe7a4ae598981dfc5457efa036d0d2b6b712f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0f0e6f_692caada",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-13T14:03:41Z",
+      "side": 1,
+      "message": "Label loop(this, {var_left, var_right});",
+      "range": {
+        "startLine": 581,
+        "startChar": 19,
+        "endLine": 581,
+        "endChar": 31
+      },
+      "revId": "fbcfe7a4ae598981dfc5457efa036d0d2b6b712f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b374f6_9d97d51e",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-13T14:03:41Z",
+      "side": 1,
+      "message": "// The result is not necessarily a smi, in case of overflow.",
+      "revId": "fbcfe7a4ae598981dfc5457efa036d0d2b6b712f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
