@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64ab63b3_708cd334",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-13T09:55:51Z",
+      "side": 1,
+      "message": "This was just to make sure that I\u0027ll notice once that code path becomes reachable.",
+      "parentUuid": "51bb180a_5bdfd342",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e693e4ce_59be675d",
         "filename": "src/contexts.cc",
         "patchSetId": 9
@@ -87,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "02cd598e_56e3717c",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-13T09:55:51Z",
+      "side": 1,
+      "message": "This comment belongs to the SetOwnProperty... call below, which already has a .Check following.",
+      "parentUuid": "8cc3e974_cadbae59",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd17dc54_5e5947bb",
         "filename": "src/contexts.cc",
         "patchSetId": 9
@@ -116,6 +152,47 @@
       "side": 1,
       "message": "It\u0027s used in Load/StoreLookupSlot runtime functions which are called from a couple of interpreter bytecodes. Not sure how often those bytecodes occur in practice.\n\nIf we end up going with this solution, documentation in the header file and at call sites (e.g. LoadLookupSlot) needs to be updated, and a TODO(kozyatinskiy) here would be nice as well.",
       "parentUuid": "cd17dc54_5e5947bb",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d67791ab_98555090",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-13T09:55:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure why we would need \"a way to insert materialized module exported variables into the middle of context chain.\"\n\nAs to where this is used, I think it\u0027s only via the debugger.",
+      "parentUuid": "fdd3b4df_335c225e",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0739e52_5fb26460",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-13T09:55:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this also stop at module contexts? (If so, it would be great to add a test for this case.)",
+      "range": {
+        "startLine": 433,
+        "startChar": 73,
+        "endLine": 433,
+        "endChar": 0
+      },
       "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
