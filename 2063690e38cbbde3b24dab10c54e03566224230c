@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "30bc72fe_cebdb28b",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-13T18:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b3eb3fe_df01568a",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5551df7_c135d047",
         "filename": "src/builtins/builtins-weak-collection.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b377a145_41e56cfd",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-13T18:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5551df7_c135d047",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "147a7980_6d5cb336",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-13T18:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ca9a4a_928ad2e7",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bde1221_e950c8f7",
         "filename": "src/builtins/builtins-weak-collection.cc",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c7cf37c7_6704f9eb",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-13T18:01:44Z",
+      "side": 1,
+      "message": "Done. I kept the first two helpers, since it lets the builtins below avoid directly referencing the ObjectHashTable API.",
+      "parentUuid": "0bde1221_e950c8f7",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52232a21_746ef5be",
         "filename": "src/builtins/builtins-weak-collection.cc",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f4bc679_9221854e",
+        "filename": "src/builtins/builtins-weak-collection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-13T18:01:44Z",
+      "side": 1,
+      "message": "Indeed, this was mostly copy-paste from the naively-handlified runtime functions.",
+      "parentUuid": "52232a21_746ef5be",
+      "revId": "2063690e38cbbde3b24dab10c54e03566224230c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
