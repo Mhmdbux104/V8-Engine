@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a3dddbb_aaa04817",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-13T11:55:33Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better if Local does not appear in this internal file? Could we move the call to the callback to isolate.cc?",
+      "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a574d6f_cbe184ce",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-13T11:55:33Z",
+      "side": 1,
+      "message": "Could you add a short comment why we use the empty string here? Maybe with a TODO(wasm)?",
+      "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b860f1da_33be58f0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21093,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-13T11:55:33Z",
+      "side": 1,
+      "message": "could you make this a constant?",
+      "range": {
+        "startLine": 21093,
+        "startChar": 24,
+        "endLine": 21093,
+        "endChar": 26
+      },
+      "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2513eac_08b7457d",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21163,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-13T11:55:33Z",
+      "side": 1,
+      "message": "Could you also add a positive test where code generation is allowed, and where the result below is \"42\"?",
+      "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
