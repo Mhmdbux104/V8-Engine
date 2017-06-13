@@ -93,3 +93,21 @@ function lazy_top_level(ctxt_alloc_param) {
 
 lazy_top_level(10);
 assertEquals(34, result);
+
+function TestSkippingDeeperLazyFunctions() {
+  let result = 0;
+  function inner_lazy(ctxt_alloc_param) {
+    let ctxt_alloc_var = 13;
+    function skip_me() {
+      result = ctxt_alloc_param + ctxt_alloc_var;
+    }
+    return skip_me;
+  }
+  let f = inner_lazy(12);
+  f();
+  assertEquals(25, result);
+}
+
+TestSkippingDeeperLazyFunctions();
+
+// Add nonsimple param + calling sloppy eval. That will create this weird scope we probably didn't prepare for... :(
