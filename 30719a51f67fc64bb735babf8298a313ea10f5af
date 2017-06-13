@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab1f411a_db97beca",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-13T07:55:19Z",
+      "side": 1,
+      "message": "If you end up having this logic (\"if given range is empty, then SourceRange(), otherwise SourceRange(given_range.end + 1, kNoSourcePosition\") more than twice, it would make sense to have it in one place only. Maybe as a static helper of SourceRange?",
+      "range": {
+        "startLine": 552,
+        "startChar": 11,
+        "endLine": 552,
+        "endChar": 22
+      },
+      "revId": "30719a51f67fc64bb735babf8298a313ea10f5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
