@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0bcc14aa_137e21e8",
+        "filename": "src/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T14:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c37b3db0_526716e9",
+      "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de97cf3a_624a3f96",
         "filename": "src/contexts.cc",
         "patchSetId": 10
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "06d41a73_b70c9f5f",
+        "filename": "src/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T14:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de97cf3a_624a3f96",
+      "range": {
+        "startLine": 373,
+        "startChar": 9,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd9a5964_f6532152",
         "filename": "src/runtime/runtime-scopes.cc",
         "patchSetId": 10
@@ -56,6 +98,24 @@
       "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46869508_5ad72ebe",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T14:03:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure how to trigger this code, I thought that it\u0027s to support variable declaration inside of eval inside of module nut it doesn\u0027t look so.\nAdded DCHECK for now, cctests, inspector and debugger tests are passed locally.",
+      "parentUuid": "dd9a5964_f6532152",
+      "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +151,24 @@
       "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55310638_9d04302f",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T14:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151206f0_44f2530c",
+      "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4265e1_06c38e6c",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T14:03:58Z",
+      "side": 1,
+      "message": "It\u0027s for case when we try to evaluate in module scope without any other scopes.\nWe need to have at least one DebugEvaluateContext to introduce DebugEvaluateScope which force later usage of Context::Lookup.",
+      "parentUuid": "749d060b_12633d44",
+      "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
