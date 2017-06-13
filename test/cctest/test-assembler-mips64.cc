@@ -6961,4 +6961,145 @@ TEST(MSA_shf) {
   }
 }
 
+void run_msa_vector(SecondaryField opcode, uint64_t ws_lo, uint64_t ws_hi,
+                    uint64_t wt_lo, uint64_t wt_hi) {
+  Isolate* isolate = CcTest::i_isolate();
+  HandleScope scope(isolate);
+
+  MacroAssembler assm(isolate, NULL, 0, v8::internal::CodeObjectRequired::kYes);
+  CpuFeatureScope fscope(&assm, MIPS_SIMD);
+  msa_reg_t res;
+  uint64_t wd_lo = 0xf35862e13e38f8b0;
+  uint64_t wd_hi = 0x4f41ffdef2bfe636;
+
+#define LOAD_W_REG(lo, hi, w_reg) \
+  __ li(t0, lo);                  \
+  __ li(t1, hi);                  \
+  __ insert_d(w_reg, 0, t0);      \
+  __ insert_d(w_reg, 1, t1);
+
+  LOAD_W_REG(ws_lo, ws_hi, w0)
+  LOAD_W_REG(wt_lo, wt_hi, w2)
+
+  switch (opcode) {
+    case AND_V:
+      __ and_v(w4, w0, w2);
+      break;
+    case OR_V:
+      __ or_v(w4, w0, w2);
+      break;
+    case NOR_V:
+      __ nor_v(w4, w0, w2);
+      break;
+    case XOR_V:
+      __ xor_v(w4, w0, w2);
+      break;
+    case BMNZ_V:
+      LOAD_W_REG(wd_lo, wd_hi, w4);
+      __ bmnz_v(w4, w0, w2);
+      break;
+    case BMZ_V:
+      LOAD_W_REG(wd_lo, wd_hi, w4);
+      __ bmz_v(w4, w0, w2);
+      break;
+    case BSEL_V:
+      LOAD_W_REG(wd_lo, wd_hi, w4);
+      __ bsel_v(w4, w0, w2);
+      break;
+    default:
+      UNREACHABLE();
+  }
+
+  __ copy_u_w(t2, w4, 0);
+  __ sw(t2, MemOperand(a0, 0));
+  __ copy_u_w(t2, w4, 1);
+  __ sw(t2, MemOperand(a0, 4));
+  __ copy_u_w(t2, w4, 2);
+  __ sw(t2, MemOperand(a0, 8));
+  __ copy_u_w(t2, w4, 3);
+  __ sw(t2, MemOperand(a0, 12));
+
+  __ jr(ra);
+  __ nop();
+
+#undef LOAD_W_REG
+
+  CodeDesc desc;
+  assm.GetCode(isolate, &desc);
+  Handle<Code> code = isolate->factory()->NewCode(
+      desc, Code::ComputeFlags(Code::STUB), Handle<Code>());
+#ifdef OBJECT_PRINT
+  code->Print(std::cout);
+#endif
+  F3 f = FUNCTION_CAST<F3>(code->entry());
+
+  (CALL_GENERATED_CODE(isolate, f, &res, 0, 0, 0, 0));
+
+  switch (opcode) {
+    case AND_V:
+      CHECK_EQ(ws_lo & wt_lo, res.d[0]);
+      CHECK_EQ(ws_hi & wt_hi, res.d[1]);
+      break;
+    case OR_V:
+      CHECK_EQ(ws_lo | wt_lo, res.d[0]);
+      CHECK_EQ(ws_hi | wt_hi, res.d[1]);
+      break;
+    case NOR_V:
+      CHECK_EQ(~(ws_lo | wt_lo), res.d[0]);
+      CHECK_EQ(~(ws_hi | wt_hi), res.d[1]);
+      break;
+    case XOR_V:
+      CHECK_EQ(ws_lo ^ wt_lo, res.d[0]);
+      CHECK_EQ(ws_hi ^ wt_hi, res.d[1]);
+      break;
+    case BMNZ_V:
+      CHECK_EQ((ws_lo & wt_lo) | (wd_lo & ~wt_lo), res.d[0]);
+      CHECK_EQ((ws_hi & wt_hi) | (wd_hi & ~wt_hi), res.d[1]);
+      break;
+    case BMZ_V:
+      CHECK_EQ((ws_lo & ~wt_lo) | (wd_lo & wt_lo), res.d[0]);
+      CHECK_EQ((ws_hi & ~wt_hi) | (wd_hi & wt_hi), res.d[1]);
+      break;
+    case BSEL_V:
+      CHECK_EQ((ws_lo & ~wd_lo) | (wt_lo & wd_lo), res.d[0]);
+      CHECK_EQ((ws_hi & ~wd_hi) | (wt_hi & wd_hi), res.d[1]);
+      break;
+    default:
+      UNREACHABLE();
+  }
+}
+
+struct TestCaseMsaVector {
+  uint64_t ws_lo;
+  uint64_t ws_hi;
+  uint64_t wt_lo;
+  uint64_t wt_hi;
+};
+
+TEST(MSA_vector) {
+  if ((kArchVariant != kMips64r6) || !CpuFeatures::IsSupported(MIPS_SIMD))
+    return;
+
+  CcTest::InitializeVM();
+
+  struct TestCaseMsaVector tc[] = {// ws_lo, ws_hi
+                                   // wt_lo, wt_hi
+                                   {0xdcd39d91f9057627, 0x64be4f6dbe9caa51,
+                                    0x6b23de1a687d9cb9, 0x49547aad691da4ca},
+                                   {0x401614523d830549, 0xd7c46d613f50eddd,
+                                    0x52284cbc60a1562b, 0x1756ed510d8849cd},
+                                   {0xd6e2d2ebcb40d72f, 0x13a619afce67b079,
+                                    0x36cce284343e40f9, 0xb4e8f44fd148bf7f}};
+
+  for (size_t i = 0; i < sizeof(tc) / sizeof(TestCaseMsaVector); ++i) {
+    run_msa_vector(AND_V, tc[i].ws_lo, tc[i].ws_hi, tc[i].wt_lo, tc[i].wt_hi);
+    run_msa_vector(OR_V, tc[i].ws_lo, tc[i].ws_hi, tc[i].wt_lo, tc[i].wt_hi);
+    run_msa_vector(NOR_V, tc[i].ws_lo, tc[i].ws_hi, tc[i].wt_lo, tc[i].wt_hi);
+    run_msa_vector(XOR_V, tc[i].ws_lo, tc[i].ws_hi, tc[i].wt_lo, tc[i].wt_hi);
+    run_msa_vector(BMNZ_V, tc[i].ws_lo, tc[i].ws_hi, tc[i].wt_lo, tc[i].wt_hi);
+    run_msa_vector(BMZ_V, tc[i].ws_lo, tc[i].ws_hi, tc[i].wt_lo, tc[i].wt_hi);
+    run_msa_vector(BSEL_V, tc[i].ws_lo, tc[i].ws_hi, tc[i].wt_lo, tc[i].wt_hi);
+  }
+}
+
 #undef __
