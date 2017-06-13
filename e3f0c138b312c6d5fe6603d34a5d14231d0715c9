@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70f335f4_c16186e4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-13T08:18:39Z",
+      "side": 1,
+      "message": "IMO it would be cleaner to patch a 0 here instead of the default mem size. Especially since we patch the memory start to be nullptr.\nI know that the code will not be executed in this state anyway, but the default size does not seems to make any sense here.\n\nAlso, the condition \"if (old_mem_size \u003e 0 \u0026\u0026 old_mem_start !\u003d nullptr)\" seems redundant (at least after refactoring as proposed).\nWhat about:\nDCHECK_IMPLIES(old_mem_size \u003e 0, old_mem_start !\u003d nullptr);\nif (old_mem_size \u003e 0) {...",
+      "range": {
+        "startLine": 1029,
+        "startChar": 60,
+        "endLine": 1029,
+        "endChar": 76
+      },
+      "revId": "e3f0c138b312c6d5fe6603d34a5d14231d0715c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
