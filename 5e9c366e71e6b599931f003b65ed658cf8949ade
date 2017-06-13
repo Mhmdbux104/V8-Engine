@@ -22,6 +22,30 @@
       "revId": "5e9c366e71e6b599931f003b65ed658cf8949ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34801941_6113bd1b",
+        "filename": "src/builtins/builtins-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T10:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b052b29b_b8b25aad",
+      "range": {
+        "startLine": 119,
+        "startChar": 25,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "5e9c366e71e6b599931f003b65ed658cf8949ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
