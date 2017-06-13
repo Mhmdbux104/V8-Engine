@@ -6220,7 +6220,7 @@ TEST(RememberedSetRemoveRange) {
   slots[chunk->area_end() - kPointerSize] = true;
 
   for (auto x : slots) {
-    RememberedSet<OLD_TO_NEW>::Insert(chunk, x.first);
+    RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(chunk, x.first);
   }
 
   RememberedSet<OLD_TO_NEW>::Iterate(chunk, [&slots](Address addr) {
