@@ -73,6 +73,24 @@
       "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151206f0_44f2530c",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-13T13:10:00Z",
+      "side": 1,
+      "message": "or better: else if (holder-\u003eIsModule()) {",
+      "parentUuid": "831ac813_777cde3d",
+      "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
