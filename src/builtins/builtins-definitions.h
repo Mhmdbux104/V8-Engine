@@ -580,6 +580,17 @@ namespace internal {
   TFJ(MapGet, 1, kKey)                                                         \
   TFJ(MapHas, 1, kKey)                                                         \
                                                                                \
+  /* WeakMap */                                                                \
+  CPP(WeakMapGet)                                                              \
+  CPP(WeakMapSet)                                                              \
+  CPP(WeakMapDelete)                                                           \
+  CPP(WeakMapHas)                                                              \
+                                                                               \
+  /* WeakSet */                                                                \
+  CPP(WeakSetAdd)                                                              \
+  CPP(WeakSetDelete)                                                           \
+  CPP(WeakSetHas)                                                              \
+                                                                               \
   /* Math */                                                                   \
   /* ES6 #sec-math.abs */                                                      \
   TFJ(MathAbs, 1, kX)                                                          \
