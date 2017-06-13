@@ -193,52 +193,61 @@ bool CodeAssembler::IsIntPtrAbsWithOverflowSupported() const {
                 : IsInt32AbsWithOverflowSupported();
 }
 
-Node* CodeAssembler::Int32Constant(int32_t value) {
-  return raw_assembler()->Int32Constant(value);
+Val<Int32T> CodeAssembler::Int32Constant(int32_t value) {
+  return Val<Int32T>::UncheckedCast(raw_assembler()->Int32Constant(value));
 }
 
-Node* CodeAssembler::Int64Constant(int64_t value) {
-  return raw_assembler()->Int64Constant(value);
+Val<Uint32T> CodeAssembler::UInt32Constant(int32_t value) {
+  CHECK(value >= 0);
+  return Val<Uint32T>::UncheckedCast(raw_assembler()->Int32Constant(value));
 }
 
-Node* CodeAssembler::IntPtrConstant(intptr_t value) {
-  return raw_assembler()->IntPtrConstant(value);
+Val<Int64T> CodeAssembler::Int64Constant(int64_t value) {
+  return Val<Int64T>::UncheckedCast(raw_assembler()->Int64Constant(value));
 }
 
-Node* CodeAssembler::NumberConstant(double value) {
-  return raw_assembler()->NumberConstant(value);
+Val<IntPtrT> CodeAssembler::IntPtrConstant(intptr_t value) {
+  return Val<IntPtrT>::UncheckedCast(raw_assembler()->IntPtrConstant(value));
 }
 
-Node* CodeAssembler::SmiConstant(Smi* value) {
-  return BitcastWordToTaggedSigned(IntPtrConstant(bit_cast<intptr_t>(value)));
+Val<Object> CodeAssembler::NumberConstant(double value) {
+  return Val<Object>::UncheckedCast(raw_assembler()->NumberConstant(value));
 }
 
-Node* CodeAssembler::SmiConstant(int value) {
+Val<Smi> CodeAssembler::SmiConstant(Smi* value) {
+  return Val<Smi>::UncheckedCast(
+      BitcastWordToTaggedSigned(IntPtrConstant(bit_cast<intptr_t>(value))));
+}
+
+Val<Smi> CodeAssembler::SmiConstant(int value) {
   return SmiConstant(Smi::FromInt(value));
 }
 
-Node* CodeAssembler::HeapConstant(Handle<HeapObject> object) {
-  return raw_assembler()->HeapConstant(object);
+Val<HeapObject> CodeAssembler::HeapConstant(Handle<HeapObject> object) {
+  return Val<HeapObject>::UncheckedCast(raw_assembler()->HeapConstant(object));
 }
 
-Node* CodeAssembler::CStringConstant(const char* str) {
-  return HeapConstant(factory()->NewStringFromAsciiChecked(str, TENURED));
+Val<String> CodeAssembler::CStringConstant(const char* str) {
+  return Val<String>::UncheckedCast(
+      HeapConstant(factory()->NewStringFromAsciiChecked(str, TENURED)));
 }
 
-Node* CodeAssembler::BooleanConstant(bool value) {
-  return raw_assembler()->BooleanConstant(value);
+Val<Oddball> CodeAssembler::BooleanConstant(bool value) {
+  return Val<Oddball>::UncheckedCast(raw_assembler()->BooleanConstant(value));
 }
 
-Node* CodeAssembler::ExternalConstant(ExternalReference address) {
-  return raw_assembler()->ExternalConstant(address);
+Val<ExternalReference> CodeAssembler::ExternalConstant(
+    ExternalReference address) {
+  return Val<ExternalReference>::UncheckedCast(
+      raw_assembler()->ExternalConstant(address));
 }
 
-Node* CodeAssembler::Float64Constant(double value) {
-  return raw_assembler()->Float64Constant(value);
+Val<Float64T> CodeAssembler::Float64Constant(double value) {
+  return Val<Float64T>::UncheckedCast(raw_assembler()->Float64Constant(value));
 }
 
-Node* CodeAssembler::NaNConstant() {
-  return LoadRoot(Heap::kNanValueRootIndex);
+Val<HeapNumber> CodeAssembler::NaNConstant() {
+  return Val<HeapNumber>::UncheckedCast(LoadRoot(Heap::kNanValueRootIndex));
 }
 
 bool CodeAssembler::ToInt32Constant(Node* node, int32_t& out_value) {
@@ -365,9 +374,10 @@ Node* CodeAssembler::LoadStackPointer() {
   return raw_assembler()->LoadStackPointer();
 }
 
-#define DEFINE_CODE_ASSEMBLER_BINARY_OP(name)   \
-  Node* CodeAssembler::name(Node* a, Node* b) { \
-    return raw_assembler()->name(a, b);         \
+#define DEFINE_CODE_ASSEMBLER_BINARY_OP(name, ResType, Arg1Type, Arg2Type) \
+  Val<ResType> CodeAssembler::name(SloppyVal<Arg1Type> a,                  \
+                                   SloppyVal<Arg2Type> b) {                \
+    return Val<ResType>::UncheckedCast(raw_assembler()->name(a, b));       \
   }
 CODE_ASSEMBLER_BINARY_OP_LIST(DEFINE_CODE_ASSEMBLER_BINARY_OP)
 #undef DEFINE_CODE_ASSEMBLER_BINARY_OP
@@ -452,8 +462,10 @@ Node* CodeAssembler::RoundIntPtrToFloat64(Node* value) {
   return raw_assembler()->ChangeInt32ToFloat64(value);
 }
 
-#define DEFINE_CODE_ASSEMBLER_UNARY_OP(name) \
-  Node* CodeAssembler::name(Node* a) { return raw_assembler()->name(a); }
+#define DEFINE_CODE_ASSEMBLER_UNARY_OP(name, ResType, ArgType)    \
+  Val<ResType> CodeAssembler::name(SloppyVal<ArgType> a) {        \
+    return Val<ResType>::UncheckedCast(raw_assembler()->name(a)); \
+  }
 CODE_ASSEMBLER_UNARY_OP_LIST(DEFINE_CODE_ASSEMBLER_UNARY_OP)
 #undef DEFINE_CODE_ASSEMBLER_UNARY_OP
 
@@ -469,7 +481,7 @@ Node* CodeAssembler::AtomicLoad(MachineType rep, Node* base, Node* offset) {
   return raw_assembler()->AtomicLoad(rep, base, offset);
 }
 
-Node* CodeAssembler::LoadRoot(Heap::RootListIndex root_index) {
+Val<Object> CodeAssembler::LoadRoot(Heap::RootListIndex root_index) {
   if (isolate()->heap()->RootCanBeTreatedAsConstant(root_index)) {
     Handle<Object> root = isolate()->heap()->root_handle(root_index);
     if (root->IsSmi()) {
@@ -481,8 +493,9 @@ Node* CodeAssembler::LoadRoot(Heap::RootListIndex root_index) {
 
   Node* roots_array_start =
       ExternalConstant(ExternalReference::roots_array_start(isolate()));
-  return Load(MachineType::AnyTagged(), roots_array_start,
-              IntPtrConstant(root_index * kPointerSize));
+  return Val<Object>::UncheckedCast(
+      Load(MachineType::AnyTagged(), roots_array_start,
+           IntPtrConstant(root_index * kPointerSize)));
 }
 
 Node* CodeAssembler::Store(Node* base, Node* value) {
@@ -573,8 +586,9 @@ void CodeAssembler::GotoIfException(Node* node, Label* if_exception,
 }
 
 template <class... TArgs>
-Node* CodeAssembler::CallRuntime(Runtime::FunctionId function, Node* context,
-                                 TArgs... args) {
+Val<Object> CodeAssembler::CallRuntimeImpl(Runtime::FunctionId function,
+                                           SloppyVal<Object> context,
+                                           TArgs... args) {
   int argc = static_cast<int>(sizeof...(args));
   CallDescriptor* desc = Linkage::GetRuntimeCallDescriptor(
       zone(), function, argc, Operator::kNoProperties,
@@ -591,19 +605,20 @@ Node* CodeAssembler::CallRuntime(Runtime::FunctionId function, Node* context,
   CallPrologue();
   Node* return_value = raw_assembler()->CallN(desc, arraysize(nodes), nodes);
   CallEpilogue();
-  return return_value;
+  return Val<Object>::UncheckedCast(return_value);
 }
 
 // Instantiate CallRuntime() for argument counts used by CSA-generated code
-#define INSTANTIATE(...)                                       \
-  template V8_EXPORT_PRIVATE Node* CodeAssembler::CallRuntime( \
+#define INSTANTIATE(...)                                                 \
+  template V8_EXPORT_PRIVATE Val<Object> CodeAssembler::CallRuntimeImpl( \
       Runtime::FunctionId, __VA_ARGS__);
-REPEAT_1_TO_7(INSTANTIATE, Node*)
+REPEAT_1_TO_7(INSTANTIATE, SloppyVal<Object>)
 #undef INSTANTIATE
 
 template <class... TArgs>
-Node* CodeAssembler::TailCallRuntime(Runtime::FunctionId function,
-                                     Node* context, TArgs... args) {
+Val<Object> CodeAssembler::TailCallRuntimeImpl(Runtime::FunctionId function,
+                                               SloppyVal<Object> context,
+                                               TArgs... args) {
   int argc = static_cast<int>(sizeof...(args));
   CallDescriptor* desc = Linkage::GetRuntimeCallDescriptor(
       zone(), function, argc, Operator::kNoProperties,
@@ -617,14 +632,15 @@ Node* CodeAssembler::TailCallRuntime(Runtime::FunctionId function,
 
   Node* nodes[] = {centry, args..., ref, arity, context};
 
-  return raw_assembler()->TailCallN(desc, arraysize(nodes), nodes);
+  return Val<Object>::UncheckedCast(
+      raw_assembler()->TailCallN(desc, arraysize(nodes), nodes));
 }
 
 // Instantiate TailCallRuntime() for argument counts used by CSA-generated code
-#define INSTANTIATE(...)                                           \
-  template V8_EXPORT_PRIVATE Node* CodeAssembler::TailCallRuntime( \
+#define INSTANTIATE(...)                                                     \
+  template V8_EXPORT_PRIVATE Val<Object> CodeAssembler::TailCallRuntimeImpl( \
       Runtime::FunctionId, __VA_ARGS__);
-REPEAT_1_TO_7(INSTANTIATE, Node*)
+REPEAT_1_TO_7(INSTANTIATE, SloppyVal<Object>)
 #undef INSTANTIATE
 
 template <class... TArgs>
@@ -664,8 +680,9 @@ Node* CodeAssembler::CallStubN(const CallInterfaceDescriptor& descriptor,
 }
 
 template <class... TArgs>
-Node* CodeAssembler::TailCallStub(const CallInterfaceDescriptor& descriptor,
-                                  Node* target, Node* context, TArgs... args) {
+Node* CodeAssembler::TailCallStubImpl(const CallInterfaceDescriptor& descriptor,
+                                      Node* target, Node* context,
+                                      TArgs... args) {
   DCHECK_EQ(descriptor.GetParameterCount(), sizeof...(args));
   size_t result_size = 1;
   CallDescriptor* desc = Linkage::GetStubCallDescriptor(
@@ -679,8 +696,8 @@ Node* CodeAssembler::TailCallStub(const CallInterfaceDescriptor& descriptor,
 }
 
 // Instantiate TailCallStub() for argument counts used by CSA-generated code
-#define INSTANTIATE(...)                                        \
-  template V8_EXPORT_PRIVATE Node* CodeAssembler::TailCallStub( \
+#define INSTANTIATE(...)                                            \
+  template V8_EXPORT_PRIVATE Node* CodeAssembler::TailCallStubImpl( \
       const CallInterfaceDescriptor& descriptor, Node*, __VA_ARGS__);
 REPEAT_1_TO_12(INSTANTIATE, Node*)
 #undef INSTANTIATE

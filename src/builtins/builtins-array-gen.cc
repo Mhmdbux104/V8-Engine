@@ -1592,13 +1592,14 @@ TF_BUILTIN(TypedArrayPrototypeMap, ArrayBuiltinCodeStubAssembler) {
 }
 
 TF_BUILTIN(ArrayIsArray, CodeStubAssembler) {
-  Node* object = Parameter(Descriptor::kArg);
-  Node* context = Parameter(Descriptor::kContext);
+  Val<Object> object = Parameter(Descriptor::kArg);
+  Val<Context> context = Parameter(Descriptor::kContext);
 
   Label call_runtime(this), return_true(this), return_false(this);
 
   GotoIf(TaggedIsSmi(object), &return_false);
-  Node* instance_type = LoadInstanceType(object);
+  Val<Word32T> instance_type =
+      LoadInstanceType(Val<HeapObject>::UncheckedCast(object));
 
   GotoIf(Word32Equal(instance_type, Int32Constant(JS_ARRAY_TYPE)),
          &return_true);
@@ -1705,11 +1706,11 @@ void ArrayIncludesIndexofAssembler::Generate(SearchVariant variant) {
   STATIC_ASSERT(FAST_ELEMENTS == 2);
   STATIC_ASSERT(FAST_HOLEY_ELEMENTS == 3);
   GotoIf(
-      Uint32LessThanOrEqual(elements_kind, Int32Constant(FAST_HOLEY_ELEMENTS)),
+      Uint32LessThanOrEqual(elements_kind, UInt32Constant(FAST_HOLEY_ELEMENTS)),
       &if_smiorobjects);
-  GotoIf(Word32Equal(elements_kind, Int32Constant(FAST_DOUBLE_ELEMENTS)),
+  GotoIf(Word32Equal(elements_kind, UInt32Constant(FAST_DOUBLE_ELEMENTS)),
          &if_packed_doubles);
-  GotoIf(Word32Equal(elements_kind, Int32Constant(FAST_HOLEY_DOUBLE_ELEMENTS)),
+  GotoIf(Word32Equal(elements_kind, UInt32Constant(FAST_HOLEY_DOUBLE_ELEMENTS)),
          &if_holey_doubles);
   Goto(&return_not_found);
 
@@ -1831,8 +1832,8 @@ void ArrayIncludesIndexofAssembler::Generate(SearchVariant variant) {
                                   search_length, element_k, element_k_type,
                                   &return_found, &continue_loop, &runtime);
       BIND(&runtime);
-      Node* result = CallRuntime(Runtime::kStringEqual, context, search_element,
-                                 element_k);
+      Val<Object> result = CallRuntime(Runtime::kStringEqual, context,
+                                       search_element, element_k);
       Branch(WordEqual(BooleanConstant(true), result), &return_found,
              &continue_loop);
 
@@ -2071,11 +2072,11 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   // If O does not have all of the internal slots of an Array Iterator Instance
   // (22.1.5.3), throw a TypeError exception
   GotoIf(TaggedIsSmi(iterator), &throw_bad_receiver);
-  Node* instance_type = LoadInstanceType(iterator);
+  Val<Uint32T> instance_type = LoadInstanceType(iterator);
   GotoIf(
       Uint32LessThan(
-          Int32Constant(LAST_ARRAY_ITERATOR_TYPE - FIRST_ARRAY_ITERATOR_TYPE),
-          Int32Sub(instance_type, Int32Constant(FIRST_ARRAY_ITERATOR_TYPE))),
+          UInt32Constant(LAST_ARRAY_ITERATOR_TYPE - FIRST_ARRAY_ITERATOR_TYPE),
+          Int32Sub(instance_type, UInt32Constant(FIRST_ARRAY_ITERATOR_TYPE))),
       &throw_bad_receiver);
 
   // Let a be O.[[IteratedObject]].
@@ -2227,7 +2228,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
                 UndefinedConstant());
             GotoIf(Uint32LessThanOrEqual(
                        instance_type,
-                       Int32Constant(JS_GENERIC_ARRAY_KEY_ITERATOR_TYPE)),
+                       UInt32Constant(JS_GENERIC_ARRAY_KEY_ITERATOR_TYPE)),
                    &done);
 
             Node* invalid =
@@ -2256,10 +2257,10 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
                        NumberInc(index));
       var_done.Bind(FalseConstant());
 
-      Branch(
-          Uint32LessThanOrEqual(
-              instance_type, Int32Constant(JS_GENERIC_ARRAY_KEY_ITERATOR_TYPE)),
-          &allocate_key_result, &generic_values);
+      Branch(Uint32LessThanOrEqual(
+                 instance_type,
+                 UInt32Constant(JS_GENERIC_ARRAY_KEY_ITERATOR_TYPE)),
+             &allocate_key_result, &generic_values);
 
       BIND(&generic_values);
       {
@@ -2408,8 +2409,8 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
 
   BIND(&allocate_entry_if_needed);
   {
-    GotoIf(Int32GreaterThan(instance_type,
-                            Int32Constant(LAST_ARRAY_KEY_VALUE_ITERATOR_TYPE)),
+    GotoIf(Uint32LessThan(UInt32Constant(LAST_ARRAY_KEY_VALUE_ITERATOR_TYPE),
+                          instance_type),
            &allocate_iterator_result);
 
     Node* elements = AllocateFixedArray(FAST_ELEMENTS, IntPtrConstant(2));

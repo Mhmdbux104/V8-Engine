@@ -1577,7 +1577,7 @@ IGNITION_HANDLER(StringConcat, InterpreterStringConcatAssembler) {
   Node* context = GetContext();
 
   // There must be at least two strings being concatenated.
-  CSA_ASSERT(this, Uint32GreaterThanOrEqual(reg_count, Int32Constant(2)));
+  CSA_ASSERT(this, Uint32GreaterThanOrEqual(reg_count, UInt32Constant(2)));
   // Register indexes are negative, so subtract reg_count-1 from first_index to
   // get the last register to be concatenated.
   Node* last_reg_index =

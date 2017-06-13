@@ -16,8 +16,23 @@ namespace internal {
 
 class CallInterfaceDescriptor;
 class CodeStubArguments;
+class CodeStubAssembler;
 class StatsCounter;
 class StubCache;
+
+class CheckableValue {
+ public:
+  CheckableValue(compiler::Node* node, CodeStubAssembler* csa)
+      : node_(node), csa_(csa) {}
+  operator compiler::Node*() const { return node_; }
+
+  template <class A>
+  operator compiler::Val<A>();
+
+ private:
+  compiler::Node* node_;
+  CodeStubAssembler* csa_;
+};
 
 enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
 
@@ -65,7 +80,11 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
 // from a compiler directory OWNER).
 class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
  public:
-  typedef compiler::Node Node;
+  using Node = compiler::Node;
+  template <class A>
+  using Val = compiler::Val<A>;
+  template <class A>
+  using SloppyVal = compiler::SloppyVal<A>;
 
   CodeStubAssembler(compiler::CodeAssemblerState* state);
 
@@ -144,11 +163,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 #undef PARAMETER_BINOP
 
   Node* NoContextConstant();
-#define HEAP_CONSTANT_ACCESSOR(rootName, name) Node* name##Constant();
+#define HEAP_CONSTANT_ACCESSOR(rootName, name) Val<Object> name##Constant();
   HEAP_CONSTANT_LIST(HEAP_CONSTANT_ACCESSOR)
 #undef HEAP_CONSTANT_ACCESSOR
 
-#define HEAP_CONSTANT_TEST(rootName, name) Node* Is##name(Node* value);
+#define HEAP_CONSTANT_TEST(rootName, name) \
+  Val<BoolT> Is##name(SloppyVal<Object> value);
   HEAP_CONSTANT_LIST(HEAP_CONSTANT_TEST)
 #undef HEAP_CONSTANT_TEST
 
@@ -167,11 +187,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IntPtrMin(Node* left, Node* right);
 
   // Float64 operations.
-  Node* Float64Ceil(Node* x);
-  Node* Float64Floor(Node* x);
-  Node* Float64Round(Node* x);
-  Node* Float64RoundToEven(Node* x);
-  Node* Float64Trunc(Node* x);
+  Val<Float64T> Float64Ceil(SloppyVal<Float64T> x);
+  Val<Float64T> Float64Floor(SloppyVal<Float64T> x);
+  Val<Float64T> Float64Round(SloppyVal<Float64T> x);
+  Val<Float64T> Float64RoundToEven(SloppyVal<Float64T> x);
+  Val<Float64T> Float64Trunc(SloppyVal<Float64T> x);
 
   // Tag a Word as a Smi value.
   Node* SmiTag(Node* value);
@@ -187,7 +207,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   // Smi operations.
 #define SMI_ARITHMETIC_BINOP(SmiOpName, IntPtrOpName)                  \
-  Node* SmiOpName(Node* a, Node* b) {                                  \
+  Val<Smi> SmiOpName(SloppyVal<Smi> a, SloppyVal<Smi> b) {             \
     return BitcastWordToTaggedSigned(                                  \
         IntPtrOpName(BitcastTaggedToWord(a), BitcastTaggedToWord(b))); \
   }
@@ -239,8 +259,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   SMI_COMPARISON_OP(SmiGreaterThan, IntPtrGreaterThan)
   SMI_COMPARISON_OP(SmiGreaterThanOrEqual, IntPtrGreaterThanOrEqual)
 #undef SMI_COMPARISON_OP
-  Node* SmiMax(Node* a, Node* b);
-  Node* SmiMin(Node* a, Node* b);
+  Val<Smi> SmiMax(SloppyVal<Smi> a, SloppyVal<Smi> b);
+  Val<Smi> SmiMin(SloppyVal<Smi> a, SloppyVal<Smi> b);
   // Computes a % b for Smi inputs a and b; result is not necessarily a Smi.
   Node* SmiMod(Node* a, Node* b);
   // Computes a * b for Smi inputs a and b; result is not necessarily a Smi.
@@ -271,17 +291,42 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void Check(const NodeGenerator& condition_body, const char* string = nullptr,
              const char* file = nullptr, int line = 0);
 
-  Node* Select(Node* condition, const NodeGenerator& true_body,
+  Node* Select(SloppyVal<BoolT> condition, const NodeGenerator& true_body,
                const NodeGenerator& false_body, MachineRepresentation rep);
+  template <class A, class F, class G>
+  Val<A> Select(SloppyVal<BoolT> condition, const F& true_body,
+                const G& false_body, MachineRepresentation rep) {
+    return Val<A>::UncheckedCast(
+        Select(condition,
+               [&]() -> Node* {
+                 return base::implicit_cast<SloppyVal<A>>(true_body());
+               },
+               [&]() -> Node* {
+                 return base::implicit_cast<SloppyVal<A>>(false_body());
+               },
+               rep));
+  }
 
   Node* SelectConstant(Node* condition, Node* true_value, Node* false_value,
                        MachineRepresentation rep);
+  template <class A>
+  Val<A> SelectConstant(Val<BoolT> condition, Val<A> true_value,
+                        Val<A> false_value, MachineRepresentation rep) {
+    return Val<A>::UncheckedCast(
+        SelectConstant(condition, static_cast<Node*>(true_value),
+                       static_cast<Node*>(false_value), rep));
+  }
 
   Node* SelectInt32Constant(Node* condition, int true_value, int false_value);
   Node* SelectIntPtrConstant(Node* condition, int true_value, int false_value);
   Node* SelectBooleanConstant(Node* condition);
-  Node* SelectTaggedConstant(Node* condition, Node* true_value,
-                             Node* false_value);
+  template <class A>
+  Val<A> SelectTaggedConstant(SloppyVal<BoolT> condition, Val<A> true_value,
+                              SloppyVal<A> false_value) {
+    static_assert(std::is_base_of<Object, A>::value, "not a tagged type");
+    return SelectConstant(condition, true_value, false_value,
+                          MachineRepresentation::kTagged);
+  }
   Node* SelectSmiConstant(Node* condition, Smi* true_value, Smi* false_value);
   Node* SelectSmiConstant(Node* condition, int true_value, Smi* false_value) {
     return SelectSmiConstant(condition, Smi::FromInt(true_value), false_value);
@@ -367,11 +412,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* StoreAndTagSmi(Node* base, int offset, Node* value);
 
   // Load the floating point value of a HeapNumber.
-  Node* LoadHeapNumberValue(Node* object);
+  Val<Float64T> LoadHeapNumberValue(SloppyVal<HeapNumber> object);
   // Load the Map of an HeapObject.
   Node* LoadMap(Node* object);
   // Load the instance type of an HeapObject.
-  Node* LoadInstanceType(Node* object);
+  Val<Uint32T> LoadInstanceType(SloppyVal<HeapObject> object);
   // Compare the instance the type of the object against the provided one.
   Node* HasInstanceType(Node* object, InstanceType type);
   Node* DoesntHaveInstanceType(Node* object, InstanceType type);
@@ -877,10 +922,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // Converts |input| to one of 2^32 integer values in the range 0 through
   // 2^32-1, inclusive.
   // ES#sec-touint32
-  compiler::Node* ToUint32(compiler::Node* context, compiler::Node* input);
+  Val<Object> ToUint32(SloppyVal<Context> context, SloppyVal<Object> input);
 
   // Convert any object to a String.
-  Node* ToString(Node* context, Node* input);
+  Val<String> ToString(SloppyVal<Context> context, SloppyVal<Object> input);
   Node* ToString_Inline(Node* const context, Node* const input);
 
   // Convert any object to a Primitive.
@@ -901,8 +946,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* ToLength_Inline(Node* const context, Node* const input);
 
   // Convert any object to an Integer.
-  Node* ToInteger(Node* context, Node* input,
-                  ToIntegerTruncationMode mode = kNoTruncation);
+  Val<Object> ToInteger(SloppyVal<Context> context, SloppyVal<Object> input,
+                        ToIntegerTruncationMode mode = kNoTruncation);
 
   // Returns a node that contains a decoded (unsigned!) value of a bit
   // field |T| in |word32|. Returns result as an uint32 node.
@@ -1627,15 +1672,23 @@ class ToDirectStringAssembler : public CodeStubAssembler {
   const Flags flags_;
 };
 
-#define CSA_CHECK(csa, x) \
-  (csa)->Check([&] { return (x); }, #x, __FILE__, __LINE__)
+#define CSA_CHECK(csa, x)                                          \
+  (csa)->Check(                                                    \
+      [&]() -> compiler::Node* {                                   \
+        return base::implicit_cast<compiler::SloppyVal<BoolT>>(x); \
+      },                                                           \
+      #x, __FILE__, __LINE__)
 
 #ifdef DEBUG
-#define CSA_ASSERT(csa, x) \
-  (csa)->Assert([&] { return (x); }, #x, __FILE__, __LINE__)
+#define CSA_ASSERT(csa, x)                                         \
+  (csa)->Assert(                                                   \
+      [&]() -> compiler::Node* {                                   \
+        return base::implicit_cast<compiler::SloppyVal<BoolT>>(x); \
+      },                                                           \
+      #x, __FILE__, __LINE__)
 #define CSA_ASSERT_JS_ARGC_OP(csa, Op, op, expected)             \
   (csa)->Assert(                                                 \
-      [&] {                                                      \
+      [&]() -> compiler::Node* {                                 \
         compiler::Node* const argc =                             \
             (csa)->Parameter(Descriptor::kActualArgumentsCount); \
         return (csa)->Op(argc, (csa)->Int32Constant(expected));  \
@@ -1669,6 +1722,21 @@ class ToDirectStringAssembler : public CodeStubAssembler {
 #endif
 
 DEFINE_OPERATORS_FOR_FLAGS(CodeStubAssembler::AllocationFlags);
+
+template <class A>
+CheckableValue::operator compiler::Val<A>() {
+  if (std::is_base_of<FixedArray, A>::value) {
+    CSA_ASSERT(csa_,
+               csa_->HasInstanceType(node_, InstanceType::FIXED_ARRAY_TYPE));
+  } else if (std::is_base_of<JSObject, A>::value) {
+    CSA_ASSERT(csa_,
+               csa_->HasInstanceType(node_, InstanceType::JS_OBJECT_TYPE));
+  } else if (std::is_base_of<HeapObject, A>::value) {
+    CSA_ASSERT(csa_, csa_->HasInstanceType(csa_->LoadMap(node_),
+                                           InstanceType::MAP_TYPE));
+  }
+  return compiler::Val<A>::UncheckedCast(node_);
+}
 
 }  // namespace internal
 }  // namespace v8

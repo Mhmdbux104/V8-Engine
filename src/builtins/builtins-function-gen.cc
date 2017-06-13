@@ -104,7 +104,7 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
   VARIABLE(argument_array, MachineRepresentation::kTagged);
   Label empty_arguments(this);
   Label arguments_done(this, &argument_array);
-  GotoIf(Uint32LessThanOrEqual(argc, Int32Constant(1)), &empty_arguments);
+  GotoIf(Uint32LessThanOrEqual(argc, UInt32Constant(1)), &empty_arguments);
   Node* elements_length = ChangeUint32ToWord(Int32Sub(argc, Int32Constant(1)));
   Node* elements = AllocateFixedArray(FAST_ELEMENTS, elements_length);
   VARIABLE(index, MachineType::PointerRepresentation());
