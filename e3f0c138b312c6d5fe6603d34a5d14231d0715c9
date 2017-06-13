@@ -46,6 +46,30 @@
       "revId": "e3f0c138b312c6d5fe6603d34a5d14231d0715c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f295ea8_ad320759",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-13T14:15:35Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Not sure if it makes sense to generate code with the default mem size in the first place -- we could just check against the default mem size, but still generate a 0 in the code.\n\nBut anyway, with your explanation this CL totally makes sense.",
+      "parentUuid": "348dffa7_7df74570",
+      "range": {
+        "startLine": 1029,
+        "startChar": 60,
+        "endLine": 1029,
+        "endChar": 76
+      },
+      "revId": "e3f0c138b312c6d5fe6603d34a5d14231d0715c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
