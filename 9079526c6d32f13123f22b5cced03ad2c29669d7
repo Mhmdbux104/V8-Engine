@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c37b3db0_526716e9",
+        "filename": "src/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-13T13:07:39Z",
+      "side": 1,
+      "message": "\"Lookup variable in module imports and exports.\"\n\nAnd similar in other places.",
+      "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de97cf3a_624a3f96",
+        "filename": "src/contexts.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-13T13:07:39Z",
+      "side": 1,
+      "message": "I think you can just use ScopeInfo::ModuleIndex here.",
+      "range": {
+        "startLine": 373,
+        "startChar": 9,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9a5964_f6532152",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-13T13:07:39Z",
+      "side": 1,
+      "message": "What is this about?",
+      "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831ac813_777cde3d",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-13T13:07:39Z",
+      "side": 1,
+      "message": "if (!holder.is_null() \u0026\u0026 holder-\u003eIsModule()) {",
+      "revId": "9079526c6d32f13123f22b5cced03ad2c29669d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
