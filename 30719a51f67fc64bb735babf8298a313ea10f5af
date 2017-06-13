@@ -22,6 +22,30 @@
       "revId": "30719a51f67fc64bb735babf8298a313ea10f5af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4496ff84_a5c2cc04",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-13T08:09:18Z",
+      "side": 1,
+      "message": "Sounds good, will do. I originally wanted to use a more concise syntax with initializer list, but apparently C++ doesn\u0027t allow them after the \u0027?\u0027 operator :(",
+      "parentUuid": "ab1f411a_db97beca",
+      "range": {
+        "startLine": 552,
+        "startChar": 11,
+        "endLine": 552,
+        "endChar": 22
+      },
+      "revId": "30719a51f67fc64bb735babf8298a313ea10f5af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
