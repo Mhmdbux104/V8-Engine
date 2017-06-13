@@ -16,6 +16,24 @@
       "revId": "3228aaca684624495bb9421b732b16c762c90cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f7882c2_a169f563",
+        "filename": "test/inspector/cpu-profiler/coverage-block.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-13T19:27:13Z",
+      "side": 1,
+      "message": "Ack, will update. This test is identical to coverage.js except that it includes the --block-coverage flag.",
+      "parentUuid": "1c0cadf6_21aed3c7",
+      "revId": "3228aaca684624495bb9421b732b16c762c90cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
