@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2843c2f3_e0549b84",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-13T13:51:07Z",
+      "side": 1,
+      "message": "concatenate",
+      "range": {
+        "startLine": 733,
+        "startChar": 63,
+        "endLine": 733,
+        "endChar": 74
+      },
+      "revId": "1024c8a0b6692c8291ac3833701dbec349b81bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b40c71_a621a146",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-13T13:51:07Z",
+      "side": 1,
+      "message": "The conditions here are pretty wild, do we have a good test support for this?",
+      "range": {
+        "startLine": 755,
+        "startChar": 8,
+        "endLine": 757,
+        "endChar": 73
+      },
+      "revId": "1024c8a0b6692c8291ac3833701dbec349b81bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3fc542_697a188a",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-13T13:51:07Z",
+      "side": 1,
+      "message": "Could you put this monster into a separate function? (Also, you could use it below for the other operands?)",
+      "range": {
+        "startLine": 805,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 51
+      },
+      "revId": "1024c8a0b6692c8291ac3833701dbec349b81bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd90949_5f44f9ce",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-13T13:51:07Z",
+      "side": 1,
+      "message": "It is non-intuitive that the ReplaceWithValue is not here even though the effect and control clearly need some rewiring. Could you pull the rewiring code from BuildCreateConsString here? If you for whatever reason cannot move it here, it needs good explanations in comments.",
+      "range": {
+        "startLine": 874,
+        "startChar": 4,
+        "endLine": 874,
+        "endChar": 25
+      },
+      "revId": "1024c8a0b6692c8291ac3833701dbec349b81bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
