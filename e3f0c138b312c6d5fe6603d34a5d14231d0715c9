@@ -22,6 +22,30 @@
       "revId": "e3f0c138b312c6d5fe6603d34a5d14231d0715c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348dffa7_7df74570",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-13T14:11:47Z",
+      "side": 1,
+      "message": "We use default_mem_size when we create the compiled bytes the first time. The reason we do that is because there\u0027s code (see WasmGraphBuilder::BoundsCheckMem) that verifies if a memory access is statically verifiable to be out of bounds.\n\nThe reason we do the same here is for consistency: if we enter instantiation afterwards again, the state of the code is the same as if we just created it.\n\nI\u0027ll add a comment about that here.",
+      "parentUuid": "70f335f4_c16186e4",
+      "range": {
+        "startLine": 1029,
+        "startChar": 60,
+        "endLine": 1029,
+        "endChar": 76
+      },
+      "revId": "e3f0c138b312c6d5fe6603d34a5d14231d0715c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
