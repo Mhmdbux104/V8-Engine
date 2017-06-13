@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c0cadf6_21aed3c7",
+        "filename": "test/inspector/cpu-profiler/coverage-block.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T14:16:59Z",
+      "side": 1,
+      "message": "collectGarbage doesn\u0027t require enabled agent.",
+      "revId": "3228aaca684624495bb9421b732b16c762c90cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
