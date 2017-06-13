@@ -94,14 +94,13 @@ class PlatformInterfaceDescriptor;
 
 class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
  public:
-  CallInterfaceDescriptorData() : register_param_count_(-1), param_count_(-1) {}
+  CallInterfaceDescriptorData() = default;
 
   // A copy of the passed in registers and param_representations is made
   // and owned by the CallInterfaceDescriptorData.
-
   void InitializePlatformSpecific(
       int register_parameter_count, const Register* registers,
-      PlatformInterfaceDescriptor* platform_descriptor = NULL);
+      PlatformInterfaceDescriptor* platform_descriptor = nullptr);
 
   // if machine_types is null, then an array of size
   // (parameter_count + extra_parameter_count) will be created with
@@ -114,6 +113,8 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
                                      int extra_parameter_count,
                                      const MachineType* machine_types);
 
+  void SetNeedsContext(bool needs_context) { needs_context_ = needs_context; }
+
   bool IsInitialized() const {
     return register_param_count_ >= 0 && param_count_ >= 0;
   }
@@ -123,13 +124,15 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
   Register register_param(int index) const { return register_params_[index]; }
   Register* register_params() const { return register_params_.get(); }
   MachineType param_type(int index) const { return machine_types_[index]; }
+  bool needs_context() const { return needs_context_; }
   PlatformInterfaceDescriptor* platform_specific_descriptor() const {
     return platform_specific_descriptor_;
   }
 
  private:
-  int register_param_count_;
-  int param_count_;
+  int register_param_count_ = -1;
+  int param_count_ = -1;
+  bool needs_context_ = true;
 
   // The Register params are allocated dynamically by the
   // InterfaceDescriptor, and freed on destruction. This is because static
@@ -181,6 +184,11 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptor {
     return data()->param_type(index);
   }
 
+  bool NeedsContext() const {
+    DCHECK(data()->IsInitialized());
+    return data()->needs_context();
+  }
+
   // Some platforms have extra information to associate with the descriptor.
   PlatformInterfaceDescriptor* platform_specific_descriptor() const {
     return data()->platform_specific_descriptor();
@@ -199,7 +207,8 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptor {
 
   virtual void InitializePlatformIndependent(
       CallInterfaceDescriptorData* data) {
-    data->InitializePlatformIndependent(data->register_param_count(), 0, NULL);
+    data->InitializePlatformIndependent(data->register_param_count(), 0,
+                                        nullptr);
   }
 
   void Initialize(Isolate* isolate, CallDescriptors::Key key) {
@@ -210,6 +219,7 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptor {
       DCHECK(d == data());  // d should be a modifiable pointer to data().
       InitializePlatformSpecific(d);
       InitializePlatformIndependent(d);
+      DCHECK(d->IsInitialized());
     }
   }
 
@@ -232,7 +242,8 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptor {
 
 static const int kMaxBuiltinRegisterParams = 5;
 
-#define DECLARE_DEFAULT_DESCRIPTOR(name, base, parameter_count)               \
+#define DECLARE_DEFAULT_DESCRIPTOR_INTL(name, base, parameter_count,          \
+                                        needs_context)                        \
   DECLARE_DESCRIPTOR_WITH_BASE(name, base)                                    \
  protected:                                                                   \
   static const int kRegisterParams =                                          \
@@ -246,10 +257,17 @@ static const int kMaxBuiltinRegisterParams = 5;
   void InitializePlatformIndependent(CallInterfaceDescriptorData* data)       \
       override {                                                              \
     data->InitializePlatformIndependent(kRegisterParams, kStackParams, NULL); \
+    data->SetNeedsContext(needs_context);                                     \
   }                                                                           \
   name(Isolate* isolate, CallDescriptors::Key key) : base(isolate, key) {}    \
                                                                               \
  public:
+
+#define DECLARE_DEFAULT_DESCRIPTOR(name, base, parameter_count) \
+  DECLARE_DEFAULT_DESCRIPTOR_INTL(name, base, parameter_count, true)
+
+#define DECLARE_CONTEXT_FREE_DEFAULT_DESCRIPTOR(name, base, parameter_count) \
+  DECLARE_DEFAULT_DESCRIPTOR_INTL(name, base, parameter_count, false)
 
 #define DECLARE_DESCRIPTOR(name, base)                                         \
   DECLARE_DESCRIPTOR_WITH_BASE(name, base)                                     \
@@ -272,7 +290,7 @@ static const int kMaxBuiltinRegisterParams = 5;
  protected:                                                             \
   void InitializePlatformIndependent(CallInterfaceDescriptorData* data) \
       override {                                                        \
-    data->InitializePlatformIndependent(0, kParameterCount, NULL);      \
+    data->InitializePlatformIndependent(0, kParameterCount, nullptr);   \
   }                                                                     \
   void InitializePlatformSpecific(CallInterfaceDescriptorData* data)    \
       override {                                                        \
@@ -935,7 +953,9 @@ class WasmRuntimeCallDescriptor final : public CallInterfaceDescriptor {
 BUILTIN_LIST_TFS(DEFINE_TFS_BUILTIN_DESCRIPTOR)
 #undef DEFINE_TFS_BUILTIN_DESCRIPTOR
 
+#undef DECLARE_DEFAULT_DESCRIPTOR_INTL
 #undef DECLARE_DEFAULT_DESCRIPTOR
+#undef DECLARE_CONTEXT_FREE_DEFAULT_DESCRIPTOR
 #undef DECLARE_DESCRIPTOR_WITH_BASE
 #undef DECLARE_DESCRIPTOR
 #undef DECLARE_DESCRIPTOR_WITH_CUSTOM_FUNCTION_TYPE
