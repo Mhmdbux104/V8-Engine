@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3fcbdb0b_7ed36bcc",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-06-13T12:43:41Z",
+      "side": 1,
+      "message": "This is the common pattern - Local is just an alias for Handle, while adding a callback to isolate would force us to create an additional stackframe.",
+      "parentUuid": "6a3dddbb_aaa04817",
+      "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a574d6f_cbe184ce",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1310a4_8ddd827d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-06-13T12:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a574d6f_cbe184ce",
+      "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "07b666dc_03148225",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21093,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-06-13T12:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b860f1da_33be58f0",
+      "range": {
+        "startLine": 21093,
+        "startChar": 24,
+        "endLine": 21093,
+        "endChar": 26
+      },
+      "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2513eac_08b7457d",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 2
@@ -73,6 +133,24 @@
       "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d6a6eac_bdee3d4e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21163,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-06-13T12:43:41Z",
+      "side": 1,
+      "message": "code gen is allowed, and !strcmp actually means \"equal\".\n\nThe API is a bit clumsy, you have to disable codegen on the context, and then re-enable it via the callback...",
+      "parentUuid": "f2513eac_08b7457d",
+      "revId": "ff59b126f8a745d29824fcb73e000dc22cfd503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
