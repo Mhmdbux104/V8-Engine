@@ -11,6 +11,7 @@
 // Clients of this interface shouldn't depend on lots of compiler internals.
 // Do not include anything from src/compiler here!
 #include "src/allocation.h"
+#include "src/base/template-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/code-factory.h"
 #include "src/globals.h"
@@ -28,6 +29,24 @@ class Isolate;
 class Factory;
 class Zone;
 
+struct UntaggedT {};
+struct IntegralT : UntaggedT {};
+struct WordT : IntegralT {};
+struct IntPtrT : WordT {};
+struct Word64T : IntegralT {};
+struct Int64T : Word64T {};
+struct Uint64T : Word64T {};
+struct Word32T : IntegralT {};
+// TODO(tebbi): Distinguish signed and unsigned integers.
+using Int32T = Word32T;
+using Uint32T = Word32T;
+struct Float32T : UntaggedT {};
+struct Float64T : UntaggedT {};
+// Result of a comparison operator.
+// TODO(tebbi): Distinguish booleans from word32.
+using BoolT = Word32T;
+struct ExternalT : UntaggedT {};
+
 namespace compiler {
 
 class CallDescriptor;
@@ -42,135 +61,173 @@ typedef ZoneList<CodeAssemblerVariable*> CodeAssemblerVariableList;
 
 typedef std::function<void()> CodeAssemblerCallback;
 
-#define CODE_ASSEMBLER_COMPARE_BINARY_OP_LIST(V) \
-  V(Float32Equal)                                \
-  V(Float32LessThan)                             \
-  V(Float32LessThanOrEqual)                      \
-  V(Float32GreaterThan)                          \
-  V(Float32GreaterThanOrEqual)                   \
-  V(Float64Equal)                                \
-  V(Float64LessThan)                             \
-  V(Float64LessThanOrEqual)                      \
-  V(Float64GreaterThan)                          \
-  V(Float64GreaterThanOrEqual)                   \
-  V(Int32GreaterThan)                            \
-  V(Int32GreaterThanOrEqual)                     \
-  V(Int32LessThan)                               \
-  V(Int32LessThanOrEqual)                        \
-  V(IntPtrLessThan)                              \
-  V(IntPtrLessThanOrEqual)                       \
-  V(IntPtrGreaterThan)                           \
-  V(IntPtrGreaterThanOrEqual)                    \
-  V(IntPtrEqual)                                 \
-  V(Uint32LessThan)                              \
-  V(Uint32LessThanOrEqual)                       \
-  V(Uint32GreaterThanOrEqual)                    \
-  V(UintPtrLessThan)                             \
-  V(UintPtrLessThanOrEqual)                      \
-  V(UintPtrGreaterThan)                          \
-  V(UintPtrGreaterThanOrEqual)                   \
-  V(WordEqual)                                   \
-  V(WordNotEqual)                                \
-  V(Word32Equal)                                 \
-  V(Word32NotEqual)                              \
-  V(Word64Equal)                                 \
-  V(Word64NotEqual)
+// Val<A> is an SSA value with the static type tag A, which is either a
+// subclass of internal::Object or of internal::UntaggedT.
+template <class A>
+class Val {
+ public:
+  static_assert(std::is_base_of<Object, A>::value ||
+                    std::is_base_of<UntaggedT, A>::value ||
+                    std::is_same<ExternalReference, A>::value,
+                "type tag must be ExternalReference or a subclass of Object or "
+                "UntaggedT");
 
-#define CODE_ASSEMBLER_BINARY_OP_LIST(V)   \
-  CODE_ASSEMBLER_COMPARE_BINARY_OP_LIST(V) \
-  V(Float64Add)                            \
-  V(Float64Sub)                            \
-  V(Float64Mul)                            \
-  V(Float64Div)                            \
-  V(Float64Mod)                            \
-  V(Float64Atan2)                          \
-  V(Float64Pow)                            \
-  V(Float64Max)                            \
-  V(Float64Min)                            \
-  V(Float64InsertLowWord32)                \
-  V(Float64InsertHighWord32)               \
-  V(IntPtrAddWithOverflow)                 \
-  V(IntPtrSubWithOverflow)                 \
-  V(IntPtrMul)                             \
-  V(Int32Add)                              \
-  V(Int32AddWithOverflow)                  \
-  V(Int32Sub)                              \
-  V(Int32Mul)                              \
-  V(Int32MulWithOverflow)                  \
-  V(Int32Div)                              \
-  V(Int32Mod)                              \
-  V(WordOr)                                \
-  V(WordAnd)                               \
-  V(WordXor)                               \
-  V(WordShl)                               \
-  V(WordShr)                               \
-  V(WordSar)                               \
-  V(WordRor)                               \
-  V(Word32Or)                              \
-  V(Word32And)                             \
-  V(Word32Xor)                             \
-  V(Word32Shl)                             \
-  V(Word32Shr)                             \
-  V(Word32Sar)                             \
-  V(Word32Ror)                             \
-  V(Word64Or)                              \
-  V(Word64And)                             \
-  V(Word64Xor)                             \
-  V(Word64Shr)                             \
-  V(Word64Sar)                             \
-  V(Word64Ror)
+  template <class B, typename std::enable_if<std::is_base_of<A, B>::value,
+                                             int>::type = 0>
+  Val(const Val<B>& other) : node_(other) {}
 
-#define CODE_ASSEMBLER_UNARY_OP_LIST(V) \
-  V(Float64Abs)                         \
-  V(Float64Acos)                        \
-  V(Float64Acosh)                       \
-  V(Float64Asin)                        \
-  V(Float64Asinh)                       \
-  V(Float64Atan)                        \
-  V(Float64Atanh)                       \
-  V(Float64Cos)                         \
-  V(Float64Cosh)                        \
-  V(Float64Exp)                         \
-  V(Float64Expm1)                       \
-  V(Float64Log)                         \
-  V(Float64Log1p)                       \
-  V(Float64Log2)                        \
-  V(Float64Log10)                       \
-  V(Float64Cbrt)                        \
-  V(Float64Neg)                         \
-  V(Float64Sin)                         \
-  V(Float64Sinh)                        \
-  V(Float64Sqrt)                        \
-  V(Float64Tan)                         \
-  V(Float64Tanh)                        \
-  V(Float64ExtractLowWord32)            \
-  V(Float64ExtractHighWord32)           \
-  V(BitcastTaggedToWord)                \
-  V(BitcastWordToTagged)                \
-  V(BitcastWordToTaggedSigned)          \
-  V(TruncateFloat64ToFloat32)           \
-  V(TruncateFloat64ToWord32)            \
-  V(TruncateInt64ToInt32)               \
-  V(ChangeFloat32ToFloat64)             \
-  V(ChangeFloat64ToUint32)              \
-  V(ChangeFloat64ToUint64)              \
-  V(ChangeInt32ToFloat64)               \
-  V(ChangeInt32ToInt64)                 \
-  V(ChangeUint32ToFloat64)              \
-  V(ChangeUint32ToUint64)               \
-  V(RoundFloat64ToInt32)                \
-  V(RoundInt32ToFloat32)                \
-  V(Float64SilenceNaN)                  \
-  V(Float64RoundDown)                   \
-  V(Float64RoundUp)                     \
-  V(Float64RoundTiesEven)               \
-  V(Float64RoundTruncate)               \
-  V(Word32Clz)                          \
-  V(Word32Not)                          \
-  V(Int32AbsWithOverflow)               \
-  V(Int64AbsWithOverflow)               \
-  V(IntPtrAbsWithOverflow)              \
-  V(Word32BinaryNot)
+  operator compiler::Node*() const { return node_; }
+
+  static Val UncheckedCast(compiler::Node* node) { return Val(node); }
+
+ protected:
+  explicit Val(compiler::Node* node) : node_(node) {}
+
+ private:
+  compiler::Node* node_;
+};
+
+// SloppyVal<A> is a variant of Val<A> and allows implicit casts from Node*. It
+// is intended for function arguments as long as some call sites still use
+// untyped Node* arguments.
+template <class A>
+class SloppyVal : public Val<A> {
+ public:
+  SloppyVal(compiler::Node* node) : Val<A>(node) {}  // NOLINT(runtime/explicit)
+  template <class B, typename std::enable_if<std::is_base_of<A, B>::value,
+                                             int>::type = 0>
+  SloppyVal(const Val<B>& other) : Val<A>(other) {}  // NOLINT(runtime/explicit)
+};
+
+#define CODE_ASSEMBLER_COMPARE_BINARY_OP_LIST(V)          \
+  V(Float32Equal, BoolT, Float32T, Float32T)              \
+  V(Float32LessThan, BoolT, Float32T, Float32T)           \
+  V(Float32LessThanOrEqual, BoolT, Float32T, Float32T)    \
+  V(Float32GreaterThan, BoolT, Float32T, Float32T)        \
+  V(Float32GreaterThanOrEqual, BoolT, Float32T, Float32T) \
+  V(Float64Equal, BoolT, Float64T, Float64T)              \
+  V(Float64LessThan, BoolT, Float64T, Float64T)           \
+  V(Float64LessThanOrEqual, BoolT, Float64T, Float64T)    \
+  V(Float64GreaterThan, BoolT, Float64T, Float64T)        \
+  V(Float64GreaterThanOrEqual, BoolT, Float64T, Float64T) \
+  V(Int32GreaterThan, BoolT, Int32T, Int32T)              \
+  V(Int32GreaterThanOrEqual, BoolT, Int32T, Int32T)       \
+  V(Int32LessThan, BoolT, Int32T, Int32T)                 \
+  V(Int32LessThanOrEqual, BoolT, Int32T, Int32T)          \
+  V(IntPtrLessThan, BoolT, IntPtrT, IntPtrT)              \
+  V(IntPtrLessThanOrEqual, BoolT, IntPtrT, IntPtrT)       \
+  V(IntPtrGreaterThan, BoolT, IntPtrT, IntPtrT)           \
+  V(IntPtrGreaterThanOrEqual, BoolT, IntPtrT, IntPtrT)    \
+  V(IntPtrEqual, BoolT, IntPtrT, IntPtrT)                 \
+  V(Uint32LessThan, BoolT, UInt32T, UInt32T)              \
+  V(Uint32LessThanOrEqual, BoolT, UInt32T, UInt32T)       \
+  V(Uint32GreaterThanOrEqual, BoolT, UInt32T, UInt32T)    \
+  V(UintPtrLessThan, BoolT, IntPtrT, IntPtrT)             \
+  V(UintPtrLessThanOrEqual, BoolT, IntPtrT, IntPtrT)      \
+  V(UintPtrGreaterThan, BoolT, IntPtrT, IntPtrT)          \
+  V(UintPtrGreaterThanOrEqual, BoolT, IntPtrT, IntPtrT)   \
+  V(WordEqual, BoolT, WordT, WordT)                       \
+  V(WordNotEqual, BoolT, WordT, WordT)                    \
+  V(Word32Equal, BoolT, Word32T, Word32T)                 \
+  V(Word32NotEqual, BoolT, Word32T, Word32T)              \
+  V(Word64Equal, BoolT, Word64T, Word64T)                 \
+  V(Word64NotEqual, BoolT, Word64T, Word64T)
+
+#define CODE_ASSEMBLER_BINARY_OP_LIST(V)                  \
+  CODE_ASSEMBLER_COMPARE_BINARY_OP_LIST(V)                \
+  V(Float64Add, Float64T, Float64T, Float64T)             \
+  V(Float64Sub, Float64T, Float64T, Float64T)             \
+  V(Float64Mul, Float64T, Float64T, Float64T)             \
+  V(Float64Div, Float64T, Float64T, Float64T)             \
+  V(Float64Mod, Float64T, Float64T, Float64T)             \
+  V(Float64Atan2, Float64T, Float64T, Float64T)           \
+  V(Float64Pow, Float64T, Float64T, Float64T)             \
+  V(Float64Max, Float64T, Float64T, Float64T)             \
+  V(Float64Min, Float64T, Float64T, Float64T)             \
+  V(Float64InsertLowWord32, Float64T, Float64T, UInt32T)  \
+  V(Float64InsertHighWord32, Float64T, Float64T, UInt32T) \
+  V(IntPtrAddWithOverflow, IntPtrT, IntPtrT, IntPtrT)     \
+  V(IntPtrSubWithOverflow, IntPtrT, IntPtrT, IntPtrT)     \
+  V(IntPtrMul, IntPtrT, IntPtrT, IntPtrT)                 \
+  V(Int32Add, Int32T, Int32T, Int32T)                     \
+  V(Int32AddWithOverflow, Int32T, Int32T, Int32T)         \
+  V(Int32Sub, Int32T, Int32T, Int32T)                     \
+  V(Int32Mul, Int32T, Int32T, Int32T)                     \
+  V(Int32MulWithOverflow, Int32T, Int32T, Int32T)         \
+  V(Int32Div, Int32T, Int32T, Int32T)                     \
+  V(Int32Mod, Int32T, Int32T, Int32T)                     \
+  V(WordOr, WordT, WordT, WordT)                          \
+  V(WordAnd, WordT, WordT, WordT)                         \
+  V(WordXor, WordT, WordT, WordT)                         \
+  V(WordShl, WordT, WordT, UntaggedT)                     \
+  V(WordShr, WordT, WordT, UntaggedT)                     \
+  V(WordSar, WordT, WordT, UntaggedT)                     \
+  V(WordRor, WordT, WordT, UntaggedT)                     \
+  V(Word32Or, Word32T, Word32T, Word32T)                  \
+  V(Word32And, Word32T, Word32T, Word32T)                 \
+  V(Word32Xor, Word32T, Word32T, Word32T)                 \
+  V(Word32Shl, Word32T, Word32T, Word32T)                 \
+  V(Word32Shr, Word32T, Word32T, Word32T)                 \
+  V(Word32Sar, Word32T, Word32T, Word32T)                 \
+  V(Word32Ror, Word32T, Word32T, Word32T)                 \
+  V(Word64Or, Word64T, Word64T, Word64T)                  \
+  V(Word64And, Word64T, Word64T, Word64T)                 \
+  V(Word64Xor, Word64T, Word64T, Word64T)                 \
+  V(Word64Shr, Word64T, Word64T, Word64T)                 \
+  V(Word64Sar, Word64T, Word64T, Word64T)                 \
+  V(Word64Ror, Word64T, Word64T, Word64T)
+
+#define CODE_ASSEMBLER_UNARY_OP_LIST(V)           \
+  V(Float64Abs, Float64T, Float64T)               \
+  V(Float64Acos, Float64T, Float64T)              \
+  V(Float64Acosh, Float64T, Float64T)             \
+  V(Float64Asin, Float64T, Float64T)              \
+  V(Float64Asinh, Float64T, Float64T)             \
+  V(Float64Atan, Float64T, Float64T)              \
+  V(Float64Atanh, Float64T, Float64T)             \
+  V(Float64Cos, Float64T, Float64T)               \
+  V(Float64Cosh, Float64T, Float64T)              \
+  V(Float64Exp, Float64T, Float64T)               \
+  V(Float64Expm1, Float64T, Float64T)             \
+  V(Float64Log, Float64T, Float64T)               \
+  V(Float64Log1p, Float64T, Float64T)             \
+  V(Float64Log2, Float64T, Float64T)              \
+  V(Float64Log10, Float64T, Float64T)             \
+  V(Float64Cbrt, Float64T, Float64T)              \
+  V(Float64Neg, Float64T, Float64T)               \
+  V(Float64Sin, Float64T, Float64T)               \
+  V(Float64Sinh, Float64T, Float64T)              \
+  V(Float64Sqrt, Float64T, Float64T)              \
+  V(Float64Tan, Float64T, Float64T)               \
+  V(Float64Tanh, Float64T, Float64T)              \
+  V(Float64ExtractLowWord32, UInt32T, Float64T)   \
+  V(Float64ExtractHighWord32, UInt32T, Float64T)  \
+  V(BitcastTaggedToWord, IntPtrT, Object)         \
+  V(BitcastWordToTagged, Object, WordT)           \
+  V(BitcastWordToTaggedSigned, Smi, WordT)        \
+  V(TruncateFloat64ToFloat32, Float32T, Float64T) \
+  V(TruncateFloat64ToWord32, Word32T, Float64T)   \
+  V(TruncateInt64ToInt32, Int32T, Int64T)         \
+  V(ChangeFloat32ToFloat64, Float64T, Float32T)   \
+  V(ChangeFloat64ToUint32, UInt32T, Float64T)     \
+  V(ChangeFloat64ToUint64, UInt64T, Float64T)     \
+  V(ChangeInt32ToFloat64, Float64T, Int32T)       \
+  V(ChangeInt32ToInt64, Int64T, Int32T)           \
+  V(ChangeUint32ToFloat64, Float64T, UInt32T)     \
+  V(ChangeUint32ToUint64, UInt64T, UInt32T)       \
+  V(RoundFloat64ToInt32, Int32T, Float64T)        \
+  V(RoundInt32ToFloat32, Int32T, Float32T)        \
+  V(Float64SilenceNaN, Float64T, Float64T)        \
+  V(Float64RoundDown, Float64T, Float64T)         \
+  V(Float64RoundUp, Float64T, Float64T)           \
+  V(Float64RoundTiesEven, Float64T, Float64T)     \
+  V(Float64RoundTruncate, Float64T, Float64T)     \
+  V(Word32Clz, Int32T, Word32T)                   \
+  V(Word32Not, Word32T, Word32T)                  \
+  V(Int32AbsWithOverflow, Int32T, Int32T)         \
+  V(Int64AbsWithOverflow, Int64T, Int64T)         \
+  V(IntPtrAbsWithOverflow, IntPtrT, IntPtrT)      \
+  V(Word32BinaryNot, Word32T, Word32T)
 
 // A "public" interface used by components outside of compiler directory to
 // create code objects with TurboFan's backend. This class is mostly a thin shim
@@ -218,18 +275,19 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // ===========================================================================
 
   // Constants.
-  Node* Int32Constant(int32_t value);
-  Node* Int64Constant(int64_t value);
-  Node* IntPtrConstant(intptr_t value);
-  Node* NumberConstant(double value);
-  Node* SmiConstant(Smi* value);
-  Node* SmiConstant(int value);
-  Node* HeapConstant(Handle<HeapObject> object);
-  Node* CStringConstant(const char* str);
-  Node* BooleanConstant(bool value);
-  Node* ExternalConstant(ExternalReference address);
-  Node* Float64Constant(double value);
-  Node* NaNConstant();
+  Val<Int32T> Int32Constant(int32_t value);
+  Val<Uint32T> UInt32Constant(int32_t value);
+  Val<Int64T> Int64Constant(int64_t value);
+  Val<IntPtrT> IntPtrConstant(intptr_t value);
+  Val<Object> NumberConstant(double value);
+  Val<Smi> SmiConstant(Smi* value);
+  Val<Smi> SmiConstant(int value);
+  Val<HeapObject> HeapConstant(Handle<HeapObject> object);
+  Val<String> CStringConstant(const char* str);
+  Val<Oddball> BooleanConstant(bool value);
+  Val<ExternalReference> ExternalConstant(ExternalReference address);
+  Val<Float64T> Float64Constant(double value);
+  Val<HeapNumber> NaNConstant();
 
   bool ToInt32Constant(Node* node, int32_t& out_value);
   bool ToInt64Constant(Node* node, int64_t& out_value);
@@ -274,7 +332,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   Node* AtomicLoad(MachineType rep, Node* base, Node* offset);
 
   // Load a value from the root array.
-  Node* LoadRoot(Heap::RootListIndex root_index);
+  Val<Object> LoadRoot(Heap::RootListIndex root_index);
 
   // Store value to raw memory location.
   Node* Store(Node* base, Node* value);
@@ -307,9 +365,27 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   Node* StoreRoot(Heap::RootListIndex root_index, Node* value);
 
 // Basic arithmetic operations.
-#define DECLARE_CODE_ASSEMBLER_BINARY_OP(name) Node* name(Node* a, Node* b);
+#define DECLARE_CODE_ASSEMBLER_BINARY_OP(name, ResType, Arg1Type, Arg2Type) \
+  Val<ResType> name(SloppyVal<Arg1Type> a, SloppyVal<Arg2Type> b);
   CODE_ASSEMBLER_BINARY_OP_LIST(DECLARE_CODE_ASSEMBLER_BINARY_OP)
 #undef DECLARE_CODE_ASSEMBLER_BINARY_OP
+
+  Val<BoolT> WordEqual(SloppyVal<Object> left, Val<Object> right) {
+    return WordEqual(Val<WordT>::UncheckedCast(left),
+                     Val<WordT>::UncheckedCast(right));
+  }
+  Val<BoolT> WordEqual(Val<Object> left, Node* right) {
+    return WordEqual(Val<WordT>::UncheckedCast(left),
+                     Val<WordT>::UncheckedCast(right));
+  }
+  Val<BoolT> WordNotEqual(SloppyVal<Object> left, Val<Object> right) {
+    return WordNotEqual(Val<WordT>::UncheckedCast(left),
+                        Val<WordT>::UncheckedCast(right));
+  }
+  Val<BoolT> WordNotEqual(Val<Object> left, Node* right) {
+    return WordNotEqual(Val<WordT>::UncheckedCast(left),
+                        Val<WordT>::UncheckedCast(right));
+  }
 
   Node* IntPtrAdd(Node* left, Node* right);
   Node* IntPtrSub(Node* left, Node* right);
@@ -319,7 +395,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   Node* Word32Shr(Node* value, int shift);
 
 // Unary
-#define DECLARE_CODE_ASSEMBLER_UNARY_OP(name) Node* name(Node* a);
+#define DECLARE_CODE_ASSEMBLER_UNARY_OP(name, ResType, ArgType) \
+  Val<ResType> name(SloppyVal<ArgType> a);
   CODE_ASSEMBLER_UNARY_OP_LIST(DECLARE_CODE_ASSEMBLER_UNARY_OP)
 #undef DECLARE_CODE_ASSEMBLER_UNARY_OP
 
@@ -345,22 +422,37 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 
   // Calls
   template <class... TArgs>
-  Node* CallRuntime(Runtime::FunctionId function, Node* context, TArgs... args);
+  Val<Object> CallRuntime(Runtime::FunctionId function,
+                          SloppyVal<Object> context, TArgs... args) {
+    return CallRuntimeImpl(function, context,
+                           base::implicit_cast<SloppyVal<Object>>(args)...);
+  }
+  template <class... TArgs>
+  Val<Object> CallRuntimeImpl(Runtime::FunctionId function,
+                              SloppyVal<Object> context, TArgs... args);
 
   template <class... TArgs>
-  Node* TailCallRuntime(Runtime::FunctionId function, Node* context,
-                        TArgs... args);
+  Val<Object> TailCallRuntimeImpl(Runtime::FunctionId function,
+                                  SloppyVal<Object> context, TArgs... args);
+  template <class... TArgs>
+  Val<Object> TailCallRuntime(Runtime::FunctionId function,
+                              SloppyVal<Object> context, TArgs... args) {
+    return TailCallRuntimeImpl(function, context,
+                               base::implicit_cast<SloppyVal<Object>>(args)...);
+  }
 
   template <class... TArgs>
   Node* CallStub(Callable const& callable, Node* context, TArgs... args) {
     Node* target = HeapConstant(callable.code());
-    return CallStub(callable.descriptor(), target, context, args...);
+    return CallStub(callable.descriptor(), target, context,
+                    base::implicit_cast<Node*>(args)...);
   }
 
   template <class... TArgs>
   Node* CallStub(const CallInterfaceDescriptor& descriptor, Node* target,
                  Node* context, TArgs... args) {
-    return CallStubR(descriptor, 1, target, context, args...);
+    return CallStubR(descriptor, 1, target, context,
+                     base::implicit_cast<Node*>(args)...);
   }
 
   template <class... TArgs>
@@ -378,7 +470,13 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 
   template <class... TArgs>
   Node* TailCallStub(const CallInterfaceDescriptor& descriptor, Node* target,
-                     Node* context, TArgs... args);
+                     Node* context, TArgs... args) {
+    return TailCallStubImpl(descriptor, target, context,
+                            base::implicit_cast<Node*>(args)...);
+  }
+  template <class... TArgs>
+  Node* TailCallStubImpl(const CallInterfaceDescriptor& descriptor,
+                         Node* target, Node* context, TArgs... args);
 
   template <class... TArgs>
   Node* TailCallBytecodeDispatch(const CallInterfaceDescriptor& descriptor,

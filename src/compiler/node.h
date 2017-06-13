@@ -627,6 +627,7 @@ Node::Uses::const_iterator Node::Uses::begin() const {
 Node::Uses::const_iterator Node::Uses::end() const { return const_iterator(); }
 
 }  // namespace compiler
+
 }  // namespace internal
 }  // namespace v8
 

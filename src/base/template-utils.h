@@ -43,5 +43,12 @@ constexpr auto make_array(Function f)
   return detail::make_array_helper<Function, Size - 1>::make_array(f);
 }
 
+// implicit_cast<A>(x) triggers an implicit cast from {x} to type {A}. This is
+// useful in situations where static_cast<A>(x) would do too much.
+template <class A>
+A implicit_cast(A x) {
+  return x;
+}
+
 }  // namespace base
 }  // namespace v8
