@@ -61,6 +61,7 @@
 #include "src/objects/frame-array-inl.h"
 #include "src/objects/hash-table.h"
 #include "src/objects/map.h"
+#include "src/parsing/preparsed-scope-data.h"
 #include "src/property-descriptor.h"
 #include "src/prototype.h"
 #include "src/regexp/jsregexp.h"
@@ -13262,8 +13263,26 @@ Script::Iterator::Iterator(Isolate* isolate)
 
 Script* Script::Iterator::Next() { return iterator_.Next<Script>(); }
 
-bool Script::HasPreparsedScopeData() const {
-  return preparsed_scope_data()->length() > 0;
+Handle<PreParsedScopeDataOnHeap> PreParsedScopeDataOnHeap::New(Isolate* isolate) {
+  Handle<FixedArray> array = isolate->factory()->NewFixedArray(2, TENURED);
+  Handle<PreParsedScopeDataOnHeap> data = Handle<PreParsedScopeDataOnHeap>::cast(array);
+  return data;
+}
+
+void PreParsedScopeDataOnHeap::set_scope_data(PodArray<uint32_t>* data) {
+  set(kScopeDataIndex, data);
+}
+
+PodArray<uint32_t>* PreParsedScopeDataOnHeap::scope_data() const {
+  return PodArray<uint32_t>::cast(get(kScopeDataIndex));
+}
+
+void PreParsedScopeDataOnHeap::set_child_data(FixedArray* child_data) {
+  set(kChildDataIndex, child_data);
+}
+
+FixedArray* PreParsedScopeDataOnHeap::child_data() const {
+  return FixedArray::cast(get(kChildDataIndex));
 }
 
 SharedFunctionInfo::ScriptIterator::ScriptIterator(Handle<Script> script)
@@ -13668,11 +13687,22 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
     shared_info->set_length(lit->function_length());
     shared_info->set_has_duplicate_parameters(lit->has_duplicate_parameters());
     shared_info->SetExpectedNofPropertiesFromEstimate(lit);
+    DCHECK_NULL(lit->produced_preparsed_scope_data());
   } else {
     // Set an invalid length for lazy functions. This way we can set the correct
     // value after compiling, but avoid overwriting values set manually by the
     // bootstrapper.
     shared_info->set_length(SharedFunctionInfo::kInvalidLength);
+    if (FLAG_experimental_preparser_scope_analysis) {
+      ProducedPreParsedScopeData* data = lit->produced_preparsed_scope_data();
+      if (data != nullptr) {
+        fprintf(stderr, "serializing or not\n");
+        Handle<PreParsedScopeDataOnHeap> data_on_heap = data->Serialize(shared_info->GetIsolate());
+        if (!data_on_heap.is_null()) {
+          shared_info->set_preparsed_scope_data(*data_on_heap);
+        }
+      }
+    }
   }
 }
 

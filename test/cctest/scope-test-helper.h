@@ -22,13 +22,17 @@ class ScopeTestHelper {
   }
 
   static void CompareScopes(Scope* baseline, Scope* scope,
-                            bool precise_maybe_assigned) {
+                            bool precise_maybe_assigned, bool is_root = true) {
     CHECK_EQ(baseline->scope_type(), scope->scope_type());
     CHECK_IMPLIES(baseline->is_declaration_scope(),
                   baseline->AsDeclarationScope()->function_kind() ==
                       scope->AsDeclarationScope()->function_kind());
 
-    if (!PreParsedScopeData::ScopeNeedsData(baseline)) {
+    if (!ProducedPreParsedScopeData::ScopeNeedsData(baseline)) {
+      return;
+    }
+
+    if (ProducedPreParsedScopeData::ScopeIsSkippableFunctionScope(baseline) && !is_root) {
       return;
     }
 
@@ -63,7 +67,7 @@ class ScopeTestHelper {
                *scope_inner = scope->inner_scope();
          scope_inner != nullptr; scope_inner = scope_inner->sibling(),
                baseline_inner = baseline_inner->sibling()) {
-      CompareScopes(baseline_inner, scope_inner, precise_maybe_assigned);
+      CompareScopes(baseline_inner, scope_inner, precise_maybe_assigned, false);
     }
   }
 
