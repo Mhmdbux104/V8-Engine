@@ -43,8 +43,8 @@ void MarkCompactCollector::RecordSlot(HeapObject* object, Object** slot,
       !ShouldSkipEvacuationSlotRecording(object)) {
     DCHECK(
         ObjectMarking::IsBlackOrGrey(object, MarkingState::Internal(object)));
-    RememberedSet<OLD_TO_OLD>::Insert(source_page,
-                                      reinterpret_cast<Address>(slot));
+    RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
+        source_page, reinterpret_cast<Address>(slot));
   }
 }
 

@@ -105,7 +105,8 @@ class StoreBuffer {
   static void InsertDuringGarbageCollection(StoreBuffer* store_buffer,
                                             Address slot) {
     DCHECK(store_buffer->mode() != StoreBuffer::NOT_IN_GC);
-    RememberedSet<OLD_TO_NEW>::Insert(Page::FromAddress(slot), slot);
+    RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(
+        Page::FromAddress(slot), slot);
   }
 
   static void InsertDuringRuntime(StoreBuffer* store_buffer, Address slot) {

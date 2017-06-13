@@ -11,6 +11,7 @@
 #include "src/allocation.h"
 #include "src/base/atomic-utils.h"
 #include "src/base/bits.h"
+#include "src/heap/spaces.h"
 #include "src/utils.h"
 
 namespace v8 {
@@ -52,18 +53,8 @@ class SlotSet : public Malloced {
   // The slot offset specifies a slot at address page_start_ + slot_offset.
   // This method should only be called on the main thread because concurrent
   // allocation of the bucket is not thread-safe.
-  void Insert(int slot_offset) {
-    int bucket_index, cell_index, bit_index;
-    SlotToIndices(slot_offset, &bucket_index, &cell_index, &bit_index);
-    base::AtomicValue<uint32_t>* current_bucket = bucket[bucket_index].Value();
-    if (current_bucket == nullptr) {
-      current_bucket = AllocateBucket();
-      bucket[bucket_index].SetValue(current_bucket);
-    }
-    if (!(current_bucket[cell_index].Value() & (1u << bit_index))) {
-      current_bucket[cell_index].SetBit(bit_index);
-    }
-  }
+  template <AccessMode access_mode>
+  inline void Insert(int slot_offset);
 
   // The slot offset specifies a slot at address page_start_ + slot_offset.
   // Returns true if the set contains the slot.
@@ -305,6 +296,36 @@ class SlotSet : public Malloced {
   base::Mutex to_be_freed_buckets_mutex_;
   std::stack<base::AtomicValue<uint32_t>*> to_be_freed_buckets_;
 };
+
+template <>
+inline void SlotSet::Insert<AccessMode::ATOMIC>(int slot_offset) {
+  int bucket_index, cell_index, bit_index;
+  SlotToIndices(slot_offset, &bucket_index, &cell_index, &bit_index);
+  base::AtomicValue<uint32_t>* current_bucket = bucket[bucket_index].Value();
+  if (current_bucket == nullptr) {
+    current_bucket = AllocateBucket();
+    bucket[bucket_index].SetValue(current_bucket);
+  }
+  if (!(current_bucket[cell_index].Value() & (1u << bit_index))) {
+    current_bucket[cell_index].SetBit(bit_index);
+  }
+}
+
+template <>
+inline void SlotSet::Insert<AccessMode::NON_ATOMIC>(int slot_offset) {
+  int bucket_index, cell_index, bit_index;
+  SlotToIndices(slot_offset, &bucket_index, &cell_index, &bit_index);
+  base::AtomicWord* current_bucket =
+      reinterpret_cast<base::AtomicWord**>(bucket)[bucket_index];
+  if (current_bucket == nullptr) {
+    current_bucket = reinterpret_cast<base::AtomicWord*>(AllocateBucket());
+    reinterpret_cast<base::AtomicWord**>(bucket)[bucket_index] = current_bucket;
+  }
+  const uint32_t bit = 1u << bit_index;
+  if (!(current_bucket[cell_index] & bit)) {
+    current_bucket[cell_index] |= bit;
+  }
+}
 
 enum SlotType {
   EMBEDDED_OBJECT_SLOT,

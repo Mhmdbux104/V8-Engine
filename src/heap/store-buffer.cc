@@ -120,7 +120,7 @@ void StoreBuffer::MoveEntriesToRememberedSet(int index) {
       }
     } else {
       DCHECK(!IsDeletionAddress(addr));
-      RememberedSet<OLD_TO_NEW>::Insert(page, addr);
+      RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(page, addr);
     }
   }
   lazy_top_[index] = nullptr;
