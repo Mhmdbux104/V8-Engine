@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e0909e53_ad5eeddf",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "DCHECK is removed.",
+      "parentUuid": "64ab63b3_708cd334",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e693e4ce_59be675d",
         "filename": "src/contexts.cc",
         "patchSetId": 9
@@ -51,6 +69,24 @@
       "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2fc1ac6_6714ed65",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e693e4ce_59be675d",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "975668ef_ab44f8cf",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb71589b_5c42230c",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a32cc6e_2b4d77f4",
         "filename": "src/contexts.cc",
         "patchSetId": 9
@@ -85,6 +139,24 @@
       "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7bcd97d_d8f868d2",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a32cc6e_2b4d77f4",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -120,6 +192,24 @@
       "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9acd4902_8f1601f3",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "removed DCHECK in favor of following CHECK.",
+      "parentUuid": "02cd598e_56e3717c",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -176,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "cedfe6c4_244342a0",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "I added proper module support for Context::Lookup. For module it returns module as holder and cell_index as index. With this change load module variable and store module variable works correctly. Please take another look.",
+      "parentUuid": "d67791ab_98555090",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0739e52_5fb26460",
         "filename": "src/contexts.cc",
         "patchSetId": 9
@@ -199,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "8e579c69_7733efee",
+        "filename": "src/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "Added module context.",
+      "parentUuid": "f0739e52_5fb26460",
+      "range": {
+        "startLine": 433,
+        "startChar": 73,
+        "endLine": 433,
+        "endChar": 0
+      },
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8191979_fb577bf1",
         "filename": "src/debug/debug-evaluate.cc",
         "patchSetId": 9
@@ -210,6 +342,24 @@
       "writtenOn": "2017-06-07T09:27:49Z",
       "side": 1,
       "message": "I still think this isn\u0027t the right place to fix module-scope lookups for debug-evaluate.\n\nHere\u0027s my understanding of the ContextBuilder: we need it only for DebugEvaluate::Local to act like we\u0027re evaluating at a specific point within a function. For this we need to reconstruct scopes that are on top of the function scope (e.g. with, catch, block, eval, ...) - that\u0027s what ContextBuilder does. \n\nScopes below the function context, up to and including the global context (and module contexts as well), are there anyways and don\u0027t need to be reconstructed.\n\nThings seem to work just fine without this change locally in the test I tried.",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d81dedb8_cdefe135",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "In case when we evaluate something in the frame which is actually top-level module frame -\n we actually don\u0027t need to materialize anything here but to force calling of Context::Lookup we need to create DebugEvaluateContext, otherwise Context::Lookup is not called at all.\nSo a little tuned this code but still need this else if branch.\n\nTo reproduce it, please try to put debugger stmt inside of module body and evaluate some module variable.",
+      "parentUuid": "e8191979_fb577bf1",
       "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -233,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "9e67b8d2_3eb46941",
+        "filename": "test/inspector/debugger/evaluate-on-call-frame-in-module.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "I removed b from closure.",
+      "parentUuid": "70ebc27c_b2164350",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74128002_76283e47",
         "filename": "test/inspector/debugger/evaluate-on-call-frame-in-module.js",
         "patchSetId": 9
@@ -250,6 +418,24 @@
     },
     {
       "key": {
+        "uuid": "2effd812_9fd24804",
+        "filename": "test/inspector/debugger/evaluate-on-call-frame-in-module.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74128002_76283e47",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cee49a3_6b41a05c",
         "filename": "test/inspector/debugger/evaluate-on-call-frame-in-module.js",
         "patchSetId": 9
@@ -264,6 +450,24 @@
       "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "169aecab_b15f5ad1",
+        "filename": "test/inspector/debugger/evaluate-on-call-frame-in-module.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-13T12:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cee49a3_6b41a05c",
+      "revId": "1e8436c23ddea28d7deda5cdc27d2d5721dfe147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
