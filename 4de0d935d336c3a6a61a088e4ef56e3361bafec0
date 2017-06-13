@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "749d060b_12633d44",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-13T13:15:32Z",
+      "side": 1,
+      "message": "Could you elaborate why this is needed? My understanding is still that it should not be necessary to add module contexts to generated context chain, as commented on previous patch sets.",
+      "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
