@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5d2c643_7ea72bb1",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-13T14:32:10Z",
+      "side": 1,
+      "message": "Maybe move to the end of intialization",
+      "range": {
+        "startLine": 553,
+        "startChar": 7,
+        "endLine": 553,
+        "endChar": 23
+      },
+      "revId": "d56ce48e085c53884c9506bc899035161e97997b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
