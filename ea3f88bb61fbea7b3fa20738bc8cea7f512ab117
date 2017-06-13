@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bbe5760_46479b7d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-13T13:12:52Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 1897,
+        "startChar": 20,
+        "endLine": 1897,
+        "endChar": 22
+      },
+      "revId": "ea3f88bb61fbea7b3fa20738bc8cea7f512ab117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09153421_633ecb3a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-13T13:12:52Z",
+      "side": 1,
+      "message": "Can we just return job-\u003enum_background_tasks_ here?",
+      "range": {
+        "startLine": 2108,
+        "startChar": 53,
+        "endLine": 2108,
+        "endChar": 71
+      },
+      "revId": "ea3f88bb61fbea7b3fa20738bc8cea7f512ab117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
