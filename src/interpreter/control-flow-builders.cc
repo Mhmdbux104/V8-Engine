@@ -52,6 +52,11 @@ LoopBuilder::~LoopBuilder() {
   if (generator_jump_table_location_ != nullptr) {
     *generator_jump_table_location_ = parent_generator_jump_table_;
   }
+  // Generate block coverage counter for the continuation.
+  if (block_coverage_builder_ != nullptr) {
+    block_coverage_builder_->IncrementBlockCounter(
+        block_coverage_continuation_slot_);
+  }
 }
 
 void LoopBuilder::LoopHeader() {
@@ -94,6 +99,12 @@ void LoopBuilder::JumpToHeader(int loop_depth) {
 }
 
 void LoopBuilder::BindContinueTarget() { continue_labels_.Bind(builder()); }
+
+void LoopBuilder::BuildIncrementBlockCoverageBodyCounterIfEnabled() {
+  if (block_coverage_builder_ != nullptr) {
+    block_coverage_builder_->IncrementBlockCounter(block_coverage_body_slot_);
+  }
+}
 
 SwitchBuilder::~SwitchBuilder() {
 #ifdef DEBUG

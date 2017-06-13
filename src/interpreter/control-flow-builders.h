@@ -7,6 +7,7 @@
 
 #include "src/interpreter/bytecode-array-builder.h"
 
+#include "src/interpreter/block-coverage-builder.h"
 #include "src/interpreter/bytecode-label.h"
 #include "src/zone/zone-containers.h"
 
@@ -87,11 +88,16 @@ class V8_EXPORT_PRIVATE BlockBuilder final
 // their loop.
 class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
  public:
-  explicit LoopBuilder(BytecodeArrayBuilder* builder)
+  explicit LoopBuilder(BytecodeArrayBuilder* builder,
+                       BlockCoverageBuilder* block_coverage_builder = nullptr)
       : BreakableControlFlowBuilder(builder),
         continue_labels_(builder->zone()),
         generator_jump_table_location_(nullptr),
-        parent_generator_jump_table_(nullptr) {}
+        parent_generator_jump_table_(nullptr),
+        block_coverage_body_slot_(BlockCoverageBuilder::kNoCoverageArraySlot),
+        block_coverage_continuation_slot_(
+            BlockCoverageBuilder::kNoCoverageArraySlot),
+        block_coverage_builder_(block_coverage_builder) {}
   ~LoopBuilder();
 
   void LoopHeader();
@@ -107,6 +113,12 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   void ContinueIfUndefined() { EmitJumpIfUndefined(&continue_labels_); }
   void ContinueIfNull() { EmitJumpIfNull(&continue_labels_); }
 
+  void SetBlockCoverageSlots(int body_slot, int continuation_slot) {
+    block_coverage_body_slot_ = body_slot;
+    block_coverage_continuation_slot_ = continuation_slot;
+  }
+  void BuildIncrementBlockCoverageBodyCounterIfEnabled();
+
  private:
   BytecodeLabel loop_header_;
 
@@ -120,6 +132,10 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   // field is ugly, figure out a better way to do this.
   BytecodeJumpTable** generator_jump_table_location_;
   BytecodeJumpTable* parent_generator_jump_table_;
+
+  int block_coverage_body_slot_;
+  int block_coverage_continuation_slot_;
+  BlockCoverageBuilder* block_coverage_builder_;
 };
 
 
