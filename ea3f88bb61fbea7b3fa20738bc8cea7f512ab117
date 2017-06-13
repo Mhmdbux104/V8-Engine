@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "a2af840b_970cb211",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-13T13:14:36Z",
+      "side": 1,
+      "message": "Can you pull this out of the loop?",
+      "range": {
+        "startLine": 1953,
+        "startChar": 33,
+        "endLine": 1953,
+        "endChar": 56
+      },
+      "revId": "ea3f88bb61fbea7b3fa20738bc8cea7f512ab117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09153421_633ecb3a",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
