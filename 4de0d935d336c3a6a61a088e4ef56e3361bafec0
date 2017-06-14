@@ -34,6 +34,24 @@
       "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d32f358e_e7c6bf79",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-14T07:38:12Z",
+      "side": 1,
+      "message": "I see.\n\nI did a bit of digging into why this actually works, and turns out it\u0027s almost by accident. ContextBuilder usually breaks from the loop when it sees anything other than a {Local,Catch,WithBlock,Eval} scope, or after the first Local scope (whichever comes first). So when we\u0027re breaking within a function, we never actually add the module context to context_chain. It\u0027s only added when we break at module scope, at which point the module context is topmost, so things mostly work out fine.\n\nBut we shouldn\u0027t need to pack a bogus context into ContextBuilder (meant to reconstruct local scopes at the point of the break) just to force dynamic lookup.\n\nWe don\u0027t do this either for script/global scopes, they just use standard variable access mechanics when no DebugEvaluateContext exists. As far as I know, the same should be possible for module scopes.\n\nI don\u0027t want to block you on this unnecessarily - what about landing the rest of this CL without this change and handling module-scope breaks in a separate CL?\n\nHere\u0027s a code example that is still incorrect with the current solution:\n\n\u003chtml\u003e\n\u003cscript\u003e  // Or \u003cscript type\u003d\"module\"\u003e\nlet a \u003d 1;\nlet b \u003d 2;\nfunction bar() {\n  let a \u003d 0;\n  (() \u003d\u003e {a; debugger;})();  // Debug-evaluate \u0027b\u0027 here.\n};\nbar();\n\u003c/script\u003e\n\u003c/html\u003e\n\nIf b is in script scope, it correctly evaluates to \u00272\u0027. If in module scope, a ReferenceError is thrown.",
+      "parentUuid": "3b4265e1_06c38e6c",
+      "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
