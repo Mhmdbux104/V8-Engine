@@ -35,6 +35,10 @@ class Arm64OperandConverter final : public InstructionOperandConverter {
     return InputDoubleRegister(index);
   }
 
+  DoubleRegister InputSimd128Register(size_t index) {
+    return InputDoubleRegister(index).Q();
+  }
+
   CPURegister InputFloat32OrZeroRegister(size_t index) {
     if (instr_->InputAt(index)->IsImmediate()) {
       DCHECK(bit_cast<int32_t>(InputFloat32(index)) == 0);
@@ -58,6 +62,8 @@ class Arm64OperandConverter final : public InstructionOperandConverter {
   DoubleRegister OutputFloat32Register() { return OutputDoubleRegister().S(); }
 
   DoubleRegister OutputFloat64Register() { return OutputDoubleRegister(); }
+
+  DoubleRegister OutputSimd128Register() { return OutputDoubleRegister().Q(); }
 
   Register InputRegister32(size_t index) {
     return ToRegister(instr_->InputAt(index)).W();
@@ -1603,6 +1609,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArm64StrD:
       __ Str(i.InputFloat64OrZeroRegister(0), i.MemoryOperand(1));
       break;
+    case kArm64LdrQ:
+      __ Ldr(i.OutputSimd128Register().V4S(), i.MemoryOperand());
+      break;
+    case kArm64StrQ:
+      __ Str(i.InputSimd128Register(0).V4S(), i.MemoryOperand(1));
+      break;
     case kCheckedLoadInt8:
       ASSEMBLE_CHECKED_LOAD_INTEGER(Ldrsb);
       break;
@@ -1734,6 +1746,848 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       ATOMIC_BINOP_CASE(Or, Orr)
       ATOMIC_BINOP_CASE(Xor, Eor)
 #undef ATOMIC_BINOP_CASE
+    case kArm64F32x4Splat: {
+      __ dup(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).S(), 0);
+      break;
+    }
+    case kArm64F32x4ExtractLane: {
+      __ mov(i.OutputSimd128Register().S(), i.InputSimd128Register(0).V4S(),
+             i.InputInt8(1));
+      break;
+    }
+    case kArm64F32x4ReplaceLane: {
+      VRegister dst = i.OutputSimd128Register().V4S(),
+                src1 = i.InputSimd128Register(0).V4S();
+      if (!dst.is(src1)) {
+        __ mov(dst, src1);
+      }
+      __ mov(dst, i.InputInt8(1), i.InputSimd128Register(2).V4S(), 0);
+      break;
+    }
+    case kArm64F32x4SConvertI32x4: {
+      __ scvtf(i.OutputSimd128Register().V4S(),
+               i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64F32x4UConvertI32x4: {
+      __ ucvtf(i.OutputSimd128Register().V4S(),
+               i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64F32x4Abs: {
+      __ fabs(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64F32x4Neg: {
+      __ fneg(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64F32x4RecipApprox: {
+      __ frecpe(i.OutputSimd128Register().V4S(),
+                i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64F32x4RecipSqrtApprox: {
+      __ frsqrte(i.OutputSimd128Register().V4S(),
+                 i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64F32x4Add: {
+      __ fadd(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64F32x4AddHoriz: {
+      __ faddp(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+               i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64F32x4Sub: {
+      __ fsub(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64F32x4Mul: {
+      __ fmul(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64F32x4Min: {
+      __ fmin(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64F32x4Max: {
+      __ fmax(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64F32x4Eq: {
+      __ fcmeq(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+               i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64F32x4Ne: {
+      VRegister dst = i.OutputSimd128Register().V4S();
+      __ fcmeq(dst, i.InputSimd128Register(0).V4S(),
+               i.InputSimd128Register(1).V4S());
+      __ mvn(dst, dst);
+      break;
+    }
+    case kArm64F32x4Lt: {
+      __ fcmgt(i.OutputSimd128Register().V4S(), i.InputSimd128Register(1).V4S(),
+               i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64F32x4Le: {
+      __ fcmge(i.OutputSimd128Register().V4S(), i.InputSimd128Register(1).V4S(),
+               i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64I32x4Splat: {
+      __ dup(i.OutputSimd128Register().V4S(), i.InputRegister32(0));
+      break;
+    }
+    case kArm64I32x4ExtractLane: {
+      __ mov(i.OutputRegister32(), i.InputSimd128Register(0).V4S(),
+             i.InputInt8(1));
+      break;
+    }
+    case kArm64I32x4ReplaceLane: {
+      VRegister dst = i.OutputSimd128Register().V4S(),
+                src1 = i.InputSimd128Register(0).V4S();
+      if (!dst.is(src1)) {
+        __ mov(dst, src1);
+      }
+      __ mov(dst, i.InputInt8(1), i.InputRegister32(2));
+      break;
+    }
+    case kArm64I32x4SConvertF32x4: {
+      __ fcvtzs(i.OutputSimd128Register().V4S(),
+                i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64I32x4SConvertI16x8Low: {
+      __ sxtl(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4H());
+      break;
+    }
+    case kArm64I32x4SConvertI16x8High: {
+      __ sxtl2(i.OutputSimd128Register().V4S(),
+               i.InputSimd128Register(0).V8H());
+      break;
+    }
+    case kArm64I32x4Neg: {
+      __ neg(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64I32x4Shl: {
+      __ shl(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+             i.InputInt5(1));
+      break;
+    }
+    case kArm64I32x4ShrS: {
+      __ sshr(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputInt5(1));
+      break;
+    }
+    case kArm64I32x4Add: {
+      __ add(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+             i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4AddHoriz: {
+      __ addp(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4Sub: {
+      __ sub(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+             i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4Mul: {
+      __ mul(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+             i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4MinS: {
+      __ smin(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4MaxS: {
+      __ smax(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4Eq: {
+      __ cmeq(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4Ne: {
+      VRegister dst = i.OutputSimd128Register().V4S();
+      __ cmeq(dst, i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      __ mvn(dst, dst);
+      break;
+    }
+    case kArm64I32x4GtS: {
+      __ cmgt(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4GeS: {
+      __ cmge(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4UConvertF32x4: {
+      __ fcvtzu(i.OutputSimd128Register().V4S(),
+                i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64I32x4UConvertI16x8Low: {
+      __ uxtl(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4H());
+      break;
+    }
+    case kArm64I32x4UConvertI16x8High: {
+      __ uxtl2(i.OutputSimd128Register().V4S(),
+               i.InputSimd128Register(0).V8H());
+      break;
+    }
+    case kArm64I32x4ShrU: {
+      __ ushr(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputInt5(1));
+      break;
+    }
+    case kArm64I32x4MinU: {
+      __ umin(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4MaxU: {
+      __ umax(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4GtU: {
+      __ cmhi(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I32x4GeU: {
+      __ cmhs(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64I16x8Splat: {
+      __ dup(i.OutputSimd128Register().V8H(), i.InputRegister32(0));
+      break;
+    }
+    case kArm64I16x8ExtractLane: {
+      __ smov(i.OutputRegister32(), i.InputSimd128Register(0).V8H(),
+              i.InputInt8(1));
+      break;
+    }
+    case kArm64I16x8ReplaceLane: {
+      VRegister dst = i.OutputSimd128Register().V8H(),
+                src1 = i.InputSimd128Register(0).V8H();
+      if (!dst.is(src1)) {
+        __ mov(dst, src1);
+      }
+      __ mov(dst, i.InputInt8(1), i.InputRegister32(2));
+      break;
+    }
+    case kArm64I16x8SConvertI8x16Low: {
+      __ sxtl(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8B());
+      break;
+    }
+    case kArm64I16x8SConvertI8x16High: {
+      __ sxtl2(i.OutputSimd128Register().V8H(),
+               i.InputSimd128Register(0).V16B());
+      break;
+    }
+    case kArm64I16x8Neg: {
+      __ neg(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H());
+      break;
+    }
+    case kArm64I16x8Shl: {
+      __ shl(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+             i.InputInt5(1));
+      break;
+    }
+    case kArm64I16x8ShrS: {
+      __ sshr(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputInt5(1));
+      break;
+    }
+    case kArm64I16x8SConvertI32x4: {
+      VRegister dst = i.OutputSimd128Register(),
+                src0 = i.InputSimd128Register(0),
+                src1 = i.InputSimd128Register(1);
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireD().V4S();
+      if (dst.is(src1)) {
+        __ mov(temp, src1.V4S());
+        src1 = temp;
+      }
+      __ sqxtn(dst.V4H(), src0.V4S());
+      __ sqxtn2(dst.V8H(), src1.V4S());
+      break;
+    }
+    case kArm64I16x8Add: {
+      __ add(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+             i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8AddSaturateS: {
+      __ sqadd(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+               i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8AddHoriz: {
+      __ addp(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8Sub: {
+      __ sub(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+             i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8SubSaturateS: {
+      __ sqsub(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+               i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8Mul: {
+      __ mul(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+             i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8MinS: {
+      __ smin(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8MaxS: {
+      __ smax(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8Eq: {
+      __ cmeq(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8Ne: {
+      VRegister dst = i.OutputSimd128Register().V8H();
+      __ cmeq(dst, i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      __ mvn(dst, dst);
+      break;
+    }
+    case kArm64I16x8GtS: {
+      __ cmgt(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8GeS: {
+      __ cmge(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8UConvertI8x16Low: {
+      __ uxtl(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8B());
+      break;
+    }
+    case kArm64I16x8UConvertI8x16High: {
+      __ uxtl2(i.OutputSimd128Register().V8H(),
+               i.InputSimd128Register(0).V16B());
+      break;
+    }
+    case kArm64I16x8ShrU: {
+      __ ushr(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputInt5(1));
+      break;
+    }
+    case kArm64I16x8UConvertI32x4: {
+      VRegister dst = i.OutputSimd128Register(),
+                src0 = i.InputSimd128Register(0),
+                src1 = i.InputSimd128Register(1);
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireD().V4S();
+      if (dst.is(src1)) {
+        __ mov(temp, src1.V4S());
+        src1 = temp;
+      }
+      __ uqxtn(dst.V4H(), src0.V4S());
+      __ uqxtn2(dst.V8H(), src1.V4S());
+      break;
+    }
+    case kArm64I16x8AddSaturateU: {
+      __ uqadd(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+               i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8SubSaturateU: {
+      __ uqsub(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+               i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8MinU: {
+      __ umin(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8MaxU: {
+      __ umax(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8GtU: {
+      __ cmhi(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I16x8GeU: {
+      __ cmhs(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64I8x16Splat: {
+      __ dup(i.OutputSimd128Register().V16B(), i.InputRegister32(0));
+      break;
+    }
+    case kArm64I8x16ExtractLane: {
+      __ smov(i.OutputRegister32(), i.InputSimd128Register(0).V16B(),
+              i.InputInt8(1));
+      break;
+    }
+    case kArm64I8x16ReplaceLane: {
+      VRegister dst = i.OutputSimd128Register().V16B(),
+                src1 = i.InputSimd128Register(0).V16B();
+      if (!dst.is(src1)) {
+        __ mov(dst, src1);
+      }
+      __ mov(dst, i.InputInt8(1), i.InputRegister32(2));
+      break;
+    }
+    case kArm64I8x16Neg: {
+      __ neg(i.OutputSimd128Register().V16B(),
+             i.InputSimd128Register(0).V16B());
+      break;
+    }
+    case kArm64I8x16Shl: {
+      __ shl(i.OutputSimd128Register().V16B(), i.InputSimd128Register(0).V16B(),
+             i.InputInt5(1));
+      break;
+    }
+    case kArm64I8x16ShrS: {
+      __ sshr(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(), i.InputInt5(1));
+      break;
+    }
+    case kArm64I8x16SConvertI16x8: {
+      VRegister dst = i.OutputSimd128Register(),
+                src0 = i.InputSimd128Register(0),
+                src1 = i.InputSimd128Register(1);
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireD().V8H();
+      if (dst.is(src1)) {
+        __ mov(temp, src1.V8H());
+        src1 = temp;
+      }
+      __ sqxtn(dst.V8B(), src0.V8H());
+      __ sqxtn2(dst.V16B(), src1.V8H());
+      break;
+    }
+    case kArm64I8x16Add: {
+      __ add(i.OutputSimd128Register().V16B(), i.InputSimd128Register(0).V16B(),
+             i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16AddSaturateS: {
+      __ sqadd(i.OutputSimd128Register().V16B(),
+               i.InputSimd128Register(0).V16B(),
+               i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16Sub: {
+      __ sub(i.OutputSimd128Register().V16B(), i.InputSimd128Register(0).V16B(),
+             i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16SubSaturateS: {
+      __ sqsub(i.OutputSimd128Register().V16B(),
+               i.InputSimd128Register(0).V16B(),
+               i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16Mul: {
+      __ mul(i.OutputSimd128Register().V16B(), i.InputSimd128Register(0).V16B(),
+             i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16MinS: {
+      __ smin(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16MaxS: {
+      __ smax(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16Eq: {
+      __ cmeq(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16Ne: {
+      VRegister dst = i.OutputSimd128Register().V16B();
+      __ cmeq(dst, i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      __ mvn(dst, dst);
+      break;
+    }
+    case kArm64I8x16GtS: {
+      __ cmgt(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16GeS: {
+      __ cmge(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16ShrU: {
+      __ ushr(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(), i.InputInt5(1));
+      break;
+    }
+    case kArm64I8x16UConvertI16x8: {
+      VRegister dst = i.OutputSimd128Register(),
+                src0 = i.InputSimd128Register(0),
+                src1 = i.InputSimd128Register(1);
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireD().V8H();
+      if (dst.is(src1)) {
+        __ mov(temp, src1.V8H());
+        src1 = temp;
+      }
+      __ uqxtn(dst.V8B(), src0.V8H());
+      __ uqxtn2(dst.V16B(), src1.V8H());
+      break;
+    }
+    case kArm64I8x16AddSaturateU: {
+      __ uqadd(i.OutputSimd128Register().V16B(),
+               i.InputSimd128Register(0).V16B(),
+               i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16SubSaturateU: {
+      __ uqsub(i.OutputSimd128Register().V16B(),
+               i.InputSimd128Register(0).V16B(),
+               i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16MinU: {
+      __ umin(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16MaxU: {
+      __ umax(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16GtU: {
+      __ cmhi(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64I8x16GeU: {
+      __ cmhs(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S128Zero: {
+      __ eor(i.OutputSimd128Register().V16B(), i.OutputSimd128Register().V16B(),
+             i.OutputSimd128Register().V16B());
+      break;
+    }
+    case kArm64S128And: {
+      VRegister dst = i.OutputSimd128Register().V16B();
+      __ and_(dst, i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S128Or: {
+      __ orr(i.OutputSimd128Register().V16B(), i.InputSimd128Register(0).V16B(),
+             i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S128Xor: {
+      __ eor(i.OutputSimd128Register().V16B(), i.InputSimd128Register(0).V16B(),
+             i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S128Not: {
+      __ mvn(i.OutputSimd128Register().V16B(),
+             i.InputSimd128Register(0).V16B());
+      break;
+    }
+    case kArm64S128Select: {
+      VRegister dst = i.OutputSimd128Register().V16B();
+      DCHECK(dst.is(i.InputSimd128Register(0).V16B()));
+      __ bsl(dst, i.InputSimd128Register(1).V16B(),
+             i.InputSimd128Register(2).V16B());
+      break;
+    }
+    case kArm64S32x4Shuffle: {
+      Simd128Register dst = i.OutputSimd128Register().V4S(),
+                      src0 = i.InputSimd128Register(0).V4S(),
+                      src1 = i.InputSimd128Register(1).V4S();
+      // Check for in-place shuffles.
+      // If dst == src0 == src1, then the shuffle is unary and we only use src0.
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireD().V4S();
+      if (dst.is(src0)) {
+        __ mov(temp, src0);
+        src0 = temp;
+      } else if (dst.is(src1)) {
+        __ mov(temp, src1);
+        src1 = temp;
+      }
+      // Perform shuffle as a vmov per lane.
+      int32_t shuffle = i.InputInt32(2);
+      for (int i = 0; i < 4; i++) {
+        VRegister src = src0;
+        int lane = shuffle & 0x7;
+        if (lane >= 4) {
+          src = src1;
+          lane &= 0x3;
+        }
+        __ mov(dst, i, src, lane);
+        shuffle >>= 8;
+      }
+      break;
+    }
+    case kArm64S32x4ZipLeft: {
+      __ zip1(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64S32x4ZipRight: {
+      __ zip2(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64S32x4UnzipLeft: {
+      __ uzp1(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64S32x4UnzipRight: {
+      __ uzp2(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64S32x4TransposeLeft: {
+      __ trn1(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64S32x4TransposeRight: {
+      __ trn2(i.OutputSimd128Register().V4S(), i.InputSimd128Register(0).V4S(),
+              i.InputSimd128Register(1).V4S());
+      break;
+    }
+    case kArm64S16x8ZipLeft: {
+      __ zip1(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64S16x8ZipRight: {
+      __ zip2(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64S16x8UnzipLeft: {
+      __ uzp1(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64S16x8UnzipRight: {
+      __ uzp2(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64S16x8TransposeLeft: {
+      __ trn1(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64S16x8TransposeRight: {
+      __ trn2(i.OutputSimd128Register().V8H(), i.InputSimd128Register(0).V8H(),
+              i.InputSimd128Register(1).V8H());
+      break;
+    }
+    case kArm64S8x16ZipLeft: {
+      __ zip1(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S8x16ZipRight: {
+      __ zip2(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S8x16UnzipLeft: {
+      __ uzp1(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S8x16UnzipRight: {
+      __ uzp2(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S8x16TransposeLeft: {
+      __ trn1(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S8x16TransposeRight: {
+      __ trn2(i.OutputSimd128Register().V16B(),
+              i.InputSimd128Register(0).V16B(),
+              i.InputSimd128Register(1).V16B());
+      break;
+    }
+    case kArm64S8x16Concat: {
+      __ ext(i.OutputSimd128Register().V16B(), i.InputSimd128Register(0).V16B(),
+             i.InputSimd128Register(1).V16B(), i.InputInt4(2));
+      break;
+    }
+    case kArm64S8x16Shuffle: {
+      Simd128Register dst = i.OutputSimd128Register().V16B(),
+                      src0 = i.InputSimd128Register(0).V16B(),
+                      src1 = i.InputSimd128Register(1).V16B();
+      // Unary shuffle table is in src0, binary shuffle table is in src0, src1,
+      // which must be consecutive.
+      int64_t mask = 0;
+      if (src0.is(src1)) {
+        mask = 0x0F0F0F0F;
+      } else {
+        mask = 0x1F1F1F1F;
+        DCHECK(src0.code() + 1 == src1.code());
+      }
+      UseScratchRegisterScope scope(masm());
+      VRegister temp1 = scope.AcquireD().V1D();
+      VRegister temp2 = scope.AcquireD().V1D();
+      int64_t imm1 =
+          (i.InputInt32(2) & mask) | ((i.InputInt32(3) & mask) << 32);
+      int64_t imm2 =
+          (i.InputInt32(4) & mask) | ((i.InputInt32(5) & mask) << 32);
+      __ Fmov(temp1, bit_cast<double>(imm1));
+      __ Fmov(temp2, bit_cast<double>(imm2));
+      __ mov(temp1.V2D(), 1, temp2.V2D(), 0);
+
+      if (src0.is(src1)) {
+        __ tbl(dst, src0, temp1.V16B());
+      } else {
+        __ tbl(dst, src0, src1, temp1.V16B());
+      }
+      break;
+    }
+    case kArm64S32x2Reverse: {
+      __ rev64(i.OutputSimd128Register().V4S(),
+               i.InputSimd128Register(0).V4S());
+      break;
+    }
+    case kArm64S16x4Reverse: {
+      __ rev64(i.OutputSimd128Register().V8H(),
+               i.InputSimd128Register(0).V8H());
+      break;
+    }
+    case kArm64S16x2Reverse: {
+      __ rev32(i.OutputSimd128Register().V8H(),
+               i.InputSimd128Register(0).V8H());
+      break;
+    }
+    case kArm64S8x8Reverse: {
+      __ rev64(i.OutputSimd128Register().V16B(),
+               i.InputSimd128Register(0).V16B());
+      break;
+    }
+    case kArm64S8x4Reverse: {
+      __ rev32(i.OutputSimd128Register().V16B(),
+               i.InputSimd128Register(0).V16B());
+      break;
+    }
+    case kArm64S8x2Reverse: {
+      __ rev16(i.OutputSimd128Register().V16B(),
+               i.InputSimd128Register(0).V16B());
+      break;
+    }
+    case kArm64S1x4AnyTrue: {
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireS();
+      __ umaxv(temp, i.InputSimd128Register(0).V4S());
+      __ umov(i.OutputRegister32(), temp, 0);
+      break;
+    }
+    case kArm64S1x4AllTrue: {
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireS();
+      __ uminv(temp, i.InputSimd128Register(0).V4S());
+      __ umov(i.OutputRegister32(), temp, 0);
+      break;
+    }
+    case kArm64S1x8AnyTrue: {
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireS();
+      __ umaxv(temp.H(), i.InputSimd128Register(0).V8H());
+      __ umov(i.OutputRegister32(), temp, 0);
+      break;
+    }
+    case kArm64S1x8AllTrue: {
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireS();
+      __ uminv(temp.H(), i.InputSimd128Register(0).V8H());
+      __ umov(i.OutputRegister32(), temp, 0);
+      break;
+    }
+    case kArm64S1x16AnyTrue: {
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireS();
+      __ umaxv(temp.B(), i.InputSimd128Register(0).V16B());
+      __ umov(i.OutputRegister32(), temp, 0);
+      break;
+    }
+    case kArm64S1x16AllTrue: {
+      UseScratchRegisterScope scope(masm());
+      VRegister temp = scope.AcquireS();
+      __ uminv(temp.B(), i.InputSimd128Register(0).V16B());
+      __ umov(i.OutputRegister32(), temp, 0);
+      break;
+    }
   }
   return kSuccess;
 }  // NOLINT(readability/fn_size)
