@@ -255,12 +255,27 @@ class HashTable : public HashTableBase {
 // HashTableKey is an abstract superclass for virtual key behavior.
 class HashTableKey {
  public:
+  explicit HashTableKey(uint32_t hash) : hash_(hash) {}
+
   // Returns whether the other object matches this key.
   virtual bool IsMatch(Object* other) = 0;
   // Returns the hash value for this key.
-  virtual uint32_t Hash() = 0;
   // Required.
   virtual ~HashTableKey() {}
+
+  uint32_t Hash() const {
+    DCHECK_NE(0, hash_);
+    return hash_;
+  }
+
+ protected:
+  void set_hash(uint32_t hash) {
+    DCHECK_EQ(0, hash_);
+    hash_ = hash;
+  }
+
+ private:
+  uint32_t hash_ = 0;
 };
 
 class ObjectHashTableShape : public BaseShape<Handle<Object>> {
@@ -872,11 +887,11 @@ class JSMapIterator
   // populate the array differently.
   inline void PopulateValueArray(FixedArray* array);
 
- private:
   // Returns the current value of the iterator. This should only be called when
   // |HasMore| returns true.
   inline Object* CurrentValue();
 
+ private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSMapIterator);
 };
 

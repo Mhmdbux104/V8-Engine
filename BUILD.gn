@@ -1081,6 +1081,9 @@ v8_header_set("v8_headers") {
 v8_source_set("v8_base") {
   visibility = [ ":*" ]  # Only targets in this file can depend on this.
 
+  # Split static libraries on windows into two.
+  split_count = 2
+
   sources = [
     "//base/trace_event/common/trace_event_common.h",
 
@@ -1173,6 +1176,7 @@ v8_source_set("v8_base") {
     "src/builtins/builtins-boolean.cc",
     "src/builtins/builtins-call.cc",
     "src/builtins/builtins-callsite.cc",
+    "src/builtins/builtins-collections.cc",
     "src/builtins/builtins-console.cc",
     "src/builtins/builtins-constructor.h",
     "src/builtins/builtins-dataview.cc",
@@ -1197,6 +1201,7 @@ v8_source_set("v8_base") {
     "src/builtins/builtins-symbol.cc",
     "src/builtins/builtins-typedarray.cc",
     "src/builtins/builtins-utils.h",
+    "src/builtins/builtins-weak-collection.cc",
     "src/builtins/builtins.cc",
     "src/builtins/builtins.h",
     "src/cached-powers.cc",
@@ -2780,6 +2785,7 @@ group("v8_fuzzers") {
     ":v8_simple_parser_fuzzer",
     ":v8_simple_regexp_fuzzer",
     ":v8_simple_wasm_asmjs_fuzzer",
+    ":v8_simple_wasm_async_fuzzer",
     ":v8_simple_wasm_call_fuzzer",
     ":v8_simple_wasm_code_fuzzer",
     ":v8_simple_wasm_compile_fuzzer",
@@ -3129,6 +3135,26 @@ v8_source_set("wasm_asmjs_fuzzer") {
 }
 
 v8_fuzzer("wasm_asmjs_fuzzer") {
+}
+
+v8_source_set("wasm_async_fuzzer") {
+  sources = [
+    "test/fuzzer/wasm-async.cc",
+  ]
+
+  deps = [
+    ":fuzzer_support",
+    ":lib_wasm_fuzzer_common",
+    ":wasm_module_runner",
+  ]
+
+  configs = [
+    ":external_config",
+    ":internal_config_base",
+  ]
+}
+
+v8_fuzzer("wasm_async_fuzzer") {
 }
 
 v8_source_set("wasm_code_fuzzer") {

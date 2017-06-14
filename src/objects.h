@@ -3737,11 +3737,6 @@ class Code: public HeapObject {
   inline bool is_construct_stub();
   inline void set_is_construct_stub(bool value);
 
-  // [has_deoptimization_support]: For FUNCTION kind, tells if it has
-  // deoptimization support.
-  inline bool has_deoptimization_support();
-  inline void set_has_deoptimization_support(bool value);
-
   // [has_debug_break_slots]: For FUNCTION kind, tells if it has
   // been compiled with debug break slots.
   inline bool has_debug_break_slots();
@@ -4057,11 +4052,8 @@ class Code: public HeapObject {
 
   // KindSpecificFlags1 layout (FUNCTION)
   static const int kFullCodeFlags = kKindSpecificFlags1Offset;
-  static const int kFullCodeFlagsHasDeoptimizationSupportBit = 0;
-  static const int kFullCodeFlagsHasDebugBreakSlotsField = 1;
-  static const int kFullCodeFlagsHasRelocInfoForSerialization = 2;
-  class FullCodeFlagsHasDeoptimizationSupportField
-      : public BitField<bool, kFullCodeFlagsHasDeoptimizationSupportBit, 1> {};
+  static const int kFullCodeFlagsHasDebugBreakSlotsField = 0;
+  static const int kFullCodeFlagsHasRelocInfoForSerialization = 1;
   class FullCodeFlagsHasDebugBreakSlotsField
       : public BitField<bool, kFullCodeFlagsHasDebugBreakSlotsField, 1> {};
   class FullCodeFlagsHasRelocInfoForSerialization
@@ -4582,6 +4574,7 @@ class ContextExtension : public Struct {
   V(Object, assign, ObjectAssign)                           \
   V(Object, create, ObjectCreate)                           \
   V(Object.prototype, hasOwnProperty, ObjectHasOwnProperty) \
+  V(Object.prototype, isPrototypeOf, ObjectIsPrototypeOf)   \
   V(Object.prototype, toString, ObjectToString)             \
   V(RegExp.prototype, compile, RegExpCompile)               \
   V(RegExp.prototype, exec, RegExpExec)                     \
@@ -6371,9 +6364,8 @@ class JSWeakCollection: public JSObject {
 
   static void Initialize(Handle<JSWeakCollection> collection, Isolate* isolate);
   static void Set(Handle<JSWeakCollection> collection, Handle<Object> key,
-                  Handle<Object> value, int32_t hash);
-  static bool Delete(Handle<JSWeakCollection> collection, Handle<Object> key,
-                     int32_t hash);
+                  Handle<Object> value);
+  static bool Delete(Handle<JSWeakCollection> collection, Handle<Object> key);
   static Handle<JSArray> GetEntries(Handle<JSWeakCollection> holder,
                                     int max_entries);
 
