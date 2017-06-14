@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42375c3d_aed4d176",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-14T12:22:23Z",
+      "side": 1,
+      "message": "How about just a generic LoopBody() and to the block coverage in there.",
+      "range": {
+        "startLine": 1337,
+        "startChar": 16,
+        "endLine": 1337,
+        "endChar": 63
+      },
+      "revId": "036d6281dd1d443174a1f91461d52274c04e73a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb21a98f_b8b46abb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-14T12:22:23Z",
+      "side": 1,
+      "message": "How about just passing the body and continuation range in when building the LoopBuilder and do the allocation in the loop builder?",
+      "range": {
+        "startLine": 1346,
+        "startChar": 15,
+        "endLine": 1346,
+        "endChar": 36
+      },
+      "revId": "036d6281dd1d443174a1f91461d52274c04e73a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
