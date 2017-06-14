@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79ce5773_f182b7a2",
+        "filename": "test/cctest/test-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6161,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-14T07:31:53Z",
+      "side": 1,
+      "message": "I think you should rewrite this code in order to avoid this big switch. Solution is to use lambda expressions, please have a look at how tests cvt_s_w_Trunc_uw_s and cvt_d_w_Trunc_w_d in",
+      "revId": "9af3d64fa3eeea96d6d215c8a0e57ec43892ae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
