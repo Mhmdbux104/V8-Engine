@@ -16,6 +16,24 @@
       "revId": "06cc6d9ee1c8f2541554d70883ce76f02bb5f3cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0432a5b8_8ca67f1a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6188,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-14T09:58:15Z",
+      "side": 1,
+      "message": "Checked with Igor, he will change those fields to Int32Size, so I think this is no longer an issue.",
+      "parentUuid": "f619a36c_63e46e04",
+      "revId": "06cc6d9ee1c8f2541554d70883ce76f02bb5f3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
