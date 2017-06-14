@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b29b838c_74aed279",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-14T14:52:49Z",
+      "side": 1,
+      "message": "Idea for follow-up - it might be worth creating a base control flow structure that does this for continuations so if/else switch and loops all share this code, and have an IfBuilder which factors out the if/else body counter operations, that way all coverage logic is in control flow builders. Let\u0027s see how things look after you add switch support.",
+      "revId": "30fb59ecb04ab0a1d0d2d8eb8a9262b767d02e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2be2136_0a97837c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-14T14:52:49Z",
+      "side": 1,
+      "message": "Nit - could / should we do this up with the other allocation calls?",
+      "revId": "30fb59ecb04ab0a1d0d2d8eb8a9262b767d02e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000c6ef0_0b8998e4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-14T14:52:49Z",
+      "side": 1,
+      "message": "Any reason not to do the slot allocation in the loop builder constructor?",
+      "revId": "30fb59ecb04ab0a1d0d2d8eb8a9262b767d02e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "919b9ae9_bc960021",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-14T14:52:49Z",
+      "side": 1,
+      "message": "Nit - move below LoopHeaderInGenerator (order of operations)",
+      "revId": "30fb59ecb04ab0a1d0d2d8eb8a9262b767d02e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
