@@ -512,6 +512,11 @@ void Page::InitializeAsAnchor(Space* space) {
   SetFlag(ANCHOR);
 }
 
+Heap* MemoryChunk::synchronized_heap() {
+  return reinterpret_cast<Heap*>(
+      base::Acquire_Load(reinterpret_cast<base::AtomicWord*>(&heap_)));
+}
+
 MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
                                      Address area_start, Address area_end,
                                      Executability executable, Space* owner,
@@ -554,6 +559,14 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   if (reservation != nullptr) {
     chunk->reservation_.TakeControl(reservation);
   }
+
+#ifdef THREAD_SANITIZER
+  // The mark-bit clearing function above emits a memory fence. Since TSAN
+  // does not process memory fences, we use the following annotation to tell
+  // TSAN that there is no data race in mark-bit clearing.
+  base::Release_Store(reinterpret_cast<base::AtomicWord*>(&chunk->heap_),
+                      reinterpret_cast<base::AtomicWord>(heap));
+#endif
   return chunk;
 }
 
@@ -861,10 +874,6 @@ void MemoryAllocator::PartialFreeMemory(MemoryChunk* chunk, Address start_free,
                                         size_t bytes_to_free) {
   base::VirtualMemory* reservation = chunk->reserved_memory();
   DCHECK(reservation->IsReserved());
-  DCHECK_GE(size_.Value(), bytes_to_free);
-  size_.Decrement(bytes_to_free);
-  isolate_->counters()->memory_allocated()->Decrement(
-      static_cast<int>(bytes_to_free));
   chunk->size_ -= bytes_to_free;
   chunk->area_end_ -= bytes_to_free;
   if (chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
@@ -872,9 +881,16 @@ void MemoryAllocator::PartialFreeMemory(MemoryChunk* chunk, Address start_free,
                      static_cast<uintptr_t>(GetCommitPageSize()));
     DCHECK_EQ(chunk->address() + chunk->size(),
               chunk->area_end() + CodePageGuardSize());
-    chunk->reservation_.Guard(chunk->area_end_);
+    reservation->Guard(chunk->area_end_);
   }
-  reservation->ReleasePartial(start_free);
+  // On e.g. Windows, a reservation may be larger than a page and releasing
+  // partially starting at |start_free| will also release the potentially
+  // unused part behind the current page.
+  const size_t released_bytes = reservation->ReleasePartial(start_free);
+  DCHECK_GE(size_.Value(), released_bytes);
+  size_.Decrement(released_bytes);
+  isolate_->counters()->memory_allocated()->Decrement(
+      static_cast<int>(released_bytes));
 }
 
 void MemoryAllocator::PreFreeMemory(MemoryChunk* chunk) {
@@ -1578,7 +1594,7 @@ void PagedSpace::Verify(ObjectVisitor* visitor) {
       end_of_previous_object = object->address() + size;
     }
     CHECK_LE(black_size,
-             MarkingState::Internal(page).live_bytes<MarkBit::ATOMIC>());
+             MarkingState::Internal(page).live_bytes<AccessMode::ATOMIC>());
   }
   CHECK(allocation_pointer_found_in_space);
 }

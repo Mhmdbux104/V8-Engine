@@ -2669,6 +2669,14 @@ uint32_t StringSetShape::HashForObject(Object* object) {
   return String::cast(object)->Hash();
 }
 
+StringTableKey::StringTableKey(uint32_t hash_field)
+    : HashTableKey(hash_field >> Name::kHashShift), hash_field_(hash_field) {}
+
+void StringTableKey::set_hash_field(uint32_t hash_field) {
+  hash_field_ = hash_field;
+  set_hash(hash_field >> Name::kHashShift);
+}
+
 Handle<Object> StringTableShape::AsHandle(Isolate* isolate,
                                           StringTableKey* key) {
   return key->AsHandle(isolate);
@@ -4003,20 +4011,6 @@ inline HandlerTable::CatchPrediction Code::GetBuiltinCatchPrediction() {
   }
 
   UNREACHABLE();
-}
-
-bool Code::has_deoptimization_support() {
-  DCHECK_EQ(FUNCTION, kind());
-  unsigned flags = READ_UINT32_FIELD(this, kFullCodeFlags);
-  return FullCodeFlagsHasDeoptimizationSupportField::decode(flags);
-}
-
-
-void Code::set_has_deoptimization_support(bool value) {
-  DCHECK_EQ(FUNCTION, kind());
-  unsigned flags = READ_UINT32_FIELD(this, kFullCodeFlags);
-  flags = FullCodeFlagsHasDeoptimizationSupportField::update(flags, value);
-  WRITE_UINT32_FIELD(this, kFullCodeFlags, flags);
 }
 
 

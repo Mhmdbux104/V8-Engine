@@ -15,7 +15,19 @@ namespace internal {
 
 class StringTableKey : public HashTableKey {
  public:
-  virtual Handle<Object> AsHandle(Isolate* isolate) = 0;
+  explicit inline StringTableKey(uint32_t hash_field);
+
+  virtual Handle<String> AsHandle(Isolate* isolate) = 0;
+  uint32_t HashField() const {
+    DCHECK_NE(0, hash_field_);
+    return hash_field_;
+  }
+
+ protected:
+  inline void set_hash_field(uint32_t hash_field);
+
+ private:
+  uint32_t hash_field_ = 0;
 };
 
 class StringTableShape : public BaseShape<StringTableKey*> {
@@ -49,15 +61,8 @@ class StringTable : public HashTable<StringTable, StringTableShape> {
   static Handle<String> LookupKey(Isolate* isolate, StringTableKey* key);
   static String* LookupKeyIfExists(Isolate* isolate, StringTableKey* key);
 
-  // Tries to internalize given string and returns string handle on success
-  // or an empty handle otherwise.
-  MUST_USE_RESULT static MaybeHandle<String> InternalizeStringIfExists(
-      Isolate* isolate, Handle<String> string);
-
   // Looks up a string that is equal to the given string and returns
   // string handle if it is found, or an empty handle otherwise.
-  MUST_USE_RESULT static MaybeHandle<String> LookupStringIfExists(
-      Isolate* isolate, Handle<String> str);
   MUST_USE_RESULT static MaybeHandle<String> LookupTwoCharsStringIfExists(
       Isolate* isolate, uint16_t c1, uint16_t c2);
   static Object* LookupStringIfExists_NoAllocate(String* string);
