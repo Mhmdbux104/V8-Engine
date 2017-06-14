@@ -141,6 +141,30 @@
       "revId": "036d6281dd1d443174a1f91461d52274c04e73a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd018651_1bc695d8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-14T12:38:25Z",
+      "side": 1,
+      "message": "That would currently entail always running BindBreakTarget() in ~LoopBuilder. Not sure if that has unintended consequences, I\u0027ll investigate.",
+      "parentUuid": "ca09ebb2_36a13e7c",
+      "range": {
+        "startLine": 1346,
+        "startChar": 15,
+        "endLine": 1346,
+        "endChar": 36
+      },
+      "revId": "036d6281dd1d443174a1f91461d52274c04e73a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
