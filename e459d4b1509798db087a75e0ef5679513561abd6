@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "835bac2e_8579e6a6",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-14T12:30:31Z",
+      "side": 0,
+      "message": "The bug was here: Area end in large pages are not aligned with the end of the page, since the object size is not aligned with os commit page size.\n\nAs a result, the area end adjustment needs to happen in the caller.",
+      "range": {
+        "startLine": 878,
+        "startChar": 9,
+        "endLine": 878,
+        "endChar": 18
+      },
+      "revId": "e459d4b1509798db087a75e0ef5679513561abd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
