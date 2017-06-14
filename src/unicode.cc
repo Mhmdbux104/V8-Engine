@@ -88,7 +88,6 @@ struct MultiCharacterSpecialCase {
   uchar chars[kW];
 };
 
-
 // Look up the mapping for the given character in the specified table,
 // which is of the specified length and uses the specified special case
 // mapping for multi-char mappings.  The next parameter is the character
@@ -1362,6 +1361,7 @@ bool LineTerminator::Is(uchar c) {
   }
 }
 
+#ifndef V8_INTL_SUPPORT
 static const MultiCharacterSpecialCase<2> kToLowercaseMultiStrings0[2] = {  // NOLINT
   {{105, 775}}, {{kSentinel}} }; // NOLINT
 static const uint16_t kToLowercaseTable0Size = 488;  // NOLINT
@@ -1971,6 +1971,7 @@ int ToUppercase::Convert(uchar c,
     default: return 0;
   }
 }
+#endif  // !V8_INTL_SUPPORT
 
 static const MultiCharacterSpecialCase<1> kEcma262CanonicalizeMultiStrings0[1] = {  // NOLINT
   {{kSentinel}} }; // NOLINT
@@ -3483,6 +3484,7 @@ int UnicodeData::GetByteCount() {
          + kWhiteSpaceTable7Size * sizeof(int32_t)      // NOLINT
          + kLineTerminatorTable0Size * sizeof(int32_t)  // NOLINT
          + kLineTerminatorTable1Size * sizeof(int32_t)  // NOLINT
+#ifndef V8_INTL_SUPPORT
          +
          kToLowercaseMultiStrings0Size *
              sizeof(MultiCharacterSpecialCase<2>)  // NOLINT
@@ -3507,6 +3509,7 @@ int UnicodeData::GetByteCount() {
          +
          kToUppercaseMultiStrings7Size *
              sizeof(MultiCharacterSpecialCase<3>)  // NOLINT
+#endif
          +
          kEcma262CanonicalizeMultiStrings0Size *
              sizeof(MultiCharacterSpecialCase<1>)  // NOLINT
