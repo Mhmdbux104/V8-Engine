@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17bb7c47_eaac0ab3",
+        "filename": "src/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-14T14:57:51Z",
+      "side": 1,
+      "message": "nit: Looks like a rebase conflict. Is this intended?",
+      "range": {
+        "startLine": 1413,
+        "startChar": 11,
+        "endLine": 1413,
+        "endChar": 29
+      },
+      "revId": "892942e1ee682162823a4ec818c28b6b507590c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "361f8b1d_2f5ea0c1",
+        "filename": "src/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-14T14:57:51Z",
+      "side": 1,
+      "message": "nit: Can this be made an \"enum class\" instead?",
+      "range": {
+        "startLine": 1452,
+        "startChar": 0,
+        "endLine": 1452,
+        "endChar": 21
+      },
+      "revId": "892942e1ee682162823a4ec818c28b6b507590c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
