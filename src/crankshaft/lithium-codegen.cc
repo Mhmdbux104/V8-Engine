@@ -225,16 +225,7 @@ void LCodeGenBase::WriteTranslationFrame(LEnvironment* environment,
 
   switch (environment->frame_type()) {
     case JS_FUNCTION: {
-      int shared_id = DefineDeoptimizationLiteral(
-          environment->entry() ? environment->entry()->shared()
-                               : info()->shared_info());
-      translation->BeginJSFrame(environment->ast_id(), shared_id, height);
-      if (info()->closure().is_identical_to(environment->closure())) {
-        translation->StoreJSFrameFunction();
-      } else {
-        int closure_id = DefineDeoptimizationLiteral(environment->closure());
-        translation->StoreLiteral(closure_id);
-      }
+      UNREACHABLE();
       break;
     }
     case JS_CONSTRUCT: {
