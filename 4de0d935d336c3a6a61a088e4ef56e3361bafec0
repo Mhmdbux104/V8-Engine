@@ -52,6 +52,24 @@
       "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5d4b9a_06a6d9b8",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-14T08:29:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure that I\u0027d like to land this fix for all cases except evaluation inside of module scope. Then it would be hard for users to figure out why evaluate sometimes works and sometimes doesn\u0027t work.\n\nAs I mentioned before - yes, we add this context only when we\u0027re evaluating on module scope. And this DebugEvaluateContext forces dynamic variables lookups. And only for dynamic variable lookup we call Runtime_LoadLookupSlot and later Context::Lookup.\nI\u0027ll take a look why it doesn\u0027t work without DebugEvaluateContext on top.\n\nI tried your example in Chrome with latest version of this CL - it works (b is evaluating as 2), and actually this case is covered by the test. Could you confirm that it doesn\u0027t work?",
+      "parentUuid": "d32f358e_e7c6bf79",
+      "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
