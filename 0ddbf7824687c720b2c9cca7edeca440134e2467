@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0bc152d_f6d9505c",
+        "filename": "src/base/atomic-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-06-14T19:21:43Z",
+      "side": 1,
+      "message": "Helper class for converting values to Atomic32.\nSubsequent CL will use it in marking.h",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 16
+      },
+      "revId": "0ddbf7824687c720b2c9cca7edeca440134e2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c105b47_9c30cde3",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-06-14T19:21:43Z",
+      "side": 1,
+      "message": "Subsequent CL will templatize this and other functions with AccessMode parameter.",
+      "range": {
+        "startLine": 270,
+        "startChar": 9,
+        "endLine": 270,
+        "endChar": 19
+      },
+      "revId": "0ddbf7824687c720b2c9cca7edeca440134e2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
