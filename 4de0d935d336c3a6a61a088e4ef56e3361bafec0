@@ -106,6 +106,24 @@
       "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b83bdb98_1e83c505",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-14T12:34:25Z",
+      "side": 1,
+      "message": "Yes, and if it\u0027s correct behavior for modules then we need this hack back here. It means that we need to land patchset # 16 which includes hack for debug-evaluate.",
+      "parentUuid": "98fe4b07_7cc51e5f",
+      "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
