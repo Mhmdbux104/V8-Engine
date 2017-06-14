@@ -70,6 +70,24 @@
       "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e6120a7_81a2661e",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-14T11:02:41Z",
+      "side": 1,
+      "message": "Documenting offline discussion: looks like the variable resolution for modules is missing some logic. Let\u0027s land the CL without this workaround and wait for module folks to fix it.",
+      "parentUuid": "6f5d4b9a_06a6d9b8",
+      "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
