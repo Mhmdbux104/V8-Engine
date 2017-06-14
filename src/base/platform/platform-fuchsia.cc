@@ -45,7 +45,7 @@ VirtualMemory::VirtualMemory(size_t size, size_t alignment)
 
 VirtualMemory::~VirtualMemory() {}
 
-bool VirtualMemory::IsReserved() { return false; }
+bool VirtualMemory::IsReserved() const { return false; }
 
 void VirtualMemory::Reset() {}
 
