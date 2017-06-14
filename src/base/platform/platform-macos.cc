@@ -154,11 +154,7 @@ VirtualMemory::~VirtualMemory() {
   }
 }
 
-
-bool VirtualMemory::IsReserved() {
-  return address_ != NULL;
-}
-
+bool VirtualMemory::IsReserved() const { return address_ != nullptr; }
 
 void VirtualMemory::Reset() {
   address_ = NULL;
