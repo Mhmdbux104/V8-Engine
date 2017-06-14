@@ -138,6 +138,24 @@
     },
     {
       "key": {
+        "uuid": "1222bed0_f0c195a3",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2508,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T16:21:39Z",
+      "side": 1,
+      "message": "Hmm, I\u0027ve already implemented Movi(VRegister dst, uint64_t hi, uint64_t lo), so you can use that here instead.",
+      "parentUuid": "323a3655_3dd646dd",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12059b2a_ad0bc5c5",
         "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
         "patchSetId": 2
