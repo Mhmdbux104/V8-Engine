@@ -878,9 +878,10 @@ class LargePage : public MemoryChunk {
 
   inline void set_next_page(LargePage* page) { set_next_chunk(page); }
 
-  // Uncommit memory that is not in use anymore by the object. If the object
-  // cannot be shrunk 0 is returned.
-  Address GetAddressToShrink();
+  // Logically shrinks the page down to the object size. Returns the address
+  // that can be used to physically shrink the page, or nullptr if no shrinking
+  // happened
+  Address LogicallyShrinkPage();
 
   void ClearOutOfLiveRangeSlots(Address free_start);
 

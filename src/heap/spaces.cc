@@ -838,6 +838,7 @@ size_t Page::ShrinkToHighWaterMark() {
         filler->address(),
         static_cast<int>(area_end() - filler->address() - unused),
         ClearRecordedSlots::kNo);
+    area_end_ -= unused;
     heap()->memory_allocator()->PartialFreeMemory(
         this, address() + size() - unused, unused);
     CHECK(filler->IsFiller());
@@ -875,7 +876,6 @@ void MemoryAllocator::PartialFreeMemory(MemoryChunk* chunk, Address start_free,
   base::VirtualMemory* reservation = chunk->reserved_memory();
   DCHECK(reservation->IsReserved());
   chunk->size_ -= bytes_to_free;
-  chunk->area_end_ -= bytes_to_free;
   if (chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
     DCHECK_EQ(0, reinterpret_cast<uintptr_t>(chunk->area_end_) %
                      static_cast<uintptr_t>(GetCommitPageSize()));
@@ -3045,7 +3045,7 @@ void PagedSpace::ReportStatistics() {
 void MapSpace::VerifyObject(HeapObject* object) { CHECK(object->IsMap()); }
 #endif
 
-Address LargePage::GetAddressToShrink() {
+Address LargePage::LogicallyShrinkPage() {
   HeapObject* object = GetObject();
   if (executable() == EXECUTABLE) {
     return 0;
@@ -3053,7 +3053,8 @@ Address LargePage::GetAddressToShrink() {
   size_t used_size = RoundUp((object->address() - address()) + object->Size(),
                              MemoryAllocator::GetCommitPageSize());
   if (used_size < CommittedPhysicalMemory()) {
-    return address() + used_size;
+    area_end_ = address() + used_size;
+    return area_end_;
   }
   return 0;
 }
@@ -3260,7 +3261,7 @@ void LargeObjectSpace::FreeUnmarkedObjects() {
     DCHECK(!ObjectMarking::IsGrey(object, MarkingState::Internal(object)));
     if (ObjectMarking::IsBlack(object, MarkingState::Internal(object))) {
       Address free_start;
-      if ((free_start = current->GetAddressToShrink()) != 0) {
+      if ((free_start = current->LogicallyShrinkPage()) != 0) {
         current->ClearOutOfLiveRangeSlots(free_start);
         RemoveChunkMapEntries(current, free_start);
         const size_t bytes_to_free =
@@ -3298,11 +3299,8 @@ void LargeObjectSpace::FreeUnmarkedObjects() {
 bool LargeObjectSpace::Contains(HeapObject* object) {
   Address address = object->address();
   MemoryChunk* chunk = MemoryChunk::FromAddress(address);
-
-  bool owned = (chunk->owner() == this);
-
+  const bool owned = (chunk->owner() == this);
   SLOW_DCHECK(!owned || FindObject(address)->IsHeapObject());
-
   return owned;
 }
 
