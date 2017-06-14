@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "531ee00a_ddf3bd07",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1613,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-14T21:28:07Z",
+      "side": 1,
+      "message": "You\u0027re right. Removed.",
+      "parentUuid": "be96b3d4_0f78e464",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9ff9c21_8c86754a",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "65184e98_c23b7ef6",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-14T21:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ff9c21_8c86754a",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e19db778_b46263c0",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2017-06-14T15:57:47Z",
       "side": 1,
       "message": "A lot of the integer ops are very similar, differing on the case label and the vector modifier used with the registers. An opportunity to apply a macro list?",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d46a5d_8a0b9ca5",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-14T21:28:07Z",
+      "side": 1,
+      "message": "I did the trivial ones that are repeated a lot.",
+      "parentUuid": "e19db778_b46263c0",
       "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "33593e13_3c173d74",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-14T21:28:07Z",
+      "side": 1,
+      "message": "I think there\u0027s a case for AcquireS and AcquireD, as they\u0027re scalar. I can\u0027t think of a use case for AcquireH or AcquireB, and AcquireQ would still require another step to convert to the desired format (4S, 8H, etc.) in most cases. I added an AcquireQ(VectorFormat) function to get around this.",
+      "parentUuid": "a5dc8c6f_2027e9ec",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a1f5567_26a762bd",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bfbdb52_259a88dd",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-14T21:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a1f5567_26a762bd",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "200da9b0_04818490",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-14T21:28:07Z",
+      "side": 1,
+      "message": "A leftover from when I thought I\u0027d have to simulate it. Removed.",
+      "parentUuid": "c1945906_07d42b65",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4f06a84_a5081892",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 2
@@ -115,6 +223,24 @@
       "writtenOn": "2017-06-14T15:57:47Z",
       "side": 1,
       "message": "DCHECK(AreConsecutive(src0, src1));",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88989f0_17177507",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-14T21:28:07Z",
+      "side": 1,
+      "message": "Nice, done.",
+      "parentUuid": "a4f06a84_a5081892",
       "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "7e419b79_a2ec8fce",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2508,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-14T21:28:07Z",
+      "side": 1,
+      "message": "Nice, done.",
+      "parentUuid": "1222bed0_f0c195a3",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12059b2a_ad0bc5c5",
         "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
         "patchSetId": 2
@@ -170,6 +314,24 @@
       "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c4c9a1b_3f96ce4b",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-14T21:28:07Z",
+      "side": 1,
+      "message": "Interesting, I\u0027ll define some high fixed register aliases. Perhaps we should also change the other uses of fixed registers in this file, which seem to always pick low registers (d0, d1).",
+      "parentUuid": "12059b2a_ad0bc5c5",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
