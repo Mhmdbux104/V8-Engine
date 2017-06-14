@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfd25a01_d3e6afdd",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-14T13:29:49Z",
+      "side": 1,
+      "message": "what is the purpose of this? Is it to make Smis the fast case only of rhs is a known Smi?",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 78
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "970de7d9_3fb44cf8",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-14T13:29:49Z",
+      "side": 1,
+      "message": "nit: port comments to Add",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 26
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c3a4f1_7d5eeae5",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-14T13:29:49Z",
+      "side": 1,
+      "message": "nit: this is a confusing bailout name, maybe \"smi_op_failed\", or something like that?",
+      "range": {
+        "startLine": 257,
+        "startChar": 46,
+        "endLine": 257,
+        "endChar": 62
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57cd0a8e_ce33cefd",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-14T13:29:49Z",
+      "side": 1,
+      "message": "I\u0027d prefer either a \"smi_op_can_fail\" parameter, or a similarly named helper function taking the opcode",
+      "range": {
+        "startLine": 258,
+        "startChar": 10,
+        "endLine": 258,
+        "endChar": 54
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca1d34b4_37b9cb2f",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-14T13:29:49Z",
+      "side": 1,
+      "message": "nit: update comment",
+      "range": {
+        "startLine": 302,
+        "startChar": 36,
+        "endLine": 302,
+        "endChar": 47
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d287a5_e5b6bb5f",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-14T13:29:49Z",
+      "side": 1,
+      "message": "alternatively to the above comments, you could do the label binding, float conversion, and float64div, all in the smi function. It should generate very similar code, except skipping a jump to the float version of the op (and inlining it here instead).",
+      "range": {
+        "startLine": 461,
+        "startChar": 31,
+        "endLine": 461,
+        "endChar": 47
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
