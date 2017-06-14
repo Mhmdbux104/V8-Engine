@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be96b3d4_0f78e464",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1613,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T15:57:47Z",
+      "side": 1,
+      "message": "Is the V4S() necessary? OutputSimd128Register() already makes them Q-sized.",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ff9c21_8c86754a",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T15:57:47Z",
+      "side": 1,
+      "message": "All of the instructions should begin with a capital (eg. Dup), as the macro assembler is the typical entry point for code generation, unless you\u0027re patching or need a predictable code sequence.",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e19db778_b46263c0",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T15:57:47Z",
+      "side": 1,
+      "message": "A lot of the integer ops are very similar, differing on the case label and the vector modifier used with the registers. An opportunity to apply a macro list?",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5dc8c6f_2027e9ec",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T15:57:47Z",
+      "side": 1,
+      "message": "Looks like we should have an AcquireQ method in the macro-assembler, and maybe B and H, too.",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1f5567_26a762bd",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T15:57:47Z",
+      "side": 1,
+      "message": "__ Movi(i.OutputSimd128Register().V16B(), 0) is simpler, and still a single instruction.",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1945906_07d42b65",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T15:57:47Z",
+      "side": 1,
+      "message": "Why create a local for this operation?",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f06a84_a5081892",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T15:57:47Z",
+      "side": 1,
+      "message": "DCHECK(AreConsecutive(src0, src1));",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323a3655_3dd646dd",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2508,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T15:57:47Z",
+      "side": 1,
+      "message": "You can use Movi(temp1, imm1) here.\n\nHowever, the moving between D registers to get a Q is a chore. A Movi(temp.Q(), imm1, imm2) or Movi2(temp.V2D(), imm2) kind of function would address this, but that can wait.",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12059b2a_ad0bc5c5",
+        "filename": "src/compiler/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-06-14T15:57:47Z",
+      "side": 1,
+      "message": "Perhaps it\u0027s better to use a higher fixed register? I assume that low registers are more likely to be allocated in earlier blocks, and when encountering a block with a fixed register requirement, the gap resolver will have to do some work to move the registers around.",
+      "revId": "a314fb1a8f4a0e3798cb86c2aa33346ed56c25fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
