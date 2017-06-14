@@ -88,6 +88,24 @@
       "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98fe4b07_7cc51e5f",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1136302
+      },
+      "writtenOn": "2017-06-14T11:26:10Z",
+      "side": 1,
+      "message": "Are you referring to https://bugs.chromium.org/p/v8/issues/detail?id\u003d6489 ?",
+      "parentUuid": "0e6120a7_81a2661e",
+      "revId": "4de0d935d336c3a6a61a088e4ef56e3361bafec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
