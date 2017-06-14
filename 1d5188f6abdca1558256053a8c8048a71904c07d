@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ee691bb_8212d0c8",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-14T13:07:19Z",
+      "side": 1,
+      "message": "Instead of adding support for this to the {CallInterfaceDescriptor}, I would vote to just add an optional argument to {Linkage::GetStubCallDescriptor} that allow one to construct a call without a context. Especially since the absence of the context parameter is not checked when the CallDescriptor is used as an incoming descriptor (i.e. when compiling the WasmStackGuard builtin), I don\u0027t see the advantage of having this information on the global descriptor. Also the context parameter is an implicit parameter to all {CallInterfaceDescriptor} instenaces, having the new {NeedContext} predicate is somewhat confusing given that the parameter is still present via {Descriptor::kContext}. WDYT?",
+      "range": {
+        "startLine": 942,
+        "startChar": 2,
+        "endLine": 942,
+        "endChar": 41
+      },
+      "revId": "1d5188f6abdca1558256053a8c8048a71904c07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
