@@ -33,6 +33,24 @@
       "revId": "9f60d27128683067c319562b32e2c2c6adb54868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c62d0b4_5da18849",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-14T18:09:33Z",
+      "side": 1,
+      "message": "I forget who suggested this, but the goal was to not keep register alive more than needed. Since the loads are very cheap (2 instructions on x64 iirc), it might be worth the trade. Ill check who left the comment on the Promise.all CL and see what they think",
+      "parentUuid": "45e4e9cf_306d0a8f",
+      "revId": "9f60d27128683067c319562b32e2c2c6adb54868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
