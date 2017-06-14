@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11edc95c_271949ff",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-14T11:56:59Z",
+      "side": 1,
+      "message": "last_index checks are moved up to avoid having to implement them twice. It also seems to improve performance in general.",
+      "revId": "343aba3d3f068b768be022c9896be1e3bc4a0561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "562f5512_a3974fbe",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-14T11:56:59Z",
+      "side": 1,
+      "message": "This check is moved down because the ATOM path does not allocate (or need) the regexp stack.",
+      "revId": "343aba3d3f068b768be022c9896be1e3bc4a0561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d8edce_1f60cada",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-14T11:56:59Z",
+      "side": 1,
+      "message": "We could be a *bit* smarter here and avoid the duplicate load (and 2 stub calls), but I don\u0027t think it makes a huge difference in runtime.",
+      "revId": "343aba3d3f068b768be022c9896be1e3bc4a0561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
