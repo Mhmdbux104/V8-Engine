@@ -193,11 +193,12 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(
   const int parameter_count = static_cast<int>(msig->parameter_count());
 
 #ifdef PARAM_REGISTERS
-  const Register kParamRegisters[] = {PARAM_REGISTERS};
-  const int kParamRegisterCount = static_cast<int>(arraysize(kParamRegisters));
+  constexpr Register kParamRegisters[] = {PARAM_REGISTERS};
+  constexpr int kParamRegisterCount =
+      static_cast<int>(arraysize(kParamRegisters));
 #else
-  const Register* kParamRegisters = nullptr;
-  const int kParamRegisterCount = 0;
+  constexpr Register* kParamRegisters = nullptr;
+  constexpr int kParamRegisterCount = 0;
 #endif
 
 #ifdef STACK_SHADOW_WORDS
@@ -217,15 +218,15 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(
   }
 
 #ifdef CALLEE_SAVE_REGISTERS
-  const RegList kCalleeSaveRegisters = CALLEE_SAVE_REGISTERS;
+  RELEASE_CONSTEXPR RegList kCalleeSaveRegisters = CALLEE_SAVE_REGISTERS;
 #else
-  const RegList kCalleeSaveRegisters = 0;
+  RELEASE_CONSTEXPR RegList kCalleeSaveRegisters = 0;
 #endif
 
 #ifdef CALLEE_SAVE_FP_REGISTERS
-  const RegList kCalleeSaveFPRegisters = CALLEE_SAVE_FP_REGISTERS;
+  RELEASE_CONSTEXPR RegList kCalleeSaveFPRegisters = CALLEE_SAVE_FP_REGISTERS;
 #else
-  const RegList kCalleeSaveFPRegisters = 0;
+  RELEASE_CONSTEXPR RegList kCalleeSaveFPRegisters = 0;
 #endif
 
   // The target for C calls is always an address (i.e. machine pointer).

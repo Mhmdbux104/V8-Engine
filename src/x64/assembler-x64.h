@@ -123,11 +123,18 @@ struct Register {
   }
   bool is_valid() const { return 0 <= reg_code && reg_code < kNumRegisters; }
   bool is(Register reg) const { return reg_code == reg.reg_code; }
-  int code() const {
+
+#ifdef DEBUG
+#define RELEASE_CONSTEXPR
+#else
+#define RELEASE_CONSTEXPR constexpr
+#endif
+
+  RELEASE_CONSTEXPR int code() const {
     DCHECK(is_valid());
     return reg_code;
   }
-  int bit() const {
+  RELEASE_CONSTEXPR int bit() const {
     DCHECK(is_valid());
     return 1 << reg_code;
   }
@@ -224,7 +231,7 @@ struct XMMRegister {
 
   bool is_valid() const { return 0 <= reg_code && reg_code < kMaxNumRegisters; }
   bool is(XMMRegister reg) const { return reg_code == reg.reg_code; }
-  int code() const {
+  RELEASE_CONSTEXPR int code() const {
     DCHECK(is_valid());
     return reg_code;
   }
