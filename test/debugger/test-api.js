@@ -180,14 +180,12 @@ class DebugWrapper {
     this.breakpoints.clear();
   }
 
-  showBreakPoints(f, opt_position_alignment) {
+  showBreakPoints(f) {
     if (!%IsFunction(f)) throw new Error("Not passed a Function");
 
     const source = %FunctionGetSourceCode(f);
     const offset = %FunctionGetScriptSourcePosition(f);
-    const position_alignment = opt_position_alignment === undefined
-        ? this.BreakPositionAlignment.Statement : opt_position_alignment;
-    const locations = %GetBreakLocations(f, position_alignment);
+    const locations = %GetBreakLocations(f);
 
     if (!locations) return source;
 
