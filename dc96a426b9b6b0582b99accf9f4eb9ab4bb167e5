@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acba3c3c_8223bcf3",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-15T18:27:17Z",
+      "side": 1,
+      "message": "It would be very helpful if someone could point out how I can cast to IntPtr and babck to Tagged to make the graph verifier happy. I am sure there\u0027s some way, but I don\u0027t see it already implemented anywhere. I\u0027ll wait for feedback on that before trying to fix it.",
+      "revId": "dc96a426b9b6b0582b99accf9f4eb9ab4bb167e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
