@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4a46e839_150abc31",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-15T18:19:11Z",
+      "side": 1,
+      "message": "Cool, done!",
+      "parentUuid": "240246a2_25ec3ba1",
+      "revId": "39be512b3a4552c98a4097c7095511ad84163b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cba9e3d4_122a4e22",
         "filename": "src/compiler/arm64/code-generator-arm64.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-15T10:46:49Z",
       "side": 1,
       "message": "Here\u0027s where you might use AcquireH() - or AcquireV(kFormatH) now.\n\ntemp \u003d scope.AcquireH();\n__ Umaxv(temp, i.InputSimd128Register(0).V8H());\n__ Umov(i.OutputRegister32(), temp, 0);\n\nThe temp register doesn\u0027t need to be S-sized in order to be copied to the W-sized output register - any B, H or S lane should work, plus D for an X destination.",
+      "revId": "39be512b3a4552c98a4097c7095511ad84163b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2beeb2a0_9eb096dd",
+        "filename": "src/compiler/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-06-15T18:19:11Z",
+      "side": 1,
+      "message": "Done. And that makes it easier to macro-ize these, so I did that too.",
+      "parentUuid": "cba9e3d4_122a4e22",
       "revId": "39be512b3a4552c98a4097c7095511ad84163b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
