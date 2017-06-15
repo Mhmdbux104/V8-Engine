@@ -5173,29 +5173,31 @@ static bool IsFastLiteral(Handle<JSObject> boilerplate,
     }
   }
 
-  Handle<FixedArray> properties(boilerplate->properties());
-  if (properties->length() > 0) {
+  // TODO(turbofan): Do we want to support out-of-object properties?
+  if (boilerplate->HasPropertiesArrayStore() &&
+      boilerplate->properties_array()->length() > 0) {
     return false;
-  } else {
-    Handle<DescriptorArray> descriptors(
-        boilerplate->map()->instance_descriptors());
-    int limit = boilerplate->map()->NumberOfOwnDescriptors();
-    for (int i = 0; i < limit; i++) {
-      PropertyDetails details = descriptors->GetDetails(i);
-      if (details.location() != kField) continue;
-      DCHECK_EQ(kData, details.kind());
-      if ((*max_properties)-- == 0) return false;
-      FieldIndex field_index = FieldIndex::ForDescriptor(boilerplate->map(), i);
-      if (boilerplate->IsUnboxedDoubleField(field_index)) continue;
-      Handle<Object> value(boilerplate->RawFastPropertyAt(field_index),
-                           isolate);
-      if (value->IsJSObject()) {
-        Handle<JSObject> value_object = Handle<JSObject>::cast(value);
-        if (!IsFastLiteral(value_object,
-                           max_depth - 1,
-                           max_properties)) {
-          return false;
-        }
+  }
+  if (boilerplate->HasPropertiesDictionaryStore() &&
+      boilerplate->properties_dictionary()->length() > 0) {
+    return false;
+  }
+
+  Handle<DescriptorArray> descriptors(
+      boilerplate->map()->instance_descriptors());
+  int limit = boilerplate->map()->NumberOfOwnDescriptors();
+  for (int i = 0; i < limit; i++) {
+    PropertyDetails details = descriptors->GetDetails(i);
+    if (details.location() != kField) continue;
+    DCHECK_EQ(kData, details.kind());
+    if ((*max_properties)-- == 0) return false;
+    FieldIndex field_index = FieldIndex::ForDescriptor(boilerplate->map(), i);
+    if (boilerplate->IsUnboxedDoubleField(field_index)) continue;
+    Handle<Object> value(boilerplate->RawFastPropertyAt(field_index), isolate);
+    if (value->IsJSObject()) {
+      Handle<JSObject> value_object = Handle<JSObject>::cast(value);
+      if (!IsFastLiteral(value_object, max_depth - 1, max_properties)) {
+        return false;
       }
     }
   }
@@ -11144,14 +11146,15 @@ HInstruction* HOptimizedGraphBuilder::BuildFastLiteral(
 void HOptimizedGraphBuilder::BuildEmitObjectHeader(
     Handle<JSObject> boilerplate_object,
     HInstruction* object) {
-  DCHECK(boilerplate_object->properties()->length() == 0);
+  DCHECK(boilerplate_object->HasPropertiesArrayStore() &&
+         boilerplate_object->properties_array()->length() == 0);
 
   Handle<Map> boilerplate_object_map(boilerplate_object->map());
   AddStoreMapConstant(object, boilerplate_object_map);
 
   Handle<Object> properties_field =
-      Handle<Object>(boilerplate_object->properties(), isolate());
-  DCHECK(*properties_field == isolate()->heap()->empty_fixed_array());
+      Handle<Object>(boilerplate_object->properties_array(), isolate());
+  DCHECK(*properties_field == isolate()->heap()->empty_properties_array());
   HInstruction* properties = Add<HConstant>(properties_field);
   HObjectAccess access = HObjectAccess::ForPropertiesPointer();
   Add<HStoreNamedField>(object, access, properties);

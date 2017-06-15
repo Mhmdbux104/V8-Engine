@@ -44,6 +44,8 @@ class V8_EXPORT_PRIVATE Factory final {
   // Allocates a fixed array initialized with undefined values.
   Handle<FixedArray> NewFixedArray(int size,
                                    PretenureFlag pretenure = NOT_TENURED);
+  Handle<PropertiesArray> NewPropertiesArray(
+      int size, PretenureFlag pretenure = NOT_TENURED);
   // Tries allocating a fixed array initialized with undefined values.
   // In case of an allocation failure (OOM) an empty handle is returned.
   // The caller has to manually signal an
@@ -397,11 +399,15 @@ class V8_EXPORT_PRIVATE Factory final {
   Handle<JSObject> CopyJSObjectWithAllocationSite(Handle<JSObject> object,
                                                   Handle<AllocationSite> site);
 
-  Handle<FixedArray> CopyFixedArrayWithMap(Handle<FixedArray> array,
-                                           Handle<Map> map);
+  template <typename T>
+  Handle<T> CopyFixedArrayWithMap(Handle<T> array, Handle<Map> map);
 
   Handle<FixedArray> CopyFixedArrayAndGrow(
       Handle<FixedArray> array, int grow_by,
+      PretenureFlag pretenure = NOT_TENURED);
+
+  Handle<PropertiesArray> CopyPropertiesArrayAndGrow(
+      Handle<PropertiesArray> array, int grow_by,
       PretenureFlag pretenure = NOT_TENURED);
 
   Handle<FixedArray> CopyFixedArrayUpTo(Handle<FixedArray> array, int new_len,

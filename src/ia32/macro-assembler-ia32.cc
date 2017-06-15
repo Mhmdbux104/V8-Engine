@@ -1522,7 +1522,7 @@ void MacroAssembler::AllocateJSValue(Register result, Register constructor,
   // Initialize the JSValue.
   LoadGlobalFunctionInitialMap(constructor, scratch);
   mov(FieldOperand(result, HeapObject::kMapOffset), scratch);
-  LoadRoot(scratch, Heap::kEmptyFixedArrayRootIndex);
+  LoadRoot(scratch, Heap::kEmptyPropertiesArrayRootIndex);
   mov(FieldOperand(result, JSObject::kPropertiesOffset), scratch);
   mov(FieldOperand(result, JSObject::kElementsOffset), scratch);
   mov(FieldOperand(result, JSValue::kValueOffset), value);

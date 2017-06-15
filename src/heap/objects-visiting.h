@@ -48,6 +48,7 @@ namespace internal {
   V(Map)                   \
   V(NativeContext)         \
   V(Oddball)               \
+  V(PropertiesArray)       \
   V(PropertyCell)          \
   V(SeqOneByteString)      \
   V(SeqTwoByteString)      \
@@ -301,6 +302,10 @@ class StaticMarkingVisitor : public StaticVisitorBase {
   typedef FlexibleBodyVisitor<StaticVisitor, FixedArray::BodyDescriptor, void>
       FixedArrayVisitor;
 
+  typedef FlexibleBodyVisitor<StaticVisitor, PropertiesArray::BodyDescriptor,
+                              void>
+      PropertiesArrayVisitor;
+
   typedef FlexibleBodyVisitor<StaticVisitor, JSObject::FastBodyDescriptor, void>
       JSObjectFastVisitor;
   typedef FlexibleBodyVisitor<StaticVisitor, JSObject::BodyDescriptor, void>
@@ -353,6 +358,7 @@ VisitorDispatchTable<typename StaticMarkingVisitor<StaticVisitor>::Callback>
   V(JSWeakCollection)            \
   V(Map)                         \
   V(Oddball)                     \
+  V(PropertiesArray)             \
   V(PropertyCell)                \
   V(SeqOneByteString)            \
   V(SeqTwoByteString)            \
