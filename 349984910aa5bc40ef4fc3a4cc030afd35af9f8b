@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "719f2cb1_695653e0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-15T16:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa46b8b0_71ccdb6d",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b52611e_c44b9284",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 8
@@ -30,6 +48,30 @@
       "writtenOn": "2017-06-12T17:05:47Z",
       "side": 1,
       "message": "Could we make this an enum (in globals.h probably) for clarity.",
+      "range": {
+        "startLine": 2346,
+        "startChar": 48,
+        "endLine": 2346,
+        "endChar": 52
+      },
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b06c3d6_c4f96eaf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-15T16:05:54Z",
+      "side": 1,
+      "message": "Do you have a suggestion for a name that makes sense? If it\u0027s just enum class IsSloppyHoisting { SLOPPY_HOISTING, NOT_SLOPPY_HOISTING }; I\u0027m not sure how much this adds. Or is it worth it in that form anyway for the type checking?",
+      "parentUuid": "6b52611e_c44b9284",
       "range": {
         "startLine": 2346,
         "startChar": 48,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6533aa82_cc2e6936",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-15T16:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a8a3c5_431462bc",
+      "range": {
+        "startLine": 514,
+        "startChar": 35,
+        "endLine": 514,
+        "endChar": 40
+      },
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df9356c9_1bcf1f26",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 8
@@ -79,6 +145,24 @@
       "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e250600_c42cf059",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-15T16:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df9356c9_1bcf1f26",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "719082fe_32158fcc",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-15T16:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1482f58b_73c8450c",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98497ff1_9e1eda3e",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 8
@@ -113,6 +215,24 @@
       "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b11803_3c87c493",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-15T16:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98497ff1_9e1eda3e",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -147,6 +267,24 @@
       "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b626d3b_b24303e2",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-15T16:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8510fae6_732b14ea",
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
