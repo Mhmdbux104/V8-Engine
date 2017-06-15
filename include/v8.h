@@ -7128,6 +7128,12 @@ class V8_EXPORT Isolate {
   Local<Context> GetEnteredOrMicrotaskContext();
 
   /**
+   * Returns the Context that corresponds to the Incumbent realm in HTML spec.
+   * https://html.spec.whatwg.org/multipage/webappapis.html#incumbent
+   */
+  Local<Context> GetIncumbentContext();
+
+  /**
    * Schedules an exception to be thrown when returning to JavaScript.  When an
    * exception has been scheduled it is illegal to invoke any JavaScript
    * operation; the caller must return immediately and only after the exception
@@ -8599,13 +8605,22 @@ class V8_EXPORT Context {
    */
   class Scope {
    public:
-    explicit V8_INLINE Scope(Local<Context> context) : context_(context) {
-      context_->Enter();
-    }
-    V8_INLINE ~Scope() { context_->Exit(); }
+    explicit Scope(Local<Context> context_to_enter);
+    /**
+     * |incumbent_context| is pushed onto the backup incumbent settings object
+     * stack (
+     * https://html.spec.whatwg.org/multipage/webappapis.html#backup-incumbent-settings-object-stack
+     * ).
+     */
+    Scope(Local<Context> context_to_enter, Local<Context> incumbent_context);
+    ~Scope();
 
    private:
-    Local<Context> context_;
+    friend class internal::Isolate;
+
+    Local<Context> entered_context_;
+    Local<Context> incumbent_context_;
+    const Scope* prev_ = nullptr;
   };
 
  private:

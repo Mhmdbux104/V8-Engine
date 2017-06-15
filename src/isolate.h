@@ -834,6 +834,8 @@ class Isolate {
   // is, the native context of the top-most JavaScript frame.
   Handle<Context> GetCallingNativeContext();
 
+  Handle<Context> GetIncumbentContext();
+
   void RegisterTryCatchHandler(v8::TryCatch* that);
   void UnregisterTryCatchHandler(v8::TryCatch* that);
 
@@ -1309,6 +1311,13 @@ class Isolate {
     elements_deletion_counter_ = value;
   }
 
+  const v8::Context::Scope* top_context_scope() const {
+    return top_context_scope_;
+  }
+  void set_top_context_scope(const v8::Context::Scope* top_scope) {
+    top_context_scope_ = top_scope;
+  }
+
  protected:
   explicit Isolate(bool enable_serializer);
   bool IsArrayOrObjectPrototype(Object* object);
@@ -1597,6 +1606,9 @@ class Isolate {
   size_t total_regexp_code_generated_;
 
   size_t elements_deletion_counter_ = 0;
+
+  // The top entry of the v8::Context::Scope stack.
+  const v8::Context::Scope* top_context_scope_ = nullptr;
 
   friend class ExecutionAccess;
   friend class HandleScopeImplementer;

@@ -1127,7 +1127,6 @@ void Context::Enter() {
   isolate->set_context(*env);
 }
 
-
 void Context::Exit() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* isolate = env->GetIsolate();
@@ -1142,6 +1141,33 @@ void Context::Exit() {
   isolate->set_context(impl->RestoreContext());
 }
 
+Context::Scope::Scope(Local<Context> context_to_enter)
+    : entered_context_(context_to_enter) {
+  entered_context_->Enter();
+}
+
+Context::Scope::Scope(Local<Context> context_to_enter,
+                      Local<Context> incumbent_context)
+    : entered_context_(context_to_enter),
+      incumbent_context_(incumbent_context) {
+  DCHECK(!incumbent_context_.IsEmpty());
+
+  i::Handle<i::Context> env = Utils::OpenHandle(*entered_context_);
+  i::Isolate* isolate = env->GetIsolate();
+  prev_ = isolate->top_context_scope();
+  isolate->set_top_context_scope(this);
+
+  entered_context_->Enter();
+}
+
+Context::Scope::~Scope() {
+  entered_context_->Exit();
+
+  i::Handle<i::Context> env = Utils::OpenHandle(*entered_context_);
+  i::Isolate* isolate = env->GetIsolate();
+  if (isolate->top_context_scope() == this)
+    isolate->set_top_context_scope(prev_);
+}
 
 static void* DecodeSmiToAligned(i::Object* value, const char* location) {
   Utils::ApiCheck(value->IsSmi(), location, "Not a Smi");
@@ -8223,6 +8249,12 @@ v8::Local<v8::Context> Isolate::GetEnteredOrMicrotaskContext() {
   }
   if (last.is_null()) return Local<Context>();
   return Utils::ToLocal(i::Handle<i::Context>::cast(last));
+}
+
+v8::Local<v8::Context> Isolate::GetIncumbentContext() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::Handle<i::Context> context = isolate->GetIncumbentContext();
+  return Utils::ToLocal(context);
 }
 
 v8::Local<Value> Isolate::ThrowException(v8::Local<v8::Value> value) {
