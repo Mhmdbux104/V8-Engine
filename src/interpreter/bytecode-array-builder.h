@@ -184,7 +184,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
 
   // Store value in the accumulator into the variable with |name|.
   BytecodeArrayBuilder& StoreLookupSlot(const AstRawString* name,
-                                        LanguageMode language_mode);
+                                        LanguageMode language_mode,
+                                        bool is_sloppy_hoisting);
 
   // Create a new closure for a SharedFunctionInfo which will be inserted at
   // constant pool index |shared_function_info_entry|.
