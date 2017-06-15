@@ -230,14 +230,23 @@ SafeStackFrameIterator::SafeStackFrameIterator(
         reinterpret_cast<Address*>(StandardFrame::ComputePCAddress(fp)));
 
     // If the top of stack is a return address to the interpreter trampoline,
-    // then we are likely in a bytecode handler with elided frame. In that
-    // case, set the PC properly and make sure we do not drop the frame.
+    // then we are likely in a bytecode handler with elided frame. Check if
+    // there is a bytecode array in the frame header, and if there is, case, set
+    // the PC properly and make sure we do not drop the frame.
     if (IsValidStackAddress(sp)) {
       MSAN_MEMORY_IS_INITIALIZED(sp, kPointerSize);
       Address tos = ReadMemoryAt(reinterpret_cast<Address>(sp));
       if (IsInterpreterFramePc(isolate, tos)) {
-        state.pc_address = reinterpret_cast<Address*>(sp);
-        advance_frame = false;
+        Address bytecode_array_address =
+            fp + InterpreterFrameConstants::kBytecodeArrayFromFp;
+        if (IsValidStackAddress(bytecode_array_address)) {
+          Object* bytecode_array = Memory::Object_at(bytecode_array_address);
+          if (IsValidHeapObject(bytecode_array, isolate) &&
+              bytecode_array->IsBytecodeArray()) {
+            state.pc_address = reinterpret_cast<Address*>(sp);
+            advance_frame = false;
+          }
+        }
       }
     }
 
@@ -303,11 +312,17 @@ void SafeStackFrameIterator::AdvanceOneFrame() {
   }
 }
 
+bool SafeStackFrameIterator::IsValidHeapObject(Object* object,
+                                               Isolate* isolate) const {
+  // We check HasHeapObjectTag to avoid failing DCHECKs when the input is not a
+  // tagged value (neither a valid Smi nor a valid HeapObject).
+  return Internals::HasHeapObjectTag(object) &&
+         isolate->heap()->ContainsSlow(HeapObject::cast(object)->address());
+}
 
 bool SafeStackFrameIterator::IsValidFrame(StackFrame* frame) const {
   return IsValidStackAddress(frame->sp()) && IsValidStackAddress(frame->fp());
 }
-
 
 bool SafeStackFrameIterator::IsValidCaller(StackFrame* frame) {
   StackFrame::State state;
