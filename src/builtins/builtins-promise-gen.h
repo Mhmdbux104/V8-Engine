@@ -135,6 +135,7 @@ class PromiseBuiltinsAssembler : public CodeStubAssembler {
                         Label* if_isunmodified, Label* if_ismodified);
 
   Node* CreatePromiseContext(Node* native_context, int slots);
+  Node* InitPromiseContext(Node* new_context, Node* native_context, int slots);
   void PromiseFulfill(Node* context, Node* promise, Node* result,
                       v8::Promise::PromiseState status);
 
