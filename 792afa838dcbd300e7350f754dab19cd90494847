@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0528e50f_197105cb",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-15T08:32:04Z",
+      "side": 1,
+      "message": "The current Smi versions of bytecode handlers only have a fast path for Smi-Smi operation and call into a builtin for all other cases. So, it could have only improved performance for this case. So, I wanted to start with an implementation that has Smi-Smi operation followed by a Dispatch to keep it closer to the current implementation. I am not sure how much this would actually help. May be we can experiment with this in another cl? \nI have added a comment to make it clear.",
+      "parentUuid": "dfd25a01_d3e6afdd",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 78
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "970de7d9_3fb44cf8",
         "filename": "src/ic/binary-op-assembler.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "792afa838dcbd300e7350f754dab19cd90494847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "874c8cef_8d4fe9de",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-15T08:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "970de7d9_3fb44cf8",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 26
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "82f8cfa8_a82871f0",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-15T08:32:04Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b0c3a4f1_7d5eeae5",
+      "range": {
+        "startLine": 257,
+        "startChar": 46,
+        "endLine": 257,
+        "endChar": 62
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57cd0a8e_ce33cefd",
         "filename": "src/ic/binary-op-assembler.cc",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "792afa838dcbd300e7350f754dab19cd90494847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3549baea_09c399ac",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-15T08:32:04Z",
+      "side": 1,
+      "message": "Done. This is no longer required after I moved this to the smiOperation as suggested in a later comment.",
+      "parentUuid": "57cd0a8e_ce33cefd",
+      "range": {
+        "startLine": 258,
+        "startChar": 10,
+        "endLine": 258,
+        "endChar": 54
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "491eecaf_41b2594d",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-15T08:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca1d34b4_37b9cb2f",
+      "range": {
+        "startLine": 302,
+        "startChar": 36,
+        "endLine": 302,
+        "endChar": 47
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42d287a5_e5b6bb5f",
         "filename": "src/ic/binary-op-assembler.cc",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "792afa838dcbd300e7350f754dab19cd90494847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0890145_0a0e94d7",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-06-15T08:32:04Z",
+      "side": 1,
+      "message": "Done. Just for completeness sake this adds another 80 bytes for sub and div and performance should not be impacted. This makes it cleaner so I think this is better.",
+      "parentUuid": "42d287a5_e5b6bb5f",
+      "range": {
+        "startLine": 461,
+        "startChar": 31,
+        "endLine": 461,
+        "endChar": 47
+      },
+      "revId": "792afa838dcbd300e7350f754dab19cd90494847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
