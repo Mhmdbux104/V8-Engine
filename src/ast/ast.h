@@ -2434,6 +2434,16 @@ class Assignment final : public Expression {
     bit_field_ = StoreModeField::update(bit_field_, mode);
   }
 
+  // The assignment was generated as part of block-scoped sloppy-mode
+  // function hoisting, see
+  // ES#sec-block-level-function-declarations-web-legacy-compatibility-semantics
+  bool is_sloppy_hoisting() const {
+    return IsSloppyHoistingField::decode(bit_field_);
+  }
+  void set_is_sloppy_hoisting() {
+    bit_field_ = IsSloppyHoistingField::update(bit_field_, true);
+  }
+
   void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
                            FeedbackSlotCache* cache);
   FeedbackSlot AssignmentSlot() const { return slot_; }
@@ -2453,6 +2463,7 @@ class Assignment final : public Expression {
   class StoreModeField
       : public BitField<KeyedAccessStoreMode, KeyTypeField::kNext, 3> {};
   class TokenField : public BitField<Token::Value, StoreModeField::kNext, 7> {};
+  class IsSloppyHoistingField : public BitField<bool, TokenField::kNext, 1> {};
 
   FeedbackSlot slot_;
   Expression* target_;
