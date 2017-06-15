@@ -8899,6 +8899,10 @@ class Internals {
             kHeapObjectTag);
   }
 
+  V8_INLINE static bool HasSmiTag(const internal::Object* value) {
+    return ((reinterpret_cast<intptr_t>(value) & kSmiTagMask) == kSmiTag);
+  }
+
   V8_INLINE static int SmiValue(const internal::Object* value) {
     return PlatformSmiTagging::SmiToInt(value);
   }
