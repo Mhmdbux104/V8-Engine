@@ -22,6 +22,30 @@
       "revId": "ada1731721efbbf0cec3af522b3cd16050d9e645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c1299cd_6b81170f",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-15T14:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b937454f_a4508139",
+      "range": {
+        "startLine": 359,
+        "startChar": 38,
+        "endLine": 359,
+        "endChar": 46
+      },
+      "revId": "ada1731721efbbf0cec3af522b3cd16050d9e645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
