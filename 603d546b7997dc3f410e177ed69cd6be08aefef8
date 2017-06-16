@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7a25918_fcbeab75",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-06-16T23:59:30Z",
+      "side": 1,
+      "message": "I forgot to remove these lines. PartialSerialize... issue is gone with that.",
+      "range": {
+        "startLine": 1836,
+        "startChar": 3,
+        "endLine": 1839,
+        "endChar": 74
+      },
+      "revId": "603d546b7997dc3f410e177ed69cd6be08aefef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
