@@ -257,8 +257,10 @@ class CppLintProcessor(SourceFileProcessor):
       sys.exit(1)
 
     command = [sys.executable, cpplint, '--filter', filters]
+    commands = []
+    for file in files:
+      commands.append(command + [file])
 
-    commands = join([command + [file] for file in files])
     count = multiprocessing.cpu_count()
     pool = multiprocessing.Pool(count)
     try:
