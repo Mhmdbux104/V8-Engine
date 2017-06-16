@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62ee3e05_5974af1f",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-16T11:29:42Z",
+      "side": 1,
+      "message": "It\u0027s kinda odd to have two stacktypes in this single class. Should we implement the incumbent stack with a separate subclass?",
+      "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83354227_cafef8e7",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-16T11:29:42Z",
+      "side": 1,
+      "message": "This is just the backup stack though right? What about naming it accordingly?",
+      "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910453a3_71b0f427",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-16T11:29:42Z",
+      "side": 1,
+      "message": "If we track it separately, we don\u0027t need this check.",
+      "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b7a7f3a_8b32e9ae",
+        "filename": "src/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-16T11:29:42Z",
+      "side": 1,
+      "message": "Can you add a comment here explaining what it\u0027s doing?",
+      "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
