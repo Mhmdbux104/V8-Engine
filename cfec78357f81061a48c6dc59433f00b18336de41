@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13abd654_bcf95060",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-16T10:57:47Z",
+      "side": 1,
+      "message": "Here and below: I used a default value to avoid changing all the call sites. Let me know if you would like to have them changed too in this CL.",
+      "range": {
+        "startLine": 24,
+        "startChar": 23,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "cfec78357f81061a48c6dc59433f00b18336de41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be61d049_b530d54a",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-16T10:57:47Z",
+      "side": 1,
+      "message": "Let me know if you prefer this style or out of line definitions using template specializations, e.g.,\ntemplate \u003c\u003e Bucket SlotSet::LoadBucket\u003cAccessMode::ATOMIC\u003e(){ ... }\ntemplate \u003c\u003e Bucket SlotSet::LoadBucket\u003cAccessMode::NON_ATOMIC\u003e(){ ... }",
+      "range": {
+        "startLine": 276,
+        "startChar": 8,
+        "endLine": 276,
+        "endChar": 19
+      },
+      "revId": "cfec78357f81061a48c6dc59433f00b18336de41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0463d4e2_e36485c7",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-16T10:57:47Z",
+      "side": 1,
+      "message": "Should we go back to base::AtomicWord for slot_set_?",
+      "range": {
+        "startLine": 451,
+        "startChar": 66,
+        "endLine": 451,
+        "endChar": 71
+      },
+      "revId": "cfec78357f81061a48c6dc59433f00b18336de41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
