@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fec81ada_86e8df0e",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8903,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-16T14:05:47Z",
+      "side": 1,
+      "message": "Can you just use HAS_SMI_TAG in globals.h instead?",
+      "range": {
+        "startLine": 8903,
+        "startChar": 13,
+        "endLine": 8903,
+        "endChar": 29
+      },
+      "revId": "c21c0fdf1a1e45e5a8f5496d338199cb026b09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9148861c_b853d8be",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-16T14:05:47Z",
+      "side": 1,
+      "message": "Could you add a comment here to avoid using the frame-\u003eGetXXX functions since they call ::cast which has a DCHECK which dereferences the heap.",
+      "range": {
+        "startLine": 250,
+        "startChar": 9,
+        "endLine": 250,
+        "endChar": 23
+      },
+      "revId": "c21c0fdf1a1e45e5a8f5496d338199cb026b09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
