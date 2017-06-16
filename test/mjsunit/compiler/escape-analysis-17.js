@@ -14,6 +14,9 @@ function foo() {
     x = a.x + 0.5;
     x = a.x % 0.5;
     x = Math.abs(a.x);
+    x = a.x < 6;
+    x = a.x == 7;
+    x = a.x <= 8;
     a = b;
   }
   return x;
