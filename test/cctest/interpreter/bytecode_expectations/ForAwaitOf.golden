@@ -1056,7 +1056,7 @@ bytecodes: [
                 B(Star), R(18),
                 B(CallProperty0), R(18), R(17), U8(7),
                 B(JumpIfJSReceiver), U8(7),
-                B(CallRuntime), U16(Runtime::kThrowSymbolIteratorInvalid), R(0), U8(0),
+                B(CallRuntime), U16(Runtime::kThrowCalledNonCallable), R(17), U8(1),
                 B(Star), R(2),
   /*   59 S> */ B(LdaNamedProperty), R(2), U8(3), U8(11),
                 B(Star), R(17),
