@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8570dd1_332800dd",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T12:07:37Z",
+      "side": 1,
+      "message": "I wonder what the impact is on packed object elements.\nYou\u0027d probably be fine to just bail out to the runtime for the large-object case.",
+      "revId": "5d52c28d51d90fb59a84acd4a4f674550cf79500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
