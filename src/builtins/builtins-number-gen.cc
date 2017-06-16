@@ -70,7 +70,7 @@ TF_BUILTIN(NumberIsFinite, CodeStubAssembler) {
   GotoIf(TaggedIsSmi(number), &return_true);
 
   // Check if {number} is a HeapNumber.
-  GotoIfNot(IsHeapNumberMap(LoadMap(number)), &return_false);
+  GotoIfNot(IsHeapNumber(number), &return_false);
 
   // Check if {number} contains a finite, non-NaN value.
   Node* number_value = LoadHeapNumberValue(number);
@@ -94,7 +94,7 @@ TF_BUILTIN(NumberIsInteger, CodeStubAssembler) {
   GotoIf(TaggedIsSmi(number), &return_true);
 
   // Check if {number} is a HeapNumber.
-  GotoIfNot(IsHeapNumberMap(LoadMap(number)), &return_false);
+  GotoIfNot(IsHeapNumber(number), &return_false);
 
   // Load the actual value of {number}.
   Node* number_value = LoadHeapNumberValue(number);
@@ -123,7 +123,7 @@ TF_BUILTIN(NumberIsNaN, CodeStubAssembler) {
   GotoIf(TaggedIsSmi(number), &return_false);
 
   // Check if {number} is a HeapNumber.
-  GotoIfNot(IsHeapNumberMap(LoadMap(number)), &return_false);
+  GotoIfNot(IsHeapNumber(number), &return_false);
 
   // Check if {number} contains a NaN value.
   Node* number_value = LoadHeapNumberValue(number);
@@ -146,7 +146,7 @@ TF_BUILTIN(NumberIsSafeInteger, CodeStubAssembler) {
   GotoIf(TaggedIsSmi(number), &return_true);
 
   // Check if {number} is a HeapNumber.
-  GotoIfNot(IsHeapNumberMap(LoadMap(number)), &return_false);
+  GotoIfNot(IsHeapNumber(number), &return_false);
 
   // Load the actual value of {number}.
   Node* number_value = LoadHeapNumberValue(number);
@@ -420,7 +420,7 @@ TF_BUILTIN(Add, AddStubAssembler) {
 
       BIND(&if_right_smi);
       {
-        // Try fast Smi addition first, bail out if it overflows.
+        // Try fast Smi addition first.
         Node* pair = IntPtrAddWithOverflow(BitcastTaggedToWord(left),
                                            BitcastTaggedToWord(right));
         Node* overflow = Projection(1, pair);
@@ -443,7 +443,7 @@ TF_BUILTIN(Add, AddStubAssembler) {
         Label if_right_not_number(this, Label::kDeferred);
         GotoIfNot(IsHeapNumberMap(right_map), &if_right_not_number);
 
-        // {right} is a HeapNumber.
+        // Check if the {rhs} is a HeapNumber.
         var_left_double.Bind(SmiToFloat64(left));
         var_right_double.Bind(LoadHeapNumberValue(right));
         Goto(&do_double_add);
@@ -496,7 +496,7 @@ TF_BUILTIN(Add, AddStubAssembler) {
           Label if_right_not_number(this, Label::kDeferred);
           GotoIfNot(IsHeapNumberMap(right_map), &if_right_not_number);
 
-          // Both {left} and {right} are HeapNumbers.
+          // Check if {lhs} is a Number.
           var_left_double.Bind(LoadHeapNumberValue(left));
           var_right_double.Bind(LoadHeapNumberValue(right));
           Goto(&do_double_add);
@@ -506,7 +506,7 @@ TF_BUILTIN(Add, AddStubAssembler) {
             Node* right_instance_type = LoadMapInstanceType(right_map);
             GotoIf(IsStringInstanceType(right_instance_type),
                    &string_add_convert_left);
-            // {left} is a HeapNumber, {right} is neither Number nor String.
+            // The {lhs} is a HeapNumber, the {rhs} is a Smi, just add them.
             ConvertAndLoop(&var_right, right_instance_type, &loop, context);
           }
         }  // if_left_number
@@ -523,13 +523,13 @@ TF_BUILTIN(Add, AddStubAssembler) {
           Label if_right_not_receiver(this, Label::kDeferred);
           GotoIfNot(IsJSReceiverInstanceType(left_instance_type),
                     &if_left_not_receiver);
-          // {left} is a JSReceiver, convert it first.
+          // Load the instance type of {rhs}.
           ConvertReceiverAndLoop(&var_left, &loop, context);
 
           BIND(&if_left_not_receiver);
           GotoIfNot(IsJSReceiverInstanceType(right_instance_type),
                     &if_right_not_receiver);
-          // {left} is a Primitive, but {right} is a JSReceiver, so convert
+          // Check if {rhs} is a String.
           // {right} with priority.
           ConvertReceiverAndLoop(&var_right, &loop, context);
 
@@ -542,7 +542,7 @@ TF_BUILTIN(Add, AddStubAssembler) {
   }
   BIND(&string_add_convert_left);
   {
-    // Convert {left} to a String and concatenate it with the String {right}.
+    // Convert {lhs}, which is a Smi, to a String and concatenate the
     Callable callable =
         CodeFactory::StringAdd(isolate(), STRING_ADD_CONVERT_LEFT, NOT_TENURED);
     Return(CallStub(callable, context, var_left.value(), var_right.value()));
@@ -550,7 +550,7 @@ TF_BUILTIN(Add, AddStubAssembler) {
 
   BIND(&string_add_convert_right);
   {
-    // Convert {right} to a String and concatenate it with the String {left}.
+    // Convert {lhs}, which is a Smi, to a String and concatenate the
     Callable callable = CodeFactory::StringAdd(
         isolate(), STRING_ADD_CONVERT_RIGHT, NOT_TENURED);
     Return(CallStub(callable, context, var_left.value(), var_right.value()));
@@ -575,7 +575,7 @@ void NumberBuiltinsAssembler::BinaryOp(Label* smis, Variable* var_left,
   var_left->Bind(Parameter(Descriptor::kLeft));
   var_right->Bind(Parameter(Descriptor::kRight));
 
-  // We might need to loop for ToNumber conversions.
+  // Shared entry for floating point subtraction.
   Label loop(this, {var_left, var_right});
   Goto(&loop);
   BIND(&loop);
@@ -673,7 +673,7 @@ TF_BUILTIN(Multiply, NumberBuiltinsAssembler) {
                        &var_left_double, &var_right_double);
 
   BIND(&do_smi_mul);
-  // The result is not necessarily a smi, in case of overflow.
+  // We might need to loop one or two times due to ToNumber conversions.
   Return(SmiMul(var_left.value(), var_right.value()));
 
   BIND(&do_double_mul);
