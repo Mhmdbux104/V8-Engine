@@ -335,6 +335,7 @@ namespace internal {
   F(ThrowInvalidTypedArrayAlignment, 2, 1)         \
   F(ThrowIteratorResultNotAnObject, 1, 1)          \
   F(ThrowSymbolIteratorInvalid, 0, 1)              \
+  F(ThrowNotIterable, 0, 1)                        \
   F(ThrowNonCallableInInstanceOfCheck, 0, 1)       \
   F(ThrowNonObjectInInstanceOfCheck, 0, 1)         \
   F(ThrowNotConstructor, 1, 1)                     \

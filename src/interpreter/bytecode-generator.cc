@@ -3452,6 +3452,7 @@ void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
 }
 
 void BytecodeGenerator::VisitGetIterator(GetIterator* expr) {
+  builder()->SetExpressionPosition(expr);
   FeedbackSlot load_slot = expr->IteratorPropertyFeedbackSlot();
   FeedbackSlot call_slot = expr->IteratorCallFeedbackSlot();
 
@@ -3507,14 +3508,21 @@ void BytecodeGenerator::VisitGetIterator(GetIterator* expr) {
         .LoadIteratorProperty(obj, feedback_index(load_slot))
         .StoreAccumulatorInRegister(method);
 
+    BytecodeLabel not_iterable;
+    builder()->JumpIfUndefined(&not_iterable);
+
     // Let iterator be Call(method, obj).
     builder()->CallProperty(method, args, feedback_index(call_slot));
 
     // If Type(iterator) is not Object, throw a TypeError exception.
-    BytecodeLabel no_type_error;
-    builder()->JumpIfJSReceiver(&no_type_error);
+    BytecodeLabel done;
+    builder()->JumpIfJSReceiver(&done);
     builder()->CallRuntime(Runtime::kThrowSymbolIteratorInvalid);
-    builder()->Bind(&no_type_error);
+
+    builder()->Bind(&not_iterable);
+    builder()->CallRuntime(Runtime::kThrowNotIterable, obj);
+
+    builder()->Bind(&done);
   }
 }
 
