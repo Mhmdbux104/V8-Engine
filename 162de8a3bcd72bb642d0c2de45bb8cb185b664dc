@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8c8e5393_1b88868f",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-16T15:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03535c99_953468e7",
+      "revId": "162de8a3bcd72bb642d0c2de45bb8cb185b664dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0265831d_88123b55",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e9f6efba_8510770d",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2247,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-16T15:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0265831d_88123b55",
+      "revId": "162de8a3bcd72bb642d0c2de45bb8cb185b664dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9aec678_21354047",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "162de8a3bcd72bb642d0c2de45bb8cb185b664dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9be3686_9bc818c9",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-16T15:00:26Z",
+      "side": 1,
+      "message": "We\u0027re not in a block after the Goto in IteratorCloseOnException, so it\u0027s not possible to add the Throw opcode without adding more branching. I don\u0027t think it\u0027s worth it, just makes the graph bigger for no reason",
+      "parentUuid": "c9aec678_21354047",
+      "revId": "162de8a3bcd72bb642d0c2de45bb8cb185b664dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
