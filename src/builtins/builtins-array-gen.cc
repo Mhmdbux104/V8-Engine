@@ -2452,7 +2452,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
 
     StoreMapNoWriteBarrier(entry, map);
     StoreObjectFieldRoot(entry, JSArray::kPropertiesOffset,
-                         Heap::kEmptyFixedArrayRootIndex);
+                         Heap::kEmptyPropertiesArrayRootIndex);
     StoreObjectFieldNoWriteBarrier(entry, JSArray::kElementsOffset, elements);
     StoreObjectFieldNoWriteBarrier(entry, JSArray::kLengthOffset,
                                    SmiConstant(Smi::FromInt(2)));
@@ -2468,7 +2468,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
                                    Context::ITERATOR_RESULT_MAP_INDEX);
     StoreMapNoWriteBarrier(result, map);
     StoreObjectFieldRoot(result, JSIteratorResult::kPropertiesOffset,
-                         Heap::kEmptyFixedArrayRootIndex);
+                         Heap::kEmptyPropertiesArrayRootIndex);
     StoreObjectFieldRoot(result, JSIteratorResult::kElementsOffset,
                          Heap::kEmptyFixedArrayRootIndex);
     StoreObjectFieldNoWriteBarrier(result, JSIteratorResult::kValueOffset,
