@@ -446,9 +446,10 @@ class MemoryChunk {
 
   inline void set_skip_list(SkipList* skip_list) { skip_list_ = skip_list; }
 
-  template <RememberedSetType type>
+  template <RememberedSetType type, AccessMode access_mode = AccessMode::ATOMIC>
   SlotSet* slot_set() {
-    return slot_set_[type].Value();
+    if (access_mode == AccessMode::ATOMIC) return slot_set_[type].Value();
+    return reinterpret_cast<SlotSet**>(slot_set_)[type];
   }
 
   template <RememberedSetType type>
