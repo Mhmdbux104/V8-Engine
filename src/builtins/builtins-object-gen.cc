@@ -461,7 +461,7 @@ TF_BUILTIN(ObjectCreate, ObjectBuiltinsAssembler) {
 
     BIND(&non_null_proto);
     {
-      properties.Bind(EmptyFixedArrayConstant());
+      properties.Bind(EmptyPropertiesArrayConstant());
       Node* object_function =
           LoadContextElement(context, Context::OBJECT_FUNCTION_INDEX);
       Node* object_function_map = LoadObjectField(
