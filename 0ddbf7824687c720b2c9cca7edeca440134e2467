@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1744a473_df40bdaa",
+        "filename": "src/base/atomic-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-06-16T08:18:13Z",
+      "side": 1,
+      "message": "I will try this in subsequent CL.",
+      "parentUuid": "610b50d0_9b2e1fa9",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 16
+      },
+      "revId": "0ddbf7824687c720b2c9cca7edeca440134e2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ddd9f4b_42bd4a65",
         "filename": "src/base/atomic-utils.h",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6122e0b5_d6864e8d",
+        "filename": "src/base/atomic-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-06-16T08:18:13Z",
+      "side": 1,
+      "message": "Done. Yes, marking.h needs this.",
+      "parentUuid": "0ddd9f4b_42bd4a65",
+      "range": {
+        "startLine": 288,
+        "startChar": 14,
+        "endLine": 288,
+        "endChar": 21
+      },
+      "revId": "0ddbf7824687c720b2c9cca7edeca440134e2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "349929ba_22eaac7a",
         "filename": "src/heap/slot-set.h",
         "patchSetId": 3
@@ -83,6 +131,30 @@
       "writtenOn": "2017-06-14T19:51:33Z",
       "side": 1,
       "message": "Feel free to ignore: Just realized this while going through the slot set: We never need the bit_index but actually the bit_mask (1u \u003c\u003c bit_index). Should maybe SlotToIndices (after some rename) compute that?",
+      "range": {
+        "startLine": 56,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "0ddbf7824687c720b2c9cca7edeca440134e2467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3137ab43_6956e42a",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-06-16T08:18:13Z",
+      "side": 1,
+      "message": "Deferring it to subsequent CL to keep it simple.",
+      "parentUuid": "349929ba_22eaac7a",
       "range": {
         "startLine": 56,
         "startChar": 34,
