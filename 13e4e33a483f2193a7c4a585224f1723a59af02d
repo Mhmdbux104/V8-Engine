@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c5d1644_4586c29c",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-16T11:59:51Z",
+      "side": 1,
+      "message": "This migration already happens in DeepCopy/DeepWalk...",
+      "revId": "13e4e33a483f2193a7c4a585224f1723a59af02d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
