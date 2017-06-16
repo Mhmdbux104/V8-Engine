@@ -1,0 +1,5 @@
+*%(basename)s:5: TypeError: number is not iterable
+var [a] = 1;
+          ^
+TypeError: number is not iterable
+    at *%(basename)s:5:11
