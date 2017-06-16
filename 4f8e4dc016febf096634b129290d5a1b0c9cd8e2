@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0e3ea16_4c864d8c",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6645,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T12:09:59Z",
+      "side": 1,
+      "message": "I wonder whether having a Smi/Smi case would help allowing us to avoid the rather expensive double conversion in the first place.\nAdding yet-another-branch might not be worth the overhead though :P",
+      "revId": "4f8e4dc016febf096634b129290d5a1b0c9cd8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
