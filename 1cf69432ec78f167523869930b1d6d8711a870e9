@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08d1aa65_eb7d7524",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T12:45:13Z",
+      "side": 1,
+      "message": "What happens in the following case?\n\nfunction Custom() {};\nlet seen_keys \u003d [];\nCustom.prototype.set \u003d function(k,v) { seen_keys.push(k) };\nlet pairs \u003d [ [\u0027one\u0027, 1], [\u0027two\u0027, 2] ];\nlet instance \u003d Reflect.construct(Map, [pairs], Custom);\n%HeapObjectVerify(instance);\nassertEquals([\u0027one\u0027, \u0027two\u0027], seen_keys);\n\nYou\u0027d just smash in the dictionary backing store from what I can see.\nPlease add the above mjsunit test and ensure that var_result is a Map with an unmodified prototype chain.",
+      "revId": "1cf69432ec78f167523869930b1d6d8711a870e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf10ef7_620b0ee5",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T12:45:13Z",
+      "side": 1,
+      "message": "CSA_ASSERT(this, IsMap(var_result.value());",
+      "revId": "1cf69432ec78f167523869930b1d6d8711a870e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c5b44e_a81c32bb",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T12:45:13Z",
+      "side": 1,
+      "message": "this should be set_string()",
+      "revId": "1cf69432ec78f167523869930b1d6d8711a870e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
