@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03535c99_953468e7",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T12:04:53Z",
+      "side": 1,
+      "message": "Could you add a shared helper for this section on PromiseBuiltinsAssembler and use it as well in PromiseBuiltinsAssembler::PerformPromiseAll?",
+      "revId": "162de8a3bcd72bb642d0c2de45bb8cb185b664dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0265831d_88123b55",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2247,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T12:04:53Z",
+      "side": 1,
+      "message": "Could you add a helper method for this on PromiseBuiltinsAssembler to share the code with the same section in PromiseBuiltinsAssembler::PerformPromiseAll?",
+      "revId": "162de8a3bcd72bb642d0c2de45bb8cb185b664dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9aec678_21354047",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T12:04:53Z",
+      "side": 1,
+      "message": "could you add an `Unreachable();` here to make clear that we always jump to \u0026reject_promise?",
+      "revId": "162de8a3bcd72bb642d0c2de45bb8cb185b664dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
