@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68619b5a_31e3963a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-16T09:18:23Z",
+      "side": 1,
+      "message": "them",
+      "range": {
+        "startLine": 16,
+        "startChar": 63,
+        "endLine": 16,
+        "endChar": 67
+      },
+      "revId": "79e2f799fa4713674ae4cba4bc2b16b0a9beeed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab7b42e_baeaa557",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-16T09:18:23Z",
+      "side": 1,
+      "message": "Please remove these case blocks.",
+      "range": {
+        "startLine": 382,
+        "startChar": 6,
+        "endLine": 382,
+        "endChar": 7
+      },
+      "revId": "79e2f799fa4713674ae4cba4bc2b16b0a9beeed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24c57b3_3153d2e5",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-16T09:18:23Z",
+      "side": 1,
+      "message": "\u003d",
+      "range": {
+        "startLine": 408,
+        "startChar": 22,
+        "endLine": 408,
+        "endChar": 38
+      },
+      "revId": "79e2f799fa4713674ae4cba4bc2b16b0a9beeed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4a83e2_49f19d65",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-16T09:18:23Z",
+      "side": 1,
+      "message": "\u003d\n\nand below please.",
+      "range": {
+        "startLine": 456,
+        "startChar": 22,
+        "endLine": 456,
+        "endChar": 26
+      },
+      "revId": "79e2f799fa4713674ae4cba4bc2b16b0a9beeed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed2be95_050c162b",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-16T09:18:23Z",
+      "side": 1,
+      "message": "\u003d",
+      "range": {
+        "startLine": 474,
+        "startChar": 22,
+        "endLine": 474,
+        "endChar": 38
+      },
+      "revId": "79e2f799fa4713674ae4cba4bc2b16b0a9beeed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0462c638_d7be4594",
+        "filename": "src/ic/binary-op-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-16T09:18:23Z",
+      "side": 1,
+      "message": "const SmiOperation\u0026, const FloatOperation\u0026",
+      "revId": "79e2f799fa4713674ae4cba4bc2b16b0a9beeed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
