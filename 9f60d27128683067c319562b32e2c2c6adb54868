@@ -87,6 +87,24 @@
       "revId": "9f60d27128683067c319562b32e2c2c6adb54868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d12c4f3_10c44a6f",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T15:58:01Z",
+      "side": 1,
+      "message": "probably fine to load this on every loop...",
+      "parentUuid": "64fa10d2_85a8efb8",
+      "revId": "9f60d27128683067c319562b32e2c2c6adb54868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

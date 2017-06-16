@@ -104,6 +104,24 @@
       "revId": "162de8a3bcd72bb642d0c2de45bb8cb185b664dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c49a148_7ab158de",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-16T15:58:01Z",
+      "side": 1,
+      "message": "OK, makes sense.",
+      "parentUuid": "a9be3686_9bc818c9",
+      "revId": "162de8a3bcd72bb642d0c2de45bb8cb185b664dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
