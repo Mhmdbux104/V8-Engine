@@ -4,6 +4,8 @@
 
 #include "src/handles.h"
 
+#include <type_traits>
+
 #include "src/address-map.h"
 #include "src/base/logging.h"
 #include "src/identity-map.h"
@@ -11,6 +13,16 @@
 
 namespace v8 {
 namespace internal {
+
+// Handles should be trivially copyable so that they can be efficiently passed
+// by value. If they are not trivially copyable, they cannot be passed in
+// registers.
+static_assert(std::is_trivially_copyable<HandleBase>::value,
+              "HandleBase should be trivially copyable");
+static_assert(std::is_trivially_copyable<Handle<Object>>::value,
+              "Handle<Object> should be trivially copyable");
+static_assert(std::is_trivially_copyable<MaybeHandle<Object>>::value,
+              "MaybeHandle<Object> should be trivially copyable");
 
 #ifdef DEBUG
 bool HandleBase::IsDereferenceAllowed(DereferenceCheckMode mode) const {
