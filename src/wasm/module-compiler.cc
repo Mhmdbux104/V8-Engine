@@ -740,10 +740,6 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   // Reuse the compiled module (if no owner), otherwise clone.
   //--------------------------------------------------------------------------
   Handle<FixedArray> code_table;
-  // We keep around a copy of the old code table, because we'll be replacing
-  // imports for the new instance, and then we need the old imports to be
-  // able to relocate.
-  Handle<FixedArray> old_code_table;
   MaybeHandle<WasmInstanceObject> owner;
 
   TRACE("Starting new module instantiation\n");
@@ -771,7 +767,6 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
       // won't be mutated by possible finalizer runs.
       DCHECK(!owner.is_null());
       TRACE("Cloning from %d\n", original->instance_id());
-      old_code_table = original->code_table();
       compiled_module_ = WasmCompiledModule::Clone(isolate_, original);
       code_table = compiled_module_->code_table();
       // Avoid creating too many handles in the outer scope.
@@ -811,7 +806,6 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     } else {
       // There was no owner, so we can reuse the original.
       compiled_module_ = original;
-      old_code_table = factory->CopyFixedArray(compiled_module_->code_table());
       code_table = compiled_module_->code_table();
       TRACE("Reusing existing instance %d\n", compiled_module_->instance_id());
     }
