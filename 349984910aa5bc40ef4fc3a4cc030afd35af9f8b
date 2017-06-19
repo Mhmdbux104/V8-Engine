@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "7f295d6c_67b287de",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-19T14:21:29Z",
+      "side": 1,
+      "message": "Yeah I\u0027m thinking about it more for type checking. How about:\n enum class LookupHoistingMode { kNormal, kSloppy }\n\nor maybe kLegacySloppy or similar?",
+      "parentUuid": "3b06c3d6_c4f96eaf",
+      "range": {
+        "startLine": 2346,
+        "startChar": 48,
+        "endLine": 2346,
+        "endChar": 52
+      },
+      "revId": "349984910aa5bc40ef4fc3a4cc030afd35af9f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5a8a3c5_431462bc",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 8
