@@ -374,7 +374,7 @@ TF_BUILTIN(ToObject, CodeStubAssembler) {
   Node* js_value = Allocate(JSValue::kSize);
   StoreMapNoWriteBarrier(js_value, initial_map);
   StoreObjectFieldRoot(js_value, JSValue::kPropertiesOffset,
-                       Heap::kEmptyFixedArrayRootIndex);
+                       Heap::kEmptyPropertiesArrayRootIndex);
   StoreObjectFieldRoot(js_value, JSObject::kElementsOffset,
                        Heap::kEmptyFixedArrayRootIndex);
   StoreObjectField(js_value, JSValue::kValueOffset, object);

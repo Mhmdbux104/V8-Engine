@@ -87,7 +87,8 @@ ArgumentsBuiltinsAssembler::AllocateArgumentsObject(Node* map,
   Comment("Initialize arguments object");
   StoreMapNoWriteBarrier(result, map);
   Node* empty_fixed_array = LoadRoot(Heap::kEmptyFixedArrayRootIndex);
-  StoreObjectField(result, JSArray::kPropertiesOffset, empty_fixed_array);
+  Node* empty_properties_array = LoadRoot(Heap::kEmptyPropertiesArrayRootIndex);
+  StoreObjectField(result, JSArray::kPropertiesOffset, empty_properties_array);
   Node* smi_arguments_count = ParameterToTagged(arguments_count, mode);
   StoreObjectFieldNoWriteBarrier(result, JSArray::kLengthOffset,
                                  smi_arguments_count);

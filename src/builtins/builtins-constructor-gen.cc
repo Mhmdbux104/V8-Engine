@@ -108,9 +108,11 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewClosure(Node* shared_info,
   StoreMapNoWriteBarrier(result, function_map);
 
   // Initialize the rest of the function.
-  Node* empty_fixed_array = HeapConstant(factory->empty_fixed_array());
+  Node* empty_properties_array =
+      HeapConstant(factory->empty_properties_array());
   StoreObjectFieldNoWriteBarrier(result, JSObject::kPropertiesOffset,
-                                 empty_fixed_array);
+                                 empty_properties_array);
+  Node* empty_fixed_array = HeapConstant(factory->empty_fixed_array());
   StoreObjectFieldNoWriteBarrier(result, JSObject::kElementsOffset,
                                  empty_fixed_array);
   Node* literals_cell = LoadFixedArrayElement(
@@ -268,7 +270,7 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewObject(Node* context,
   Label instantiate_map(this), allocate_properties(this);
   GotoIf(IsDictionaryMap(initial_map), &allocate_properties);
   {
-    properties.Bind(EmptyFixedArrayConstant());
+    properties.Bind(EmptyPropertiesArrayConstant());
     Goto(&instantiate_map);
   }
   BIND(&allocate_properties);
