@@ -150,9 +150,10 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
   StoreObjectFieldNoWriteBarrier(bound_function,
                                  JSBoundFunction::kBoundArgumentsOffset,
                                  argument_array.value());
-  Node* empty_fixed_array = EmptyFixedArrayConstant();
+  Node* empty_properties_array = EmptyPropertiesArrayConstant();
   StoreObjectFieldNoWriteBarrier(bound_function, JSObject::kPropertiesOffset,
-                                 empty_fixed_array);
+                                 empty_properties_array);
+  Node* empty_fixed_array = EmptyFixedArrayConstant();
   StoreObjectFieldNoWriteBarrier(bound_function, JSObject::kElementsOffset,
                                  empty_fixed_array);
 

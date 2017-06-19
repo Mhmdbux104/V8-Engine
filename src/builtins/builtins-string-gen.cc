@@ -1706,7 +1706,7 @@ TF_BUILTIN(StringPrototypeIterator, CodeStubAssembler) {
   Node* iterator = Allocate(JSStringIterator::kSize);
   StoreMapNoWriteBarrier(iterator, map);
   StoreObjectFieldRoot(iterator, JSValue::kPropertiesOffset,
-                       Heap::kEmptyFixedArrayRootIndex);
+                       Heap::kEmptyPropertiesArrayRootIndex);
   StoreObjectFieldRoot(iterator, JSObject::kElementsOffset,
                        Heap::kEmptyFixedArrayRootIndex);
   StoreObjectFieldNoWriteBarrier(iterator, JSStringIterator::kStringOffset,
@@ -1828,7 +1828,7 @@ TF_BUILTIN(StringIteratorPrototypeNext, StringBuiltinsAssembler) {
     Node* result = Allocate(JSIteratorResult::kSize);
     StoreMapNoWriteBarrier(result, map);
     StoreObjectFieldRoot(result, JSIteratorResult::kPropertiesOffset,
-                         Heap::kEmptyFixedArrayRootIndex);
+                         Heap::kEmptyPropertiesArrayRootIndex);
     StoreObjectFieldRoot(result, JSIteratorResult::kElementsOffset,
                          Heap::kEmptyFixedArrayRootIndex);
     StoreObjectFieldNoWriteBarrier(result, JSIteratorResult::kValueOffset,
