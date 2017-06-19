@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29618d60_df18da52",
+        "filename": "test/cctest/test-assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6193,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-19T07:58:20Z",
+      "side": 1,
+      "message": "remove this and add fields wd_lo and and wd_hi to TestCaseMsaVector. Then initialize it with the rest of the fields in MSA_vector test``",
+      "revId": "aeab0c6593d6fcba88d4ff6f69ff53f759b34da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ecb2e37_df481de1",
+        "filename": "test/cctest/test-assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6216,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-19T07:58:20Z",
+      "side": 1,
+      "message": "nice :)",
+      "revId": "aeab0c6593d6fcba88d4ff6f69ff53f759b34da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67991949_c4fc54ea",
+        "filename": "test/cctest/test-assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6254,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-19T07:58:20Z",
+      "side": 1,
+      "message": "Undefine LOAD_W_REG immediately after the last usage",
+      "revId": "aeab0c6593d6fcba88d4ff6f69ff53f759b34da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
