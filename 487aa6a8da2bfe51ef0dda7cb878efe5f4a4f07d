@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac098f3c_466625c3",
+        "filename": "src/handles.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-19T15:06:05Z",
+      "side": 1,
+      "message": "Can you please move this to src/base/macros.h, and place a TODO to replace it once we require gcc \u003e\u003d 5.0?",
+      "revId": "487aa6a8da2bfe51ef0dda7cb878efe5f4a4f07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23cc5473_3a6e9441",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-19T15:06:05Z",
+      "side": 1,
+      "message": "I would prefer to just remove the assignment. The intent would still be clear IMO.",
+      "revId": "487aa6a8da2bfe51ef0dda7cb878efe5f4a4f07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
