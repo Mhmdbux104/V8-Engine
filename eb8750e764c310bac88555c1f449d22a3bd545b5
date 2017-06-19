@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95dd5ce1_19f6c038",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4156,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-19T15:15:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the need of this DCHECK.",
+      "parentUuid": "0ebd0342_ec66d71b",
+      "range": {
+        "startLine": 4156,
+        "startChar": 13,
+        "endLine": 4156,
+        "endChar": 44
+      },
+      "revId": "eb8750e764c310bac88555c1f449d22a3bd545b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59c61ebc_ad908c4f",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-19T11:40:16Z",
       "side": 1,
       "message": "I\u0027m still confused about when this can happen, since you cancel some of the \"name is nullptr\" changes in this CL...",
+      "range": {
+        "startLine": 4163,
+        "startChar": 9,
+        "endLine": 4163,
+        "endChar": 29
+      },
+      "revId": "eb8750e764c310bac88555c1f449d22a3bd545b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6a9576f_a06ac121",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4163,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-19T15:15:05Z",
+      "side": 1,
+      "message": "Indeed. Added a dcheck with a comment.",
+      "parentUuid": "59c61ebc_ad908c4f",
       "range": {
         "startLine": 4163,
         "startChar": 9,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f42927c5_965db0e9",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4169,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-19T15:15:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3cc0bd3b_70803f69",
+      "range": {
+        "startLine": 4159,
+        "startChar": 2,
+        "endLine": 4169,
+        "endChar": 39
+      },
+      "revId": "eb8750e764c310bac88555c1f449d22a3bd545b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "802759e3_180373d6",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 5
@@ -115,6 +187,30 @@
       "revId": "eb8750e764c310bac88555c1f449d22a3bd545b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc731404_9f705fa9",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4203,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-19T15:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802759e3_180373d6",
+      "range": {
+        "startLine": 4203,
+        "startChar": 6,
+        "endLine": 4203,
+        "endChar": 14
+      },
+      "revId": "eb8750e764c310bac88555c1f449d22a3bd545b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
