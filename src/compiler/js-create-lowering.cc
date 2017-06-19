@@ -169,8 +169,14 @@ bool IsFastLiteral(Handle<JSObject> boilerplate, int max_depth,
   }
 
   // TODO(turbofan): Do we want to support out-of-object properties?
-  Handle<FixedArray> properties(boilerplate->properties(), isolate);
-  if (properties->length() > 0) return false;
+  if (boilerplate->HasPropertiesArrayStore() &&
+      boilerplate->properties_array()->length() > 0) {
+    return false;
+  }
+  if (boilerplate->HasPropertiesDictionaryStore() &&
+      boilerplate->properties_dictionary()->length() > 0) {
+    return false;
+  }
 
   // Check the in-object properties.
   Handle<DescriptorArray> descriptors(
@@ -274,7 +280,7 @@ Reduction JSCreateLowering::ReduceJSCreate(Node* node) {
       a.Allocate(instance_size);
       a.Store(AccessBuilder::ForMap(), initial_map);
       a.Store(AccessBuilder::ForJSObjectProperties(),
-              jsgraph()->EmptyFixedArrayConstant());
+              jsgraph()->EmptyPropertiesArrayConstant());
       a.Store(AccessBuilder::ForJSObjectElements(),
               jsgraph()->EmptyFixedArrayConstant());
       for (int i = 0; i < initial_map->GetInObjectProperties(); ++i) {
@@ -326,7 +332,7 @@ Reduction JSCreateLowering::ReduceJSCreateArguments(Node* node) {
                 handle(native_context()->sloppy_arguments_map(), isolate()));
             // Actually allocate and initialize the arguments object.
             AllocationBuilder a(jsgraph(), effect, control);
-            Node* properties = jsgraph()->EmptyFixedArrayConstant();
+            Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
             STATIC_ASSERT(JSSloppyArgumentsObject::kSize == 5 * kPointerSize);
             a.Allocate(JSSloppyArgumentsObject::kSize);
             a.Store(AccessBuilder::ForMap(), arguments_map);
@@ -372,7 +378,7 @@ Reduction JSCreateLowering::ReduceJSCreateArguments(Node* node) {
               handle(native_context()->strict_arguments_map(), isolate()));
           // Actually allocate and initialize the arguments object.
           AllocationBuilder a(jsgraph(), effect, control);
-          Node* properties = jsgraph()->EmptyFixedArrayConstant();
+          Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
           STATIC_ASSERT(JSStrictArgumentsObject::kSize == 4 * kPointerSize);
           a.Allocate(JSStrictArgumentsObject::kSize);
           a.Store(AccessBuilder::ForMap(), arguments_map);
@@ -417,7 +423,7 @@ Reduction JSCreateLowering::ReduceJSCreateArguments(Node* node) {
               native_context()->js_array_fast_elements_map_index(), isolate()));
           // Actually allocate and initialize the jsarray.
           AllocationBuilder a(jsgraph(), effect, control);
-          Node* properties = jsgraph()->EmptyFixedArrayConstant();
+          Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
           STATIC_ASSERT(JSArray::kSize == 4 * kPointerSize);
           a.Allocate(JSArray::kSize);
           a.Store(AccessBuilder::ForMap(), jsarray_map);
@@ -470,7 +476,7 @@ Reduction JSCreateLowering::ReduceJSCreateArguments(Node* node) {
           isolate()));
       // Actually allocate and initialize the arguments object.
       AllocationBuilder a(jsgraph(), effect, control);
-      Node* properties = jsgraph()->EmptyFixedArrayConstant();
+      Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
       int length = args_state_info.parameter_count() - 1;  // Minus receiver.
       STATIC_ASSERT(JSSloppyArgumentsObject::kSize == 5 * kPointerSize);
       a.Allocate(JSSloppyArgumentsObject::kSize);
@@ -499,7 +505,7 @@ Reduction JSCreateLowering::ReduceJSCreateArguments(Node* node) {
           handle(native_context()->strict_arguments_map(), isolate()));
       // Actually allocate and initialize the arguments object.
       AllocationBuilder a(jsgraph(), effect, control);
-      Node* properties = jsgraph()->EmptyFixedArrayConstant();
+      Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
       int length = args_state_info.parameter_count() - 1;  // Minus receiver.
       STATIC_ASSERT(JSStrictArgumentsObject::kSize == 4 * kPointerSize);
       a.Allocate(JSStrictArgumentsObject::kSize);
@@ -531,7 +537,7 @@ Reduction JSCreateLowering::ReduceJSCreateArguments(Node* node) {
           native_context()->js_array_fast_elements_map_index(), isolate()));
       // Actually allocate and initialize the jsarray.
       AllocationBuilder a(jsgraph(), effect, control);
-      Node* properties = jsgraph()->EmptyFixedArrayConstant();
+      Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
 
       // -1 to minus receiver
       int argument_count = args_state_info.parameter_count() - 1;
@@ -584,9 +590,10 @@ Reduction JSCreateLowering::ReduceJSCreateGeneratorObject(Node* node) {
     AllocationBuilder a(jsgraph(), effect, control);
     a.Allocate(initial_map->instance_size());
     Node* empty_fixed_array = jsgraph()->EmptyFixedArrayConstant();
+    Node* empty_properties_array = jsgraph()->EmptyPropertiesArrayConstant();
     Node* undefined = jsgraph()->UndefinedConstant();
     a.Store(AccessBuilder::ForMap(), initial_map);
-    a.Store(AccessBuilder::ForJSObjectProperties(), empty_fixed_array);
+    a.Store(AccessBuilder::ForJSObjectProperties(), empty_properties_array);
     a.Store(AccessBuilder::ForJSObjectElements(), empty_fixed_array);
     a.Store(AccessBuilder::ForJSGeneratorObjectContext(), context);
     a.Store(AccessBuilder::ForJSGeneratorObjectFunction(), closure);
@@ -649,7 +656,7 @@ Reduction JSCreateLowering::ReduceNewArray(Node* node, Node* length,
     elements = effect =
         AllocateElements(effect, control, elements_kind, capacity, pretenure);
   }
-  Node* properties = jsgraph()->EmptyFixedArrayConstant();
+  Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
 
   // Perform the allocation of the actual JSArray object.
   AllocationBuilder a(jsgraph(), effect, control);
@@ -708,7 +715,7 @@ Reduction JSCreateLowering::ReduceNewArray(Node* node,
   // Setup elements, properties and length.
   Node* elements = effect =
       AllocateElements(effect, control, elements_kind, values, pretenure);
-  Node* properties = jsgraph()->EmptyFixedArrayConstant();
+  Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
   Node* length = jsgraph()->Constant(static_cast<int>(values.size()));
 
   // Perform the allocation of the actual JSArray object.
@@ -923,7 +930,7 @@ Reduction JSCreateLowering::ReduceJSCreateIterResultObject(Node* node) {
   a.Allocate(JSIteratorResult::kSize);
   a.Store(AccessBuilder::ForMap(), iterator_result_map);
   a.Store(AccessBuilder::ForJSObjectProperties(),
-          jsgraph()->EmptyFixedArrayConstant());
+          jsgraph()->EmptyPropertiesArrayConstant());
   a.Store(AccessBuilder::ForJSObjectElements(),
           jsgraph()->EmptyFixedArrayConstant());
   a.Store(AccessBuilder::ForJSIteratorResultValue(), value);
@@ -941,7 +948,7 @@ Reduction JSCreateLowering::ReduceJSCreateKeyValueArray(Node* node) {
 
   Node* array_map = jsgraph()->HeapConstant(
       handle(native_context()->js_array_fast_elements_map_index()));
-  Node* properties = jsgraph()->EmptyFixedArrayConstant();
+  Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
   Node* length = jsgraph()->Constant(2);
 
   AllocationBuilder aa(jsgraph(), effect, graph()->start());
@@ -1309,7 +1316,7 @@ Node* JSCreateLowering::AllocateFastLiteral(
   }
 
   // Setup the properties backing store.
-  Node* properties = jsgraph()->EmptyFixedArrayConstant();
+  Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
 
   // Compute the in-object properties to store first (might have effects).
   Handle<Map> boilerplate_map(boilerplate->map(), isolate());

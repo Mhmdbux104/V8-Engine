@@ -309,9 +309,8 @@ Register PropertyHandlerCompiler::CheckPrototypes(
     } else if (current_map->is_dictionary_map()) {
       DCHECK(!current_map->IsJSGlobalProxyMap());  // Proxy maps are fast.
       DCHECK(name->IsUniqueName());
-      DCHECK(current.is_null() ||
-             current->property_dictionary()->FindEntry(name) ==
-                 NameDictionary::kNotFound);
+      DCHECK(current.is_null() || current->properties_dictionary()->FindEntry(
+                                      name) == NameDictionary::kNotFound);
 
       if (depth > 1) {
         Handle<WeakCell> weak_cell =

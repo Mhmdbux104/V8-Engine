@@ -297,8 +297,8 @@ void LookupIterator::ReconfigureDataProperty(Handle<Object> value,
           dictionary, dictionary_entry(), value, details);
       cell->set_value(*value);
       property_details_ = cell->property_details();
-    } else {
-      Handle<NameDictionary> dictionary(holder->property_dictionary());
+    } else if (holder->HasPropertiesDictionaryStore()) {
+      Handle<NameDictionary> dictionary(holder->properties_dictionary());
       PropertyDetails original_details =
           dictionary->DetailsAt(dictionary_entry());
       int enumeration_index = original_details.dictionary_index();
@@ -408,13 +408,14 @@ void LookupIterator::ApplyTransitionToDataProperty(Handle<JSObject> receiver) {
     property_details_ = transition->GetLastDescriptorDetails();
     state_ = DATA;
   } else if (receiver->map()->is_dictionary_map()) {
-    Handle<NameDictionary> dictionary(receiver->property_dictionary(),
+    DCHECK(receiver->HasPropertiesDictionaryStore());
+    Handle<NameDictionary> dictionary(receiver->properties_dictionary(),
                                       isolate_);
     int entry;
     dictionary = NameDictionary::Add(dictionary, name(),
                                      isolate_->factory()->uninitialized_value(),
                                      property_details_, &entry);
-    receiver->set_properties(*dictionary);
+    receiver->set_properties_dictionary(*dictionary);
     // Reload details containing proper enumeration index value.
     property_details_ = dictionary->DetailsAt(entry);
     number_ = entry;
@@ -603,10 +604,12 @@ Handle<Object> LookupIterator::FetchValue() const {
     result = holder->global_dictionary()->ValueAt(number_);
     DCHECK(result->IsPropertyCell());
     result = PropertyCell::cast(result)->value();
-  } else if (!holder_->HasFastProperties()) {
-    result = holder_->property_dictionary()->ValueAt(number_);
+  } else if (!holder_->HasFastProperties() &&
+             holder_->HasPropertiesDictionaryStore()) {
+    result = holder_->properties_dictionary()->ValueAt(number_);
   } else if (property_details_.location() == kField) {
     DCHECK_EQ(kData, property_details_.kind());
+    DCHECK(holder_->HasFastProperties());
     Handle<JSObject> holder = GetHolder<JSObject>();
     FieldIndex field_index = FieldIndex::ForDescriptor(holder->map(), number_);
     return JSObject::FastPropertyAt(holder, property_details_.representation(),
@@ -756,7 +759,8 @@ void LookupIterator::WriteDataValue(Handle<Object> value,
     DCHECK(cell->IsPropertyCell());
     PropertyCell::cast(cell)->set_value(*value);
   } else {
-    NameDictionary* dictionary = holder->property_dictionary();
+    DCHECK(holder->HasPropertiesDictionaryStore());
+    NameDictionary* dictionary = holder->properties_dictionary();
     dictionary->ValueAtPut(dictionary_entry(), *value);
   }
 }
@@ -883,12 +887,14 @@ LookupIterator::State LookupIterator::LookupInRegularHolder(
     if (number == DescriptorArray::kNotFound) return NotFound(holder);
     number_ = static_cast<uint32_t>(number);
     property_details_ = descriptors->GetDetails(number_);
-  } else {
-    NameDictionary* dict = holder->property_dictionary();
+  } else if (holder->HasPropertiesDictionaryStore()) {
+    NameDictionary* dict = holder->properties_dictionary();
     int number = dict->FindEntry(name_);
     if (number == NameDictionary::kNotFound) return NotFound(holder);
     number_ = static_cast<uint32_t>(number);
     property_details_ = dict->DetailsAt(number_);
+  } else {
+    return NotFound(holder);
   }
   has_property_ = true;
   switch (property_details_.kind()) {
