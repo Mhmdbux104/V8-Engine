@@ -5059,10 +5059,10 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
       if (details.kind() != kData) continue;
       JSObject::AddProperty(to, key, value, details.attributes());
     }
-  } else {
+  } else if (from->HasPropertiesDictionaryStore()) {
     // Copy all keys and values in enumeration order.
     Handle<NameDictionary> properties =
-        Handle<NameDictionary>(from->property_dictionary());
+        Handle<NameDictionary>(from->properties_dictionary());
     Handle<FixedArray> key_indices =
         NameDictionary::IterationIndices(properties);
     for (int i = 0; i < key_indices->length(); i++) {
@@ -5084,6 +5084,9 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
       DCHECK_EQ(kData, details.kind());
       JSObject::AddProperty(to, key, value, details.attributes());
     }
+  } else {
+    // TODO(gsathya): Copy hash code.
+    UNREACHABLE();
   }
 }
 

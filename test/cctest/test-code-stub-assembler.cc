@@ -1417,17 +1417,18 @@ TEST(AllocateJSObjectFromMap) {
   };
 
 #define VERIFY(result, map_value, properties_value, elements_value) \
-  CHECK_EQ(result->map(), map_value);                               \
-  CHECK_EQ(result->properties(), properties_value);                 \
-  CHECK_EQ(result->elements(), elements_value);
 
   {
     Handle<Object> empty_fixed_array = factory->empty_fixed_array();
+    Handle<Object> empty_properties_array = factory->empty_properties_array();
     for (size_t i = 0; i < arraysize(maps); i++) {
       Handle<Map> map = maps[i];
       Handle<JSObject> result = Handle<JSObject>::cast(
-          ft.Call(map, empty_fixed_array, empty_fixed_array).ToHandleChecked());
-      VERIFY(result, *map, *empty_fixed_array, *empty_fixed_array);
+          ft.Call(map, empty_properties_array, empty_fixed_array)
+              .ToHandleChecked());
+      CHECK_EQ(result->map(), *map);
+      CHECK_EQ(result->properties_array(), *empty_properties_array);
+      CHECK_EQ(result->elements(), *empty_fixed_array);
       CHECK(result->HasFastProperties());
 #ifdef VERIFY_HEAP
       isolate->heap()->Verify();
@@ -1443,10 +1444,12 @@ TEST(AllocateJSObjectFromMap) {
     JSObject::NormalizeProperties(object, KEEP_INOBJECT_PROPERTIES, 0,
                                   "Normalize");
     Handle<JSObject> result = Handle<JSObject>::cast(
-        ft.Call(handle(object->map()), handle(object->properties()),
+        ft.Call(handle(object->map()), handle(object->properties_dictionary()),
                 handle(object->elements()))
             .ToHandleChecked());
-    VERIFY(result, object->map(), object->properties(), object->elements());
+    CHECK_EQ(result->map(), object->map());
+    CHECK_EQ(result->properties_dictionary(), object->properties_dictionary());
+    CHECK_EQ(result->elements(), object->elements());
     CHECK(!result->HasFastProperties());
 #ifdef VERIFY_HEAP
     isolate->heap()->Verify();
@@ -2298,7 +2301,7 @@ TEST(AllocateFunctionWithMapAndContext) {
       ft.Call(isolate->factory()->undefined_value()).ToHandleChecked();
   CHECK(result_obj->IsJSFunction());
   Handle<JSFunction> fun = Handle<JSFunction>::cast(result_obj);
-  CHECK_EQ(isolate->heap()->empty_fixed_array(), fun->properties());
+  CHECK_EQ(isolate->heap()->empty_properties_array(), fun->properties_array());
   CHECK_EQ(isolate->heap()->empty_fixed_array(), fun->elements());
   CHECK_EQ(isolate->heap()->undefined_cell(), fun->feedback_vector_cell());
   CHECK_EQ(isolate->heap()->the_hole_value(), fun->prototype_or_initial_map());

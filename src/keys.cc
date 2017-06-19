@@ -600,9 +600,9 @@ Maybe<bool> KeyAccumulator::CollectOwnPropertyNames(Handle<JSReceiver> receiver,
     } else if (object->IsJSGlobalObject()) {
       enum_keys = GetOwnEnumPropertyDictionaryKeys(
           isolate_, mode_, this, object, object->global_dictionary());
-    } else {
+    } else if (object->HasPropertiesDictionaryStore()) {
       enum_keys = GetOwnEnumPropertyDictionaryKeys(
-          isolate_, mode_, this, object, object->property_dictionary());
+          isolate_, mode_, this, object, object->properties_dictionary());
     }
     AddKeys(enum_keys, DO_NOT_CONVERT);
   } else {
@@ -621,9 +621,9 @@ Maybe<bool> KeyAccumulator::CollectOwnPropertyNames(Handle<JSReceiver> receiver,
     } else if (object->IsJSGlobalObject()) {
       GlobalDictionary::CollectKeysTo(
           handle(object->global_dictionary(), isolate_), this);
-    } else {
+    } else if (object->HasPropertiesDictionaryStore()) {
       NameDictionary::CollectKeysTo(
-          handle(object->property_dictionary(), isolate_), this);
+          handle(object->properties_dictionary(), isolate_), this);
     }
   }
   // Add the property keys from the interceptor.
@@ -698,10 +698,12 @@ Handle<FixedArray> KeyAccumulator::GetOwnEnumPropertyKeys(
     return GetOwnEnumPropertyDictionaryKeys(
         isolate, KeyCollectionMode::kOwnOnly, nullptr, object,
         object->global_dictionary());
-  } else {
+  } else if (object->HasPropertiesDictionaryStore()) {
     return GetOwnEnumPropertyDictionaryKeys(
         isolate, KeyCollectionMode::kOwnOnly, nullptr, object,
-        object->property_dictionary());
+        object->properties_dictionary());
+  } else {
+    return isolate->factory()->empty_fixed_array();
   }
 }
 
