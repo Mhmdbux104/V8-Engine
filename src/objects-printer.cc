@@ -81,6 +81,9 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {  // NOLINT
     case FIXED_ARRAY_TYPE:
       FixedArray::cast(this)->FixedArrayPrint(os);
       break;
+    case PROPERTIES_ARRAY_TYPE:
+      PropertiesArray::cast(this)->PropertiesArrayPrint(os);
+      break;
     case BYTE_ARRAY_TYPE:
       ByteArray::cast(this)->ByteArrayPrint(os);
       break;
@@ -309,8 +312,11 @@ bool JSObject::PrintProperties(std::ostream& os) {  // NOLINT
     return i > 0;
   } else if (IsJSGlobalObject()) {
     global_dictionary()->Print(os);
+  } else if (HasPropertiesDictionaryStore()) {
+    properties_dictionary()->Print(os);
   } else {
-    property_dictionary()->Print(os);
+    // TODO(gsathya): Print hash code.
+    UNREACHABLE();
   }
   return true;
 }
@@ -496,7 +502,13 @@ static void JSObjectPrintHeader(std::ostream& os, JSObject* obj,
 
 static void JSObjectPrintBody(std::ostream& os, JSObject* obj,  // NOLINT
                               bool print_elements = true) {
-  os << "\n - properties = " << Brief(obj->properties()) << " {";
+  os << "\n - properties = ";
+  if (obj->HasPropertiesArrayStore()) {
+    Brief(obj->properties_array());
+  } else if (obj->HasPropertiesDictionaryStore()) {
+    Brief(obj->properties_dictionary());
+  }
+  os << " {";
   if (obj->PrintProperties(os)) os << "\n ";
   os << "}\n";
   if (print_elements && obj->elements()->length() > 0) {
@@ -627,6 +639,16 @@ void FixedArray::FixedArrayPrint(std::ostream& os) {  // NOLINT
   os << "\n";
 }
 
+void PropertiesArray::PropertiesArrayPrint(std::ostream& os) {  // NOLINT
+  HeapObject::PrintHeader(os, "PropertiesArray");
+  os << "\n - map = " << Brief(map());
+  os << "\n - length: " << length();
+  for (int i = 0; i < length(); i++) {
+    os << "\n" << i << " : " << std::setw(8) << Brief(get(i));
+  }
+
+  os << "\n";
+}
 
 void FixedDoubleArray::FixedDoubleArrayPrint(std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "FixedDoubleArray");
