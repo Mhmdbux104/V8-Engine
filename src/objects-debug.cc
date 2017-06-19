@@ -87,6 +87,9 @@ void HeapObject::HeapObjectVerify() {
     case TRANSITION_ARRAY_TYPE:
       TransitionArray::cast(this)->TransitionArrayVerify();
       break;
+    case PROPERTIES_ARRAY_TYPE:
+      PropertiesArray::cast(this)->PropertiesArrayVerify();
+      break;
     case FREE_SPACE_TYPE:
       FreeSpace::cast(this)->FreeSpaceVerify();
       break;
@@ -331,13 +334,17 @@ bool JSObject::ElementsAreSafeToExamine() {
 
 
 void JSObject::JSObjectVerify() {
-  VerifyHeapPointer(properties());
   VerifyHeapPointer(elements());
+  VerifyPointer(properties());
 
   CHECK_IMPLIES(HasSloppyArgumentsElements(), IsJSArgumentsObject());
   if (HasFastProperties()) {
+    int properties_array_length = 0;
+    if (HasPropertiesArrayStore()) {
+      properties_array_length = properties_array()->length();
+    }
     int actual_unused_property_fields = map()->GetInObjectProperties() +
-                                        properties()->length() -
+                                        properties_array_length -
                                         map()->NextFreePropertyIndex();
     if (map()->unused_property_fields() != actual_unused_property_fields) {
       // There are two reasons why this can happen:
@@ -448,6 +455,12 @@ void FixedArray::FixedArrayVerify() {
   }
 }
 
+void PropertiesArray::PropertiesArrayVerify() {
+  for (int i = 0; i < length(); i++) {
+    Object* e = get(i);
+    VerifyPointer(e);
+  }
+}
 
 void FixedDoubleArray::FixedDoubleArrayVerify() {
   for (int i = 0; i < length(); i++) {
@@ -743,7 +756,11 @@ void JSGlobalProxy::JSGlobalProxyVerify() {
   JSObjectVerify();
   VerifyObjectField(JSGlobalProxy::kNativeContextOffset);
   // Make sure that this object has no properties, elements.
-  CHECK_EQ(0, properties()->length());
+  if (HasPropertiesArrayStore()) {
+    CHECK_EQ(0, PropertiesArray::cast(properties())->length());
+  } else if (HasPropertiesDictionaryStore()) {
+    CHECK_EQ(0, FixedArray::cast(properties())->length());
+  }
   CHECK_EQ(0, FixedArray::cast(elements())->length());
 }
 
@@ -751,7 +768,7 @@ void JSGlobalProxy::JSGlobalProxyVerify() {
 void JSGlobalObject::JSGlobalObjectVerify() {
   CHECK(IsJSGlobalObject());
   // Do not check the dummy global object for the builtins.
-  if (GlobalDictionary::cast(properties())->NumberOfElements() == 0 &&
+  if (global_dictionary()->NumberOfElements() == 0 &&
       elements()->length() == 0) {
     return;
   }
@@ -1419,8 +1436,8 @@ void JSObject::IncrementSpillStatistics(SpillInformation* info) {
     info->number_of_slow_used_properties_ += dict->NumberOfElements();
     info->number_of_slow_unused_properties_ +=
         dict->Capacity() - dict->NumberOfElements();
-  } else {
-    NameDictionary* dict = property_dictionary();
+  } else if (HasPropertiesDictionaryStore()) {
+    NameDictionary* dict = properties_dictionary();
     info->number_of_slow_used_properties_ += dict->NumberOfElements();
     info->number_of_slow_unused_properties_ +=
         dict->Capacity() - dict->NumberOfElements();

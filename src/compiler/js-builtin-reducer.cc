@@ -304,7 +304,7 @@ Reduction JSBuiltinReducer::ReduceArrayIterator(Handle<Map> receiver_map,
                             value, jsgraph()->Constant(map), effect, control);
   effect = graph()->NewNode(
       simplified()->StoreField(AccessBuilder::ForJSObjectProperties()), value,
-      jsgraph()->EmptyFixedArrayConstant(), effect, control);
+      jsgraph()->EmptyPropertiesArrayConstant(), effect, control);
   effect = graph()->NewNode(
       simplified()->StoreField(AccessBuilder::ForJSObjectElements()), value,
       jsgraph()->EmptyFixedArrayConstant(), effect, control);
@@ -1337,7 +1337,7 @@ Reduction JSBuiltinReducer::ReduceFunctionBind(Node* node) {
                               value, jsgraph()->Constant(map), effect, control);
     effect = graph()->NewNode(
         simplified()->StoreField(AccessBuilder::ForJSObjectProperties()), value,
-        jsgraph()->EmptyFixedArrayConstant(), effect, control);
+        jsgraph()->EmptyPropertiesArrayConstant(), effect, control);
     effect = graph()->NewNode(
         simplified()->StoreField(AccessBuilder::ForJSObjectElements()), value,
         jsgraph()->EmptyFixedArrayConstant(), effect, control);
@@ -1890,7 +1890,7 @@ Reduction JSBuiltinReducer::ReduceObjectCreate(Node* node) {
     return NoChange();
   }
   instance_map = Map::GetObjectCreateMap(prototype_const);
-  Node* properties = jsgraph()->EmptyFixedArrayConstant();
+  Node* properties = jsgraph()->EmptyPropertiesArrayConstant();
   if (instance_map->is_dictionary_map()) {
     // Allocated an empty NameDictionary as backing store for the properties.
     Handle<Map> map(isolate()->heap()->hash_table_map(), isolate());
@@ -2209,7 +2209,7 @@ Reduction JSBuiltinReducer::ReduceStringIterator(Node* node) {
                               value, map, effect, control);
     effect = graph()->NewNode(
         simplified()->StoreField(AccessBuilder::ForJSObjectProperties()), value,
-        jsgraph()->EmptyFixedArrayConstant(), effect, control);
+        jsgraph()->EmptyPropertiesArrayConstant(), effect, control);
     effect = graph()->NewNode(
         simplified()->StoreField(AccessBuilder::ForJSObjectElements()), value,
         jsgraph()->EmptyFixedArrayConstant(), effect, control);
