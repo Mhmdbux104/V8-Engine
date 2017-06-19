@@ -4334,7 +4334,6 @@ class ToSpaceUpdatingItem : public UpdatingItem {
   MarkingState marking_state_;
 };
 
-template <RememberedSetType type>
 class RememberedSetUpdatingItem : public UpdatingItem {
  public:
   explicit RememberedSetUpdatingItem(Heap* heap,
@@ -4400,11 +4399,12 @@ class RememberedSetUpdatingItem : public UpdatingItem {
   }
 
   void UpdateUntypedPointers() {
-    if (type == OLD_TO_NEW) {
+    if (chunk_->slot_set<OLD_TO_NEW>() != nullptr) {
       RememberedSet<OLD_TO_NEW>::Iterate(chunk_, [this](Address slot) {
         return CheckAndUpdateOldToNewSlot(slot);
       });
-    } else {
+    }
+    if (chunk_->slot_set<OLD_TO_OLD>() != nullptr) {
       RememberedSet<OLD_TO_OLD>::Iterate(chunk_, [](Address slot) {
         return UpdateSlot(reinterpret_cast<Object**>(slot));
       });
@@ -4413,7 +4413,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
 
   void UpdateTypedPointers() {
     Isolate* isolate = heap_->isolate();
-    if (type == OLD_TO_NEW) {
+    if (chunk_->typed_slot_set<OLD_TO_NEW>() != nullptr) {
       RememberedSet<OLD_TO_NEW>::IterateTyped(
           chunk_,
           [isolate, this](SlotType slot_type, Address host_addr, Address slot) {
@@ -4423,7 +4423,8 @@ class RememberedSetUpdatingItem : public UpdatingItem {
                       reinterpret_cast<Address>(slot));
                 });
           });
-    } else {
+    }
+    if (chunk_->typed_slot_set<OLD_TO_OLD>() != nullptr) {
       RememberedSet<OLD_TO_OLD>::IterateTyped(
           chunk_,
           [isolate](SlotType slot_type, Address host_addr, Address slot) {
@@ -4474,18 +4475,30 @@ int MarkCompactCollectorBase::CollectToSpaceUpdatingItems(
   return NumberOfParallelToSpacePointerUpdateTasks(pages);
 }
 
-template <RememberedSetType type>
 int MarkCompactCollectorBase::CollectRememberedSetUpdatingItems(
-    ItemParallelJob* job) {
+    ItemParallelJob* job, CollectRememberedSetItemsMode mode) {
   int pages = 0;
-  RememberedSet<type>::IterateMemoryChunks(
-      heap(), [this, &job, &pages](MemoryChunk* chunk) {
-        job->AddItem(new RememberedSetUpdatingItem<type>(heap(), this, chunk));
-        pages++;
+  if (mode == CollectRememberedSetItemsMode::kNewToOldAndOldToOld) {
+    RememberedSet<OLD_TO_OLD>::IterateMemoryChunks(
+        heap(), [this, &job, &pages](MemoryChunk* chunk) {
+          job->AddItem(new RememberedSetUpdatingItem(heap(), this, chunk));
+          pages++;
+        });
+  }
+  RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
+      heap(), [this, &job, &pages, mode](MemoryChunk* chunk) {
+        const bool contains_old_to_old_slots =
+            chunk->slot_set<OLD_TO_OLD>() != nullptr ||
+            chunk->typed_slot_set<OLD_TO_OLD>() != nullptr;
+        if (mode == CollectRememberedSetItemsMode::kNewToOld ||
+            !contains_old_to_old_slots) {
+          job->AddItem(new RememberedSetUpdatingItem(heap(), this, chunk));
+          pages++;
+        }
       });
-  if (pages == 0) return 0;
-  return NumberOfParallelPointerUpdateTasks(
-      pages, type == OLD_TO_NEW ? old_to_new_slots_ : -1);
+  return (pages == 0)
+             ? 0
+             : NumberOfParallelPointerUpdateTasks(pages, old_to_new_slots_);
 }
 
 void MarkCompactCollector::UpdatePointersAfterEvacuation() {
@@ -4496,12 +4509,9 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
                                &page_parallel_job_semaphore_);
 
   const int to_space_tasks = CollectToSpaceUpdatingItems(&updating_job);
-  const int remembered_set_tasks_old_new =
-      CollectRememberedSetUpdatingItems<OLD_TO_NEW>(&updating_job);
-  const int remembered_set_tasks_old_old =
-      CollectRememberedSetUpdatingItems<OLD_TO_OLD>(&updating_job);
-  const int num_tasks = Max(to_space_tasks, Max(remembered_set_tasks_old_new,
-                                                remembered_set_tasks_old_old));
+  const int remembered_set_tasks = CollectRememberedSetUpdatingItems(
+      &updating_job, CollectRememberedSetItemsMode::kNewToOldAndOldToOld);
+  const int num_tasks = Max(to_space_tasks, remembered_set_tasks);
   for (int i = 0; i < num_tasks; i++) {
     updating_job.AddTask(new PointersUpatingTask(isolate()));
   }
@@ -4541,8 +4551,8 @@ void MinorMarkCompactCollector::UpdatePointersAfterEvacuation() {
   SeedGlobalHandles<GlobalHandlesUpdatingItem>(isolate()->global_handles(),
                                                &updating_job);
   const int to_space_tasks = CollectToSpaceUpdatingItems(&updating_job);
-  const int remembered_set_tasks =
-      CollectRememberedSetUpdatingItems<OLD_TO_NEW>(&updating_job);
+  const int remembered_set_tasks = CollectRememberedSetUpdatingItems(
+      &updating_job, CollectRememberedSetItemsMode::kNewToOld);
   const int num_tasks = Max(to_space_tasks, remembered_set_tasks);
   for (int i = 0; i < num_tasks; i++) {
     updating_job.AddTask(new PointersUpatingTask(isolate()));
