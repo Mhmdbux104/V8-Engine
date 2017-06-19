@@ -2992,7 +2992,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseYieldExpression(
   }
 
   if (delegating) {
-    return impl()->RewriteYieldStar(expression, pos);
+    return BuildSuspend(expression, pos, Suspend::kOnExceptionThrow,
+                        SuspendFlags::kYieldStar);
   }
 
   // Hackily disambiguate o from o.next and o [Symbol.iterator]().

@@ -2507,10 +2507,7 @@ class RewritableExpression final : public Expression {
 // desired, must be done beforehand (see the parser).
 class Suspend final : public Expression {
  public:
-  // With {kNoControl}, the {Suspend} behaves like yield, except that it never
-  // throws and never causes the current generator to return. This is used to
-  // desugar yield*.
-  enum OnAbruptResume { kOnExceptionThrow, kOnExceptionRethrow, kNoControl };
+  enum OnAbruptResume { kOnExceptionThrow, kOnExceptionRethrow };
 
   Expression* expression() const { return expression_; }
   OnAbruptResume on_abrupt_resume() const {
@@ -2553,6 +2550,32 @@ class Suspend final : public Expression {
     bit_field_ = FlagsField::update(bit_field_, type);
   }
 
+  void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
+                           FeedbackSlotCache* cache) {
+    if (is_yield_star()) {
+      for (int i = 0; i < 10; ++i) {
+        load_ic_slots_.push_back(spec->AddLoadICSlot());
+      }
+      for (int i = 0; i < 10; ++i) {
+        call_ic_slots_.push_back(spec->AddCallICSlot());
+      }
+    }
+  }
+
+  FeedbackSlot NextLoadICSlot() {
+    DCHECK(!load_ic_slots_.empty());
+    FeedbackSlot slot = load_ic_slots_.back();
+    load_ic_slots_.pop_back();
+    return slot;
+  }
+
+  FeedbackSlot NextCallICSlot() {
+    DCHECK(!call_ic_slots_.empty());
+    FeedbackSlot slot = call_ic_slots_.back();
+    call_ic_slots_.pop_back();
+    return slot;
+  }
+
  private:
   friend class AstNodeFactory;
 
@@ -2565,6 +2588,8 @@ class Suspend final : public Expression {
 
   int suspend_id_;
   Expression* expression_;
+  std::vector<FeedbackSlot> load_ic_slots_;
+  std::vector<FeedbackSlot> call_ic_slots_;
 
   class OnAbruptResumeField
       : public BitField<OnAbruptResume, Expression::kNextBitFieldIndex, 2> {};
