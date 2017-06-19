@@ -488,24 +488,6 @@ bool in_bounds(uint32_t offset, uint32_t size, uint32_t upper) {
   return offset + size <= upper && offset + size >= offset;
 }
 
-Handle<Code> CompileImportWrapper(Isolate* isolate, int index, FunctionSig* sig,
-                                  Handle<JSReceiver> target,
-                                  Handle<String> module_name,
-                                  MaybeHandle<String> import_name,
-                                  ModuleOrigin origin) {
-  WasmFunction* other_func = GetWasmFunctionForImportWrapper(isolate, target);
-  if (other_func) {
-    if (!sig->Equals(other_func->sig)) return Handle<Code>::null();
-    // Signature matched. Unwrap the import wrapper and return the raw wasm
-    // function code.
-    return UnwrapImportWrapper(target);
-  }
-  // No wasm function or being debugged. Compile a new wrapper for the new
-  // signature.
-  return compiler::CompileWasmToJSWrapper(isolate, target, sig, index,
-                                          module_name, import_name, origin);
-}
-
 double MonotonicallyIncreasingTimeInMs() {
   return V8::GetCurrentPlatform()->MonotonicallyIncreasingTime() *
          base::Time::kMillisecondsPerSecond;
@@ -1243,6 +1225,9 @@ int InstanceBuilder::ProcessImports(Handle<FixedArray> code_table,
                                     Handle<WasmInstanceObject> instance) {
   int num_imported_functions = 0;
   int num_imported_tables = 0;
+  using WasmInstanceMap =
+      IdentityMap<Handle<WasmInstanceObject>, FreeStoreAllocationPolicy>;
+  WasmInstanceMap imported_wasm_instances(isolate_->heap());
   for (int index = 0; index < static_cast<int>(module_->import_table.size());
        ++index) {
     WasmImport& import = module_->import_table[index];
@@ -1274,14 +1259,30 @@ int InstanceBuilder::ProcessImports(Handle<FixedArray> code_table,
           return -1;
         }
 
-        Handle<Code> import_wrapper = CompileImportWrapper(
-            isolate_, index, module_->functions[import.index].sig,
-            Handle<JSReceiver>::cast(value), module_name, import_name,
-            module_->get_origin());
-        if (import_wrapper.is_null()) {
+        WasmFunction* other_func =
+            GetWasmFunctionForImportWrapper(isolate_, value);
+        FunctionSig* sig = module_->functions[import.index].sig;
+        Handle<Code> import_wrapper;
+        if (!other_func) {
+          // No wasm function or being debugged. Compile a new wrapper for the
+          // new signature.
+          import_wrapper = compiler::CompileWasmToJSWrapper(
+              isolate_, Handle<JSReceiver>::cast(value), sig, index,
+              module_name, import_name, module_->get_origin());
+        } else if (!sig->Equals(other_func->sig)) {
           ReportLinkError("imported function does not match the expected type",
                           index, module_name, import_name);
           return -1;
+        } else {
+          // Signature matched. Unwrap the import wrapper and use the raw wasm
+          // function code.
+          import_wrapper = UnwrapImportWrapper(value);
+          // Remember the wasm instance of the import. We have to keep it alive.
+          Handle<WasmInstanceObject> imported_instance(
+              Handle<WasmExportedFunction>::cast(value)->instance(), isolate_);
+          imported_wasm_instances.Set(
+              Handle<WasmExportedFunction>::cast(value)->instance(),
+              imported_instance);
         }
         code_table->set(num_imported_functions, *import_wrapper);
         RecordStats(*import_wrapper, counters_);
@@ -1423,6 +1424,19 @@ int InstanceBuilder::ProcessImports(Handle<FixedArray> code_table,
         break;
     }
   }
+
+  if (!imported_wasm_instances.empty()) {
+    WasmInstanceMap::IteratableScope iteratable_scope(&imported_wasm_instances);
+    Handle<FixedArray> instances_array = isolate_->factory()->NewFixedArray(
+        imported_wasm_instances.size(), TENURED);
+    instance->set_directly_called_instances(*instances_array);
+    int index = 0;
+    for (auto it = iteratable_scope.begin(), end = iteratable_scope.end();
+         it != end; ++it, ++index) {
+      instances_array->set(index, ***it);
+    }
+  }
+
   return num_imported_functions;
 }
 
