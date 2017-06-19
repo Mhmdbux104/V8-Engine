@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "33481495_342aa37b",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-06-19T23:20:56Z",
+      "side": 1,
+      "message": "Whether coverage data...",
+      "range": {
+        "startLine": 867,
+        "startChar": 84,
+        "endLine": 867,
+        "endChar": 88
+      },
+      "revId": "3228aaca684624495bb9421b732b16c762c90cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6db7c7_85adfa0a",
+        "filename": "src/inspector/v8-profiler-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-06-19T23:20:56Z",
+      "side": 1,
+      "message": "How do we have both function block and also separate blocks inside of it?",
+      "revId": "3228aaca684624495bb9421b732b16c762c90cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c0cadf6_21aed3c7",
         "filename": "test/inspector/cpu-profiler/coverage-block.js",
         "patchSetId": 3
