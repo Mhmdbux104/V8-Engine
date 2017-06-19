@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e840e48b_959fd675",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5062,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-19T09:21:40Z",
+      "side": 1,
+      "message": "Why is it necessary to change NameDictionary into PropertiesDictionaryStore? NameDictionary should only be used for properties in slow-mode?",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "863473e9_4914653a",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-19T09:21:40Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need to introduce a new \"empty array\" right? That one will be shared so won\u0027t be able to store a hash; and we\u0027ll just store it in the properties pointer directly.",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac19256_51a8542f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-19T09:21:40Z",
+      "side": 1,
+      "message": "We never store raw doubles in backing store arrays. Can this happen?",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e684c338_16011ca9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-19T09:21:40Z",
+      "side": 1,
+      "message": "This code confuses me ... it seems like you\u0027re mixing up element backing store handling with named property backing store handling.",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddf32379_f4eb6a9f",
+        "filename": "src/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-19T09:21:40Z",
+      "side": 1,
+      "message": "Why not just keep set_properties?",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df390fef_433ea4b6",
+        "filename": "src/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-19T09:21:40Z",
+      "side": 1,
+      "message": "Why not just return the empty_fixed_array if there is none, to limit to what extent the external code needs to know about this internal implementation detail?",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
