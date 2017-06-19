@@ -4639,8 +4639,9 @@ void MacroAssembler::AllocateJSValue(Register result, Register constructor,
   // Initialize the JSValue.
   LoadGlobalFunctionInitialMap(constructor, scratch);
   movp(FieldOperand(result, HeapObject::kMapOffset), scratch);
-  LoadRoot(scratch, Heap::kEmptyFixedArrayRootIndex);
+  LoadRoot(scratch, Heap::kEmptyPropertiesArrayRootIndex);
   movp(FieldOperand(result, JSObject::kPropertiesOffset), scratch);
+  LoadRoot(scratch, Heap::kEmptyFixedArrayRootIndex);
   movp(FieldOperand(result, JSObject::kElementsOffset), scratch);
   movp(FieldOperand(result, JSValue::kValueOffset), value);
   STATIC_ASSERT(JSValue::kSize == 4 * kPointerSize);
