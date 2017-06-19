@@ -338,6 +338,11 @@ static bool CanRecordFixedArray(Heap* heap, FixedArrayBase* array) {
          array != heap->empty_properties_dictionary();
 }
 
+static bool CanRecordProperties(Heap* heap, Object* properties) {
+  return (properties != heap->empty_properties_array() ||
+          properties != heap->empty_properties_dictionary());
+}
+
 static bool IsCowArray(Heap* heap, FixedArrayBase* array) {
   return array->map() == heap->fixed_cow_array_map();
 }
@@ -405,15 +410,18 @@ void ObjectStatsCollector::RecordJSObjectDetails(JSObject* object) {
   }
 
   overhead = 0;
-  FixedArrayBase* properties = object->properties();
-  if (CanRecordFixedArray(heap_, properties) &&
-      SameLiveness(object, properties) && !IsCowArray(heap_, properties)) {
-    if (properties->IsDictionary()) {
-      NameDictionary* dict = NameDictionary::cast(properties);
-      RecordHashTableHelper(object, dict, DICTIONARY_PROPERTIES_SUB_TYPE);
-    } else {
-      stats_->RecordFixedArraySubTypeStats(properties, FAST_PROPERTIES_SUB_TYPE,
-                                           properties->Size(), overhead);
+  if (object->HasPropertiesBackingStore()) {
+    HeapObject* properties = object->properties_backing_store();
+    if (CanRecordProperties(heap_, properties) &&
+        SameLiveness(object, properties)) {
+      if (properties->IsDictionary()) {
+        NameDictionary* dict = NameDictionary::cast(properties);
+        RecordHashTableHelper(object, dict, DICTIONARY_PROPERTIES_SUB_TYPE);
+      }  // else {
+      //   stats_->RecordFixedArraySubTypeStats(
+      //       properties, FAST_PROPERTIES_SUB_TYPE, properties->Size(),
+      //       overhead);
+      // }
     }
   }
 }

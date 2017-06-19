@@ -1138,10 +1138,14 @@ void V8HeapExplorer::ExtractJSObjectReferences(
     SetInternalReference(view, entry, "buffer", view->buffer(),
                          JSArrayBufferView::kBufferOffset);
   }
-  TagObject(js_obj->properties(), "(object properties)");
-  SetInternalReference(obj, entry,
-                       "properties", js_obj->properties(),
-                       JSObject::kPropertiesOffset);
+
+  if (js_obj->HasPropertiesBackingStore()) {
+    TagObject(js_obj->properties_backing_store(), "(object properties)");
+    SetInternalReference(obj, entry, "properties",
+                         js_obj->properties_backing_store(),
+                         JSObject::kPropertiesOffset);
+  }
+
   TagObject(js_obj->elements(), "(object elements)");
   SetInternalReference(obj, entry,
                        "elements", js_obj->elements(),
@@ -1585,8 +1589,8 @@ void V8HeapExplorer::ExtractPropertyReferences(JSObject* js_obj, int entry) {
                                            Name::cast(k), value);
       }
     }
-  } else {
-    NameDictionary* dictionary = js_obj->property_dictionary();
+  } else if (js_obj->HasPropertiesDictionaryStore()) {
+    NameDictionary* dictionary = js_obj->properties_dictionary();
     int length = dictionary->Capacity();
     for (int i = 0; i < length; ++i) {
       Object* k = dictionary->KeyAt(i);
@@ -1813,6 +1817,7 @@ bool V8HeapExplorer::IterateAndExtractSinglePass() {
 bool V8HeapExplorer::IsEssentialObject(Object* object) {
   return object->IsHeapObject() && !object->IsOddball() &&
          object != heap_->empty_byte_array() &&
+         object != heap_->empty_properties_array() &&
          object != heap_->empty_fixed_array() &&
          object != heap_->empty_descriptor_array() &&
          object != heap_->fixed_array_map() && object != heap_->cell_map() &&
