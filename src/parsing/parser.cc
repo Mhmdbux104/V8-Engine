@@ -4275,6 +4275,11 @@ Expression* Parser::RewriteYieldStar(Expression* iterable, int pos) {
   IteratorType type =
       is_async_generator() ? IteratorType::kAsync : IteratorType::kNormal;
 
+  if (type == IteratorType::kNormal) {
+    return BuildSuspend(iterable, pos, Suspend::kOnExceptionThrow,
+                        SuspendFlags::kYieldStar);
+  }
+
   // Forward definition for break/continue statements.
   WhileStatement* loop = factory()->NewWhileStatement(nullptr, nopos);
 

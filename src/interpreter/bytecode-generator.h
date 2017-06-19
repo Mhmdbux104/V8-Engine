@@ -136,7 +136,13 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   void BuildGeneratorPrologue();
   void BuildGeneratorSuspend(Suspend* expr, RegisterList registers_to_save);
-  void BuildGeneratorResume(Suspend* expr, RegisterList registers_to_restore);
+  void BuildGeneratorResume(Suspend* expr, RegisterList registers_to_restore,
+                            bool perform_abrupt_resume);
+  void BuildYieldStar(Suspend* expr);
+  void BuildGetIterator(Expression* iterable, IteratorType hint,
+                        FeedbackSlot load_slot, FeedbackSlot call_slot,
+                        FeedbackSlot async_load_slot,
+                        FeedbackSlot async_call_slot);
 
   void VisitArgumentsObject(Variable* variable);
   void VisitRestArgumentsArray(Variable* rest);
