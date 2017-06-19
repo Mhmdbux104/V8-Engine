@@ -283,11 +283,14 @@ AllocationResult Heap::AllocateTwoByteInternalizedString(Vector<const uc16> str,
   return answer;
 }
 
-AllocationResult Heap::CopyFixedArray(FixedArray* src) {
+template <typename T>
+AllocationResult Heap::CopyFixedArray(T* src) {
   if (src->length() == 0) return src;
   return CopyFixedArrayWithMap(src, src->map());
 }
 
+template AllocationResult Heap::CopyFixedArray(FixedArray* src);
+template AllocationResult Heap::CopyFixedArray(PropertiesArray* src);
 
 AllocationResult Heap::CopyFixedDoubleArray(FixedDoubleArray* src) {
   if (src->length() == 0) return src;

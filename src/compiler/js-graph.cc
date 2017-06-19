@@ -68,6 +68,11 @@ Node* JSGraph::EmptyFixedArrayConstant() {
                 HeapConstant(factory()->empty_fixed_array()));
 }
 
+Node* JSGraph::EmptyPropertiesArrayConstant() {
+  return CACHED(kEmptyPropertiesArrayConstant,
+                HeapConstant(factory()->empty_properties_array()));
+}
+
 Node* JSGraph::EmptyStringConstant() {
   return CACHED(kEmptyStringConstant, HeapConstant(factory()->empty_string()));
 }
@@ -75,6 +80,11 @@ Node* JSGraph::EmptyStringConstant() {
 Node* JSGraph::FixedArrayMapConstant() {
   return CACHED(kFixedArrayMapConstant,
                 HeapConstant(factory()->fixed_array_map()));
+}
+
+Node* JSGraph::PropertiesArrayMapConstant() {
+  return CACHED(kPropertiesArrayMapConstant,
+                HeapConstant(factory()->properties_array_map()));
 }
 
 Node* JSGraph::FixedDoubleArrayMapConstant() {
