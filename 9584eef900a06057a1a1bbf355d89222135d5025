@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13def400_a9c8ced7",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-19T21:01:28Z",
+      "side": 1,
+      "message": "Please put these should in a new src/objects/hash-table-inl.h file instead of here.",
+      "revId": "9584eef900a06057a1a1bbf355d89222135d5025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
