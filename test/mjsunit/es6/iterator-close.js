@@ -1340,6 +1340,7 @@ function TestYieldStarWithoutReturn(get_iterable) {
   let get_iterable2 = function*() { yield 1; yield 2 };
   get_iterable2.prototype.return = null;
   TestYieldStarWithoutReturn(get_iterable1);
+  get_iterable2();
   TestYieldStarWithoutReturn(get_iterable2);
 }
 
