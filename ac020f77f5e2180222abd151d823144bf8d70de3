@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7800043d_8a5640ad",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-20T12:07:29Z",
+      "side": 1,
+      "message": "As discussed offline: Please add a short comment explaining why nan is the right value here.\nAlso, please drop a TODO that we might want to check that toString (?) is not overwritten.",
+      "revId": "ac020f77f5e2180222abd151d823144bf8d70de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
