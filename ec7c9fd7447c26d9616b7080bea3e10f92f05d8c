@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bc2c885_127ad0b6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-20T08:28:01Z",
+      "side": 1,
+      "message": "I think it would be better to use a CancelableTaskManager here to stop the background tasks instead of a self-made synchronization mechanism: Just make a CancelableTaskManager instance variable in the ModuleCompiler, register all compilation tasks on that CancelableTaskManager instead of the isolate, and call CancelAndWait at the end instead of WaitForCompilationTasks.\n\nI am not convinced that all the synchronization here works in all cases, and the CancelableTaskManager does exactly what we need here and is already well-tested.",
+      "revId": "ec7c9fd7447c26d9616b7080bea3e10f92f05d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc0199b8_b1a0f93e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-20T08:28:01Z",
+      "side": 1,
+      "message": "The code would still be okay if the {while} here would be an {if}, would it not?",
+      "revId": "ec7c9fd7447c26d9616b7080bea3e10f92f05d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145f632d_dc02d621",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-20T08:28:01Z",
+      "side": 1,
+      "message": "No need to initialize this variable twice, here and in the constructor.",
+      "revId": "ec7c9fd7447c26d9616b7080bea3e10f92f05d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
