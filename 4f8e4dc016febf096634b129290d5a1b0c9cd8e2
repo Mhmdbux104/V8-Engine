@@ -34,6 +34,24 @@
       "revId": "4f8e4dc016febf096634b129290d5a1b0c9cd8e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d8d9a9_59851ebd",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6645,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T20:43:58Z",
+      "side": 1,
+      "message": "Right, for equality we\u0027re fine. But in the other-case the double conversion would only be necessary if at least one side is a HeapNumber.",
+      "parentUuid": "1c3e4521_2121e231",
+      "revId": "4f8e4dc016febf096634b129290d5a1b0c9cd8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
