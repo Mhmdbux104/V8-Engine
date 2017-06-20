@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3be6aefc_a49aea59",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-20T12:58:42Z",
+      "side": 1,
+      "message": "This is a change in behavior, isn\u0027t it? I\u0027m surprised we don\u0027t have test coverage. \n\nWhat\u0027s the consequence of changing this, effectively, to BREAK_POSITION_ALIGNED? Would we create breaks at locations the user doesn\u0027t expect?",
+      "revId": "af0d9b17d4fc15aa1789a22adde373fb9e6ffaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145bd73b_7477f02b",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-20T12:58:42Z",
+      "side": 1,
+      "message": "Nit: Please keep braces here (since the body isn\u0027t a short one-liner). It might also make sense to store the Smi outside the loop.",
+      "revId": "af0d9b17d4fc15aa1789a22adde373fb9e6ffaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f9eee1_8aff2d5a",
+        "filename": "test/debugger/test-api.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-20T12:58:42Z",
+      "side": 1,
+      "message": "Please also remove BreakPositionAlignment further up in this file.",
+      "revId": "af0d9b17d4fc15aa1789a22adde373fb9e6ffaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
