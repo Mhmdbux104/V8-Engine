@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef33de74_63cb3c33",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-20T15:46:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41d37bcb_6461007e",
+      "range": {
+        "startLine": 2595,
+        "startChar": 2,
+        "endLine": 2595,
+        "endChar": 43
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c10b5e8a_ab063456",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "cd888200_9803f2fb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2651,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-20T15:46:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "61706863_67deda1f",
+      "range": {
+        "startLine": 2651,
+        "startChar": 20,
+        "endLine": 2651,
+        "endChar": 34
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0c870e7_fa81fc0f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -82,6 +130,30 @@
       "writtenOn": "2017-06-20T14:47:27Z",
       "side": 1,
       "message": "What are the semantics of kReturn resume mode - does the output.done always return true for these cases? If so, could we inline the if (resumeMode \u003d\u003d\u003d kReturn) code into this case here (dupicating the if (!IS_RECEIVER(output)) %ThrowIterResultNotAnObject(output) I guess) - that might generate better bytecode by avoiding the need for shuffling of registers and checking resumeMode at the end of the expression - WDYT?",
+      "range": {
+        "startLine": 2677,
+        "startChar": 13,
+        "endLine": 2677,
+        "endChar": 62
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c13b4b1e_e23eba82",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-20T15:46:40Z",
+      "side": 1,
+      "message": "No, the spec allows the iterator to respond in any way to iterator.return. Also, this makes sense, for example in a function*, you can use finally to have another yield after a triggered return.",
+      "parentUuid": "c0c870e7_fa81fc0f",
       "range": {
         "startLine": 2677,
         "startChar": 13,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "f90f6ce6_725887c5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-20T15:46:40Z",
+      "side": 1,
+      "message": "The procedure as outlined in this pseudo-JS differes significantly from how it is described in the spec (inlining with specialization, reducing code duplication by moving code out of the switch branches), so having a description that can be matched to both the spec and the bytecode below is helpful, I think. A natural language description wouldn\u0027t serve this purpose, and the code below is a bit too verbose to easily compare against the spec. I could use a description in the style of the spec, but this would also be less readable than this pseudocode.",
+      "parentUuid": "4024ebe5_479f19fd",
+      "range": {
+        "startLine": 2706,
+        "startChar": 0,
+        "endLine": 2706,
+        "endChar": 6
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ce98460_afb19e1f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -128,6 +224,30 @@
       "writtenOn": "2017-06-20T14:47:27Z",
       "side": 1,
       "message": "I\u0027m not a fan of these inline JS comments given this isn\u0027t really JS any more. Could you add comments which describe what the operation is doing (e.g., I think the \"let xxx \u003d xxx;\" comments are unecessary, but the thing like \"let iterator \u003d GetIterator(iterable);\" should read \"Get the iterator of the iterable) etc.)",
+      "range": {
+        "startLine": 2712,
+        "startChar": 2,
+        "endLine": 2712,
+        "endChar": 16
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff13aa05_53f25e15",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-20T15:46:40Z",
+      "side": 1,
+      "message": "The inline JS comments mostly serve the function to link between the code and the JS pseudocode, this is why I commented fairly trivial lines. This, of course, doesn\u0027t make sense if we drop the wall of text, but would make sense if we end up using spec language.",
+      "parentUuid": "0ce98460_afb19e1f",
       "range": {
         "startLine": 2712,
         "startChar": 2,
@@ -186,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "8007899d_630053db",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-20T15:46:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e58b354_0b559c9b",
+      "range": {
+        "startLine": 2740,
+        "startChar": 6,
+        "endLine": 2743,
+        "endChar": 56
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5641e23_2184219c",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "8ba81a14_1e45d01a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-20T15:46:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5641e23_2184219c",
+      "range": {
+        "startLine": 2746,
+        "startChar": 8,
+        "endLine": 2746,
+        "endChar": 21
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "272a85f7_4c455660",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -229,6 +397,30 @@
       "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b3af7a6_cce1684b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-20T15:46:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "272a85f7_4c455660",
+      "range": {
+        "startLine": 2750,
+        "startChar": 11,
+        "endLine": 2750,
+        "endChar": 61
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
