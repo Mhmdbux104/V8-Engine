@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41d37bcb_6461007e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "Would it make sense to have a seperate AST node for YieldStar (which extends Suspend) to add the slots - then normal Yield nodes won\u0027t have the overhead of these empty vectors? Also I think it would be cleaner in BytecodeGenerator since normal suspend and yieldstar suspend are so different.",
+      "range": {
+        "startLine": 2595,
+        "startChar": 2,
+        "endLine": 2595,
+        "endChar": 43
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10b5e8a_ab063456",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2649,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "nit - please remove this heading, we don\u0027t have them elsewhere in bytecode-generator.cc",
+      "range": {
+        "startLine": 2649,
+        "startChar": 2,
+        "endLine": 2649,
+        "endChar": 23
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61706863_67deda1f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2651,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "This is no longer true, we don\u0027t use do-expressions anymore.",
+      "range": {
+        "startLine": 2651,
+        "startChar": 20,
+        "endLine": 2651,
+        "endChar": 34
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c870e7_fa81fc0f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "What are the semantics of kReturn resume mode - does the output.done always return true for these cases? If so, could we inline the if (resumeMode \u003d\u003d\u003d kReturn) code into this case here (dupicating the if (!IS_RECEIVER(output)) %ThrowIterResultNotAnObject(output) I guess) - that might generate better bytecode by avoiding the need for shuffling of registers and checking resumeMode at the end of the expression - WDYT?",
+      "range": {
+        "startLine": 2677,
+        "startChar": 13,
+        "endLine": 2677,
+        "endChar": 62
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4024ebe5_479f19fd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "I\u0027m not really a fan of this wall of text above the method, particularly since we aren\u0027t really desugering into JS any more (e.g., function.sent isn\u0027t a thing anymore), but into bytecode. I\u0027d prefer a high-level description of what yield* does.",
+      "range": {
+        "startLine": 2706,
+        "startChar": 0,
+        "endLine": 2706,
+        "endChar": 6
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce98460_afb19e1f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of these inline JS comments given this isn\u0027t really JS any more. Could you add comments which describe what the operation is doing (e.g., I think the \"let xxx \u003d xxx;\" comments are unecessary, but the thing like \"let iterator \u003d GetIterator(iterable);\" should read \"Get the iterator of the iterable) etc.)",
+      "range": {
+        "startLine": 2712,
+        "startChar": 2,
+        "endLine": 2712,
+        "endChar": 16
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80aabe70_2033d08e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "This uses the same feedback slot for both the LoadIteratorProperty call and the next/continue/return calls below. Won\u0027t this immediately cause both slots to become megamorphic and thereby cause the feedback to be not very useful to TF?",
+      "range": {
+        "startLine": 2725,
+        "startChar": 20,
+        "endLine": 2725,
+        "endChar": 67
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e58b354_0b559c9b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "Could you factor out the generator case for VisitIterationHeader and call that from here as well? This will give slightly worse code right now since it has the debug check for fallthrough, but we will be making that only emitted for debug code soon so the effect will be the same.",
+      "range": {
+        "startLine": 2740,
+        "startChar": 6,
+        "endLine": 2743,
+        "endChar": 56
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5641e23_2184219c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "Do we need a SwitchBuilder here? I think it would be simpler to  have a explicit BytecodeLabel\u0027s for each case and the break point at the end of the switch.",
+      "range": {
+        "startLine": 2746,
+        "startChar": 8,
+        "endLine": 2746,
+        "endChar": 21
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272a85f7_4c455660",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "Could you use SwitchOnSmiNoFeedback for the mode compare operations here?",
+      "range": {
+        "startLine": 2750,
+        "startChar": 11,
+        "endLine": 2750,
+        "endChar": 61
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ead3bc1_864cde48",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2795,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "nit - please indent block for this bound label",
+      "range": {
+        "startLine": 2795,
+        "startChar": 10,
+        "endLine": 2795,
+        "endChar": 17
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "377f85a7_0f1bfb5f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2844,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T14:47:27Z",
+      "side": 1,
+      "message": "nit - newline above.",
+      "range": {
+        "startLine": 2844,
+        "startChar": 10,
+        "endLine": 2844,
+        "endChar": 36
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
