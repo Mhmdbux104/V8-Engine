@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32c88267_684969ed",
+        "filename": "test/js-perf-test/Inspector.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-20T09:02:29Z",
+      "side": 1,
+      "message": "Note, this is just a convenience script. To run this on the bots you need to add it to the json in the js-perf-test directory.",
+      "revId": "2c4add8efd9f01180891c0b56088f2313cc4ca20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
