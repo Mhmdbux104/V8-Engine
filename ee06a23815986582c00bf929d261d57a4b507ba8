@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74eda292_cf230dca",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-20T14:38:19Z",
+      "side": 1,
+      "message": "Naming nit: POS vs POSITION inconsistency (was there already before this CL)",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 16
+      },
+      "revId": "ee06a23815986582c00bf929d261d57a4b507ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
