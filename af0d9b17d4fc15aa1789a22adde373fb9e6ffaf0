@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "942a32e3_25fe69e2",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-20T14:33:19Z",
+      "side": 1,
+      "message": "This API is not used in DevTools (we use SetBreakPointForScript with BREAK_POSITION_ALIGNED). Mirrors API is deprecated and in worst case user will get breakpoint closer to the position where it was requested.",
+      "parentUuid": "3be6aefc_a49aea59",
+      "revId": "af0d9b17d4fc15aa1789a22adde373fb9e6ffaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "145bd73b_7477f02b",
         "filename": "src/debug/debug.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "94f241c4_21358d24",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-20T14:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "145bd73b_7477f02b",
+      "revId": "af0d9b17d4fc15aa1789a22adde373fb9e6ffaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6f9eee1_8aff2d5a",
         "filename": "test/debugger/test-api.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "af0d9b17d4fc15aa1789a22adde373fb9e6ffaf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9adde495_b461a200",
+        "filename": "test/debugger/test-api.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-20T14:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f9eee1_8aff2d5a",
+      "revId": "af0d9b17d4fc15aa1789a22adde373fb9e6ffaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
