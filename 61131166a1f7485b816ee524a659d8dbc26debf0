@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0477ef3d_c64ee7c3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4167,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-20T08:22:22Z",
+      "side": 1,
+      "message": "We can get here if the property-\u003evalue() is not a function (NeedsSetFunctionName() will return false in such a case).\n\nInitially I tried to write this DCHECK like this:\n  DCHECK_IMPLIES(property-\u003evalue()-\u003eIsFunctionLiteral(), name !\u003d nullptr);\nBut I figured out that it fails if we have named function as a value of a property with computed name:\n  var obj \u003d { [sym]: function withName() {} };\nIn such a case we should not smash the function\u0027s name and NeedsSetFunctionName() predicate returns false but on the other hand name is nullptr because of computed property.",
+      "parentUuid": "42c61636_fa528a7f",
+      "range": {
+        "startLine": 4165,
+        "startChar": 4,
+        "endLine": 4167,
+        "endChar": 55
+      },
+      "revId": "61131166a1f7485b816ee524a659d8dbc26debf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82469929_1b0309e7",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-20T07:18:51Z",
       "side": 1,
       "message": "Why the static cast here? Isn\u0027t LiteralProperty the superclass...",
+      "range": {
+        "startLine": 4189,
+        "startChar": 46,
+        "endLine": 4189,
+        "endChar": 61
+      },
+      "revId": "61131166a1f7485b816ee524a659d8dbc26debf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ba0bb6_56f2e760",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4189,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-20T08:22:22Z",
+      "side": 1,
+      "message": "Without static_cast this will recursively call current method.\n\nThere are two kinds of call sites of SetFunctionNameFromPropertyName(): with ObjectLiteralProperty and with ClassLiteralProperty. The implementations are a little bit different: in case of an ObjectLiteralProperty we have to early return when \"property-\u003eIsPrototype()\" is true. So, I moved the common functionality to SetFunctionNameFromPropertyName(LiteralProperty*, ...) method.\n\nIn order to avoid the cast we can name the functions differently.",
+      "parentUuid": "82469929_1b0309e7",
       "range": {
         "startLine": 4189,
         "startChar": 46,
