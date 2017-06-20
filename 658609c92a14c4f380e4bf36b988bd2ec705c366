@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc4dfe86_b847c65b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-20T09:46:09Z",
+      "side": 0,
+      "message": "It\u0027d be great if we could maintain code factoring - functions are already quite large here, I\u0027d hope to see that reversed. \n\nCould we pass the WasmInstanceMap to this function, for example?",
+      "revId": "658609c92a14c4f380e4bf36b988bd2ec705c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
