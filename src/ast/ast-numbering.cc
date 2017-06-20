@@ -238,6 +238,7 @@ void AstNumberingVisitor::VisitSuspend(Suspend* node) {
   suspend_count_++;
   IncrementNodeCount();
   Visit(node->expression());
+  ReserveFeedbackSlots(node);
 }
 
 
