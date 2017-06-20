@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed6fac71_c4871590",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-20T09:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "748cbb5f_35c8ec72",
+      "revId": "991ff8b03090d7940ef4ecbe608dfec3dfe3d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30454150_e2636759",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
@@ -30,6 +48,30 @@
       "writtenOn": "2017-06-20T09:12:47Z",
       "side": 1,
       "message": "this should be const.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "991ff8b03090d7940ef4ecbe608dfec3dfe3d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9560ea8b_6823221f",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-20T09:20:24Z",
+      "side": 1,
+      "message": "True, thanks!",
+      "parentUuid": "30454150_e2636759",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "487abaf6_8da36dc3",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-20T09:20:24Z",
+      "side": 1,
+      "message": "This CL has to be back-mergeable to M60, so the less churn the better. Hopefully the consolidated pipeline would address this, though.",
+      "parentUuid": "cd3dc3cc_520f7e2a",
+      "revId": "991ff8b03090d7940ef4ecbe608dfec3dfe3d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23dd013a_af1a703f",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
@@ -70,6 +130,24 @@
       "writtenOn": "2017-06-20T09:12:47Z",
       "side": 1,
       "message": "Once the other fields are also private, we should consolidate them with these definitions.\nAlso, wouldn\u0027t it make more sense to rename\n- {num_compilation_tasks_} to {max_background_tasks_}, and\n- {stopped_compilation_tasks_} to {num_background_tasks_} or {running_background_tasks_} (with inverse semantics of course).",
+      "revId": "991ff8b03090d7940ef4ecbe608dfec3dfe3d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d03880e_b8965295",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-20T09:20:24Z",
+      "side": 1,
+      "message": "Probably different CL (back-merge, etc).",
+      "parentUuid": "23dd013a_af1a703f",
       "revId": "991ff8b03090d7940ef4ecbe608dfec3dfe3d7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
