@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47ca54bd_c40a0f96",
+        "filename": "src/base/macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-06-20T07:00:57Z",
+      "side": 1,
+      "message": "TODO(all) is a bit of an anti-pattern. if everybody owns it, nobody does :/",
+      "revId": "667c39d9057a7c4385f149ed9a97750d8ef3199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
