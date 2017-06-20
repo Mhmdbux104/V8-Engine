@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee50b936_77ab1336",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-20T09:07:37Z",
+      "side": 1,
+      "message": "This deals with re-starting though: when we hit the memory threshold, we exit the BG task. Here, we figure how many such tasks finished and we restart them.\n\nTo your point though, as discussed offline, I\u0027m doing the waiting through the CancelableTaskManager.",
+      "parentUuid": "3bc2c885_127ad0b6",
+      "revId": "ec7c9fd7447c26d9616b7080bea3e10f92f05d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc0199b8_b1a0f93e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-20T08:28:01Z",
       "side": 1,
       "message": "The code would still be okay if the {while} here would be an {if}, would it not?",
+      "revId": "ec7c9fd7447c26d9616b7080bea3e10f92f05d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "954cd3d4_e472a0bc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-20T09:07:37Z",
+      "side": 1,
+      "message": "No, because condition variables may spuriously wake up a waking thread, see https://cs.chromium.org/chromium/src/base/synchronization/condition_variable.h?q\u003dcondition_variabl+package:%5Echromium$\u0026l\u003d18\n\nThat\u0027s actually what CancelableTaskManager does for CancelAndWait, but the variable it conditions the waiting on is its list of tasks being empty or not.",
+      "parentUuid": "cc0199b8_b1a0f93e",
       "revId": "ec7c9fd7447c26d9616b7080bea3e10f92f05d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
