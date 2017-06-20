@@ -149,9 +149,10 @@ class RememberedSet : public AllStatic {
 
   // Given a page and a typed slot in that page, this function adds the slot
   // to the remembered set.
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   static void InsertTyped(Page* page, Address host_addr, SlotType slot_type,
                           Address slot_addr) {
-    TypedSlotSet* slot_set = page->typed_slot_set<type>();
+    TypedSlotSet* slot_set = page->typed_slot_set<type, access_mode>();
     if (slot_set == nullptr) {
       slot_set = page->AllocateTypedSlotSet<type>();
     }
@@ -162,8 +163,8 @@ class RememberedSet : public AllStatic {
     uintptr_t host_offset = host_addr - page->address();
     DCHECK_LT(offset, static_cast<uintptr_t>(TypedSlotSet::kMaxOffset));
     DCHECK_LT(host_offset, static_cast<uintptr_t>(TypedSlotSet::kMaxOffset));
-    slot_set->Insert(slot_type, static_cast<uint32_t>(host_offset),
-                     static_cast<uint32_t>(offset));
+    slot_set->Insert<access_mode>(slot_type, static_cast<uint32_t>(host_offset),
+                                  static_cast<uint32_t>(offset));
   }
 
   // Given a page and a range of typed slots in that page, this function removes

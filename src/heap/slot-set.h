@@ -376,18 +376,31 @@ class TypedSlotSet {
                             OffsetField::decode(t_and_o));
     }
 
+    template <AccessMode access_mode = AccessMode::ATOMIC>
     uint32_t type_and_offset() const {
-      return base::AsAtomic32::Acquire_Load(&type_and_offset_);
+      if (access_mode == AccessMode::ATOMIC)
+        return base::AsAtomic32::Acquire_Load(&type_and_offset_);
+      return type_and_offset_;
     }
 
+    template <AccessMode access_mode = AccessMode::ATOMIC>
     uint32_t host_offset() const {
-      return base::AsAtomic32::Acquire_Load(&host_offset_);
+      if (access_mode == AccessMode::ATOMIC)
+        return base::AsAtomic32::Acquire_Load(&host_offset_);
+      return host_offset_;
     }
 
+    template <AccessMode access_mode = AccessMode::ATOMIC>
     void Set(TypedSlot slot) {
-      base::AsAtomic32::Release_Store(&type_and_offset_,
-                                      slot.type_and_offset());
-      base::AsAtomic32::Release_Store(&host_offset_, slot.host_offset());
+      if (access_mode == AccessMode::ATOMIC) {
+        base::AsAtomic32::Release_Store(
+            &type_and_offset_, slot.type_and_offset<AccessMode::NON_ATOMIC>());
+        base::AsAtomic32::Release_Store(
+            &host_offset_, slot.host_offset<AccessMode::NON_ATOMIC>());
+      } else {
+        type_and_offset_ = slot.type_and_offset<AccessMode::NON_ATOMIC>();
+        host_offset_ = slot.host_offset<AccessMode::NON_ATOMIC>();
+      }
     }
 
     void Clear() {
@@ -417,18 +430,21 @@ class TypedSlotSet {
 
   // The slot offset specifies a slot at address page_start_ + offset.
   // This method can only be called on the main thread.
+  //
+  // AccessMode defines whether there can be concurrent access or not.
+  template <AccessMode access_mode = AccessMode::ATOMIC>
   void Insert(SlotType type, uint32_t host_offset, uint32_t offset) {
     TypedSlot slot(type, host_offset, offset);
-    Chunk* top_chunk = load_top();
+    Chunk* top_chunk = load_top<access_mode>();
     if (!top_chunk) {
       top_chunk = new Chunk(nullptr, kInitialBufferSize);
-      set_top(top_chunk);
+      set_top<access_mode>(top_chunk);
     }
-    if (!top_chunk->AddSlot(slot)) {
+    if (!top_chunk->AddSlot<access_mode>(slot)) {
       Chunk* new_top_chunk =
           new Chunk(top_chunk, NextCapacity(top_chunk->capacity()));
-      bool added = new_top_chunk->AddSlot(slot);
-      set_top(new_top_chunk);
+      bool added = new_top_chunk->AddSlot<access_mode>(slot);
+      set_top<access_mode>(new_top_chunk);
       DCHECK(added);
       USE(added);
     }
@@ -539,15 +555,16 @@ class TypedSlotSet {
 
     ~Chunk() { DeleteArray(buffer_); }
 
+    template <AccessMode access_mode = AccessMode::ATOMIC>
     bool AddSlot(TypedSlot slot) {
-      int current_count = count();
+      int current_count = count<access_mode>();
       if (current_count == capacity()) return false;
       TypedSlot* current_buffer = buffer();
       // Order is important here. We have to write the slot first before
       // increasing the counter to guarantee that a consistent state is
       // observed by concurrent threads.
-      current_buffer[current_count].Set(slot);
-      set_count(current_count + 1);
+      current_buffer[current_count].Set<access_mode>(slot);
+      set_count<access_mode>(current_count + 1);
       return true;
     }
 
@@ -561,10 +578,20 @@ class TypedSlotSet {
 
     int32_t capacity() const { return capacity_; }
 
-    int32_t count() const { return base::AsAtomic32::Acquire_Load(&count_); }
+    template <AccessMode access_mode = AccessMode::ATOMIC>
+    int32_t count() const {
+      if (access_mode == AccessMode::ATOMIC)
+        return base::AsAtomic32::Acquire_Load(&count_);
+      return count_;
+    }
 
+    template <AccessMode access_mode = AccessMode::ATOMIC>
     void set_count(int32_t new_value) {
-      base::AsAtomic32::Release_Store(&count_, new_value);
+      if (access_mode == AccessMode::ATOMIC) {
+        base::AsAtomic32::Release_Store(&count_, new_value);
+      } else {
+        count_ = new_value;
+      }
     }
 
    private:
@@ -574,9 +601,22 @@ class TypedSlotSet {
     int32_t count_;
   };
 
-  Chunk* load_top() { return base::AsAtomicWord::Acquire_Load(&top_); }
+  template <AccessMode access_mode = AccessMode::ATOMIC>
+  Chunk* load_top() {
+    if (access_mode == AccessMode::ATOMIC) {
+      return base::AsAtomicWord::Acquire_Load(&top_);
+    }
+    return top_;
+  }
 
-  void set_top(Chunk* c) { base::AsAtomicWord::Release_Store(&top_, c); }
+  template <AccessMode access_mode = AccessMode::ATOMIC>
+  void set_top(Chunk* c) {
+    if (access_mode == AccessMode::ATOMIC) {
+      base::AsAtomicWord::Release_Store(&top_, c);
+    } else {
+      top_ = c;
+    }
+  }
 
   Address page_start_;
   Chunk* top_;
