@@ -153,6 +153,14 @@ Handle<FixedArray> Factory::NewFixedArray(int size, PretenureFlag pretenure) {
       FixedArray);
 }
 
+Handle<PropertiesArray> Factory::NewPropertiesArray(int size,
+                                                    PretenureFlag pretenure) {
+  DCHECK(0 <= size);
+  CALL_HEAP_FUNCTION(
+      isolate(), isolate()->heap()->AllocatePropertiesArray(size, pretenure),
+      PropertiesArray);
+}
+
 MaybeHandle<FixedArray> Factory::TryNewFixedArray(int size,
                                                   PretenureFlag pretenure) {
   DCHECK(0 <= size);
@@ -1287,21 +1295,32 @@ Handle<JSObject> Factory::CopyJSObjectWithAllocationSite(
                      JSObject);
 }
 
-
-Handle<FixedArray> Factory::CopyFixedArrayWithMap(Handle<FixedArray> array,
-                                                  Handle<Map> map) {
+template <typename T>
+Handle<T> Factory::CopyFixedArrayWithMap(Handle<T> array, Handle<Map> map) {
   CALL_HEAP_FUNCTION(isolate(),
-                     isolate()->heap()->CopyFixedArrayWithMap(*array, *map),
-                     FixedArray);
+                     isolate()->heap()->CopyFixedArrayWithMap(*array, *map), T);
 }
 
+template Handle<FixedArray> Factory::CopyFixedArrayWithMap(
+    Handle<FixedArray> array, Handle<Map> map);
+template Handle<PropertiesArray> Factory::CopyFixedArrayWithMap(
+    Handle<PropertiesArray> array, Handle<Map> map);
 
 Handle<FixedArray> Factory::CopyFixedArrayAndGrow(Handle<FixedArray> array,
                                                   int grow_by,
                                                   PretenureFlag pretenure) {
-  CALL_HEAP_FUNCTION(isolate(), isolate()->heap()->CopyFixedArrayAndGrow(
-                                    *array, grow_by, pretenure),
-                     FixedArray);
+  CALL_HEAP_FUNCTION(
+      isolate(),
+      isolate()->heap()->CopyFixedArrayAndGrow(*array, grow_by, pretenure),
+      FixedArray);
+}
+
+Handle<PropertiesArray> Factory::CopyPropertiesArrayAndGrow(
+    Handle<PropertiesArray> array, int grow_by, PretenureFlag pretenure) {
+  CALL_HEAP_FUNCTION(
+      isolate(),
+      isolate()->heap()->CopyFixedArrayAndGrow(*array, grow_by, pretenure),
+      PropertiesArray);
 }
 
 Handle<FixedArray> Factory::CopyFixedArrayUpTo(Handle<FixedArray> array,
@@ -1854,7 +1873,7 @@ Handle<JSGlobalObject> Factory::NewJSGlobalObject(
   new_map->set_dictionary_map(true);
 
   // Set up the global object as a normalized object.
-  global->set_properties(*dictionary);
+  global->set_global_dictionary(*dictionary);
   global->synchronized_set_map(*new_map);
 
   // Make sure result is a global object with properties in dictionary.
@@ -1879,10 +1898,10 @@ Handle<JSObject> Factory::NewJSObjectFromMap(
 Handle<JSObject> Factory::NewSlowJSObjectFromMap(Handle<Map> map, int capacity,
                                                  PretenureFlag pretenure) {
   DCHECK(map->is_dictionary_map());
-  Handle<FixedArray> object_properties =
+  Handle<NameDictionary> object_properties =
       NameDictionary::New(isolate(), capacity);
   Handle<JSObject> js_object = NewJSObjectFromMap(map, pretenure);
-  js_object->set_properties(*object_properties);
+  js_object->set_properties_dictionary(*object_properties);
   return js_object;
 }
 
@@ -2394,7 +2413,7 @@ void Factory::ReinitializeJSGlobalProxy(Handle<JSGlobalProxy> object,
   DCHECK(map->instance_type() == old_map->instance_type());
 
   // Allocate the backing storage for the properties.
-  Handle<FixedArray> properties = empty_fixed_array();
+  Handle<PropertiesArray> properties = empty_properties_array();
 
   // In order to keep heap in consistent state there must be no allocations
   // before object re-initialization is finished.
@@ -2443,7 +2462,8 @@ Handle<JSMessageObject> Factory::NewJSMessageObject(
     Handle<Object> stack_frames) {
   Handle<Map> map = message_object_map();
   Handle<JSMessageObject> message_obj = New<JSMessageObject>(map, NEW_SPACE);
-  message_obj->set_properties(*empty_fixed_array(), SKIP_WRITE_BARRIER);
+  // TODO(gsathya): Add SKIP_WRITE_BARRIER
+  message_obj->set_properties_array(*empty_properties_array());
   message_obj->initialize_elements();
   message_obj->set_elements(*empty_fixed_array(), SKIP_WRITE_BARRIER);
   message_obj->set_type(message);

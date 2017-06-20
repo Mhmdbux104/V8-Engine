@@ -13826,7 +13826,8 @@ static int GetGlobalObjectsCount() {
     if (object->IsJSGlobalObject()) {
       i::JSGlobalObject* g = i::JSGlobalObject::cast(object);
       // Skip dummy global object.
-      if (i::GlobalDictionary::cast(g->properties())->NumberOfElements() != 0) {
+      if (i::GlobalDictionary::cast(g->properties_backing_store())
+              ->NumberOfElements() != 0) {
         count++;
       }
     }

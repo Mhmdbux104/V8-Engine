@@ -4718,8 +4718,9 @@ void MacroAssembler::AllocateJSValue(Register result, Register constructor,
   // Initialize the JSValue.
   LoadGlobalFunctionInitialMap(constructor, scratch1, scratch2);
   Sd(scratch1, FieldMemOperand(result, HeapObject::kMapOffset));
-  LoadRoot(scratch1, Heap::kEmptyFixedArrayRootIndex);
+  LoadRoot(scratch1, Heap::kEmptyPropertiesArrayRootIndex);
   Sd(scratch1, FieldMemOperand(result, JSObject::kPropertiesOffset));
+  LoadRoot(scratch1, Heap::kEmptyFixedArrayRootIndex);
   Sd(scratch1, FieldMemOperand(result, JSObject::kElementsOffset));
   Sd(value, FieldMemOperand(result, JSValue::kValueOffset));
   STATIC_ASSERT(JSValue::kSize == 4 * kPointerSize);

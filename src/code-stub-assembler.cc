@@ -2050,7 +2050,7 @@ Node* CodeStubAssembler::AllocateRegExpResult(Node* context, Node* length,
   Node* const empty_array = EmptyFixedArrayConstant();
   DCHECK(Heap::RootIsImmortalImmovable(Heap::kEmptyFixedArrayRootIndex));
   StoreObjectFieldNoWriteBarrier(result, JSArray::kPropertiesOffset,
-                                 empty_array);
+                                 EmptyPropertiesArrayConstant());
   StoreObjectFieldNoWriteBarrier(result, JSArray::kElementsOffset, empty_array);
   StoreObjectFieldNoWriteBarrier(result, JSArray::kLengthOffset, length);
 
@@ -2160,9 +2160,10 @@ void CodeStubAssembler::InitializeJSObjectFromMap(Node* object, Node* map,
   if (properties == nullptr) {
     CSA_ASSERT(this, Word32BinaryNot(IsDictionaryMap((map))));
     StoreObjectFieldRoot(object, JSObject::kPropertiesOffset,
-                         Heap::kEmptyFixedArrayRootIndex);
+                         Heap::kEmptyPropertiesArrayRootIndex);
   } else {
-    CSA_ASSERT(this, IsFixedArray(properties));
+    CSA_ASSERT(this, Word32Or(IsPropertiesArray(properties),
+                              IsDictionary(properties)));
     StoreObjectFieldNoWriteBarrier(object, JSObject::kPropertiesOffset,
                                    properties);
   }
@@ -2266,7 +2267,7 @@ Node* CodeStubAssembler::AllocateUninitializedJSArray(ElementsKind kind,
   StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
 
   StoreObjectFieldRoot(array, JSArray::kPropertiesOffset,
-                       Heap::kEmptyFixedArrayRootIndex);
+                       Heap::kEmptyPropertiesArrayRootIndex);
 
   if (allocation_site != nullptr) {
     InitializeAllocationMemento(array, JSArray::kSize, allocation_site);
@@ -2331,6 +2332,46 @@ Node* CodeStubAssembler::AllocateFixedArray(ElementsKind kind,
   StoreObjectFieldNoWriteBarrier(array, FixedArray::kLengthOffset,
                                  ParameterToTagged(capacity_node, mode));
   return array;
+}
+
+Node* CodeStubAssembler::AllocatePropertiesArray(Node* capacity_node,
+                                                 ParameterMode mode,
+                                                 AllocationFlags flags) {
+  CSA_SLOW_ASSERT(this, MatchesParameterMode(capacity_node, mode));
+  CSA_ASSERT(this, IntPtrOrSmiGreaterThan(capacity_node,
+                                          IntPtrOrSmiConstant(0, mode), mode));
+  Node* total_size =
+      GetFixedArrayAllocationSize(capacity_node, FAST_ELEMENTS, mode);
+
+  // Allocate both array and elements object, and initialize the JSArray.
+  Node* array = Allocate(total_size, flags);
+  Heap::RootListIndex map_index = Heap::kPropertiesArrayMapRootIndex;
+  DCHECK(Heap::RootIsImmortalImmovable(map_index));
+  StoreMapNoWriteBarrier(array, map_index);
+  StoreObjectFieldNoWriteBarrier(array, FixedArray::kLengthOffset,
+                                 ParameterToTagged(capacity_node, mode));
+  return array;
+}
+
+void CodeStubAssembler::FillPropertiesArrayWithValue(
+    Node* array, Node* from_node, Node* to_node,
+    Heap::RootListIndex value_root_index, ParameterMode mode) {
+  CSA_SLOW_ASSERT(this, MatchesParameterMode(from_node, mode));
+  CSA_SLOW_ASSERT(this, MatchesParameterMode(to_node, mode));
+  CSA_SLOW_ASSERT(this, IsPropertiesArray(array));
+  DCHECK(value_root_index == Heap::kTheHoleValueRootIndex ||
+         value_root_index == Heap::kUndefinedValueRootIndex);
+  STATIC_ASSERT(kHoleNanLower32 == kHoleNanUpper32);
+  ElementsKind kind = FAST_ELEMENTS;
+  Node* value = LoadRoot(value_root_index);
+
+  BuildFastFixedArrayForEach(array, kind, from_node, to_node,
+                             [this, value](Node* array, Node* offset) {
+                               StoreNoWriteBarrier(
+                                   MachineRepresentation::kTagged, array,
+                                   offset, value);
+                             },
+                             mode);
 }
 
 void CodeStubAssembler::FillFixedArrayWithValue(
@@ -2514,6 +2555,55 @@ void CodeStubAssembler::CopyFixedArrayElements(
   BIND(&done);
   IncrementCounter(isolate()->counters()->inlined_copied_elements(), 1);
   Comment("] CopyFixedArrayElements");
+}
+
+void CodeStubAssembler::CopyPropertiesArrayElements(
+    Node* from_array, Node* to_array, Node* element_count,
+    WriteBarrierMode barrier_mode, ParameterMode mode) {
+  CSA_SLOW_ASSERT(this, MatchesParameterMode(element_count, mode));
+  CSA_SLOW_ASSERT(this, IsPropertiesArray(from_array));
+  CSA_SLOW_ASSERT(this, IsPropertiesArray(to_array));
+  STATIC_ASSERT(FixedArray::kHeaderSize == FixedDoubleArray::kHeaderSize);
+  Comment("[ CopyPropertiesArrayElements");
+
+  bool needs_write_barrier = barrier_mode == UPDATE_WRITE_BARRIER;
+  ElementsKind kind = FAST_ELEMENTS;
+  const int first_element_offset = FixedArray::kHeaderSize - kHeapObjectTag;
+
+  Label done(this);
+
+  Node* limit_offset = ElementOffsetFromIndex(IntPtrOrSmiConstant(0, mode),
+                                              kind, mode, first_element_offset);
+
+  VARIABLE(
+      var_from_offset, MachineType::PointerRepresentation(),
+      ElementOffsetFromIndex(element_count, kind, mode, first_element_offset));
+
+  Label decrement(this, &var_from_offset);
+  Branch(WordEqual(var_from_offset.value(), limit_offset), &done, &decrement);
+
+  BIND(&decrement);
+  {
+    Node* from_offset =
+        IntPtrSub(var_from_offset.value(), IntPtrConstant(kPointerSize));
+    var_from_offset.Bind(from_offset);
+
+    Node* value = LoadElementAndPrepareForStore(from_array, from_offset, kind,
+                                                kind, nullptr);
+
+    if (needs_write_barrier) {
+      Store(to_array, from_offset, value);
+    } else {
+      StoreNoWriteBarrier(MachineRepresentation::kTagged, to_array, from_offset,
+                          value);
+    }
+
+    Branch(WordNotEqual(from_offset, limit_offset), &decrement, &done);
+  }
+
+  BIND(&done);
+  IncrementCounter(isolate()->counters()->inlined_copied_elements(), 1);
+  Comment("] CopyPropertiesArrayElements");
 }
 
 void CodeStubAssembler::CopyStringCharacters(Node* from_string, Node* to_string,
@@ -3315,6 +3405,10 @@ Node* CodeStubAssembler::IsJSArrayMap(Node* map) {
 
 Node* CodeStubAssembler::IsFixedArray(Node* object) {
   return HasInstanceType(object, FIXED_ARRAY_TYPE);
+}
+
+Node* CodeStubAssembler::IsPropertiesArray(Node* object) {
+  return HasInstanceType(object, PROPERTIES_ARRAY_TYPE);
 }
 
 // This complicated check is due to elements oddities. If a smi array is empty
@@ -6946,7 +7040,8 @@ void CodeStubAssembler::BuildFastFixedArrayForEach(
   STATIC_ASSERT(FixedArray::kHeaderSize == FixedDoubleArray::kHeaderSize);
   CSA_SLOW_ASSERT(this, MatchesParameterMode(first_element_inclusive, mode));
   CSA_SLOW_ASSERT(this, MatchesParameterMode(last_element_exclusive, mode));
-  CSA_SLOW_ASSERT(this, IsFixedArrayWithKind(fixed_array, kind));
+  CSA_SLOW_ASSERT(this, Word32Or(IsFixedArrayWithKind(fixed_array, kind),
+                                 IsPropertiesArray(fixed_array)));
   int32_t first_val;
   bool constant_first = ToInt32Constant(first_element_inclusive, first_val);
   int32_t last_val;
@@ -9108,7 +9203,7 @@ Node* CodeStubAssembler::AllocateJSArrayIterator(Node* array, Node* array_map,
   Node* iterator = Allocate(JSArrayIterator::kSize);
   StoreMapNoWriteBarrier(iterator, map);
   StoreObjectFieldRoot(iterator, JSArrayIterator::kPropertiesOffset,
-                       Heap::kEmptyFixedArrayRootIndex);
+                       Heap::kEmptyPropertiesArrayRootIndex);
   StoreObjectFieldRoot(iterator, JSArrayIterator::kElementsOffset,
                        Heap::kEmptyFixedArrayRootIndex);
   StoreObjectFieldNoWriteBarrier(iterator,
@@ -9289,7 +9384,7 @@ Node* CodeStubAssembler::AllocateFunctionWithMapAndContext(Node* map,
   Node* const fun = Allocate(JSFunction::kSize);
   StoreMapNoWriteBarrier(fun, map);
   StoreObjectFieldRoot(fun, JSObject::kPropertiesOffset,
-                       Heap::kEmptyFixedArrayRootIndex);
+                       Heap::kEmptyPropertiesArrayRootIndex);
   StoreObjectFieldRoot(fun, JSObject::kElementsOffset,
                        Heap::kEmptyFixedArrayRootIndex);
   StoreObjectFieldRoot(fun, JSFunction::kFeedbackVectorOffset,

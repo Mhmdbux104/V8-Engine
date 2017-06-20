@@ -840,7 +840,7 @@ int InitPrototypeChecks(Isolate* isolate, Handle<Map> receiver_map,
       DCHECK(!current_map->IsJSGlobalProxyMap());  // Proxy maps are fast.
       if (fill_array) {
         DCHECK_EQ(NameDictionary::kNotFound,
-                  current->property_dictionary()->FindEntry(name));
+                  current->properties_dictionary()->FindEntry(name));
         Handle<WeakCell> weak_cell =
             Map::GetOrCreatePrototypeWeakCell(current, isolate);
         array->set(first_index + checks_count, *weak_cell);
