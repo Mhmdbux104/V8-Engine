@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f56c0f7d_d7917a51",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T11:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2843c2f3_e0549b84",
+      "range": {
+        "startLine": 733,
+        "startChar": 63,
+        "endLine": 733,
+        "endChar": 74
+      },
+      "revId": "1024c8a0b6692c8291ac3833701dbec349b81bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9b40c71_a621a146",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-13T13:51:07Z",
       "side": 1,
       "message": "The conditions here are pretty wild, do we have a good test support for this?",
+      "range": {
+        "startLine": 755,
+        "startChar": 8,
+        "endLine": 757,
+        "endChar": 73
+      },
+      "revId": "1024c8a0b6692c8291ac3833701dbec349b81bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228a3972_f8be664b",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T11:02:53Z",
+      "side": 1,
+      "message": "They are mostly checked in ConsString::ConsStringVerify - I added the one remaining check which wasn\u0027t verified there.",
+      "parentUuid": "a9b40c71_a621a146",
       "range": {
         "startLine": 755,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4e10e2eb_8e1d6eae",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T11:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba3fc542_697a188a",
+      "range": {
+        "startLine": 805,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 51
+      },
+      "revId": "1024c8a0b6692c8291ac3833701dbec349b81bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd90949_5f44f9ce",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "1024c8a0b6692c8291ac3833701dbec349b81bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe3171ad_68dd2eb1",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-20T11:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd90949_5f44f9ce",
+      "range": {
+        "startLine": 874,
+        "startChar": 4,
+        "endLine": 874,
+        "endChar": 25
+      },
+      "revId": "1024c8a0b6692c8291ac3833701dbec349b81bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
