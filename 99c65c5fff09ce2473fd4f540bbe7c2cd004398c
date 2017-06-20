@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9199fcc5_ae3faec9",
+        "filename": "src/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-06-20T07:48:00Z",
+      "side": 1,
+      "message": "what will the symbol look like? chromecrash/ expects \"V8_Fatal\" on the stack for magic signature detection",
+      "revId": "99c65c5fff09ce2473fd4f540bbe7c2cd004398c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
