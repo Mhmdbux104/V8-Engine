@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b7410d6_51d5a2c4",
+        "filename": "src/js/macros.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-20T10:57:54Z",
+      "side": 0,
+      "message": "It seems like this is the only \"python macro\". Should this facility be removed as well? (This is just a few lines of code in tools/js2c.py)",
+      "revId": "71582719c1f32c8bfaf854de6d3203704548a34a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
