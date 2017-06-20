@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f094e6f6_b631a08a",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-20T11:17:11Z",
+      "side": 1,
+      "message": "For better readability, the third argument should be |effect|.",
+      "range": {
+        "startLine": 850,
+        "startChar": 53,
+        "endLine": 850,
+        "endChar": 67
+      },
+      "revId": "d46f17ca20a91f2d33b86f2ae1211c1edbd3d650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c6443e8_005be3de",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-20T11:17:11Z",
+      "side": 1,
+      "message": "To be honest, I have no idea about the string invariants, so I\u0027ll just have to take your word on this.",
+      "range": {
+        "startLine": 663,
+        "startChar": 37,
+        "endLine": 663,
+        "endChar": 73
+      },
+      "revId": "d46f17ca20a91f2d33b86f2ae1211c1edbd3d650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
