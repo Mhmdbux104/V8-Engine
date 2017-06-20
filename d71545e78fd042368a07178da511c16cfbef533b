@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3c89bbe_90179fcc",
+        "filename": "src/base/atomic-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-20T07:59:21Z",
+      "side": 1,
+      "message": "Shame on me...",
+      "range": {
+        "startLine": 347,
+        "startChar": 44,
+        "endLine": 347,
+        "endChar": 54
+      },
+      "revId": "d71545e78fd042368a07178da511c16cfbef533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
