@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01ee518f_ca43c721",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-20T15:31:33Z",
+      "side": 1,
+      "message": "Hmmm.. std::vector? Why not putting this in the Zone?",
+      "range": {
+        "startLine": 2371,
+        "startChar": 7,
+        "endLine": 2371,
+        "endChar": 13
+      },
+      "revId": "4d2e9bc44aa72bd0e314cb0b09ae5061611a1976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
