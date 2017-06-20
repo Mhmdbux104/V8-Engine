@@ -22,6 +22,30 @@
       "revId": "1d5188f6abdca1558256053a8c8048a71904c07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dcc501d_1e2f8542",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-20T11:56:42Z",
+      "side": 1,
+      "message": "Makes sense, thanks. Implemented in this CL: https://chromium-review.googlesource.com/541423",
+      "parentUuid": "6ee691bb_8212d0c8",
+      "range": {
+        "startLine": 942,
+        "startChar": 2,
+        "endLine": 942,
+        "endChar": 41
+      },
+      "revId": "1d5188f6abdca1558256053a8c8048a71904c07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
