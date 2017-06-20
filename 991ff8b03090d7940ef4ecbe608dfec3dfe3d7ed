@@ -151,6 +151,24 @@
       "revId": "991ff8b03090d7940ef4ecbe608dfec3dfe3d7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5752ce_f29ec4be",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-20T09:22:47Z",
+      "side": 1,
+      "message": "I would still propose to rename stopped_compilation_tasks_ to something like running_background_tasks_.\nIt feels like we currently store the inverse of the natural information.",
+      "parentUuid": "1d03880e_b8965295",
+      "revId": "991ff8b03090d7940ef4ecbe608dfec3dfe3d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
