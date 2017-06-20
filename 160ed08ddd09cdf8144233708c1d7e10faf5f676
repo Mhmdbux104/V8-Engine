@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9b0c7d6_f1b7fcd6",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-20T13:58:58Z",
+      "side": 1,
+      "message": "Sorry, removed.",
+      "parentUuid": "cd898e22_c849c465",
+      "range": {
+        "startLine": 165,
+        "startChar": 33,
+        "endLine": 165,
+        "endChar": 36
+      },
+      "revId": "160ed08ddd09cdf8144233708c1d7e10faf5f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab0b1360_27963407",
         "filename": "test/mjsunit/date.js",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-19T14:28:16Z",
       "side": 1,
       "message": "Unintended change from another CL?",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 21
+      },
+      "revId": "160ed08ddd09cdf8144233708c1d7e10faf5f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533bfbcc_c3829c36",
+        "filename": "test/mjsunit/date.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-20T13:58:58Z",
+      "side": 1,
+      "message": "Oops, removed",
+      "parentUuid": "ab0b1360_27963407",
       "range": {
         "startLine": 318,
         "startChar": 0,
