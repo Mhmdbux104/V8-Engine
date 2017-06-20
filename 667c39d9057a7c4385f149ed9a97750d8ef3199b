@@ -16,6 +16,24 @@
       "revId": "667c39d9057a7c4385f149ed9a97750d8ef3199b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5356adf5_f2a47839",
+        "filename": "src/base/macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1154620
+      },
+      "writtenOn": "2017-06-20T07:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ca54bd_c40a0f96",
+      "revId": "667c39d9057a7c4385f149ed9a97750d8ef3199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
