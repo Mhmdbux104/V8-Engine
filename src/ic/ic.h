@@ -421,17 +421,6 @@ class KeyedStoreIC : public StoreIC {
 };
 
 
-// Type Recording BinaryOpIC, that records the types of the inputs and outputs.
-class BinaryOpIC : public IC {
- public:
-  explicit BinaryOpIC(Isolate* isolate) : IC(EXTRA_CALL_FRAME, isolate) {}
-
-  MaybeHandle<Object> Transition(Handle<AllocationSite> allocation_site,
-                                 Handle<Object> left,
-                                 Handle<Object> right) WARN_UNUSED_RESULT;
-};
-
-
 class CompareIC : public IC {
  public:
   CompareIC(Isolate* isolate, Token::Value op)
