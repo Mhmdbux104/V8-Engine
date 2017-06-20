@@ -16,6 +16,24 @@
       "revId": "99c65c5fff09ce2473fd4f540bbe7c2cd004398c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53fcc2af_f90326d6",
+        "filename": "src/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-20T09:26:20Z",
+      "side": 1,
+      "message": "Hm, is this based on the textual output, or the symbol definition in the object file?\nIs there an option to test this?",
+      "parentUuid": "9199fcc5_ae3faec9",
+      "revId": "99c65c5fff09ce2473fd4f540bbe7c2cd004398c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
