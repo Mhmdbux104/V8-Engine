@@ -169,6 +169,24 @@
       "revId": "991ff8b03090d7940ef4ecbe608dfec3dfe3d7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81988ccc_9b271c11",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-20T09:29:48Z",
+      "side": 1,
+      "message": "Mmmm... I\u0027m not too sold on that - either \"things that stopped and need restarting\" or \"things that are still running - so need to start the rest\"... somehow the current way (the former) sits easier with me. We can revisit after this makes it into M60 though.",
+      "parentUuid": "de5752ce_f29ec4be",
+      "revId": "991ff8b03090d7940ef4ecbe608dfec3dfe3d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
