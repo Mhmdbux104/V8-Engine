@@ -168,8 +168,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   // then rather than emitting the add, the operands will converted to
   // primitive, then to string and stored in registers in the
   // |operand_registers| list for later concatenation.
-  void BuildAddExpression(BinaryOperation* expr,
-                          RegisterList* operand_registers);
+  INLINE(void BuildAddExpression(BinaryOperation* expr,
+                                 RegisterList* operand_registers));
 
   // Visit the header/body of a loop iteration.
   void VisitIterationHeader(IterationStatement* stmt,
@@ -195,13 +195,14 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   TypeHint VisitForAccumulatorValue(Expression* expr);
   void VisitForAccumulatorValueOrTheHole(Expression* expr);
   MUST_USE_RESULT Register VisitForRegisterValue(Expression* expr);
-  void VisitForRegisterValue(Expression* expr, Register destination);
+  INLINE(void VisitForRegisterValue(Expression* expr, Register destination));
   void VisitAndPushIntoRegisterList(Expression* expr, RegisterList* reg_list);
   void VisitForEffect(Expression* expr);
   void VisitForTest(Expression* expr, BytecodeLabels* then_labels,
                     BytecodeLabels* else_labels, TestFallthrough fallthrough);
-  TypeHint VisitForAddOperand(Expression* expr, RegisterList* operand_registers,
-                              Register* out_register);
+  INLINE(TypeHint VisitForAddOperand(
+     Expression* expr, RegisterList* operand_registers,
+     Register* out_register));
   void VisitInSameExecutionScope(Expression* expr);
 
   // Returns the runtime function id for a store to super for the function's
