@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9139b5de_16e66fd8",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18511,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "Can you create an OrderedHashTable::FindEntry() helper?\nThis code can easily be shared in Get and Add.",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7bc9681_c0ae9197",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18523,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "Either ensure the following constraints here or - probably even better -in SetNumberOfElements and SetNumberOfDeletedElements.\nDCHECK_LE(nod+1, nof-1);",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06b680dc_59b3623d",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "Can you add a test deleting keys from an empty hash map?",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccca80f2_34596ad3",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "Can you add (maybe as a separate test) add, deleting and adding the same key again?",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2138db13_6a9a286a",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "CHECK_EQ(*false_val, OrderedHashMap::HasKey(isolate, *map, *key1));",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b826ac_a42fcbb6",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "CHECK_EQ(*false_val, OrderedHashMap::HasKey(isolate, *map, *key1));",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577fc053_e9ee10ed",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "CHECK_EQ(*true_val, OrderedHashMap::HasKey(isolate, *map, *key3));",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db790af3_b8dd2859",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "please duplicate the above section, to check that we can handle deleting a non-existent key.",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477ba65e_1a46cf18",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "Please create a helper function for creating a custom-hashed object and share with the other hash-table tests.",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96067e82_da00c791",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-20T11:30:55Z",
+      "side": 1,
+      "message": "Please copy the test suggestions from the OrderedHashMap test.",
+      "revId": "8a61d12cabb94125f2f757300baf242f79ea6822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
