@@ -16,6 +16,24 @@
       "revId": "658609c92a14c4f380e4bf36b988bd2ec705c366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93b2508c_270d4bc5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-20T10:06:05Z",
+      "side": 0,
+      "message": "Agreed, it\u0027s always a tradeoff. If the parameter list gets longer than the code in the function, I start thinking about inlining the function ;)\n\nBut I am also fine with having this separate function. Reversed the inlining.",
+      "parentUuid": "dc4dfe86_b847c65b",
+      "revId": "658609c92a14c4f380e4bf36b988bd2ec705c366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
