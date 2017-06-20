@@ -247,6 +247,7 @@ void AstNumberingVisitor::VisitSuspend(Suspend* node) {
   IncrementNodeCount();
   node->set_base_id(ReserveIdRange(Suspend::num_ids()));
   Visit(node->expression());
+  ReserveFeedbackSlots(node);
 }
 
 
