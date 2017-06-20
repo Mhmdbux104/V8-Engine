@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42c61636_fa528a7f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4167,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-20T07:18:51Z",
+      "side": 1,
+      "message": "Still no idea when this case will be hit (providing a name for something that doesn\u0027t require a name??)",
+      "range": {
+        "startLine": 4165,
+        "startChar": 4,
+        "endLine": 4167,
+        "endChar": 55
+      },
+      "revId": "61131166a1f7485b816ee524a659d8dbc26debf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82469929_1b0309e7",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4189,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-20T07:18:51Z",
+      "side": 1,
+      "message": "Why the static cast here? Isn\u0027t LiteralProperty the superclass...",
+      "range": {
+        "startLine": 4189,
+        "startChar": 46,
+        "endLine": 4189,
+        "endChar": 61
+      },
+      "revId": "61131166a1f7485b816ee524a659d8dbc26debf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
