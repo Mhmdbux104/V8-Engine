@@ -52,6 +52,24 @@
       "revId": "99c65c5fff09ce2473fd4f540bbe7c2cd004398c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a368bee8_8819c875",
+        "filename": "src/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-21T09:02:40Z",
+      "side": 1,
+      "message": "OK, so that can be adapted. Do you think that\u0027s worth it?\nWhile being here, we could also move V8_Fatal to the v8::internal namespace.",
+      "parentUuid": "290750d0_9d28422a",
+      "revId": "99c65c5fff09ce2473fd4f540bbe7c2cd004398c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
