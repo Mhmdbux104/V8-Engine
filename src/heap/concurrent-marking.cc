@@ -106,6 +106,15 @@ class ConcurrentMarkingVisitor final
     return size;
   }
 
+  int VisitPropertyArray(Map* map, PropertyArray* object) override {
+    int length = object->synchronized_length();
+    int size = PropertyArray::SizeFor(length);
+    if (!ShouldVisit(object)) return 0;
+    VisitMapPointer(object, object->map_slot());
+    PropertyArray::BodyDescriptor::IterateBody(object, size, this);
+    return size;
+  }
+
   // ===========================================================================
   // Code object ===============================================================
   // ===========================================================================

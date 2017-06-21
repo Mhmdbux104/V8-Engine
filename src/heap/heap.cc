@@ -2384,6 +2384,7 @@ bool Heap::CreateInitialMaps() {
     ALLOCATE_VARSIZE_MAP(BYTE_ARRAY_TYPE, byte_array)
     ALLOCATE_VARSIZE_MAP(BYTECODE_ARRAY_TYPE, bytecode_array)
     ALLOCATE_VARSIZE_MAP(FREE_SPACE_TYPE, free_space)
+    ALLOCATE_VARSIZE_MAP(PROPERTY_ARRAY_TYPE, property_array)
     ALLOCATE_VARSIZE_MAP(SMALL_ORDERED_HASH_MAP_TYPE, small_ordered_hash_map)
     ALLOCATE_VARSIZE_MAP(SMALL_ORDERED_HASH_SET_TYPE, small_ordered_hash_set)
 
@@ -2753,14 +2754,14 @@ void Heap::CreateInitialObjects() {
 #undef SYMBOL_INIT
   }
 
-  Handle<NameDictionary> empty_properties_dictionary =
+  Handle<NameDictionary> empty_property_dictionary =
       NameDictionary::NewEmpty(isolate(), TENURED);
-  empty_properties_dictionary->SetRequiresCopyOnCapacityChange();
-  set_empty_properties_dictionary(*empty_properties_dictionary);
+  empty_property_dictionary->SetRequiresCopyOnCapacityChange();
+  set_empty_property_dictionary(*empty_property_dictionary);
 
-  set_public_symbol_table(*empty_properties_dictionary);
-  set_api_symbol_table(*empty_properties_dictionary);
-  set_api_private_symbol_table(*empty_properties_dictionary);
+  set_public_symbol_table(*empty_property_dictionary);
+  set_api_symbol_table(*empty_property_dictionary);
+  set_api_private_symbol_table(*empty_property_dictionary);
 
   set_number_string_cache(
       *factory->NewFixedArray(kInitialNumberStringCacheSize * 2, TENURED));
@@ -3249,7 +3250,13 @@ FixedArrayBase* Heap::LeftTrimFixedArray(FixedArrayBase* object,
 }
 
 void Heap::RightTrimFixedArray(FixedArrayBase* object, int elements_to_trim) {
-  const int len = object->length();
+  int len;
+  if (object->IsPropertyArray()) {
+    len = PropertyArray::cast(object)->length();
+  } else {
+    len = object->length();
+  }
+
   DCHECK_LE(elements_to_trim, len);
   DCHECK_GE(elements_to_trim, 0);
 
@@ -3264,8 +3271,12 @@ void Heap::RightTrimFixedArray(FixedArrayBase* object, int elements_to_trim) {
     bytes_to_trim = ByteArray::SizeFor(len) - new_size;
     DCHECK_GE(bytes_to_trim, 0);
   } else {
-    const int element_size =
-        object->IsFixedArray() ? kPointerSize : kDoubleSize;
+    int element_size;
+    if (object->IsFixedArray() || object->IsPropertyArray()) {
+      element_size = kPointerSize;
+    } else {
+      element_size = kDoubleSize;
+    }
     bytes_to_trim = elements_to_trim * element_size;
   }
 
@@ -3276,7 +3287,12 @@ void Heap::RightTrimFixedArray(FixedArrayBase* object, int elements_to_trim) {
   if (bytes_to_trim == 0) {
     // No need to create filler and update live bytes counters, just initialize
     // header of the trimmed array.
-    object->synchronized_set_length(len - elements_to_trim);
+    if (object->IsPropertyArray()) {
+      PropertyArray::cast(object)->synchronized_set_length(len -
+                                                           elements_to_trim);
+    } else {
+      object->synchronized_set_length(len - elements_to_trim);
+    }
     return;
   }
 
@@ -3308,7 +3324,12 @@ void Heap::RightTrimFixedArray(FixedArrayBase* object, int elements_to_trim) {
   // Initialize header of the trimmed array. We are storing the new length
   // using release store after creating a filler for the left-over space to
   // avoid races with the sweeper thread.
-  object->synchronized_set_length(len - elements_to_trim);
+  const int new_len = len - elements_to_trim;
+  if (object->IsPropertyArray()) {
+    PropertyArray::cast(object)->synchronized_set_length(new_len);
+  } else {
+    object->synchronized_set_length(new_len);
+  }
 
   // Maintain consistency of live bytes during incremental marking
   AdjustLiveBytes(object, -bytes_to_trim);
@@ -3519,8 +3540,7 @@ AllocationResult Heap::Allocate(Map* map, AllocationSpace space,
   return result;
 }
 
-
-void Heap::InitializeJSObjectFromMap(JSObject* obj, FixedArray* properties,
+void Heap::InitializeJSObjectFromMap(JSObject* obj, Object* properties,
                                      Map* map) {
   obj->set_properties(properties);
   obj->initialize_elements();
@@ -3644,7 +3664,6 @@ AllocationResult Heap::CopyJSObject(JSObject* source, AllocationSite* site) {
   SLOW_DCHECK(JSObject::cast(clone)->GetElementsKind() ==
               source->GetElementsKind());
   FixedArrayBase* elements = FixedArrayBase::cast(source->elements());
-  FixedArray* properties = FixedArray::cast(source->properties());
   // Update elements if necessary.
   if (elements->length() > 0) {
     FixedArrayBase* elem = nullptr;
@@ -3661,14 +3680,28 @@ AllocationResult Heap::CopyJSObject(JSObject* source, AllocationSite* site) {
     }
     JSObject::cast(clone)->set_elements(elem, SKIP_WRITE_BARRIER);
   }
+
   // Update properties if necessary.
-  if (properties->length() > 0) {
+  if (source->HasPropertyArrayStore() &&
+      source->property_array()->length() > 0) {
+    PropertyArray* properties = source->property_array();
+    PropertyArray* prop = nullptr;
+    {
+      AllocationResult allocation = CopyPropertyArray(properties);
+      if (!allocation.To(&prop)) return allocation;
+    }
+    // TODO(gsathya): use SKIP_WRITE_BARRIER
+    JSObject::cast(clone)->set_property_array(prop);
+  } else if (source->HasPropertyDictionaryStore() &&
+             source->property_dictionary()->length() > 0) {
+    FixedArray* properties = FixedArray::cast(source->property_dictionary());
     FixedArray* prop = nullptr;
     {
       AllocationResult allocation = CopyFixedArray(properties);
       if (!allocation.To(&prop)) return allocation;
     }
-    JSObject::cast(clone)->set_properties(prop, SKIP_WRITE_BARRIER);
+    // TODO(gsathya): use SKIP_WRITE_BARRIER
+    JSObject::cast(clone)->set_property_dictionary(NameDictionary::cast(prop));
   }
   // Return the new clone.
   return clone;
@@ -3881,7 +3914,6 @@ AllocationResult Heap::AllocateEmptyFixedTypedArray(
   return AllocateFixedTypedArray(0, array_type, false, TENURED);
 }
 
-
 AllocationResult Heap::CopyFixedArrayAndGrow(FixedArray* src, int grow_by,
                                              PretenureFlag pretenure) {
   int old_len = src->length();
@@ -3895,6 +3927,29 @@ AllocationResult Heap::CopyFixedArrayAndGrow(FixedArray* src, int grow_by,
 
   obj->set_map_after_allocation(fixed_array_map(), SKIP_WRITE_BARRIER);
   FixedArray* result = FixedArray::cast(obj);
+  result->set_length(new_len);
+
+  // Copy the content.
+  DisallowHeapAllocation no_gc;
+  WriteBarrierMode mode = obj->GetWriteBarrierMode(no_gc);
+  for (int i = 0; i < old_len; i++) result->set(i, src->get(i), mode);
+  MemsetPointer(result->data_start() + old_len, undefined_value(), grow_by);
+  return result;
+}
+
+AllocationResult Heap::CopyPropertyArrayAndGrow(PropertyArray* src, int grow_by,
+                                                PretenureFlag pretenure) {
+  int old_len = src->length();
+  int new_len = old_len + grow_by;
+  DCHECK(new_len >= old_len);
+  HeapObject* obj = nullptr;
+  {
+    AllocationResult allocation = AllocateRawFixedArray(new_len, pretenure);
+    if (!allocation.To(&obj)) return allocation;
+  }
+
+  obj->set_map_after_allocation(property_array_map(), SKIP_WRITE_BARRIER);
+  PropertyArray* result = PropertyArray::cast(obj);
   result->set_length(new_len);
 
   // Copy the content.
@@ -3930,6 +3985,7 @@ AllocationResult Heap::CopyFixedArrayUpTo(FixedArray* src, int new_len,
 
 AllocationResult Heap::CopyFixedArrayWithMap(FixedArray* src, Map* map) {
   int len = src->length();
+
   HeapObject* obj = nullptr;
   {
     AllocationResult allocation = AllocateRawFixedArray(len, NOT_TENURED);
@@ -3950,10 +4006,38 @@ AllocationResult Heap::CopyFixedArrayWithMap(FixedArray* src, Map* map) {
 
   // Slow case: Just copy the content one-by-one.
   result->set_length(len);
+
   for (int i = 0; i < len; i++) result->set(i, src->get(i), mode);
   return result;
 }
 
+AllocationResult Heap::CopyPropertyArray(PropertyArray* src) {
+  int len = src->length();
+
+  HeapObject* obj = nullptr;
+  {
+    AllocationResult allocation = AllocateRawFixedArray(len, NOT_TENURED);
+    if (!allocation.To(&obj)) return allocation;
+  }
+  obj->set_map_after_allocation(property_array_map(), SKIP_WRITE_BARRIER);
+
+  PropertyArray* result = PropertyArray::cast(obj);
+  DisallowHeapAllocation no_gc;
+  WriteBarrierMode mode = result->GetWriteBarrierMode(no_gc);
+
+  // Eliminate the write barrier if possible.
+  if (mode == SKIP_WRITE_BARRIER) {
+    CopyBlock(obj->address() + kPointerSize, src->address() + kPointerSize,
+              FixedArray::SizeFor(len) - kPointerSize);
+    return obj;
+  }
+
+  // Slow case: Just copy the content one-by-one.
+  result->set_length(len);
+
+  for (int i = 0; i < len; i++) result->set(i, src->get(i), mode);
+  return result;
+}
 
 AllocationResult Heap::CopyFixedDoubleArrayWithMap(FixedDoubleArray* src,
                                                    Map* map) {
@@ -4016,6 +4100,22 @@ AllocationResult Heap::AllocateFixedArray(int length, PretenureFlag pretenure) {
   return AllocateFixedArrayWithFiller(length, pretenure, undefined_value());
 }
 
+AllocationResult Heap::AllocatePropertyArray(int length,
+                                             PretenureFlag pretenure) {
+  DCHECK(length > 0);
+  DCHECK(!InNewSpace(undefined_value()));
+  HeapObject* result = nullptr;
+  {
+    AllocationResult allocation = AllocateRawFixedArray(length, pretenure);
+    if (!allocation.To(&result)) return allocation;
+  }
+
+  result->set_map_after_allocation(property_array_map(), SKIP_WRITE_BARRIER);
+  PropertyArray* array = PropertyArray::cast(result);
+  array->set_length(length);
+  MemsetPointer(array->data_start(), undefined_value(), length);
+  return result;
+}
 
 AllocationResult Heap::AllocateUninitializedFixedArray(int length) {
   if (length == 0) return empty_fixed_array();
