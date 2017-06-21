@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "fa7fa02a_a23823e0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-21T16:42:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ae7b1c4f_5123ee17",
+      "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "878a1468_53a9b6db",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "Hmm, black box testing would most likely be timing based, which could make it flaky. I will think about how we can add such a test.",
       "parentUuid": "73b7b6f3_2fd7ada4",
+      "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d1d7910_61f2a7d8",
+        "filename": "test/mjsunit/wasm/graceful_shutdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-21T16:42:50Z",
+      "side": 1,
+      "message": "Ack., thanks!",
+      "parentUuid": "232b358a_2fa0834b",
       "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
