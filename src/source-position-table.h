@@ -89,6 +89,19 @@ class V8_EXPORT_PRIVATE SourcePositionTableIterator {
   }
   bool done() const { return index_ == kDone; }
 
+  // Used for saving/restoring the iterator in Turbofan's OSR implementation.
+  struct IndexAndPosition {
+    int index_;
+    PositionTableEntry position_;
+  };
+
+  IndexAndPosition GetState() const { return {index_, current_}; }
+
+  void RestoreState(const IndexAndPosition& saved_state) {
+    index_ = saved_state.index_;
+    current_ = saved_state.position_;
+  }
+
  private:
   static const int kDone = -1;
 
