@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29666ead_5ae7e089",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4050,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-21T22:22:52Z",
+      "side": 1,
+      "message": "Before, a bunch of zones get out of scope when ExecuteCompilationInternal exits. That\u0027s not the case anymore here, which means job_-\u003eAllocatedMemory will report more than we want.",
+      "revId": "9a1270eb181221b5f232a59ad29ee8062739d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
