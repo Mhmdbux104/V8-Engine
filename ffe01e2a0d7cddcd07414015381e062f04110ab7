@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "01e7da8c_1e03a96e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2575,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-21T05:08:36Z",
+      "side": 1,
+      "message": "It is unfortunate that bytecode-generator will now mutate the Ast node. Intuitively, generating bytecode from Ast should not mutate the Ast.",
+      "range": {
+        "startLine": 2575,
+        "startChar": 15,
+        "endLine": 2575,
+        "endChar": 29
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41d37bcb_6461007e",
         "filename": "src/ast/ast.h",
         "patchSetId": 7
@@ -46,6 +69,53 @@
       "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6392d6bc_7b1bd653",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-21T05:08:36Z",
+      "side": 1,
+      "message": "Actually, would not it be better to spell out those eleven slots explicitly here? This would also be a documentation of what the slots are used for.\n\nMemory-wise, I think empty vector takes 7 words, so we should still be better off.",
+      "parentUuid": "ef33de74_63cb3c33",
+      "range": {
+        "startLine": 2595,
+        "startChar": 2,
+        "endLine": 2595,
+        "endChar": 43
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2738618_97652a7b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2581,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-21T05:08:36Z",
+      "side": 1,
+      "message": "Rather than passing a boolean, could not we have a method for building the abrupt resume dispatch and only call this method (conditionally) from VisitSuspend?",
+      "range": {
+        "startLine": 2581,
+        "startChar": 6,
+        "endLine": 2581,
+        "endChar": 27
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -213,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "e848569a_63118bee",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-21T05:08:36Z",
+      "side": 1,
+      "message": "I actually quite like the pseudo-code description.",
+      "parentUuid": "f90f6ce6_725887c5",
+      "range": {
+        "startLine": 2706,
+        "startChar": 0,
+        "endLine": 2706,
+        "endChar": 6
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ce98460_afb19e1f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -271,6 +365,30 @@
       "writtenOn": "2017-06-20T14:47:27Z",
       "side": 1,
       "message": "This uses the same feedback slot for both the LoadIteratorProperty call and the next/continue/return calls below. Won\u0027t this immediately cause both slots to become megamorphic and thereby cause the feedback to be not very useful to TF?",
+      "range": {
+        "startLine": 2725,
+        "startChar": 20,
+        "endLine": 2725,
+        "endChar": 67
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79478844_7db9ac80",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-21T05:08:36Z",
+      "side": 1,
+      "message": "As far as I understand, NextLoadICSlot mutates the ast node, so it always gives you a fresh slot. That said, I think it would be better if the slots were explicitly named and allocated.",
+      "parentUuid": "80aabe70_2033d08e",
       "range": {
         "startLine": 2725,
         "startChar": 20,
@@ -463,6 +581,29 @@
         "startChar": 10,
         "endLine": 2844,
         "endChar": 36
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b02b34_9de411d0",
+        "filename": "test/cctest/interpreter/bytecode_expectations/Generators.golden",
+        "patchSetId": 7
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-21T05:08:36Z",
+      "side": 1,
+      "message": "Ha, lovely!",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 26
       },
       "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
