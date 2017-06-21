@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1fb793d_641da0a8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2208,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-21T19:04:11Z",
+      "side": 1,
+      "message": "++i",
+      "revId": "ad46ad8146a32f95ea92e574fae989f6307ca57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
