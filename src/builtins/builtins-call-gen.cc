@@ -244,32 +244,123 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructDoubleVarargs(
     Node* args_count, Node* context, Node* kind) {
   Label if_holey_double(this), if_packed_double(this), if_done(this);
 
+  VARIABLE(new_elements, MachineRepresentation::kTagged);
+
   const ElementsKind new_kind = FAST_ELEMENTS;
   const ParameterMode mode = INTPTR_PARAMETERS;
   const WriteBarrierMode barrier_mode = UPDATE_WRITE_BARRIER;
+  const AllocationFlags flags = CodeStubAssembler::kAllowLargeObjectAllocation;
   Node* intptr_length = ChangeInt32ToIntPtr(length);
 
-  // Allocate a new FixedArray of Objects.
-  Node* new_elements =
-      AllocateFixedArray(new_kind, intptr_length, mode,
-                         CodeStubAssembler::kAllowLargeObjectAllocation);
   Branch(Word32Equal(kind, Int32Constant(FAST_HOLEY_DOUBLE_ELEMENTS)),
          &if_holey_double, &if_packed_double);
 
   BIND(&if_holey_double);
   {
-    // Fill the FixedArray with pointers to HeapObjects.
-    CopyFixedArrayElements(FAST_HOLEY_DOUBLE_ELEMENTS, elements, new_kind,
-                           new_elements, intptr_length, intptr_length,
-                           barrier_mode);
+    Node* numbers_size =
+        IntPtrMul(IntPtrConstant(HeapNumber::kSize), intptr_length);
+
+    Node* array_size =
+        GetFixedArrayAllocationSize(intptr_length, new_kind, mode);
+
+    Node* alloc_size = IntPtrAdd(numbers_size, array_size);
+
+    // Problem: the GC expects that large allocations are only one object; we
+    // can't do pooling there.
+    Node* array = Allocate(alloc_size, flags);
+    StoreMapNoWriteBarrier(array, Heap::kFixedArrayMapRootIndex);
+    StoreObjectFieldNoWriteBarrier(array, FixedArray::kLengthOffset,
+                                   SmiTag(intptr_length));
+
+    const int first_element_offset = FixedArray::kHeaderSize - kHeapObjectTag;
+    Node* limit_offset =
+        ElementOffsetFromIndex(IntPtrConstant(0), FAST_HOLEY_DOUBLE_ELEMENTS,
+                               mode, first_element_offset);
+    VARIABLE(var_from_offset, MachineType::PointerRepresentation(),
+             ElementOffsetFromIndex(intptr_length, FAST_HOLEY_DOUBLE_ELEMENTS,
+                                    mode, first_element_offset));
+    VARIABLE(var_numbers_offset, MachineType::PointerRepresentation(),
+             IntPtrAdd(IntPtrAdd(var_from_offset.value(), numbers_size),
+                       IntPtrConstant(1)));
+
+    VARIABLE(var_to_offset, MachineType::PointerRepresentation());
+    if (Is64()) {
+      var_to_offset.Bind(var_from_offset.value());
+    } else {
+      var_to_offset.Bind(ElementOffsetFromIndex(intptr_length, new_kind, mode,
+                                                first_element_offset));
+    }
+
+    Variable* vars[] = {&var_from_offset, &var_to_offset, &var_numbers_offset};
+    Label decrement(this, 3, vars), loop_check(this), loop_done(this);
+
+    Branch(WordEqual(var_from_offset.value(), limit_offset), &loop_done,
+           &decrement);
+
+    BIND(&decrement);
+    {
+      Node* from_offset =
+          IntPtrSub(var_from_offset.value(), IntPtrConstant(kDoubleSize));
+      var_from_offset.Bind(from_offset);
+
+      Node* numbers_offset = IntPtrSub(var_numbers_offset.value(),
+                                       IntPtrConstant(HeapNumber::kSize));
+      var_numbers_offset.Bind(numbers_offset);
+
+      Node* to_offset;
+      if (Is64()) {
+        to_offset = from_offset;
+      } else {
+        to_offset =
+            IntPtrSub(var_to_offset.value(), IntPtrConstant(kPointerSize));
+        var_to_offset.Bind(to_offset);
+      }
+
+      Label if_hole(this);
+
+      Node* number = InnerAllocate(array, numbers_offset);
+      Node* value = LoadDoubleWithHoleCheck(elements, from_offset, &if_hole,
+                                            MachineType::Float64());
+      StoreMapNoWriteBarrier(number, Heap::kHeapNumberMapRootIndex);
+      StoreHeapNumberValue(number, value);
+
+      StoreNoWriteBarrier(MachineRepresentation::kTagged, array, to_offset,
+                          number);
+      Goto(&loop_check);
+
+      BIND(&if_hole);
+      {
+        // The problem here is that we never use the space reserved for the
+        // HeapNumber, so the GC reads garbage.
+        StoreNoWriteBarrier(MachineRepresentation::kTagged, array, to_offset,
+                            LoadRoot(Heap::kTheHoleValueRootIndex));
+        Goto(&loop_check);
+      }
+
+      BIND(&loop_check);
+      {
+        Node* compare = WordNotEqual(from_offset, limit_offset);
+        Branch(compare, &decrement, &loop_done);
+      }
+    }
+
+    BIND(&loop_done);
+    new_elements.Bind(array);
     Goto(&if_done);
+
+    // Fill the FixedArray with pointers to HeapObjects.
+    // CopyFixedArrayElements(FAST_HOLEY_DOUBLE_ELEMENTS, elements, new_kind,
+    //                        array, intptr_length, intptr_length,
+    //                        barrier_mode);
   }
 
   BIND(&if_packed_double);
   {
-    CopyFixedArrayElements(FAST_DOUBLE_ELEMENTS, elements, new_kind,
-                           new_elements, intptr_length, intptr_length,
-                           barrier_mode);
+    // Allocate a new FixedArray of Objects.
+    Node* array = AllocateFixedArray(new_kind, intptr_length, mode, flags);
+    CopyFixedArrayElements(FAST_DOUBLE_ELEMENTS, elements, new_kind, array,
+                           intptr_length, intptr_length, barrier_mode);
+    new_elements.Bind(array);
     Goto(&if_done);
   }
 
@@ -277,11 +368,12 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructDoubleVarargs(
   {
     if (new_target == nullptr) {
       Callable callable = CodeFactory::CallVarargs(isolate());
-      TailCallStub(callable, context, target, args_count, new_elements, length);
+      TailCallStub(callable, context, target, args_count, new_elements.value(),
+                   length);
     } else {
       Callable callable = CodeFactory::ConstructVarargs(isolate());
       TailCallStub(callable, context, target, new_target, args_count,
-                   new_elements, length);
+                   new_elements.value(), length);
     }
   }
 }
