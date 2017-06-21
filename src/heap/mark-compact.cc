@@ -2185,10 +2185,6 @@ class YoungGenerationMarkingVisitor final
       : heap_(heap), marking_deque_(global_marking_deque, task_id) {}
 
   void VisitPointers(HeapObject* host, Object** start, Object** end) final {
-    const int kMinRangeForMarkingRecursion = 64;
-    if (end - start >= kMinRangeForMarkingRecursion) {
-      if (MarkRecursively(host, start, end)) return;
-    }
     for (Object** p = start; p < end; p++) {
       VisitPointer(host, p);
     }
@@ -2248,24 +2244,6 @@ class YoungGenerationMarkingVisitor final
       // Marking deque overflow is unsupported for the young generation.
       CHECK(marking_deque_.Push(object));
     }
-  }
-
-  inline bool MarkRecursively(HeapObject* host, Object** start, Object** end) {
-    // TODO(mlippautz): Stack check on background tasks. We cannot do a reliable
-    // stack check on background tasks yet.
-    for (Object** p = start; p < end; p++) {
-      Object* target = *p;
-      if (heap_->InNewSpace(target)) {
-        HeapObject* target_object = HeapObject::cast(target);
-        if (ObjectMarking::WhiteToGrey<MarkBit::ATOMIC>(
-                target_object, marking_state(target_object))) {
-          const int size = Visit(target_object);
-          marking_state(target_object)
-              .IncrementLiveBytes<MarkBit::ATOMIC>(size);
-        }
-      }
-    }
-    return true;
   }
 
   Heap* heap_;
@@ -2330,7 +2308,8 @@ class YoungGenerationMarkingTask : public ItemParallelJob::Task {
       : ItemParallelJob::Task(isolate),
         collector_(collector),
         marking_deque_(marking_deque, task_id),
-        visitor_(isolate->heap(), marking_deque, task_id) {
+        visitor_(isolate->heap(), marking_deque, task_id),
+        time_in_barrier_(0.0)  {
     local_live_bytes_.reserve(isolate->heap()->new_space()->Capacity() /
                               Page::kPageSize);
   }
@@ -2351,8 +2330,9 @@ class YoungGenerationMarkingTask : public ItemParallelJob::Task {
       DCHECK(marking_deque_.IsEmpty());
     }
     if (FLAG_trace_minor_mc_parallel_marking) {
-      PrintIsolate(collector_->isolate(), "marking[%p]: time=%f\n",
-                   static_cast<void*>(this), marking_time);
+      PrintIsolate(collector_->isolate(), "marking[%p]: time=%f net_time=%f\n",
+                   static_cast<void*>(this), marking_time,
+                   marking_time - time_in_barrier_);
     }
   };
 
@@ -2381,7 +2361,7 @@ class YoungGenerationMarkingTask : public ItemParallelJob::Task {
 
   void EmptyMarkingDeque() {
     HeapObject* object = nullptr;
-    while (marking_deque_.WaitForMoreObjects()) {
+    while (marking_deque_.WaitForMoreObjects(&time_in_barrier_)) {
       while (marking_deque_.Pop(&object)) {
         const int size = visitor_.Visit(object);
         IncrementLiveBytes(object, size);
@@ -2405,6 +2385,7 @@ class YoungGenerationMarkingTask : public ItemParallelJob::Task {
   LocalWorkStealingMarkingDeque marking_deque_;
   YoungGenerationMarkingVisitor visitor_;
   std::unordered_map<Page*, intptr_t, Page::Hasher> local_live_bytes_;
+  double time_in_barrier_;
 };
 
 class BatchedRootMarkingItem : public MarkingItem {
@@ -2609,14 +2590,27 @@ void MinorMarkCompactCollector::MarkRootSetInParallel() {
   }
 
   // Add tasks and run in parallel.
+  const int num_tasks = NumberOfMarkingTasks();
+  double marking_time = 0.0;
   {
+    TimedScope timed_scope(&marking_time);
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_MARK_ROOTS);
-    const int num_tasks = NumberOfMarkingTasks();
+    marking_deque()->ResetBarrier(num_tasks);
     for (int i = 0; i < num_tasks; i++) {
       job.AddTask(
           new YoungGenerationMarkingTask(isolate(), this, marking_deque(), i));
     }
     job.Run();
+  }
+
+  if (FLAG_trace_minor_mc_parallel_marking) {
+    PrintIsolate(isolate(),
+                 "%8.0f ms: marking-summary: parallel=%s capacity=%" PRIuS
+                 " "
+                 "tasks=%d marking_time=%f\n",
+                 isolate()->time_millis_since_init(),
+                 FLAG_minor_mc_parallel_marking ? "yes" : "no",
+                 heap()->new_space()->Capacity(), num_tasks, marking_time);
   }
 }
 

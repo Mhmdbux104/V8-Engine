@@ -6,9 +6,15 @@
 #define V8_HEAP_WORKSTEALING_MARKING_DEQUE_
 
 #include <cstddef>
+#include <vector>
 
+#include "include/v8-platform.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/base/platform/condition-variable.h"
+#include "src/base/platform/mutex.h"
+#include "src/base/platform/time.h"
+#include "src/v8.h"
 
 namespace v8 {
 namespace internal {
@@ -17,10 +23,9 @@ class HeapObject;
 
 class StackSegment {
  public:
-  static const int kNumEntries = 64;
+  static const int kNumEntries = 32;
 
-  StackSegment(StackSegment* next, StackSegment* prev)
-      : next_(next), prev_(prev), index_(0) {}
+  StackSegment() : index_(0) {}
 
   bool Push(HeapObject* object) {
     if (IsFull()) return false;
@@ -41,96 +46,137 @@ class StackSegment {
   bool IsFull() { return index_ == kNumEntries; }
   void Clear() { index_ = 0; }
 
-  StackSegment* next() { return next_; }
-  StackSegment* prev() { return prev_; }
-  void set_next(StackSegment* next) { next_ = next; }
-  void set_prev(StackSegment* prev) { prev_ = prev; }
-
-  void Unlink() {
-    if (next() != nullptr) next()->set_prev(prev());
-    if (prev() != nullptr) prev()->set_next(next());
-  }
-
  private:
-  StackSegment* next_;
-  StackSegment* prev_;
   size_t index_;
   HeapObject* objects_[kNumEntries];
 };
 
-class SegmentedStack {
+// A work stealing bag based on segment. Each thread gets private push and pop
+// segments. When the pop segment is empty, it is swapped with the push segment.
+// Full push segments are published to a global pool of segments and replaced
+// with an empty segment.
+class WorkStealingMarkingDeque {
  public:
-  SegmentedStack()
-      : front_(new StackSegment(nullptr, nullptr)), back_(front_) {}
+  static const int kMaxNumTasks = 4;
 
-  ~SegmentedStack() {
-    CHECK(IsEmpty());
-    delete front_;
+  WorkStealingMarkingDeque() : counter_(0), tag_(0) {
+    for (int i = 0; i < kMaxNumTasks; i++) {
+      private_push_segment_[i] = new StackSegment();
+      private_pop_segment_[i] = new StackSegment();
+    }
   }
 
-  bool Push(HeapObject* object) {
-    if (!front_->Push(object)) {
-      NewFront();
-      bool success = front_->Push(object);
+  void ResetBarrier(size_t num_tasks) {
+    num_tasks_ = num_tasks;
+    counter_ = num_tasks_;
+    tag_ = 0;
+  }
+
+  ~WorkStealingMarkingDeque() {
+    for (int i = 0; i < kMaxNumTasks; i++) {
+      CHECK(private_push_segment_[i]->IsEmpty());
+      CHECK(private_pop_segment_[i]->IsEmpty());
+      delete private_push_segment_[i];
+      if (private_pop_segment_[i]) delete private_pop_segment_[i];
+    }
+  }
+
+  bool Push(int task_id, HeapObject* object) {
+    DCHECK_LT(task_id, num_tasks_);
+    DCHECK_NOT_NULL(private_push_segment_[task_id]);
+    if (!private_push_segment_[task_id]->Push(object)) {
+      base::LockGuard<base::Mutex> guard(&lock_);
+      global_pool_.push_back(private_push_segment_[task_id]);
+      private_push_segment_[task_id] = new StackSegment();
+      bool success = private_push_segment_[task_id]->Push(object);
+      USE(success);
+      DCHECK(success);
+      NotifyPublish();
+    }
+    return true;
+  }
+
+  bool Pop(int task_id, HeapObject** object) {
+    DCHECK_LT(task_id, kMaxNumTasks);
+    DCHECK_NOT_NULL(private_pop_segment_[task_id]);
+    if (!private_pop_segment_[task_id]->Pop(object)) {
+      if (!private_push_segment_[task_id]->IsEmpty()) {
+        StackSegment* tmp = private_pop_segment_[task_id];
+        private_pop_segment_[task_id] = private_push_segment_[task_id];
+        private_push_segment_[task_id] = tmp;
+      } else {
+        base::LockGuard<base::Mutex> guard(&lock_);
+        if (global_pool_.empty()) return false;
+        delete private_pop_segment_[task_id];
+        private_pop_segment_[task_id] = global_pool_.back();
+        global_pool_.pop_back();
+      }
+      bool success = private_pop_segment_[task_id]->Pop(object);
       USE(success);
       DCHECK(success);
     }
     return true;
   }
 
-  bool Pop(HeapObject** object) {
-    if (!front_->Pop(object)) {
-      if (IsEmpty()) return false;
-      DeleteFront();
-      bool success = front_->Pop(object);
-      USE(success);
-      DCHECK(success);
+  bool IsLocalEmpty(int task_id) {
+    return private_pop_segment_[task_id]->IsEmpty() &&
+           private_push_segment_[task_id]->IsEmpty();
+  }
+  bool IsGlobalEmpty() {
+    base::LockGuard<base::Mutex> guard(&lock_);
+    return global_pool_.empty();
+  }
+
+  // Returns true if there are more objects to process, and false otherwise. May
+  // block, effectively waiting for more objects to process.
+  bool WaitForMoreObjects(double* time_blocked) {
+    if (!IsGlobalEmpty()) return true;
+    // Implements a regular barrier that can be reset while tasks are waiting.
+    bool was_final = false;
+    lock_.Lock();
+    CHECK_GE(counter_, 1);
+    size_t saved_tag = tag_;
+    counter_--;
+    if (counter_ == 0) {
+      condition_.NotifyAll();
+      was_final = true;
+    } else {
+      // 'counter_ > 0' is used to protected against spurious wakeups. However,
+      // in the case that the barrier is reset, the counter_ will also not be 0,
+      // so we need to fall through in that case.
+      const double before_barrier =
+          V8::GetCurrentPlatform()->MonotonicallyIncreasingTime() *
+          static_cast<double>(base::Time::kMillisecondsPerSecond);
+      while (counter_ > 0 && saved_tag == tag_) {
+        condition_.Wait(&lock_);
+      }
+      const double after_barrier =
+          V8::GetCurrentPlatform()->MonotonicallyIncreasingTime() *
+          static_cast<double>(base::Time::kMillisecondsPerSecond);
+      *time_blocked += after_barrier - before_barrier;
+      was_final = counter_ == 0;
     }
-    return object;
+    lock_.Unlock();
+    return !was_final;
   }
-
-  bool IsEmpty() { return front_ == back_ && front_->IsEmpty(); }
 
  private:
-  void NewFront() {
-    StackSegment* s = new StackSegment(front_, nullptr);
-    front_->set_prev(s);
-    front_ = s;
+  void NotifyPublish() {
+    // Needs to hold the lock.
+    counter_ = num_tasks_;
+    tag_++;
+    condition_.NotifyAll();
   }
 
-  void DeleteFront() { delete Unlink(front_); }
-
-  StackSegment* Unlink(StackSegment* segment) {
-    CHECK_NE(front_, back_);
-    if (segment == front_) front_ = front_->next();
-    if (segment == back_) back_ = back_->prev();
-    segment->Unlink();
-    return segment;
-  }
-
-  StackSegment* front_;
-  StackSegment* back_;
-};
-
-// TODO(mlippautz): Implement actual work stealing.
-class WorkStealingMarkingDeque {
- public:
-  static const int kMaxNumTasks = 4;
-
-  bool Push(int task_id, HeapObject* object) {
-    DCHECK_LT(task_id, kMaxNumTasks);
-    return private_stacks_[task_id].Push(object);
-  }
-
-  bool Pop(int task_id, HeapObject** object) {
-    DCHECK_LT(task_id, kMaxNumTasks);
-    return private_stacks_[task_id].Pop(object);
-  }
-
-  bool IsLocalEmpty(int task_id) { return private_stacks_[task_id].IsEmpty(); }
-
- private:
-  SegmentedStack private_stacks_[kMaxNumTasks];
+  size_t num_tasks_;
+  StackSegment* private_pop_segment_[kMaxNumTasks];
+  StackSegment* private_push_segment_[kMaxNumTasks];
+  base::Mutex lock_;
+  std::vector<StackSegment*> global_pool_;
+  // Barrier
+  size_t counter_;
+  size_t tag_;
+  base::ConditionVariable condition_;
 };
 
 class LocalWorkStealingMarkingDeque {
@@ -144,16 +190,16 @@ class LocalWorkStealingMarkingDeque {
   // Pops an object onto the marking deque.
   bool Pop(HeapObject** object) { return deque_->Pop(task_id_, object); }
 
-  // Returns true if the local portion of the marking deque is empty.
-  bool IsEmpty() { return deque_->IsLocalEmpty(task_id_); }
+  // Returns true if the marking deque is empty. Note that there might still
+  // be elements cached for other tasks if executed in a concurrent setting.
+  bool IsEmpty() {
+    return deque_->IsLocalEmpty(task_id_) && deque_->IsGlobalEmpty();
+  }
 
   // Blocks if there are no more objects available. Returns execution with
   // |true| once new objects are available and |false| otherwise.
-  bool WaitForMoreObjects() {
-    // Return false once the local portion of the marking deque is drained.
-    // TODO(mlippautz): Implement a barrier that can be used to synchronize
-    // work stealing and emptiness.
-    return !IsEmpty();
+  bool WaitForMoreObjects(double* time_blocked) {
+    return deque_->WaitForMoreObjects(time_blocked);
   }
 
  private:
