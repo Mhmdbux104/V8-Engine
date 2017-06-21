@@ -217,7 +217,7 @@ class BytecodeGraphBuilder {
   CallFrequency ComputeCallFrequency(int slot_id) const;
 
   // Control flow plumbing.
-  void BuildJump();
+  void BuildJump(int limit_offset = -1);
   void BuildJumpIf(Node* condition);
   void BuildJumpIfNot(Node* condition);
   void BuildJumpIfEqual(Node* comperand);
@@ -232,7 +232,7 @@ class BytecodeGraphBuilder {
   void BuildSwitchOnSmi(Node* condition);
 
   // Simulates control flow by forward-propagating environments.
-  void MergeIntoSuccessorEnvironment(int target_offset);
+  void MergeIntoSuccessorEnvironment(int target_offset, int limit_offset = -1);
   void BuildLoopHeaderEnvironment(int current_offset);
   void SwitchToMergeEnvironment(int current_offset);
 
@@ -314,6 +314,13 @@ class BytecodeGraphBuilder {
     bytecode_analysis_ = bytecode_analysis;
   }
 
+  int return_loopexit_building_stop_offset() const {
+    return return_loopexit_building_stop_offset_;
+  }
+  void set_return_loopexit_building_stop_offset(int limit_offset) {
+    return_loopexit_building_stop_offset_ = limit_offset;
+  }
+
   bool needs_eager_checkpoint() const { return needs_eager_checkpoint_; }
   void mark_as_needing_eager_checkpoint(bool value) {
     needs_eager_checkpoint_ = value;
@@ -335,6 +342,7 @@ class BytecodeGraphBuilder {
   const BytecodeAnalysis* bytecode_analysis_;
   Environment* environment_;
   BailoutId osr_ast_id_;
+  int return_loopexit_building_stop_offset_;
 
   // Merge environments are snapshots of the environment at points where the
   // control flow merges. This models a forward data flow propagation of all
