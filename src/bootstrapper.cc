@@ -5036,7 +5036,7 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
       if (details.kind() != kData) continue;
       JSObject::AddProperty(to, key, value, details.attributes());
     }
-  } else {
+  } else if (from->HasPropertyDictionaryStore()) {
     // Copy all keys and values in enumeration order.
     Handle<NameDictionary> properties =
         Handle<NameDictionary>(from->property_dictionary());
@@ -5061,6 +5061,9 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
       DCHECK_EQ(kData, details.kind());
       JSObject::AddProperty(to, key, value, details.attributes());
     }
+  } else {
+    // TODO(gsathya): Copy hash code.
+    UNREACHABLE();
   }
 }
 

@@ -276,6 +276,7 @@ AstType::bitset AstBitsetType::Lub(i::Map* map) {
     case FIXED_ARRAY_TYPE:
     case FIXED_DOUBLE_ARRAY_TYPE:
     case BYTE_ARRAY_TYPE:
+    case PROPERTY_ARRAY_TYPE:
     case BYTECODE_ARRAY_TYPE:
     case TRANSITION_ARRAY_TYPE:
     case FOREIGN_TYPE:
