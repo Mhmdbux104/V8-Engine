@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a30c786e_f487083f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-21T11:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f28bf83b_b077c56e",
+      "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60b5bb50_6edff413",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2ad7d6de_c9acf8dc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-21T11:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b5bb50_6edff413",
+      "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "101997e0_c4de6f53",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2017-06-13T15:37:52Z",
       "side": 1,
       "message": "What happens if this is working away at a large payload (many functions), and an isolate shutdown comes? If I understand it right, we won\u0027t do more FG work, but we\u0027ll continue on the BG until the loop ends - or?",
+      "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae7b1c4f_5123ee17",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-21T11:58:03Z",
+      "side": 1,
+      "message": "Yes, this is the same as it has been before. I did not change it in this CL, but you are right, we should change it eventually.",
+      "parentUuid": "101997e0_c4de6f53",
       "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "62d5f45d_80b92b53",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-21T11:58:03Z",
+      "side": 1,
+      "message": "I moved it to the parent class.",
+      "parentUuid": "878a1468_53a9b6db",
+      "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73b7b6f3_2fd7ada4",
         "filename": "test/mjsunit/wasm/graceful_shutdown.js",
         "patchSetId": 5
@@ -81,6 +153,24 @@
       "writtenOn": "2017-06-13T15:37:52Z",
       "side": 1,
       "message": "Could we add a test where we make sure we have some activity (some compiling bg tasks) up in the air, before we cancel the work?\n\nIt may require some white box testing, I suppose.",
+      "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "232b358a_2fa0834b",
+        "filename": "test/mjsunit/wasm/graceful_shutdown.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-21T11:58:03Z",
+      "side": 1,
+      "message": "Hmm, black box testing would most likely be timing based, which could make it flaky. I will think about how we can add such a test.",
+      "parentUuid": "73b7b6f3_2fd7ada4",
       "revId": "adad7e6ee6bb375a048f255aca9b83eec422cf57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
