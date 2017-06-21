@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47b79f94_1141cebc",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T10:13:16Z",
+      "side": 1,
+      "message": "You\u0027re right, I got confused by the fact we check right here first and it means the parameters on 737 were wrong. Swapped left / right.",
+      "parentUuid": "7720319e_9d199f8e",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 73
+      },
+      "revId": "8e5c4dc8090756f5b12dfe50b0f7e3d60f286462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77c8636d_ced3fac8",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "8e5c4dc8090756f5b12dfe50b0f7e3d60f286462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80246a86_fa125193",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T10:13:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77c8636d_ced3fac8",
+      "range": {
+        "startLine": 38,
+        "startChar": 59,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "8e5c4dc8090756f5b12dfe50b0f7e3d60f286462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
