@@ -68,16 +68,14 @@ class Dictionary : public HashTable<Derived, Shape> {
   int NumberOfEnumerableProperties();
 
   // Return the key indices sorted by its enumeration index.
-  static Handle<FixedArray> IterationIndices(
-      Handle<Dictionary<Derived, Shape>> dictionary);
+  static Handle<FixedArray> IterationIndices(Handle<Derived> dictionary);
 
   // Collect the keys into the given KeyAccumulator, in ascending chronological
   // order of property creation.
-  static void CollectKeysTo(Handle<Dictionary<Derived, Shape>> dictionary,
-                            KeyAccumulator* keys);
+  static void CollectKeysTo(Handle<Derived> dictionary, KeyAccumulator* keys);
 
   // Copies enumerable keys to preallocated fixed array.
-  static void CopyEnumKeysTo(Handle<Dictionary<Derived, Shape>> dictionary,
+  static void CopyEnumKeysTo(Handle<Derived> dictionary,
                              Handle<FixedArray> storage, KeyCollectionMode mode,
                              KeyAccumulator* accumulator);
 
