@@ -52,6 +52,10 @@ void StaticNewSpaceVisitor<StaticVisitor>::Initialize() {
                   &FlexibleBodyVisitor<StaticVisitor,
                                        FixedArray::BodyDescriptor, int>::Visit);
 
+  table_.Register(kVisitPropertyArray,
+                  &FlexibleBodyVisitor<StaticVisitor,
+                                       FixedArray::BodyDescriptor, int>::Visit);
+
   table_.Register(kVisitFixedDoubleArray, &VisitFixedDoubleArray);
   table_.Register(
       kVisitFixedTypedArrayBase,
@@ -150,6 +154,8 @@ void StaticMarkingVisitor<StaticVisitor>::Initialize() {
       &FixedBodyVisitor<StaticVisitor, Symbol::BodyDescriptor, void>::Visit);
 
   table_.Register(kVisitFixedArray, &FixedArrayVisitor::Visit);
+
+  table_.Register(kVisitPropertyArray, &PropertyArrayVisitor::Visit);
 
   table_.Register(kVisitFixedDoubleArray, &DataObjectVisitor::Visit);
 

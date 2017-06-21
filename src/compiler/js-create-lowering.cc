@@ -169,8 +169,14 @@ bool IsFastLiteral(Handle<JSObject> boilerplate, int max_depth,
   }
 
   // TODO(turbofan): Do we want to support out-of-object properties?
-  Handle<FixedArray> properties(boilerplate->properties(), isolate);
-  if (properties->length() > 0) return false;
+  if (boilerplate->HasPropertyArrayStore() &&
+      boilerplate->property_array()->length() > 0) {
+    return false;
+  }
+  if (boilerplate->HasPropertyDictionaryStore() &&
+      boilerplate->property_dictionary()->length() > 0) {
+    return false;
+  }
 
   // Check the in-object properties.
   Handle<DescriptorArray> descriptors(

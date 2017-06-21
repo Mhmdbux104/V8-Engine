@@ -1935,13 +1935,14 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object,
       details = details.set_cell_type(cell_type);
       value = cell;
       dictionary = GlobalDictionary::Add(dictionary, name, value, details);
-      object->set_properties(*dictionary);
+      object->set_global_dictionary(*dictionary);
     } else {
       Handle<PropertyCell> cell =
           PropertyCell::PrepareForValue(dictionary, entry, value, details);
       cell->set_value(*value);
     }
   } else {
+    DCHECK(object->HasPropertyDictionaryStore());
     Handle<NameDictionary> dictionary(object->property_dictionary());
 
     int entry = dictionary->FindEntry(name);
@@ -2998,6 +2999,9 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
       os << "<TransitionArray[" << TransitionArray::cast(this)->length()
          << "]>";
       break;
+    case PROPERTY_ARRAY_TYPE:
+      os << "<PropertyArray[" << PropertyArray::cast(this)->length() << "]>";
+      break;
     case FREE_SPACE_TYPE:
       os << "<FreeSpace[" << FreeSpace::cast(this)->size() << "]>";
       break;
@@ -3480,9 +3484,13 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
 
     PropertyDetails details = new_map->GetLastDescriptorDetails();
     int target_index = details.field_index() - new_map->GetInObjectProperties();
+    int property_array_length = 0;
+    if (object->HasPropertyArrayStore()) {
+      property_array_length = object->property_array()->length();
+    }
     bool have_space = old_map->unused_property_fields() > 0 ||
                       (details.location() == kField && target_index >= 0 &&
-                       object->properties()->length() > target_index);
+                       property_array_length > target_index);
     // Either new_map adds an kDescriptor property, or a kField property for
     // which there is still space, and which does not require a mutable double
     // box (an out-of-object double).
@@ -3509,9 +3517,14 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
     // This migration is a transition from a map that has run out of property
     // space. Extend the backing store.
     int grow_by = new_map->unused_property_fields() + 1;
-    Handle<FixedArray> old_storage = handle(object->properties(), isolate);
-    Handle<FixedArray> new_storage =
-        isolate->factory()->CopyFixedArrayAndGrow(old_storage, grow_by);
+    Handle<PropertyArray> new_storage;
+    if (object->HasPropertyArrayStore()) {
+      Handle<PropertyArray> old_storage(object->property_array());
+      new_storage =
+          isolate->factory()->CopyPropertyArrayAndGrow(old_storage, grow_by);
+    } else {
+      new_storage = isolate->factory()->NewPropertyArray(grow_by);
+    }
 
     // Properly initialize newly added property.
     Handle<Object> value;
@@ -3550,7 +3563,8 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
   int total_size = number_of_fields + unused;
   int external = total_size - inobject;
 
-  Handle<FixedArray> array = isolate->factory()->NewFixedArray(total_size);
+  Handle<PropertyArray> array =
+      isolate->factory()->NewPropertyArray(total_size);
 
   Handle<DescriptorArray> old_descriptors(old_map->instance_descriptors());
   Handle<DescriptorArray> new_descriptors(new_map->instance_descriptors());
@@ -5698,6 +5712,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   DCHECK(!object->IsJSGlobalObject());
   Isolate* isolate = object->GetIsolate();
   Factory* factory = isolate->factory();
+  DCHECK(object->HasPropertyDictionaryStore());
   Handle<NameDictionary> dictionary(object->property_dictionary());
 
   // Make sure we preserve dictionary representation if there are too many
@@ -5772,8 +5787,12 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   }
 
   // Allocate the fixed array for the fields.
-  Handle<FixedArray> fields = factory->NewFixedArray(
-      number_of_allocated_fields);
+  Handle<Object> fields;
+  if (number_of_allocated_fields == 0) {
+    fields = handle(isolate->heap()->empty_fixed_array(), isolate);
+  } else {
+    fields = factory->NewPropertyArray(number_of_allocated_fields);
+  }
 
   // Fill in the instance descriptor and the fields.
   int current_offset = 0;
@@ -5815,7 +5834,7 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
                                       UPDATE_WRITE_BARRIER);
       } else {
         int offset = current_offset - inobject_props;
-        fields->set(offset, value);
+        Handle<PropertyArray>::cast(fields)->set(offset, value);
       }
       current_offset += details.field_width_in_words();
     }
@@ -6043,6 +6062,7 @@ void JSReceiver::DeleteNormalizedProperty(Handle<JSReceiver> object,
     cell->set_property_details(
         PropertyDetails::Empty(PropertyCellType::kUninitialized));
   } else {
+    DCHECK(object->HasPropertyDictionaryStore());
     Handle<NameDictionary> dictionary(object->property_dictionary());
     DCHECK_NE(NameDictionary::kNotFound, entry);
 
@@ -7015,6 +7035,7 @@ Maybe<bool> JSProxy::SetPrivateProperty(Isolate* isolate, Handle<JSProxy> proxy,
     return Just(true);
   }
 
+  DCHECK(proxy->HasPropertyDictionaryStore());
   Handle<NameDictionary> dict(proxy->property_dictionary());
   PropertyDetails details(kData, DONT_ENUM, 0, PropertyCellType::kNoCell);
   Handle<NameDictionary> result =
@@ -7828,7 +7849,7 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
         Handle<GlobalDictionary> dictionary(object->global_dictionary(),
                                             isolate);
         ApplyAttributesToDictionary(isolate, dictionary, attrs);
-      } else {
+      } else if (object->HasPropertyDictionaryStore()) {
         Handle<NameDictionary> dictionary(object->property_dictionary(),
                                           isolate);
         ApplyAttributesToDictionary(isolate, dictionary, attrs);
@@ -7879,6 +7900,7 @@ Handle<Object> JSObject::FastPropertyAt(Handle<JSObject> object,
   Handle<Object> raw_value(object->RawFastPropertyAt(index), isolate);
   return Object::WrapForRead(isolate, raw_value, representation);
 }
+
 // static
 MaybeHandle<Object> JSReceiver::ToPrimitive(Handle<JSReceiver> receiver,
                                             ToPrimitiveHint hint) {
@@ -8344,6 +8366,7 @@ Object* JSObject::SlowReverseLookup(Object* value) {
   } else if (IsJSGlobalObject()) {
     return global_dictionary()->SlowReverseLookup(value);
   } else {
+    DCHECK(HasPropertyDictionaryStore());
     return property_dictionary()->SlowReverseLookup(value);
   }
 }

@@ -80,7 +80,7 @@ static MaybeHandle<Object> KeyedGetObjectProperty(Isolate* isolate,
             // If value is the hole (meaning, absent) do the general lookup.
           }
         }
-      } else if (!receiver->HasFastProperties()) {
+      } else if (receiver->HasPropertyDictionaryStore()) {
         // Attempt dictionary lookup.
         NameDictionary* dictionary = receiver->property_dictionary();
         int entry = dictionary->FindEntry(key);
@@ -304,13 +304,13 @@ RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
   Handle<Object> value = args.at(2);
 
   DCHECK(name->IsUniqueName());
-
+  DCHECK(receiver->HasPropertyDictionaryStore());
   Handle<NameDictionary> dictionary(receiver->property_dictionary(), isolate);
   int entry;
   PropertyDetails property_details(kData, NONE, 0, PropertyCellType::kNoCell);
   dictionary =
       NameDictionary::Add(dictionary, name, value, property_details, &entry);
-  receiver->set_properties(*dictionary);
+  receiver->set_property_dictionary(*dictionary);
   return *value;
 }
 
@@ -550,7 +550,7 @@ RUNTIME_FUNCTION(Runtime_ShrinkPropertyDictionary) {
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 0);
   Handle<NameDictionary> dictionary(receiver->property_dictionary(), isolate);
   Handle<NameDictionary> new_properties = NameDictionary::Shrink(dictionary);
-  receiver->set_properties(*new_properties);
+  receiver->set_property_dictionary(*new_properties);
   return Smi::kZero;
 }
 
@@ -666,8 +666,9 @@ RUNTIME_FUNCTION(Runtime_LoadMutableDouble) {
   if (field_index.is_inobject()) {
     CHECK(field_index.property_index() <
           object->map()->GetInObjectProperties());
-  } else {
-    CHECK(field_index.outobject_array_index() < object->properties()->length());
+  } else if (object->HasPropertyDictionaryStore()) {
+    CHECK(field_index.outobject_array_index() <
+          object->property_dictionary()->length());
   }
   return *JSObject::FastPropertyAt(object, Representation::Double(),
                                    field_index);

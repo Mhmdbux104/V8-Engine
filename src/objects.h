@@ -79,6 +79,7 @@
 //       - BytecodeArray
 //       - FixedArray
 //         - DescriptorArray
+//         - DescriptorArray
 //         - FrameArray
 //         - HashTable
 //           - Dictionary
@@ -99,6 +100,7 @@
 //         - ModuleInfo
 //         - ScriptContextTable
 //         - WeakFixedArray
+//         - PropertyArray
 //       - FixedDoubleArray
 //     - Name
 //       - String
@@ -359,6 +361,7 @@ const int kStubMinorKeyBits = kSmiValueSize - kStubMajorKeyBits - 1;
   V(MODULE_INFO_ENTRY_TYPE)                                                    \
   V(ASYNC_GENERATOR_REQUEST_TYPE)                                              \
   V(FIXED_ARRAY_TYPE)                                                          \
+  V(PROPERTY_ARRAY_TYPE)                                                       \
   V(TRANSITION_ARRAY_TYPE)                                                     \
   V(SHARED_FUNCTION_INFO_TYPE)                                                 \
   V(CELL_TYPE)                                                                 \
@@ -703,6 +706,7 @@ enum InstanceType {
   MODULE_INFO_ENTRY_TYPE,
   ASYNC_GENERATOR_REQUEST_TYPE,
   FIXED_ARRAY_TYPE,
+  PROPERTY_ARRAY_TYPE,
   TRANSITION_ARRAY_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
   CELL_TYPE,
@@ -938,6 +942,7 @@ class DeprecationUpdateContext;
 class ElementsAccessor;
 class FindAndReplacePattern;
 class FixedArrayBase;
+class PropertyArray;
 class FunctionLiteral;
 class JSGlobalObject;
 class KeyAccumulator;
@@ -1011,6 +1016,7 @@ template <class C> inline bool Is(Object* obj);
   V(FeedbackVector)                    \
   V(Filler)                            \
   V(FixedArray)                        \
+  V(PropertyArray)                     \
   V(FixedArrayBase)                    \
   V(FixedDoubleArray)                  \
   V(FixedFloat32Array)                 \
@@ -1918,14 +1924,44 @@ enum class AllocationSiteUpdateMode { kUpdate, kCheckOnly };
 // JSObject and JSProxy.
 class JSReceiver: public HeapObject {
  public:
-  // [properties]: Backing storage for properties.
-  // properties is a FixedArray in the fast case and a Dictionary in the
-  // slow case.
-  DECL_ACCESSORS(properties, FixedArray)  // Get and set fast properties.
-  inline void initialize_properties();
+  // Returns true if there is no slow (ie, dictionary) backing store.
   inline bool HasFastProperties();
+
+  // Returns true if either there is a properties array backing store or
+  // dictionary backing store. (ie, no hash code)
+  inline bool HasPropertiesBackingStore();
+
+  // Returns the backing store (properties array or dictionary)
+  inline HeapObject* properties_backing_store();
+
+  // Returns the properties array backing store
+  inline PropertyArray* property_array();
+  inline void set_property_array(PropertyArray* properties);
+  inline bool HasPropertyArrayStore();
+
   // Gets slow properties for non-global objects.
   inline NameDictionary* property_dictionary();
+  inline void set_property_dictionary(NameDictionary* dictionary);
+  inline bool HasPropertyDictionaryStore();
+
+  inline void set_global_dictionary(GlobalDictionary* dictionary);
+
+  // There are four possible value for the properties offset.
+  // 1) EmptyFixedArray -- This is the standard placeholder.
+  //
+  // 2) (TODO) Smi -- This is the hash code of the object.
+  //
+  // 3) PropertyArray - This is similar to a FixedArray but stores
+  // the hash code of the object in it's length field. This a fast
+  // backing store.
+  //
+  // 4) NameDictionary - This is slow backing store.
+  //
+  // This is used only in the deoptimizer and heap. Please use the
+  // above typed getters and setters to access the properties.
+  DECL_ACCESSORS(properties, Object)
+
+  inline void initialize_properties();
 
   // Deletes an existing named property in a normalized object.
   static void DeleteNormalizedProperty(Handle<JSReceiver> object,
@@ -2997,6 +3033,48 @@ class ArrayList : public FixedArray {
   static const int kLengthIndex = 0;
   static const int kFirstIndex = 1;
   DISALLOW_IMPLICIT_CONSTRUCTORS(ArrayList);
+};
+
+class PropertyArray : public HeapObject {
+ public:
+  // [length]: length of the array.
+  inline int length() const;
+  inline void set_length(int length);
+
+  // Get and set the length using acquire loads and release stores.
+  inline int synchronized_length() const;
+  inline void synchronized_set_length(int value);
+
+  inline Object* get(int index) const;
+
+  // Setter that doesn't need write barrier.
+  inline void set(int index, Smi* value);
+  // Setter that doesn't need write barrier.
+  inline void set(int index, Object* value);
+  // Setter with explicit barrier mode.
+  inline void set(int index, Object* value, WriteBarrierMode mode);
+
+  // Gives access to raw memory which stores the array's data.
+  inline Object** data_start();
+
+  // Garbage collection support.
+  static constexpr int SizeFor(int length) {
+    return kHeaderSize + length * kPointerSize;
+  }
+
+  DECLARE_CAST(PropertyArray)
+  DECLARE_PRINTER(PropertyArray)
+  DECLARE_VERIFIER(PropertyArray)
+
+  // Layout description.
+  static const int kLengthOffset = HeapObject::kHeaderSize;
+  static const int kHeaderSize = kLengthOffset + kPointerSize;
+
+  // Garbage collection support.
+  typedef FlexibleBodyDescriptor<kHeaderSize> BodyDescriptor;
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(PropertyArray);
 };
 
 enum SearchMode { ALL_ENTRIES, VALID_ENTRIES };
