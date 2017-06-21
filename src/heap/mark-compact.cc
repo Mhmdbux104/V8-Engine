@@ -1468,9 +1468,9 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
                              Address code_entry_slot) override {
     Address code_entry = Memory::Address_at(code_entry_slot);
     if (Page::FromAddress(code_entry)->IsEvacuationCandidate()) {
-      RememberedSet<OLD_TO_OLD>::InsertTyped(Page::FromAddress(code_entry_slot),
-                                             nullptr, CODE_ENTRY_SLOT,
-                                             code_entry_slot);
+      RememberedSet<OLD_TO_OLD>::InsertTyped<AccessMode::NON_ATOMIC>(
+          Page::FromAddress(code_entry_slot), nullptr, CODE_ENTRY_SLOT,
+          code_entry_slot);
     }
   }
 
@@ -1607,9 +1607,9 @@ class YoungGenerationRecordMigratedSlotVisitor final
     Address code_entry = Memory::Address_at(code_entry_slot);
     if (Page::FromAddress(code_entry)->IsEvacuationCandidate() &&
         IsLive(host)) {
-      RememberedSet<OLD_TO_OLD>::InsertTyped(Page::FromAddress(code_entry_slot),
-                                             nullptr, CODE_ENTRY_SLOT,
-                                             code_entry_slot);
+      RememberedSet<OLD_TO_OLD>::InsertTyped<AccessMode::NON_ATOMIC>(
+          Page::FromAddress(code_entry_slot), nullptr, CODE_ENTRY_SLOT,
+          code_entry_slot);
     }
   }
 
