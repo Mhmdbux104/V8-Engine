@@ -70,6 +70,24 @@
       "revId": "99c65c5fff09ce2473fd4f540bbe7c2cd004398c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6495857e_35839081",
+        "filename": "src/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-21T11:14:04Z",
+      "side": 1,
+      "message": "Oh, and it looks like the current CL would not affect the detection of the V8_Fatal stack entry.\nWe would only need to adapt this if we moved it to the v8::internal namespace.",
+      "parentUuid": "a368bee8_8819c875",
+      "revId": "99c65c5fff09ce2473fd4f540bbe7c2cd004398c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
