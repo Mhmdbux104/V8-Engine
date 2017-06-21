@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f6450b_7f15047a",
+        "filename": "src/globals.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-21T12:51:16Z",
+      "side": 1,
+      "message": "nit: I would suggest to have no default case and UNREACHABLE outside of the switch. That way we get compiler errors when the enum is extended.",
+      "range": {
+        "startLine": 375,
+        "startChar": 4,
+        "endLine": 375,
+        "endChar": 11
+      },
+      "revId": "ce55edd575b4abddb755faf8ac677ebf794f0511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15562f9_cd8c3146",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-21T12:51:16Z",
+      "side": 1,
+      "message": "question: This is confusing, shouldn\u0027t this be SLOPPY here?",
+      "range": {
+        "startLine": 1035,
+        "startChar": 56,
+        "endLine": 1035,
+        "endChar": 62
+      },
+      "revId": "ce55edd575b4abddb755faf8ac677ebf794f0511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
