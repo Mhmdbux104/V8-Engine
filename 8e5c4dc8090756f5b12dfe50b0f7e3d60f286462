@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "7720319e_9d199f8e",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-21T08:39:41Z",
+      "side": 1,
+      "message": "Any reason why \u0027right\u0027 is first? It is not entirely clear to me that the order of parameters at call site on 737 is correct.",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 73
+      },
+      "revId": "8e5c4dc8090756f5b12dfe50b0f7e3d60f286462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c8636d_ced3fac8",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-06-21T08:39:41Z",
+      "side": 1,
+      "message": "satisfy -\u003e satisfies",
+      "range": {
+        "startLine": 38,
+        "startChar": 59,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "8e5c4dc8090756f5b12dfe50b0f7e3d60f286462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a94820c4_9611529d",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 8
