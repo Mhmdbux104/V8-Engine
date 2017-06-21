@@ -236,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "97ccd73f_78260ed8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T08:52:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c13b4b1e_e23eba82",
+      "range": {
+        "startLine": 2677,
+        "startChar": 13,
+        "endLine": 2677,
+        "endChar": 62
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4024ebe5_479f19fd",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -295,6 +319,30 @@
       "side": 1,
       "message": "I actually quite like the pseudo-code description.",
       "parentUuid": "f90f6ce6_725887c5",
+      "range": {
+        "startLine": 2706,
+        "startChar": 0,
+        "endLine": 2706,
+        "endChar": 6
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4768d29f_7885cfcd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T08:52:34Z",
+      "side": 1,
+      "message": "The main issue I have is that this kind of comment very quickly bit-rots (it\u0027s already bit-rotted in some sense since we don\u0027t wrap in a do expression and function.sent isn\u0027t used in the bytecode). I can see the value to this psuedo-code though, so I\u0027m fine with keeping it, but I\u0027d prefer that the code below was commented in natural language inline (rather than snippets of this pseudo-code) so that it\u0027s still clear if this comment bit-rots.",
+      "parentUuid": "e848569a_63118bee",
       "range": {
         "startLine": 2706,
         "startChar": 0,
@@ -389,6 +437,30 @@
       "side": 1,
       "message": "As far as I understand, NextLoadICSlot mutates the ast node, so it always gives you a fresh slot. That said, I think it would be better if the slots were explicitly named and allocated.",
       "parentUuid": "80aabe70_2033d08e",
+      "range": {
+        "startLine": 2725,
+        "startChar": 20,
+        "endLine": 2725,
+        "endChar": 67
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27dc16d2_5c842a0c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T08:52:34Z",
+      "side": 1,
+      "message": "Ack, I totally missed how NextLoadICSlot mutates ast node. I agree, these would be clearer if explicitly named and allocated.",
+      "parentUuid": "79478844_7db9ac80",
       "range": {
         "startLine": 2725,
         "startChar": 20,
@@ -581,6 +653,29 @@
         "startChar": 10,
         "endLine": 2844,
         "endChar": 36
+      },
+      "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "867c059d_75295d58",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T08:52:34Z",
+      "side": 1,
+      "message": "Although you are only comparing one thing here, a SwitchOnSmi (with the fallthrough being the non-return case) might still generate better bytecode, WDYT?",
+      "range": {
+        "startLine": 2898,
+        "startChar": 7,
+        "endLine": 2898,
+        "endChar": 23
       },
       "revId": "ffe01e2a0d7cddcd07414015381e062f04110ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
