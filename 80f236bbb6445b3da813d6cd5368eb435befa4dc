@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "247b9361_b4fef24b",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9435,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-21T10:00:54Z",
+      "side": 1,
+      "message": "I presume we can now drop the is_prototype_map case from ConnectTransition.",
+      "revId": "80f236bbb6445b3da813d6cd5368eb435befa4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
