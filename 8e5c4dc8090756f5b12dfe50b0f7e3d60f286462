@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a94820c4_9611529d",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T08:31:04Z",
+      "side": 1,
+      "message": "It turns out one of the invariants which I thought ConsString had about avoiding empty LHS was loosened in https://codereview.chromium.org/2377983002, so I\u0027ve been able to simplify this check and unify it with the check for StringAdd. Please take one last look before I land to check you are OK with this change.",
+      "range": {
+        "startLine": 737,
+        "startChar": 7,
+        "endLine": 737,
+        "endChar": 27
+      },
+      "revId": "8e5c4dc8090756f5b12dfe50b0f7e3d60f286462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
