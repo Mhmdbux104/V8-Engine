@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "922663e1_cc18d130",
+        "filename": "src/compiler/ast-loop-assignment-analyzer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "Remove extra newline",
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abb5661f_9289011d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2683,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "Just inline BuildYieldStar into VisitYieldStar please (preferably moving VisitYieldStar down to where BuildYieldStar is).",
+      "range": {
+        "startLine": 2683,
+        "startChar": 2,
+        "endLine": 2683,
+        "endChar": 16
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c833fbc3_df7abd25",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2758,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "No need for this - you get one for free with each visited expression :)",
+      "range": {
+        "startLine": 2758,
+        "startChar": 2,
+        "endLine": 2758,
+        "endChar": 47
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3310f137_d2dd8303",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2796,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "Could you add a TODO here to add debug code that checks we fellthrough with JSGeneratorObject::kNext (like the comment in BuildAbruptResume).",
+      "range": {
+        "startLine": 2796,
+        "startChar": 11,
+        "endLine": 2796,
+        "endChar": 22
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e3cc09_f7bd2fc7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2837,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "nit - please put this inside the \n  \"builder()-\u003eBind(switch_jump_table, JSGeneratorObject::kThrow);\" block scope, and also move the binding of the label and throw_throw_method_missing in there too.",
+      "range": {
+        "startLine": 2837,
+        "startChar": 8,
+        "endLine": 2837,
+        "endChar": 22
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0b03971_8a0aac17",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "sidenote - we should really add a JumpIfUndefinedOrNull bytecode since this pattern is repeated in a bunch of places. Feel free to add this in a followup CL if you\u0027d like, otherwise I\u0027ll try and get to it when I have a chance.",
+      "range": {
+        "startLine": 2871,
+        "startChar": 14,
+        "endLine": 2872,
+        "endChar": 59
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a75ec34_02ff9bb0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "Is it worth having a seperate Call slot for this? We don\u0027t have a separate load slot for loading return - won\u0027t the two call sites have the same feedback anyway?",
+      "range": {
+        "startLine": 2874,
+        "startChar": 49,
+        "endLine": 2874,
+        "endChar": 75
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdff2c6f_6b8914b7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "nit - could you add a comment for this block of code explaining we need to check whether we should return.",
+      "range": {
+        "startLine": 2918,
+        "startChar": 2,
+        "endLine": 2918,
+        "endChar": 43
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed36b247_ef545485",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2919,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "nit - return_switch_table",
+      "range": {
+        "startLine": 2919,
+        "startChar": 21,
+        "endLine": 2919,
+        "endChar": 33
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd7dfbe3_a7fe83f9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "I was wrong this doesn\u0027t generate better code (same number of bytecodes but more jumps and operands). Could you revert to the compare op please.",
+      "range": {
+        "startLine": 2927,
+        "startChar": 7,
+        "endLine": 2927,
+        "endChar": 28
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a28db2a_f5599227",
+        "filename": "src/interpreter/bytecode-register.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "Where do you use this? Could you remove if unused please",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 67
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520d888f_d90defc9",
+        "filename": "test/cctest/interpreter/bytecode_expectations/Generators.golden",
+        "patchSetId": 12
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-21T22:42:05Z",
+      "side": 1,
+      "message": "This is awesome :D",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 26
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
