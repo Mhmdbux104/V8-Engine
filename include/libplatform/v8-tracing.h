@@ -235,7 +235,7 @@ class V8_PLATFORM_EXPORT TracingController
   };
 
   TracingController();
-  ~TracingController();
+  ~TracingController() override;
   void Initialize(TraceBuffer* trace_buffer);
 
   // v8::TracingController implementation.
