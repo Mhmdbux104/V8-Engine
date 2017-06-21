@@ -13,13 +13,13 @@ Input positions array is not sorted or contains duplicate values.
 Try to set positions: [{"lineNumber":0,"columnNumber":-1}]
 Position missing 'column' or 'column' < 0.
 action: stepOut
-notBlackboxedFoo: 4:4
+notBlackboxedFoo: 4:13
 blackboxedFoo: 10:12
 notBlackboxedBoo: 17:12
 testFunction: 2:4
 
 action: stepOut
-notBlackboxedBoo: 18:4
+notBlackboxedBoo: 18:13
 testFunction: 2:4
 
 action: stepOut
