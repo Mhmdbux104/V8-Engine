@@ -78,7 +78,6 @@ namespace internal {
   F(ThrowSuperAlreadyCalledError, 0, 1)      \
   F(ThrowSuperNotCalled, 0, 1)               \
   F(ThrowNotSuperConstructor, 2, 1)          \
-  F(HomeObjectSymbol, 0, 1)                  \
   F(DefineClass, 4, 1)                       \
   F(InstallClassNameAccessor, 1, 1)          \
   F(InstallClassNameAccessorWithCheck, 1, 1) \
@@ -440,8 +439,6 @@ namespace internal {
   F(Compare, 3, 1)                                              \
   F(HasInPrototypeChain, 2, 1)                                  \
   F(CreateIterResultObject, 2, 1)                               \
-  F(CreateKeyValueArray, 2, 1)                                  \
-  F(IsAccessCheckNeeded, 1, 1)                                  \
   F(CreateDataProperty, 3, 1)                                   \
   F(IterableToListCanBeElided, 1, 1)
 
