@@ -34,6 +34,24 @@
       "revId": "99c65c5fff09ce2473fd4f540bbe7c2cd004398c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290750d0_9d28422a",
+        "filename": "src/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-06-21T08:42:53Z",
+      "side": 1,
+      "message": "cs/V8_Fatal%20file:magic_signature.cc is the code",
+      "parentUuid": "53fcc2af_f90326d6",
+      "revId": "99c65c5fff09ce2473fd4f540bbe7c2cd004398c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
