@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89c7deff_fd80706e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-21T14:16:54Z",
+      "side": 1,
+      "message": "Please add a comment explaining the magic 6 and 5.",
+      "revId": "be68c988a59b790403b0a3977b43f9c3052a2df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "190a8489_667c2b18",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2345,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-21T14:16:54Z",
+      "side": 1,
+      "message": "Please add a comment saying why we need this.",
+      "revId": "be68c988a59b790403b0a3977b43f9c3052a2df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcdf6beb_69b6dd55",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2685,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-21T14:16:54Z",
+      "side": 1,
+      "message": "Please add a comment/TODO here on why we only do this for non-async yield*.",
+      "revId": "be68c988a59b790403b0a3977b43f9c3052a2df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af9e15b_eeac86ab",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-21T14:16:54Z",
+      "side": 1,
+      "message": "Nit: move this up.",
+      "revId": "be68c988a59b790403b0a3977b43f9c3052a2df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ead6773_9c46ba16",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2784,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-21T14:16:54Z",
+      "side": 1,
+      "message": "Maybe keep this name in sync with the register name (resume_mode).",
+      "range": {
+        "startLine": 2784,
+        "startChar": 11,
+        "endLine": 2784,
+        "endChar": 15
+      },
+      "revId": "be68c988a59b790403b0a3977b43f9c3052a2df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30e34ac_bcfaf1ae",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2812,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-21T14:16:54Z",
+      "side": 1,
+      "message": "Can\u0027t you use SwitchOnSmi here instead (like in BuildGeneratorResume)?",
+      "revId": "be68c988a59b790403b0a3977b43f9c3052a2df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e4d7dd_a24515eb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2920,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-21T14:16:54Z",
+      "side": 1,
+      "message": "Let\u0027s call this Suspend (should have done that a while ago).",
+      "revId": "be68c988a59b790403b0a3977b43f9c3052a2df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
