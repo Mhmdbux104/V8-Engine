@@ -71,6 +71,11 @@ class BytecodeSourceInfo final {
     source_position_ = kUninitializedPosition;
   }
 
+  void set_statement() {
+    if (!is_valid()) return;
+    position_type_ = PositionType::kStatement;
+  }
+
   bool operator==(const BytecodeSourceInfo& other) const {
     return position_type_ == other.position_type_ &&
            source_position_ == other.source_position_;
