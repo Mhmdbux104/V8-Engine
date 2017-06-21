@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "src/assembler-inl.h"
+#include "src/base/optional.h"
 #include "src/base/platform/elapsed-timer.h"
 #include "src/base/platform/platform.h"
 #include "src/builtins/builtins.h"
@@ -3968,22 +3969,14 @@ WasmCompilationUnit::WasmCompilationUnit(Isolate* isolate,
       func_index_(index) {}
 
 void WasmCompilationUnit::ExecuteCompilation() {
+  // TODO(karlschimpf): Make this work when asynchronous.
+  // https://bugs.chromium.org/p/v8/issues/detail?id=6361
+  base::Optional<HistogramTimerScope> wasm_compile_function_time_scope;
   if (is_sync_) {
-    // TODO(karlschimpf): Make this work when asynchronous.
-    // https://bugs.chromium.org/p/v8/issues/detail?id=6361
-    HistogramTimerScope wasm_compile_function_time_scope(
+    wasm_compile_function_time_scope.emplace(
         isolate_->counters()->wasm_compile_function_time());
   }
-  ExecuteCompilationInternal();
-  // Record the memory cost this unit places on the system until
-  // it is finalized. That may be "0" in error cases.
-  if (job_) {
-    size_t cost = job_->AllocatedMemory();
-    set_memory_cost(cost);
-  }
-}
 
-void WasmCompilationUnit::ExecuteCompilationInternal() {
   if (FLAG_trace_wasm_compiler) {
     if (func_name_.start() != nullptr) {
       PrintF("Compiling wasm function %d:'%.*s'\n\n", func_index(),
@@ -4053,6 +4046,13 @@ void WasmCompilationUnit::ExecuteCompilationInternal() {
   }
   // The graph zone is about to get out of scope. Avoid invalid references.
   jsgraph_ = nullptr;
+
+  // Record the memory cost this unit places on the system until
+  // it is finalized. That may be "0" in error cases.
+  if (job_) {
+    size_t cost = job_->AllocatedMemory();
+    set_memory_cost(cost);
+  }
 }
 
 Handle<Code> WasmCompilationUnit::FinishCompilation(
