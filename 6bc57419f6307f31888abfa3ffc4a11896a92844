@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b6df873_77621910",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 17964,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T06:25:48Z",
+      "side": 1,
+      "message": "so many characters wasted, deep disappointment. sad.",
+      "revId": "6bc57419f6307f31888abfa3ffc4a11896a92844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
