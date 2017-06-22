@@ -504,9 +504,327 @@ class WasmDecoder : public Decoder {
         return 1;
     }
   }
+
+  const char* SafeOpcodeNameAt(const byte* pc) {
+    if (pc >= end_) return "<end>";
+    if (pc < start_) return "<invalid>";
+    return WasmOpcodes::OpcodeName(static_cast<WasmOpcode>(*pc));
+  }
 };
 
 static const int32_t kNullCatch = -1;
+
+// TODO(eholk): use literally any other name than Visitor.
+template <class Visitor>
+class WasmFunctionDecoder : public WasmDecoder {
+  using Value = typename Visitor::Value;
+
+  struct Control {
+    const byte* pc;
+    ControlKind kind;
+    typename Visitor::Control visitor_data;
+
+    inline bool is_if() const { return kind == kControlIf; }
+    inline bool is_block() const { return kind == kControlBlock; }
+    inline bool is_loop() const { return kind == kControlLoop; }
+    inline bool is_try() const { return kind == kControlTry; }
+  };
+
+  Zone* zone_;
+  const byte* base_;
+
+  Visitor& visitor_;
+
+  ZoneVector<Value> value_stack_;
+  ZoneVector<Control> control_;
+  bool last_end_found_;
+  int32_t current_catch_;
+
+ public:
+  WasmFunctionDecoder(Zone* zone, Visitor& visitor,
+                      const wasm::WasmModule* module, const FunctionBody& body)
+      : WasmDecoder(module, body.sig, body.start, body.end),
+        zone_(zone),
+        base_(body.base),
+        visitor_(visitor),
+        value_stack_(zone),
+        control_(zone),
+        last_end_found_(false),
+        current_catch_(kNullCatch) {}
+
+  bool Decode() {
+    if (FLAG_wasm_code_fuzzer_gen_test) {
+      PrintRawWasmCode(start_, end_);
+    }
+    base::ElapsedTimer decode_timer;
+    if (FLAG_trace_wasm_decode_time) {
+      decode_timer.Start();
+    }
+    value_stack_.clear();
+    control_.clear();
+
+    if (end_ < pc_) {
+      error("function body end < start");
+      return false;
+    }
+
+    DecodeLocals();
+    // InitSsaEnv();
+    DecodeFunctionBody();
+
+    if (failed()) return TraceFailed();
+
+    if (!control_.empty()) {
+      // Generate a better error message whether the unterminated control
+      // structure is the function body block or an innner structure.
+      if (control_.size() > 1) {
+        error(pc_, "unterminated control structure");
+      } else {
+        error("function body must end with \"end\" opcode.");
+      }
+      return false;
+    }
+
+    if (!last_end_found_) {
+      error("function body must end with \"end\" opcode.");
+      return false;
+    }
+
+    if (FLAG_trace_wasm_decode_time) {
+      double ms = decode_timer.Elapsed().InMillisecondsF();
+      PrintF("wasm-decode %s (%0.3f ms)\n\n", ok() ? "ok" : "failed", ms);
+    } else {
+      TRACE("wasm-decode %s\n\n", ok() ? "ok" : "failed");
+    }
+
+    return true;
+  }
+
+ private:
+  bool TraceFailed() {
+    TRACE("wasm-error module+%-6d func+%d: %s\n\n", baserel(error_pc_),
+          startrel(error_pc_), error_msg_.c_str());
+    return false;
+  }
+
+  void DecodeLocals() {
+    // Decode Parameters
+    size_t index = 0;
+    for (const ValueType param : sig_->parameters()) {
+      visitor_.CreateParam(index++, param);
+    }
+
+    // Decode local declarations, if any.
+    uint32_t entries = consume_u32v("local decls count");
+    if (failed()) return;
+
+    TRACE("local decls count: %u\n", entries);
+    TRACE("okay: %d; more: %d\n", ok(), more());
+    while (entries-- > 0 && ok() && more()) {
+      uint32_t count = consume_u32v("local count");
+      if (failed()) return;
+
+      if ((count + index) > kV8MaxWasmFunctionLocals) {
+        error(pc() - 1, "local count too large");
+        return;
+      }
+      byte code = consume_u8("local type");
+      if (failed()) return;
+
+      ValueType type;
+      switch (code) {
+        case kLocalI32:
+          type = kWasmI32;
+          break;
+        case kLocalI64:
+          type = kWasmI64;
+          break;
+        case kLocalF32:
+          type = kWasmF32;
+          break;
+        case kLocalF64:
+          type = kWasmF64;
+          break;
+        case kLocalS128:
+          type = kWasmS128;
+          break;
+        case kLocalS1x4:
+          type = kWasmS1x4;
+          break;
+        case kLocalS1x8:
+          type = kWasmS1x8;
+          break;
+        case kLocalS1x16:
+          type = kWasmS1x16;
+          break;
+        default:
+          error(pc() - 1, "invalid local type");
+          return;
+      }
+
+      for (size_t i = 0; i < count; ++i) {
+        visitor_.CreateLocal(index++, type);
+      }
+    }
+    DCHECK(ok());
+  }
+
+  void DecodeFunctionBody() {
+    // Push an implicit initial block.
+    PushBlock();
+
+    while (pc_ < end_) {  // decoding loop.
+      unsigned len = 1;
+      WasmOpcode opcode = static_cast<WasmOpcode>(*pc_);
+#if DEBUG
+      if (FLAG_trace_wasm_decoder && !WasmOpcodes::IsPrefixOpcode(opcode)) {
+        TRACE("  @%-8d #%-20s|", startrel(pc_),
+              WasmOpcodes::OpcodeName(opcode));
+      }
+#endif
+
+      switch (opcode) {
+        case kExprI32Const: {
+          ImmI32Operand<true> operand(this, pc_);
+          PushVal(visitor_.ExprI32Const(operand.value));
+          len = 1 + operand.length;
+          break;
+        }
+        case kExprBlock: {
+          BlockTypeOperand<true> operand(this, pc_);
+          Control block;
+          block.kind = kControlBlock;
+          block.pc = pc_;
+          block.visitor_data = visitor_.PushBlock(operand);
+          control_.emplace_back(block);
+          len = 1 + operand.length;
+          break;
+        }
+        case kExprIf: {
+          BlockTypeOperand<true> operand(this, pc_);
+          Value cond = PopVal();
+          Control block;
+          block.kind = kControlIf;
+          block.pc = pc_;  // TODO(eholk) pc+1?
+          block.visitor_data = visitor_.PushIf(cond, operand);
+          control_.emplace_back(block);
+          len = 1 + operand.length;
+          break;
+        }
+        case kExprEnd: {
+          if (control_.empty()) {
+            error("end does not match any if, try, or block");
+            return;
+          }
+          if (control_.size() == 1) {
+            // If at the last (implicit) control, check we are at end.
+            if (pc_ + 1 != end_) {
+              error(pc_, "trailing code after function end");
+              break;
+            }
+            last_end_found_ = true;
+          }
+          PopControl();
+          break;
+        }
+        case kExprGetLocal: {
+          LocalIndexOperand<true> operand(this, pc_);
+          PushVal(visitor_.ExprGetLocal(operand.index));
+          len = 1 + operand.length;
+          break;
+        }
+        case kExprNop: {
+          visitor_.ExprNop();
+          len = 1;
+          break;
+        }
+        case kExprBr: {
+          BreakDepthOperand<true> operand(this, pc_);
+          visitor_.ExprBr(operand);
+          len = 1 + operand.length;
+          PopControl();
+          break;
+        }
+        default: {
+          TRACE("unimplemented opcode %d\n", opcode);
+          DCHECK(false);
+        }
+      }
+
+#if DEBUG
+      if (FLAG_trace_wasm_decoder) {
+        PrintF(" ");
+        for (size_t i = 0; i < control_.size(); ++i) {
+          Control* c = &control_[i];
+          enum ControlKind {
+            kControlIf,
+            kControlBlock,
+            kControlLoop,
+            kControlTry
+          };
+          switch (c->kind) {
+            case kControlIf:
+              PrintF("I");
+              break;
+            case kControlBlock:
+              PrintF("B");
+              break;
+            case kControlLoop:
+              PrintF("L");
+              break;
+            case kControlTry:
+              PrintF("T");
+              break;
+            default:
+              break;
+          }
+        }
+        PrintF("\n");
+      }
+#endif
+      pc_ += len;
+    }
+  }
+
+  void PushVal(Value&& val) { value_stack_.push_back(std::move(val)); }
+  Value PopVal() {
+    if (value_stack_.size() == 0) {
+      error("value stack is empty");
+      return Value();
+    }
+    Value v = std::move(value_stack_.back());
+    value_stack_.pop_back();
+    return v;
+  }
+
+  void PushBlock() {
+    Control control;
+    control.kind = kControlBlock;
+    control.pc = pc_;
+    control.visitor_data = visitor_.PushBlock();
+    control_.emplace_back(std::move(control));
+  }
+
+  void PopControl() {
+    Control& control = control_.back();
+    switch (control.kind) {
+      case kControlBlock: {
+        visitor_.PopBlock(control.visitor_data);
+        break;
+      }
+      default: { TRACE("TODO: handle block kind %d\n", control.kind); }
+    }
+    control_.pop_back();
+  }
+
+  int baserel(const byte* ptr) {
+    return base_ ? static_cast<int>(ptr - base_) : 0;
+  }
+
+  int startrel(const byte* ptr) { return static_cast<int>(ptr - start_); }
+};
+
+#include "src/wasm/validator-impl.h"
 
 // The full WASM decoder for bytecode. Verifies bytecode and, optionally,
 // generates a TurboFan IR graph.
@@ -1571,11 +1889,6 @@ class WasmFullDecoder : public WasmDecoder {
     }
   }
 
-  const char* SafeOpcodeNameAt(const byte* pc) {
-    if (pc >= end_) return "<end>";
-    return WasmOpcodes::OpcodeName(static_cast<WasmOpcode>(*pc));
-  }
-
   Value Pop(int index, ValueType expected) {
     Value val = Pop();
     if (val.type != expected && val.type != kWasmVar && expected != kWasmVar) {
@@ -2009,7 +2322,9 @@ DecodeResult VerifyWasmCode(AccountingAllocator* allocator,
                             const wasm::WasmModule* module,
                             FunctionBody& body) {
   Zone zone(allocator, ZONE_NAME);
-  WasmFullDecoder decoder(&zone, module, body);
+  ValidationVisitor visitor(&zone);
+  WasmFunctionDecoder<ValidationVisitor> decoder(&zone, visitor, module, body);
+  visitor.decoder = &decoder;
   decoder.Decode();
   return decoder.toResult<DecodeStruct*>(nullptr);
 }

@@ -132,7 +132,7 @@ struct BlockTypeOperand {
 
   // Decode a byte representing a local type. Return {false} if the encoded
   // byte was invalid or {kMultivalBlock}.
-  inline bool decode_local_type(uint8_t val, ValueType* result) {
+  inline bool decode_local_type(uint8_t val, ValueType* result) const {
     switch (static_cast<ValueTypeCode>(val)) {
       case kLocalVoid:
         *result = kWasmStmt;
@@ -166,7 +166,7 @@ struct BlockTypeOperand {
         return false;
     }
   }
-  ValueType read_entry(unsigned index) {
+  ValueType read_entry(unsigned index) const {
     DCHECK_LT(index, arity);
     ValueType result;
     CHECK(decode_local_type(types[index], &result));
