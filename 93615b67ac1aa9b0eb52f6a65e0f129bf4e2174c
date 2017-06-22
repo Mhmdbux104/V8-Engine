@@ -1,0 +1,344 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89a9097e_cc66138f",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5039,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "This check is basically from-\u003eHasSlowProperties(); which is irrelevant for your Cl.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f8c880_f0dd4a49",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5066,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "Drop this as well.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7725c8c1_ab3761cf",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "no need for a DHECK here if you use the explicit property_array accessor",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d1ad73_b6bed3d2",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "no need for a DHECK here if you use the explicit property_array accessor",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19229513_a9131dbb",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "separate checks please, makes debugging easier.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2219fae_f1199146",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "DCHECK_NE",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16a9984c_127c8395",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "DHCECK_LT",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b24a0ef_01cee7da",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ba1537_90875a87",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "spurious change.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e145685b_f809c344",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "DHCECK_LT",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace5b3f6_d505fc7b",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2140,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "spurious change?\nI think you want o keep simple bounds checks as DCHECKs.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76d6d642_709258bd",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "spurious change.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a579bd4b_2038cd10",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5854,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "Technically you don\u0027t have to check the backing store here. According to Toon the map bit was not always there in the past.\nHence by now it\u0027s probably faster to just:\n\n return !map()-\u003eis_dictionary_map();\n\nWhich in turn makes your HasPropertiesBackingStore further down trivial and not necessary.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61034e3_84bfcaf1",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5861,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "I don\u0027t particularly like this method.\nThe current assumption is that properties() returns a FixedArray, you will essentially break this once also store the hash there.\n\nSo for me the simple properties() accessor should do all these SLOW_DCHECKs and you want to introduce a new getter properties_or_hash() (along with changing the kPropertiesOffset to kPropertiesOrHashOffset) which makes it clear what the possible values are (and the checks it implies).",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127c451e_85ae477a",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5865,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "This should be on JSGlobalObject and then call:\n\n return set_raw_properties(dictionary);",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b97fa7_aee9c380",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5870,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "This should just be:\n\n bool JSReceiver::HasSlowProperties() { return !HasFastProperties(); }",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "059f8fb3_19132023",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5874,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "This method doesn\u0027t add any value I think, unless you guard against not storing the GlobalDictionary on arbitrary objects. I think you only want the following methods:\n\n// raw method\nJSReceiver::set_properties_or_hash(Object* value)\n// asserts that the incoming value is a  properties store (and no GlobalDictionary)\nJSReceiver::set_properties(Object* properties)\n// Only for smi\u0027s asserting that there are not out-of-object properties\nJSReceiver::set_hash(Smi* hash)\n// Asserts GlobalDictionary (might have to allow some more here)  \nJSGlobalObject::set_properties(GlobalDictionary* dictionary)",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28229ee_fc2cea51",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5882,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "HasSlowProperties()",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de546e92_19e80e44",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5899,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "Please add a TODO to remove most PropertyArray helpers once the migraction to the PropertyArray backing_store is completed (there will be no more FixedArrays for FastProperties)",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5059f4b_2f5eaf2a",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5715,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "!HasFastProperties() implies has map()-\u003eis_dictionary_map() which simply is the same as DCHECK(!object-\u003eHasFastProperties()); which you are already guarded against by the early return above.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

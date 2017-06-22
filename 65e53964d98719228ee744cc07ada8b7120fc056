@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "808bc164_5000008c",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "I think the empty_properties_array doesn\u0027t make much sense either.\nYou just need a sentinal that shows you that the object doesn\u0027t have a properties store and no computed hash yet.\n\nWhenever you actually have a PropertiesDictionary or a PropertiesArray that would imply having space for a hash inside the properties store. An empty PropertiesArray thus seems more confusing to me.",
+      "parentUuid": "62574038_b0e9b6b8",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ac19256_51a8542f",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 3

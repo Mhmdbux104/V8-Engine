@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fd60b72_9368f7e5",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "I\u0027d probably go for the inverse:\n\n return !properties()-\u003eIsSmi() \u0026\u0026 ! properties-\u003eIsEmptyFixedArray()",
+      "revId": "6aacb29082eadeaa44cb051cc83cea36607755c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71532f83_3b1b4abf",
+        "filename": "src/objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T08:33:23Z",
+      "side": 1,
+      "message": "spurious change.",
+      "revId": "6aacb29082eadeaa44cb051cc83cea36607755c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
