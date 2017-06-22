@@ -5012,8 +5012,8 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
     }
   } else if (from->IsJSGlobalObject()) {
     // Copy all keys and values in enumeration order.
-    Handle<GlobalDictionary> properties =
-        Handle<GlobalDictionary>(from->global_dictionary());
+    Handle<GlobalDictionary> properties = Handle<GlobalDictionary>(
+        JSGlobalObject::cast(*from)->global_dictionary());
     Handle<FixedArray> key_indices =
         GlobalDictionary::IterationIndices(properties);
     for (int i = 0; i < key_indices->length(); i++) {
