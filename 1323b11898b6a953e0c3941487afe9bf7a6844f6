@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec361653_7d8edfa6",
+        "filename": "src/compiler/bytecode-analysis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "can this method be removed?",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93c64128_513e0ae6",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "nit: OSR -\u003e Osr (for consistency)",
+      "range": {
+        "startLine": 311,
+        "startChar": 48,
+        "endLine": 311,
+        "endChar": 51
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79b25b44_549b4abf",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "feel free to rename this too.",
+      "range": {
+        "startLine": 614,
+        "startChar": 27,
+        "endLine": 614,
+        "endChar": 30
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c0157e_5d8f5054",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "this is a lot of states to save, can you not just save it at the loop header offsets?",
+      "range": {
+        "startLine": 625,
+        "startChar": 4,
+        "endLine": 625,
+        "endChar": 47
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8117c11c_d01d35b9",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "does this need to be run multiple times? IIRC EnterAndExitExceptionHandlers already does a search through exception handlers -- and if it doesn\u0027t, you should add a method that does (method that iterates through exception handlers, pushing only those whose begin is before the osr entry and end is after)",
+      "range": {
+        "startLine": 638,
+        "startChar": 6,
+        "endLine": 638,
+        "endChar": 35
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f86f59_4a1ad834",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "why not process exception handlers inside the outer loop?",
+      "range": {
+        "startLine": 641,
+        "startChar": 4,
+        "endLine": 641,
+        "endChar": 9
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d481b8f5_d076ecb6",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "Could we add the loop end JumpLoop offset to the LoopInfo, and just iterate until that offset is reached? e.g. \n\nfor (; !iterator.current_offset() \u003c cur_parent_loop.loop_end(); iterator.Advance()) {",
+      "range": {
+        "startLine": 668,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 19
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64dfae73_3ec5d8fa",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "have you tested what happens with more complex exception handler arrangements? We may have to pop off the exception handler stack when we rewind the handlers.",
+      "range": {
+        "startLine": 677,
+        "startChar": 6,
+        "endLine": 677,
+        "endChar": 35
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d764bfb5_b05b09cf",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "you\u0027ll be creating new maps here, increasing zone memory -- consider instead changing this to just two maps (stored on the graph builder) that you ping-pong between.\n\nIt may also be worth investigating just setting the merge environment table entries to nullptr, instead of removing them -- my local benchmarking suggests that that\u0027s faster than both this copy/swap and the map.erase(begin,end) alternative.",
+      "range": {
+        "startLine": 693,
+        "startChar": 37,
+        "endLine": 693,
+        "endChar": 50
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc5a27a7_1e9ef2b5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "move to a helper method (e.g. RemoveMergeEnvironmentsBeforeOffset)",
+      "range": {
+        "startLine": 690,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 9
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200fa745_56ece188",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "This is shared with the below, so let\u0027s extract this to a function, e.g. VisitBytecode",
+      "range": {
+        "startLine": 716,
+        "startChar": 8,
+        "endLine": 735,
+        "endChar": 27
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc541d6f_8aeb5cb0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "I think this would need return_loopexit_building_stop_offset_ also?",
+      "range": {
+        "startLine": 2299,
+        "startChar": 49,
+        "endLine": 2299,
+        "endChar": 58
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e299f28a_29db016b",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "you already check this in MergeIntoSuccessorEnvironment",
+      "range": {
+        "startLine": 2636,
+        "startChar": 32,
+        "endLine": 2637,
+        "endChar": 37
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa80e67f_b486c5c8",
+        "filename": "src/compiler/osr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "ignition bytecode (both the bytecode and ast graph builders are turbofan)",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c17391dd_ac10bf30",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 1008,
+        "startChar": 10,
+        "endLine": 1008,
+        "endChar": 18
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0228a5_c47a8ecd",
+        "filename": "src/source-position-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "no need to specify where, especially since it can go out of date.",
+      "range": {
+        "startLine": 92,
+        "startChar": 43,
+        "endLine": 92,
+        "endChar": 76
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb887927_30e3d429",
+        "filename": "src/source-position-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-22T11:04:28Z",
+      "side": 1,
+      "message": "move struct declaration to top.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 4
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
