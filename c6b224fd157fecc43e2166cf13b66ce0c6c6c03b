@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20144f2a_f392590f",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-22T13:15:37Z",
+      "side": 1,
+      "message": "$0.02: --json-output",
+      "range": {
+        "startLine": 53,
+        "startChar": 31,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "c6b224fd157fecc43e2166cf13b66ce0c6c6c03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410c5397_9194f2af",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-22T13:15:37Z",
+      "side": 1,
+      "message": "parser.error(...) is better, esp. bcz stack trace isn\u0027t important.",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "c6b224fd157fecc43e2166cf13b66ce0c6c6c03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922f693e_0c456baa",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-22T13:15:37Z",
+      "side": 1,
+      "message": "args.dir isn\u0027t yet abspath itself. perhaps\nargs.dir \u003d os.path.abspath(args.dir)",
+      "range": {
+        "startLine": 61,
+        "startChar": 36,
+        "endLine": 61,
+        "endChar": 44
+      },
+      "revId": "c6b224fd157fecc43e2166cf13b66ce0c6c6c03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5d4a9d_f9e4d8d7",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-22T13:15:37Z",
+      "side": 1,
+      "message": "low nit: i\u0027d define them right before they are used for easier reading.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 64
+      },
+      "revId": "c6b224fd157fecc43e2166cf13b66ce0c6c6c03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
