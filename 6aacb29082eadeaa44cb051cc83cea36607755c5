@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b802313b_7d3d4c83",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-22T23:24:55Z",
+      "side": 1,
+      "message": "Really? I find the current version to be more readable to be honest. Happy to change if you feel strongly about this",
+      "parentUuid": "1fd60b72_9368f7e5",
+      "revId": "6aacb29082eadeaa44cb051cc83cea36607755c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71532f83_3b1b4abf",
         "filename": "src/objects.h",
         "patchSetId": 8

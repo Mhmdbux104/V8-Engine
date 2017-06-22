@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "2634dab8_2392c448",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5062,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-22T23:24:55Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "bf9963bc_5ced0241",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "863473e9_4914653a",
         "filename": "src/builtins/builtins-function-gen.cc",
         "patchSetId": 3
@@ -123,6 +141,24 @@
       "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90875b02_77c4c45a",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-22T23:24:55Z",
+      "side": 1,
+      "message": "I think having a Smi might be useful, but I\u0027ve just used an empty-fixed-array; I can change it in a later patch. Thanks.",
+      "parentUuid": "52878362_b2916865",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
