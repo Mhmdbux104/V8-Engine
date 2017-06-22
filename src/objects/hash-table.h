@@ -621,7 +621,11 @@ class WeakHashTable : public HashTable<WeakHashTable, WeakHashTableShape<2>> {
 // that the DataTable entries start aligned. A bucket or chain value
 // of 255 is used to denote an unknown entry.
 //
-// Memory layout: [ Header ] [ HashTable ] [ Chains ] [ Padding ] [ DataTable ]
+// When the current table is shrunk, the next table pointer is updated
+// to the newly created table.
+//
+// Memory layout: [ Header ] [ HashTable ] [ Chains ] [ Padding ] [
+// NextTablePointer ] [ DataTable ]
 //
 // On a 64 bit machine with capacity = 4 and 2 entries,
 //
@@ -643,10 +647,33 @@ class WeakHashTable : public HashTable<WeakHashTable, WeakHashTableShape<2>> {
 // [ Padding ] :
 //    [72 .. 127] : Padding
 //
-// [ DataTable ] :
-//    [128 .. 128 + kEntrySize - 1] : Entry 1
-//    [128 + kEntrySize .. 128 + kEntrySize + kEntrySize - 1] : Entry 2
+// [ NextTablePointer ] :
+//    [128 .. 191] : the_hole_value()
 //
+// [ DataTable ] :
+//    [192 .. 192 + kEntrySize - 1] : Entry 1
+//    [192 + kEntrySize .. 192 + kEntrySize + kEntrySize - 1] : Entry 2
+//
+// When we transition the table to a new version we obsolete it and reuse parts
+// of the memory to store information how to transition an iterator to the new
+// table:
+//
+// Memory layout for obsolete table:
+// [ Header ]  :
+//    [0  .. 7]  : Number of elements
+//    [8  .. 15] : Cleared table sentinel
+//    [16 .. 23] : Number of buckets
+//
+// [ Chains ] :
+//    [40 .. 47] : Index of removed hole 1
+//    [48 .. 55] : Index of removed hole 2
+//    [56 .. 63] : Index of removed hole 3
+//    [64 .. 71] : Index of removed hole 4
+//
+// [NextTablePointer] :
+//   [ 128 .. 191 ] : next table pointer
+//
+// The rest of the table remains the same.
 template <class Derived>
 class SmallOrderedHashTable : public HeapObject {
  public:
@@ -656,7 +683,7 @@ class SmallOrderedHashTable : public HeapObject {
                                   PretenureFlag pretenure = NOT_TENURED);
 
   // Returns a true if the OrderedHashTable contains the key
-  bool HasKey(Isolate* isolate, Handle<Object> key);
+  static bool HasKey(Isolate* isolate, Derived* table, Object* key);
 
   // Iterates only fields in the DataTable.
   class BodyDescriptor;
@@ -670,9 +697,29 @@ class SmallOrderedHashTable : public HeapObject {
 
   static Handle<Derived> Rehash(Handle<Derived> table, int new_capacity);
 
+  // Returns a new empty OrderedHashTable and records the clearing so that
+  // existing iterators can be updated.
+  static Handle<Derived> Clear(Handle<Derived> table);
+
+  static bool Delete(Isolate* isolate, Derived* table, Object* key);
+
   void SetDataEntry(int entry, int relative_index, Object* value);
+  void SetNextTable(Derived* table);
+
+  Object* GetNextTable() {
+    int offset = GetTaggedRegionOffset();
+    return READ_FIELD(this, offset);
+  }
+
+  int GetDataTableStartOffset() {
+    return GetTaggedRegionOffset() + kPointerSize;
+  }
 
   static int GetDataTableStartOffset(int capacity) {
+    return GetTaggedRegionOffset(capacity) + kPointerSize;
+  }
+
+  static int GetTaggedRegionOffset(int capacity) {
     int nof_buckets = capacity / kLoadFactor;
     int nof_chain_entries = capacity;
 
@@ -682,7 +729,23 @@ class SmallOrderedHashTable : public HeapObject {
     return ((padding_offset + kPointerSize - 1) / kPointerSize) * kPointerSize;
   }
 
-  int GetDataTableStartOffset() { return GetDataTableStartOffset(Capacity()); }
+  int GetTaggedRegionOffset() { return GetTaggedRegionOffset(Capacity()); }
+
+  int FindEntry(Isolate* isolate, Object* key) {
+    Object* hash = key->GetHash();
+
+    if (hash->IsUndefined(isolate)) return kNotFound;
+    int entry = HashToFirstEntry(Smi::cast(hash)->value());
+
+    // Walk the chain in the bucket to find the key.
+    while (entry != kNotFound) {
+      Object* candidate_key = KeyAt(entry);
+      if (candidate_key->SameValueZero(key)) return entry;
+      entry = GetNextEntry(entry);
+    }
+
+    return kNotFound;
+  }
 
   static int Size(int capacity) {
     int data_table_start = GetDataTableStartOffset(capacity);
@@ -724,6 +787,12 @@ class SmallOrderedHashTable : public HeapObject {
 
   int GetChainTableOffset() { return kBucketsStartOffset + NumberOfBuckets(); }
 
+  void SetRemovedIndexAt(int index, byte removed_index) {
+    set(GetChainTableOffset() + index, removed_index);
+  }
+
+  int RemovedIndexAt(int index) { return get(GetChainTableOffset() + index); }
+
   void SetNumberOfBuckets(int num) { set(kNumberOfBucketsOffset, num); }
 
   void SetNumberOfElements(int num) { set(kNumberOfElementsOffset, num); }
@@ -739,6 +808,7 @@ class SmallOrderedHashTable : public HeapObject {
   int NumberOfBuckets() { return get(kNumberOfBucketsOffset); }
 
   static const byte kNotFound = 0xFF;
+  static const byte kClearedTableSentinel = 0xFF;
   static const int kMinCapacity = 4;
 
   // We use the value 255 to indicate kNotFound for chain and bucket
@@ -825,6 +895,9 @@ class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
   static Handle<SmallOrderedHashMap> Add(Handle<SmallOrderedHashMap> table,
                                          Handle<Object> key,
                                          Handle<Object> value);
+
+  static Object* Get(Isolate* isolate, Handle<SmallOrderedHashMap> table,
+                     Handle<Object> key);
 };
 
 // OrderedHashTableIterator is an iterator that iterates over the keys and

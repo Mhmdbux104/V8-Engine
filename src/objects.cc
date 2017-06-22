@@ -18371,7 +18371,7 @@ void SmallOrderedHashTable<Derived>::Initialize(Isolate* isolate,
   memset(hashtable_start, kNotFound, num_buckets + num_chains);
 
   if (isolate->heap()->InNewSpace(this)) {
-    MemsetPointer(RawField(this, GetDataTableStartOffset()),
+    MemsetPointer(RawField(this, GetTaggedRegionOffset()),
                   isolate->heap()->the_hole_value(),
                   capacity * Derived::kEntrySize);
   } else {
@@ -18396,7 +18396,8 @@ void SmallOrderedHashTable<Derived>::Initialize(Isolate* isolate,
 Handle<SmallOrderedHashSet> SmallOrderedHashSet::Add(
     Handle<SmallOrderedHashSet> table, Handle<Object> key) {
   Isolate* isolate = table->GetIsolate();
-  if (table->HasKey(isolate, key)) return table;
+  int entry = table->FindEntry(isolate, *key);
+  if (entry != kNotFound) return table;
 
   if (table->UsedCapacity() >= table->Capacity()) {
     table = SmallOrderedHashSet::Grow(table);
@@ -18426,7 +18427,8 @@ Handle<SmallOrderedHashMap> SmallOrderedHashMap::Add(
     Handle<SmallOrderedHashMap> table, Handle<Object> key,
     Handle<Object> value) {
   Isolate* isolate = table->GetIsolate();
-  if (table->HasKey(isolate, key)) return table;
+  int entry = table->FindEntry(isolate, *key);
+  if (entry != kNotFound) return table;
 
   if (table->UsedCapacity() >= table->Capacity()) {
     table = SmallOrderedHashMap::Grow(table);
@@ -18454,22 +18456,54 @@ Handle<SmallOrderedHashMap> SmallOrderedHashMap::Add(
 }
 
 template <class Derived>
-bool SmallOrderedHashTable<Derived>::HasKey(Isolate* isolate,
-                                            Handle<Object> key) {
+bool SmallOrderedHashTable<Derived>::HasKey(Isolate* isolate, Derived* table,
+                                            Object* key) {
   DisallowHeapAllocation no_gc;
-  Object* raw_key = *key;
-  Object* hash = key->GetHash();
+  int entry = table->FindEntry(isolate, key);
+  return entry != kNotFound;
+}
 
-  if (hash->IsUndefined(isolate)) return false;
-  int entry = HashToFirstEntry(Smi::cast(hash)->value());
+template <class Derived>
+Handle<Derived> SmallOrderedHashTable<Derived>::Clear(Handle<Derived> table) {
+  Isolate* isolate = table->GetIsolate();
+  Handle<Derived> new_table = SmallOrderedHashTable<Derived>::Allocate(
+      isolate, kMinCapacity,
+      isolate->heap()->InNewSpace(*table) ? NOT_TENURED : TENURED);
 
-  // Walk the chain in the bucket to find the key.
-  while (entry != kNotFound) {
-    Object* candidate_key = KeyAt(entry);
-    if (candidate_key->SameValueZero(raw_key)) return true;
-    entry = GetNextEntry(entry);
+  table->SetNextTable(*new_table);
+  table->SetNumberOfDeletedElements(kClearedTableSentinel);
+
+  return new_table;
+}
+
+template <class Derived>
+bool SmallOrderedHashTable<Derived>::Delete(Isolate* isolate, Derived* table,
+                                            Object* key) {
+  DisallowHeapAllocation no_gc;
+  int entry = table->FindEntry(isolate, key);
+  if (entry == kNotFound) return false;
+
+  int nof = table->NumberOfElements();
+  int nod = table->NumberOfDeletedElements();
+
+  Object* hole = isolate->heap()->the_hole_value();
+  for (int i = 0; i < Derived::kEntrySize; ++i) {
+    table->SetDataEntry(entry, i, hole);
   }
-  return false;
+
+  table->SetNumberOfElements(nof - 1);
+  table->SetNumberOfDeletedElements(nod + 1);
+
+  return true;
+}
+
+Object* SmallOrderedHashMap::Get(Isolate* isolate,
+                                 Handle<SmallOrderedHashMap> table,
+                                 Handle<Object> key) {
+  DisallowHeapAllocation no_gc;
+  int entry = table->FindEntry(isolate, *key);
+  if (entry == kNotFound) return isolate->heap()->undefined_value();
+  return table->GetDataEntry(entry, SmallOrderedHashMap::kValueIndex);
 }
 
 template <class Derived>
@@ -18477,6 +18511,7 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Handle<Derived> table,
                                                        int new_capacity) {
   DCHECK_GE(kMaxCapacity, new_capacity);
   Isolate* isolate = table->GetIsolate();
+  DCHECK(table->GetNextTable() != isolate->heap()->the_hole_value());
 
   Handle<Derived> new_table = SmallOrderedHashTable<Derived>::Allocate(
       isolate, new_capacity,
@@ -18484,12 +18519,16 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Handle<Derived> table,
   int nof = table->NumberOfElements();
   int nod = table->NumberOfDeletedElements();
   int new_entry = 0;
+  int removed_holes_index = 0;
 
   {
     DisallowHeapAllocation no_gc;
     for (int old_entry = 0; old_entry < (nof + nod); ++old_entry) {
       Object* key = table->KeyAt(old_entry);
-      if (key->IsTheHole(isolate)) continue;
+      if (key->IsTheHole(isolate)) {
+        table->SetRemovedIndexAt(removed_holes_index++, old_entry);
+        continue;
+      }
 
       int hash = Smi::cast(key->GetHash())->value();
       int bucket = new_table->HashToBucket(hash);
@@ -18505,9 +18544,9 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Handle<Derived> table,
 
       ++new_entry;
     }
-
-    new_table->SetNumberOfElements(nof);
   }
+  DCHECK_EQ(nod, removed_holes_index);
+  new_table->SetNumberOfElements(nof);
   return new_table;
 }
 
@@ -18535,7 +18574,7 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Grow(Handle<Derived> table) {
 }
 
 template bool SmallOrderedHashTable<SmallOrderedHashSet>::HasKey(
-    Isolate* isolate, Handle<Object> key);
+    Isolate* isolate, SmallOrderedHashSet* table, Object* key);
 template Handle<SmallOrderedHashSet>
 SmallOrderedHashTable<SmallOrderedHashSet>::Rehash(
     Handle<SmallOrderedHashSet> table, int new_capacity);
@@ -18543,9 +18582,13 @@ template Handle<SmallOrderedHashSet> SmallOrderedHashTable<
     SmallOrderedHashSet>::Grow(Handle<SmallOrderedHashSet> table);
 template void SmallOrderedHashTable<SmallOrderedHashSet>::Initialize(
     Isolate* isolate, int capacity);
+template Handle<SmallOrderedHashSet> SmallOrderedHashTable<
+    SmallOrderedHashSet>::Clear(Handle<SmallOrderedHashSet> table);
+template bool SmallOrderedHashTable<SmallOrderedHashSet>::Delete(
+    Isolate* isolate, SmallOrderedHashSet* table, Object* key);
 
 template bool SmallOrderedHashTable<SmallOrderedHashMap>::HasKey(
-    Isolate* isolate, Handle<Object> key);
+    Isolate* isolate, SmallOrderedHashMap* table, Object* key);
 template Handle<SmallOrderedHashMap>
 SmallOrderedHashTable<SmallOrderedHashMap>::Rehash(
     Handle<SmallOrderedHashMap> table, int new_capacity);
@@ -18553,6 +18596,10 @@ template Handle<SmallOrderedHashMap> SmallOrderedHashTable<
     SmallOrderedHashMap>::Grow(Handle<SmallOrderedHashMap> table);
 template void SmallOrderedHashTable<SmallOrderedHashMap>::Initialize(
     Isolate* isolate, int capacity);
+template Handle<SmallOrderedHashMap> SmallOrderedHashTable<
+    SmallOrderedHashMap>::Clear(Handle<SmallOrderedHashMap> table);
+template bool SmallOrderedHashTable<SmallOrderedHashMap>::Delete(
+    Isolate* isolate, SmallOrderedHashMap* table, Object* key);
 
 template<class Derived, class TableType>
 void OrderedHashTableIterator<Derived, TableType>::Transition() {
