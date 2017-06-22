@@ -15971,7 +15971,8 @@ void HashTable<Derived, Shape>::Rehash(Derived* new_table) {
 
   // Rehash the elements.
   int capacity = this->Capacity();
-  Heap* heap = new_table->GetHeap();
+  Isolate* isolate = new_table->GetIsolate();
+  Heap* heap = isolate->heap();
   Object* the_hole = heap->the_hole_value();
   Object* undefined = heap->undefined_value();
   for (int i = 0; i < capacity; i++) {
@@ -17109,7 +17110,7 @@ Handle<StringSet> StringSet::Add(Handle<StringSet> stringset,
                                  Handle<String> name) {
   if (!stringset->Has(name)) {
     stringset = EnsureCapacity(stringset, 1);
-    uint32_t hash = StringSetShape::Hash(*name);
+    uint32_t hash = StringSetShape::Hash(name->GetIsolate(), *name);
     int entry = stringset->FindInsertionEntry(hash);
     stringset->set(EntryToIndex(entry), *name);
     stringset->ElementAdded();
