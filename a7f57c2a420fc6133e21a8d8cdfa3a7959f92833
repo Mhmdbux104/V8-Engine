@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b180066c_86328eac",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2812,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T07:13:18Z",
+      "side": 1,
+      "message": "why not 0 for the initial capacity?",
+      "revId": "a7f57c2a420fc6133e21a8d8cdfa3a7959f92833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
