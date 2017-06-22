@@ -596,6 +596,12 @@ DEFINE_BOOL(wasm_lazy_compilation, false,
 DEFINE_NEG_IMPLICATION(wasm_interpret_all, asm_wasm_lazy_compilation)
 DEFINE_NEG_IMPLICATION(wasm_interpret_all, wasm_lazy_compilation)
 
+// Flags for Liftoff (wasm interpreter).
+DEFINE_BOOL(trace_liftoff, false,
+            "trace the opcodes executed by the liftoff wasm interpreter")
+DEFINE_BOOL(trace_liftoff_codegen, false,
+            "trace the codegen of liftoff interpreter opcode handlers")
+
 // Profiler flags.
 DEFINE_INT(frame_count, 1, "number of stack frames inspected by the profiler")
 // 0x1800 fits in the immediate field of an ARM instruction.

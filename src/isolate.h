@@ -109,6 +109,7 @@ class Interpreter;
 
 namespace wasm {
 class CompilationManager;
+class Liftoff;
 }
 
 #define RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate)    \
@@ -1227,6 +1228,8 @@ class Isolate {
 
   interpreter::Interpreter* interpreter() const { return interpreter_; }
 
+  wasm::Liftoff* liftoff() const { return liftoff_; }
+
   AccountingAllocator* allocator() { return allocator_; }
 
   CompilerDispatcher* compiler_dispatcher() const {
@@ -1521,6 +1524,8 @@ class Isolate {
   const AstStringConstants* ast_string_constants_;
 
   interpreter::Interpreter* interpreter_;
+
+  wasm::Liftoff* liftoff_;
 
   CompilerDispatcher* compiler_dispatcher_;
 

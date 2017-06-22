@@ -105,7 +105,7 @@ Handle<Code> CompileJSToWasmWrapper(Isolate* isolate,
                                     const wasm::WasmModule* module,
                                     Handle<Code> wasm_code, uint32_t index);
 
-// Compiles a stub that redirects a call to a wasm function to the wasm
+// Compiles a stub that redirects a call to a wasm function to the C++ wasm
 // interpreter. It's ABI compatible with the compiled wasm function.
 Handle<Code> CompileWasmInterpreterEntry(Isolate* isolate, uint32_t func_index,
                                          wasm::FunctionSig* sig,

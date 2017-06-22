@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <array>
+#include <chrono>
 #include <memory>
 
 #include "src/base/utils/random-number-generator.h"
@@ -22,8 +23,10 @@
 #include "src/compiler/pipeline.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/compiler/zone-stats.h"
+#include "src/interface-descriptors.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/wasm/function-body-decoder.h"
+#include "src/wasm/interpreter/liftoff-generator.h"
 #include "src/wasm/local-decl-encoder.h"
 #include "src/wasm/wasm-external-refs.h"
 #include "src/wasm/wasm-interpreter.h"
@@ -457,6 +460,7 @@ class WasmFunctionWrapper : private GraphAndBuilders {
   void SetInnerCode(Handle<Code> code_handle) {
     NodeProperties::ChangeOp(inner_code_node_,
                              common()->HeapConstant(code_handle));
+    code_ = Handle<Code>::null();
   }
 
   Handle<Code> GetWrapperCode() {
@@ -523,7 +527,8 @@ class WasmFunctionCompiler : private GraphAndBuilders {
   }
   uint32_t function_index() { return function_->func_index; }
 
-  void Build(const byte* start, const byte* end) {
+  void Build(const byte* start, const byte* end,
+             double* avg_compile_us = nullptr) {
     size_t locals_size = local_decls.Size();
     size_t total_size = end - start + locals_size + 1;
     byte* buffer = static_cast<byte*>(zone()->New(total_size));
@@ -546,12 +551,21 @@ class WasmFunctionCompiler : private GraphAndBuilders {
     if (interpreter_) {
       // Add the code to the interpreter.
       interpreter_->SetFunctionCodeForTesting(function_, start, end);
+      return;
     }
 
+    using clock = std::chrono::high_resolution_clock;
+    auto time_start = clock::now();
     // Build the TurboFan graph.
     TestBuildingGraph(zone(), &jsgraph, testing_module_, sig,
                       &source_position_table_, start, end);
     Handle<Code> code = Compile();
+    auto time_end = clock::now();
+    auto micros_till_start =
+        std::chrono::duration_cast<std::chrono::microseconds>(time_end -
+                                                              time_start);
+    if (avg_compile_us) *avg_compile_us = micros_till_start.count();
+
     testing_module_->SetFunctionCode(function_index(), code);
 
     // Add to code table.
@@ -664,10 +678,11 @@ class WasmRunnerBase : public HandleAndZoneScope {
   // Builds a graph from the given Wasm code and generates the machine
   // code and call wrapper for that graph. This method must not be called
   // more than once.
-  void Build(const byte* start, const byte* end) {
+  void Build(const byte* start, const byte* end,
+             double* avg_compile_us = nullptr) {
     CHECK(!compiled_);
     compiled_ = true;
-    functions_[0]->Build(start, end);
+    functions_[0]->Build(start, end, avg_compile_us);
   }
 
   // Resets the state for building the next function.
@@ -770,6 +785,17 @@ class WasmRunner : public WasmRunnerBase {
     }
   }
 
+  void InitCompiledCode() {
+    wrapper_.SetInnerCode(
+        module_.GetFunctionCode(functions_[0]->function_index()));
+    wrapper_.GetWrapperCode();
+  }
+
+  void InitBaselineCompiledCode(Handle<Code> code) {
+    wrapper_.SetInnerCode(code);
+    wrapper_.GetWrapperCode();
+  }
+
   ReturnType Call(ParamTypes... p) {
     DCHECK(compiled_);
     if (interpret()) return CallInterpreter(p...);
@@ -782,8 +808,8 @@ class WasmRunner : public WasmRunnerBase {
     };
     set_trap_callback_for_testing(trap_callback);
 
-    wrapper_.SetInnerCode(
-        module_.GetFunctionCode(functions_[0]->function_index()));
+    //wrapper_.SetInnerCode(
+    //    module_.GetFunctionCode(functions_[0]->function_index()));
     CodeRunner<int32_t> runner(CcTest::InitIsolateOnce(),
                                wrapper_.GetWrapperCode(), wrapper_.signature());
     int32_t result = runner.Call(static_cast<void*>(&p)...,
@@ -797,10 +823,10 @@ class WasmRunner : public WasmRunnerBase {
   ReturnType CallInterpreter(ParamTypes... p) {
     WasmInterpreter::Thread* thread = interpreter()->GetThread(0);
     thread->Reset();
-    std::array<WasmVal, sizeof...(p)> args{{WasmVal(p)...}};
+    std::array<WasmValue, sizeof...(p)> args{{WasmValue(p)...}};
     thread->InitFrame(function(), args.data());
     if (thread->Run() == WasmInterpreter::FINISHED) {
-      WasmVal val = thread->GetReturnValue();
+      WasmValue val = thread->GetReturnValue();
       possible_nondeterminism_ |= thread->PossibleNondeterminism();
       return val.to<ReturnType>();
     } else if (thread->state() == WasmInterpreter::TRAPPED) {
@@ -811,6 +837,38 @@ class WasmRunner : public WasmRunnerBase {
       // TODO(titzer): falling off end
       return ReturnType{0};
     }
+  }
+
+  void InitLiftoff(ParamTypes... p) {
+    Isolate* isolate = module_.isolate();
+    Handle<Code> liftoff_entry =
+        BuildWasmLiftoffEntry(isolate, module().instance_object(), 0,
+                              module().module->functions[0].sig);
+    wrapper_.SetInnerCode(liftoff_entry);
+    wrapper_.GetWrapperCode();
+  }
+
+  ReturnType CallLiftoff(ParamTypes... p) {
+    DCHECK(compiled_);
+    Isolate* isolate = module_.isolate();
+    SaveContext save_context(isolate);
+
+    ReturnType return_value = static_cast<ReturnType>(0xdeadbeefdeadbeef);
+    WasmRunnerBase::trap_happened = false;
+    auto trap_callback = []() -> void {
+      WasmRunnerBase::trap_happened = true;
+      set_trap_callback_for_testing(nullptr);
+    };
+    set_trap_callback_for_testing(trap_callback);
+
+    CodeRunner<int32_t> runner(isolate, wrapper_.GetWrapperCode(),
+                               wrapper_.signature());
+    int32_t result = runner.Call(static_cast<void*>(&p)...,
+                                 static_cast<void*>(&return_value));
+    CHECK_EQ(WASM_WRAPPER_RETURN_VALUE, result);
+    return WasmRunnerBase::trap_happened
+               ? static_cast<ReturnType>(0xdeadbeefdeadbeef)
+               : return_value;
   }
 };
 

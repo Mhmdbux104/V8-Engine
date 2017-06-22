@@ -64,6 +64,7 @@
 #include "src/simulator.h"  // For flushing instruction cache.
 #include "src/snapshot/serializer-common.h"
 #include "src/string-search.h"
+#include "src/wasm/interpreter/liftoff.h"
 #include "src/wasm/wasm-external-refs.h"
 
 // Include native regexp-macro-assembler.
@@ -879,6 +880,11 @@ ExternalReference ExternalReference::isolate_address(Isolate* isolate) {
 ExternalReference ExternalReference::interpreter_dispatch_table_address(
     Isolate* isolate) {
   return ExternalReference(isolate->interpreter()->dispatch_table_address());
+}
+
+ExternalReference ExternalReference::liftoff_dispatch_table_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->liftoff()->dispatch_table_address());
 }
 
 ExternalReference ExternalReference::interpreter_dispatch_counters(

@@ -53,6 +53,7 @@
 #include "src/visitors.h"
 #include "src/vm-state-inl.h"
 #include "src/wasm/compilation-manager.h"
+#include "src/wasm/interpreter/liftoff.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/zone/accounting-allocator.h"
@@ -2483,6 +2484,9 @@ void Isolate::Deinit() {
   delete interpreter_;
   interpreter_ = NULL;
 
+  delete liftoff_;
+  liftoff_ = NULL;
+
   delete ast_string_constants_;
   ast_string_constants_ = nullptr;
 
@@ -2702,6 +2706,7 @@ bool Isolate::Init(Deserializer* des) {
   cpu_profiler_ = new CpuProfiler(this);
   heap_profiler_ = new HeapProfiler(heap());
   interpreter_ = new interpreter::Interpreter(this);
+  liftoff_ = new wasm::Liftoff(this);
   compiler_dispatcher_ =
       new CompilerDispatcher(this, V8::GetCurrentPlatform(), FLAG_stack_size);
 
@@ -2786,6 +2791,7 @@ bool Isolate::Init(Deserializer* des) {
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
     setup_delegate_->SetupInterpreter(interpreter_, create_heap_objects);
+    setup_delegate_->SetupLiftoff(liftoff_, create_heap_objects);
 
     heap_.NotifyDeserializationComplete();
   }

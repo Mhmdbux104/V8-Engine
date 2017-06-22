@@ -8,6 +8,7 @@
 #include "src/interpreter/interpreter.h"
 #include "src/isolate.h"
 #include "src/ostreams.h"
+#include "src/wasm/interpreter/liftoff.h"
 
 namespace v8 {
 namespace internal {
@@ -29,6 +30,19 @@ void SetupIsolateDelegate::SetupInterpreter(
   }
 #endif
   DCHECK(interpreter->IsDispatchTableInitialized());
+}
+
+void SetupIsolateDelegate::SetupLiftoff(wasm::Liftoff* liftoff,
+                                        bool create_heap_objects) {
+#ifdef V8_USE_SNAPSHOT
+  if (FLAG_trace_liftoff || FLAG_trace_liftoff_codegen) {
+    OFStream os(stdout);
+    os << "Warning: --trace-liftoff-* flags must be passed at mksnapshot time "
+          "or used with nosnapshot builds."
+       << std::endl;
+  }
+#endif
+  DCHECK(liftoff->IsDispatchTableInitialized());
 }
 
 }  // namespace internal

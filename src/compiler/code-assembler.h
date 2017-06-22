@@ -390,6 +390,10 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                                  Node* target, TArgs... args);
 
   template <class... TArgs>
+  Node* CallBytecodeDispatch(const CallInterfaceDescriptor& descriptor,
+                             Node* target, TArgs... args);
+
+  template <class... TArgs>
   Node* CallJS(Callable const& callable, Node* context, Node* function,
                Node* receiver, TArgs... args) {
     int argc = static_cast<int>(sizeof...(args));
@@ -495,6 +499,7 @@ class CodeAssemblerVariable {
 
   ~CodeAssemblerVariable();
   void Bind(Node* value);
+  void Reset();
   Node* value() const;
   MachineRepresentation rep() const;
   bool IsBound() const;
@@ -579,6 +584,11 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   CodeAssemblerState(Isolate* isolate, Zone* zone, int parameter_count,
                      Code::Flags flags, const char* name);
 
+  // Create with arbitrary linkage.
+  CodeAssemblerState(Isolate* isolate, Zone* zone,
+                     CallDescriptor* call_descriptor, Code::Flags flags,
+                     const char* name);
+
   ~CodeAssemblerState();
 
   const char* name() const { return name_; }
@@ -593,10 +603,6 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   friend class CodeAssembler;
   friend class CodeAssemblerLabel;
   friend class CodeAssemblerVariable;
-
-  CodeAssemblerState(Isolate* isolate, Zone* zone,
-                     CallDescriptor* call_descriptor, Code::Flags flags,
-                     const char* name);
 
   std::unique_ptr<RawMachineAssembler> raw_assembler_;
   Code::Flags flags_;
