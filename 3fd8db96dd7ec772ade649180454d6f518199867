@@ -254,6 +254,30 @@
     },
     {
       "key": {
+        "uuid": "f76e57a1_4d20b4dc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-22T16:59:23Z",
+      "side": 1,
+      "message": "GetMethod converts null to undefined, so it does",
+      "parentUuid": "8501c047_b8566bdb",
+      "range": {
+        "startLine": 2871,
+        "startChar": 14,
+        "endLine": 2872,
+        "endChar": 59
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a75ec34_02ff9bb0",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 12
