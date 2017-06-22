@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29c8bfed_f69b8983",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-22T13:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33481495_342aa37b",
+      "range": {
+        "startLine": 867,
+        "startChar": 84,
+        "endLine": 867,
+        "endChar": 88
+      },
+      "revId": "3228aaca684624495bb9421b732b16c762c90cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e6db7c7_85adfa0a",
         "filename": "src/inspector/v8-profiler-agent-impl.cc",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2017-06-19T23:20:56Z",
       "side": 1,
       "message": "How do we have both function block and also separate blocks inside of it?",
+      "revId": "3228aaca684624495bb9421b732b16c762c90cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0526e4_89653aef",
+        "filename": "src/inspector/v8-profiler-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-22T13:31:20Z",
+      "side": 1,
+      "message": "Sorry for the late answer, I missed this question. Ranges are nested, e.g.:\n\n1: function f() {\n2:   if (true) { g(); } \n3: }\n\nThe function range is {line1, line3} and contains a nested range for the if statement\u0027s then-block {line2, line2}.",
+      "parentUuid": "8e6db7c7_85adfa0a",
       "revId": "3228aaca684624495bb9421b732b16c762c90cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
