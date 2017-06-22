@@ -16,6 +16,24 @@
       "revId": "a1cad5aabb0748d2aeb6d628d5b1e4c12d2bebe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7137b02_bbd8ca51",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4007,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-22T07:07:19Z",
+      "side": 1,
+      "message": "Ah! Nevermind, it\u0027s all in the same function now.",
+      "parentUuid": "a3fd432c_82bd5a5e",
+      "revId": "a1cad5aabb0748d2aeb6d628d5b1e4c12d2bebe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
