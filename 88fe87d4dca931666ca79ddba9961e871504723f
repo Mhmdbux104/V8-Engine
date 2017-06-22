@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6e7ea22_451e5108",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-22T13:52:13Z",
+      "side": 1,
+      "message": "list comprehension will be shorter and easier to read  (aka map with lambda is an antipattern)",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "88fe87d4dca931666ca79ddba9961e871504723f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13f63722_48905480",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-22T13:52:13Z",
+      "side": 1,
+      "message": "delete trailing whitespace.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "88fe87d4dca931666ca79ddba9961e871504723f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
