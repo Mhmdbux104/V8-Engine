@@ -26,4 +26,14 @@
   '*': [SKIP],
 }],  # variant == wasm_traps
 
+##############################################################################
+['variant == fullcode', {
+  # fullcode never optimizes out variable loads
+  'debugger/break-locations-await': [PASS, FAIL],
+  'debugger/break-locations-var-init': [PASS, FAIL],
+  'debugger/for-of-loops': [PASS, FAIL],
+  'debugger/stepping-with-blackboxed-ranges': [PASS, FAIL],
+  'debugger/asm-js-breakpoint-before-exec': [PASS, FAIL],
+}],  # variant == fullcode
+
 ]
