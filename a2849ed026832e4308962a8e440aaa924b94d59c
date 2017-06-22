@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "c4d5cdee_81edf1a6",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-06-22T12:56:13Z",
+      "side": 1,
+      "message": "Either way; I don\u0027t feel strongly.",
+      "parentUuid": "735b8197_a9252940",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 65,
+        "endChar": 63
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dd1e4ed_650edcc2",
         "filename": "tools/release/filter_build_files.py",
         "patchSetId": 3
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Why not, it\u0027s not a list, it returns an iterator. \"extend\" below takes an iterator. To be pythonic, how about ilibraries?",
       "parentUuid": "1dd1e4ed_650edcc2",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8273f9_441cf35a",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-06-22T12:56:13Z",
+      "side": 1,
+      "message": "You\u0027re right. I hadn\u0027t actually realized it\u0027s an iterator.\n\nI think the reason why I didn\u0027t like the name is that I thought about it as a set of files, and that it\u0027s an iterator is just an implementation detail. Admittedly, my own proposal doesn\u0027t really make any sense in that context either, because \u0027list\u0027 is also an implementation detail, and also wrong. :)\n\nMaybe: library_files ?\n\nBut either way... my variable name suggestions are nitpicks anyhow. Please pick whatever name you think describes it best.",
+      "parentUuid": "70466a87_abd7d9da",
       "range": {
         "startLine": 66,
         "startChar": 2,
