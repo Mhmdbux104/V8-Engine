@@ -278,6 +278,30 @@
     },
     {
       "key": {
+        "uuid": "d76932b3_05c07e47",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T21:29:54Z",
+      "side": 1,
+      "message": "Oh, thanks, didn\u0027t see that.",
+      "parentUuid": "f76e57a1_4d20b4dc",
+      "range": {
+        "startLine": 2871,
+        "startChar": 14,
+        "endLine": 2872,
+        "endChar": 59
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a75ec34_02ff9bb0",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 12
