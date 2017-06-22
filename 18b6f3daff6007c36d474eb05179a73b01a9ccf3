@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d4a3a10_3b8185cb",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3642,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-22T14:18:46Z",
+      "side": 1,
+      "message": "this change is extracted into separate CL: https://chromium-review.googlesource.com/c/543047/ and here only for try run.",
+      "revId": "18b6f3daff6007c36d474eb05179a73b01a9ccf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
