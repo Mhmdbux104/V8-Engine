@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d75e300b_f58f063d",
+        "filename": "src/base/bits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-22T15:43:20Z",
+      "side": 0,
+      "message": "Could we not just add inline unsigned CountPopulation(uintptr_t value) ?\n\nThe enable_if code seems a bit magical to me :).",
+      "revId": "02a80f0d24bc6766570e26399bf69e1d7002d196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
