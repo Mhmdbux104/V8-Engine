@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74604e65_790d39de",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-22T12:35:27Z",
+      "side": 1,
+      "message": "v8_archive it is!",
+      "parentUuid": "8c4f8b82_ca8149d4",
+      "range": {
+        "startLine": 2778,
+        "startChar": 7,
+        "endLine": 2778,
+        "endChar": 18
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a2082cf_2f8f2080",
         "filename": "tools/release/filter_build_files.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40936a31_54cb46b8",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-22T12:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a2082cf_2f8f2080",
+      "range": {
+        "startLine": 55,
+        "startChar": 46,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "de3cd94c_0676c2e4",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-22T12:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf7c989f_afb48ae4",
+      "range": {
+        "startLine": 59,
+        "startChar": 49,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c530b9f_1065fde5",
         "filename": "tools/release/filter_build_files.py",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "735b8197_a9252940",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-22T12:35:27Z",
+      "side": 1,
+      "message": "can do that, I usually tend to inline some variables if they\u0027re used only once and there\u0027s no space win. Maybe here it increases readability...",
+      "parentUuid": "8c530b9f_1065fde5",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 65,
+        "endChar": 63
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dd1e4ed_650edcc2",
         "filename": "tools/release/filter_build_files.py",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2017-06-22T11:43:39Z",
       "side": 1,
       "message": "I\u0027m unhappy with the name. \u0027iter\u0027 doesn\u0027t make much sense here. How about \u0027list_of_libraries\u0027, or... something?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70466a87_abd7d9da",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-22T12:35:27Z",
+      "side": 1,
+      "message": "Why not, it\u0027s not a list, it returns an iterator. \"extend\" below takes an iterator. To be pythonic, how about ilibraries?",
+      "parentUuid": "1dd1e4ed_650edcc2",
       "range": {
         "startLine": 66,
         "startChar": 2,
