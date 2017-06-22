@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c4f8b82_ca8149d4",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-06-22T11:43:39Z",
+      "side": 1,
+      "message": "I\u0027m not fond of the name. Maybe v8_archive? Or v8_distro_files? v8_executables? v8_default_executables?",
+      "range": {
+        "startLine": 2778,
+        "startChar": 7,
+        "endLine": 2778,
+        "endChar": 18
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a2082cf_2f8f2080",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-06-22T11:43:39Z",
+      "side": 1,
+      "message": "Just drop \"format as a\". I think \"stored in a json list\" is quite understandable.",
+      "range": {
+        "startLine": 55,
+        "startChar": 46,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf7c989f_afb48ae4",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-06-22T11:43:39Z",
+      "side": 1,
+      "message": "Is think isdir(.) implies exists(.)",
+      "range": {
+        "startLine": 59,
+        "startChar": 49,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c530b9f_1065fde5",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-06-22T11:43:39Z",
+      "side": 1,
+      "message": "Maybe:\n\nI take it args cannot change here, so you could assign the extension to a variable and use that. E.g.:\nexe_suffix \u003d \u0027.exe\u0027 if ....\nabs_path_exe \u003d lambda f: abs_path(f + exe_suffix)",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 65,
+        "endChar": 63
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd1e4ed_650edcc2",
+        "filename": "tools/release/filter_build_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2017-06-22T11:43:39Z",
+      "side": 1,
+      "message": "I\u0027m unhappy with the name. \u0027iter\u0027 doesn\u0027t make much sense here. How about \u0027list_of_libraries\u0027, or... something?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "a2849ed026832e4308962a8e440aaa924b94d59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
