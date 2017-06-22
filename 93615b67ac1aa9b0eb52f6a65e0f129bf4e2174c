@@ -206,6 +206,40 @@
     },
     {
       "key": {
+        "uuid": "45d8f741_dd4647e4",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T09:05:04Z",
+      "side": 1,
+      "message": "so nit: :P\n\n // TODO(gsathya): add hash verification",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033adfcb_4fd10dbf",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T09:05:04Z",
+      "side": 1,
+      "message": "you want the original check until you finally migrate everything to PropertyArray, so just do:\n\n else {",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3035eb3_91ac3838",
         "filename": "src/objects-debug.cc",
         "patchSetId": 12
@@ -591,6 +625,23 @@
       "writtenOn": "2017-06-22T08:34:44Z",
       "side": 1,
       "message": "PropertyArray::cast(*fields)-\u003e is shorter",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b4ecc37_5890c04a",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6065,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-22T09:05:04Z",
+      "side": 1,
+      "message": "This DCHECK is includede in property_dictionary().\nSo remove this here and below.",
       "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
