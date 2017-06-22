@@ -7,6 +7,7 @@
 #include "src/objects-inl.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parsing.h"
+#include "src/parsing/preparsed-scope-data.h"
 
 #include "test/cctest/cctest.h"
 #include "test/cctest/scope-test-helper.h"
@@ -81,8 +82,8 @@ TEST(PreParserScopeAnalysis) {
       // Normal case (test function at the laziness boundary):
       {"(function outer() { ",
        "})();",
-       " function test(%s) { %s }",
-       "(function test(%s) { %s })()",
+       " function test(%s) { %s \nfunction skippable() { }}",
+       "(function test(%s) { %s \nfunction skippable() { }})()",
        false,
        false,
        false,
@@ -91,8 +92,8 @@ TEST(PreParserScopeAnalysis) {
       // Test function deeper:
       {"(function outer() { ",
        "})();",
-       " function inner() { function test(%s) { %s } }",
-       "(function inner() { function test(%s) { %s } })()",
+       " function inner() { function test(%s) { %s \nfunction skippable() { }} }",
+       "(function inner() { function test(%s) { %s \nfunction skippable() { }} })()",
        false,
        false,
        false,
@@ -101,8 +102,8 @@ TEST(PreParserScopeAnalysis) {
       // Arrow functions (they can never be at the laziness boundary):
       {"(function outer() { ",
        "})();",
-       " function inner() { (%s) => { %s } }",
-       "(function inner() { (%s) => { %s } })()",
+       " function inner() { (%s) => { %s } \nfunction skippable() { }}",
+       "(function inner() { (%s) => { %s } \nfunction skippable() { }})()",
        false,
        false,
        true,
@@ -112,24 +113,24 @@ TEST(PreParserScopeAnalysis) {
       // strict:
       {"(function outer() { 'use strict'; ",
        "})();",
-       " function test(%s) { %s }",
-       "(function test(%s) { %s })()",
+       " function test(%s) { %s \nfunction skippable() { }}",
+       "(function test(%s) { %s \nfunction skippable() { }})()",
        true,
        false,
        false,
        {0, 0}},
       {"(function outer() { 'use strict'; ",
        "})();",
-       " function inner() { function test(%s) { %s } }",
-       "(function inner() { function test(%s) { %s } })()",
+       " function inner() { function test(%s) { %s \nfunction skippable() { }} }",
+       "(function inner() { function test(%s) { %s \nfunction skippable() { }} })()",
        true,
        false,
        false,
        {0, 0}},
       {"(function outer() { 'use strict'; ",
        "})();",
-       " function inner() { (%s) => { %s } }",
-       "(function inner() { (%s) => { %s } })()",
+       " function inner() { (%s) => { %s \nfunction skippable() { }} }",
+       "(function inner() { (%s) => { %s \nfunction skippable() { }} })()",
        true,
        false,
        true,
@@ -138,24 +139,24 @@ TEST(PreParserScopeAnalysis) {
       // ... and with the test function declaring itself strict:
       {"(function outer() { ",
        "})();",
-       " function test(%s) { 'use strict'; %s }",
-       "(function test(%s) { 'use strict'; %s })()",
+       " function test(%s) { 'use strict'; %s \nfunction skippable() { }}",
+       "(function test(%s) { 'use strict'; %s \nfunction skippable() { }})()",
        false,
        true,
        false,
        {0, 0}},
       {"(function outer() { ",
        "})();",
-       " function inner() { function test(%s) { 'use strict'; %s } }",
-       "(function inner() { function test(%s) { 'use strict'; %s } })()",
+       " function inner() { function test(%s) { 'use strict'; %s \nfunction skippable() { }} }",
+       "(function inner() { function test(%s) { 'use strict'; %s \nfunction skippable() { }} })()",
        false,
        true,
        false,
        {0, 0}},
       {"(function outer() { ",
        "})();",
-       " function inner() { (%s) => { 'use strict'; %s } }",
-       "(function inner() { (%s) => { 'use strict'; %s } })()",
+       " function inner() { (%s) => { 'use strict'; %s \nfunction skippable() { }} }",
+       "(function inner() { (%s) => { 'use strict'; %s \nfunction skippable() { }} })()",
        false,
        true,
        true,
@@ -165,8 +166,8 @@ TEST(PreParserScopeAnalysis) {
       // boundary, since there's no way to force eager parsing of a method.
       {"class MyClass { constructor() {",
        "} }",
-       " function test(%s) { %s }",
-       "(function test(%s) { %s })()",
+       " function test(%s) { %s \nfunction skippable() { }}",
+       "(function test(%s) { %s \nfunction skippable() { }})()",
        true,
        true,
        false,
@@ -174,8 +175,8 @@ TEST(PreParserScopeAnalysis) {
 
       {"class MyClass { mymethod() {",
        "} }",
-       " function test(%s) { %s }",
-       "(function test(%s) { %s })()",
+       " function test(%s) { %s \nfunction skippable() { }}",
+       "(function test(%s) { %s \nfunction skippable() { }})()",
        true,
        true,
        false,
@@ -724,6 +725,13 @@ TEST(PreParserScopeAnalysis) {
       // parsing.
       CHECK(i::parsing::ParseProgram(&lazy_info, isolate));
 
+      // Retrieve the scope data we produced.
+      i::Scope* scope_with_data = i::ScopeTestHelper::FindScope(
+          lazy_info.literal()->scope(), outers[outer_ix].location);
+      i::ProducedPreParsedScopeData* produced_data = scope_with_data->AsDeclarationScope()->produced_preparsed_scope_data();
+      i::Handle<i::PreParsedScopeDataOnHeap> produced_data_on_heap = produced_data->Serialize(isolate);
+      DCHECK(!produced_data_on_heap.is_null());
+
       // Then parse eagerly and check against the scope data.
       inner_function = outers[outer_ix].eager_inner;
       inner_function_len = Utf8LengthHelper(inner_function) - 4;
@@ -769,8 +777,15 @@ TEST(PreParserScopeAnalysis) {
           eager_using_scope_data.literal()->scope(), outers[outer_ix].location);
       CHECK_NULL(unallocated_scope->sibling());
       CHECK(unallocated_scope->is_function_scope());
+      // Mark all inner functions as "skipped", so that we don't try to restore
+      // data for them. No test should contain eager functions, because we
+      // cannot properly decide whether we have or don't have data for them.
+      i::ScopeTestHelper::MarkInnerFunctionsAsSkipped(unallocated_scope);
 
-      lazy_info.preparsed_scope_data()->RestoreData(
+      i::ConsumedPreParsedScopeData* consumed_preparsed_scope_data = lazy_info.consumed_preparsed_scope_data();
+      consumed_preparsed_scope_data->SetData(produced_data_on_heap);
+      consumed_preparsed_scope_data->SkipFunctionDataForTesting();
+      consumed_preparsed_scope_data->RestoreScopeAllocationData(
           unallocated_scope->AsDeclarationScope());
       i::ScopeTestHelper::AllocateWithoutVariableResolution(unallocated_scope);
 

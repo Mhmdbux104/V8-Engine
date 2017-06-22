@@ -14,6 +14,25 @@
 namespace v8 {
 namespace internal {
 
+class PreParsedScopeDataOnHeap : public FixedArray {
+ public:
+  static Handle<PreParsedScopeDataOnHeap> New(Isolate* isolate);
+  static inline PreParsedScopeDataOnHeap* cast(Object* object);
+
+  void set_scope_data(PodArray<uint32_t>* data);
+  PodArray<uint32_t>* scope_data() const;
+
+  // child_data is a FixedArray of PreParsedScopeDataOnHeap objects.
+  void set_child_data(FixedArray* child_data);
+  FixedArray* child_data() const;
+
+ private:
+  static const int kScopeDataIndex = 0;
+  static const int kChildDataIndex = 1;
+
+  DISALLOW_IMPLICIT_CONSTRUCTORS(PreParsedScopeDataOnHeap);
+};
+
 // SharedFunctionInfo describes the JSFunction information that can be
 // shared by multiple instances of the function.
 class SharedFunctionInfo : public HeapObject {
@@ -191,6 +210,10 @@ class SharedFunctionInfo : public HeapObject {
 
   // [debug info]: Debug information.
   DECL_ACCESSORS(debug_info, Object)
+
+  DECL_ACCESSORS(preparsed_scope_data, FixedArray)
+
+  inline bool HasPreParsedScopeData() const;
 
   // Bit field containing various information collected for debugging.
   // This field is either stored on the kDebugInfo slot or inside the
@@ -461,13 +484,15 @@ class SharedFunctionInfo : public HeapObject {
       kFunctionIdentifierOffset + kPointerSize;
   static const int kFunctionLiteralIdOffset =
       kFeedbackMetadataOffset + kPointerSize;
+  static const int kPreParsedScopeDataOffset =
+      kFunctionLiteralIdOffset + kPointerSize;
 #if V8_SFI_HAS_UNIQUE_ID
-  static const int kUniqueIdOffset = kFunctionLiteralIdOffset + kPointerSize;
+  static const int kUniqueIdOffset = kPreParsedScopeDataOffset + kPointerSize;
   static const int kLastPointerFieldOffset = kUniqueIdOffset;
 #else
   // Just to not break the postmortrem support with conditional offsets
-  static const int kUniqueIdOffset = kFunctionLiteralIdOffset;
-  static const int kLastPointerFieldOffset = kFunctionLiteralIdOffset;
+  static const int kUniqueIdOffset = kPreParsedScopeDataOffset;
+  static const int kLastPointerFieldOffset = kPreParsedScopeDataOffset;
 #endif
 
   // Raw data fields.

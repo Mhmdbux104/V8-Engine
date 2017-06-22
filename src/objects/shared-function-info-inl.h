@@ -33,6 +33,8 @@ ACCESSORS(SharedFunctionInfo, script, Object, kScriptOffset)
 ACCESSORS(SharedFunctionInfo, debug_info, Object, kDebugInfoOffset)
 ACCESSORS(SharedFunctionInfo, function_identifier, Object,
           kFunctionIdentifierOffset)
+ACCESSORS(SharedFunctionInfo, preparsed_scope_data, FixedArray,
+          kPreParsedScopeDataOffset)
 
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, start_position_and_type,
                     is_named_expression,
@@ -56,6 +58,11 @@ INT_ACCESSORS(SharedFunctionInfo, opt_count_and_bailout_reason,
 INT_ACCESSORS(SharedFunctionInfo, counters, kCountersOffset)
 INT_ACCESSORS(SharedFunctionInfo, ast_node_count, kAstNodeCountOffset)
 INT_ACCESSORS(SharedFunctionInfo, profiler_ticks, kProfilerTicksOffset)
+
+PreParsedScopeDataOnHeap* PreParsedScopeDataOnHeap::cast(Object* object) {
+  DCHECK(object->IsFixedArray());
+  return reinterpret_cast<PreParsedScopeDataOnHeap*>(object);
+}
 
 bool SharedFunctionInfo::has_shared_name() const {
   return raw_name() != kNoSharedNameSentinel;
@@ -366,6 +373,10 @@ bool SharedFunctionInfo::IsUserJavaScript() {
 
 bool SharedFunctionInfo::IsSubjectToDebugging() {
   return IsUserJavaScript() && !HasAsmWasmData();
+}
+
+bool SharedFunctionInfo::HasPreParsedScopeData() const {
+  return preparsed_scope_data()->length() > 0;
 }
 
 }  // namespace internal
