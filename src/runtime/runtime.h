@@ -665,7 +665,14 @@ namespace internal {
   F(WasmStackGuard, 0, 1)              \
   F(SetThreadInWasm, 0, 1)             \
   F(ClearThreadInWasm, 0, 1)           \
-  F(WasmCompileLazy, 0, 1)
+  F(WasmCompileLazy, 0, 1)             \
+  F(GetLiftoffSideTable, 2, 1)
+
+#define FOR_EACH_INTRINSIC_LIFTOFF(F) \
+  F(LiftoffTraceOpcodeEntry, 5, 1)    \
+  F(LiftoffTraceOpcodeExit, 5, 1)     \
+  F(LiftoffTracePush, 2, 1)           \
+  F(LiftoffTracePop, 2, 1)
 
 #define FOR_EACH_INTRINSIC_RETURN_PAIR(F) \
   F(LoadLookupSlotForCall, 1, 2)
@@ -722,7 +729,8 @@ namespace internal {
   FOR_EACH_INTRINSIC_SYMBOL(F)              \
   FOR_EACH_INTRINSIC_TEST(F)                \
   FOR_EACH_INTRINSIC_TYPEDARRAY(F)          \
-  FOR_EACH_INTRINSIC_WASM(F)
+  FOR_EACH_INTRINSIC_WASM(F)                \
+  FOR_EACH_INTRINSIC_LIFTOFF(F)
 
 // FOR_EACH_INTRINSIC defines the list of all intrinsics, coming in 2 flavors,
 // either returning an object or a pair.

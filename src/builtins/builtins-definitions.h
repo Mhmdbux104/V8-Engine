@@ -1020,6 +1020,9 @@ namespace internal {
   TFC(ThrowWasmTrapFloatUnrepresentable, WasmRuntimeCall, 1)                   \
   TFC(ThrowWasmTrapFuncInvalid, WasmRuntimeCall, 1)                            \
   TFC(ThrowWasmTrapFuncSigMismatch, WasmRuntimeCall, 1)                        \
+  TFC(StartLiftoffFunction, StartLiftoffFunction, 0)                           \
+  ASM(EnterLiftoffFrame)                                                       \
+  ASM(LeaveLiftoffFrame)                                                       \
                                                                                \
   /* AsyncGenerator */                                                         \
                                                                                \

@@ -90,6 +90,10 @@ class PlatformInterfaceDescriptor;
   V(InterpreterPushArgsThenConstruct)      \
   V(InterpreterPushArgsThenConstructArray) \
   V(InterpreterCEntry)                     \
+  V(LiftoffDispatch)                       \
+  V(EnterLiftoffFrame)                     \
+  V(LeaveLiftoffFrame)                     \
+  V(StartLiftoffFunction)                  \
   V(ResumeGenerator)                       \
   V(FrameDropperTrampoline)                \
   V(WasmRuntimeCall)                       \
@@ -930,6 +934,35 @@ class InterpreterCEntryDescriptor : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS(kNumberOfArguments, kFirstArgument, kFunctionEntry)
   DECLARE_DESCRIPTOR_WITH_CUSTOM_FUNCTION_TYPE(InterpreterCEntryDescriptor,
+                                               CallInterfaceDescriptor)
+};
+
+class LiftoffDispatchDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kAccumulatorGp,  // kAccumulatorFp,
+                    kPc, kSp, kDispatchTable, kSideTable)
+  DECLARE_DESCRIPTOR_WITH_CUSTOM_FUNCTION_TYPE(LiftoffDispatchDescriptor,
+                                               CallInterfaceDescriptor)
+};
+
+class EnterLiftoffFrameDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kSideTable, kStackSize)
+  DECLARE_DESCRIPTOR_WITH_CUSTOM_FUNCTION_TYPE(EnterLiftoffFrameDescriptor,
+                                               CallInterfaceDescriptor)
+};
+
+class LeaveLiftoffFrameDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_EMPTY_PARAMETERS()
+  DECLARE_DEFAULT_DESCRIPTOR(LeaveLiftoffFrameDescriptor,
+                             CallInterfaceDescriptor, 0)
+};
+
+class StartLiftoffFunctionDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kSideTable, kSp)
+  DECLARE_DESCRIPTOR_WITH_CUSTOM_FUNCTION_TYPE(StartLiftoffFunctionDescriptor,
                                                CallInterfaceDescriptor)
 };
 

@@ -719,11 +719,33 @@ Node* CodeAssembler::TailCallBytecodeDispatch(
   return raw_assembler()->TailCallN(desc, arraysize(nodes), nodes);
 }
 
+template <class... TArgs>
+Node* CodeAssembler::CallBytecodeDispatch(
+    const CallInterfaceDescriptor& descriptor, Node* target, TArgs... args) {
+  DCHECK_EQ(descriptor.GetParameterCount(), sizeof...(args));
+  CallDescriptor* desc = Linkage::GetBytecodeDispatchCallDescriptor(
+      isolate(), zone(), descriptor, descriptor.GetStackParameterCount());
+
+  Node* nodes[] = {target, args...};
+  CHECK_EQ(descriptor.GetParameterCount() + 1, arraysize(nodes));
+  return raw_assembler()->CallN(desc, arraysize(nodes), nodes);
+}
+
 // Instantiate TailCallBytecodeDispatch() for argument counts used by
 // CSA-generated code
 template V8_EXPORT_PRIVATE Node* CodeAssembler::TailCallBytecodeDispatch(
+    const CallInterfaceDescriptor& descriptor, Node* target);
+template V8_EXPORT_PRIVATE Node* CodeAssembler::TailCallBytecodeDispatch(
     const CallInterfaceDescriptor& descriptor, Node* target, Node*, Node*,
     Node*, Node*);
+template V8_EXPORT_PRIVATE Node* CodeAssembler::TailCallBytecodeDispatch(
+    const CallInterfaceDescriptor& descriptor, Node* target, Node*, /* Node*, */
+    Node*, Node*, Node*, Node*);
+template V8_EXPORT_PRIVATE Node* CodeAssembler::CallBytecodeDispatch(
+    const CallInterfaceDescriptor& descriptor, Node* target, Node*, Node*,
+    Node*, Node*, Node*, Node*);
+template V8_EXPORT_PRIVATE Node* CodeAssembler::CallBytecodeDispatch(
+    const CallInterfaceDescriptor& descriptor, Node* target, Node*, Node*);
 
 Node* CodeAssembler::CallCFunctionN(Signature<MachineType>* signature,
                                     int input_count, Node* const* inputs) {
@@ -893,7 +915,6 @@ CodeAssemblerVariable::CodeAssemblerVariable(CodeAssembler* assembler,
                                              MachineRepresentation rep,
                                              Node* initial_value)
     : CodeAssemblerVariable(assembler, debug_info, rep) {
-  impl_->set_debug_info(debug_info);
   Bind(initial_value);
 }
 #endif  // DEBUG
@@ -903,6 +924,8 @@ CodeAssemblerVariable::~CodeAssemblerVariable() {
 }
 
 void CodeAssemblerVariable::Bind(Node* value) { impl_->value_ = value; }
+
+void CodeAssemblerVariable::Reset() { impl_->value_ = nullptr; }
 
 Node* CodeAssemblerVariable::value() const {
 #if DEBUG
