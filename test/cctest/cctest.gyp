@@ -167,6 +167,7 @@
       'test-heap-profiler.cc',
       'test-hydrogen-types.cc',
       'test-identity-map.cc',
+      'test-intl.cc',
       'test-inobject-slack-tracking.cc',
       'test-list.cc',
       'test-liveedit.cc',
