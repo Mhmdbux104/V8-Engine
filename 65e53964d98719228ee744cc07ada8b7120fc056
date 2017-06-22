@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bf9963bc_5ced0241",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5062,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "I don\u0027t see why you need this check at all. It\u0027s guaranteed that not being the global object and not having fast properties means you have a NameDictionary.\nThis is also already tested by !-\u003eHasFastProperties() or map()-\u003eis_dictionary_map().",
+      "parentUuid": "8a983178_7fe5f1c9",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "863473e9_4914653a",
         "filename": "src/builtins/builtins-function-gen.cc",
         "patchSetId": 3
@@ -83,6 +101,24 @@
       "writtenOn": "2017-06-22T08:33:23Z",
       "side": 1,
       "message": "I think the empty_properties_array doesn\u0027t make much sense either.\nYou just need a sentinal that shows you that the object doesn\u0027t have a properties store and no computed hash yet.\n\nWhenever you actually have a PropertiesDictionary or a PropertiesArray that would imply having space for a hash inside the properties store. An empty PropertiesArray thus seems more confusing to me.",
+      "parentUuid": "62574038_b0e9b6b8",
+      "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52878362_b2916865",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "GIven the complexity of this change I\u0027d prefer to not introduce it.\nIf you care about those 3 cases, what about using the smi case for absent properties and uncomputed hash as well?",
       "parentUuid": "62574038_b0e9b6b8",
       "revId": "65e53964d98719228ee744cc07ada8b7120fc056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

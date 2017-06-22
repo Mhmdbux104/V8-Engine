@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b86dc242_a745e2eb",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4969,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "We should change HasFastProperties to do !map()-\u003eis_dictionary_map();, and include empty/in-object-hash into fast-mode. That way we\u0027d never try to look at the field except for dealing with the smi. The fast-mode map will tell us that there are no out-of-object properties so we won\u0027t look at it.\n\nFor that reason I think we should indeed not introduce a new empty fixed properties backing store. I don\u0027t think that we need to care about the 4 cases you listed previously. If you really do want to reduce it to 3 cases, then drop the empty-fixed-array case and swap it for a smi-case that indicates the hash isn\u0027t computed yet.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89a9097e_cc66138f",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 12
@@ -19,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "5cb67812_b7b5f607",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5065,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "I doubt we want to copy the hash code?",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90f8c880_f0dd4a49",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 12
@@ -30,6 +64,159 @@
       "writtenOn": "2017-06-22T08:33:23Z",
       "side": 1,
       "message": "Drop this as well.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d2be4f_06adc923",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "boilerplate-\u003eHasOutOfObjectProperties() or HasBackingStoreProperties() that does all? :)",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f1917d_362731ae",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "Should we already have a ForPropertyArrayLength?",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c55e12c_d2dad502",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3691,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "It shouldn\u0027t happen that we have a store but it has length 0.\nIn that case the \"properties\" field should be a hash or whatever we choose as empty (uncomputed hash smi?)",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8df03113_50b0538c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3696,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "I suppose we have to make sure to not copy the hash here. Probably CopyPropertyArray should know whether it should preserve or clear the hash.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7331392c_d779e447",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3700,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s possible to have a dictionary with length 0.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5335a51a_f31f571a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3943,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "Do we really need to copy all this code? I presume we can share a lot more code than we currently do in this CL.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65a5938b_aa189fd6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3947,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "DCHECK_GE",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9540d624_e6af44d5",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "This should be dealt with in a helper at a lower level.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3035eb3_91ac3838",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary.",
       "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -325,6 +512,40 @@
     },
     {
       "key": {
+        "uuid": "70463eab_1db5be36",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405062bc_38c015ec",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "We should probably print the hashcode separately.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5059f4b_2f5eaf2a",
         "filename": "src/objects.cc",
         "patchSetId": 12
@@ -336,6 +557,74 @@
       "writtenOn": "2017-06-22T08:33:23Z",
       "side": 1,
       "message": "!HasFastProperties() implies has map()-\u003eis_dictionary_map() which simply is the same as DCHECK(!object-\u003eHasFastProperties()); which you are already guarded against by the early return above.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb375e7_35e5c1bd",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5792,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "isolate-\u003efactory()-\u003eempty_fixed_array() is the handlified version.\n\nAlso, given that we currently have the empty-properties-array, shouldn\u0027t this be that object instead? .. :)",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012540d6_2fada6cc",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5837,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "PropertyArray::cast(*fields)-\u003e is shorter",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ede0e17_e1cccefd",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 7852,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need this check.",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2676f251_289666b0",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-22T08:34:44Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary. Same many times below :)",
       "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
