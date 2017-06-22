@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "247b4dbd_17c399ad",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2683,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T16:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb5661f_9289011d",
+      "range": {
+        "startLine": 2683,
+        "startChar": 2,
+        "endLine": 2683,
+        "endChar": 16
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c833fbc3_df7abd25",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 12
@@ -62,6 +86,30 @@
       "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4a5cd2_b49d09e5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2758,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T16:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c833fbc3_df7abd25",
+      "range": {
+        "startLine": 2758,
+        "startChar": 2,
+        "endLine": 2758,
+        "endChar": 47
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "c2aede9b_644aa116",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2796,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T16:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3310f137_d2dd8303",
+      "range": {
+        "startLine": 2796,
+        "startChar": 11,
+        "endLine": 2796,
+        "endChar": 22
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76e3cc09_f7bd2fc7",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 12
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "132a9fd6_a7fe63b4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2837,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T16:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76e3cc09_f7bd2fc7",
+      "range": {
+        "startLine": 2837,
+        "startChar": 8,
+        "endLine": 2837,
+        "endChar": 22
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0b03971_8a0aac17",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 12
@@ -122,6 +218,30 @@
       "writtenOn": "2017-06-21T22:42:05Z",
       "side": 1,
       "message": "sidenote - we should really add a JumpIfUndefinedOrNull bytecode since this pattern is repeated in a bunch of places. Feel free to add this in a followup CL if you\u0027d like, otherwise I\u0027ll try and get to it when I have a chance.",
+      "range": {
+        "startLine": 2871,
+        "startChar": 14,
+        "endLine": 2872,
+        "endChar": 59
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8501c047_b8566bdb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T16:47:58Z",
+      "side": 1,
+      "message": "The spec doesn\u0027t actually check for null here, so we should check if we should switch to spec-compliant behavior here, which would alleviate the need for a new bytecode in this case.",
+      "parentUuid": "e0b03971_8a0aac17",
       "range": {
         "startLine": 2871,
         "startChar": 14,
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "9114b4d7_c654fe13",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T16:47:58Z",
+      "side": 1,
+      "message": "The motivation is that the call frequency of these two call-sites might differ a lot, and we probably don\u0027t want to inline both if just one of them is hot. I didn\u0027t measure the impact though.",
+      "parentUuid": "8a75ec34_02ff9bb0",
+      "range": {
+        "startLine": 2874,
+        "startChar": 49,
+        "endLine": 2874,
+        "endChar": 75
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdff2c6f_6b8914b7",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 12
@@ -177,6 +321,30 @@
       "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7403c27b_90908347",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T16:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdff2c6f_6b8914b7",
+      "range": {
+        "startLine": 2918,
+        "startChar": 2,
+        "endLine": 2918,
+        "endChar": 43
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +394,30 @@
     },
     {
       "key": {
+        "uuid": "86fc4b32_e1166cca",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T16:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd7dfbe3_a7fe83f9",
+      "range": {
+        "startLine": 2927,
+        "startChar": 7,
+        "endLine": 2927,
+        "endChar": 28
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a28db2a_f5599227",
         "filename": "src/interpreter/bytecode-register.h",
         "patchSetId": 12
@@ -237,6 +429,30 @@
       "writtenOn": "2017-06-21T22:42:05Z",
       "side": 1,
       "message": "Where do you use this? Could you remove if unused please",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 67
+      },
+      "revId": "3fd8db96dd7ec772ade649180454d6f518199867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "979017a1_51a40ee7",
+        "filename": "src/interpreter/bytecode-register.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-22T16:47:58Z",
+      "side": 1,
+      "message": "I use it once for CallProperty without further arguments.",
+      "parentUuid": "7a28db2a_f5599227",
       "range": {
         "startLine": 106,
         "startChar": 2,
