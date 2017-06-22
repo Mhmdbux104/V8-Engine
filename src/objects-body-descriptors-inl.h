@@ -244,7 +244,7 @@ class SmallOrderedHashTable<Derived>::BodyDescriptor final
  public:
   static bool IsValidSlot(HeapObject* obj, int offset) {
     Derived* table = reinterpret_cast<Derived*>(obj);
-    if (offset < table->GetDataTableStartOffset()) return false;
+    if (offset < table->GetTaggedRegionOffset()) return false;
     return IsValidSlotImpl(obj, offset);
   }
 
@@ -252,7 +252,7 @@ class SmallOrderedHashTable<Derived>::BodyDescriptor final
   static inline void IterateBody(HeapObject* obj, int object_size,
                                  ObjectVisitor* v) {
     Derived* table = reinterpret_cast<Derived*>(obj);
-    int start = table->GetDataTableStartOffset();
+    int start = table->GetTaggedRegionOffset();
     for (int i = 0; i < table->Capacity(); i++) {
       IteratePointer(obj, start + (i * kPointerSize), v);
     }
@@ -262,7 +262,7 @@ class SmallOrderedHashTable<Derived>::BodyDescriptor final
   static inline void IterateBody(HeapObject* obj, int object_size) {
     Heap* heap = obj->GetHeap();
     Derived* table = reinterpret_cast<Derived*>(obj);
-    int start = table->GetDataTableStartOffset();
+    int start = table->GetTaggedRegionOffset();
     for (int i = 0; i < table->Capacity(); i++) {
       IteratePointer<StaticVisitor>(heap, obj, start + (i * kPointerSize));
     }

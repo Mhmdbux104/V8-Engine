@@ -45,73 +45,73 @@ TEST(SmallOrderedHashSetInsertion) {
 
   // Add a new key.
   Handle<Smi> key1(Smi::FromInt(1), isolate);
-  CHECK(!set->HasKey(isolate, key1));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key1));
   set = SmallOrderedHashSet::Add(set, key1);
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(1, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
 
   // Add existing key.
   set = SmallOrderedHashSet::Add(set, key1);
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(1, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
 
   Handle<String> key2 = factory->NewStringFromAsciiChecked("foo");
-  CHECK(!set->HasKey(isolate, key2));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key2));
   set = SmallOrderedHashSet::Add(set, key2);
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(2, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
-  CHECK(set->HasKey(isolate, key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
 
   set = SmallOrderedHashSet::Add(set, key2);
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(2, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
-  CHECK(set->HasKey(isolate, key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
 
   Handle<Symbol> key3 = factory->NewSymbol();
-  CHECK(!set->HasKey(isolate, key3));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key3));
   set = SmallOrderedHashSet::Add(set, key3);
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(3, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
-  CHECK(set->HasKey(isolate, key2));
-  CHECK(set->HasKey(isolate, key3));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key3));
 
   set = SmallOrderedHashSet::Add(set, key3);
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(3, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
-  CHECK(set->HasKey(isolate, key2));
-  CHECK(set->HasKey(isolate, key3));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key3));
 
   Handle<Object> key4 = factory->NewHeapNumber(42.0);
-  CHECK(!set->HasKey(isolate, key4));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key4));
   set = SmallOrderedHashSet::Add(set, key4);
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(4, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
-  CHECK(set->HasKey(isolate, key2));
-  CHECK(set->HasKey(isolate, key3));
-  CHECK(set->HasKey(isolate, key4));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key4));
 
   set = SmallOrderedHashSet::Add(set, key4);
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(4, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
-  CHECK(set->HasKey(isolate, key2));
-  CHECK(set->HasKey(isolate, key3));
-  CHECK(set->HasKey(isolate, key4));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key4));
 }
 
 TEST(SmallOrderedHashMapInsertion) {
@@ -128,74 +128,74 @@ TEST(SmallOrderedHashMapInsertion) {
   // Add a new key.
   Handle<Smi> key1(Smi::FromInt(1), isolate);
   Handle<Smi> value1(Smi::FromInt(1), isolate);
-  CHECK(!map->HasKey(isolate, key1));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key1));
   map = SmallOrderedHashMap::Add(map, key1, value1);
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(1, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
 
   // Add existing key.
   map = SmallOrderedHashMap::Add(map, key1, value1);
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(1, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
 
   Handle<String> key2 = factory->NewStringFromAsciiChecked("foo");
   Handle<String> value = factory->NewStringFromAsciiChecked("foo");
-  CHECK(!map->HasKey(isolate, key2));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key2));
   map = SmallOrderedHashMap::Add(map, key2, value);
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(2, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
-  CHECK(map->HasKey(isolate, key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
 
   map = SmallOrderedHashMap::Add(map, key2, value);
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(2, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
-  CHECK(map->HasKey(isolate, key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
 
   Handle<Symbol> key3 = factory->NewSymbol();
-  CHECK(!map->HasKey(isolate, key3));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key3));
   map = SmallOrderedHashMap::Add(map, key3, value);
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(3, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
-  CHECK(map->HasKey(isolate, key2));
-  CHECK(map->HasKey(isolate, key3));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
 
   map = SmallOrderedHashMap::Add(map, key3, value);
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(3, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
-  CHECK(map->HasKey(isolate, key2));
-  CHECK(map->HasKey(isolate, key3));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
 
   Handle<Object> key4 = factory->NewHeapNumber(42.0);
-  CHECK(!map->HasKey(isolate, key4));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key4));
   map = SmallOrderedHashMap::Add(map, key4, value);
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(4, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
-  CHECK(map->HasKey(isolate, key2));
-  CHECK(map->HasKey(isolate, key3));
-  CHECK(map->HasKey(isolate, key4));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key4));
 
   map = SmallOrderedHashMap::Add(map, key4, value);
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(4, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
-  CHECK(map->HasKey(isolate, key2));
-  CHECK(map->HasKey(isolate, key3));
-  CHECK(map->HasKey(isolate, key4));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key4));
 }
 
 TEST(SmallOrderedHashSetDuplicateHashCode) {
@@ -210,7 +210,7 @@ TEST(SmallOrderedHashSetDuplicateHashCode) {
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(1, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
 
   Handle<JSObject> key2 = factory->NewJSObjectWithNullProto();
   CopyHashCode(isolate, key1, key2);
@@ -219,8 +219,8 @@ TEST(SmallOrderedHashSetDuplicateHashCode) {
   Verify(set);
   CHECK_EQ(2, set->NumberOfBuckets());
   CHECK_EQ(2, set->NumberOfElements());
-  CHECK(set->HasKey(isolate, key1));
-  CHECK(set->HasKey(isolate, key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
 }
 
 TEST(SmallOrderedHashMapDuplicateHashCode) {
@@ -236,7 +236,7 @@ TEST(SmallOrderedHashMapDuplicateHashCode) {
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(1, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
 
   Handle<Name> hash_code_symbol = isolate->factory()->hash_code_symbol();
   Handle<Smi> hash =
@@ -257,8 +257,8 @@ TEST(SmallOrderedHashMapDuplicateHashCode) {
   Verify(map);
   CHECK_EQ(2, map->NumberOfBuckets());
   CHECK_EQ(2, map->NumberOfElements());
-  CHECK(map->HasKey(isolate, key1));
-  CHECK(map->HasKey(isolate, key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
 }
 
 TEST(SmallOrderedHashSetGrow) {
@@ -280,7 +280,7 @@ TEST(SmallOrderedHashSetGrow) {
   }
 
   for (size_t i = 0; i < 4; i++) {
-    CHECK(set->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *keys[i]));
     Verify(set);
   }
 
@@ -295,7 +295,7 @@ TEST(SmallOrderedHashSetGrow) {
   }
 
   for (size_t i = 0; i < 8; i++) {
-    CHECK(set->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *keys[i]));
     Verify(set);
   }
 
@@ -310,7 +310,7 @@ TEST(SmallOrderedHashSetGrow) {
   }
 
   for (size_t i = 0; i < 16; i++) {
-    CHECK(set->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *keys[i]));
     Verify(set);
   }
 
@@ -325,7 +325,7 @@ TEST(SmallOrderedHashSetGrow) {
   }
 
   for (size_t i = 0; i < 32; i++) {
-    CHECK(set->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *keys[i]));
     Verify(set);
   }
 
@@ -340,7 +340,7 @@ TEST(SmallOrderedHashSetGrow) {
   }
 
   for (size_t i = 0; i < 64; i++) {
-    CHECK(set->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *keys[i]));
     Verify(set);
   }
 
@@ -355,7 +355,7 @@ TEST(SmallOrderedHashSetGrow) {
   }
 
   for (size_t i = 0; i < 128; i++) {
-    CHECK(set->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *keys[i]));
     Verify(set);
   }
 
@@ -370,7 +370,7 @@ TEST(SmallOrderedHashSetGrow) {
   }
 
   for (size_t i = 0; i < 254; i++) {
-    CHECK(set->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *keys[i]));
     Verify(set);
   }
 
@@ -399,7 +399,7 @@ TEST(SmallOrderedHashMapGrow) {
   }
 
   for (size_t i = 0; i < 4; i++) {
-    CHECK(map->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *keys[i]));
     Verify(map);
   }
 
@@ -414,7 +414,7 @@ TEST(SmallOrderedHashMapGrow) {
   }
 
   for (size_t i = 0; i < 8; i++) {
-    CHECK(map->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *keys[i]));
     Verify(map);
   }
 
@@ -429,7 +429,7 @@ TEST(SmallOrderedHashMapGrow) {
   }
 
   for (size_t i = 0; i < 16; i++) {
-    CHECK(map->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *keys[i]));
     Verify(map);
   }
 
@@ -444,7 +444,7 @@ TEST(SmallOrderedHashMapGrow) {
   }
 
   for (size_t i = 0; i < 32; i++) {
-    CHECK(map->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *keys[i]));
     Verify(map);
   }
 
@@ -459,7 +459,7 @@ TEST(SmallOrderedHashMapGrow) {
   }
 
   for (size_t i = 0; i < 64; i++) {
-    CHECK(map->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *keys[i]));
     Verify(map);
   }
 
@@ -474,7 +474,7 @@ TEST(SmallOrderedHashMapGrow) {
   }
 
   for (size_t i = 0; i < 128; i++) {
-    CHECK(map->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *keys[i]));
     Verify(map);
   }
 
@@ -489,7 +489,7 @@ TEST(SmallOrderedHashMapGrow) {
   }
 
   for (size_t i = 0; i < 254; i++) {
-    CHECK(map->HasKey(isolate, keys[i]));
+    CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *keys[i]));
     Verify(map);
   }
 
@@ -497,6 +497,330 @@ TEST(SmallOrderedHashMapGrow) {
   CHECK_EQ(127, map->NumberOfBuckets());
   CHECK_EQ(0, map->NumberOfDeletedElements());
   Verify(map);
+}
+
+TEST(SmallOrderedHashMapGet) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<SmallOrderedHashMap> map = factory->NewSmallOrderedHashMap();
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(0, map->NumberOfElements());
+
+  // Add a new key.
+  Handle<Smi> key1(Smi::FromInt(1), isolate);
+  Handle<Smi> value1(Smi::FromInt(1), isolate);
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  map = SmallOrderedHashMap::Add(map, key1, value1);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(1, map->NumberOfElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK_EQ(*value1, SmallOrderedHashMap::Get(isolate, map, key1));
+
+  Handle<String> key2 = factory->NewStringFromAsciiChecked("foo");
+  Handle<String> value = factory->NewStringFromAsciiChecked("foo");
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  map = SmallOrderedHashMap::Add(map, key2, value);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(2, map->NumberOfElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK_EQ(*value1, SmallOrderedHashMap::Get(isolate, map, key1));
+  CHECK_EQ(*value, SmallOrderedHashMap::Get(isolate, map, key2));
+
+  Handle<Symbol> key3 = factory->NewSymbol();
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+  map = SmallOrderedHashMap::Add(map, key3, value);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(3, map->NumberOfElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+  CHECK_EQ(*value1, SmallOrderedHashMap::Get(isolate, map, key1));
+  CHECK_EQ(*value, SmallOrderedHashMap::Get(isolate, map, key2));
+  CHECK_EQ(*value, SmallOrderedHashMap::Get(isolate, map, key3));
+
+  Handle<Object> key4 = factory->NewHeapNumber(42.0);
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key4));
+  map = SmallOrderedHashMap::Add(map, key4, value);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(4, map->NumberOfElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key4));
+  CHECK_EQ(*value1, SmallOrderedHashMap::Get(isolate, map, key1));
+  CHECK_EQ(*value, SmallOrderedHashMap::Get(isolate, map, key2));
+  CHECK_EQ(*value, SmallOrderedHashMap::Get(isolate, map, key3));
+  CHECK_EQ(*value, SmallOrderedHashMap::Get(isolate, map, key4));
+
+  // Non existant key
+  Handle<Object> key5 = factory->NewHeapNumber(22.0);
+  Verify(map);
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key5));
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(4, map->NumberOfElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key4));
+  CHECK_EQ(*value1, SmallOrderedHashMap::Get(isolate, map, key1));
+  CHECK_EQ(*value, SmallOrderedHashMap::Get(isolate, map, key2));
+  CHECK_EQ(*value, SmallOrderedHashMap::Get(isolate, map, key3));
+  CHECK_EQ(*value, SmallOrderedHashMap::Get(isolate, map, key4));
+  CHECK_EQ(isolate->heap()->undefined_value(),
+           SmallOrderedHashMap::Get(isolate, map, key5));
+}
+
+TEST(SmallOrderedHashSetDeletion) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<SmallOrderedHashSet> set = factory->NewSmallOrderedHashSet();
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfElements());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+
+  // Delete from an empty hash table
+  Handle<Smi> key1(Smi::FromInt(1), isolate);
+  CHECK(!SmallOrderedHashSet::Delete(isolate, *set, *key1));
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfElements());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+
+  set = SmallOrderedHashSet::Add(set, key1);
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(1, set->NumberOfElements());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+
+  // Delete single existing key
+  CHECK(SmallOrderedHashSet::Delete(isolate, *set, *key1));
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfElements());
+  CHECK_EQ(1, set->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+
+  set = SmallOrderedHashSet::Add(set, key1);
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(1, set->NumberOfElements());
+  CHECK_EQ(1, set->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+
+  Handle<String> key2 = factory->NewStringFromAsciiChecked("foo");
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  set = SmallOrderedHashSet::Add(set, key2);
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(2, set->NumberOfElements());
+  CHECK_EQ(1, set->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+
+  Handle<Symbol> key3 = factory->NewSymbol();
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+  set = SmallOrderedHashSet::Add(set, key3);
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(3, set->NumberOfElements());
+  CHECK_EQ(1, set->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+
+  // Delete multiple existing keys
+  CHECK(SmallOrderedHashSet::Delete(isolate, *set, *key1));
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(2, set->NumberOfElements());
+  CHECK_EQ(2, set->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+
+  CHECK(SmallOrderedHashSet::Delete(isolate, *set, *key2));
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(1, set->NumberOfElements());
+  CHECK_EQ(3, set->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+
+  CHECK(SmallOrderedHashSet::Delete(isolate, *set, *key3));
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfElements());
+  CHECK_EQ(4, set->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+
+  // Delete non existant key from non new hash table
+  CHECK(!SmallOrderedHashSet::Delete(isolate, *set, *key3));
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(0, set->NumberOfElements());
+  CHECK_EQ(4, set->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+
+  // Delete non existant key from non empty hash table
+  set = SmallOrderedHashSet::Grow(set);
+  set = SmallOrderedHashSet::Add(set, key1);
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(1, set->NumberOfElements());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+  CHECK(!SmallOrderedHashSet::Delete(isolate, *set, *key2));
+  Verify(set);
+  CHECK_EQ(2, set->NumberOfBuckets());
+  CHECK_EQ(1, set->NumberOfElements());
+  CHECK_EQ(0, set->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashSet::HasKey(isolate, *set, *key1));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key2));
+  CHECK(!SmallOrderedHashSet::HasKey(isolate, *set, *key3));
+}
+
+TEST(SmallOrderedHashMapDeletion) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<SmallOrderedHashMap> map = factory->NewSmallOrderedHashMap();
+  Handle<Smi> value1(Smi::FromInt(1), isolate);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(0, map->NumberOfElements());
+  CHECK_EQ(0, map->NumberOfDeletedElements());
+
+  // Delete from an empty hash table
+  Handle<Smi> key1(Smi::FromInt(1), isolate);
+  CHECK(!SmallOrderedHashMap::Delete(isolate, *map, *key1));
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(0, map->NumberOfElements());
+  CHECK_EQ(0, map->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+
+  map = SmallOrderedHashMap::Add(map, key1, value1);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(1, map->NumberOfElements());
+  CHECK_EQ(0, map->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+
+  // Delete single existing key
+  CHECK(SmallOrderedHashMap::Delete(isolate, *map, *key1));
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(0, map->NumberOfElements());
+  CHECK_EQ(1, map->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+
+  map = SmallOrderedHashMap::Add(map, key1, value1);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(1, map->NumberOfElements());
+  CHECK_EQ(1, map->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+
+  Handle<String> key2 = factory->NewStringFromAsciiChecked("foo");
+  Handle<String> value = factory->NewStringFromAsciiChecked("bar");
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  map = SmallOrderedHashMap::Add(map, key2, value);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(2, map->NumberOfElements());
+  CHECK_EQ(1, map->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+
+  Handle<Symbol> key3 = factory->NewSymbol();
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+  map = SmallOrderedHashMap::Add(map, key3, value);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(3, map->NumberOfElements());
+  CHECK_EQ(1, map->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+
+  // Delete multiple existing keys
+  CHECK(SmallOrderedHashMap::Delete(isolate, *map, *key1));
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(2, map->NumberOfElements());
+  CHECK_EQ(2, map->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+
+  CHECK(SmallOrderedHashMap::Delete(isolate, *map, *key2));
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(1, map->NumberOfElements());
+  CHECK_EQ(3, map->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+
+  CHECK(SmallOrderedHashMap::Delete(isolate, *map, *key3));
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(0, map->NumberOfElements());
+  CHECK_EQ(4, map->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+
+  // Delete non existant key from non new hash table
+  CHECK(!SmallOrderedHashMap::Delete(isolate, *map, *key3));
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(0, map->NumberOfElements());
+  CHECK_EQ(4, map->NumberOfDeletedElements());
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+
+  // Delete non existant key from non empty hash table
+  map = SmallOrderedHashMap::Grow(map);
+  map = SmallOrderedHashMap::Add(map, key1, value);
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(1, map->NumberOfElements());
+  CHECK_EQ(0, map->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key3));
+  CHECK(!SmallOrderedHashMap::Delete(isolate, *map, *key2));
+  Verify(map);
+  CHECK_EQ(2, map->NumberOfBuckets());
+  CHECK_EQ(1, map->NumberOfElements());
+  CHECK_EQ(0, map->NumberOfDeletedElements());
+  CHECK(SmallOrderedHashMap::HasKey(isolate, *map, *key1));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key2));
+  CHECK(!SmallOrderedHashMap::HasKey(isolate, *map, *key3));
 }
 
 TEST(OrderedHashTableInsertion) {

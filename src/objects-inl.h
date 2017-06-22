@@ -5070,6 +5070,13 @@ void SmallOrderedHashTable<Derived>::SetDataEntry(int entry, int relative_index,
   WRITE_BARRIER(GetHeap(), this, entry_offset, value);
 }
 
+template <class Derived>
+void SmallOrderedHashTable<Derived>::SetNextTable(Derived* table) {
+  int offset = GetTaggedRegionOffset();
+  RELAXED_WRITE_FIELD(this, offset, table);
+  WRITE_BARRIER(GetHeap(), this, offset, table);
+}
+
 ACCESSORS(JSGeneratorObject, function, JSFunction, kFunctionOffset)
 ACCESSORS(JSGeneratorObject, context, Context, kContextOffset)
 ACCESSORS(JSGeneratorObject, receiver, Object, kReceiverOffset)
