@@ -34,6 +34,24 @@
       "revId": "18b6f3daff6007c36d474eb05179a73b01a9ccf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0feec2d_ff5377e8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3642,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-23T09:58:25Z",
+      "side": 1,
+      "message": "Would you like to say that then git cl try would be smart enough to apply both CLs before actual try run? :)",
+      "parentUuid": "6d84dbf1_e3f50f97",
+      "revId": "18b6f3daff6007c36d474eb05179a73b01a9ccf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
