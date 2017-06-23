@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ad581fb_353a4e89",
+        "filename": "src/base/bits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-23T15:22:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2287fbc7_af15a970",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "01dbf7028d6cbd987c6415454136515bf564c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32b7ca84_c570e87a",
         "filename": "src/base/bits.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "01c4fc6d_01215afd",
+        "filename": "src/base/bits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-23T15:22:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b7ca84_c570e87a",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "01dbf7028d6cbd987c6415454136515bf564c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b4c2266_d11646e1",
         "filename": "src/base/bits.h",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "01dbf7028d6cbd987c6415454136515bf564c040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f3d3df_690fb03f",
+        "filename": "src/base/bits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-23T15:22:32Z",
+      "side": 1,
+      "message": "as discussed, this won\u0027t work because we need the function signatures to differ.",
+      "parentUuid": "5b4c2266_d11646e1",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "01dbf7028d6cbd987c6415454136515bf564c040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

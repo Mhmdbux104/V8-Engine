@@ -16,6 +16,24 @@
       "revId": "02a80f0d24bc6766570e26399bf69e1d7002d196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "731b0192_26b15cb2",
+        "filename": "src/base/bits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-23T15:22:32Z",
+      "side": 0,
+      "message": "As discussed, unfortunately not, because we\u0027d break ODR.",
+      "parentUuid": "d75e300b_f58f063d",
+      "revId": "02a80f0d24bc6766570e26399bf69e1d7002d196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
