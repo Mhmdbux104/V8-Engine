@@ -441,6 +441,25 @@ TF_STUB(StringLengthStub, CodeStubAssembler) {
   Return(result);
 }
 
+TF_STUB(TFTransitionElementsKindStub, CodeStubAssembler) {
+  Node* context = Parameter(Descriptor::kContext);
+  Node* object = Parameter(Descriptor::kObject);
+  Node* new_map = Parameter(Descriptor::kMap);
+
+  Label bailout(this);
+  // TODO(mvstanton): We need to assert that kObject is an array, as we
+  // assume it to be so here.
+  TransitionElementsKind(object, new_map, stub->from_kind(), stub->to_kind(),
+                         true, &bailout);
+  Return(object);
+
+  BIND(&bailout);
+  {
+    Comment("Call runtime");
+    TailCallRuntime(Runtime::kTransitionElementsKind, context, object, new_map);
+  }
+}
+
 // TODO(ishell): move to builtins.
 TF_STUB(NumberToStringStub, CodeStubAssembler) {
   Node* context = Parameter(Descriptor::kContext);

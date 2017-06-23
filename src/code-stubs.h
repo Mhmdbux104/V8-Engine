@@ -81,6 +81,11 @@ class Node;
   V(GetProperty)                              \
   V(StoreFastElement)                         \
   V(StoreInterceptor)                         \
+  /* TODO(mvstanton): The "TF" in          */ \
+  /* TFTransitionElementsKind can be       */ \
+  /* removed when TransitionElementsKind   */ \
+  /* is removed.                           */ \
+  V(TFTransitionElementsKind)                 \
   V(LoadIndexedInterceptor)                   \
   V(GrowArrayElements)
 
@@ -626,6 +631,33 @@ class StoreInterceptorStub : public TurboFanCodeStub {
 
   DEFINE_CALL_INTERFACE_DESCRIPTOR(StoreWithVector);
   DEFINE_TURBOFAN_CODE_STUB(StoreInterceptor, TurboFanCodeStub);
+};
+
+class TFTransitionElementsKindStub : public TurboFanCodeStub {
+ public:
+  TFTransitionElementsKindStub(Isolate* isolate, ElementsKind from_kind,
+                               ElementsKind to_kind)
+      : TurboFanCodeStub(isolate) {
+    set_sub_minor_key(FromKindBits::encode(from_kind) |
+                      ToKindBits::encode(to_kind));
+  }
+
+  void set_sub_minor_key(uint32_t key) { minor_key_ = key; }
+
+  uint32_t sub_minor_key() const { return minor_key_; }
+
+  ElementsKind from_kind() const {
+    return FromKindBits::decode(sub_minor_key());
+  }
+
+  ElementsKind to_kind() const { return ToKindBits::decode(sub_minor_key()); }
+
+ private:
+  class FromKindBits : public BitField<ElementsKind, 8, 8> {};
+  class ToKindBits : public BitField<ElementsKind, 0, 8> {};
+
+  DEFINE_CALL_INTERFACE_DESCRIPTOR(TransitionElementsKind);
+  DEFINE_TURBOFAN_CODE_STUB(TFTransitionElementsKind, TurboFanCodeStub);
 };
 
 class LoadIndexedInterceptorStub : public TurboFanCodeStub {
