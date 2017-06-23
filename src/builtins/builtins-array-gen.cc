@@ -205,6 +205,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     ParameterMode mode = SMI_PARAMETERS;
     Label fast(this);
     Label runtime(this);
+    Label transition_pre(this), transition_smi_fast(this),
+        transition_smi_double(this);
     Label object_push_pre(this), object_push(this), double_push(this);
     BranchIfFastJSArray(a(), context(), FastJSArrayAccessMode::ANY_ACCESS,
                         &fast, &runtime);
@@ -215,15 +217,36 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
       elements = LoadElements(a());
       GotoIf(IsElementsKindGreaterThan(kind, FAST_HOLEY_SMI_ELEMENTS),
              &object_push_pre);
-      TryStoreArrayElement(FAST_SMI_ELEMENTS, mode, &runtime, elements, k,
-                           mappedValue);
+      TryStoreArrayElement(FAST_SMI_ELEMENTS, mode, &transition_pre, elements,
+                           k, mappedValue);
       Goto(&finished);
+    }
+
+    BIND(&transition_pre);
+    {
+      // array is smi. Value is either tagged or a heap number.
+      CSA_ASSERT(this, TaggedIsNotSmi(mappedValue));
+      GotoIf(IsHeapNumberMap(LoadMap(mappedValue)), &transition_smi_double);
+      Goto(&transition_smi_fast);
     }
 
     BIND(&object_push_pre);
     {
       Branch(IsElementsKindGreaterThan(kind, FAST_HOLEY_ELEMENTS), &double_push,
              &object_push);
+    }
+
+    BIND(&transition_smi_fast);
+    {
+      // iii. Perform ? CreateDataPropertyOrThrow(A, Pk, mappedValue).
+      Node* const native_context = LoadNativeContext(context());
+      Node* const fast_map = LoadContextElement(
+          native_context, Context::JS_ARRAY_FAST_HOLEY_ELEMENTS_MAP_INDEX);
+
+      CallStub(CodeFactory::TransitionElementsKind(
+                   isolate(), FAST_HOLEY_SMI_ELEMENTS, FAST_HOLEY_ELEMENTS),
+               context(), a(), fast_map);
+      Goto(&object_push);
     }
 
     BIND(&object_push);
@@ -233,8 +256,23 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
       Goto(&finished);
     }
 
+    BIND(&transition_smi_double);
+    {
+      // iii. Perform ? CreateDataPropertyOrThrow(A, Pk, mappedValue).
+      Node* const native_context = LoadNativeContext(context());
+      Node* const double_map = LoadContextElement(
+          native_context,
+          Context::JS_ARRAY_FAST_HOLEY_DOUBLE_ELEMENTS_MAP_INDEX);
+      CallStub(
+          CodeFactory::TransitionElementsKind(
+              isolate(), FAST_HOLEY_SMI_ELEMENTS, FAST_HOLEY_DOUBLE_ELEMENTS),
+          context(), a(), double_map);
+      Goto(&double_push);
+    }
+
     BIND(&double_push);
     {
+      elements = LoadElements(a());
       TryStoreArrayElement(FAST_DOUBLE_ELEMENTS, mode, &runtime, elements, k,
                            mappedValue);
       Goto(&finished);
