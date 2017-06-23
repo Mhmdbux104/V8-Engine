@@ -2227,37 +2227,45 @@ class AsyncCompileJob::ExecuteAndFinishCompilationUnits : public CompileStep {
     double deadline = MonotonicallyIncreasingTimeInMs() + 1.0;
 
     while (true) {
-      if (!finished_ && job_->compiler_->ShouldIncreaseWorkload()) {
-        RestartCompilationTasks();
+      while (true) {
+        if (!finished_ && job_->compiler_->ShouldIncreaseWorkload()) {
+          RestartCompilationTasks();
+        }
+
+        int func_index = -1;
+
+        Handle<Code> result =
+            job_->compiler_->FinishCompilationUnit(&thrower, &func_index);
+
+        if (thrower.error()) {
+          // An error was detected, we stop compiling and wait for the
+          // background tasks to finish.
+          failed_ = true;
+          break;
+        } else if (result.is_null()) {
+          // The working queue was empty, we break the loop. If new work units
+          // are enqueued, the background task will start this
+          // FinishCompilationUnits task again.
+          break;
+        } else {
+          DCHECK(func_index >= 0);
+          job_->code_table_->set(func_index, *result);
+          --job_->outstanding_units_;
+        }
+
+        if (deadline < MonotonicallyIncreasingTimeInMs()) {
+          // We reached the deadline. We reschedule this task and return
+          // immediately. Since we rescheduled this task already, we do not set
+          // the FinisherIsRunning flat to false.
+          job_->StartForegroundTask();
+          return;
+        }
       }
-
-      int func_index = -1;
-
-      Handle<Code> result =
-          job_->compiler_->FinishCompilationUnit(&thrower, &func_index);
-
-      if (thrower.error()) {
-        // An error was detected, we stop compiling and wait for the
-        // background tasks to finish.
-        failed_ = true;
-        break;
-      } else if (result.is_null()) {
-        // The working queue was empty, we break the loop. If new work units
-        // are enqueued, the background task will start this
-        // FinishCompilationUnits task again.
-        break;
+      size_t m = 0;
+      if (job_->compiler_->GetNextUncompiledFunctionId(&m)) {
+        job_->compiler_->CompileAndSchedule(m);
       } else {
-        DCHECK(func_index >= 0);
-        job_->code_table_->set(func_index, *result);
-        --job_->outstanding_units_;
-      }
-
-      if (deadline < MonotonicallyIncreasingTimeInMs()) {
-        // We reached the deadline. We reschedule this task and return
-        // immediately. Since we rescheduled this task already, we do not set
-        // the FinisherIsRunning flat to false.
-        job_->StartForegroundTask();
-        return;
+        break;
       }
     }
     // This task finishes without being rescheduled. Therefore we set the
