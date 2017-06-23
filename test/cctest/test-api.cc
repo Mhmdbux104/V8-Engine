@@ -59,7 +59,6 @@
 
 static const bool kLogThreading = false;
 
-using ::v8::Array;
 using ::v8::Boolean;
 using ::v8::BooleanObject;
 using ::v8::Context;
@@ -22107,29 +22106,6 @@ UNINITIALIZED_TEST(SecondaryStubCache) {
 }
 
 #endif  // ENABLE_DISASSEMBLER
-
-namespace {
-
-void AssertCowElements(bool expected, const char* source) {
-  Local<Value> object = CompileRun(source);
-  i::Handle<i::JSObject> array =
-      i::Handle<i::JSObject>::cast(v8::Utils::OpenHandle(*object.As<Object>()));
-  CHECK_EQ(expected, array->elements()->IsCowArray());
-}
-
-}  // namespace
-
-TEST(CheckCOWArraysCreatedRuntimeCounter) {
-  LocalContext env;
-  v8::HandleScope scope(env->GetIsolate());
-  AssertCowElements(true, "[1, 2, 3]");
-  AssertCowElements(false, "[[1], 2, 3]");
-  AssertCowElements(true, "[[1], 2, 3][0]");
-  AssertCowElements(true, "({foo: [4, 5, 6], bar: [3, 0]}.foo)");
-  AssertCowElements(true, "({foo: [4, 5, 6], bar: [3, 0]}.bar)");
-  AssertCowElements(false, "({foo: [1, 2, 3, [4, 5, 6]], bar: 'hi'}.foo)");
-  AssertCowElements(true, "({foo: [1, 2, 3, [4, 5, 6]], bar: 'hi'}.foo[3])");
-}
 
 
 TEST(StaticGetters) {
