@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dc2ba29_b715fbc3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2230,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-23T23:59:14Z",
+      "side": 1,
+      "message": "While(true) blocks feel tricky to read, because the exit condition is buried in the block. Could we avoid it by exiting when the timeout comes, for example? (So while(!deadline()))\n\nAlso, do you need nested while? Can\u0027t we do with one that keeps picking work until the deadline passes, then schedules FG work and exits?",
+      "revId": "60c3ac6bcde33cc38013f4026dbf6d67d602506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
