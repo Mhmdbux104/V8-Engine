@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d835dfd3_43310d5a",
+        "filename": "src/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-23T12:37:57Z",
+      "side": 1,
+      "message": "Some gerrit weirdness; went away in rebase",
+      "parentUuid": "17bb7c47_eaac0ab3",
+      "range": {
+        "startLine": 1413,
+        "startChar": 11,
+        "endLine": 1413,
+        "endChar": 29
+      },
+      "revId": "892942e1ee682162823a4ec818c28b6b507590c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "361f8b1d_2f5ea0c1",
         "filename": "src/globals.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "892942e1ee682162823a4ec818c28b6b507590c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc230555_948b4bd3",
+        "filename": "src/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-23T12:37:57Z",
+      "side": 1,
+      "message": "-\u003e no, as discussed offline",
+      "parentUuid": "361f8b1d_2f5ea0c1",
+      "range": {
+        "startLine": 1452,
+        "startChar": 0,
+        "endLine": 1452,
+        "endChar": 21
+      },
+      "revId": "892942e1ee682162823a4ec818c28b6b507590c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
