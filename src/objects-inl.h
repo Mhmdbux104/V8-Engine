@@ -303,6 +303,11 @@ bool HeapObject::IsFrameArray() const { return IsFixedArray(); }
 
 bool HeapObject::IsArrayList() const { return IsFixedArray(); }
 
+bool HeapObject::IsPropertyArray() const {
+  InstanceType instance_type = map()->instance_type();
+  return instance_type == PROPERTY_ARRAY_TYPE;
+}
+
 bool HeapObject::IsRegExpMatchInfo() const { return IsFixedArray(); }
 
 bool Object::IsLayoutDescriptor() const { return IsSmi() || IsByteArray(); }
@@ -548,6 +553,7 @@ CAST_ACCESSOR(FixedArray)
 CAST_ACCESSOR(FixedArrayBase)
 CAST_ACCESSOR(FixedDoubleArray)
 CAST_ACCESSOR(FixedTypedArrayBase)
+CAST_ACCESSOR(PropertyArray)
 CAST_ACCESSOR(Foreign)
 CAST_ACCESSOR(FunctionTemplateInfo)
 CAST_ACCESSOR(GlobalDictionary)
@@ -1078,8 +1084,7 @@ inline Object* OrderedHashMap::ValueAt(int entry) {
   return get(EntryToIndex(entry) + kValueOffset);
 }
 
-ACCESSORS(JSReceiver, properties, FixedArray, kPropertiesOffset)
-
+ACCESSORS(JSReceiver, properties, Object, kPropertiesOffset)
 
 Object** FixedArray::GetFirstElementAddress() {
   return reinterpret_cast<Object**>(FIELD_ADDR(this, OffsetOfElementAt(0)));
@@ -1684,7 +1689,7 @@ Object* JSObject::RawFastPropertyAt(FieldIndex index) {
   if (index.is_inobject()) {
     return READ_FIELD(this, index.offset());
   } else {
-    return properties()->get(index.outobject_array_index());
+    return property_array()->get(index.outobject_array_index());
   }
 }
 
@@ -1705,7 +1710,7 @@ void JSObject::RawFastPropertyAtPut(FieldIndex index, Object* value) {
     WRITE_FIELD(this, offset, value);
     WRITE_BARRIER(GetHeap(), this, offset, value);
   } else {
-    properties()->set(index.outobject_array_index(), value);
+    property_array()->set(index.outobject_array_index(), value);
   }
 }
 
@@ -1850,6 +1855,12 @@ Object* FixedArray::get(int index) const {
   return RELAXED_READ_FIELD(this, kHeaderSize + index * kPointerSize);
 }
 
+Object* PropertyArray::get(int index) const {
+  DCHECK_GE(index, 0);
+  DCHECK_LE(index, this->length());
+  return RELAXED_READ_FIELD(this, kHeaderSize + index * kPointerSize);
+}
+
 Handle<Object> FixedArray::get(FixedArray* array, int index, Isolate* isolate) {
   return handle(array->get(index), isolate);
 }
@@ -1872,13 +1883,12 @@ bool FixedArray::is_the_hole(Isolate* isolate, int index) {
 }
 
 void FixedArray::set(int index, Smi* value) {
-  DCHECK(map() != GetHeap()->fixed_cow_array_map());
-  DCHECK(index >= 0 && index < this->length());
+  DCHECK_NE(map(), GetHeap()->fixed_cow_array_map());
+  DCHECK_LT(index, this->length());
   DCHECK(reinterpret_cast<Object*>(value)->IsSmi());
   int offset = kHeaderSize + index * kPointerSize;
   RELAXED_WRITE_FIELD(this, offset, value);
 }
-
 
 void FixedArray::set(int index, Object* value) {
   DCHECK_NE(GetHeap()->fixed_cow_array_map(), map());
@@ -1890,6 +1900,14 @@ void FixedArray::set(int index, Object* value) {
   WRITE_BARRIER(GetHeap(), this, offset, value);
 }
 
+void PropertyArray::set(int index, Object* value) {
+  DCHECK(IsPropertyArray());
+  DCHECK_GE(index, 0);
+  DCHECK_LT(index, this->length());
+  int offset = kHeaderSize + index * kPointerSize;
+  RELAXED_WRITE_FIELD(this, offset, value);
+  WRITE_BARRIER(GetHeap(), this, offset, value);
+}
 
 double FixedDoubleArray::get_scalar(int index) {
   DCHECK(map() != GetHeap()->fixed_cow_array_map() &&
@@ -1960,7 +1978,6 @@ void FixedDoubleArray::FillWithHoles(int from, int to) {
     set_the_hole(i);
   }
 }
-
 
 Object* WeakFixedArray::Get(int index) const {
   Object* raw = FixedArray::cast(this)->get(index + kFirstIndex);
@@ -2115,6 +2132,13 @@ void FixedArray::set(int index,
   CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
 }
 
+void PropertyArray::set(int index, Object* value, WriteBarrierMode mode) {
+  DCHECK_GE(index, 0);
+  DCHECK_LT(index, this->length());
+  int offset = kHeaderSize + index * kPointerSize;
+  RELAXED_WRITE_FIELD(this, offset, value);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
+}
 
 void FixedArray::NoWriteBarrierSet(FixedArray* array,
                                    int index,
@@ -2159,6 +2183,9 @@ Object** FixedArray::data_start() {
   return HeapObject::RawField(this, kHeaderSize);
 }
 
+Object** PropertyArray::data_start() {
+  return HeapObject::RawField(this, kHeaderSize);
+}
 
 Object** FixedArray::RawFieldOfElementAt(int index) {
   return HeapObject::RawField(this, OffsetOfElementAt(index));
@@ -2843,6 +2870,9 @@ const HashTable<Derived, Shape>* HashTable<Derived, Shape>::cast(
 SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
 SYNCHRONIZED_SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
 
+SMI_ACCESSORS(PropertyArray, length, kLengthOffset)
+SYNCHRONIZED_SMI_ACCESSORS(PropertyArray, length, kLengthOffset)
+
 SMI_ACCESSORS(FreeSpace, size, kSizeOffset)
 RELAXED_SMI_ACCESSORS(FreeSpace, size, kSizeOffset)
 
@@ -3380,6 +3410,10 @@ int HeapObject::SizeFromMap(Map* map) {
   }
   if (instance_type == SMALL_ORDERED_HASH_SET_TYPE) {
     return reinterpret_cast<SmallOrderedHashSet*>(this)->Size();
+  }
+  if (instance_type == PROPERTY_ARRAY_TYPE) {
+    return PropertyArray::SizeFor(
+        reinterpret_cast<PropertyArray*>(this)->synchronized_length());
   }
   if (instance_type == SMALL_ORDERED_HASH_MAP_TYPE) {
     return reinterpret_cast<SmallOrderedHashMap*>(this)->Size();
@@ -5689,8 +5723,12 @@ bool JSObject::HasIndexedInterceptor() {
   return map()->has_indexed_interceptor();
 }
 
+void JSGlobalObject::set_global_dictionary(GlobalDictionary* dictionary) {
+  DCHECK(IsJSGlobalObject());
+  return set_properties(dictionary);
+}
 
-GlobalDictionary* JSObject::global_dictionary() {
+GlobalDictionary* JSGlobalObject::global_dictionary() {
   DCHECK(!HasFastProperties());
   DCHECK(IsJSGlobalObject());
   return GlobalDictionary::cast(properties());
@@ -5798,26 +5836,28 @@ MaybeHandle<Object> Object::GetPropertyOrElement(Handle<Object> receiver,
 
 void JSReceiver::initialize_properties() {
   DCHECK(!GetHeap()->InNewSpace(GetHeap()->empty_fixed_array()));
-  DCHECK(!GetHeap()->InNewSpace(GetHeap()->empty_properties_dictionary()));
+  DCHECK(!GetHeap()->InNewSpace(GetHeap()->empty_property_dictionary()));
   if (map()->is_dictionary_map()) {
     WRITE_FIELD(this, kPropertiesOffset,
-                GetHeap()->empty_properties_dictionary());
+                GetHeap()->empty_property_dictionary());
   } else {
     WRITE_FIELD(this, kPropertiesOffset, GetHeap()->empty_fixed_array());
   }
 }
 
+bool JSReceiver::HasFastProperties() { return !map()->is_dictionary_map(); }
 
-bool JSReceiver::HasFastProperties() {
-  DCHECK_EQ(properties()->IsDictionary(), map()->is_dictionary_map());
-  return !properties()->IsDictionary();
+bool JSReceiver::HasPropertiesBackingStore() {
+  return properties()->IsDictionary() || properties()->IsPropertyArray();
 }
 
-
 NameDictionary* JSReceiver::property_dictionary() {
-  DCHECK(!HasFastProperties());
   DCHECK(!IsJSGlobalObject());
   return NameDictionary::cast(properties());
+}
+
+PropertyArray* JSReceiver::property_array() {
+  return PropertyArray::cast(properties());
 }
 
 Maybe<bool> JSReceiver::HasProperty(Handle<JSReceiver> object,

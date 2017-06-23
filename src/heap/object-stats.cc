@@ -320,7 +320,7 @@ void ObjectStatsCollector::CollectGlobalStatistics() {
                         OBJECT_TO_CODE_SUB_TYPE);
   RecordHashTableHelper(nullptr, heap_->code_stubs(),
                         CODE_STUBS_TABLE_SUB_TYPE);
-  RecordHashTableHelper(nullptr, heap_->empty_properties_dictionary(),
+  RecordHashTableHelper(nullptr, heap_->empty_property_dictionary(),
                         EMPTY_PROPERTIES_DICTIONARY_SUB_TYPE);
   CompilationCache* compilation_cache = heap_->isolate()->compilation_cache();
   CompilationCacheTableVisitor v(this);
@@ -335,7 +335,12 @@ static bool CanRecordFixedArray(Heap* heap, FixedArrayBase* array) {
          array != heap->empty_sloppy_arguments_elements() &&
          array != heap->empty_slow_element_dictionary() &&
          array != heap->empty_descriptor_array() &&
-         array != heap->empty_properties_dictionary();
+         array != heap->empty_property_dictionary();
+}
+
+static bool CanRecordProperties(Heap* heap, Object* properties) {
+  return (properties != heap->empty_fixed_array() ||
+          properties != heap->empty_property_dictionary());
 }
 
 static bool IsCowArray(Heap* heap, FixedArrayBase* array) {
@@ -405,15 +410,20 @@ void ObjectStatsCollector::RecordJSObjectDetails(JSObject* object) {
   }
 
   overhead = 0;
-  FixedArrayBase* properties = object->properties();
-  if (CanRecordFixedArray(heap_, properties) &&
-      SameLiveness(object, properties) && !IsCowArray(heap_, properties)) {
-    if (properties->IsDictionary()) {
-      NameDictionary* dict = NameDictionary::cast(properties);
-      RecordHashTableHelper(object, dict, DICTIONARY_PROPERTIES_SUB_TYPE);
-    } else {
-      stats_->RecordFixedArraySubTypeStats(properties, FAST_PROPERTIES_SUB_TYPE,
-                                           properties->Size(), overhead);
+  if (object->HasPropertiesBackingStore()) {
+    HeapObject* properties = HeapObject::cast(object->properties());
+    if (CanRecordProperties(heap_, properties) &&
+        SameLiveness(object, properties)) {
+      if (properties->IsDictionary()) {
+        NameDictionary* dict = NameDictionary::cast(properties);
+        RecordHashTableHelper(object, dict, DICTIONARY_PROPERTIES_SUB_TYPE);
+      }
+      // TODO(gsathya): What should we do here? New bucket for this type?
+      // else {
+      //   stats_->RecordFixedArraySubTypeStats(
+      //       properties, FAST_PROPERTIES_SUB_TYPE, properties->Size(),
+      //       overhead);
+      // }
     }
   }
 }
