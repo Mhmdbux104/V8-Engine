@@ -34,6 +34,24 @@
       "revId": "2dc851cba7b1366d82cc70361822350c9b1253ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d71e33d_35c095c6",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-23T10:45:44Z",
+      "side": 1,
+      "message": "Thanks for the explanation, makes more sense to me now. Could you add a brief comment in the code to explain this?",
+      "parentUuid": "23633eca_a6a02afc",
+      "revId": "2dc851cba7b1366d82cc70361822350c9b1253ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
