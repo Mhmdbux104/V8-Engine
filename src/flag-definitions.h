@@ -202,7 +202,6 @@ DEFINE_IMPLICATION(es_staging, harmony)
 
 // Features that are complete (but still behind --harmony/es-staging flag).
 #define HARMONY_STAGED(V)                                               \
-  V(harmony_function_tostring, "harmony Function.prototype.toString")   \
   V(harmony_regexp_dotall, "harmony regexp dotall flag")                \
   V(harmony_regexp_lookbehind, "harmony regexp lookbehind")             \
   V(harmony_regexp_named_captures, "harmony regexp named captures")     \
@@ -216,9 +215,10 @@ DEFINE_IMPLICATION(es_staging, harmony)
     "constructor")
 
 // Features that are shipping (turned on by default, but internal flag remains).
-#define HARMONY_SHIPPING_BASE(V)                           \
-  V(harmony_restrictive_generators,                        \
-    "harmony restrictions on generator declarations")      \
+#define HARMONY_SHIPPING_BASE(V)                                      \
+  V(harmony_function_tostring, "harmony Function.prototype.toString") \
+  V(harmony_restrictive_generators,                                   \
+    "harmony restrictions on generator declarations")                 \
   V(harmony_object_rest_spread, "harmony object rest spread properties")
 
 #ifdef V8_INTL_SUPPORT
