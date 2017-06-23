@@ -12840,10 +12840,10 @@ int Script::GetEvalPosition() {
 }
 
 void Script::InitLineEnds(Handle<Script> script) {
-  Isolate* isolate = script->GetIsolate();
-  if (!script->line_ends()->IsUndefined(isolate)) return;
+  if (script->line_ends()->IsFixedArray()) return;
   DCHECK_NE(Script::TYPE_WASM, script->type());
 
+  Isolate* isolate = script->GetIsolate();
   Object* src_obj = script->source();
   if (!src_obj->IsString()) {
     DCHECK(src_obj->IsUndefined(isolate));
@@ -12910,7 +12910,7 @@ bool Script::GetPositionInfo(int position, PositionInfo* info,
                                             info);
   }
 
-  if (line_ends()->IsUndefined(GetIsolate())) {
+  if (!line_ends()->IsFixedArray()) {
     // Slow mode: we do not have line_ends. We have to iterate through source.
     if (!GetPositionInfoSlow(this, position, info)) return false;
   } else {
