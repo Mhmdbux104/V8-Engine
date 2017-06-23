@@ -108,11 +108,28 @@ BytecodeSourceInfo BytecodeArrayBuilder::CurrentSourcePosition(
     // positions can be pushed back until a bytecode is found that can
     // throw (if expression position filtering is turned on). We only
     // invalidate the existing source position information if it is used.
-    if (latest_source_info_.is_statement() ||
-        !FLAG_ignition_filter_expression_positions ||
+    bool should_be_statement = latest_source_info_.is_statement() ||
+                               deferred_source_info_.is_statement();
+    if (should_be_statement || !FLAG_ignition_filter_expression_positions ||
         !Bytecodes::IsWithoutExternalSideEffects(bytecode)) {
       source_position = latest_source_info_;
+      if (should_be_statement) {
+        if (deferred_source_info_.is_statement() &&
+            bytecode == Bytecode::kReturn) {
+          // All return bytecodes as source_position have position at the end of
+          // function scope, in case when expression inside of return statement
+          // have no break positions, we use deferred_source_info statement
+          // position if any as ret bytecode position.
+          // TODO(kozyatinskiy): remove it when ret bytecode as position
+          // contains position at the end of the expression.
+          source_position = deferred_source_info_;
+        } else {
+          source_position.MakeStatementPosition(
+              source_position.source_position());
+        }
+      }
       latest_source_info_.set_invalid();
+      deferred_source_info_.set_invalid();
     }
   }
   return source_position;
@@ -121,11 +138,6 @@ BytecodeSourceInfo BytecodeArrayBuilder::CurrentSourcePosition(
 void BytecodeArrayBuilder::SetDeferredSourceInfo(
     BytecodeSourceInfo source_info) {
   if (!source_info.is_valid()) return;
-  if (deferred_source_info_.is_valid()) {
-    // Emit any previous deferred source info now as a nop.
-    BytecodeNode node = BytecodeNode::Nop(deferred_source_info_);
-    bytecode_array_writer_.Write(&node);
-  }
   deferred_source_info_ = source_info;
 }
 
@@ -134,9 +146,6 @@ void BytecodeArrayBuilder::AttachOrEmitDeferredSourceInfo(BytecodeNode* node) {
 
   if (!node->source_info().is_valid()) {
     node->set_source_info(deferred_source_info_);
-  } else {
-    BytecodeNode node = BytecodeNode::Nop(deferred_source_info_);
-    bytecode_array_writer_.Write(&node);
   }
   deferred_source_info_.set_invalid();
 }
@@ -642,7 +651,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadAccumulatorWithRegister(
     Register reg) {
   if (register_optimizer_) {
     // Defer source info so that if we elide the bytecode transfer, we attach
-    // the source info to a subsequent bytecode or to a nop.
+    // the source info to a subsequent bytecode if it exists.
     SetDeferredSourceInfo(CurrentSourcePosition(Bytecode::kLdar));
     register_optimizer_->DoLdar(reg);
   } else {
@@ -655,7 +664,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreAccumulatorInRegister(
     Register reg) {
   if (register_optimizer_) {
     // Defer source info so that if we elide the bytecode transfer, we attach
-    // the source info to a subsequent bytecode or to a nop.
+    // the source info to a subsequent bytecode if it exists.
     SetDeferredSourceInfo(CurrentSourcePosition(Bytecode::kStar));
     register_optimizer_->DoStar(reg);
   } else {
@@ -669,7 +678,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::MoveRegister(Register from,
   DCHECK(from != to);
   if (register_optimizer_) {
     // Defer source info so that if we elide the bytecode transfer, we attach
-    // the source info to a subsequent bytecode or to a nop.
+    // the source info to a subsequent bytecode if it exists.
     SetDeferredSourceInfo(CurrentSourcePosition(Bytecode::kMov));
     register_optimizer_->DoMov(from, to);
   } else {

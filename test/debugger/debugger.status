@@ -82,4 +82,12 @@
   'debug/debug-liveedit-stack-padding': [SKIP],
   'debug/debug-liveedit-restart-frame': [SKIP],
 }],  # 'arch == s390 or arch == s390x'
+
+##############################################################################
+['variant == fullcode', {
+  # fullcode never optimizes out variable loads
+  'debug/es6/debug-stepin-default-parameters': [PASS, FAIL],
+  'debug/es6/debug-stepin-string-template': [PASS, FAIL],
+  'debug/ignition/elided-instruction': [PASS, FAIL],
+}],  # variant == fullcode
 ]
