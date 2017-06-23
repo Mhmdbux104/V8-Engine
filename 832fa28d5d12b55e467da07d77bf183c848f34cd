@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d4e92dd_f4a4ff8b",
+        "filename": "src/heap/workstealing-bag.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-23T07:09:02Z",
+      "side": 1,
+      "message": "We could restructure this to be non-symetric and have at least the empty() check in the fast path.",
+      "range": {
+        "startLine": 144,
+        "startChar": 21,
+        "endLine": 144,
+        "endChar": 26
+      },
+      "revId": "832fa28d5d12b55e467da07d77bf183c848f34cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
