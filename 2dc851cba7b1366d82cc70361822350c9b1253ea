@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff1c4962_aa770f48",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-23T09:56:52Z",
+      "side": 1,
+      "message": "Please add a short comment explaining the distinction between Statement and Expression positions.\n\nI\u0027m a bit confused about deferred_source_info in general - here, we just throw it away in all cases except at a return statement. Below, we can also throw it out without persisting it anywhere. \n\nCould you elaborate why it\u0027s ok to (sometimes) throw away deferred_source_info?",
+      "revId": "2dc851cba7b1366d82cc70361822350c9b1253ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

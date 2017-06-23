@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d52d6ef6_cd35ba47",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-23T09:56:52Z",
+      "side": 0,
+      "message": "If this is removed, then any previously existing deferred_source_info will just be overwritten. Is that intended behavior?",
+      "revId": "4d05b0484578cf33c5764c296e44c6f71079bebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

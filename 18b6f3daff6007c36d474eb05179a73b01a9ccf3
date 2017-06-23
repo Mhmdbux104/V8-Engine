@@ -16,6 +16,24 @@
       "revId": "18b6f3daff6007c36d474eb05179a73b01a9ccf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d84dbf1_e3f50f97",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3642,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-23T09:56:52Z",
+      "side": 1,
+      "message": "In case you didn\u0027t know: you can make a CL depend on another by doing `git branch --set-upstream-to\u003dother-branch` before uploading :)",
+      "parentUuid": "6d4a3a10_3b8185cb",
+      "revId": "18b6f3daff6007c36d474eb05179a73b01a9ccf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
