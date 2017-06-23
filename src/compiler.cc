@@ -831,9 +831,11 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
     return cached_code;
   }
 
+  JSFunction::EnsureLiterals(function);
+
   // Reset profiler ticks, function is no longer considered hot.
   DCHECK(shared->is_compiled());
-  shared->set_profiler_ticks(0);
+  function->feedback_vector()->set_profiler_ticks(0);
 
   VMState<COMPILER> state(isolate);
   DCHECK(!isolate->has_pending_exception());
@@ -944,7 +946,7 @@ CompilationJob::Status FinalizeOptimizedCompilationJob(CompilationJob* job) {
   Handle<SharedFunctionInfo> shared = info->shared_info();
 
   // Reset profiler ticks, function is no longer considered hot.
-  shared->set_profiler_ticks(0);
+  info->closure()->feedback_vector()->set_profiler_ticks(0);
 
   DCHECK(!shared->HasBreakInfo());
 
