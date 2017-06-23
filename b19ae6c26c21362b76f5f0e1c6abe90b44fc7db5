@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d2470d92_bdb47d56",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5016,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "596bed9f_f549c849",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3690cc95_950fa5e3",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 15
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "3cdf34bf_8914e4ed",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2567,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Well I\u0027m not creating an array here, the array creation happens in AllocatePropertyArray which has this check. I don\u0027t think it\u0027s necessary to be checking here for PropertyArray-\u003elength !\u003d0 if it\u0027s not possible to create PropertyArray with length \u003d 0",
+      "parentUuid": "470494cb_a5dd0779",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afd8dd78_4f882d3a",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 15
@@ -67,6 +103,24 @@
       "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e14e8b46_bb46d80b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2606,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd8dd78_4f882d3a",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "7a1a220e_f38eadde",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfcdd5cd_0019bbd3",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d9457c_06d8cdc7",
         "filename": "src/heap/heap.cc",
         "patchSetId": 15
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "5c88e724_8124193f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3285,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d9457c_06d8cdc7",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b99f201d_018a6e7f",
         "filename": "src/heap/heap.cc",
         "patchSetId": 15
@@ -115,6 +205,24 @@
       "writtenOn": "2017-06-23T15:32:20Z",
       "side": 1,
       "message": "These two methods are kind of superfluous once you have the templatized RightTrimArray, no?",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf61a885_5538c165",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3358,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "No, there\u0027s a ton of other sub classes of FixedArrayBase that use this and I will have to create a new template instance of each of them. I think this is a much smaller change",
+      "parentUuid": "b99f201d_018a6e7f",
       "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "9f2a2c42_a2a7c129",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3698,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "What does this change? Not having a dictionary does not mean having a property_array. I changed this to be a check on HasFastProperties and HasPropertiesBackingStore, maybe that\u0027s better?",
+      "parentUuid": "7c3c0084_28701c64",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43aa12c7_fcad6bce",
         "filename": "src/objects-inl.h",
         "patchSetId": 15
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "9dc45393_e769bc17",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43aa12c7_fcad6bce",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9d57083_fa06cb75",
         "filename": "src/objects.cc",
         "patchSetId": 15
@@ -166,6 +310,24 @@
       "writtenOn": "2017-06-23T15:32:20Z",
       "side": 1,
       "message": "heap-\u003eRightTrim(*array, inobject);",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec43d30_bc286967",
+        "filename": "src/objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3679,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Why? This is clearer",
+      "parentUuid": "e9d57083_fa06cb75",
       "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "56f13cf9_b16fcf69",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d06dfc_83a07dd6",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6558ed91_189fbe90",
         "filename": "src/objects.h",
         "patchSetId": 15
@@ -203,6 +383,24 @@
       "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f1dacb_d6ee14f2",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "With a combination of HasPropertiesBackingStore and HasFastProperties, I was able to remove HasPropertyDictionaryStore and HasPropertyArrayStore",
+      "parentUuid": "6558ed91_189fbe90",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -253,6 +451,30 @@
     },
     {
       "key": {
+        "uuid": "61c1efbd_63fa5401",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 3026,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Yeah, I tried to split out but this is pretty much used everywhere",
+      "parentUuid": "7a159dca_a34b209e",
+      "range": {
+        "startLine": 3026,
+        "startChar": 6,
+        "endLine": 3026,
+        "endChar": 19
+      },
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6dcd6d_e5f12e26",
         "filename": "src/objects.h",
         "patchSetId": 15
@@ -267,6 +489,24 @@
       "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0edee8b1_511b75a4",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-23T18:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6dcd6d_e5f12e26",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
