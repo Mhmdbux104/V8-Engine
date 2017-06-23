@@ -1146,6 +1146,10 @@ class MacroAssembler: public Assembler {
   // Abort execution if argument is not a FixedArray, enabled via --debug-code.
   void AssertFixedArray(Register object);
 
+  // Abort execution if argument is not a FixedDoubleArray, enabled via
+  // --debug-code.
+  void AssertFixedDoubleArray(Register object);
+
   // Abort execution if a 64 bit register containing a 32 bit payload does not
   // have zeros in the top 32 bits, enabled via --debug-code.
   void AssertZeroExtended(Register reg);

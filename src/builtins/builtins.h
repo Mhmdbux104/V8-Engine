@@ -132,6 +132,8 @@ class Builtins {
   static void Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode,
                             TailCallMode tail_call_mode);
 
+  static void Generate_CallOrConstructDoubleVarargs(MacroAssembler* masm,
+                                                    Handle<Code> code);
   static void Generate_CallOrConstructVarargs(MacroAssembler* masm,
                                               Handle<Code> code);
   static void Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,

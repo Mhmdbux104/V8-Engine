@@ -85,6 +85,11 @@ void Builtins::Generate_TailCall_ReceiverIsAny(MacroAssembler* masm) {
   Generate_Call(masm, ConvertReceiverMode::kAny, TailCallMode::kAllow);
 }
 
+void Builtins::Generate_CallDoubleVarargs(MacroAssembler* masm) {
+  Generate_CallOrConstructDoubleVarargs(masm,
+                                        masm->isolate()->builtins()->Call());
+}
+
 void Builtins::Generate_CallVarargs(MacroAssembler* masm) {
   Generate_CallOrConstructVarargs(masm, masm->isolate()->builtins()->Call());
 }
@@ -253,61 +258,14 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
 
     BIND(&if_double);
     {
-      // Kind is hardcoded here because CreateListFromArrayLike will only
-      // produce holey double arrays.
-      CallOrConstructDoubleVarargs(target, new_target, elements, length,
-                                   args_count, context,
-                                   Int32Constant(FAST_HOLEY_DOUBLE_ELEMENTS));
-    }
-  }
-}
-
-// Takes a FixedArray of doubles and creates a new FixedArray with those doubles
-// boxed as HeapNumbers, then tail calls CallVarargs/ConstructVarargs depending
-// on whether {new_target} was passed.
-void CallOrConstructBuiltinsAssembler::CallOrConstructDoubleVarargs(
-    Node* target, Node* new_target, Node* elements, Node* length,
-    Node* args_count, Node* context, Node* kind) {
-  Label if_holey_double(this), if_packed_double(this), if_done(this);
-
-  const ElementsKind new_kind = FAST_ELEMENTS;
-  const ParameterMode mode = INTPTR_PARAMETERS;
-  const WriteBarrierMode barrier_mode = UPDATE_WRITE_BARRIER;
-  Node* intptr_length = ChangeInt32ToIntPtr(length);
-
-  // Allocate a new FixedArray of Objects.
-  Node* new_elements =
-      AllocateFixedArray(new_kind, intptr_length, mode,
-                         CodeStubAssembler::kAllowLargeObjectAllocation);
-  Branch(Word32Equal(kind, Int32Constant(FAST_HOLEY_DOUBLE_ELEMENTS)),
-         &if_holey_double, &if_packed_double);
-
-  BIND(&if_holey_double);
-  {
-    // Fill the FixedArray with pointers to HeapObjects.
-    CopyFixedArrayElements(FAST_HOLEY_DOUBLE_ELEMENTS, elements, new_kind,
-                           new_elements, intptr_length, intptr_length,
-                           barrier_mode);
-    Goto(&if_done);
-  }
-
-  BIND(&if_packed_double);
-  {
-    CopyFixedArrayElements(FAST_DOUBLE_ELEMENTS, elements, new_kind,
-                           new_elements, intptr_length, intptr_length,
-                           barrier_mode);
-    Goto(&if_done);
-  }
-
-  BIND(&if_done);
-  {
-    if (new_target == nullptr) {
-      Callable callable = CodeFactory::CallVarargs(isolate());
-      TailCallStub(callable, context, target, args_count, new_elements, length);
-    } else {
-      Callable callable = CodeFactory::ConstructVarargs(isolate());
-      TailCallStub(callable, context, target, new_target, args_count,
-                   new_elements, length);
+      if (new_target == nullptr) {
+        Callable callable = CodeFactory::CallDoubleVarargs(isolate());
+        TailCallStub(callable, context, target, args_count, elements, length);
+      } else {
+        Callable callable = CodeFactory::ConstructDoubleVarargs(isolate());
+        TailCallStub(callable, context, target, new_target, args_count,
+                     elements, length);
+      }
     }
   }
 }
@@ -412,8 +370,14 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithSpread(
 
     BIND(&if_double);
     {
-      CallOrConstructDoubleVarargs(target, new_target, elements, length,
-                                   args_count, context, kind);
+      if (new_target == nullptr) {
+        Callable callable = CodeFactory::CallDoubleVarargs(isolate());
+        TailCallStub(callable, context, target, args_count, elements, length);
+      } else {
+        Callable callable = CodeFactory::ConstructDoubleVarargs(isolate());
+        TailCallStub(callable, context, target, new_target, args_count,
+                     elements, length);
+      }
     }
   }
 }

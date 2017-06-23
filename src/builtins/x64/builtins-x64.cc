@@ -2371,6 +2371,113 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
 }
 
 // static
+void Builtins::Generate_CallOrConstructDoubleVarargs(MacroAssembler* masm,
+                                                     Handle<Code> code) {
+  // ----------- S t a t e -------------
+  //  -- rdi    : target
+  //  -- rax    : number of parameters on the stack (not including the receiver)
+  //  -- rbx    : arguments list (a FixedArray)
+  //  -- rcx    : len (number of elements to push from args)
+  //  -- rdx    : new.target (for [[Construct]])
+  //  -- rsp[0] : return address
+  // -----------------------------------
+  __ AssertFixedDoubleArray(rbx);
+
+  // Check for stack overflow.
+  {
+    // Check the stack for overflow. We are not trying to catch interruptions
+    // (i.e. debug break and preemption) here, so check the "real stack limit".
+    Label done;
+    __ LoadRoot(kScratchRegister, Heap::kRealStackLimitRootIndex);
+    __ movp(r8, rsp);
+    // Make r8 the space we have left. The stack might already be overflowed
+    // here which will cause r8 to become negative.
+    __ subp(r8, kScratchRegister);
+    __ sarp(r8, Immediate(kPointerSizeLog2));
+    // Check if the arguments will overflow the stack.
+    __ cmpp(r8, rcx);
+    __ j(greater, &done, Label::kNear);  // Signed comparison.
+    __ TailCallRuntime(Runtime::kThrowStackOverflow);
+    __ bind(&done);
+  }
+
+  // Push additional arguments onto the stack.
+  {
+    __ PopReturnAddressTo(r8);
+    __ movq(xmm0, r12);
+    __ Set(r9, 0);
+    Label done, push, set_value, gc_required, loop;
+    __ bind(&loop);
+    __ cmpl(r9, rcx);
+    __ j(equal, &done, Label::kFar);
+    // Turn the hole into undefined as we go.
+    __ movp(r12,
+            FieldOperand(rbx, r9, times_pointer_size, FixedArray::kHeaderSize));
+    __ Set(kScratchRegister, kHoleNanInt64);
+    __ cmpp(r12, kScratchRegister);
+    __ j(not_equal, &push, Label::kNear);
+    // Don't box undefined
+    __ LoadRoot(r12, Heap::kUndefinedValueRootIndex);
+    __ Push(r12);
+    __ incl(r9);
+    __ jmp(&loop, Label::kNear);
+    // Box doubles into HeapNumbers
+    __ bind(&push);
+    __ AllocateHeapNumber(r11, r15, &gc_required);
+    // __ jmp(&gc_required);
+
+    __ bind(&set_value);
+    __ movp(FieldOperand(r11, HeapNumber::kValueOffset), r12);
+    __ Push(r11);
+    __ incl(r9);
+    __ jmp(&loop, Label::kNear);
+
+    __ bind(&gc_required);
+    {
+      __ Integer32ToSmi(rax, rax);
+      __ Push(rax);
+      __ Integer32ToSmi(rcx, rcx);
+      __ Push(rcx);
+      // // __ movp(rdx, Immediate(1));
+      // // __ Integer32ToSmi(rdx, rdx);
+      __ Push(rdx);
+      __ Push(rbx);
+      __ Push(rdi);
+      __ Integer32ToSmi(r9, r9);
+      __ Push(r9);
+      // __ Integer32ToSmi(r8, r8);
+      __ PushReturnAddressFrom(r8);
+      {
+        FrameScope scope(masm, StackFrame::INTERNAL);
+        __ CallRuntime(Runtime::kAllocateHeapNumber);
+        __ Pop(kScratchRegister);
+        __ movp(r11, rax);
+      }
+      __ PopReturnAddressTo(r8);
+      // __ SmiToInteger32(r8, r8);
+      __ Pop(r9);
+      __ SmiToInteger32(r9, r9);
+      __ Pop(rdi);
+      __ Pop(rbx);
+      __ Pop(rdx);
+      __ Pop(rcx);
+      __ SmiToInteger32(rcx, rcx);
+      __ Pop(rax);
+      __ SmiToInteger32(rax, rax);
+    }
+    __ jmp(&set_value, Label::kNear);
+
+    __ bind(&done);
+    __ PushReturnAddressFrom(r8);
+    __ movq(r12, xmm0);
+    __ addq(rax, r9);
+  }
+
+  // Tail-call to the actual Call or Construct builtin.
+  __ Jump(code, RelocInfo::CODE_TARGET);
+}
+
+// static
 void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
                                                Handle<Code> code) {
   // ----------- S t a t e -------------

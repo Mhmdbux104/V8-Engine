@@ -306,6 +306,12 @@ Callable CodeFactory::CallFunction(Isolate* isolate, ConvertReceiverMode mode,
 }
 
 // static
+Callable CodeFactory::CallDoubleVarargs(Isolate* isolate) {
+  return Callable(isolate->builtins()->CallDoubleVarargs(),
+                  CallVarargsDescriptor(isolate));
+}
+
+// static
 Callable CodeFactory::CallVarargs(Isolate* isolate) {
   return Callable(isolate->builtins()->CallVarargs(),
                   CallVarargsDescriptor(isolate));
@@ -339,6 +345,12 @@ Callable CodeFactory::ConstructWithSpread(Isolate* isolate) {
 Callable CodeFactory::ConstructFunction(Isolate* isolate) {
   return Callable(isolate->builtins()->ConstructFunction(),
                   ConstructTrampolineDescriptor(isolate));
+}
+
+// static
+Callable CodeFactory::ConstructDoubleVarargs(Isolate* isolate) {
+  return Callable(isolate->builtins()->ConstructDoubleVarargs(),
+                  ConstructVarargsDescriptor(isolate));
 }
 
 // static

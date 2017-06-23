@@ -626,11 +626,13 @@ RUNTIME_FUNCTION(Runtime_ToFastProperties) {
   }
   return *object;
 }
-
+// static int called = 0;
 
 RUNTIME_FUNCTION(Runtime_AllocateHeapNumber) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
+  // called++;
+  // if (called % 100 == 0) printf("called: %d\n", called);
   return *isolate->factory()->NewHeapNumber(0);
 }
 

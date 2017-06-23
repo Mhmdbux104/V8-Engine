@@ -18,6 +18,11 @@
 namespace v8 {
 namespace internal {
 
+void Builtins::Generate_ConstructDoubleVarargs(MacroAssembler* masm) {
+  Generate_CallOrConstructDoubleVarargs(
+      masm, masm->isolate()->builtins()->Construct());
+}
+
 void Builtins::Generate_ConstructVarargs(MacroAssembler* masm) {
   Generate_CallOrConstructVarargs(masm,
                                   masm->isolate()->builtins()->Construct());
