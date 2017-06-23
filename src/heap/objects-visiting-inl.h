@@ -45,6 +45,8 @@ void StaticMarkingVisitor<StaticVisitor>::Initialize() {
 
   table_.Register(kVisitFixedArray, &FixedArrayVisitor::Visit);
 
+  table_.Register(kVisitPropertyArray, &PropertyArrayVisitor::Visit);
+
   table_.Register(kVisitFixedDoubleArray, &DataObjectVisitor::Visit);
 
   table_.Register(
