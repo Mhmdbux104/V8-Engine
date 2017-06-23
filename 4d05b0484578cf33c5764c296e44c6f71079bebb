@@ -16,6 +16,24 @@
       "revId": "4d05b0484578cf33c5764c296e44c6f71079bebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65300496_87a41ee9",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-23T10:33:01Z",
+      "side": 0,
+      "message": "Yes, it\u0027s intended.\nIt means that we have two statements with deferred source positions and for first one we don\u0027t generate any bytecode where we can put deferred source position.",
+      "parentUuid": "d52d6ef6_cd35ba47",
+      "revId": "4d05b0484578cf33c5764c296e44c6f71079bebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -70,6 +70,24 @@
       "revId": "18b6f3daff6007c36d474eb05179a73b01a9ccf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad56e41_53fae78d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3642,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-23T10:33:01Z",
+      "side": 1,
+      "message": "yes, it works, thanks!",
+      "parentUuid": "e37ce024_6ece94ff",
+      "revId": "18b6f3daff6007c36d474eb05179a73b01a9ccf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

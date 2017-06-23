@@ -16,6 +16,24 @@
       "revId": "2dc851cba7b1366d82cc70361822350c9b1253ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23633eca_a6a02afc",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-23T10:33:01Z",
+      "side": 1,
+      "message": "Ignition sometimes defers source info if bytecode potentially can be elided to attach the source info to a subsequent bytecode.\nMore then one bytecode in the row can be elided, each of them can have own source_position, this source_position can be statement or expression position.\nStatement position is important for debugger since StepNext steps from one statement position to another.\n\nIf subsequent bytecode after potentially elided bytecodes (at least one of elided has source position which was deferred):\n- has no source position - we use last deferred source position, we can ignore all other deferred source position except one, because for them we didn\u0027t generate any bytecode at all,\n- has statement source position - we just use it,\n- has expression source position - if deferred source position is statement, we need to make subsequent bytecode source position - stmt position in respect for stepping.\n\nAnd there is one special case for return bytecode. Since ret bytecode always contains end of the function body as its position to improve user experience in functions like:\nfunction foo() {\n  var a \u003d 1;\n  var b \u003d 2;\n  if (window.b) { // let\u0027s assume we break here and make StepNext..\n    return a;\n  } else {\n    return b;\n  }\n}\n\n.. bytecode before loading a or b as return value was elided by ignition and next bytecode is ret bytecode which point to the end of function for both branches. It means that after StepNext for both branches we break at the end of function (and show different return value in scopes) - it doesn\u0027t look good to me. So we can override return bytecode source position with deferred one (it was deferred for potential variable a load before return) and for different branches break at corresponded return stmt with return value in scopes. It\u0027s temporary workaround, I\u0027m going to provide other break positions for ret bytecode - position right after expression inside of return statement. When this work is done, we can remove this special treatment for ret.",
+      "parentUuid": "ff1c4962_aa770f48",
+      "revId": "2dc851cba7b1366d82cc70361822350c9b1253ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
