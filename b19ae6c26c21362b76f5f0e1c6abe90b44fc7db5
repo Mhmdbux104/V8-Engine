@@ -2,6 +2,210 @@
   "comments": [
     {
       "key": {
+        "uuid": "596bed9f_f549c849",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5016,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "nit:\n\n Handle\u003cGlobalDictionary\u003e properties(\n        JSGlobalObject::cast(*from)-\u003eglobal_dictionary());",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3690cc95_950fa5e3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "Maybe put this DCHECK in StoreMapNoWriteBarrier?",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "470494cb_a5dd0779",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2567,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "You should probably never create an additional empty fixed array:\n\n CSA_SLOW_ASSERT(this, WordNotEqual(ParameterToWord(element_count, mode)), IntptrConstant(0)));",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd8dd78_4f882d3a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2606,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "If you don\u0027t plan to look at this counter, just drop it. I don\u0027t think anybody keeps track of them AFAICT :P.",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfcdd5cd_0019bbd3",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "Please use PropertyArray::SizeFor(new_length) here to be a bit more consistent.",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d9457c_06d8cdc7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3285,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "nit:\n\n int element_size \u003d object-\u003eIsFixedDoubleArray() ? kDoubleSize : kPointerSize;",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b99f201d_018a6e7f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3358,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "These two methods are kind of superfluous once you have the templatized RightTrimArray, no?",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3c0084_28701c64",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3698,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "How about the following (?\n\n  if (source-\u003eHasSlowProperties()) { \n    FixedArray* properties \u003d FixedArray::cast(source-\u003eproperty_dictionary());\n    {\n      AllocationResult allocation \u003d CopyFixedArray(properties);\n      if (!allocation.To(\u0026properties)) return allocation;\n    }\n    clone-\u003eset_property_dictionary(properties, SKIP_WRITE_BARRIER);\n  } else if (property_array()-\u003elength() \u003e 0) {\n    PropertyArray* properties \u003d source-\u003eproperty_array();\n    {\n      AllocationResult allocation \u003d CopyPropertyArray(properties);\n      if (!allocation.To(\u0026properties)) return allocation;\n    }\n    clone-\u003eset_property_array(prop, SKIP_WRITE_BARRIER);\n  }",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43aa12c7_fcad6bce",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "not needed, properties don\u0027t have COW",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9d57083_fa06cb75",
+        "filename": "src/objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3679,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "heap-\u003eRightTrim(*array, inobject);",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d06dfc_83a07dd6",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "nit: alpha-sort",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6558ed91_189fbe90",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "This is implied by !HasFastProperties(), hence you probably don\u0027t need this method.",
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfff0b43_816f6289",
         "filename": "src/objects.h",
         "patchSetId": 15
@@ -19,6 +223,47 @@
         "endLine": 3026,
         "endChar": 19
       },
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a159dca_a34b209e",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 3026,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "Has to be in the same place as FixedArray, so probably not going to happen outside objects.cc/h",
+      "parentUuid": "bfff0b43_816f6289",
+      "range": {
+        "startLine": 3026,
+        "startChar": 6,
+        "endLine": 3026,
+        "endChar": 19
+      },
+      "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa6dcd6d_e5f12e26",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-23T15:32:20Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed for PropertyArray",
       "revId": "b19ae6c26c21362b76f5f0e1c6abe90b44fc7db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
