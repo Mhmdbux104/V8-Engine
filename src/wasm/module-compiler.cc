@@ -100,24 +100,16 @@ ModuleCompiler::ModuleCompiler(Isolate* isolate,
   counters_ = counters_shared_.get();
 }
 
-bool ModuleCompiler::GetNextUncompiledFunctionId(size_t* index) {
-  DCHECK_NOT_NULL(index);
-  // - 1 because AtomicIncrement returns the value after the atomic increment.
-  *index = next_unit_.Increment(1) - 1;
-  return *index < compilation_units_.size();
-}
-
 // The actual runnable task that performs compilations in the background.
 ModuleCompiler::CompilationTask::CompilationTask(ModuleCompiler* compiler)
     : CancelableTask(&compiler->background_task_manager_),
       compiler_(compiler) {}
 
 void ModuleCompiler::CompilationTask::RunInternal() {
-  size_t index = 0;
   while (compiler_->executed_units_.CanAcceptWork() &&
-         compiler_->GetNextUncompiledFunctionId(&index)) {
-    compiler_->CompileAndSchedule(index);
+         compiler_->CompileAndSchedule()) {
   }
+
   compiler_->OnBackgroundTaskStopped();
 }
 
@@ -127,12 +119,16 @@ void ModuleCompiler::OnBackgroundTaskStopped() {
   DCHECK_LE(stopped_compilation_tasks_, num_background_tasks_);
 }
 
-void ModuleCompiler::CompileAndSchedule(size_t index) {
+bool ModuleCompiler::CompileAndSchedule() {
   DisallowHeapAllocation no_allocation;
   DisallowHandleAllocation no_handles;
   DisallowHandleDereference no_deref;
   DisallowCodeDependencyChange no_dependency_change;
-  DCHECK_LT(index, compilation_units_.size());
+
+  size_t index = next_unit_.Increment(1) - 1;
+  if (index >= compilation_units_.size()) {
+    return false;
+  }
 
   std::unique_ptr<compiler::WasmCompilationUnit> unit =
       std::move(compilation_units_.at(index));
@@ -141,6 +137,7 @@ void ModuleCompiler::CompileAndSchedule(size_t index) {
     base::LockGuard<base::Mutex> guard(&result_mutex_);
     executed_units_.Schedule(std::move(unit));
   }
+  return true;
 }
 
 // Run by each compilation task The no_finisher_callback is called
@@ -277,10 +274,7 @@ void ModuleCompiler::CompileInParallel(ModuleBytesEnv* module_env,
     //      result is enqueued in {executed_units}.
     //      The foreground task bypasses waiting on memory threshold, because
     //      its results will immediately be converted to code (below).
-    size_t index = 0;
-    if (GetNextUncompiledFunctionId(&index)) {
-      CompileAndSchedule(index);
-    }
+    CompileAndSchedule();
 
     // 3.b) If {executed_units} contains a compilation unit, the main thread
     //      dequeues it and finishes the compilation unit. Compilation units
