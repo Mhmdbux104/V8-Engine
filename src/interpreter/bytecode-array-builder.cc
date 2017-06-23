@@ -772,7 +772,7 @@ void BytecodeArrayBuilder::InvalidateLastBytecode() {
     WriteJump<__VA_ARGS__>(                                                    \
         Bytecode::k##Name, source_info, label,                                 \
         OperandArrayBuilder<Bytecode::k##Name, __VA_ARGS__>::Build(            \
-            this, operands...));                                               \
+            this, 0, operands...));                                            \
   }                                                                            \
                                                                                \
   template <typename... Operands>                                              \
@@ -785,22 +785,12 @@ void BytecodeArrayBuilder::InvalidateLastBytecode() {
     WriteSwitch<__VA_ARGS__>(                                                  \
         Bytecode::k##Name, source_info, jump_table,                            \
         OperandArrayBuilder<Bytecode::k##Name, __VA_ARGS__>::Build(            \
-            this, operands...));                                               \
+            this, jump_table->constant_pool_index(), jump_table->size(),       \
+            jump_table->case_value_base(), operands...));                      \
   }
 
 BYTECODE_LIST(DEFINE_BYTECODE_OUTPUT)
 #undef DEFINE_BYTECODE_OUTPUT
-
-void BytecodeArrayBuilder::OutputSwitchOnSmiNoFeedback(
-    BytecodeJumpTable* jump_table) {
-  // We pass in the jump table object so that its offset can be updated, as well
-  // as the jump table's parameters which are operands for the bytecode.
-  // TODO(leszeks): Do this parameter extraction in the macro-defined function,
-  // to avoid overloading OutputSwitchOnSmiNoFeedback.
-  OutputSwitchOnSmiNoFeedback(jump_table, jump_table->constant_pool_index(),
-                              jump_table->size(),
-                              jump_table->case_value_base());
-}
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::BinaryOperation(Token::Value op,
                                                             Register reg,
@@ -1527,7 +1517,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeJumpTable* jump_table,
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::Jump(BytecodeLabel* label) {
   DCHECK(!label->is_bound());
-  OutputJump(label, 0);
+  OutputJump(label);
   return *this;
 }
 
@@ -1535,10 +1525,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfTrue(ToBooleanMode mode,
                                                        BytecodeLabel* label) {
   DCHECK(!label->is_bound());
   if (mode == ToBooleanMode::kAlreadyBoolean) {
-    OutputJumpIfTrue(label, 0);
+    OutputJumpIfTrue(label);
   } else {
     DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
-    OutputJumpIfToBooleanTrue(label, 0);
+    OutputJumpIfToBooleanTrue(label);
   }
   return *this;
 }
@@ -1547,38 +1537,38 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfFalse(ToBooleanMode mode,
                                                         BytecodeLabel* label) {
   DCHECK(!label->is_bound());
   if (mode == ToBooleanMode::kAlreadyBoolean) {
-    OutputJumpIfFalse(label, 0);
+    OutputJumpIfFalse(label);
   } else {
     DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
-    OutputJumpIfToBooleanFalse(label, 0);
+    OutputJumpIfToBooleanFalse(label);
   }
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNull(BytecodeLabel* label) {
   DCHECK(!label->is_bound());
-  OutputJumpIfNull(label, 0);
+  OutputJumpIfNull(label);
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNotNull(
     BytecodeLabel* label) {
   DCHECK(!label->is_bound());
-  OutputJumpIfNotNull(label, 0);
+  OutputJumpIfNotNull(label);
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfUndefined(
     BytecodeLabel* label) {
   DCHECK(!label->is_bound());
-  OutputJumpIfUndefined(label, 0);
+  OutputJumpIfUndefined(label);
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNotUndefined(
     BytecodeLabel* label) {
   DCHECK(!label->is_bound());
-  OutputJumpIfNotUndefined(label, 0);
+  OutputJumpIfNotUndefined(label);
   return *this;
 }
 
@@ -1621,14 +1611,14 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNotNil(BytecodeLabel* label,
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfJSReceiver(
     BytecodeLabel* label) {
   DCHECK(!label->is_bound());
-  OutputJumpIfJSReceiver(label, 0);
+  OutputJumpIfJSReceiver(label);
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::JumpLoop(BytecodeLabel* label,
                                                      int loop_depth) {
   DCHECK(label->is_bound());
-  OutputJumpLoop(label, 0, loop_depth);
+  OutputJumpLoop(label, loop_depth);
   return *this;
 }
 
