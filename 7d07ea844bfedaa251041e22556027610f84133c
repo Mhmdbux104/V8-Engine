@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad1fec98_5c79186b",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-23T11:28:09Z",
+      "side": 1,
+      "message": "sgtm! I\u0027ll refactor it after landing Leszek CL and this one.",
+      "parentUuid": "86243afc_7753a20e",
+      "range": {
+        "startLine": 113,
+        "startChar": 31,
+        "endLine": 113,
+        "endChar": 73
+      },
+      "revId": "7d07ea844bfedaa251041e22556027610f84133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abe70983_c3f94d53",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "7d07ea844bfedaa251041e22556027610f84133c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d20d805_e7786f84",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-23T11:28:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "abe70983_c3f94d53",
+      "range": {
+        "startLine": 118,
+        "startChar": 12,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "7d07ea844bfedaa251041e22556027610f84133c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
