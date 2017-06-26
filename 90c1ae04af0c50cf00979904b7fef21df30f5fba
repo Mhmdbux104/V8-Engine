@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02397bff_1ddb406f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-26T17:53:31Z",
+      "side": 1,
+      "message": "I think that, except this case (startup method throwing), we have 2 ways we exit our internal APIs: either thrower.ok() (and then we may assume a valid result), or thrower.error().\n\nTo keep code simple, it\u0027d be great if we didn\u0027t introduce a third.\n\nCould we isolate this special case when we do startup method calling? Perhaps this would entail modifying the thrower to answer \"error()\" if there\u0027s a scheduled exception?",
+      "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
