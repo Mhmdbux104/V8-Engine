@@ -1,0 +1,149 @@
+Test retrieving scope information when pausing in wasm functions
+Installing code an global variable.
+Calling instantiate function.
+Waiting for wasm script to be parsed.
+Ignoring script with url v8://test/callInstantiate
+Got wasm script: wasm://wasm/wasm-58110066/wasm-58110066-0
+Requesting source for wasm://wasm/wasm-58110066/wasm-58110066-0...
+func $func (param i32)
+(local i32 f64)
+  i32.const 11
+  set_local 0
+  i32.const 47
+  set_local 1
+  i32.const 1
+  f64.convert_u/i32
+  i32.const 7
+  f64.convert_u/i32
+  f64.div
+  set_local 2
+end
+
+Setting breakpoint on line 2 (first instruction), url wasm://wasm/wasm-58110066/wasm-58110066-0
+{
+    columnNumber : 2
+    lineNumber : 2
+    scriptId : <scriptId>
+}
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:2:2:   >i32.const 11
+at func (2:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":4,"local#1":0,"unicode☼f64":0} (Object)
+   stack: {} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:3:2:   >set_local 0
+at func (3:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":4,"local#1":0,"unicode☼f64":0} (Object)
+   stack: {"0":11} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:4:2:   >i32.const 47
+at func (4:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":11,"local#1":0,"unicode☼f64":0} (Object)
+   stack: {} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:5:2:   >set_local 1
+at func (5:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":11,"local#1":0,"unicode☼f64":0} (Object)
+   stack: {"0":47} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:6:2:   >i32.const 1
+at func (6:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":11,"local#1":47,"unicode☼f64":0} (Object)
+   stack: {} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:7:2:   >f64.convert_u/i32
+at func (7:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":11,"local#1":47,"unicode☼f64":0} (Object)
+   stack: {"0":1} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:8:2:   >i32.const 7
+at func (8:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":11,"local#1":47,"unicode☼f64":0} (Object)
+   stack: {"0":1} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:9:2:   >f64.convert_u/i32
+at func (9:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":11,"local#1":47,"unicode☼f64":0} (Object)
+   stack: {"0":1,"1":7} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:10:2:   >f64.div
+at func (10:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":11,"local#1":47,"unicode☼f64":0} (Object)
+   stack: {"0":1,"1":7} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:11:2:   >set_local 2
+at func (11:2):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":11,"local#1":47,"unicode☼f64":0} (Object)
+   stack: {"0":0.14285714285714285} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+Paused at wasm://wasm/wasm-58110066/wasm-58110066-0:12:0: >end
+at func (12:0):
+ - scope (global):
+   -- skipped
+ - scope (local):
+   locals: {"i32Arg":11,"local#1":47,"unicode☼f64":0.14285714285714285} (Object)
+   stack: {} (Object)
+at (anonymous) (0:17):
+ - scope (global):
+   -- skipped
+Debugger.stepOver called
+exports.main returned. Test finished.
