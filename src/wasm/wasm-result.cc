@@ -156,7 +156,11 @@ ErrorThrower::ErrorThrower(ErrorThrower&& other)
 }
 
 ErrorThrower::~ErrorThrower() {
-  if (error() && !isolate_->has_pending_exception()) {
+  // We don't want to mix pending exceptions and scheduled exceptions, hence an
+  // existing exception should be scheduled, not pending. Note that the
+  // exception generated here will also be scheduled immediately.
+  DCHECK(!isolate_->has_pending_exception());
+  if (error() && !isolate_->has_scheduled_exception()) {
     isolate_->ScheduleThrow(*Reify());
   }
 }
