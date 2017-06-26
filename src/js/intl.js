@@ -2081,15 +2081,9 @@ OverrideFunction(GlobalDate.prototype, 'toLocaleTimeString', function() {
   }
 );
 
-%FunctionRemovePrototype(ToLocaleLowerCaseIntl);
-%FunctionRemovePrototype(ToLocaleUpperCaseIntl);
-
-utils.SetFunctionName(ToLocaleLowerCaseIntl, "toLocaleLowerCase");
-utils.SetFunctionName(ToLocaleUpperCaseIntl, "toLocaleUpperCase");
-
-utils.Export(function(to) {
-  to.ToLocaleLowerCaseIntl = ToLocaleLowerCaseIntl;
-  to.ToLocaleUpperCaseIntl = ToLocaleUpperCaseIntl;
-});
+utils.InstallFunctions(GlobalString.prototype, DONT_ENUM, [
+    "toLocaleUpperCase", ToLocaleUpperCaseIntl,
+    "toLocaleLowerCase", ToLocaleLowerCaseIntl,
+]);
 
 })
