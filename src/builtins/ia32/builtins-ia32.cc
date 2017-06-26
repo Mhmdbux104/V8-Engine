@@ -326,6 +326,8 @@ void Generate_JSConstructStubGeneric(MacroAssembler* masm,
     // Throw away the result of the constructor invocation and use the
     // on-stack receiver as the result.
     __ bind(&use_receiver);
+    __ CallRuntime(
+        Runtime::kIncrementUseCounterConstructorReturnNonUndefinedPrimitive);
     __ mov(eax, Operand(esp, 0 * kPointerSize));
     __ JumpIfRoot(eax, Heap::kTheHoleValueRootIndex, &do_throw);
 
