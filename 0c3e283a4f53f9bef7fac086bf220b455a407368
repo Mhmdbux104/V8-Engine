@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b3d94e0_1ac9e3f2",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-26T12:20:09Z",
+      "side": 1,
+      "message": "Nit: Isn\u0027t the convention \u0027v8_enable_*\u0027?",
+      "revId": "0c3e283a4f53f9bef7fac086bf220b455a407368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
