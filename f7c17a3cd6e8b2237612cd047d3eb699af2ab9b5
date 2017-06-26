@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f64508f5_1cd7782c",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-26T13:11:36Z",
+      "side": 0,
+      "message": "DONT_ENUM is a default value of this parameter. In all the other places we don\u0027t pass it, so removing it to be uniform.",
+      "revId": "f7c17a3cd6e8b2237612cd047d3eb699af2ab9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
