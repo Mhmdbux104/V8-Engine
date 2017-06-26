@@ -34,6 +34,24 @@
       "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2017a446_64277e1e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-26T19:32:08Z",
+      "side": 1,
+      "message": "I found another solution: If the start function throws, we just additionally set an error on the ErrorThrower.\nThis required a small refactoring, since the ErrorThrower was only checking for pending exceptions, not scheduled ones. I now made all exceptions scheduled.\nI will check with Michi tomorrow that this change is OK. I don\u0027t completely understand yet why we have these two concepts, and when to use which.",
+      "parentUuid": "28cf4585_a814c2e6",
+      "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
