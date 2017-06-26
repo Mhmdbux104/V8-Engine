@@ -14,6 +14,25 @@
 namespace v8 {
 namespace internal {
 
+class PreParsedScopeDataOnHeap : public FixedArray {
+ public:
+  static Handle<PreParsedScopeDataOnHeap> New(Isolate* isolate);
+  static inline PreParsedScopeDataOnHeap* cast(Object* object);
+
+  void set_scope_data(PodArray<uint32_t>* data);
+  PodArray<uint32_t>* scope_data() const;
+
+  // child_data is a FixedArray of PreParsedScopeDataOnHeap objects.
+  void set_child_data(FixedArray* child_data);
+  FixedArray* child_data() const;
+
+ private:
+  static const int kScopeDataIndex = 0;
+  static const int kChildDataIndex = 1;
+
+  DISALLOW_IMPLICIT_CONSTRUCTORS(PreParsedScopeDataOnHeap);
+};
+
 // SharedFunctionInfo describes the JSFunction information that can be
 // shared by multiple instances of the function.
 class SharedFunctionInfo : public HeapObject {
@@ -46,7 +65,8 @@ class SharedFunctionInfo : public HeapObject {
   // Set up the link between shared function info and the script. The shared
   // function info is added to the list on the script.
   V8_EXPORT_PRIVATE static void SetScript(Handle<SharedFunctionInfo> shared,
-                                          Handle<Object> script_object);
+                                          Handle<Object> script_object,
+                                          bool reset_preparsed_scope_data = true);
 
   // Layout description of the optimized code map.
   static const int kEntriesStart = 0;
@@ -186,6 +206,10 @@ class SharedFunctionInfo : public HeapObject {
 
   // [debug info]: Debug information.
   DECL_ACCESSORS(debug_info, Object)
+
+  DECL_ACCESSORS(preparsed_scope_data, FixedArray)
+
+  inline bool HasPreParsedScopeData() const;
 
   // Bit field containing various information collected for debugging.
   // This field is either stored on the kDebugInfo slot or inside the
@@ -436,6 +460,7 @@ class SharedFunctionInfo : public HeapObject {
   V(kDebugInfoOffset, kPointerSize)              \
   V(kFunctionIdentifierOffset, kPointerSize)     \
   V(kFeedbackMetadataOffset, kPointerSize)       \
+  V(kPreParsedScopeDataOffset, kPointerSize)     \
   V(kEndOfPointerFieldsOffset, 0)                \
   /* Raw data fields. */                         \
   V(kFunctionLiteralIdOffset, kInt32Size)        \

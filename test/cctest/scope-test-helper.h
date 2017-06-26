@@ -22,13 +22,17 @@ class ScopeTestHelper {
   }
 
   static void CompareScopes(Scope* baseline, Scope* scope,
-                            bool precise_maybe_assigned) {
+                            bool precise_maybe_assigned, bool is_root = true) {
     CHECK_EQ(baseline->scope_type(), scope->scope_type());
     CHECK_IMPLIES(baseline->is_declaration_scope(),
                   baseline->AsDeclarationScope()->function_kind() ==
                       scope->AsDeclarationScope()->function_kind());
 
-    if (!PreParsedScopeData::ScopeNeedsData(baseline)) {
+    if (!ProducedPreParsedScopeData::ScopeNeedsData(baseline)) {
+      return;
+    }
+
+    if (scope->is_declaration_scope() && scope->AsDeclarationScope()->is_skipped_function()) {
       return;
     }
 
@@ -56,7 +60,7 @@ class ScopeTestHelper {
                *scope_inner = scope->inner_scope();
          scope_inner != nullptr; scope_inner = scope_inner->sibling(),
                baseline_inner = baseline_inner->sibling()) {
-      CompareScopes(baseline_inner, scope_inner, precise_maybe_assigned);
+      CompareScopes(baseline_inner, scope_inner, precise_maybe_assigned, false);
     }
   }
 
@@ -93,6 +97,17 @@ class ScopeTestHelper {
     }
     return scope;
   }
+
+  static void MarkInnerFunctionsAsSkipped(Scope* scope) {
+    for (Scope* inner = scope->inner_scope(); inner != nullptr;
+         inner = inner->sibling()) {
+      if (inner->scope_type() == ScopeType::FUNCTION_SCOPE && !inner->AsDeclarationScope()->is_arrow_scope()) {
+        inner->AsDeclarationScope()->set_is_skipped_function(true);
+      }
+      MarkInnerFunctionsAsSkipped(inner);
+    }
+  }
+
 };
 }  // namespace internal
 }  // namespace v8
