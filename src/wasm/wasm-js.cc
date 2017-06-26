@@ -284,12 +284,8 @@ MaybeLocal<Value> WebAssemblyInstantiateImpl(Isolate* isolate,
       i::wasm::SyncInstantiate(i_isolate, &thrower, module_obj, maybe_imports,
                                i::MaybeHandle<i::JSArrayBuffer>());
 
-  if (instance_object.is_null()) {
-    // TODO(wasm): this *should* mean there's an error to throw, but
-    // we exit sometimes the instantiation pipeline without throwing.
-    // v8:6232.
-    return {};
-  }
+  DCHECK_EQ(instance_object.is_null(), thrower.error());
+  if (instance_object.is_null()) return {};
   return Utils::ToLocal(instance_object.ToHandleChecked());
 }
 
