@@ -70,6 +70,24 @@
       "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2faef05_88512614",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-26T21:25:24Z",
+      "side": 1,
+      "message": "What I don\u0027t like about option 1 is that we would need to store a handle in the ErrorThrower. That does not fit the current (mostly isolate independent) design. The ErrorThrower just stores all information needed to generate the error, but the error is only generated in {Reify()}. That means that only {Reify()} (and the destructor) need to be called on the main thread, the other functions can also be called from background thread. IMO we are loosening that contract by adding a method to take an exception from the isolate and store it in the ErrorThrower.\n\nOption 2 would not need to modify any interface; we would just have a scope spanning the lines from {GetValueAsImports} to {SyncInstantiate}. The ErrorThrower would schedule an exception at the end of this scope, if an error was set and no exception is currently set (the current behaviour). This would slightly simplify the DCHECK without having to change any interface.\n\nThe currently implemented solution is a third one. We just keep the scheduled exception in the isolate, and additionally set an error on the ErrorThrower. This error will never propagate, as there already is a scheduled exception.\nSo I would propose to keep the current implementation - if Michi signs off.\nI understood that you are fine with that.",
+      "parentUuid": "45bfdb13_fa962080",
+      "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

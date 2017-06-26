@@ -16,6 +16,24 @@
       "revId": "63a1c23b638012d9975f798e7933d9fcaa37b640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4953d62_7aef9def",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-26T21:25:24Z",
+      "side": 1,
+      "message": "That would be misleading. We don\u0027t acquire any exception, we just set an additional error flag in the ErrorThrower, such that {thrower.error()} returns false. No new exception will be generated though, as there already is one (this is checked in the destructor).",
+      "parentUuid": "2cd86ef5_5cb4fdfb",
+      "revId": "63a1c23b638012d9975f798e7933d9fcaa37b640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
