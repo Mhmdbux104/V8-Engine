@@ -52,6 +52,24 @@
       "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45bfdb13_fa962080",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-26T19:56:06Z",
+      "side": 1,
+      "message": "The DCHECK is a sanity check, true; my concern is about code readability.\n\nTo make sure I understand option 2 - that would mean SyncInstantiate doesn\u0027t take a thrower as a parameter, and its contract is that !instance_object.is_null() xor i_isolate-\u003ehas_scheduled_exception()?\n\nOK, but then could you add a comment explaining that - since it\u0027d make SyncInstantiate different from the other APIs? Or should we then aim to move the other internal APIs to handling their own exceptions, meaning we won\u0027t pass throwers to them - that way we have a consistent story: internal APIs handle their error cases as they please, the outcome is either a scheduled exception, or a valid return?\n\nSo I understand, what\u0027s the shortcoming of option 1?",
+      "parentUuid": "28cf4585_a814c2e6",
+      "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
