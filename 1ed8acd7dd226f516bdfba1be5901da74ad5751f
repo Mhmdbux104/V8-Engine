@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cc6f1b3_00944cb4",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-26T07:05:05Z",
+      "side": 1,
+      "message": "As commented later, I wonder whether we could just run InstallBuiltinFunctionIds (which looks up functions and assigns ids) after InitializeExperimentalGlobal (which installs toLowerIntl).",
+      "revId": "1ed8acd7dd226f516bdfba1be5901da74ad5751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be294cd_8ea093d1",
+        "filename": "src/builtins/builtins-intl-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-26T07:05:05Z",
+      "side": 1,
+      "message": "Please CSA_ASSERT(this, IsString(string)) here.",
+      "revId": "1ed8acd7dd226f516bdfba1be5901da74ad5751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6447fc81_055aab89",
+        "filename": "src/builtins/builtins-intl-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-26T07:05:05Z",
+      "side": 1,
+      "message": "I wonder how much this additional call will affect performance. My guess is not too much, but we should keep an eye on it.",
+      "revId": "1ed8acd7dd226f516bdfba1be5901da74ad5751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1971318b_104608b3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-26T07:05:05Z",
+      "side": 1,
+      "message": "Is the context not needed in the if_notsizeissmall case below? Actually I\u0027m confused about this in general, when exactly are contexts needed in runtime and stub calls?",
+      "revId": "1ed8acd7dd226f516bdfba1be5901da74ad5751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccc0652_4daf5ee6",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4698,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-26T07:05:05Z",
+      "side": 1,
+      "message": "FUNCTIONS_WITH_ID_LIST already has \n\n  V(String.prototype, toLowerCase, StringToLowerCase)       \\\n  V(String.prototype, toUpperCase, StringToUpperCase)       \\\n\nAFAIK these are assigned at bootstrap time after running natives. Do we need the new keys here?",
+      "revId": "1ed8acd7dd226f516bdfba1be5901da74ad5751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
