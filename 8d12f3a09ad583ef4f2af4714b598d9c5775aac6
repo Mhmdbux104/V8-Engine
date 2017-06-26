@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c01ff91c_dcdedf90",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-26T09:11:34Z",
+      "side": 1,
+      "message": "No need for the boolean flag, just check \"no_finisher_callback \u003d\u003d nullptr\" (see http://en.cppreference.com/w/cpp/utility/functional/function/operator_cmp).",
+      "revId": "8d12f3a09ad583ef4f2af4714b598d9c5775aac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96e55244_9b8c0ea4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-26T09:11:34Z",
+      "side": 1,
+      "message": "then just pass {nullptr} here.",
+      "revId": "8d12f3a09ad583ef4f2af4714b598d9c5775aac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
