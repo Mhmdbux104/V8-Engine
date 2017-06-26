@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "564d41b4_dce3dd91",
+        "filename": "test/mjsunit/regress/regress-707066.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-26T17:40:00Z",
+      "side": 0,
+      "message": "Generally these flags are removed from tests in a separate, later patch, when the flag is removed overall. This way, if we have to unship the change, the unshipping patch is more minimal.",
+      "revId": "696f31ba169299fe092a962248e15e0b37dd7f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

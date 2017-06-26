@@ -16,6 +16,41 @@
       "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50d99530_0570e56e",
+        "filename": "test/cctest/test-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-26T17:40:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure what exactly this is needed for, but I agree this could be a regression. +kozyatinskiy, what are these line and column numbers used for? Should we be trying to preserve the current behavior?\n\nThe change here is to internally create a function similar to the `new Function()` behavior. It\u0027s implemented in src/api.cc in ScriptCompiler::CompileFunctionInContext . If we wanted to preserve the line number, we could leave out the newlines that are inserted. There\u0027s a certain nice symmetry about doing things the same way as is done from JS, but I don\u0027t know if that conflicts with real usage of this.",
+      "parentUuid": "2725f461_9e330fc3",
+      "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed411e0_0e52237b",
+        "filename": "test/message/paren_in_arg_string.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-06-26T17:40:00Z",
+      "side": 1,
+      "message": "Hmm, sorry I didn\u0027t raise this earlier, but I\u0027m not sure if this change is really the best. The message string \"Arg string terminates parameters early\" seems fine, but it was nicer to cite, as the site where this happens, where the function constructor was called, as previously. Is this possible? (I\u0027d be interested in other opinions as well.)",
+      "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
