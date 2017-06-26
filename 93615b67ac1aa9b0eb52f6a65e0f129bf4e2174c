@@ -422,6 +422,24 @@
     },
     {
       "key": {
+        "uuid": "0000f61e_92555773",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "see comment on latest CL #17",
+      "parentUuid": "e8b10b33_60c1738a",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45d8f741_dd4647e4",
         "filename": "src/objects-debug.cc",
         "patchSetId": 12
@@ -451,6 +469,24 @@
       "side": 1,
       "message": "What would hash verification be?",
       "parentUuid": "45d8f741_dd4647e4",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e24e170_3056360f",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "humm right :), probably just reading out the hash value by itself.",
+      "parentUuid": "05c451a8_c4a56c14",
       "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26710725_3addc4c4",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "that\u0027s clearly fast properties (unless it\u0027s the hash SMI)",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45e17a5_79de9b76",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "Please use a helper to get the FastPropertiesStoreLength();",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c75c1ba_57748180",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "Actually this could just be the following:\n\n CHECK_EQ(empty_fixed_array(), properties());",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2566a491_fe61e56e",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 5853,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "Eventually this should just be:\n\n return !properties()-\u003eIsSmi();",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0b15d8_ffe8bfcd",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "I\u0027d just leave this as is for debugging purposes.",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2af7f48_8cb797b4",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "Maybe follow-up CL work: Templatize PrintFixedArrayElements to support PropertyArray as well.",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d4f1fd_30850657",
+        "filename": "src/objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3490,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "Please use a helper to get the FastPropertiesStoreLength();",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f602a55_87352ce5",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is needed. Shouldn\u0027t the hash be preserved, otherwise if you deserialize a Map/Set you will not be able to find the objects anymore.",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99037263_3052731a",
+        "filename": "test/cctest/test-elements-kind.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-26T09:29:37Z",
+      "side": 1,
+      "message": "nasty :P",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
