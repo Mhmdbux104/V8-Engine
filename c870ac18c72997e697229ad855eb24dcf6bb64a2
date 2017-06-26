@@ -16,6 +16,24 @@
       "revId": "c870ac18c72997e697229ad855eb24dcf6bb64a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "105318c4_186ad522",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-26T15:29:13Z",
+      "side": 1,
+      "message": "I copied this line from Runtime::kFunctionSetLength. \nI did an archeology excercise and it looks like that this assert is a part of a Pseudo-Smi field support which is no longer needed. I removed this line from here and from the runtime function.",
+      "parentUuid": "54789aad_e6bd4097",
+      "revId": "c870ac18c72997e697229ad855eb24dcf6bb64a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
