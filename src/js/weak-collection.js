@@ -60,7 +60,7 @@ DEFINE_METHODS(
       if (IS_UNDEFINED(hash)) return UNDEFINED;
       return %WeakCollectionGet(this, key, hash);
     }
-
+    
     set(key, value) {
       if (!IS_WEAKMAP(this)) {
         throw %make_type_error(kIncompatibleMethodReceiver,
@@ -69,7 +69,7 @@ DEFINE_METHODS(
       if (!IS_RECEIVER(key)) throw %make_type_error(kInvalidWeakMapKey);
       return %WeakCollectionSet(this, key, value, GetHash(key));
     }
-
+    
     has(key) {
       if (!IS_WEAKMAP(this)) {
         throw %make_type_error(kIncompatibleMethodReceiver,
@@ -80,7 +80,7 @@ DEFINE_METHODS(
       if (IS_UNDEFINED(hash)) return false;
       return %WeakCollectionHas(this, key, hash);
     }
-
+    
     delete(key) {
       if (!IS_WEAKMAP(this)) {
         throw %make_type_error(kIncompatibleMethodReceiver,
@@ -133,7 +133,7 @@ DEFINE_METHODS(
       if (!IS_RECEIVER(value)) throw %make_type_error(kInvalidWeakSetValue);
       return %WeakCollectionSet(this, value, true, GetHash(value));
     }
-
+    
     has(value) {
       if (!IS_WEAKSET(this)) {
         throw %make_type_error(kIncompatibleMethodReceiver,
@@ -144,7 +144,7 @@ DEFINE_METHODS(
       if (IS_UNDEFINED(hash)) return false;
       return %WeakCollectionHas(this, value, hash);
     }
-
+    
     delete(value) {
       if (!IS_WEAKSET(this)) {
         throw %make_type_error(kIncompatibleMethodReceiver,
