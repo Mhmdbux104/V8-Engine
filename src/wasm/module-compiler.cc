@@ -1122,6 +1122,10 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     if (retval.is_null()) {
       DCHECK(isolate_->has_pending_exception());
       isolate_->OptionalRescheduleException(false);
+      // Set an error, such that {thrower_->error()} returns true. This will not
+      // result in a new Error being generated, since there already is a
+      // scheduled exception.
+      thrower_->RuntimeError("Calling start function failed.");
       // It's unfortunate that the new instance is already linked in the
       // chain. However, we need to set up everything before executing the
       // start function, such that stack trace information can be generated
