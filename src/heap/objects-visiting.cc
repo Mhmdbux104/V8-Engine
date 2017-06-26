@@ -74,6 +74,9 @@ VisitorId StaticVisitorBase::GetVisitorId(int instance_type, int instance_size,
     case CELL_TYPE:
       return kVisitCell;
 
+    case PROPERTY_ARRAY_TYPE:
+      return kVisitPropertyArray;
+
     case PROPERTY_CELL_TYPE:
       return kVisitPropertyCell;
 
