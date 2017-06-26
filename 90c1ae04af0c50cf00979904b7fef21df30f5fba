@@ -16,6 +16,24 @@
       "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28cf4585_a814c2e6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-26T18:08:14Z",
+      "side": 1,
+      "message": "I would rather not have the ErrorThrower check external state.\nTwo solutions I can think of:\n1) instead of re-scheduling the thrown error of the start function during instantiation, store it in the ErrorThrower, and re-schedule it in the destructor.\n2) make the ErrorThrower go out-of-scope before this DCHECK; we would always have a scheduled exception then.\n\nI would prefer solution 2.\n\nIt\u0027s just a sanity check anyway, the user of the API can check for errors by simply checking the returned MaybeLocal.",
+      "parentUuid": "02397bff_1ddb406f",
+      "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
