@@ -16,6 +16,24 @@
       "revId": "0c3e283a4f53f9bef7fac086bf220b455a407368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5ccd0c_772e1f0a",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-26T12:42:53Z",
+      "side": 1,
+      "message": "For v8 features yes. But because this is not a v8 feature but just a flavor of the build system, I thought I\u0027d better not use \"enable\" to not make people thing there\u0027s a v8-side coverage feature activated with this.",
+      "parentUuid": "6b3d94e0_1ac9e3f2",
+      "revId": "0c3e283a4f53f9bef7fac086bf220b455a407368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
