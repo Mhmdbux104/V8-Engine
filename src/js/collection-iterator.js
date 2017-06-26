@@ -32,7 +32,7 @@ DEFINE_METHOD(
       throw %make_type_error(kIncompatibleMethodReceiver,
                           'Set Iterator.prototype.next', this);
     }
-
+  
     var value_array = [UNDEFINED, UNDEFINED];
     var result = %_CreateIterResultObject(value_array, false);
     switch (%SetIteratorNext(this, value_array)) {
@@ -47,7 +47,7 @@ DEFINE_METHOD(
         value_array[1] = value_array[0];
         break;
     }
-
+  
     return result;
   }
 );
@@ -101,7 +101,7 @@ DEFINE_METHOD(
       throw %make_type_error(kIncompatibleMethodReceiver,
                           'Map Iterator.prototype.next', this);
     }
-
+  
     var value_array = [UNDEFINED, UNDEFINED];
     var result = %_CreateIterResultObject(value_array, false);
     switch (%MapIteratorNext(this, value_array)) {
@@ -117,7 +117,7 @@ DEFINE_METHOD(
         break;
       // ITERATOR_KIND_ENTRIES does not need any processing.
     }
-
+  
     return result;
   }
 );
