@@ -34,6 +34,24 @@
       "revId": "63a1c23b638012d9975f798e7933d9fcaa37b640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d09468f_7b72ea56",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-26T21:33:12Z",
+      "side": 1,
+      "message": "I suppose the main thing is to not confuse it with RuntimeError(string), which reads like it\u0027d create a new Error, where there was none before. Maybe \"SetHasError\"?\n\n(you mean \"such that {thrower.error()} returns true, correct?)",
+      "parentUuid": "d4953d62_7aef9def",
+      "revId": "63a1c23b638012d9975f798e7933d9fcaa37b640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

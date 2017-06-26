@@ -88,6 +88,24 @@
       "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4b7f95_aeecb2c3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-26T21:33:12Z",
+      "side": 1,
+      "message": "Thanks for the analysis, yes, option 3 looks good!",
+      "parentUuid": "a2faef05_88512614",
+      "revId": "90c1ae04af0c50cf00979904b7fef21df30f5fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
