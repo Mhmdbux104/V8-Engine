@@ -16,6 +16,24 @@
       "revId": "c6e9f52e50366d2f24e083851e2a155e8f0e0c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e93b4ff_47799b5c",
+        "filename": "src/messages.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T19:15:05Z",
+      "side": 1,
+      "message": "Thanks Caitlin! Agreed, that this is less than optimal. I\u0027m ok with \"`...` must be followed by an identifier\" -- my only worry is that users could get confused by seeing \u0027...\u0027 that this restriction holds true for array rest/spread or object spread as well.\n\nAdam/Dan, WDYT?",
+      "parentUuid": "8344124f_109b1e39",
+      "revId": "c6e9f52e50366d2f24e083851e2a155e8f0e0c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
