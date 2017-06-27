@@ -1053,6 +1053,24 @@
     },
     {
       "key": {
+        "uuid": "751f3c14_6bc88256",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5870,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-27T08:23:30Z",
+      "side": 1,
+      "message": "see comment on latest CL #17.",
+      "parentUuid": "8ef6e7cc_ecd697c8",
+      "revId": "93615b67ac1aa9b0eb52f6a65e0f129bf4e2174c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "059f8fb3_19132023",
         "filename": "src/objects-inl.h",
         "patchSetId": 12
