@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3e4f33d_340c7ef0",
+        "filename": "gni/isolate.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-27T13:22:27Z",
+      "side": 1,
+      "message": "I assume these are defined in another file?",
+      "revId": "7e418601a742fe01cb4b37e10fc9eb314c5b62f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
