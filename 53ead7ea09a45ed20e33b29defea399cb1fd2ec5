@@ -16,6 +16,24 @@
       "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3894da5_5f06048c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3350,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-27T15:24:24Z",
+      "side": 1,
+      "message": "+1, not having to support right-trimming for the PropertyArray would make this much nicer. I like! :)",
+      "parentUuid": "f65bf0cb_8ed66375",
+      "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
