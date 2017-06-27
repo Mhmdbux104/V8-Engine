@@ -102,11 +102,11 @@ class InterpreterTester {
       function = Handle<JSFunction>::cast(v8::Utils::OpenHandle(*api_function));
     } else {
       int arg_count = sizeof...(A);
-      std::string source("(function " + function_name() + "(");
+      std::string source("function " + function_name() + "(");
       for (int i = 0; i < arg_count; i++) {
         source += i == 0 ? "a" : ", a";
       }
-      source += "){})";
+      source += "){}; " + function_name() + "();" + function_name();
       function = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
           *v8::Local<v8::Function>::Cast(CompileRun(source.c_str()))));
       function->ReplaceCode(

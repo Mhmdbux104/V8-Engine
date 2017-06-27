@@ -59,6 +59,9 @@ TEST(GetTopLevelFunctionInfo) {
 
 TEST(EagerlyCompileImmediateUseFunctions) {
   if (!FLAG_lazy) return;
+  if (!FLAG_eager_iife_functions) {
+    return;
+  }
 
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
@@ -92,6 +95,9 @@ TEST(EagerlyCompileImmediateUseFunctions) {
 
 TEST(CommaFunctionSequence) {
   if (!FLAG_lazy) return;
+  if (!FLAG_eager_iife_functions) {
+    return;
+  }
 
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);

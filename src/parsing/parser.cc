@@ -2570,6 +2570,10 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
           ? FunctionLiteral::kShouldEagerCompile
           : default_eager_compile_hint();
 
+  if (!FLAG_eager_iife_functions && !ParsingDynamicFunctionDeclaration()) {
+    eager_compile_hint = default_eager_compile_hint();
+  }
+
   // Determine if the function can be parsed lazily. Lazy parsing is
   // different from lazy compilation; we need to parse more eagerly than we
   // compile.

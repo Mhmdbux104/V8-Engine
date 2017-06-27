@@ -1193,6 +1193,9 @@ TEST(ScopePositions) {
 
 
 TEST(DiscardFunctionBody) {
+  if (!i::FLAG_eager_iife_functions) {
+    return;
+  }
   // Test that inner function bodies are discarded if possible.
   // See comments in ParseFunctionLiteral in parser.cc.
   const char* discard_sources[] = {
@@ -3977,6 +3980,7 @@ TEST(AsmFunctionFlag) {
       "  var f3 = (function() {"
       "    var y = 0; return () => x + y;"
       "  });"
+      "  f3();"
       "  var f4 = (function() { return (function() {"
       "    var y = 0; return () => x + y;"
       "  }) })();"
@@ -9174,6 +9178,10 @@ TEST(RestrictiveForInErrors) {
 }
 
 TEST(NoDuplicateGeneratorsInBlock) {
+  if (!i::FLAG_eager_iife_functions) {
+    return;
+  }
+
   const char* block_context_data[][2] = {
       {"'use strict'; {", "}"},
       {"{", "}"},
@@ -9200,6 +9208,9 @@ TEST(NoDuplicateGeneratorsInBlock) {
 }
 
 TEST(NoDuplicateAsyncFunctionInBlock) {
+  if (!i::FLAG_eager_iife_functions) {
+    return;
+  }
   const char* block_context_data[][2] = {
       {"'use strict'; {", "}"},
       {"{", "}"},
@@ -9366,6 +9377,9 @@ TEST(ArgumentsRedeclaration) {
 // Test that lazily parsed inner functions don't result in overly pessimistic
 // context allocations.
 TEST(NoPessimisticContextAllocation) {
+  if (!i::FLAG_eager_iife_functions) {
+    return;
+  }
   i::FLAG_lazy_inner_functions = true;
   i::Isolate* isolate = CcTest::i_isolate();
   i::Factory* factory = isolate->factory();
