@@ -26,8 +26,6 @@ args = sys.argv[1:]
 text = ' '.join(sys.argv[2:])
 for exclusion in exclusions:
   if re.search(r'\-o obj/%s[^ ]*\.o' % exclusion, text):
-    remove_if_exists(args, '-fprofile-arcs')
-    remove_if_exists(args, '-ftest-coverage')
     remove_if_exists(args, '-fsanitize-coverage=func')
     remove_if_exists(args, '-fsanitize-coverage=bb')
     remove_if_exists(args, '-fsanitize-coverage=edge')
