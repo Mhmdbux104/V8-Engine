@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c071399e_45fef9d6",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T05:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26710725_3addc4c4",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f45e17a5_79de9b76",
         "filename": "src/objects-debug.cc",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "781cf780_c639f734",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T05:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45e17a5_79de9b76",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2ca3384f_79f39dd1",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T05:22:26Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "3c75c1ba_57748180",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2566a491_fe61e56e",
         "filename": "src/objects-inl.h",
         "patchSetId": 17
@@ -64,6 +118,24 @@
       "writtenOn": "2017-06-26T09:29:37Z",
       "side": 1,
       "message": "Eventually this should just be:\n\n return !properties()-\u003eIsSmi();",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea512780_ccf2835c",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 5853,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T05:22:26Z",
+      "side": 1,
+      "message": "Well it doesn\u0027t have a backing store when we have an empty fixed array as well? We do checks like --\n\n  if ( HasPropertiesBackingStore ) {\n    if( HasFastProperties ) {\n        ... access property_array ...\n    }\n   }",
+      "parentUuid": "2566a491_fe61e56e",
       "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "7cf0fe59_c07d60d2",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T05:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0b15d8_ffe8bfcd",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2af7f48_8cb797b4",
         "filename": "src/objects-printer.cc",
         "patchSetId": 17
@@ -101,6 +191,24 @@
       "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e65a8426_0900f603",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T05:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2af7f48_8cb797b4",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "13582cdd_c4c0f49d",
+        "filename": "src/objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3490,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T05:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01d4f1fd_30850657",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f602a55_87352ce5",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 17
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "4c1f9576_00c5b29a",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T05:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f602a55_87352ce5",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99037263_3052731a",
         "filename": "test/cctest/test-elements-kind.cc",
         "patchSetId": 17
@@ -152,6 +296,24 @@
       "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a666c1d_3cc25be1",
+        "filename": "test/cctest/test-elements-kind.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-27T05:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99037263_3052731a",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
