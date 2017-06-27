@@ -1,0 +1,4 @@
+*%(basename)s:5: SyntaxError: Invalid destructuring assignment target
+var {...{x}} = { x: 1};
+     ^^^^^^
+SyntaxError: Invalid destructuring assignment target

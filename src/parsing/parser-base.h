@@ -2241,9 +2241,9 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePropertyName(
         expression = ParseAssignmentExpression(true, CHECK_OK);
         *kind = PropertyKind::kSpreadProperty;
 
-        if (expression->IsAssignment()) {
+        if (!impl()->IsIdentifier(expression)) {
           classifier()->RecordPatternError(
-              scanner()->location(),
+              Scanner::Location(pos, scanner()->location().end_pos),
               MessageTemplate::kInvalidDestructuringTarget);
         } else {
           CheckDestructuringElement(expression, pos,
