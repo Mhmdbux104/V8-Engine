@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8344124f_109b1e39",
+        "filename": "src/messages.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-27T19:06:33Z",
+      "side": 1,
+      "message": "DBC: it\u0027s hard to understand what this means (depends on some degree of familiarity with the specification).\n\nHow about something simpler, like \"`...` must be followed by an identifier\" or something?",
+      "revId": "c6e9f52e50366d2f24e083851e2a155e8f0e0c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
