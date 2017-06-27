@@ -2308,17 +2308,6 @@ class Suspend : public Expression {
     bit_field_ = FlagsField::update(bit_field_, type);
   }
 
-  // Catch prediction for a nested Await occurring within async generator
-  // yield. Used to determine the Await builtin to invoke.
-  bool is_await_uncaught() const {
-    DCHECK(IsAsyncGeneratorYield());
-    return IsAwaitUncaughtField::decode(bit_field_);
-  }
-  void set_is_await_uncaught(bool value) {
-    DCHECK(IsAsyncGeneratorYield());
-    bit_field_ = IsAwaitUncaughtField::update(bit_field_, value);
-  }
-
  private:
   friend class AstNodeFactory;
   friend class YieldStar;
@@ -2338,11 +2327,30 @@ class Suspend : public Expression {
   class FlagsField
       : public BitField<SuspendFlags, OnAbruptResumeField::kNext,
                         static_cast<int>(SuspendFlags::kBitWidth)> {};
-  class IsAwaitUncaughtField : public BitField<bool, FlagsField::kNext, 1> {};
 };
 
 class YieldStar final : public Suspend {
  public:
+  // yield* contains 4 different Suspends for AsyncGenerators, but only 1 for
+  // ES6 sync Generators.
+  //
+  // For AsyncGenerators, each `yield` operation includes the suspend for the
+  // Yield itself, as well as a suspend to Await the yielded value, and another
+  // suspend to Await the returned value in the event the generator is resumed
+  // via the .return() method.
+  int yield_output_id() const {
+    int id = suspend_id();
+    if (is_async_generator()) id += 2;
+    return id;
+  }
+  int await_output_id() const {
+    DCHECK(is_async_generator());
+    return suspend_id() + 1;
+  }
+  int await_return_id() const {
+    DCHECK(is_async_generator());
+    return suspend_id();
+  }
   void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
                            FeedbackSlotCache* cache) {
     load_iterable_iterator_slot_ = spec->AddLoadICSlot();
@@ -2356,6 +2364,10 @@ class YieldStar final : public Suspend {
     call_iterator_return_slot2_ = spec->AddCallICSlot();
     call_iterator_next_slot_ = spec->AddCallICSlot();
     call_iterator_throw_slot_ = spec->AddCallICSlot();
+    if (is_async_generator()) {
+      load_iterable_async_iterator_slot_ = spec->AddLoadICSlot();
+      call_iterable_async_iterator_slot_ = spec->AddCallICSlot();
+    }
   }
 
   FeedbackSlot load_iterable_iterator_slot() const {
@@ -2389,6 +2401,14 @@ class YieldStar final : public Suspend {
   FeedbackSlot call_iterator_throw_slot() const {
     return call_iterator_throw_slot_;
   }
+  FeedbackSlot load_iterable_async_iterator_slot() const {
+    return load_iterable_async_iterator_slot_;
+  }
+  FeedbackSlot call_iterable_async_iterator_slot() const {
+    return call_iterable_async_iterator_slot_;
+  }
+
+  int suspend_count() const;
 
  private:
   friend class AstNodeFactory;
@@ -2408,6 +2428,9 @@ class YieldStar final : public Suspend {
   FeedbackSlot call_iterator_return_slot2_;
   FeedbackSlot call_iterator_next_slot_;
   FeedbackSlot call_iterator_throw_slot_;
+
+  FeedbackSlot load_iterable_async_iterator_slot_;
+  FeedbackSlot call_iterable_async_iterator_slot_;
 };
 
 class Throw final : public Expression {

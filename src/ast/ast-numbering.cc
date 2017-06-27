@@ -241,8 +241,9 @@ void AstNumberingVisitor::VisitSuspend(Suspend* node) {
     // resumption.
     suspend_count_++;
 
-    // Record the catch prediction mode for that field
-    node->set_is_await_uncaught(catch_prediction_ == HandlerTable::ASYNC_AWAIT);
+    if (node->IsYieldStar()) {
+      suspend_count_ += 3;
+    }
   }
 
   IncrementNodeCount();

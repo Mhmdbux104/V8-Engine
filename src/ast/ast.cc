@@ -1112,5 +1112,16 @@ const char* CallRuntime::debug_name() {
 #endif  // DEBUG
 }
 
+int YieldStar::suspend_count() const {
+  if (is_async_generator()) {
+    // See comment in ast.h describing the suspends for YieldStar in
+    // AsyncGenerator.
+    return 4;
+  }
+
+  // yield <output>
+  return 1;
+}
+
 }  // namespace internal
 }  // namespace v8

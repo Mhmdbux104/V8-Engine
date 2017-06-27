@@ -1418,6 +1418,20 @@ inline const char* SuspendTypeFor(SuspendFlags flags) {
   UNREACHABLE();
 }
 
+inline bool IsAwait(SuspendFlags flags) {
+  return (flags & SuspendFlags::kSuspendTypeMask) == SuspendFlags::kAwait;
+}
+
+inline bool IsAsyncGenerator(SuspendFlags flags) {
+  return (flags & SuspendFlags::kGeneratorTypeMask) ==
+         SuspendFlags::kAsyncGenerator;
+}
+
+inline bool IsAsyncGeneratorYield(SuspendFlags flags) {
+  return (flags & SuspendFlags::kAsyncGeneratorAwait) ==
+         SuspendFlags::kAsyncGenerator;
+}
+
 struct AssemblerDebugInfo {
   AssemblerDebugInfo(const char* name, const char* file, int line)
       : name(name), file(file), line(line) {}
