@@ -37,6 +37,40 @@
     },
     {
       "key": {
+        "uuid": "b57562b4_b7fa218f",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 5859,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-27T15:30:55Z",
+      "side": 1,
+      "message": "please rename the properties accessor to properties_or_hash to make the contract clearer (plus change kPropertiesOffset to kPropertiesOrHashOffset).",
+      "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033b1e01_7bfb387d",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 5863,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-27T15:30:55Z",
+      "side": 1,
+      "message": "I\u0027d still vouch for returning an empty_property_array if there is none, thus encapsulating the hash check here.\n\n SLOW_DCHECK(HasFastProperties());\n if (IsSmi(properties()) return isolate-\u003eheap()-\u003eempty_property_array();\n return PropertyArray::cast(properties());",
+      "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1133a02_9b809af9",
         "filename": "src/objects.cc",
         "patchSetId": 19
