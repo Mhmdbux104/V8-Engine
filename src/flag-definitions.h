@@ -566,6 +566,8 @@ DEFINE_BOOL(experimental_wasm_mv, false,
             "enable prototype multi-value support for wasm")
 DEFINE_BOOL(experimental_wasm_atomics, false,
             "enable prototype atomic opcodes for wasm")
+DEFINE_BOOL(experimental_wasm_streaming, false,
+            "enable streaming compilation for wasm")
 
 DEFINE_BOOL(wasm_opt, true, "enable wasm optimization")
 DEFINE_BOOL(wasm_no_bounds_checks, false,

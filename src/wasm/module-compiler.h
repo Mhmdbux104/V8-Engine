@@ -84,8 +84,13 @@ class ModuleCompiler {
     return executed_units_.ShouldIncreaseWorkload();
   }
 
-  size_t InitializeParallelCompilation(
-      const std::vector<WasmFunction>& functions, ModuleBytesEnv& module_env);
+  void InitializeCompilationUnit(uint32_t buffer_offset,
+                                 Vector<const uint8_t> bytes,
+                                 ModuleEnv* module_env,
+                                 const WasmFunction* function, WasmName name);
+
+  size_t InitializeCompilationUnits(const std::vector<WasmFunction>& functions,
+                                    ModuleBytesEnv& module_env);
 
   void ReopenHandlesInDeferredScope();
 
@@ -128,8 +133,7 @@ class ModuleCompiler {
   std::shared_ptr<Counters> counters_shared_;
   Counters* counters_;
   bool is_sync_;
-  std::vector<std::unique_ptr<compiler::WasmCompilationUnit>>
-      compilation_units_;
+  std::queue<std::unique_ptr<compiler::WasmCompilationUnit>> compilation_units_;
   CodeGenerationSchedule executed_units_;
   base::Mutex result_mutex_;
   base::AtomicNumber<size_t> next_unit_;
@@ -140,6 +144,7 @@ class ModuleCompiler {
   size_t stopped_compilation_tasks_ = 0;
   base::Mutex tasks_mutex_;
   Handle<Code> centry_stub_;
+  base::Mutex compilation_units_mutex_;
 };
 
 class JSToWasmWrapperCache {
