@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e19de876_4ee616d4",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-27T17:09:48Z",
+      "side": 1,
+      "message": "TODO: use `IsAsyncGeneratorYield(node-\u003eflags())` to allow deleting another method",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebed2ceb_acc52d22",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-27T17:09:48Z",
+      "side": 1,
+      "message": "TODO: delete these methods which are no longer used",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a315dfa_6ec67f85",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-27T17:09:48Z",
+      "side": 1,
+      "message": "TODO: also note that yield* includes 3 suspends for the ordinary `Yield` (explained above), and an additional suspend for the the special handling of yield* return (an extra Await). This comment should be clarified to make more sense for readers (help appreciated).",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc99b90d_8fadccc1",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-27T17:09:48Z",
+      "side": 1,
+      "message": "IsAsyncGeneratorSuspendFlags() seemed too verbose",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccdae74_cfe24f51",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-27T17:09:48Z",
+      "side": 1,
+      "message": "TODO: is it really good to treat async generator yield* the same as async generator yield? (this is admittedly a redundant comment given it\u0027s in ast.h and bytecode-generator.cc too)",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1733a597_4e1e9c54",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-27T17:09:48Z",
+      "side": 1,
+      "message": "TODO: I like the RIAA style, but I guess it\u0027s not strictly necessary, and less code is added if it\u0027s not used.",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb8706d4_2e785d75",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-27T17:09:48Z",
+      "side": 1,
+      "message": "TODO: reconsider if there was a good reason to treat async yield* the same as async yield, or if there could be improvements with an approach similar to sync yield*.",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
