@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2c64254_63ff8804",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:22:14Z",
+      "side": 1,
+      "message": "s/it\u0027s/its",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c497df_5b710eaa",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:22:14Z",
+      "side": 1,
+      "message": "I still think this should be a different API, to avoid it looking like we\u0027d want to throw a RuntimeError here. Something like \"thrower_-\u003eSetHasError()\" or something of that sort.",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d638df_b89c719e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:22:14Z",
+      "side": 1,
+      "message": "Not sure we need this extra model element (the ScheduledErrorThrower). What\u0027s missing if we said the responsibility of the ErrorThrower is to encapsulate the status of a wasm API request. That status could be:\n\n- ok()\n- error(); if it\u0027s error, the responsibility of the caller is to not continue. \n\nThe reason we can be in \"error()\" is either explicit wasm implementation reason (like when we call {Runtime|Compile|Type|..}Error()), or the special case of the startup function.",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96145eb8_e533e17b",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:22:14Z",
+      "side": 1,
+      "message": "I\u0027d delegate to ScheduledErrorThrower\u0027s other constructor here, instead. Later, if we add state to ScheduledErrorThrower, we just need to modify the canonical constructor.",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b141cb1_e918a1c3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:22:14Z",
+      "side": 1,
+      "message": "The dtor of ErrorThrower should be virtual now, and this as well. Otherwise, in a polymorphic use of a ScheduledErrorThrower statically typed as ErrorThrower, we won\u0027t get what we want. Even if we don\u0027t use them that way now, it\u0027s a justified future use, and making the dtor virtual avoids a bug.",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf96492f_5d8c8e5b",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:22:14Z",
+      "side": 1,
+      "message": "I think this may be easier to read, by having less booleans to track in the reader\u0027s mind. WDYT?\n\nif (error()) {\n  isolate()-\u003eScheduleThrow(*Reify());\n  return;\n}\n\n// See also note on the ~ErrorThrower - why would we have a pending exception and not error()?\nif (isolate()-\u003ehas_pending_exception()) {\n  DCHECK(!isolate()-\u003ehas_scheduled_exception()); // BTW, is the invariant that one or the other?\n  Reset();\n  isolate()-\u003eOptionalRescheduleException();\n  return;\n}\nif (isolate()-\u003ehas_scheduled_exception()) {\n  Reset();\n}",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6114b5a2_4eeb7840",
+        "filename": "src/wasm/wasm-result.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:22:14Z",
+      "side": 1,
+      "message": "Do we expect the isolate to have a pending exception?",
+      "range": {
+        "startLine": 159,
+        "startChar": 28,
+        "endLine": 159,
+        "endChar": 49
+      },
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91cd7292_1940b70e",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:22:14Z",
+      "side": 1,
+      "message": "is this sufficient to be protected?",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
