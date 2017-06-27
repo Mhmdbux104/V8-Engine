@@ -3326,24 +3326,45 @@ void Isolate::DebugStateUpdated() {
   promise_hook_or_debug_is_active_ = promise_hook_ || debug()->is_active();
 }
 
-void Isolate::RunHostImportModuleDynamicallyCallback(
-    Handle<String> source_url, Handle<String> specifier,
-    Handle<JSPromise> promise) {
-  auto result = v8::Utils::PromiseToDynamicImportResult(promise);
+namespace {
+
+Handle<JSPromise> NewRejectedPromise(v8::Local<v8::Context> api_context,
+                                     Handle<Object> exception) {
+  v8::Local<v8::Promise::Resolver> resolver =
+      v8::Promise::Resolver::New(api_context).ToLocalChecked();
+  resolver->Reject(api_context, v8::Utils::ToLocal(exception)).ToChecked();
+  v8::Local<v8::Promise> promise = resolver->GetPromise();
+  return v8::Utils::OpenHandle(*promise);
+}
+
+}  // namespace
+
+Handle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
+    Handle<String> source_url, Handle<Object> specifier) {
+  v8::Local<v8::Context> api_context =
+      v8::Utils::ToLocal(handle(context(), this));
+
   if (host_import_module_dynamically_callback_ == nullptr) {
     Handle<Object> exception =
         factory()->NewError(error_function(), MessageTemplate::kUnsupported);
-    CHECK(result
-              ->FinishDynamicImportFailure(
-                  v8::Utils::ToLocal(handle(context(), this)),
-                  v8::Utils::ToLocal(exception))
-              .FromJust());
-    return;
+    return NewRejectedPromise(api_context, exception);
   }
 
-  host_import_module_dynamically_callback_(
-      reinterpret_cast<v8::Isolate*>(this), v8::Utils::ToLocal(source_url),
-      v8::Utils::ToLocal(specifier), result);
+  Handle<String> specifier_str;
+  MaybeHandle<String> maybe_specifier = Object::ToString(this, specifier);
+  if (!maybe_specifier.ToHandle(&specifier_str)) {
+    DCHECK(has_pending_exception());
+    Handle<Object> exception(pending_exception(), this);
+    clear_pending_exception();
+
+    return NewRejectedPromise(api_context, exception);
+  }
+  DCHECK(!has_pending_exception());
+
+  v8::Local<v8::Promise> promise = host_import_module_dynamically_callback_(
+      api_context, v8::Utils::ToLocal(source_url),
+      v8::Utils::ToLocal(specifier_str));
+  return v8::Utils::OpenHandle(*promise);
 }
 
 void Isolate::SetHostImportModuleDynamicallyCallback(
