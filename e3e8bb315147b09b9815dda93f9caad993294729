@@ -16,6 +16,24 @@
       "revId": "e3e8bb315147b09b9815dda93f9caad993294729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4de0099_2cb0fae0",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-27T15:03:28Z",
+      "side": 1,
+      "message": "I don\u0027t think space is a problem. Right now we\u0027re archiving ToT on some builders without skipping anything, e.g.:\nhttps://build.chromium.org/p/client.v8/builders/V8%20Linux%20-%20builder/builds/26256/steps/package%20build/logs/stdio\n\nWe can adjust this setting at any time on master. I wouldn\u0027t make a particular change for the cherry-pick here.\n\nAre you concerned about space on our side or the user/download side?",
+      "parentUuid": "8478e1f2_0e8349bf",
+      "revId": "e3e8bb315147b09b9815dda93f9caad993294729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
