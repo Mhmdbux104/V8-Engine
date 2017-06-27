@@ -34,6 +34,23 @@
       "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1133a02_9b809af9",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3676,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-27T15:26:21Z",
+      "side": 1,
+      "message": "This is the only uses of RightTrimPropertyArray, and it\u0027s really just for \"convenience\" that I did it this way. Basically it puts inobject properties at the end of the array during Fast2Fast, and moves them into the object, trimming them off from the backing store before storing the backing store. We can simply allocate a separate array to hold the target inobject properties and drop it here. That way we can get rid of all the RightTrim code.",
+      "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
