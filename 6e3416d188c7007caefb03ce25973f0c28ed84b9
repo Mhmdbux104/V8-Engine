@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "028f131e_106c42d2",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:48:52Z",
+      "side": 1,
+      "message": "Sorry for the nit here, but can you just call it \"wasm_streaming\" - it\u0027s experimental because the flag is false :)",
+      "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc51605c_3d169e5c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:48:52Z",
+      "side": 1,
+      "message": "wouldn\u0027t we rather take the lock outside here, once? I assume when we do streaming, we\u0027ll call this for batches of functions (at least one). If we require the lock be taken outside, in the worst case the number of times it\u0027s taken is equal to the number of functions, and has potential for better cases - think of small functions arriving late in the download, in large batches (assuming good connection).",
+      "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "695c2c38_48f422b2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:48:52Z",
+      "side": 1,
+      "message": "Do I understand this right: at the moment, with or without this flag we do the same thing; but later, streaming will get its bytes differently (the {bytes} vector)\n\nIf that\u0027s the case, why not just use the InitializeCompilationUnit in all cases?",
+      "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed06873_01363f43",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:48:52Z",
+      "side": 1,
+      "message": "I\u0027m curious, what\u0027s the value of doing this vs counting what we\u0027ve finished?\n\nIf there is value, does it belong in this change?",
+      "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7852bc_26a90a3d",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-27T17:48:52Z",
+      "side": 1,
+      "message": "Can you check the memory usage difference introduced by queue? If it uses a wrapper with pointers, times 200K - type orders of magnitude, we get MB-orders of magnitude overhead.\n\nIf that is the case, we can use a ring buffer. Alternatively - and for the orthogonal motivation of increasing entropy - could we use a randomizing buffer like we use for {executed_units_}?\n\nPossibly for a different CL though - unless the mem usage difference makes this higher priority.",
+      "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
