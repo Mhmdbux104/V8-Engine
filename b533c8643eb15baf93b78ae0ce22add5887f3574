@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbb8f554_5f0fbd57",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-27T07:30:18Z",
+      "side": 1,
+      "message": "It looks like this will trigger not only for ES6 base class constructors but also for ES5 constructors that return a primitive. I think we\u0027d only want to count the ES6 case, though. Or am I missing something and this only catches the ES6 case?",
+      "revId": "b533c8643eb15baf93b78ae0ce22add5887f3574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
