@@ -21,42 +21,126 @@ class ValueUnwrapContext {
 
 Node* AsyncBuiltinsAssembler::Await(
     Node* context, Node* generator, Node* value, Node* outer_promise,
-    const NodeGenerator1& create_closure_context, int on_resolve_context_index,
-    int on_reject_context_index, bool is_predicted_as_caught) {
+    int context_length, const ContextInitializer& init_closure_context,
+    int on_resolve_context_index, int on_reject_context_index,
+    bool is_predicted_as_caught) {
+  DCHECK_GE(context_length, Context::MIN_CONTEXT_SLOTS);
+
+  Node* const native_context = LoadNativeContext(context);
+  Node* const promise_fun =
+      LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
+  Node* const promise_map =
+      LoadObjectField(promise_fun, JSFunction::kPrototypeOrInitialMapOffset);
+  Node* const function_map = LoadContextElement(
+      native_context, Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
+
+  // Allocate 2 JSPromise, 2 JSFunctions and a function context in new space
+  Node* const promise_ptrs = LoadMapInstanceSize(promise_map);
+  Node* const function_ptrs = LoadMapInstanceSize(function_map);
+
+  // 2x JSPromise + 2x JSFunction
+  Node* const num_ptrs = WordShl(IntPtrAdd(promise_ptrs, function_ptrs), 1);
+  int context_size = FixedArray::SizeFor(context_length);
+  Node* const total_size = ElementOffsetFromIndex(
+      num_ptrs, FAST_ELEMENTS, INTPTR_PARAMETERS, context_size);
+
+  Node* const closure_context = AllocateInNewSpace(total_size);
+  {
+    // Initialize closure context
+    StoreMapNoWriteBarrier(closure_context, Heap::kFunctionContextMapRootIndex);
+    StoreObjectFieldNoWriteBarrier(closure_context, FixedArray::kLengthOffset,
+                                   SmiConstant(context_length));
+
+    StoreContextElementNoWriteBarrier(
+        closure_context, Context::CLOSURE_INDEX,
+        LoadContextElement(native_context, Context::CLOSURE_INDEX));
+    StoreContextElementNoWriteBarrier(closure_context, Context::PREVIOUS_INDEX,
+                                      UndefinedConstant());
+    StoreContextElementNoWriteBarrier(closure_context, Context::EXTENSION_INDEX,
+                                      TheHoleConstant());
+    StoreContextElementNoWriteBarrier(
+        closure_context, Context::NATIVE_CONTEXT_INDEX, native_context);
+    init_closure_context(closure_context);
+  }
+
   // Let promiseCapability be ! NewPromiseCapability(%Promise%).
-  Node* const wrapped_value = AllocateAndInitJSPromise(context);
+  Node* const promise_size = TimesPointerSize(promise_ptrs);
+  Node* const wrapped_value = InnerAllocate(closure_context, context_size);
+  {
+    // Initialize Promise
+    StoreMapNoWriteBarrier(wrapped_value, promise_map);
+    InitializeJSObjectFromMap(wrapped_value, promise_map, promise_size,
+                              EmptyFixedArrayConstant(),
+                              EmptyFixedArrayConstant());
+    PromiseInit(wrapped_value);
+  }
+
+  Node* const throwaway = InnerAllocate(wrapped_value, promise_size);
+  {
+    // Initialize throwawayPromise
+    StoreMapNoWriteBarrier(throwaway, promise_map);
+    InitializeJSObjectFromMap(throwaway, promise_map, promise_size,
+                              EmptyFixedArrayConstant(),
+                              EmptyFixedArrayConstant());
+    PromiseInit(throwaway);
+  }
+
+  auto InitializeHandlerClosure = [=](Node* fun, Node* shared_info) {
+    Node* const code = BitcastTaggedToWord(
+        LoadObjectField(shared_info, SharedFunctionInfo::kCodeOffset));
+    Node* const code_entry =
+        IntPtrAdd(code, IntPtrConstant(Code::kHeaderSize - kHeapObjectTag));
+
+    StoreMapNoWriteBarrier(fun, function_map);
+    StoreObjectFieldRoot(fun, JSObject::kPropertiesOffset,
+                         Heap::kEmptyFixedArrayRootIndex);
+    StoreObjectFieldRoot(fun, JSObject::kElementsOffset,
+                         Heap::kEmptyFixedArrayRootIndex);
+    StoreObjectFieldRoot(fun, JSFunction::kFeedbackVectorOffset,
+                         Heap::kUndefinedCellRootIndex);
+    StoreObjectFieldRoot(fun, JSFunction::kPrototypeOrInitialMapOffset,
+                         Heap::kTheHoleValueRootIndex);
+    StoreObjectFieldNoWriteBarrier(fun, JSFunction::kSharedFunctionInfoOffset,
+                                   shared_info);
+    StoreObjectFieldNoWriteBarrier(fun, JSFunction::kContextOffset,
+                                   closure_context);
+    StoreObjectFieldNoWriteBarrier(fun, JSFunction::kCodeEntryOffset,
+                                   code_entry,
+                                   MachineType::PointerRepresentation());
+    StoreObjectFieldRoot(fun, JSFunction::kNextFunctionLinkOffset,
+                         Heap::kUndefinedValueRootIndex);
+  };
+
+  Node* const on_resolve = InnerAllocate(throwaway, promise_size);
+  {
+    // Initialize resolve handler
+    Node* const on_resolve_shared =
+        LoadContextElement(native_context, on_resolve_context_index);
+    InitializeHandlerClosure(on_resolve, on_resolve_shared);
+  }
+
+  Node* const function_size = TimesPointerSize(function_ptrs);
+  Node* const on_reject = InnerAllocate(on_resolve, function_size);
+  {
+    // Initialize reject handler
+    Node* const on_reject_shared =
+        LoadContextElement(native_context, on_reject_context_index);
+    InitializeHandlerClosure(on_reject, on_reject_shared);
+  }
+
+  Label out(this);
+  GotoIfNot(IsPromiseHookEnabledOrDebugIsActive(), &out);
+  CallRuntime(Runtime::kPromiseHookInit, context, wrapped_value, outer_promise);
+  CallRuntime(Runtime::kPromiseHookInit, context, throwaway, wrapped_value);
+  Goto(&out);
+  BIND(&out);
 
   // Perform ! Call(promiseCapability.[[Resolve]], undefined, « promise »).
   CallBuiltin(Builtins::kResolveNativePromise, context, wrapped_value, value);
 
-  Node* const native_context = LoadNativeContext(context);
-
-  Node* const closure_context = create_closure_context(native_context);
-  Node* const map = LoadContextElement(
-      native_context, Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
-
-  // Load and allocate on_resolve closure
-  Node* const on_resolve_shared_fun =
-      LoadContextElement(native_context, on_resolve_context_index);
-  CSA_SLOW_ASSERT(
-      this, HasInstanceType(on_resolve_shared_fun, SHARED_FUNCTION_INFO_TYPE));
-  Node* const on_resolve = AllocateFunctionWithMapAndContext(
-      map, on_resolve_shared_fun, closure_context);
-
-  // Load and allocate on_reject closure
-  Node* const on_reject_shared_fun =
-      LoadContextElement(native_context, on_reject_context_index);
-  CSA_SLOW_ASSERT(
-      this, HasInstanceType(on_reject_shared_fun, SHARED_FUNCTION_INFO_TYPE));
-  Node* const on_reject = AllocateFunctionWithMapAndContext(
-      map, on_reject_shared_fun, closure_context);
-
-  Node* const throwaway_promise =
-      AllocateAndInitJSPromise(context, wrapped_value);
-
   // The Promise will be thrown away and not handled, but it shouldn't trigger
   // unhandled reject events as its work is done
-  PromiseSetHasHandler(throwaway_promise);
+  PromiseSetHasHandler(throwaway);
 
   Label do_perform_promise_then(this);
   GotoIfNot(IsDebugActive(), &do_perform_promise_then);
@@ -82,14 +166,15 @@ Node* AsyncBuiltinsAssembler::Await(
     CSA_SLOW_ASSERT(this, HasInstanceType(outer_promise, JS_PROMISE_TYPE));
 
     Node* const key = HeapConstant(factory()->promise_handled_by_symbol());
-    CallRuntime(Runtime::kSetProperty, context, throwaway_promise, key,
-                outer_promise, SmiConstant(STRICT));
+    CallRuntime(Runtime::kSetProperty, context, throwaway, key, outer_promise,
+                SmiConstant(STRICT));
   }
 
   Goto(&do_perform_promise_then);
   BIND(&do_perform_promise_then);
+
   CallBuiltin(Builtins::kPerformNativePromiseThen, context, wrapped_value,
-              on_resolve, on_reject, throwaway_promise);
+              on_resolve, on_reject, throwaway);
 
   return wrapped_value;
 }
