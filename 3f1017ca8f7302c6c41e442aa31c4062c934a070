@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62278783_e76375f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-27T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67a5e9b9_1050bb08",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "3f1017ca8f7302c6c41e442aa31c4062c934a070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68728529_5d6cee41",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "723cf5a5_ac89775b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-27T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68728529_5d6cee41",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 174
+      },
+      "revId": "3f1017ca8f7302c6c41e442aa31c4062c934a070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9f8eb7_791fb5fb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "3f1017ca8f7302c6c41e442aa31c4062c934a070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c304981d_3cd296f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-27T16:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9f8eb7_791fb5fb",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "3f1017ca8f7302c6c41e442aa31c4062c934a070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
