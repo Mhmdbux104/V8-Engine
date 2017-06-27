@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0da1da55_2f4bf859",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 26809,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-27T15:55:14Z",
+      "side": 1,
+      "message": "This HandleScope is the problem: the Handle for the Promise will be allocated on the stack here (and thus will go away when this function returns). You should either not create a HandleScope at all (you know your caller has one), or you can use an EscapableHandleScope and change the last line to:\n\nreturn scope.Escape(resolver-\u003eGetPromise());",
+      "revId": "9fd34a3d1269ba85974a637ba9b0fe8c68735857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
