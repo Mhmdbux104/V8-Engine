@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "93c19731_d628e8b2",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-06-27T09:54:41Z",
+      "side": 1,
+      "message": "Agreed.  Made a separate class.",
+      "parentUuid": "62ee3e05_5974af1f",
+      "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83354227_cafef8e7",
         "filename": "src/api.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-16T11:29:42Z",
       "side": 1,
       "message": "This is just the backup stack though right? What about naming it accordingly?",
+      "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40c897a5_ce0f5963",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-06-27T09:54:41Z",
+      "side": 1,
+      "message": "Renamed it to backup_incumbent_context_ following the \"backup incumbent settings object stack\".",
+      "parentUuid": "83354227_cafef8e7",
       "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "68d67c66_239ac9e6",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-06-27T09:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "910453a3_71b0f427",
+      "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b7a7f3a_8b32e9ae",
         "filename": "src/isolate.cc",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2017-06-16T11:29:42Z",
       "side": 1,
       "message": "Can you add a comment here explaining what it\u0027s doing?",
+      "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef14fdb_9fb82cde",
+        "filename": "src/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-06-27T09:54:41Z",
+      "side": 1,
+      "message": "Honestly, I don\u0027t understand exactly what this is doing.\nAnyway, I made a separate function for this and added a comment (function header comment).",
+      "parentUuid": "8b7a7f3a_8b32e9ae",
       "revId": "6006ce610bf95b41cf20a0de8e4a17d50d55f148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
