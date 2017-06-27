@@ -130,8 +130,14 @@ assertEquals({ 3: 3 }, z);
 var [...{...z}] = [{ x: 1}];
 assertEquals({ 0: { x: 1} }, z);
 
-var {...{x}} = { x: 1};
-assertEquals(1, x);
+assertThrows(() => { eval('var {...{x}} = { x: 1};') });
+assertThrows(() => { eval('var {...[x]} = { x: 1};') });
+assertThrows(() => { eval('({...{x}} = { x: 1});') });
+assertThrows(() => { eval('({...[x]} = { x: 1});') });
+
+var x = {};
+({ ...x.y } = {a: 1});
+assertEquals({a: 1}, x.y);
 
 var {4294967297: y, ...x} = {4294967297: 1, x: 1};
 assertEquals(1, y);
