@@ -16,6 +16,24 @@
       "revId": "7e418601a742fe01cb4b37e10fc9eb314c5b62f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c53771_6cc73edb",
+        "filename": "gni/isolate.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-27T13:31:53Z",
+      "side": 1,
+      "message": "Yes, they come from //build/config/sanitizers/sanitizers.gni and are set through the mb config of the bot:\nhttps://cs.chromium.org/chromium/src/v8/infra/mb/mb_config.pyl?q\u003dmb_config+package:%5Echromium$\u0026l\u003d532",
+      "parentUuid": "e3e4f33d_340c7ef0",
+      "revId": "7e418601a742fe01cb4b37e10fc9eb314c5b62f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
