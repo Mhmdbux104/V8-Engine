@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8478e1f2_0e8349bf",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-06-27T14:34:57Z",
+      "side": 1,
+      "message": "We can omit `v8_hello_world` (13+ MB) for sure.\n\nAre `v8_parser_shell` and `v8_sample_process` useful enough to include?",
+      "revId": "e3e8bb315147b09b9815dda93f9caad993294729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
