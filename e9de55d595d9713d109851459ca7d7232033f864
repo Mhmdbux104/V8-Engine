@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82f20d58_69458cfb",
+        "filename": "src/base/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T10:53:07Z",
+      "side": 1,
+      "message": "It is intended that this file (and other) don\u0027t \"set noparent\"?",
+      "revId": "e9de55d595d9713d109851459ca7d7232033f864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
