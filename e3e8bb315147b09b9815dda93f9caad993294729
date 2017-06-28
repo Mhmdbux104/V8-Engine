@@ -34,6 +34,24 @@
       "revId": "e3e8bb315147b09b9815dda93f9caad993294729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aace1684_3a9b0ab3",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-06-28T07:24:54Z",
+      "side": 1,
+      "message": "I was thinking about download size indeed. There’s not much use in downloading `zip(13MB)` for a binary that just prints “hello world”.\n\nBut I’m fine with merging this as-is — we can always limit the contents of these archives later, as I doubt anyone would rely on `v8_hello_world` or those other two binaries.",
+      "parentUuid": "b4de0099_2cb0fae0",
+      "revId": "e3e8bb315147b09b9815dda93f9caad993294729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
