@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6aa30536_d4b82b03",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-28T15:44:23Z",
+      "side": 1,
+      "message": "Indeed, it just needs to be called once before processing the OSR loop, indeed.",
+      "parentUuid": "8117c11c_d01d35b9",
+      "range": {
+        "startLine": 638,
+        "startChar": 6,
+        "endLine": 638,
+        "endChar": 35
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7f86f59_4a1ad834",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 6
@@ -260,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "630b50af_a6bc80e6",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-28T15:44:23Z",
+      "side": 1,
+      "message": "I do process them now, you are right.",
+      "parentUuid": "a86700a8_76b20299",
+      "range": {
+        "startLine": 641,
+        "startChar": 4,
+        "endLine": 641,
+        "endChar": 9
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d481b8f5_d076ecb6",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 6
@@ -271,6 +319,30 @@
       "writtenOn": "2017-06-22T11:04:28Z",
       "side": 1,
       "message": "Could we add the loop end JumpLoop offset to the LoopInfo, and just iterate until that offset is reached? e.g. \n\nfor (; !iterator.current_offset() \u003c cur_parent_loop.loop_end(); iterator.Advance()) {",
+      "range": {
+        "startLine": 668,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 19
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ec3ff9_dc788568",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-28T15:44:23Z",
+      "side": 1,
+      "message": "If you insist I will do that. I do not deem it worth it, but you have more insight than I do :)\nAlso the iterator.Advance() part is now done into the VisitBytecodeInstruction function, because I could no longer leave it outside (or I needed to have the function return a bool just for that and adding some if statement, which could affect the performance).",
+      "parentUuid": "d481b8f5_d076ecb6",
       "range": {
         "startLine": 668,
         "startChar": 6,
