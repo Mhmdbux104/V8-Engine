@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "cc239687_226ac48f",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T15:25:51Z",
+      "side": 1,
+      "message": "Can this be deleted now?",
+      "revId": "f54ef9ec785757407a5dd3f85bb76eddc09b4360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8b938f_add75f63",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 6153,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T15:25:51Z",
+      "side": 1,
+      "message": "s/return/returned/",
+      "range": {
+        "startLine": 6153,
+        "startChar": 15,
+        "endLine": 6153,
+        "endChar": 21
+      },
+      "revId": "f54ef9ec785757407a5dd3f85bb76eddc09b4360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3ebc56a_8757ba7a",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 6154,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T15:25:51Z",
+      "side": 1,
+      "message": "s/javascript/JavaScript/",
+      "range": {
+        "startLine": 6154,
+        "startChar": 3,
+        "endLine": 6154,
+        "endChar": 13
+      },
+      "revId": "f54ef9ec785757407a5dd3f85bb76eddc09b4360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33067c8e_258a199b",
         "filename": "src/isolate.cc",
         "patchSetId": 7
@@ -18,6 +81,53 @@
         "startChar": 46,
         "endLine": 3334,
         "endChar": 62
+      },
+      "revId": "f54ef9ec785757407a5dd3f85bb76eddc09b4360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55771668_db11a9e0",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3334,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T15:25:51Z",
+      "side": 1,
+      "message": "It should propagate to JS, to avoid crashing if we run out of stack space.",
+      "parentUuid": "33067c8e_258a199b",
+      "range": {
+        "startLine": 3334,
+        "startChar": 46,
+        "endLine": 3334,
+        "endChar": 62
+      },
+      "revId": "f54ef9ec785757407a5dd3f85bb76eddc09b4360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbfe1845_636edf34",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3335,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T15:25:51Z",
+      "side": 1,
+      "message": "This one, too, should propagate.",
+      "range": {
+        "startLine": 3335,
+        "startChar": 63,
+        "endLine": 3335,
+        "endChar": 72
       },
       "revId": "f54ef9ec785757407a5dd3f85bb76eddc09b4360",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
