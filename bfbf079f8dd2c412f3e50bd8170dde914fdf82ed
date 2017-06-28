@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6cd8722_504cfc53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T11:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2c64254_63ff8804",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c497df_5b710eaa",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2017-06-27T17:22:14Z",
       "side": 1,
       "message": "I still think this should be a different API, to avoid it looking like we\u0027d want to throw a RuntimeError here. Something like \"thrower_-\u003eSetHasError()\" or something of that sort.",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7265cbd6_ea5f338c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T11:37:18Z",
+      "side": 1,
+      "message": "I added a lengthy comment to avoid confusion.\nA {SetHasError} method would really be confusing IMO. If {error()} is true, {Reify()} should return an exception. {error()} is an accessor on the ErrorThrower, and if that thrower does not hold an error, it should be false.",
+      "parentUuid": "c5c497df_5b710eaa",
       "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "a47b18a1_894508e9",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T11:37:18Z",
+      "side": 1,
+      "message": "See previous comment.\nThe ScheduledErrorThrower is there to also handle/create scheduled exceptions, in contrast to the ErrorThrower, which is v8-internal, and should only consider/create pending exceptions.",
+      "parentUuid": "70d638df_b89c719e",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96145eb8_e533e17b",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 5
@@ -79,6 +145,24 @@
       "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8321b07b_2511957a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T11:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96145eb8_e533e17b",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "0662967a_ad7a8fb4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T11:37:18Z",
+      "side": 1,
+      "message": "That\u0027s not how ErrorThrowers are supposed to be used. I added a DISALLOW_NEW_AND_DELETE now to prevent this from happening.",
+      "parentUuid": "8b141cb1_e918a1c3",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf96492f_5d8c8e5b",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 5
@@ -110,6 +212,24 @@
       "writtenOn": "2017-06-27T17:22:14Z",
       "side": 1,
       "message": "I think this may be easier to read, by having less booleans to track in the reader\u0027s mind. WDYT?\n\nif (error()) {\n  isolate()-\u003eScheduleThrow(*Reify());\n  return;\n}\n\n// See also note on the ~ErrorThrower - why would we have a pending exception and not error()?\nif (isolate()-\u003ehas_pending_exception()) {\n  DCHECK(!isolate()-\u003ehas_scheduled_exception()); // BTW, is the invariant that one or the other?\n  Reset();\n  isolate()-\u003eOptionalRescheduleException();\n  return;\n}\nif (isolate()-\u003ehas_scheduled_exception()) {\n  Reset();\n}",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae1f008_d5d6290a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T11:37:18Z",
+      "side": 1,
+      "message": "That would be incorrect. I added a comment to the ScheduledThrower. There can either be a scheduled exception, or a pending exception. In either case, we don\u0027t want to create another exception, hence we reset the ErrorThrower.\nBut I refactored the logic a bit to hopefully make it more readable.",
+      "parentUuid": "cf96492f_5d8c8e5b",
       "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "d7813d51_936c2d5a",
+        "filename": "src/wasm/wasm-result.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T11:37:18Z",
+      "side": 1,
+      "message": "It might have one. The ErrorThrower is not the only one to throw exceptions.",
+      "parentUuid": "6114b5a2_4eeb7840",
+      "range": {
+        "startLine": 159,
+        "startChar": 28,
+        "endLine": 159,
+        "endChar": 49
+      },
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91cd7292_1940b70e",
         "filename": "src/wasm/wasm-result.h",
         "patchSetId": 5
@@ -150,6 +294,24 @@
       "writtenOn": "2017-06-27T17:22:14Z",
       "side": 1,
       "message": "is this sufficient to be protected?",
+      "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff26d35_4b8b0ba4",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T11:37:18Z",
+      "side": 1,
+      "message": "It would be, but why? It\u0027s a simple getter, nothing dangerous.",
+      "parentUuid": "91cd7292_1940b70e",
       "revId": "bfbf079f8dd2c412f3e50bd8170dde914fdf82ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
