@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d952ed0d_3c75791a",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-06-28T11:47:35Z",
+      "side": 1,
+      "message": "Since there is not left/right trimming, we can remove this and use the default implementation.",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 24
+      },
+      "revId": "9e310b98a7881bf9ced66866b6f2dd039a60bea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
