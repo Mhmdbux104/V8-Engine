@@ -22,6 +22,30 @@
       "revId": "e1acbb1779ab62642c52d56c974d661488083d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed3ca9f7_14248898",
+        "filename": "test/mjsunit/regress/wasm/regression-737069.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-28T12:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2f8202_480c8060",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "e1acbb1779ab62642c52d56c974d661488083d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
