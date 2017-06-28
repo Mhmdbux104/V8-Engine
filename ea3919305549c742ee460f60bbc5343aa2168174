@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aabd4fef_b1f65082",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-28T11:53:26Z",
+      "side": 1,
+      "message": "Yup, an --always-opt test hit this.",
+      "parentUuid": "852ed949_f268b549",
+      "range": {
+        "startLine": 827,
+        "startChar": 14,
+        "endLine": 827,
+        "endChar": 28
+      },
+      "revId": "ea3919305549c742ee460f60bbc5343aa2168174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06bd2020_5902d772",
         "filename": "src/feedback-vector.h",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "450cb2b9_3883a5de",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-28T11:53:26Z",
+      "side": 1,
+      "message": "Ack. We\u0027d have to make this non-static to call GetHostFunction, which I think we would be able to do if not for tests.",
+      "parentUuid": "1618b204_ac7374d1",
+      "range": {
+        "startLine": 419,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 59
+      },
+      "revId": "ea3919305549c742ee460f60bbc5343aa2168174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89d315c5_df111ce1",
         "filename": "src/runtime-profiler.cc",
         "patchSetId": 2
@@ -82,6 +130,30 @@
       "writtenOn": "2017-06-28T11:44:08Z",
       "side": 1,
       "message": "What is this check for? Do these code objects not have feedback vectors?",
+      "range": {
+        "startLine": 451,
+        "startChar": 8,
+        "endLine": 451,
+        "endChar": 44
+      },
+      "revId": "ea3919305549c742ee460f60bbc5343aa2168174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e387572f_e4469801",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-28T11:53:26Z",
+      "side": 1,
+      "message": "Yup, so it would seem. I suppose it\u0027d be a waste to have type feedback or optimization decisions on builtins. I was thinking of moving this to a helper on SFI, something like IsJavascript, WDYT?",
+      "parentUuid": "89d315c5_df111ce1",
       "range": {
         "startLine": 451,
         "startChar": 8,
