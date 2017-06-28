@@ -26,7 +26,6 @@ class ItemParallelJob;
 class WorklistView;
 class MarkCompactCollector;
 class MinorMarkCompactCollector;
-class MarkingVisitor;
 class MigrationObserver;
 class RecordMigratedSlotVisitor;
 class ThreadLocalTop;
@@ -807,7 +806,6 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   friend class Heap;
   friend class IncrementalMarkingMarkingVisitor;
   friend class MarkCompactMarkingVisitor;
-  friend class MarkingVisitor;
   friend class RecordMigratedSlotVisitor;
   friend class SharedFunctionInfoMarkingVisitor;
   friend class StoreBuffer;
