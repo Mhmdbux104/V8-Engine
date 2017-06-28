@@ -63,6 +63,9 @@ VisitorId StaticVisitorBase::GetVisitorId(int instance_type, int instance_size,
     case FIXED_ARRAY_TYPE:
       return kVisitFixedArray;
 
+    case PROPERTY_ARRAY_TYPE:
+      return kVisitPropertyArray;
+
     case FIXED_DOUBLE_ARRAY_TYPE:
       return kVisitFixedDoubleArray;
 
@@ -242,6 +245,8 @@ void StaticMarkingVisitor<StaticVisitor>::Initialize() {
       &FixedBodyVisitor<StaticVisitor, Symbol::BodyDescriptor, void>::Visit);
 
   table_.Register(kVisitFixedArray, &FixedArrayVisitor::Visit);
+
+  table_.Register(kVisitPropertyArray, &PropertyArrayVisitor::Visit);
 
   table_.Register(kVisitFixedDoubleArray, &DataObjectVisitor::Visit);
 
