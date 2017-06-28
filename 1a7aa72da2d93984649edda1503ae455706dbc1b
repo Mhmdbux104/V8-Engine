@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ffebfd09_35dc349e",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-28T15:52:19Z",
+      "side": 1,
+      "message": "\u003e I think for the strict function map, yes, we can rely on the instance size being a runtime constant. I think it\u0027s possible for the instance size of JSPromise to change, though, as the initial map associated with the Promise function can presumably be changed.\n\nHmm, that\u0027s a good point. The map of the function can definitely change, but I\u0027m not sure if it\u0027s possible to change the instance size in any way. ishell@ should know more.",
+      "parentUuid": "c3198c9d_3a7993ec",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2f6cc56_06b1d0bd",
         "filename": "src/builtins/builtins-async-gen.cc",
         "patchSetId": 3
