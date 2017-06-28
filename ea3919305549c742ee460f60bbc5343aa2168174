@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "48664dc5_ff1c1a82",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-28T14:19:18Z",
+      "side": 1,
+      "message": "As discussed, let\u0027s try to pull this out and add an invariant that the JSFunction always has literals and avoid the EnsureLiterals here (and maybe in some other places)",
+      "parentUuid": "aabd4fef_b1f65082",
+      "range": {
+        "startLine": 827,
+        "startChar": 14,
+        "endLine": 827,
+        "endChar": 28
+      },
+      "revId": "ea3919305549c742ee460f60bbc5343aa2168174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06bd2020_5902d772",
         "filename": "src/feedback-vector.h",
         "patchSetId": 2
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "Yup, so it would seem. I suppose it\u0027d be a waste to have type feedback or optimization decisions on builtins. I was thinking of moving this to a helper on SFI, something like IsJavascript, WDYT?",
       "parentUuid": "89d315c5_df111ce1",
+      "range": {
+        "startLine": 451,
+        "startChar": 8,
+        "endLine": 451,
+        "endChar": 44
+      },
+      "revId": "ea3919305549c742ee460f60bbc5343aa2168174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5fd6e34_dc583049",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-06-28T14:19:18Z",
+      "side": 1,
+      "message": "Yes that sounds good, could you check what it is that requires this chack, and maybe make it HasFeedbackVector or something more specific instead?",
+      "parentUuid": "e387572f_e4469801",
       "range": {
         "startLine": 451,
         "startChar": 8,
