@@ -449,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "6c66715c_b45aa108",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-28T18:42:54Z",
+      "side": 1,
+      "message": "My benchmark on ~5-10 files on which my code failed at different points which I concatenated. Then I ran the callgrind tool from valgrind on it, and it seems that erasing is a bit faster.",
+      "parentUuid": "2feb114c_e92b4c02",
+      "range": {
+        "startLine": 693,
+        "startChar": 37,
+        "endLine": 693,
+        "endChar": 50
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc5a27a7_1e9ef2b5",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 6
