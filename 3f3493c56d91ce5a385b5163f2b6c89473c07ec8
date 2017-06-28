@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce351859_98a4de14",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-28T15:07:05Z",
+      "side": 1,
+      "message": "IsSpecialReceiverInstanceType(instance_type)",
+      "revId": "3f3493c56d91ce5a385b5163f2b6c89473c07ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
