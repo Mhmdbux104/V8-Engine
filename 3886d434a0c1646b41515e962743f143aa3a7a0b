@@ -1,0 +1,476 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d06a737f_1eb0027a",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Please add a comment for this.",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebcb2508_0ca5d82d",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "And a comment for this. For both of these, I think what I want to know as someone reading the interface is \"what does \"Save\" mean here? Save to where?\"",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a64cc4_c40499da",
+        "filename": "src/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Can you add a comment here explaining why we want to clear out the preparsed scope data?",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8c72a4_3e19e177",
+        "filename": "src/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "isolate-\u003eheap()-\u003eempty_fixed_array()",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d3a3fbc_10db79ce",
+        "filename": "src/objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 13131,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "isolate-\u003eheap()-\u003eempty_fixed_array()",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af39338_9c10daab",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Three things:\n\n1) Can this be a Struct instead of a FixedArray? Looks to me like it\u0027s always size 2.\n\n2) Should this be in its own header file? I think you\u0027re the expert on src/objects/, but it strikes me that if we put more than one class into headers these might creep up in size over time.\n\n3) I don\u0027t love the name of this class. I take it the concern with dropping the \"OnHeap\" suffix is to avoid confusion about which of the three classes involved are ZoneObjects vs heap objects? I think the fact that the other two classes have a prefix already at least lets them be distinct.",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdc49278_b54a6fe5",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Now that there are two zones here, I think they could use comments explaining the difference.",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45707261_4a8edffb",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Is this just a sanity check? Or is it necessary to consume one token here?",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c07c56ae_8ee755f1",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "kMagicValue?",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c092849_718a3987",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Is this special first element documented somewhere? (Or where is the data array documented?)",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff68b69_3d87915d",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Re-using this \"i\" is a little funny-looking to me; would you mind redeclaring here and wrap the above \"int i\" in a block (with its for loop)?",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3beb0ac0_6f7c2e8d",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "isolate-\u003eheap()-\u003eempty_fixed_array()",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e84b94d2_677cf2b1",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Counting down is always scary to me (and requires that static_cast). Can you change this to loop from .rbegin() to .rend() instead?",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a77e9d_b067e497",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Rather than relying on the order of statements, I\u0027d feel safer if there were offset constants for each piece of data. And of course you\u0027d also use that when recording the data.",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7befc7b_d0257b6d",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Can you add constants for these magic shifts/masks? Or a BitField?",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a69c5dc2_16646f19",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "s/FIXME/TODO(marja)/, unless this is something you can fix now.",
+      "range": {
+        "startLine": 338,
+        "startChar": 5,
+        "endLine": 338,
+        "endChar": 10
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a06b6066_52e3f28b",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "What is the magic value for? Is there a reason to have it outside of debug mode?",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e169bb_e17ec185",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Can these be DCHECKs instead of CHECKs?",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ca2730f_b6cc48de",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "This should be IsDeclaredVariableMode(var-\u003emode())",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5d50dc7_809ec4f9",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Same note about reverse iteration.",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0cab0a7_edac5b3e",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "\"restoring\" isn\u0027t clear in this context. Can you expand on the usage of the Consumed data?",
+      "range": {
+        "startLine": 61,
+        "startChar": 40,
+        "endLine": 61,
+        "endChar": 49
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce36f980_6cc13fcc",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "No need for \"explicit\" here",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0961e6_979e3f03",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Can you add a comment for this constructor (and maybe for the first one, if it makes sense to explain both). Reading just the interface I\u0027m curious when this one gets called.",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef5341a4_7fbbce4f",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Please add a comment here (especially since the caller I saw checked for a null handle; how can that happen? and if it can, should this return a MaybeHandle?)",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "457956c8_5479b87c",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "Why 1 and 0?",
+      "range": {
+        "startLine": 137,
+        "startChar": 40,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61c3a64_19b982e1",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T12:58:30Z",
+      "side": 1,
+      "message": "I\u0027d prefer if this were the first argument, otherwise it scans as an out param.",
+      "range": {
+        "startLine": 148,
+        "startChar": 66,
+        "endLine": 148,
+        "endChar": 76
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
