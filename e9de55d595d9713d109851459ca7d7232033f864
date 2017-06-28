@@ -34,6 +34,24 @@
       "revId": "e9de55d595d9713d109851459ca7d7232033f864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a926f6_9e952167",
+        "filename": "src/base/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-28T11:04:31Z",
+      "side": 1,
+      "message": "So that makes us all owners of these directories, right?",
+      "parentUuid": "4b1e948a_6aac4636",
+      "revId": "e9de55d595d9713d109851459ca7d7232033f864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
