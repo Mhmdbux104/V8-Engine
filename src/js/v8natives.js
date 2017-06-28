@@ -17,15 +17,11 @@ var iteratorSymbol = utils.ImportNow("iterator_symbol");
 // ----------------------------------------------------------------------------
 // Object
 
-// Set up non-enumerable functions on the Object.prototype object.
-DEFINE_METHOD(
-  GlobalObject.prototype,
-  // ES6 19.1.3.5 Object.prototype.toLocaleString([reserved1 [,reserved2]])
-  toLocaleString() {
-    CHECK_OBJECT_COERCIBLE(this, "Object.prototype.toLocaleString");
-    return this.toString();
-  }
-);
+// ES6 19.1.3.5 Object.prototype.toLocaleString([reserved1 [,reserved2]])
+function ObjectToLocaleString() {
+  CHECK_OBJECT_COERCIBLE(this, "Object.prototype.toLocaleString");
+  return this.toString();
+}
 
 // ES6 7.3.9
 function GetMethod(obj, p) {
@@ -50,6 +46,22 @@ function ObjectConstructor(x) {
 
 %SetNativeFlag(GlobalObject);
 %SetCode(GlobalObject, ObjectConstructor);
+
+%AddNamedProperty(GlobalObject.prototype, "constructor", GlobalObject,
+                  DONT_ENUM);
+
+// Set up non-enumerable functions on the Object.prototype object.
+utils.InstallFunctions(GlobalObject.prototype, DONT_ENUM, [
+  // toString is added in bootstrapper.cc
+  "toLocaleString", ObjectToLocaleString,
+  // valueOf is added in bootstrapper.cc.
+  // isPrototypeOf is added in bootstrapper.cc.
+  // propertyIsEnumerable is added in bootstrapper.cc.
+  // __defineGetter__ is added in bootstrapper.cc.
+  // __lookupGetter__ is added in bootstrapper.cc.
+  // __defineSetter__ is added in bootstrapper.cc.
+  // __lookupSetter__ is added in bootstrapper.cc.
+]);
 
 
 // ----------------------------------------------------------------------------
