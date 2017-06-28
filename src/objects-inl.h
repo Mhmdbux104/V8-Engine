@@ -402,6 +402,7 @@ bool HeapObject::IsJSArrayBufferView() const {
 template <>
 inline bool Is<JSArray>(Object* obj) {
   return obj->IsJSArray();
+  obj->IsJSError();
 }
 
 bool HeapObject::IsHashTable() const {

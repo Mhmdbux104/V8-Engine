@@ -1141,16 +1141,16 @@ Node* RegExpBuiltinsAssembler::RegExpInitialize(Node* const context,
   CSA_ASSERT(this, IsJSRegExp(regexp));
 
   // Normalize pattern.
-  Node* const pattern =
-      Select(IsUndefined(maybe_pattern), [=] { return EmptyStringConstant(); },
-             [=] { return ToString_Inline(context, maybe_pattern); },
-             MachineRepresentation::kTagged);
+  Node* const pattern = Select<Object>(
+      IsUndefined(maybe_pattern), [=] { return EmptyStringConstant(); },
+      [=] { return ToString_Inline(context, maybe_pattern); },
+      MachineRepresentation::kTagged);
 
   // Normalize flags.
-  Node* const flags =
-      Select(IsUndefined(maybe_flags), [=] { return EmptyStringConstant(); },
-             [=] { return ToString_Inline(context, maybe_flags); },
-             MachineRepresentation::kTagged);
+  Node* const flags = Select<Object>(
+      IsUndefined(maybe_flags), [=] { return EmptyStringConstant(); },
+      [=] { return ToString_Inline(context, maybe_flags); },
+      MachineRepresentation::kTagged);
 
   // Initialize.
 

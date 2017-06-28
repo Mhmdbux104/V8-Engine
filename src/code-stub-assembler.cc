@@ -10,6 +10,8 @@ namespace v8 {
 namespace internal {
 
 using compiler::Node;
+template <class A>
+using TNode = compiler::TNode<A>;
 
 CodeStubAssembler::CodeStubAssembler(compiler::CodeAssemblerState* state)
     : compiler::CodeAssembler(state) {
@@ -74,7 +76,7 @@ void CodeStubAssembler::Check(const NodeGenerator& condition_body,
     } else {
       SNPrintF(buffer, "CSA_ASSERT failed: %s\n", message);
     }
-    CallRuntime(Runtime::kGlobalPrint, SmiConstant(0),
+    CallRuntime(Runtime::kGlobalPrint, NoContextConstant(),
                 HeapConstant(factory()->InternalizeUtf8String(&(buffer[0]))));
   }
   DebugBreak();
@@ -83,7 +85,8 @@ void CodeStubAssembler::Check(const NodeGenerator& condition_body,
   Comment("] Assert");
 }
 
-Node* CodeStubAssembler::Select(Node* condition, const NodeGenerator& true_body,
+Node* CodeStubAssembler::Select(SloppyTNode<BoolT> condition,
+                                const NodeGenerator& true_body,
                                 const NodeGenerator& false_body,
                                 MachineRepresentation rep) {
   VARIABLE(value, rep);
@@ -131,12 +134,6 @@ Node* CodeStubAssembler::SelectBooleanConstant(Node* condition) {
                         MachineRepresentation::kTagged);
 }
 
-Node* CodeStubAssembler::SelectTaggedConstant(Node* condition, Node* true_value,
-                                              Node* false_value) {
-  return SelectConstant(condition, true_value, false_value,
-                        MachineRepresentation::kTagged);
-}
-
 Node* CodeStubAssembler::SelectSmiConstant(Node* condition, Smi* true_value,
                                            Smi* false_value) {
   return SelectConstant(condition, SmiConstant(true_value),
@@ -144,21 +141,23 @@ Node* CodeStubAssembler::SelectSmiConstant(Node* condition, Smi* true_value,
                         MachineRepresentation::kTaggedSigned);
 }
 
-Node* CodeStubAssembler::NoContextConstant() { return NumberConstant(0); }
+Node* CodeStubAssembler::NoContextConstant() { return SmiConstant(0); }
 
-#define HEAP_CONSTANT_ACCESSOR(rootName, name)     \
-  Node* CodeStubAssembler::name##Constant() {      \
-    return LoadRoot(Heap::k##rootName##RootIndex); \
+#define HEAP_CONSTANT_ACCESSOR(rootName, name)                  \
+  compiler::TNode<Object> CodeStubAssembler::name##Constant() { \
+    return LoadRoot(Heap::k##rootName##RootIndex);              \
   }
 HEAP_CONSTANT_LIST(HEAP_CONSTANT_ACCESSOR);
 #undef HEAP_CONSTANT_ACCESSOR
 
-#define HEAP_CONSTANT_TEST(rootName, name)            \
-  Node* CodeStubAssembler::Is##name(Node* value) {    \
-    return WordEqual(value, name##Constant());        \
-  }                                                   \
-  Node* CodeStubAssembler::IsNot##name(Node* value) { \
-    return WordNotEqual(value, name##Constant());     \
+#define HEAP_CONSTANT_TEST(rootName, name)               \
+  compiler::TNode<BoolT> CodeStubAssembler::Is##name(    \
+      SloppyTNode<Object> value) {                       \
+    return WordEqual(value, name##Constant());           \
+  }                                                      \
+  compiler::TNode<BoolT> CodeStubAssembler::IsNot##name( \
+      SloppyTNode<Object> value) {                       \
+    return WordNotEqual(value, name##Constant());        \
   }
 HEAP_CONSTANT_LIST(HEAP_CONSTANT_TEST);
 #undef HEAP_CONSTANT_TEST
@@ -215,7 +214,7 @@ Node* CodeStubAssembler::WordIsPowerOfTwo(Node* value) {
       IntPtrConstant(0));
 }
 
-Node* CodeStubAssembler::Float64Round(Node* x) {
+TNode<Float64T> CodeStubAssembler::Float64Round(SloppyTNode<Float64T> x) {
   Node* one = Float64Constant(1.0);
   Node* one_half = Float64Constant(0.5);
 
@@ -230,10 +229,10 @@ Node* CodeStubAssembler::Float64Round(Node* x) {
   Goto(&return_x);
 
   BIND(&return_x);
-  return var_x.value();
+  return TNode<Float64T>::UncheckedCast(var_x.value());
 }
 
-Node* CodeStubAssembler::Float64Ceil(Node* x) {
+TNode<Float64T> CodeStubAssembler::Float64Ceil(SloppyTNode<Float64T> x) {
   if (IsFloat64RoundUpSupported()) {
     return Float64RoundUp(x);
   }
@@ -282,10 +281,10 @@ Node* CodeStubAssembler::Float64Ceil(Node* x) {
   Goto(&return_x);
 
   BIND(&return_x);
-  return var_x.value();
+  return TNode<Float64T>::UncheckedCast(var_x.value());
 }
 
-Node* CodeStubAssembler::Float64Floor(Node* x) {
+TNode<Float64T> CodeStubAssembler::Float64Floor(SloppyTNode<Float64T> x) {
   if (IsFloat64RoundDownSupported()) {
     return Float64RoundDown(x);
   }
@@ -334,10 +333,10 @@ Node* CodeStubAssembler::Float64Floor(Node* x) {
   Goto(&return_x);
 
   BIND(&return_x);
-  return var_x.value();
+  return TNode<Float64T>::UncheckedCast(var_x.value());
 }
 
-Node* CodeStubAssembler::Float64RoundToEven(Node* x) {
+TNode<Float64T> CodeStubAssembler::Float64RoundToEven(SloppyTNode<Float64T> x) {
   if (IsFloat64RoundTiesEvenSupported()) {
     return Float64RoundTiesEven(x);
   }
@@ -365,10 +364,10 @@ Node* CodeStubAssembler::Float64RoundToEven(Node* x) {
   Goto(&done);
 
   BIND(&done);
-  return var_result.value();
+  return TNode<Float64T>::UncheckedCast(var_result.value());
 }
 
-Node* CodeStubAssembler::Float64Trunc(Node* x) {
+TNode<Float64T> CodeStubAssembler::Float64Trunc(SloppyTNode<Float64T> x) {
   if (IsFloat64RoundTruncateSupported()) {
     return Float64RoundTruncate(x);
   }
@@ -426,7 +425,7 @@ Node* CodeStubAssembler::Float64Trunc(Node* x) {
   Goto(&return_x);
 
   BIND(&return_x);
-  return var_x.value();
+  return TNode<Float64T>::UncheckedCast(var_x.value());
 }
 
 Node* CodeStubAssembler::SmiShiftBitsConstant() {
@@ -459,11 +458,11 @@ Node* CodeStubAssembler::SmiToFloat64(Node* value) {
   return ChangeInt32ToFloat64(SmiToWord32(value));
 }
 
-Node* CodeStubAssembler::SmiMax(Node* a, Node* b) {
+TNode<Smi> CodeStubAssembler::SmiMax(SloppyTNode<Smi> a, SloppyTNode<Smi> b) {
   return SelectTaggedConstant(SmiLessThan(a, b), b, a);
 }
 
-Node* CodeStubAssembler::SmiMin(Node* a, Node* b) {
+TNode<Smi> CodeStubAssembler::SmiMin(SloppyTNode<Smi> a, SloppyTNode<Smi> b) {
   return SelectTaggedConstant(SmiLessThan(a, b), a, b);
 }
 
@@ -527,7 +526,7 @@ Node* CodeStubAssembler::SmiMod(Node* a, Node* b) {
   Goto(&return_result);
 
   BIND(&return_result);
-  return var_result.value();
+  return TNode<Object>::UncheckedCast(var_result.value());
 }
 
 Node* CodeStubAssembler::SmiMul(Node* a, Node* b) {
@@ -1071,16 +1070,18 @@ Node* CodeStubAssembler::StoreAndTagSmi(Node* base, int offset, Node* value) {
   }
 }
 
-Node* CodeStubAssembler::LoadHeapNumberValue(Node* object) {
-  return LoadObjectField(object, HeapNumber::kValueOffset,
-                         MachineType::Float64());
+TNode<Float64T> CodeStubAssembler::LoadHeapNumberValue(
+    SloppyTNode<HeapNumber> object) {
+  return TNode<Float64T>::UncheckedCast(LoadObjectField(
+      object, HeapNumber::kValueOffset, MachineType::Float64()));
 }
 
 Node* CodeStubAssembler::LoadMap(Node* object) {
   return LoadObjectField(object, HeapObject::kMapOffset);
 }
 
-Node* CodeStubAssembler::LoadInstanceType(Node* object) {
+TNode<Int32T> CodeStubAssembler::LoadInstanceType(
+    SloppyTNode<HeapObject> object) {
   return LoadMapInstanceType(LoadMap(object));
 }
 
@@ -1130,8 +1131,9 @@ Node* CodeStubAssembler::LoadMapBitField3(Node* map) {
   return LoadObjectField(map, Map::kBitField3Offset, MachineType::Uint32());
 }
 
-Node* CodeStubAssembler::LoadMapInstanceType(Node* map) {
-  return LoadObjectField(map, Map::kInstanceTypeOffset, MachineType::Uint8());
+TNode<Int32T> CodeStubAssembler::LoadMapInstanceType(Node* map) {
+  return UncheckedCast<Int32T>(
+      LoadObjectField(map, Map::kInstanceTypeOffset, MachineType::Uint8()));
 }
 
 Node* CodeStubAssembler::LoadMapElementsKind(Node* map) {
@@ -2851,7 +2853,8 @@ Node* CodeStubAssembler::ChangeFloat64ToTagged(Node* value) {
   BIND(&if_valueisequal);
   {
     GotoIfNot(Word32Equal(value32, Int32Constant(0)), &if_valueisint32);
-    Branch(Int32LessThan(Float64ExtractHighWord32(value), Int32Constant(0)),
+    Branch(Int32LessThan(UncheckedCast<Int32T>(Float64ExtractHighWord32(value)),
+                         Int32Constant(0)),
            &if_valueisheapnumber, &if_valueisint32);
   }
   BIND(&if_valueisnotequal);
@@ -4204,14 +4207,14 @@ Node* CodeStubAssembler::StringFromCodePoint(Node* codepoint,
 
         // lead = (codepoint >> 10) + LEAD_OFFSET
         Node* lead =
-            Int32Add(WordShr(codepoint, Int32Constant(10)), lead_offset);
+            Int32Add(Word32Shr(codepoint, Int32Constant(10)), lead_offset);
 
         // trail = (codepoint & 0x3FF) + 0xDC00;
         Node* trail = Int32Add(Word32And(codepoint, Int32Constant(0x3FF)),
                                Int32Constant(0xDC00));
 
         // codpoint = (trail << 16) | lead;
-        codepoint = Word32Or(WordShl(trail, Int32Constant(16)), lead);
+        codepoint = Word32Or(Word32Shl(trail, Int32Constant(16)), lead);
         break;
       }
     }
@@ -4496,7 +4499,8 @@ Node* CodeStubAssembler::ToNumber(Node* context, Node* input) {
 }
 
 // ES#sec-touint32
-Node* CodeStubAssembler::ToUint32(Node* context, Node* input) {
+TNode<Object> CodeStubAssembler::ToUint32(SloppyTNode<Context> context,
+                                          SloppyTNode<Object> input) {
   Node* const float_zero = Float64Constant(0.0);
   Node* const float_two_32 = Float64Constant(static_cast<double>(1ULL << 32));
 
@@ -4595,10 +4599,11 @@ Node* CodeStubAssembler::ToUint32(Node* context, Node* input) {
 
   BIND(&out);
   CSA_ASSERT(this, IsNumber(var_result.value()));
-  return var_result.value();
+  return UncheckedCast<Object>(var_result.value());
 }
 
-Node* CodeStubAssembler::ToString(Node* context, Node* input) {
+TNode<String> CodeStubAssembler::ToString(SloppyTNode<Context> context,
+                                          SloppyTNode<Object> input) {
   Label is_number(this);
   Label runtime(this, Label::kDeferred), done(this);
   VARIABLE(result, MachineRepresentation::kTagged);
@@ -4632,7 +4637,7 @@ Node* CodeStubAssembler::ToString(Node* context, Node* input) {
   }
 
   BIND(&done);
-  return result.value();
+  return Cast(result.value());
 }
 
 Node* CodeStubAssembler::ToString_Inline(Node* const context,
@@ -4739,8 +4744,9 @@ Node* CodeStubAssembler::ToLength_Inline(Node* const context,
       MachineRepresentation::kTagged);
 }
 
-Node* CodeStubAssembler::ToInteger(Node* context, Node* input,
-                                   ToIntegerTruncationMode mode) {
+TNode<Object> CodeStubAssembler::ToInteger(SloppyTNode<Context> context,
+                                           SloppyTNode<Object> input,
+                                           ToIntegerTruncationMode mode) {
   // We might need to loop once for ToNumber conversion.
   VARIABLE(var_arg, MachineRepresentation::kTagged, input);
   Label loop(this, &var_arg), out(this);
@@ -4795,7 +4801,7 @@ Node* CodeStubAssembler::ToInteger(Node* context, Node* input,
 
   BIND(&out);
   CSA_SLOW_ASSERT(this, IsNumber(var_arg.value()));
-  return var_arg.value();
+  return UncheckedCast<Object>(var_arg.value());
 }
 
 Node* CodeStubAssembler::DecodeWord32(Node* word32, uint32_t shift,
