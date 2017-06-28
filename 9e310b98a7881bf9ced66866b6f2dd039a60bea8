@@ -22,6 +22,52 @@
       "revId": "9e310b98a7881bf9ced66866b6f2dd039a60bea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94c28bec_35005be4",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-28T12:04:08Z",
+      "side": 1,
+      "message": "nit: s/FixedArray/PropertyArray/ here?",
+      "range": {
+        "startLine": 596,
+        "startChar": 32,
+        "endLine": 596,
+        "endChar": 42
+      },
+      "revId": "9e310b98a7881bf9ced66866b6f2dd039a60bea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39eb2d6f_a3d0703d",
+        "filename": "src/objects.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-06-28T12:04:08Z",
+      "side": 1,
+      "message": "nit: Are the synchronized accessors still needed now that right-trimming is gone? I would vote to drop them.",
+      "range": {
+        "startLine": 3033,
+        "startChar": 13,
+        "endLine": 3033,
+        "endChar": 32
+      },
+      "revId": "9e310b98a7881bf9ced66866b6f2dd039a60bea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
