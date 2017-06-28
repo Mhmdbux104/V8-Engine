@@ -16,6 +16,24 @@
       "revId": "e9de55d595d9713d109851459ca7d7232033f864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1e948a_6aac4636",
+        "filename": "src/base/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176519
+      },
+      "writtenOn": "2017-06-28T10:55:25Z",
+      "side": 1,
+      "message": "IMO set noparent is supposed to be the exception, not the rule.",
+      "parentUuid": "82f20d58_69458cfb",
+      "revId": "e9de55d595d9713d109851459ca7d7232033f864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
