@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c3198c9d_3a7993ec",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-28T14:58:42Z",
+      "side": 1,
+      "message": "I think for the strict function map, yes, we can rely on the instance size being a runtime constant. I think it\u0027s possible for the instance size of JSPromise to change, though, as the initial map associated with the Promise function can presumably be changed. I don\u0027t know too much about this, though, so guidance from people more knowledgable would be great.\n\nI wholly agree that constants would be preferred if it does turn out to be possible.",
+      "parentUuid": "41c68d29_ac6775cc",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2f6cc56_06b1d0bd",
         "filename": "src/builtins/builtins-async-gen.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "764ab7af_a04de860",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-28T14:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2f6cc56_06b1d0bd",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c982410c_0be40cb5",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-28T14:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6db6f2ee_edc662c0",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a683d9d_6bf2b1c1",
         "filename": "src/builtins/builtins-async-gen.cc",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9c6752d5_5abf92f7",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-28T14:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a683d9d_6bf2b1c1",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20246837_f1c0f463",
         "filename": "src/builtins/builtins-async-gen.cc",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14953724_3cc7a81e",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-28T14:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20246837_f1c0f463",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
