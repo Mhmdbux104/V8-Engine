@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "91e1a31a_4e68e902",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 5859,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-28T11:32:53Z",
+      "side": 1,
+      "message": "For the sake of getting this CL in, let\u0027s do this in a follow-up CL.\nI think we should do this, especially in the assembler/CSA places this should make assumptions quite a bit more clear.",
+      "parentUuid": "b5b6582c_045ef330",
+      "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "033b1e01_7bfb387d",
         "filename": "src/objects-inl.h",
         "patchSetId": 19
