@@ -68,6 +68,30 @@
       "revId": "9e310b98a7881bf9ced66866b6f2dd039a60bea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd77136e_4b23e2e0",
+        "filename": "src/objects.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-06-28T12:34:06Z",
+      "side": 1,
+      "message": "They are still needed for concurrent marking. We can make them relaxed load/store instead of acquire/release load/store to improve performance. I will do that myself after this CL lands.",
+      "parentUuid": "39eb2d6f_a3d0703d",
+      "range": {
+        "startLine": 3033,
+        "startChar": 13,
+        "endLine": 3033,
+        "endChar": 32
+      },
+      "revId": "9e310b98a7881bf9ced66866b6f2dd039a60bea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
