@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "132718d1_85eb7b64",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-28T14:43:54Z",
+      "side": 1,
+      "message": "Could this be \nsuspend_count_ +\u003d node-\u003esuspend_count();\n? By moving suspend_count() to Suspend instead of YieldStar. But if I read this code correctly, then it does suspend_count_ +\u003d 5 for async yield*, while suspend_count() is 4 in this case. I am confused.",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e19de876_4ee616d4",
         "filename": "src/ast/ast-numbering.cc",
         "patchSetId": 1
@@ -13,6 +30,23 @@
       "writtenOn": "2017-06-27T17:09:48Z",
       "side": 1,
       "message": "TODO: use `IsAsyncGeneratorYield(node-\u003eflags())` to allow deleting another method",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d699c5_d35d50ca",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-28T14:43:54Z",
+      "side": 1,
+      "message": "I think kNoControl is no longer needed and can be removed. It was only used in the parser desugaring of yield*.",
       "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -81,6 +115,41 @@
       "writtenOn": "2017-06-27T17:09:48Z",
       "side": 1,
       "message": "TODO: is it really good to treat async generator yield* the same as async generator yield? (this is admittedly a redundant comment given it\u0027s in ast.h and bytecode-generator.cc too)",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06c7ceb6_fb232d90",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-28T14:43:54Z",
+      "side": 1,
+      "message": "Perhaps we should rename it to IsAsyncGeneratorYieldOrYieldStar, or, perhaps better, offer two such functions and call both if needed. Also, this is a code smell as it depends on the exact layout of the SuspendFlags and is going to break as soon as the enum is changed in any way.\n\nreturn flags \u003d\u003d kAsyncGeneratorYield || flags \u003d\u003d kAsyncGeneratorYieldStar;\n\nwould be more readable.",
+      "parentUuid": "3ccdae74_cfe24f51",
+      "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f1cb63_bd056b5f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-28T14:43:54Z",
+      "side": 1,
+      "message": "nit: RAII",
       "revId": "3e79e425620463cea0e7b178003caf1c0bb304b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
