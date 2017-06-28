@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "41e5bf5d_76d8eaa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-28T08:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62278783_e76375f4",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "3f1017ca8f7302c6c41e442aa31c4062c934a070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68728529_5d6cee41",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "12dda074_c27eba94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-28T08:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "723cf5a5_ac89775b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 174
+      },
+      "revId": "3f1017ca8f7302c6c41e442aa31c4062c934a070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9f8eb7_791fb5fb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "bc9f8eb7_791fb5fb",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "3f1017ca8f7302c6c41e442aa31c4062c934a070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4200d3ab_7b6e6d0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-06-28T08:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c304981d_3cd296f7",
       "range": {
         "startLine": 21,
         "startChar": 0,
