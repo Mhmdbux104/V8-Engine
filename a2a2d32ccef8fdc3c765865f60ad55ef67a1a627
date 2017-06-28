@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fca6e961_6c48514c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-28T07:51:07Z",
+      "side": 1,
+      "message": "I believe this incorrectly disallows non-identifier DestructuringAssignmentTargets such as \"foo.bar\" and \"arr[0]\". Please add (functional) tests for those cases to the mjsunit tests.\n\nIf I\u0027m right, I think this means you\u0027ll need to record errors for binding and assignment separately, and expression-\u003eIsValidReferenceExpression() is the predicate you can use to test for a valid destructuring assigment target.",
+      "revId": "a2a2d32ccef8fdc3c765865f60ad55ef67a1a627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
