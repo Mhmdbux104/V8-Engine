@@ -22,6 +22,30 @@
       "revId": "3c41aba2ab409367cabc7d46fbb581e5fd32bcae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07974f6_3e586525",
+        "filename": "tools/sanitizers/sancov_formatter.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-28T06:50:31Z",
+      "side": 1,
+      "message": "meh, will try to remember in the CL where I deprecate the default below.",
+      "parentUuid": "1f6e259d_9993fef0",
+      "range": {
+        "startLine": 342,
+        "startChar": 18,
+        "endLine": 342,
+        "endChar": 27
+      },
+      "revId": "3c41aba2ab409367cabc7d46fbb581e5fd32bcae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
