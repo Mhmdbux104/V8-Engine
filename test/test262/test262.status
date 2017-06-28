@@ -487,6 +487,71 @@
   # https://github.com/tc39/ecma262/pull/889
   'annexB/language/function-code/block-decl-func-skip-arguments': [FAIL],
 
+  # https://bugs.chromium.org/p/v8/issues/detail?id=6538
+  'built-ins/Array/prototype/unshift/throws-if-integer-limit-exceeded': [SKIP],
+  'built-ins/Array/prototype/reverse/length-exceeding-integer-limit-with-proxy': [FAIL],
+  'built-ins/Array/prototype/splice/create-species-length-exceeding-integer-limit': [FAIL],
+  'built-ins/Array/prototype/splice/throws-if-integer-limit-exceeded': [SKIP],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=6539
+  'built-ins/Number/prototype/toFixed/range': [FAIL],
+  'built-ins/Number/prototype/toPrecision/range': [FAIL],
+  'built-ins/Number/prototype/toExponential/range': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=6540
+  'language/statements/for/decl-async-fun': [FAIL],
+  'language/statements/for/decl-async-gen': [FAIL],
+  'language/statements/for-in/decl-async-fun': [FAIL],
+  'language/statements/for-in/decl-async-gen': [FAIL],
+  'language/statements/for-of/decl-async-fun': [FAIL],
+  'language/statements/for-of/decl-async-gen': [FAIL],
+  'language/statements/if/if-async-fun-no-else': [FAIL],
+  'language/statements/if/if-async-gen-no-else': [FAIL],
+  'language/statements/if/if-stmt-else-async-fun': [FAIL],
+  'language/statements/if/if-stmt-else-async-gen': [FAIL],
+  'language/statements/labeled/decl-async-function': [FAIL],
+  'language/statements/labeled/decl-async-generator': [FAIL],
+  'language/statements/while/decl-async-fun': [FAIL],
+  'language/statements/while/decl-async-gen': [FAIL],
+  'language/statements/with/decl-async-fun': [FAIL],
+  'language/statements/with/decl-async-gen': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=5855
+  'language/statements/for-await-of/async-func-decl-dstr-array-elem-init-let': [FAIL],
+  'language/statements/for-await-of/async-func-decl-dstr-array-elem-put-let': [FAIL],
+  'language/statements/for-await-of/async-gen-decl-dstr-array-elem-init-let': [FAIL],
+  'language/statements/for-await-of/async-gen-decl-dstr-array-elem-put-let': [FAIL],
+  'language/statements/for-await-of/async-gen-decl-dstr-array-elem-trlg-iter-elision-iter-abpt': [FAIL],
+  'language/statements/for-await-of/async-gen-decl-dstr-array-elem-trlg-iter-get-err': [FAIL],
+  'language/statements/for-await-of/async-gen-decl-dstr-array-elem-trlg-iter-list-nrml-close-null': [FAIL],
+  'language/statements/for-await-of/async-gen-decl-dstr-array-elem-trlg-iter-list-rtrn-close': [FAIL],
+  'language/statements/for-await-of/async-gen-decl-dstr-array-elem-trlg-iter-list-rtrn-close-err': [FAIL],
+  'language/statements/for-await-of/async-gen-decl-dstr-array-elem-trlg-iter-list-rtrn-close-null': [FAIL],
+  'language/statements/for-await-of/async-gen-decl-dstr-array-elem-trlg-iter-rest-rtrn-close-null': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=6541
+  'language/export/escaped-as-export-specifier': [FAIL],
+  'language/export/escaped-from': [FAIL],
+  'language/expressions/object/method-definition/escaped-get': [FAIL],
+  'language/expressions/object/method-definition/escaped-set': [FAIL],
+  'language/import/escaped-as-import-specifier': [FAIL],
+  'language/import/escaped-as-namespace-import': [FAIL],
+  'language/import/escaped-from': [FAIL],
+  'language/statements/for-await-of/escaped-of': [FAIL],
+  'language/statements/for-of/escaped-of': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=6542
+  'built-ins/Array/prototype/sort/comparefn-nonfunction-call-throws': [FAIL],
+  'built-ins/TypedArray/prototype/sort/comparefn-nonfunction-call-throws': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=6543
+  'language/statements/labeled/value-await-non-module-escaped': [FAIL],
+  'language/statements/labeled/value-yield-non-strict-escaped': [FAIL],
+
+  # https://chromium-review.googlesource.com/c/553617
+  'language/statements/async-function/let-newline-await-in-async-function': [FAIL],
+  'language/statements/let/syntax/let-newline-yield-in-generator-function': [FAIL],
+
   ############################ INVALID TESTS #############################
 
   # Test makes unjustified assumptions about the number of calls to SortCompare.
@@ -504,6 +569,10 @@
   # https://bugs.chromium.org/p/v8/issues/detail?id=5449
   'built-ins/Date/prototype/setFullYear/new-value-time-clip': [PASS, FAIL],
   'built-ins/Date/prototype/setMonth/new-value-time-clip': [PASS, FAIL],
+
+  # https://github.com/tc39/test262/issues/1082
+  'language/statements/for-of/dstr-obj-rest-computed-property': [SKIP],
+  'language/expressions/assignment/dstr-obj-rest-computed-property': [SKIP],
 
   ############################ SKIPPED TESTS #############################
 
