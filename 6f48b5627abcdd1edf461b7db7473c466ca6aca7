@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "980fb316_4e0aa678",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 5850,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-28T06:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6601c93_738e5c10",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2566a491_fe61e56e",
         "filename": "src/objects-inl.h",
         "patchSetId": 17
@@ -195,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "0e605347_b09fa7e8",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 5853,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-28T06:46:13Z",
+      "side": 1,
+      "message": "That\u0027s not true because returning an empty fixed array would mean that the property_array() return type is no longer PropertyArray, but Object, which means the caller would have to do a check and then cast.",
+      "parentUuid": "b9e6257c_a5047ad3",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "078373cf_fc0acbd1",
         "filename": "src/objects-inl.h",
         "patchSetId": 17
@@ -212,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "7273b974_2ee38b53",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 5856,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-28T06:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "078373cf_fc0acbd1",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d55fefd_6ce7273d",
         "filename": "src/objects-inl.h",
         "patchSetId": 17
@@ -226,6 +280,24 @@
       "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e35155b_31a1c46d",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 5861,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-28T06:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d55fefd_6ce7273d",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

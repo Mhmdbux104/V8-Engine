@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "99cf661d_81a5295b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3350,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-28T06:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3894da5_5f06048c",
+      "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b57562b4_b7fa218f",
         "filename": "src/objects-inl.h",
         "patchSetId": 19
@@ -48,6 +66,24 @@
       "writtenOn": "2017-06-27T15:30:55Z",
       "side": 1,
       "message": "please rename the properties accessor to properties_or_hash to make the contract clearer (plus change kPropertiesOffset to kPropertiesOrHashOffset).",
+      "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b6582c_045ef330",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 5859,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-28T06:46:13Z",
+      "side": 1,
+      "message": "This change is going to touch all the backends and CSA. Are you sure about this?",
+      "parentUuid": "b57562b4_b7fa218f",
       "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "517a75f9_4a217ca3",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 5863,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-28T06:46:13Z",
+      "side": 1,
+      "message": "But we don\u0027t have an empty_property_array..? I changed to using an empty_fixed_array as you wanted (this is exactly why I wanted an empty_property_array :P)",
+      "parentUuid": "033b1e01_7bfb387d",
+      "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1133a02_9b809af9",
         "filename": "src/objects.cc",
         "patchSetId": 19
@@ -85,6 +139,24 @@
       "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a2ffb81_eb7867e3",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3676,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-28T06:46:13Z",
+      "side": 1,
+      "message": "Thanks for the explanation, Toon. Updated",
+      "parentUuid": "f1133a02_9b809af9",
+      "revId": "53ead7ea09a45ed20e33b29defea399cb1fd2ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
