@@ -70,33 +70,187 @@ bool HaveSameSourceRange(const CoverageBlock& lhs, const CoverageBlock& rhs) {
   return lhs.start == rhs.start && lhs.end == rhs.end;
 }
 
-void MergeDuplicateSingletons(std::vector<CoverageBlock>& blocks) {
-  int from = 1;
-  int to = 1;
-  while (from < static_cast<int>(blocks.size())) {
-    CoverageBlock& prev_block = blocks[to - 1];
-    CoverageBlock& this_block = blocks[from];
+// A utility class to make passes over block coverage ranges easier.
+// Supports in-place editing and deletion.
+class CoverageBlockIterator {
+ public:
+  explicit CoverageBlockIterator(CoverageFunction* function)
+      : function_(function),
+        ended_(false),
+        delete_current_(false),
+        read_index_(-1),
+        write_index_(-1) {
+    DCHECK(std::is_sorted(function->blocks.begin(), function->blocks.end(),
+                          CompareCoverageBlock));
+  }
+
+  bool HasNext() const {
+    return read_index_ + 1 < static_cast<int>(function_->blocks.size());
+  }
+
+  bool Next() {
+    if (!HasNext()) {
+      if (!ended_) MaybeWriteCurrent();
+      ended_ = true;
+      return false;
+    }
+
+    MaybeWriteCurrent();
+
+    if (read_index_ == -1) {
+      nesting_stack_.emplace_back(function_->start, function_->end,
+                                  function_->count);
+    } else {
+      if (!delete_current_) nesting_stack_.emplace_back(GetBlock());
+      delete_current_ = false;
+    }
+
+    read_index_++;
+
+    CoverageBlock& block = GetBlock();
+    while (nesting_stack_.size() > 1 &&
+           nesting_stack_.back().end <= block.start) {
+      nesting_stack_.pop_back();
+    }
+
+    DCHECK_IMPLIES(block.start >= function_->end,
+                   block.end == kNoSourcePosition);
+    DCHECK_NE(block.start, kNoSourcePosition);
+    DCHECK_LE(block.end, GetParent().end);
+
+    return true;
+  }
+
+  CoverageBlock& GetBlock() {
+    DCHECK_NE(read_index_, -1);
+    return function_->blocks[read_index_];
+  }
+
+  CoverageBlock& GetNextBlock() {
+    DCHECK_NE(read_index_, -1);
+    DCHECK(HasNext());
+    return function_->blocks[read_index_ + 1];
+  }
+
+  CoverageBlock& GetParent() {
+    DCHECK_NE(read_index_, -1);
+    return nesting_stack_.back();
+  }
+
+  bool HasSiblingOrChild() {
+    return HasNext() && GetNextBlock().start < GetParent().end;
+  }
+
+  CoverageBlock& GetSiblingOrChild() {
+    DCHECK(HasSiblingOrChild());
+    return GetNextBlock();
+  }
+
+  void DeleteBlock() {
+    DCHECK(!delete_current_);
+    delete_current_ = true;
+  }
+
+  void Finalize() {
+    while (Next()) {
+      // Just iterate to the end.
+    }
+    function_->blocks.resize(write_index_);
+    DCHECK(std::is_sorted(function_->blocks.begin(), function_->blocks.end(),
+                          CompareCoverageBlock));
+  }
+
+ private:
+  void MaybeWriteCurrent() {
+    if (delete_current_) return;
+    if (read_index_ >= 0 && write_index_ != read_index_) {
+      function_->blocks[write_index_] = function_->blocks[read_index_];
+    }
+    write_index_++;
+  }
+
+  CoverageFunction* function_;
+  std::vector<CoverageBlock> nesting_stack_;
+  bool ended_;
+  bool delete_current_;
+  int read_index_;
+  int write_index_;
+};
+
+void MergeDuplicateSingletons(CoverageFunction* function) {
+  CoverageBlockIterator iter(function);
+
+  while (iter.Next() && iter.HasNext()) {
+    CoverageBlock& block = iter.GetBlock();
+    CoverageBlock& next_block = iter.GetNextBlock();
 
     // Identical ranges should only occur through singleton ranges. Consider the
     // ranges for `for (.) break;`: continuation ranges for both the `break` and
     // `for` statements begin after the trailing semicolon.
     // Such ranges are merged and keep the maximal execution count.
-    if (HaveSameSourceRange(prev_block, this_block)) {
-      DCHECK_EQ(kNoSourcePosition, this_block.end);  // Singleton range.
-      prev_block.count = std::max(prev_block.count, this_block.count);
-      from++;  // Do not advance {to} cursor.
-      continue;
-    }
+    if (!HaveSameSourceRange(block, next_block)) continue;
 
-    DCHECK(!HaveSameSourceRange(prev_block, this_block));
-
-    // Copy if necessary.
-    if (from != to) blocks[to] = blocks[from];
-
-    from++;
-    to++;
+    DCHECK_EQ(kNoSourcePosition, block.end);  // Singleton range.
+    next_block.count = std::max(block.count, next_block.count);
+    iter.DeleteBlock();
   }
-  blocks.resize(to);
+
+  iter.Finalize();
+}
+
+void FilterEmptyRanges(CoverageFunction* function) {
+  CoverageBlockIterator iter(function);
+
+  while (iter.Next()) {
+    CoverageBlock& block = iter.GetBlock();
+    if (block.start == block.end) iter.DeleteBlock();
+  }
+
+  iter.Finalize();
+}
+
+void ClampToBinary(CoverageFunction* function) {
+  CoverageBlockIterator iter(function);
+
+  while (iter.Next()) {
+    CoverageBlock& block = iter.GetBlock();
+    if (block.count > 0) block.count = 1;
+  }
+}
+
+void MergeNestedAndConsecutiveRanges(CoverageFunction* function) {
+  CoverageBlockIterator iter(function);
+
+  while (iter.Next()) {
+    CoverageBlock& block = iter.GetBlock();
+    CoverageBlock& parent = iter.GetParent();
+
+    if (parent.count == block.count) {
+      iter.DeleteBlock();
+    } else if (iter.HasSiblingOrChild()) {
+      CoverageBlock& sibling = iter.GetSiblingOrChild();
+      if (sibling.start == block.end && sibling.count == block.count) {
+        // Best-effort: this pass may miss mergeable siblings in the presence of
+        // child blocks.
+        sibling.start = block.start;
+        iter.DeleteBlock();
+      }
+    }
+  }
+
+  iter.Finalize();
+}
+
+void FilterUncoveredRanges(CoverageFunction* function) {
+  CoverageBlockIterator iter(function);
+
+  while (iter.Next()) {
+    CoverageBlock& block = iter.GetBlock();
+    CoverageBlock& parent = iter.GetParent();
+    if (block.count == 0 && parent.count == 0) iter.DeleteBlock();
+  }
+
+  iter.Finalize();
 }
 
 std::vector<CoverageBlock> GetSortedBlockData(Isolate* isolate,
@@ -122,12 +276,6 @@ std::vector<CoverageBlock> GetSortedBlockData(Isolate* isolate,
   // Sort according to the block nesting structure.
   std::sort(result.begin(), result.end(), CompareCoverageBlock);
 
-  // Remove duplicate singleton ranges, keeping the max count.
-  MergeDuplicateSingletons(result);
-
-  // TODO(jgruber): Merge consecutive ranges with identical counts, remove empty
-  // ranges.
-
   return result;
 }
 
@@ -148,53 +296,70 @@ void ResetAllBlockCounts(SharedFunctionInfo* shared) {
 // ranges that end at the next sibling range or the end of the parent
 // range, whichever comes first.
 void RewritePositionSingletonsToRanges(CoverageFunction* function) {
-  std::vector<SourceRange> nesting_stack;
-  nesting_stack.emplace_back(function->start, function->end);
+  CoverageBlockIterator iter(function);
 
-  const int blocks_count = static_cast<int>(function->blocks.size());
-  for (int i = 0; i < blocks_count; i++) {
-    CoverageBlock& block = function->blocks[i];
-
-    if (block.start >= function->end) {
-      // Continuation singletons past the end of the source file.
-      DCHECK_EQ(block.end, kNoSourcePosition);
-      nesting_stack.resize(1);
-      break;
-    }
-
-    while (nesting_stack.back().end <= block.start) {
-      nesting_stack.pop_back();
-    }
-
-    const SourceRange& parent_range = nesting_stack.back();
-
-    DCHECK_NE(block.start, kNoSourcePosition);
-    DCHECK_LE(block.end, parent_range.end);
+  while (iter.Next()) {
+    CoverageBlock& block = iter.GetBlock();
+    CoverageBlock& parent = iter.GetParent();
 
     if (block.end == kNoSourcePosition) {
       // The current block ends at the next sibling block (if it exists) or the
       // end of the parent block otherwise.
-      if (i < blocks_count - 1 &&
-          function->blocks[i + 1].start < parent_range.end) {
-        block.end = function->blocks[i + 1].start;
-      } else {
-        block.end = parent_range.end;
-      }
-    }
-
-    if (i < blocks_count - 1) {
-      nesting_stack.emplace_back(block.start, block.end);
+      block.end = iter.HasSiblingOrChild() ? iter.GetSiblingOrChild().start
+                                           : parent.end;
     }
   }
+}
 
-  DCHECK_EQ(1, nesting_stack.size());
+bool IsBlockMode(debug::Coverage::Mode mode) {
+  switch (mode) {
+    case debug::Coverage::kBlockBinary:
+    case debug::Coverage::kBlockCount:
+      return true;
+    default:
+      return false;
+  }
+}
+
+void CollectBlockCoverage(Isolate* isolate, CoverageFunction* function,
+                          SharedFunctionInfo* info,
+                          debug::Coverage::Mode mode) {
+  DCHECK(FLAG_block_coverage);
+  DCHECK(IsBlockMode(mode));
+
+  function->has_block_coverage = true;
+  function->blocks = GetSortedBlockData(isolate, info);
+
+  // Remove duplicate singleton ranges, keeping the max count.
+  MergeDuplicateSingletons(function);
+
+  // Rewrite all singletons (created e.g. by continuations and unconditional
+  // control flow) to ranges.
+  RewritePositionSingletonsToRanges(function);
+
+  // Merge nested and consecutive ranges with identical counts.
+  MergeNestedAndConsecutiveRanges(function);
+
+  // Filter out ranges with count == 0 unless the immediate parent range has
+  // a count != 0.
+  FilterUncoveredRanges(function);
+
+  // Filter out ranges of zero length.
+  FilterEmptyRanges(function);
+
+  // If in binary mode, only report counts of 0/1.
+  if (mode == debug::Coverage::kBlockBinary) ClampToBinary(function);
+
+  // Reset all counters on the DebugInfo to zero.
+  ResetAllBlockCounts(info);
 }
 }  // anonymous namespace
 
 Coverage* Coverage::CollectPrecise(Isolate* isolate) {
   DCHECK(!isolate->is_best_effort_code_coverage());
   Coverage* result = Collect(isolate, isolate->code_coverage_mode());
-  if (isolate->is_precise_binary_code_coverage()) {
+  if (isolate->is_precise_binary_code_coverage() ||
+      isolate->is_block_binary_code_coverage()) {
     // We do not have to hold onto feedback vectors for invocations we already
     // reported. So we can reset the list.
     isolate->SetCodeCoverageList(*ArrayList::New(isolate, 0));
@@ -213,6 +378,7 @@ Coverage* Coverage::Collect(Isolate* isolate,
   const bool reset_count = collectionMode != v8::debug::Coverage::kBestEffort;
 
   switch (isolate->code_coverage_mode()) {
+    case v8::debug::Coverage::kBlockBinary:
     case v8::debug::Coverage::kBlockCount:
     case v8::debug::Coverage::kPreciseBinary:
     case v8::debug::Coverage::kPreciseCount: {
@@ -286,6 +452,7 @@ Coverage* Coverage::Collect(Isolate* isolate,
           case v8::debug::Coverage::kBlockCount:
           case v8::debug::Coverage::kPreciseCount:
             break;
+          case v8::debug::Coverage::kBlockBinary:
           case v8::debug::Coverage::kPreciseBinary:
             count = info->has_reported_binary_coverage() ? 0 : 1;
             info->set_has_reported_binary_coverage(true);
@@ -303,14 +470,10 @@ Coverage* Coverage::Collect(Isolate* isolate,
         nesting.push_back(functions->size());
         functions->emplace_back(start, end, count, name);
 
-        if (FLAG_block_coverage && info->HasCoverageInfo()) {
+        if (FLAG_block_coverage && IsBlockMode(collectionMode) &&
+            info->HasCoverageInfo()) {
           CoverageFunction* function = &functions->back();
-          function->has_block_coverage = true;
-          function->blocks = GetSortedBlockData(isolate, info);
-          RewritePositionSingletonsToRanges(function);
-          // TODO(jgruber): Filter empty block ranges with empty parent ranges.
-          // We should probably unify handling of function & block ranges.
-          if (reset_count) ResetAllBlockCounts(info);
+          CollectBlockCoverage(isolate, function, info, collectionMode);
         }
       }
     }
@@ -327,6 +490,7 @@ void Coverage::SelectMode(Isolate* isolate, debug::Coverage::Mode mode) {
       if (FLAG_block_coverage) isolate->debug()->RemoveAllCoverageInfos();
       isolate->SetCodeCoverageList(isolate->heap()->undefined_value());
       break;
+    case debug::Coverage::kBlockBinary:
     case debug::Coverage::kBlockCount:
     case debug::Coverage::kPreciseBinary:
     case debug::Coverage::kPreciseCount: {
