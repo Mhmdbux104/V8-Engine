@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a2518d9e_9d8e8955",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-28T13:48:05Z",
+      "side": 1,
+      "message": "I added the \"experimental\" because this is the way to tell the JS fuzzer that it should not use this flag. There is no other reason, and as soon as streaming compilation is feature complete, I want to rename the flag.",
+      "parentUuid": "028f131e_106c42d2",
+      "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc51605c_3d169e5c",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-27T17:48:52Z",
       "side": 1,
       "message": "wouldn\u0027t we rather take the lock outside here, once? I assume when we do streaming, we\u0027ll call this for batches of functions (at least one). If we require the lock be taken outside, in the worst case the number of times it\u0027s taken is equal to the number of functions, and has potential for better cases - think of small functions arriving late in the download, in large batches (assuming good connection).",
+      "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4346341b_0a236d18",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-28T13:48:05Z",
+      "side": 1,
+      "message": "There is some truth in that. I will think about it.",
+      "parentUuid": "fc51605c_3d169e5c",
       "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "4b436618_6cddf5af",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-28T13:48:05Z",
+      "side": 1,
+      "message": "counting does not work when the size of the compilation_units_ container may change over time. Assume the following scenario:\n* size of compilation_units_ is 10\n* background tasks increase the counter up to 12, i.e. 3 tasks detect that compilation_units_ is empty and they finish without doing any compilation.\n* more compilation units are added to compilation_units_, up to a count of 15.\n* a background task increases the counter to 13, thereby compiles unit-13. compilation units 10, 11, and 12 do not get compiled.\n\nThis scenario does not exist at the moment because the container is initialized exactly once, but with streaming compilation this assumption does not hold anymore.",
+      "parentUuid": "fed06873_01363f43",
+      "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c7852bc_26a90a3d",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 1
@@ -81,6 +135,24 @@
       "writtenOn": "2017-06-27T17:48:52Z",
       "side": 1,
       "message": "Can you check the memory usage difference introduced by queue? If it uses a wrapper with pointers, times 200K - type orders of magnitude, we get MB-orders of magnitude overhead.\n\nIf that is the case, we can use a ring buffer. Alternatively - and for the orthogonal motivation of increasing entropy - could we use a randomizing buffer like we use for {executed_units_}?\n\nPossibly for a different CL though - unless the mem usage difference makes this higher priority.",
+      "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf3e4402_2da1ac4a",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-28T13:48:05Z",
+      "side": 1,
+      "message": "The memory consumption does not increase significantly. The reason is that std::queue uses std::deque as its default container and not std::list. \n\nI wonder if we should stop initializing all compilation units in the beginning anyways, and only add compilation units in batches.",
+      "parentUuid": "6c7852bc_26a90a3d",
       "revId": "6e3416d188c7007caefb03ce25973f0c28ed84b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
