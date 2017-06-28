@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41c68d29_ac6775cc",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-28T10:20:32Z",
+      "side": 1,
+      "message": "What do you think about doing the PointerSize multiplication here? Then we don\u0027t need the ElementOffsetFromIndex and the repeated multiplication in line 67 and 122 below.\n\nIMHO a big comment around CSA::LoadMapInstanceSize clarifying that it returns the size *in nr of pointers* (unlike Map::instance_size(), which returns the size in bytes) would also be helpful.\n\nAnd on second thought, the instance sizes are bootstrap-time constants, no? Maybe the best solution is:\n\nfunction_size \u003d isolate()-\u003estrict_function_without_prototype_map()-\u003einstance_size();\npromise_size \u003d ...\n\nint kClosureContextOffset \u003d 0;\nint kWrappedValueOffset \u003d kClosureContextOffset + context_size;\nint kThrowawayOffset \u003d kWrappedValueOffset + promise_size\n\n...\n\nthrowaway \u003d InnerAllocate(base_ptr, kThrowawayOffset)",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2f6cc56_06b1d0bd",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-28T10:20:32Z",
+      "side": 1,
+      "message": "Please extract this to a function that can be reused by CreatePromiseContext.",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db6f2ee_edc662c0",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-28T10:20:32Z",
+      "side": 1,
+      "message": "Could we move this to a private AsyncBuiltinsAssembler helper instead?",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a683d9d_6bf2b1c1",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-28T10:20:32Z",
+      "side": 1,
+      "message": "Nit: Maybe it\u0027d be simpler to base all these InnerAllocate calls off the initially allocated pointer and built an offset table?",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20246837_f1c0f463",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-06-28T10:20:32Z",
+      "side": 1,
+      "message": "Nit: The out label is usually just before returning from the function. I\u0027d suggest something like:\n\n{\n  Label next(this);\n  GotoIfNot(..., \u0026next);\n  ...\n  BIND(\u0026next);\n}",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
