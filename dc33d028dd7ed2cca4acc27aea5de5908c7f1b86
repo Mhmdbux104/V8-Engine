@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5287c2cc_9a6dee37",
+        "filename": "src/mips/deoptimizer-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1212320
+      },
+      "writtenOn": "2017-06-28T09:14:32Z",
+      "side": 1,
+      "message": "kMaxEntriesBranchReach for r6 is now bigger so this DCHECK may be invalid. But as I understand we still need int16 value here so maybe check is_int16(count()) in if above as well?",
+      "revId": "dc33d028dd7ed2cca4acc27aea5de5908c7f1b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d08df25d_aa929220",
+        "filename": "src/mips/deoptimizer-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1212320
+      },
+      "writtenOn": "2017-06-28T09:14:32Z",
+      "side": 1,
+      "message": "If the above is correct, should we still not reach this for r6?",
+      "revId": "dc33d028dd7ed2cca4acc27aea5de5908c7f1b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb09bf2_8332bf05",
+        "filename": "src/mips64/deoptimizer-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1212320
+      },
+      "writtenOn": "2017-06-28T09:14:32Z",
+      "side": 1,
+      "message": "Same as for mips32.",
+      "revId": "dc33d028dd7ed2cca4acc27aea5de5908c7f1b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
