@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e317b528_1674ca4c",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T00:41:47Z",
+      "side": 1,
+      "message": "Nit: a comment on top of this guy, to clarify its role.",
+      "revId": "14317e6172a7458d6e085d75373afe02d23d5b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d95d9867_342752f9",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T00:41:47Z",
+      "side": 1,
+      "message": "Nit: rather than checking inside here, let the caller write the CHECK, and just have a boolean here, or a const accessor to compiler_. My argument is that \"this fits with how it\u0027s done elsewhere\" (i.e. you see the function clarifying its invariants, not calling somebody else to do so)",
+      "revId": "14317e6172a7458d6e085d75373afe02d23d5b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
