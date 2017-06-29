@@ -199,7 +199,7 @@ const char* IntToCString(int n, Vector<char> buffer) {
 char* DoubleToFixedCString(double value, int f) {
   const int kMaxDigitsBeforePoint = 21;
   const double kFirstNonFixed = 1e21;
-  const int kMaxDigitsAfterPoint = 20;
+  const int kMaxDigitsAfterPoint = 100;
   DCHECK(f >= 0);
   DCHECK(f <= kMaxDigitsAfterPoint);
 
@@ -300,7 +300,7 @@ static char* CreateExponentialRepresentation(char* decimal_rep,
 
 
 char* DoubleToExponentialCString(double value, int f) {
-  const int kMaxDigitsAfterPoint = 20;
+  const int kMaxDigitsAfterPoint = 100;
   // f might be -1 to signal that f was undefined in JavaScript.
   DCHECK(f >= -1 && f <= kMaxDigitsAfterPoint);
 
@@ -346,7 +346,7 @@ char* DoubleToExponentialCString(double value, int f) {
 
 char* DoubleToPrecisionCString(double value, int p) {
   const int kMinimalDigits = 1;
-  const int kMaximalDigits = 21;
+  const int kMaximalDigits = 100;
   DCHECK(p >= kMinimalDigits && p <= kMaximalDigits);
   USE(kMinimalDigits);
 
