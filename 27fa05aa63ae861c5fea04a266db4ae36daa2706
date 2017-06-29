@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "23083e7c_4ccd3ad5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T18:22:09Z",
+      "side": 1,
+      "message": "OK, but... is it coming on the main thread, or somewhere else?",
+      "parentUuid": "bd47767f_35ee2768",
+      "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ab9c7bd_0a77672c",
         "filename": "src/wasm/compilation-manager.h",
         "patchSetId": 2
