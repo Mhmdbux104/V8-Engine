@@ -8,28 +8,38 @@
 namespace v8 {
 namespace base {
 
+// TODO(clemensh): Replace by std::index_sequence once we can use C++14.
+template <size_t... Indexes>
+struct index_sequence {};
+
 namespace detail {
 
-// make_array_helper statically iteratively creates the index list 0 .. Size-1.
-// A specialization for the base case (first index is 0) finally constructs the
-// array.
-// TODO(clemensh): Use std::index_sequence once we have C++14 support.
-template <class Function, std::size_t... Indexes>
-struct make_array_helper;
+template <size_t L, size_t U, size_t... Indexes>
+struct make_index_sequence_helper
+    : public make_index_sequence_helper<L + 1, U, Indexes..., L> {};
 
-template <class Function, std::size_t... Indexes>
-struct make_array_helper<Function, 0, Indexes...> {
-  constexpr static auto make_array(Function f)
-      -> std::array<decltype(f(std::size_t{0})), sizeof...(Indexes) + 1> {
-    return {{f(0), f(Indexes)...}};
-  }
-};
-
-template <class Function, std::size_t FirstIndex, std::size_t... Indexes>
-struct make_array_helper<Function, FirstIndex, Indexes...>
-    : make_array_helper<Function, FirstIndex - 1, FirstIndex, Indexes...> {};
+template <size_t L, size_t... Indexes>
+struct make_index_sequence_helper<L, L, Indexes...>
+    : public index_sequence<Indexes...> {};
 
 }  // namespace detail
+
+template <size_t N>
+using make_index_sequence = detail::make_index_sequence_helper<0, N>;
+
+// base::make_array: Create an array of fixed length, initialized by a function.
+// The content of the array is created by calling the function each index in the
+// passed index sequence.
+// Example usage to create the array {8, 2, 6}:
+//   std::array<int, 3> arr = base::make_array<>(
+//       [](std::size_t i) { return static_cast<int>(2 * i); },
+//       base::index_sequence<4, 1, 3>{});
+// The resulting array will be constexpr if the passed function is constexpr.
+template <class Function, size_t... Indexes>
+constexpr auto make_array(Function f, index_sequence<Indexes...> indexes)
+    -> std::array<decltype(f(std::size_t{0})), sizeof...(Indexes)> {
+  return {{f(Indexes)...}};
+}
 
 // base::make_array: Create an array of fixed length, initialized by a function.
 // The content of the array is created by calling the function with 0 .. Size-1.
@@ -40,8 +50,7 @@ struct make_array_helper<Function, FirstIndex, Indexes...>
 template <std::size_t Size, class Function>
 constexpr auto make_array(Function f)
     -> std::array<decltype(f(std::size_t{0})), Size> {
-  static_assert(Size > 0, "Can only create non-empty arrays");
-  return detail::make_array_helper<Function, Size - 1>::make_array(f);
+  return make_array(f, make_index_sequence<Size>{});
 }
 
 // base::make_unique<T>: Construct an object of type T and wrap it in a
