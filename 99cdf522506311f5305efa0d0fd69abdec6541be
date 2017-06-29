@@ -51,6 +51,24 @@
       "revId": "99cdf522506311f5305efa0d0fd69abdec6541be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ea28fd_6368be7c",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-06-29T16:54:10Z",
+      "side": 1,
+      "message": "I take the last one back. The other green bots I saw, don\u0027t run test262. So it was just asan. Maybe also add some extra trybots, e.g. tsan, msan, etc?",
+      "parentUuid": "275afb48_40b26688",
+      "revId": "99cdf522506311f5305efa0d0fd69abdec6541be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
