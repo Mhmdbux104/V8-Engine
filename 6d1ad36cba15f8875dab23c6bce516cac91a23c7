@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6fd419d_9883aa73",
+        "filename": "src/objects.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-29T16:44:40Z",
+      "side": 1,
+      "message": "+1 on decent comments, nice!",
+      "revId": "6d1ad36cba15f8875dab23c6bce516cac91a23c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
