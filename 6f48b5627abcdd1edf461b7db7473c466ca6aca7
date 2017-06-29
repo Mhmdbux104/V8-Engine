@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "caec5524_441ce92c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-29T09:12:50Z",
+      "side": 1,
+      "message": "GetPropertyArrayAllocationSize?",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce89efa4_6aa1e3e4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-29T09:12:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be as generic since we\u0027ll always fill it with undefined.",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f60e05d_342010a6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2558,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-29T09:12:50Z",
+      "side": 1,
+      "message": "CopyPropertyArrayValues to avoid confusion with element backing stores?",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26710725_3addc4c4",
         "filename": "src/heap/object-stats.cc",
         "patchSetId": 17
@@ -34,6 +85,23 @@
       "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "462b13bf_324d310d",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3451,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-06-29T09:12:50Z",
+      "side": 1,
+      "message": "What about renaming element to value or property to indicate we\u0027re not talking about indexed properties?",
+      "revId": "6f48b5627abcdd1edf461b7db7473c466ca6aca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
