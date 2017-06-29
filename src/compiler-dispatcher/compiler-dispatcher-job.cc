@@ -179,6 +179,58 @@ bool CompilerDispatcherJob::IsAssociatedWith(
   return *shared_ == *shared;
 }
 
+void CompilerDispatcherJob::StepNextOnMainThread() {
+  switch (status()) {
+    case CompileJobStatus::kInitial:
+      PrepareToParseOnMainThread();
+      break;
+
+    case CompileJobStatus::kReadyToParse:
+      Parse();
+      break;
+
+    case CompileJobStatus::kParsed:
+      FinalizeParsingOnMainThread();
+      break;
+
+    case CompileJobStatus::kReadyToAnalyze:
+      AnalyzeOnMainThread();
+      break;
+
+    case CompileJobStatus::kAnalyzed:
+      PrepareToCompileOnMainThread();
+      break;
+
+    case CompileJobStatus::kReadyToCompile:
+      Compile();
+      break;
+
+    case CompileJobStatus::kCompiled:
+      FinalizeCompilingOnMainThread();
+      break;
+
+    case CompileJobStatus::kFailed:
+    case CompileJobStatus::kDone:
+      break;
+  }
+}
+
+void CompilerDispatcherJob::StepNextOnBackgroundThread() {
+  DCHECK(CanRunOnAnyThread());
+  switch (status()) {
+    case CompileJobStatus::kReadyToParse:
+      Parse();
+      break;
+
+    case CompileJobStatus::kReadyToCompile:
+      Compile();
+      break;
+
+    default:
+      UNREACHABLE();
+  }
+}
+
 void CompilerDispatcherJob::PrepareToParseOnMainThread() {
   DCHECK(ThreadId::Current().Equals(isolate_->thread_id()));
   DCHECK(status() == CompileJobStatus::kInitial);
