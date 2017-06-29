@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "028200cf_3a80a412",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T00:54:30Z",
+      "side": 1,
+      "message": "So there\u0027s no confusion, the comment should add \"no exceptions\" as something that can be. \"Either\" kind of suggests \"xor\".",
+      "revId": "3f91398db47a34b71cc135ece9c1dc0bfa9dbb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda0ad27_637058d4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T00:54:30Z",
+      "side": 1,
+      "message": "OK, this is more clear. Thanks!",
+      "revId": "3f91398db47a34b71cc135ece9c1dc0bfa9dbb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9db8605_9743c35c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T00:54:30Z",
+      "side": 1,
+      "message": "Side note, I don\u0027t fully get why we have Reset, it\u0027s not like we want to reuse the thrower. Should we think to replace it with a \"invalidate\"? Anyway, different CL/topic.",
+      "revId": "3f91398db47a34b71cc135ece9c1dc0bfa9dbb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bc3d7d9_af392524",
+        "filename": "src/wasm/wasm-result.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T00:54:30Z",
+      "side": 1,
+      "message": "+1",
+      "revId": "3f91398db47a34b71cc135ece9c1dc0bfa9dbb65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
