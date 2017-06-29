@@ -16,6 +16,24 @@
       "revId": "9e5e3aff96b9613bb97dcfeebe8f280cbb7caf7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479d524d_a155a3a9",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3790,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:56:20Z",
+      "side": 0,
+      "message": "Yeah, that\u0027s what I was thinking, but I wanted to make sure.",
+      "parentUuid": "217ca0e5_a9449a39",
+      "revId": "9e5e3aff96b9613bb97dcfeebe8f280cbb7caf7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
