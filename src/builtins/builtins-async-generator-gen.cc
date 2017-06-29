@@ -422,8 +422,8 @@ TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
            LoadGeneratorState(generator));
   VARIABLE(var_next, MachineRepresentation::kTagged,
            LoadFirstAsyncGeneratorRequestFromQueue(generator));
-  Variable* labels[] = {&var_state, &var_next};
-  Label start(this, 2, labels);
+  Variable* loop_variables[] = {&var_state, &var_next};
+  Label start(this, 2, loop_variables);
   Goto(&start);
   BIND(&start);
 
@@ -457,10 +457,10 @@ TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
            &fulfill_promise, &reject_promise);
 
     BIND(&fulfill_promise);
-    CallBuiltin(Builtins::kAsyncGeneratorResolve, context, generator,
-                LoadValueFromAsyncGeneratorRequest(next), TrueConstant());
-    var_next.Bind(LoadFirstAsyncGeneratorRequestFromQueue(generator));
-    Goto(&start);
+    // Unwrap Promise values for "return" in state "suspendedStart".
+    // This simulates `return await request.[[Completion]].[[Value]]`
+    TailCallBuiltin(Builtins::kAsyncGeneratorReturnProcessor, context,
+                    generator);
 
     BIND(&reject_promise);
     CallBuiltin(Builtins::kAsyncGeneratorReject, context, generator,
@@ -500,19 +500,35 @@ TF_BUILTIN(AsyncGeneratorResolve, AsyncGeneratorBuiltinsAssembler) {
                   HasInstanceType(generator, JS_ASYNC_GENERATOR_OBJECT_TYPE));
   CSA_ASSERT(this, IsGeneratorNotSuspendedForAwait(generator));
 
+  // If this assertion fails, the `value` component was not Awaited as it should
+  // have been, per https://github.com/tc39/proposal-async-iteration/pull/102/.
+  CSA_SLOW_ASSERT(this, DoesntHaveInstanceType(value, JS_PROMISE_TYPE));
+
   Node* const next = TakeFirstAsyncGeneratorRequestFromQueue(generator);
   Node* const promise = LoadPromiseFromAsyncGeneratorRequest(next);
 
-  Node* const wrapper = AllocateAndInitJSPromise(context);
-  CallBuiltin(Builtins::kResolveNativePromise, context, wrapper, value);
+  // Let iteratorResult be CreateIterResultObject(value, done).
+  Node* const iter_result = Allocate(JSIteratorResult::kSize);
+  {
+    Node* map = LoadContextElement(LoadNativeContext(context),
+                                   Context::ITERATOR_RESULT_MAP_INDEX);
+    StoreMapNoWriteBarrier(iter_result, map);
+    StoreObjectFieldRoot(iter_result, JSIteratorResult::kPropertiesOffset,
+                         Heap::kEmptyFixedArrayRootIndex);
+    StoreObjectFieldRoot(iter_result, JSIteratorResult::kElementsOffset,
+                         Heap::kEmptyFixedArrayRootIndex);
+    StoreObjectFieldNoWriteBarrier(iter_result, JSIteratorResult::kValueOffset,
+                                   value);
+    StoreObjectFieldNoWriteBarrier(iter_result, JSIteratorResult::kDoneOffset,
+                                   done);
+  }
 
-  Node* const on_fulfilled =
-      CreateUnwrapClosure(LoadNativeContext(context), done);
+  // Perform Call(promiseCapability.[[Resolve]], undefined, «iteratorResult»).
+  CallBuiltin(Builtins::kResolveNativePromise, context, promise, iter_result);
 
   // Per spec, AsyncGeneratorResolve() returns undefined. However, for the
   // benefit of %TraceExit(), return the Promise.
-  Return(CallBuiltin(Builtins::kPerformNativePromiseThen, context, wrapper,
-                     on_fulfilled, UndefinedConstant(), promise));
+  Return(promise);
 }
 
 TF_BUILTIN(AsyncGeneratorReject, AsyncGeneratorBuiltinsAssembler) {
@@ -526,6 +542,142 @@ TF_BUILTIN(AsyncGeneratorReject, AsyncGeneratorBuiltinsAssembler) {
 
   Return(CallBuiltin(Builtins::kRejectNativePromise, context, promise, value,
                      TrueConstant()));
+}
+
+TF_BUILTIN(AsyncGeneratorReturnProcessor, AsyncGeneratorBuiltinsAssembler) {
+  Node* const generator = Parameter(Descriptor::kGenerator);
+  Node* const req = LoadFirstAsyncGeneratorRequestFromQueue(generator);
+
+  CSA_SLOW_ASSERT(this, SmiEqual(LoadResumeTypeFromAsyncGeneratorRequest(req),
+                                 SmiConstant(JSGeneratorObject::kReturn)));
+
+  Node* const context = Parameter(Descriptor::kContext);
+  Node* const native_context = LoadNativeContext(context);
+  Node* const promise_fun =
+      LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
+  Node* const promise_map =
+      LoadObjectField(promise_fun, JSFunction::kPrototypeOrInitialMapOffset);
+  Node* const function_map = LoadContextElement(
+      native_context, Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX);
+
+  // Allocate 2 JSPromises, 2 JSFunctions and a function context in new space
+  Node* const promise_ptrs = LoadMapInstanceSize(promise_map);
+  Node* const function_ptrs = LoadMapInstanceSize(function_map);
+
+  // 2x JSFunction + 2x JSPromise
+  Node* const num_ptrs = WordShl(IntPtrAdd(promise_ptrs, function_ptrs), 1);
+  int context_size = FixedArray::SizeFor(AwaitContext::kLength);
+  Node* const total_size = ElementOffsetFromIndex(
+      num_ptrs, FAST_ELEMENTS, INTPTR_PARAMETERS, context_size);
+
+  Node* const return_context = AllocateInNewSpace(total_size);
+  {
+    // Initialize closure context
+    InitPromiseContext(return_context, native_context, AwaitContext::kLength);
+    StoreContextElementNoWriteBarrier(return_context,
+                                      AwaitContext::kGeneratorSlot, generator);
+  }
+
+  Node* const promise_size = TimesPointerSize(promise_ptrs);
+  Node* const unwrapper = InnerAllocate(return_context, context_size);
+  {
+    // Initialize unwrapper Promise
+    StoreMapNoWriteBarrier(unwrapper, promise_map);
+    InitializeJSObjectFromMap(unwrapper, promise_map, promise_size,
+                              EmptyFixedArrayConstant(),
+                              EmptyFixedArrayConstant());
+    PromiseInit(unwrapper);
+  }
+
+  Node* const throwaway = InnerAllocate(unwrapper, promise_size);
+  {
+    // Initialize throwawayPromise
+    StoreMapNoWriteBarrier(throwaway, promise_map);
+    InitializeJSObjectFromMap(throwaway, promise_map, promise_size,
+                              EmptyFixedArrayConstant(),
+                              EmptyFixedArrayConstant());
+    PromiseInit(throwaway);
+  }
+
+  auto InitializeHandlerClosure = [=](Node* fun, Node* shared_info) {
+    Node* const code = BitcastTaggedToWord(
+        LoadObjectField(shared_info, SharedFunctionInfo::kCodeOffset));
+    Node* const code_entry =
+        IntPtrAdd(code, IntPtrConstant(Code::kHeaderSize - kHeapObjectTag));
+
+    StoreMapNoWriteBarrier(fun, function_map);
+    StoreObjectFieldRoot(fun, JSObject::kPropertiesOffset,
+                         Heap::kEmptyFixedArrayRootIndex);
+    StoreObjectFieldRoot(fun, JSObject::kElementsOffset,
+                         Heap::kEmptyFixedArrayRootIndex);
+    StoreObjectFieldRoot(fun, JSFunction::kFeedbackVectorOffset,
+                         Heap::kUndefinedCellRootIndex);
+    StoreObjectFieldRoot(fun, JSFunction::kPrototypeOrInitialMapOffset,
+                         Heap::kTheHoleValueRootIndex);
+    StoreObjectFieldNoWriteBarrier(fun, JSFunction::kSharedFunctionInfoOffset,
+                                   shared_info);
+    StoreObjectFieldNoWriteBarrier(fun, JSFunction::kContextOffset,
+                                   return_context);
+    StoreObjectFieldNoWriteBarrier(fun, JSFunction::kCodeEntryOffset,
+                                   code_entry,
+                                   MachineType::PointerRepresentation());
+    StoreObjectFieldRoot(fun, JSFunction::kNextFunctionLinkOffset,
+                         Heap::kUndefinedValueRootIndex);
+  };
+
+  Node* const on_resolve = InnerAllocate(throwaway, promise_size);
+  {
+    // Initialize resolve handler
+    Node* const on_resolve_shared = LoadContextElement(
+        native_context, Context::ASYNC_GENERATOR_RETURN_RESOLVE_SHARED_FUN);
+    InitializeHandlerClosure(on_resolve, on_resolve_shared);
+  }
+
+  Node* const function_size = TimesPointerSize(function_ptrs);
+  Node* const on_reject = InnerAllocate(on_resolve, function_size);
+  {
+    // Initialize reject handler
+    Node* const on_reject_shared = LoadContextElement(
+        native_context, Context::ASYNC_GENERATOR_RETURN_REJECT_SHARED_FUN);
+    InitializeHandlerClosure(on_reject, on_reject_shared);
+  }
+
+  Label out(this);
+  GotoIfNot(IsPromiseHookEnabledOrDebugIsActive(), &out);
+  Node* const parent = LoadPromiseFromAsyncGeneratorRequest(req);
+  CallRuntime(Runtime::kPromiseHookInit, context, unwrapper, parent);
+  CallRuntime(Runtime::kPromiseHookInit, context, throwaway, unwrapper);
+  Goto(&out);
+  BIND(&out);
+
+  Node* const value = LoadValueFromAsyncGeneratorRequest(req);
+  CallBuiltin(Builtins::kResolveNativePromise, context, unwrapper, value);
+  PromiseSetHandledHint(throwaway);
+  CallBuiltin(Builtins::kPerformNativePromiseThen, context, unwrapper,
+              on_resolve, on_reject, throwaway);
+  Return(UndefinedConstant());
+}
+
+TF_BUILTIN(AsyncGeneratorReturnResolveClosure,
+           AsyncGeneratorBuiltinsAssembler) {
+  Node* const context = Parameter(Descriptor::kContext);
+  Node* const value = Parameter(Descriptor::kValue);
+  Node* const generator =
+      LoadContextElement(context, AwaitContext::kGeneratorSlot);
+
+  //  Return ! AsyncGeneratorResolve(_F_.[[Generator]], _value_, *true*).
+  TailCallBuiltin(Builtins::kAsyncGeneratorResolve, context, generator, value,
+                  TrueConstant());
+}
+
+TF_BUILTIN(AsyncGeneratorReturnRejectClosure, AsyncGeneratorBuiltinsAssembler) {
+  Node* const context = Parameter(Descriptor::kContext);
+  Node* const value = Parameter(Descriptor::kValue);
+  Node* const generator =
+      LoadContextElement(context, AwaitContext::kGeneratorSlot);
+
+  // Return ! AsyncGeneratorReject(_F_.[[Generator]], _reason_).
+  TailCallBuiltin(Builtins::kAsyncGeneratorReject, context, generator, value);
 }
 
 }  // namespace internal

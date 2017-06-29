@@ -210,20 +210,27 @@ Node* PromiseBuiltinsAssembler::CreatePromiseContext(Node* native_context,
   DCHECK_GE(slots, Context::MIN_CONTEXT_SLOTS);
 
   Node* const context = AllocateInNewSpace(FixedArray::SizeFor(slots));
-  StoreMapNoWriteBarrier(context, Heap::kFunctionContextMapRootIndex);
-  StoreObjectFieldNoWriteBarrier(context, FixedArray::kLengthOffset,
+  return InitPromiseContext(context, native_context, slots);
+}
+
+Node* PromiseBuiltinsAssembler::InitPromiseContext(Node* new_context,
+                                                   Node* native_context,
+                                                   int slots) {
+  StoreMapNoWriteBarrier(new_context, Heap::kFunctionContextMapRootIndex);
+  StoreObjectFieldNoWriteBarrier(new_context, FixedArray::kLengthOffset,
                                  SmiConstant(slots));
 
   Node* const empty_fn =
       LoadContextElement(native_context, Context::CLOSURE_INDEX);
-  StoreContextElementNoWriteBarrier(context, Context::CLOSURE_INDEX, empty_fn);
-  StoreContextElementNoWriteBarrier(context, Context::PREVIOUS_INDEX,
+  StoreContextElementNoWriteBarrier(new_context, Context::CLOSURE_INDEX,
+                                    empty_fn);
+  StoreContextElementNoWriteBarrier(new_context, Context::PREVIOUS_INDEX,
                                     UndefinedConstant());
-  StoreContextElementNoWriteBarrier(context, Context::EXTENSION_INDEX,
+  StoreContextElementNoWriteBarrier(new_context, Context::EXTENSION_INDEX,
                                     TheHoleConstant());
-  StoreContextElementNoWriteBarrier(context, Context::NATIVE_CONTEXT_INDEX,
+  StoreContextElementNoWriteBarrier(new_context, Context::NATIVE_CONTEXT_INDEX,
                                     native_context);
-  return context;
+  return new_context;
 }
 
 Node* PromiseBuiltinsAssembler::CreatePromiseResolvingFunctionsContext(

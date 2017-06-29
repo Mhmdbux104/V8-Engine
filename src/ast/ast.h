@@ -2298,8 +2298,12 @@ class Suspend : public Expression {
   }
   inline bool IsNonInitialAsyncGeneratorYield() const {
     // Return true if is_async_generator() && !is_await() && yield_id() > 0
-    return suspend_id() > 0 && (flags() & SuspendFlags::kAsyncGeneratorAwait) ==
-                                   SuspendFlags::kAsyncGenerator;
+    return suspend_id() > 0 && IsAsyncGeneratorYield();
+  }
+  inline bool IsAsyncGeneratorYield() const {
+    // Return true if is_async_generator() && !is_await()
+    return (flags() & SuspendFlags::kAsyncGeneratorAwait) ==
+           SuspendFlags::kAsyncGenerator;
   }
   inline bool IsNonInitialGeneratorYield() const {
     // Return true if is_generator() && !is_await() && yield_id() > 0
@@ -2311,6 +2315,17 @@ class Suspend : public Expression {
   void set_suspend_type(SuspendFlags type) {
     DCHECK_EQ(0, static_cast<int>(type & ~SuspendFlags::kSuspendTypeMask));
     bit_field_ = FlagsField::update(bit_field_, type);
+  }
+
+  // Catch prediction for a nested Await occurring within async generator
+  // yield. Used to determine the Await builtin to invoke.
+  bool is_await_uncaught() const {
+    DCHECK(IsAsyncGeneratorYield());
+    return IsAwaitUncaughtField::decode(bit_field_);
+  }
+  void set_is_await_uncaught(bool value) {
+    DCHECK(IsAsyncGeneratorYield());
+    bit_field_ = IsAwaitUncaughtField::update(bit_field_, value);
   }
 
  private:
@@ -2332,6 +2347,7 @@ class Suspend : public Expression {
   class FlagsField
       : public BitField<SuspendFlags, OnAbruptResumeField::kNext,
                         static_cast<int>(SuspendFlags::kBitWidth)> {};
+  class IsAwaitUncaughtField : public BitField<bool, FlagsField::kNext, 1> {};
 };
 
 class YieldStar final : public Suspend {
