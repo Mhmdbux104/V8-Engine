@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeec2d4e_a37a8429",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-29T15:20:43Z",
+      "side": 1,
+      "message": "Maybe move these down to \"Skipped tests\" section below, since it doesn\u0027t seem likely we\u0027ll run them anytime soon?",
+      "revId": "99cdf522506311f5305efa0d0fd69abdec6541be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
