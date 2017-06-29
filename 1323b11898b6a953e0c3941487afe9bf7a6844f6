@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "5f0aa6ac_5b1a162a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "Either way, I would prefer a loop inside the while, to make it more clear that this is a double iteration (over bytecodes and over loop depths).",
+      "parentUuid": "24ec3ff9_dc788568",
+      "range": {
+        "startLine": 668,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 19
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64dfae73_3ec5d8fa",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 6

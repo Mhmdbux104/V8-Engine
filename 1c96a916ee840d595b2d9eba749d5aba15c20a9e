@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a6090a6_965c7cd2",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "nit: mutable arguments are passed by pointer.",
+      "range": {
+        "startLine": 597,
+        "startChar": 4,
+        "endLine": 597,
+        "endChar": 9
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec6c4e60_247751f5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "If you return here, then you don\u0027t advance the iterator -- wouldn\u0027t you get stuck in an infinite loop then?",
+      "range": {
+        "startLine": 605,
+        "startChar": 6,
+        "endLine": 605,
+        "endChar": 12
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c13e9a_7df5e5e7",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "no longer needed?",
+      "range": {
+        "startLine": 621,
+        "startChar": 32,
+        "endLine": 621,
+        "endChar": 45
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e38080a2_bae845b2",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "update comment?",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 45
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f92ee3d3_7cea1056",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 661,
+        "startChar": 4,
+        "endLine": 661,
+        "endChar": 59
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccecaa95_8a1ab107",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "Could you have a single stack which holds structs of source position table iterator and exception handler index? And then, could you extract all of the below populating of these stacks into a function which returns this stack (e.g. AdvanceIteratorForOsr(...) or AdvanceIteratorSavingLoopHeaderStates(...)), to make this easier to read?",
+      "range": {
+        "startLine": 662,
+        "startChar": 19,
+        "endLine": 662,
+        "endChar": 50
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e69853_6d64af12",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "you do this lookup twice -- once in the condition and once here. Could you refactor this so that you only do it once (e.g. by assigning to \"parent_offset\" before+inside the loop, and checking that for -1)?",
+      "range": {
+        "startLine": 668,
+        "startChar": 10,
+        "endLine": 668,
+        "endChar": 76
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "021d9e53_48c0d4ad",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "could you swap these around, and do multiple iterator loops while the outer_loop_offsets stack is not empty? Then you could just advance the iterator until it hits the next loop header.",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 58
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674e2757_6ae40ebf",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "having both these variables is a bit weird, especially since if the below if is false, they are out of sync.",
+      "range": {
+        "startLine": 696,
+        "startChar": 4,
+        "endLine": 697,
+        "endChar": 60
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b0bcbe_2f5857c9",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "do we not do this in the loop below already?",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 704,
+        "endChar": 64
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "843a11db_18818a43",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "is this and the below merge needed for the jump_target \u003d\u003d cur_parent_offset case? If not, could we move them into the else, or maybe even into VisitBytecodeInstruction?",
+      "range": {
+        "startLine": 724,
+        "startChar": 6,
+        "endLine": 724,
+        "endChar": 70
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f934b8_2a5e7ab1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "Could you extract this to a helper, e.g. PopSavedIteratorState?",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 46
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "147b1d7f_44637843",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "nit: we don\u0027t really refer to the bytecodes as instructions (though maybe we should?), so I\u0027d prefer something like \"VisitSingleBytecode\"",
+      "range": {
+        "startLine": 763,
+        "startChar": 4,
+        "endLine": 763,
+        "endChar": 28
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33906f33_d696e09f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "why did all these comments change? can you revert the changes?",
+      "range": {
+        "startLine": 989,
+        "startChar": 5,
+        "endLine": 989,
+        "endChar": 7
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "330ae0ff_d3d3a200",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-06-29T08:52:50Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 2653,
+        "startChar": 41,
+        "endLine": 2653,
+        "endChar": 53
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
