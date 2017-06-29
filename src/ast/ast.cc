@@ -1112,5 +1112,26 @@ const char* CallRuntime::debug_name() {
 #endif  // DEBUG
 }
 
+int Suspend::suspend_count() const {
+  if (IsAsyncGeneratorYieldOrYieldStar(flags())) {
+    if (!IsYieldStar()) {
+      // 1. Yield awaited value component
+      // 2. Await resumption value for "return"
+      return 2;
+    }
+    // TODO(caitp): Find ways to remove some of these suspends.
+    // 1. If received "return", await result of return call.
+    // 2. If received "throw" with no throw method, await result of return call.
+    // 3. Await result of delegated iterator calls which lead to yielding output
+    // 4. Await value component of awaited iterator result
+    // 5. Yield awaited value component
+    // 6. Await resumption value for "return"
+    return 6;
+  }
+
+  // yield <operand>
+  return 1;
+}
+
 }  // namespace internal
 }  // namespace v8
