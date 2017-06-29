@@ -61,9 +61,9 @@ class ObjectStats {
     size_histogram_[code_age_index][idx]++;
   }
 
-  bool RecordFixedArraySubTypeStats(FixedArrayBase* array, int array_sub_type,
-                                    size_t size, size_t over_allocated) {
-    auto it = visited_fixed_array_sub_types_.insert(array);
+  bool RecordArraySubTypeStats(Object* array, int array_sub_type, size_t size,
+                               size_t over_allocated) {
+    auto it = visited_array_sub_types_.insert(array);
     if (!it.second) return false;
     DCHECK(array_sub_type <= LAST_FIXED_ARRAY_SUB_TYPE);
     object_counts_[FIRST_FIXED_ARRAY_SUB_TYPE + array_sub_type]++;
@@ -127,7 +127,7 @@ class ObjectStats {
   size_t size_histogram_[OBJECT_STATS_COUNT][kNumberOfBuckets];
   size_t over_allocated_histogram_[OBJECT_STATS_COUNT][kNumberOfBuckets];
 
-  std::set<FixedArrayBase*> visited_fixed_array_sub_types_;
+  std::set<Object*> visited_array_sub_types_;
 };
 
 class ObjectStatsCollector {
