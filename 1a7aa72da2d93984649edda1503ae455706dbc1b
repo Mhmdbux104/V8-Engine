@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "2e56fad0_2e84eb4d",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-29T11:00:29Z",
+      "side": 1,
+      "message": "The objects can only shrink when the slack tracking finishes. However the size can\u0027t become less than required for storing header (see JSObject::GetHeaderSize()) plus internal (or embedder) fields. Thus, addition in-object field slack can be \"removed\" from the object if it\u0027s not necessary.\nGiven that the Promise constructor function is created by the bootstrapper code, you can use JSPromise::kSizeWithEmbedderFields here.",
+      "parentUuid": "ffebfd09_35dc349e",
+      "revId": "1a7aa72da2d93984649edda1503ae455706dbc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2f6cc56_06b1d0bd",
         "filename": "src/builtins/builtins-async-gen.cc",
         "patchSetId": 3
