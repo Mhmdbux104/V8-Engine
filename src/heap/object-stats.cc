@@ -30,7 +30,7 @@ void ObjectStats::ClearObjectStats(bool clear_last_time_stats) {
     memset(object_counts_last_time_, 0, sizeof(object_counts_last_time_));
     memset(object_sizes_last_time_, 0, sizeof(object_sizes_last_time_));
   }
-  visited_fixed_array_sub_types_.clear();
+  visited_array_sub_types_.clear();
 }
 
 // Tell the compiler to never inline this: occasionally, the optimizer will
@@ -320,7 +320,7 @@ void ObjectStatsCollector::CollectGlobalStatistics() {
                         OBJECT_TO_CODE_SUB_TYPE);
   RecordHashTableHelper(nullptr, heap_->code_stubs(),
                         CODE_STUBS_TABLE_SUB_TYPE);
-  RecordHashTableHelper(nullptr, heap_->empty_properties_dictionary(),
+  RecordHashTableHelper(nullptr, heap_->empty_property_dictionary(),
                         EMPTY_PROPERTIES_DICTIONARY_SUB_TYPE);
   CompilationCache* compilation_cache = heap_->isolate()->compilation_cache();
   CompilationCacheTableVisitor v(this);
@@ -335,7 +335,12 @@ static bool CanRecordFixedArray(Heap* heap, FixedArrayBase* array) {
          array != heap->empty_sloppy_arguments_elements() &&
          array != heap->empty_slow_element_dictionary() &&
          array != heap->empty_descriptor_array() &&
-         array != heap->empty_properties_dictionary();
+         array != heap->empty_property_dictionary();
+}
+
+static bool CanRecordProperties(Heap* heap, Object* properties) {
+  return (properties != heap->empty_fixed_array() ||
+          properties != heap->empty_property_dictionary());
 }
 
 static bool IsCowArray(Heap* heap, FixedArrayBase* array) {
@@ -354,8 +359,8 @@ bool ObjectStatsCollector::RecordFixedArrayHelper(HeapObject* parent,
                                                   size_t overhead) {
   if (SameLiveness(parent, array) && CanRecordFixedArray(heap_, array) &&
       !IsCowArray(heap_, array)) {
-    return stats_->RecordFixedArraySubTypeStats(array, subtype, array->Size(),
-                                                overhead);
+    return stats_->RecordArraySubTypeStats(array, subtype, array->Size(),
+                                           overhead);
   }
   return false;
 }
@@ -399,21 +404,23 @@ void ObjectStatsCollector::RecordJSObjectDetails(JSObject* object) {
         CHECK_GE(elements->Size(), used);
         overhead = elements->Size() - used - FixedArray::kHeaderSize;
       }
-      stats_->RecordFixedArraySubTypeStats(elements, FAST_ELEMENTS_SUB_TYPE,
-                                           elements->Size(), overhead);
+      stats_->RecordArraySubTypeStats(elements, FAST_ELEMENTS_SUB_TYPE,
+                                      elements->Size(), overhead);
     }
   }
 
   overhead = 0;
-  FixedArrayBase* properties = object->properties();
-  if (CanRecordFixedArray(heap_, properties) &&
-      SameLiveness(object, properties) && !IsCowArray(heap_, properties)) {
-    if (properties->IsDictionary()) {
-      NameDictionary* dict = NameDictionary::cast(properties);
-      RecordHashTableHelper(object, dict, DICTIONARY_PROPERTIES_SUB_TYPE);
-    } else {
-      stats_->RecordFixedArraySubTypeStats(properties, FAST_PROPERTIES_SUB_TYPE,
-                                           properties->Size(), overhead);
+  if (object->HasPropertyBackingStore()) {
+    HeapObject* properties = HeapObject::cast(object->properties());
+    if (CanRecordProperties(heap_, properties) &&
+        SameLiveness(object, properties)) {
+      if (properties->IsDictionary()) {
+        NameDictionary* dict = NameDictionary::cast(properties);
+        RecordHashTableHelper(object, dict, DICTIONARY_PROPERTIES_SUB_TYPE);
+      } else {
+        stats_->RecordArraySubTypeStats(properties, FAST_PROPERTIES_SUB_TYPE,
+                                        properties->Size(), overhead);
+      }
     }
   }
 }
@@ -562,8 +569,8 @@ void ObjectStatsCollector::RecordFixedArrayDetails(FixedArray* array) {
     RecordFixedArrayHelper(nullptr, array, CONTEXT_SUB_TYPE, 0);
   }
   if (IsCowArray(heap_, array) && CanRecordFixedArray(heap_, array)) {
-    stats_->RecordFixedArraySubTypeStats(array, COPY_ON_WRITE_SUB_TYPE,
-                                         array->Size(), 0);
+    stats_->RecordArraySubTypeStats(array, COPY_ON_WRITE_SUB_TYPE,
+                                    array->Size(), 0);
   }
   if (array->IsNativeContext()) {
     Context* native_ctx = Context::cast(array);
@@ -571,9 +578,9 @@ void ObjectStatsCollector::RecordFixedArrayDetails(FixedArray* array) {
                           native_ctx->slow_template_instantiations_cache(),
                           SLOW_TEMPLATE_INSTANTIATIONS_CACHE_SUB_TYPE);
     FixedArray* fast_cache = native_ctx->fast_template_instantiations_cache();
-    stats_->RecordFixedArraySubTypeStats(
-        fast_cache, FAST_TEMPLATE_INSTANTIATIONS_CACHE_SUB_TYPE,
-        fast_cache->Size(), 0);
+    stats_->RecordArraySubTypeStats(fast_cache,
+                                    FAST_TEMPLATE_INSTANTIATIONS_CACHE_SUB_TYPE,
+                                    fast_cache->Size(), 0);
   }
 }
 
