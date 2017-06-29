@@ -39,6 +39,7 @@ class ScavengingVisitor : public StaticVisitorBase {
     table_.Register(kVisitThinString, &EvacuateThinString);
     table_.Register(kVisitByteArray, &EvacuateByteArray);
     table_.Register(kVisitFixedArray, &EvacuateFixedArray);
+    table_.Register(kVisitPropertyArray, &EvacuatePropertyArray);
     table_.Register(kVisitFixedDoubleArray, &EvacuateFixedDoubleArray);
     table_.Register(kVisitFixedTypedArrayBase, &EvacuateFixedTypedArray);
     table_.Register(kVisitFixedFloat64Array, &EvacuateFixedFloat64Array);
@@ -270,6 +271,15 @@ class ScavengingVisitor : public StaticVisitorBase {
                                         HeapObject* object) {
     int length = reinterpret_cast<FixedArray*>(object)->synchronized_length();
     int object_size = FixedArray::SizeFor(length);
+    EvacuateObject<POINTER_OBJECT, kWordAligned>(map, slot, object,
+                                                 object_size);
+  }
+
+  static inline void EvacuatePropertyArray(Map* map, HeapObject** slot,
+                                           HeapObject* object) {
+    int length =
+        reinterpret_cast<PropertyArray*>(object)->synchronized_length();
+    int object_size = PropertyArray::SizeFor(length);
     EvacuateObject<POINTER_OBJECT, kWordAligned>(map, slot, object,
                                                  object_size);
   }
