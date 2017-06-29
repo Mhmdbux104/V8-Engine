@@ -77,9 +77,9 @@ FieldAccess AccessBuilder::ForJSObjectElements() {
 FieldAccess AccessBuilder::ForJSObjectInObjectProperty(Handle<Map> map,
                                                        int index) {
   int const offset = map->GetInObjectPropertyOffset(index);
-  FieldAccess access = {kTaggedBase,         offset,
+  FieldAccess access = {kUntaggedBase,       offset,
                         MaybeHandle<Name>(), MaybeHandle<Map>(),
-                        Type::NonInternal(), MachineType::AnyTagged(),
+                        Type::NonInternal(), MachineType::IntPtr(),
                         kFullWriteBarrier};
   return access;
 }
@@ -435,6 +435,15 @@ FieldAccess AccessBuilder::ForJSRegExpSource() {
   return access;
 }
 
+// static
+FieldAccess AccessBuilder::ForPropertyArrayLength() {
+  FieldAccess access = {kTaggedBase, PropertyArray::kLengthOffset,
+                        MaybeHandle<Name>(), MaybeHandle<Map>(),
+                        // This is probably wrong. Ask michi.
+                        Type::OtherInternal(), MachineType::TaggedSigned(),
+                        kNoWriteBarrier};
+  return access;
+}
 
 // static
 FieldAccess AccessBuilder::ForFixedArrayLength() {

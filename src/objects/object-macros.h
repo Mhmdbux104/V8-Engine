@@ -186,6 +186,10 @@
       reinterpret_cast<base::AtomicWord*>(FIELD_ADDR(p, offset)), \
       static_cast<base::AtomicWord>(value));
 
+#define RELAXED_READ_INTPTR_FIELD(p, offset) \
+  static_cast<intptr_t>(base::Relaxed_Load(  \
+      reinterpret_cast<const base::AtomicWord*>(FIELD_ADDR_CONST(p, offset))))
+
 #define WRITE_INTPTR_FIELD(p, offset, value) \
   (*reinterpret_cast<intptr_t*>(FIELD_ADDR(p, offset)) = value)
 

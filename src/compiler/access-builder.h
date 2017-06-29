@@ -149,6 +149,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSRegExp::source() field.
   static FieldAccess ForJSRegExpSource();
 
+  // Provides access to PropertyArray::length() field.
+  static FieldAccess ForPropertyArrayLength();
+
   // Provides access to FixedArray::length() field.
   static FieldAccess ForFixedArrayLength();
 

@@ -418,6 +418,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // Map::GetConstructor()).
   Node* LoadMapConstructor(Node* map);
 
+  // Load the length of a property array instance.
+  Node* LoadPropertyArrayLength(Node* array);
+  // Store the length of a property array instance.
+  void StorePropertyArrayLength(Node* array, Node* capacity_node,
+                                ParameterMode mode);
+
   // Check if the map is set for slow properties.
   Node* IsDictionaryMap(Node* map);
 

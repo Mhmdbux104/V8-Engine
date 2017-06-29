@@ -2347,6 +2347,25 @@ Node* CodeStubAssembler::AllocateFixedArray(ElementsKind kind,
   return array;
 }
 
+void CodeStubAssembler::StorePropertyArrayLength(Node* array,
+                                                 Node* capacity_node,
+                                                 ParameterMode mode) {
+  CSA_SLOW_ASSERT(this, IsPropertyArray(array));
+  CSA_ASSERT(this, IntPtrOrSmiGreaterThan(capacity_node,
+                                          IntPtrOrSmiConstant(0, mode), mode));
+  Node* capacity = TaggedToParameter(capacity_node, mode);
+  Node* length = WordAnd(capacity, IntPtrConstant(PropertyArray::kFullMask));
+  StoreObjectFieldNoWriteBarrier(array, PropertyArray::kLengthOffset,
+                                 ParameterToTagged(length, mode));
+}
+
+Node* CodeStubAssembler::LoadPropertyArrayLength(Node* array) {
+  CSA_SLOW_ASSERT(this, IsPropertyArray(array));
+  Node* value = LoadObjectField(array, PropertyArray::kLengthOffset);
+  Node* length = WordAnd(value, IntPtrConstant(PropertyArray::kLengthMask));
+  return length;
+}
+
 Node* CodeStubAssembler::AllocatePropertyArray(Node* capacity_node,
                                                ParameterMode mode,
                                                AllocationFlags flags) {
@@ -2361,8 +2380,7 @@ Node* CodeStubAssembler::AllocatePropertyArray(Node* capacity_node,
   Heap::RootListIndex map_index = Heap::kPropertyArrayMapRootIndex;
   DCHECK(Heap::RootIsImmortalImmovable(map_index));
   StoreMapNoWriteBarrier(array, map_index);
-  StoreObjectFieldNoWriteBarrier(array, FixedArray::kLengthOffset,
-                                 ParameterToTagged(capacity_node, mode));
+  StorePropertyArrayLength(array, capacity_node, mode);
   return array;
 }
 

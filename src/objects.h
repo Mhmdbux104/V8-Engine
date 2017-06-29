@@ -3056,6 +3056,9 @@ class PropertyArray : public HeapObject {
   static const int kLengthOffset = HeapObject::kHeaderSize;
   static const int kHeaderSize = kLengthOffset + kPointerSize;
 
+  static const int kLengthMask = 0x3ff;
+  static const intptr_t kFullMask = 0xffffffffu;
+
   // Garbage collection support.
   typedef FlexibleBodyDescriptor<kHeaderSize> BodyDescriptor;
 
