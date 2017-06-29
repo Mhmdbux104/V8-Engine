@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "30a99983_11b5a8e1",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-29T16:49:25Z",
+      "side": 1,
+      "message": "I am just saying that the run time of these functions is in the control of the user of the interface. While in the current design, it\u0027s a memcpy (plus potentially a malloc) while the lock is held.",
+      "parentUuid": "b4d224c6_31d71865",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71655c2d_1d09a30d",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
