@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b2eeb0d_fb502442",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "Please wrap your test in (async test() { ... })() and use await. Ideally please split your test into parts and user InspectorTest.runAsyncTestSuite.",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d9351b_81cacc67",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "Should never happen, right? Please remove this method completely and check error output explicitly when protocol call should produce error.",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00971c7_da112061",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "Let\u0027s introduce compileWasmScript function, which will explicitly wait for two scripts, looks like second one should be target one.",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5dd92a6_4ab88fd9",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "We prefer to log actual protocol commands and protocol output rather then a lot of log input, so you can call logProtocolCommands for getScriptSource and dump full msg.params for wasm script.",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "414910e7_aceb56b0",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "There is session.logSourceLocation method which dumps source location in unified way across all inspector tests. This method request script source when needed by itself.",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6a18d65_b5279a2e",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "I still think that returnByValue should do almost the same as JSON.stringify, is it\u0027s not so, then we probably have a bug in inspector.",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9728cd87_3b187776",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "please use everywhere else async functions and remove all .then s.",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e74f74ed_76ef2a4a",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "You can reuse InspectorTest.logCallFrames([frame]), or extract InspectorTest.logCallFrame method.",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6cb8b2b_3ec30c32",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "We prefer another way:\n- compile script,\n- set breakpoint,\n- run script,\n- await Debugger.Protocol.oncePaused()\n- dumpDetails\n- make another step action or return\n- dumpDetails\n...",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a50777f_b05cf309",
+        "filename": "test/inspector/debugger/wasm-stepping-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-06-29T20:13:04Z",
+      "side": 1,
+      "message": "Can we add type for param#0 and \"0\" in stack, and remove (Object)?",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
