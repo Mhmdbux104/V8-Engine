@@ -46,6 +46,30 @@
       "revId": "aec2862626052a6cd32969aa68c41b45cf7c18a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255e5fcd_640d01eb",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2680,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-06-29T10:15:34Z",
+      "side": 0,
+      "message": "ah, right. I didn\u0027t notice line 2675.",
+      "parentUuid": "b252a79a_a9abd5c3",
+      "range": {
+        "startLine": 2678,
+        "startChar": 3,
+        "endLine": 2680,
+        "endChar": 25
+      },
+      "revId": "aec2862626052a6cd32969aa68c41b45cf7c18a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
