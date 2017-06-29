@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "b915731f_c62440be",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-29T09:57:39Z",
+      "side": 1,
+      "message": "I\u0027m still missing a comment a la \"The module must have been successfully instantiated before and must not be errored\" here. Please also add an ApiCheck to the code:\nUtils::ApiCheck(GetStatus() !\u003d kErrored \u0026\u0026 GetStatus() \u003e\u003d kInstantiated, \"...\");",
+      "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ececc9f_051a8526",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6152,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-29T09:57:39Z",
+      "side": 1,
+      "message": "... and obtain its ...",
+      "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50703b7b_ceda7a02",
         "filename": "src/isolate.cc",
         "patchSetId": 8
@@ -31,6 +65,23 @@
       "side": 1,
       "message": "If you first exhaust the stack, then call import(), you should be able to trigger at least one of these.\n\nIn an mjsunit test, you can specify something like \"// Flags: --stack-size\u003d100\" to get a small stack, then call yourself recursively inside a try/catch, and then try to do the import(). See test/mjsunit/regexp-stack-overflow.js for an example.",
       "parentUuid": "50703b7b_ceda7a02",
+      "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3a44a2_a82b0cf1",
+        "filename": "src/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3383,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-06-29T09:57:39Z",
+      "side": 1,
+      "message": "This DCHECK is already done by pending_exception().",
       "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
