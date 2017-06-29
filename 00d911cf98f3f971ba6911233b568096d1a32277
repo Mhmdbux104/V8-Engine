@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba192666_812d5f65",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2606,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-29T17:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2f2134_6d8adbc9",
+      "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd25898a_2276b3c9",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 23
@@ -33,6 +51,24 @@
       "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef034a12_27db0196",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-29T17:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd25898a_2276b3c9",
+      "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "857d89c0_18cbd335",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3688,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-29T17:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "550ea705_1d0bc721",
+      "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40d81519_d46a4a9d",
         "filename": "src/heap/object-stats.cc",
         "patchSetId": 23
@@ -67,6 +121,24 @@
       "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29340c68_a0ed6049",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-29T17:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d81519_d46a4a9d",
+      "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
