@@ -22,6 +22,30 @@
       "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "761566a3_617efa78",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-29T16:10:37Z",
+      "side": 1,
+      "message": "What I like about the current design is that the lock is really taken for as shortly as possible. We also thought about passing a function which provides the compilation units, but\na) compilation units should only be generated inside the ModuleCompiler, and\nb) the runtime for {GetNext()} or {iterator.operator++} can be arbitratily large.\n\n(a) can be solved by passing another callback to GetNext(), which allows to generate compilation unit. But this might get overly complicated.",
+      "parentUuid": "e32c0d36_8b443d75",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
