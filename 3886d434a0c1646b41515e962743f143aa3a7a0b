@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f4629e3c_33ce95a3",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done\n\n  // Walk the scope chain to find DeclarationScopes; call\n  // SavePreParsedScopeDataForDeclarationScope for each.",
+      "parentUuid": "d06a737f_1eb0027a",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebcb2508_0ca5d82d",
         "filename": "src/ast/scopes.h",
         "patchSetId": 15
@@ -33,6 +51,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b36773_55001dd9",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done\n\n  // Save data describing the context allocation of the variables in this scope\n  // and its subscopes (except scopes at the laziness boundary). The data is\n  // saved in produced_preparsed_scope_data_.",
+      "parentUuid": "ebcb2508_0ca5d82d",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2da7338d_9ef7b09c",
+        "filename": "src/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done\n\n        // After we\u0027ve compiled the function, we don\u0027t need data about its\n        // skippable functions any more.",
+      "parentUuid": "53a64cc4_c40499da",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc8c72a4_3e19e177",
         "filename": "src/compiler.cc",
         "patchSetId": 15
@@ -67,6 +121,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf99fb5_242d61db",
+        "filename": "src/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "isolate-\u003eheap()-\u003enull_value()",
+      "parentUuid": "cc8c72a4_3e19e177",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "bae467f8_3f541b66",
+        "filename": "src/objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 13131,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "isolate-\u003eheap()-\u003enull_value()",
+      "parentUuid": "4d3a3fbc_10db79ce",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7af39338_9c10daab",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 15
@@ -101,6 +191,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0575a7f9_8d46c7e3",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "1) Made it a Struct\n\n(I have no idea what I\u0027m doing, I just copied this pattern from other cases where we use FixedArray for similar purposes...)\n\n2) This is data which is always associated with SharedFunctionInfo, so I think it belongs in this header. I\u0027m trying to not go overboard with the objects.h splitting; my target is to not have every class in their own file, but rather group things by theme.\n\n3) Renamed to PreParsedScopeData",
+      "parentUuid": "7af39338_9c10daab",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "a35b148a_28b64f70",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done\n\n  // The Zone where the parsing outputs are stored.\n  Zone* main_zone() const { return ast_value_factory()-\u003ezone(); }\n\n  // The current Zone, which might be the main zone or a temporary Zone.\n  Zone* zone() const { return zone_; }",
+      "parentUuid": "cdc49278_b54a6fe5",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45707261_4a8edffb",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 15
@@ -135,6 +261,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0d4eaf_c21a3bca",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "It\u0027s necessary to consume the token. It\u0027s done like this in the other skipping branches (see above) too. I\u0027m making the \"end position\" consistent in all cases, otherwise it would be just too confusing.",
+      "parentUuid": "45707261_4a8edffb",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "aabdc535_51c21b59",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c07c56ae_8ee755f1",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c092849_718a3987",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 15
@@ -169,6 +331,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c16afc_bc462b5a",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Added documentation in the comment section at the top of this file.",
+      "parentUuid": "6c092849_718a3987",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "7066b61f_f24034c9",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff68b69_3d87915d",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3beb0ac0_6f7c2e8d",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 15
@@ -203,6 +401,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de86dd54_30fc94e3",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "isolate-\u003eheap()-\u003enull_value()",
+      "parentUuid": "3beb0ac0_6f7c2e8d",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "d347ecbd_3f824505",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e84b94d2_677cf2b1",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06a77e9d_b067e497",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 15
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "f7745512_d274c93f",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a77e9d_b067e497",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7befc7b_d0257b6d",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 15
@@ -254,6 +506,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c75e431_91fd4755",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7befc7b_d0257b6d",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -280,6 +550,30 @@
     },
     {
       "key": {
+        "uuid": "7f23d697_cfbb2ec9",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Oops, this was obsolete -\u003e removed. (I already check the scope positions below.)",
+      "parentUuid": "a69c5dc2_16646f19",
+      "range": {
+        "startLine": 338,
+        "startChar": 5,
+        "endLine": 338,
+        "endChar": 10
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a06b6066_52e3f28b",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 15
@@ -291,6 +585,24 @@
       "writtenOn": "2017-06-28T12:58:30Z",
       "side": 1,
       "message": "What is the magic value for? Is there a reason to have it outside of debug mode?",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c038d648_e36612b1",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "As the comment above says, it verifies that we agree on what the skippable inner functions are when a) producing the data and b) consuming the data. Ie that we have indeed skipped all inner functions we thought we\u0027re going to skip. If there\u0027s a bug in that, I\u0027d rather crash here than have that cause weird, hard-to-debug bugs down the road. Wdyt?",
+      "parentUuid": "a06b6066_52e3f28b",
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -314,6 +626,24 @@
     },
     {
       "key": {
+        "uuid": "93dd9697_a77fb6fc",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "These are intentionally CHECKs: I rather crash here than restore the data into a wrong Scope. This way I\u0027ll get less weird bug reports if/when stuff goes wrong. Wdyt?",
+      "parentUuid": "69e169bb_e17ec185",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ca2730f_b6cc48de",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 15
@@ -331,6 +661,24 @@
     },
     {
       "key": {
+        "uuid": "bc6e4d38_8a1f1423",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca2730f_b6cc48de",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5d50dc7_809ec4f9",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 15
@@ -345,6 +693,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24ae97c_25df6b6b",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d50dc7_809ec4f9",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -368,6 +734,30 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb429c0_e42e163f",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done\n\n  ProducedPreParsedScopeData implements storing the above mentioned data and\n  ConsumedPreParsedScopeData implements restoring it (\u003d setting the context\n  allocation status of the variables in a Scope (and its subscopes) based on the\n  data).",
+      "parentUuid": "c0cab0a7_edac5b3e",
+      "range": {
+        "startLine": 61,
+        "startChar": 40,
+        "endLine": 61,
+        "endChar": 49
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -411,6 +801,48 @@
     },
     {
       "key": {
+        "uuid": "d846f7c3_211ae888",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce36f980_6cc13fcc",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d546c1a9_6dd024ec",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done\n\n  // Create a ProducedPreParsedScopeData object which will collect data as we\n  // parse.\n  explicit ProducedPreParsedScopeData(Zone* zone)\n      : backing_store_(zone),\n        data_for_inner_functions_(zone),\n        scope_data_start_(-1) {}\n\n  // Create a ProducedPreParsedScopeData which is just a proxy for a previous\n  // produced PreParsedScopeDataOnHeap.\n  ProducedPreParsedScopeData(Handle\u003cPreParsedScopeDataOnHeap\u003e data,\n                             Zone* zone)",
+      "parentUuid": "3b0961e6_979e3f03",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5341a4_7fbbce4f",
         "filename": "src/parsing/preparsed-scope-data.h",
         "patchSetId": 15
@@ -425,6 +857,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2867626_1bade327",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Done\n\n\n  // If there is data (if the Scope contains skippable inner functions), move\n  // the data into the heap and return a Handle to it; otherwise return a null\n  // MaybeHandle.",
+      "parentUuid": "ef5341a4_7fbbce4f",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -451,6 +901,30 @@
     },
     {
       "key": {
+        "uuid": "4af89d27_30592751",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "Added a comment:\n\n  // Real data starts from index 1 (see data format description in the .cc\n  // file).",
+      "parentUuid": "457956c8_5479b87c",
+      "range": {
+        "startLine": 137,
+        "startChar": 40,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e61c3a64_19b982e1",
         "filename": "src/parsing/preparsed-scope-data.h",
         "patchSetId": 15
@@ -471,6 +945,30 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3dd6a4c_2ce99109",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-29T19:21:36Z",
+      "side": 1,
+      "message": "I got rid of the silly out param and using a return value instead.",
+      "parentUuid": "e61c3a64_19b982e1",
+      "range": {
+        "startLine": 148,
+        "startChar": 66,
+        "endLine": 148,
+        "endChar": 76
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
