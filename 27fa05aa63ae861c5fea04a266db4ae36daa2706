@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a6e5d77_2f13f7de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T15:45:25Z",
+      "side": 1,
+      "message": "You mean, we promptly process the \".then\" part, without first returning from ResolvePromise, and therefore without returning from the FinishModule step, correct?",
+      "range": {
+        "startLine": 20,
+        "startChar": 56,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32171d54_2d262fb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T15:45:25Z",
+      "side": 1,
+      "message": "When is this isolate shutdown triggered? The main thread is occupied with FinishModule. Is it concurrent shutdown (worker scenario), or is it that the shutdown may have been triggered on the main thread before we started executing the FinishModule step... but then, wouldn\u0027t we have had cancelled the CancelableTask that\u0027d enter FinishModule?",
+      "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab9c7bd_0a77672c",
+        "filename": "src/wasm/compilation-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T15:45:25Z",
+      "side": 1,
+      "message": "I see, you need the shared_ptr as a keep-alive handle, right? Could you add to the comment, if so?",
+      "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
