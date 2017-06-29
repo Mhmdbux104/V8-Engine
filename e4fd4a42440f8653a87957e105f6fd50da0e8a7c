@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc07fc0b_de3f62b5",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4414,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-29T08:20:26Z",
+      "side": 1,
+      "message": "Why not to different cases for  MAXI and MINI, it would be more readable than this",
+      "revId": "e4fd4a42440f8653a87957e105f6fd50da0e8a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f13a53_fadd8870",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4419,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-29T08:20:26Z",
+      "side": 1,
+      "message": "Move these conversions outside of switch since they are repeated in many places",
+      "revId": "e4fd4a42440f8653a87957e105f6fd50da0e8a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce781afd_1ee4ee77",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4421,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-29T08:20:26Z",
+      "side": 1,
+      "message": "Two different cases for MAXI and MINI",
+      "revId": "e4fd4a42440f8653a87957e105f6fd50da0e8a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d935a4_ac927319",
+        "filename": "src/mips64/simulator-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4636,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-29T08:20:26Z",
+      "side": 1,
+      "message": "All  comments from simulator-mips.cc apply here as well",
+      "revId": "e4fd4a42440f8653a87957e105f6fd50da0e8a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
