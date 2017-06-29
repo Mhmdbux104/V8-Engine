@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd32d702_8c8e4e3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-29T17:41:24Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "0a6e5d77_2f13f7de",
+      "range": {
+        "startLine": 20,
+        "startChar": 56,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32171d54_2d262fb7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "bd47767f_35ee2768",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-29T17:41:24Z",
+      "side": 1,
+      "message": "Afaict, the shutdown is triggered from JS by calling a quit() function. I did not look it up in the JS code, but a ...quit...() builtin gets called in V8 which triggers the shutdown.",
+      "parentUuid": "32171d54_2d262fb7",
+      "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ab9c7bd_0a77672c",
         "filename": "src/wasm/compilation-manager.h",
         "patchSetId": 2
@@ -53,6 +95,24 @@
       "writtenOn": "2017-06-29T15:45:25Z",
       "side": 1,
       "message": "I see, you need the shared_ptr as a keep-alive handle, right? Could you add to the comment, if so?",
+      "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60665ead_d7702cd7",
+        "filename": "src/wasm/compilation-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-29T17:41:24Z",
+      "side": 1,
+      "message": "Yes. I want to remove the AsyncCompileJob before the promise gets resolved. However, therefore I have to keep the job alive somewhere after the job gets removed here.",
+      "parentUuid": "4ab9c7bd_0a77672c",
       "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
