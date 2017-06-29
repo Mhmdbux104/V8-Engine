@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f4115077_5c5ea2f8",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-29T21:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b915731f_c62440be",
+      "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ececc9f_051a8526",
         "filename": "include/v8.h",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6134e75b_bbb866af",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6152,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-29T21:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ececc9f_051a8526",
+      "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "a247caf6_28d73742",
+        "filename": "src/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-29T21:46:31Z",
+      "side": 1,
+      "message": "async function f() {\n    try {\n      return f();\n    } catch (e) {\n      return import(\u0027modules-skip-1.js\u0027);\n    }\n  }\n\nThis doesn\u0027t seem to fail until we ask d8 create a promise in v8::Shell::HostImportModuleDynamically\n\nLanding as such for now with todo",
+      "parentUuid": "2d616ff3_7d786008",
+      "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e3a44a2_a82b0cf1",
         "filename": "src/isolate.cc",
         "patchSetId": 8
@@ -85,6 +139,24 @@
       "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e95f5c_028a9449",
+        "filename": "src/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3383,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-06-29T21:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3a44a2_a82b0cf1",
+      "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
