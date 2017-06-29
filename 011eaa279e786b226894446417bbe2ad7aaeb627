@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b4d224c6_31d71865",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T16:33:31Z",
+      "side": 1,
+      "message": "The lock would be taken for the appropriate time with the design I\u0027m proposing, too. Not sure I follow the GetNext() point, nor the iterator ++ part.",
+      "parentUuid": "761566a3_617efa78",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71655c2d_1d09a30d",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
