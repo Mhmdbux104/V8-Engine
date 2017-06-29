@@ -715,8 +715,6 @@ bool GetOptimizedCodeNow(CompilationJob* job) {
     EnsureFeedbackMetadata(info);
   }
 
-  JSFunction::EnsureLiterals(info->closure());
-
   TimerEventScope<TimerEventRecompileSynchronous> timer(isolate);
   RuntimeCallTimerScope runtimeTimer(isolate,
                                      &RuntimeCallStats::RecompileSynchronous);
@@ -770,8 +768,6 @@ bool GetOptimizedCodeLater(CompilationJob* job) {
     EnsureFeedbackMetadata(info);
   }
 
-  JSFunction::EnsureLiterals(info->closure());
-
   TimerEventScope<TimerEventRecompileSynchronous> timer(info->isolate());
   RuntimeCallTimerScope runtimeTimer(info->isolate(),
                                      &RuntimeCallStats::RecompileSynchronous);
@@ -822,7 +818,7 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
 
   // Reset profiler ticks, function is no longer considered hot.
   DCHECK(shared->is_compiled());
-  shared->set_profiler_ticks(0);
+  function->feedback_vector()->set_profiler_ticks(0);
 
   VMState<COMPILER> state(isolate);
   DCHECK(!isolate->has_pending_exception());
@@ -933,7 +929,7 @@ CompilationJob::Status FinalizeOptimizedCompilationJob(CompilationJob* job) {
   Handle<SharedFunctionInfo> shared = info->shared_info();
 
   // Reset profiler ticks, function is no longer considered hot.
-  shared->set_profiler_ticks(0);
+  info->closure()->feedback_vector()->set_profiler_ticks(0);
 
   DCHECK(!shared->HasBreakInfo());
 
@@ -1004,6 +1000,7 @@ MaybeHandle<Code> GetLazyCode(Handle<JSFunction> function) {
     // TODO(leszeks): Either handle optimization markers here, or DCHECK that
     // there aren't any.
 
+    JSFunction::EnsureLiterals(function);
     return Handle<Code>(function->shared()->code());
   } else {
     // Function doesn't have any baseline compiled code, compile now.
@@ -1026,6 +1023,8 @@ MaybeHandle<Code> GetLazyCode(Handle<JSFunction> function) {
     Handle<Code> result;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, result, GetUnoptimizedCode(&info, inner_function_mode), Code);
+
+    JSFunction::EnsureLiterals(function);
 
     if (FLAG_always_opt && !info.shared_info()->HasAsmWasmData()) {
       if (FLAG_trace_opt) {
@@ -1184,6 +1183,7 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag) {
       return false;
     }
     code = handle(shared->code(), isolate);
+    JSFunction::EnsureLiterals(function);
   } else {
     // Start a compilation.
     if (!GetLazyCode(function).ToHandle(&code)) {
@@ -1196,7 +1196,6 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag) {
 
   // Install code on closure.
   function->ReplaceCode(*code);
-  JSFunction::EnsureLiterals(function);
 
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
@@ -1223,7 +1222,6 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
 
   // Install code on closure.
   function->ReplaceCode(*code);
-  JSFunction::EnsureLiterals(function);
 
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
