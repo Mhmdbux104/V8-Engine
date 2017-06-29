@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e32c0d36_8b443d75",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-29T15:20:03Z",
+      "side": 1,
+      "message": "This feels more like a \"Prepare\" or \"Schedule\".\n\nI wonder if the design could be simplified as follows: what if you typed compilation_units_ as this type; I\u0027d rename Build to \"Add\", and also have an \"AddMany\" - perhaps we use a vector listing the indices in the WasmModule object, or a std::Function, or a iterator begin/end pair; finally, it has a GetNext member, for fetching the next (if any) CompilationUnit. It doesn\u0027t need a commit then.\n\nThen, the lock would be taken when entering either of these.\n\nIts use would make it closer to familiar collection uses - it\u0027s a thread-safe collection.\n\nPerhaps the name could change, then, to fit the role and usecases.",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
