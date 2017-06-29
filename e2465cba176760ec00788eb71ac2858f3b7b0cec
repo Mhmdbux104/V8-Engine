@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26f33310_8eed714f",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-29T10:33:49Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 44,
+        "startChar": 48,
+        "endLine": 44,
+        "endChar": 55
+      },
+      "revId": "e2465cba176760ec00788eb71ac2858f3b7b0cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc66a514_a50fbe21",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-29T10:33:49Z",
+      "side": 1,
+      "message": "We were discussing a design where the InitializeCompilationUnit method would only be declared on the scope. That way, you would not need to pass the scope to the current method, and you would not need the DCHECK that the ModuleCompiler* matches.\nThe scope could then just call a private method on the ModuleCompiler.\nWas there a problem with this design?",
+      "revId": "e2465cba176760ec00788eb71ac2858f3b7b0cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "804fbff7_d1af69a5",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-29T10:33:49Z",
+      "side": 1,
+      "message": "We were discussing this before, but I forgot why we need a queue here. Wouldn\u0027t a vector suffice, and we just pop from the back?",
+      "revId": "e2465cba176760ec00788eb71ac2858f3b7b0cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
