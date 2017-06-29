@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "926e8b00_81ce1e1c",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-29T18:00:29Z",
+      "side": 1,
+      "message": "I think what you describe is in principle what I had in the beginning: A vector with a lock which protects accesses to the vector. As you figured out correctly back then, we would like to have a mechanism where we take the lock once and then add many functions, e.g. all functions which are in one chunk of memory during streaming. Yesterday I implemented an approach which passes the lock outside the ModuleCompiler with the InitializationScope. However, it was a bit awkward to pass the scope to InitializeCompilationUnit as a parameter.\n\nWith this design provides a nice buffering of compilation units, so that the lock does not have to be taken for every single unit. By having the Builder inside the ModuleCompiler it is okay create compilation units directly. I would not want compilation units to be passed into the ModuleCompiler. We could have the builder integrated into the ModuleCompiler, but by having the DCHECK in the destructor we can make sure that we actually do not forget to call Commit, which happened to me at first ;)",
+      "parentUuid": "4c2b6bae_e5637869",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71655c2d_1d09a30d",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
