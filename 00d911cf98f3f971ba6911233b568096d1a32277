@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc2f2134_6d8adbc9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2606,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-29T16:38:01Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer LoadPropertyArrayElement given that no elements-kind-based conversion should happen.",
+      "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd25898a_2276b3c9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-29T16:38:01Z",
+      "side": 1,
+      "message": "nit: You could use BuildFastFixedArrayForEach as well for the whole loop here as well no?",
+      "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "550ea705_1d0bc721",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3688,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-29T16:38:01Z",
+      "side": 1,
+      "message": "nit: actually the HasPropertiesBackingStore only make sense in the FastProperties case (even the empty_dictionary has length \u003e 0)",
+      "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d81519_d46a4a9d",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-29T16:38:01Z",
+      "side": 1,
+      "message": "nit: I just realized that you rewrote empty_properties_dictionary to empty_property_dictionary but here you still use the plural form :P for HasPropertiesBackingStore",
+      "revId": "00d911cf98f3f971ba6911233b568096d1a32277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

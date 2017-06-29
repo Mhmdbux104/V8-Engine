@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e05683e2_5886b05c",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 5843,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-29T16:38:01Z",
+      "side": 1,
+      "message": "Please re-add the other DCHECK:\n\n DCHECK_EQ(properties-\u003eIsDictionary(), map()-\u003eis_dictionary_map());\n\nDictionary mode objects should not have an empty_fixed_array as backing store.",
+      "revId": "240895992acbb7468cdb22cea5f5396a0a1ed2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b0db1bb_8518172d",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 5862,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-29T16:38:01Z",
+      "side": 1,
+      "message": "nit: not sure how much this helps, but you could probably directly pass in the isolate to get the empty_property_array back.",
+      "revId": "240895992acbb7468cdb22cea5f5396a0a1ed2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
