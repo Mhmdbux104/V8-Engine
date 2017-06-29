@@ -16,6 +16,24 @@
       "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d616ff3_7d786008",
+        "filename": "src/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-29T09:17:59Z",
+      "side": 1,
+      "message": "If you first exhaust the stack, then call import(), you should be able to trigger at least one of these.\n\nIn an mjsunit test, you can specify something like \"// Flags: --stack-size\u003d100\" to get a small stack, then call yourself recursively inside a try/catch, and then try to do the import(). See test/mjsunit/regexp-stack-overflow.js for an example.",
+      "parentUuid": "50703b7b_ceda7a02",
+      "revId": "0222c26de098500b4e40545112e025cf9caa1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
