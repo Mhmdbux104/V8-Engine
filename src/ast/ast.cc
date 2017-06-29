@@ -726,7 +726,7 @@ void ArrayLiteral::BuildConstantElements(Isolate* isolate) {
   if (!constant_elements_.is_null()) return;
 
   int constants_length = values()->length();
-  ElementsKind kind = FIRST_FAST_ELEMENTS_KIND;
+  ElementsKind kind = FIRST_PACKED_ELEMENTS_KIND;
   Handle<FixedArray> fixed_array =
       isolate->factory()->NewFixedArrayWithHoles(constants_length);
 
@@ -772,7 +772,7 @@ void ArrayLiteral::BuildConstantElements(Isolate* isolate) {
     ElementsAccessor* accessor = ElementsAccessor::ForKind(kind);
     elements = isolate->factory()->NewFixedDoubleArray(constants_length);
     // We are copying from non-fast-double to fast-double.
-    ElementsKind from_kind = TERMINAL_FAST_ELEMENTS_KIND;
+    ElementsKind from_kind = TERMINAL_PACKED_ELEMENTS_KIND;
     accessor->CopyElements(fixed_array, from_kind, elements, constants_length);
   }
 
