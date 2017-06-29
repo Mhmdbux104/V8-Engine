@@ -14,6 +14,11 @@
 namespace v8 {
 namespace internal {
 
+CAST_ACCESSOR(PreParsedScopeDataOnHeap)
+ACCESSORS(PreParsedScopeDataOnHeap, scope_data, PodArray<uint32_t>,
+          kScopeDataOffset)
+ACCESSORS(PreParsedScopeDataOnHeap, child_data, FixedArray, kChildDataOffset)
+
 TYPE_CHECKER(SharedFunctionInfo, SHARED_FUNCTION_INFO_TYPE)
 CAST_ACCESSOR(SharedFunctionInfo)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(SharedFunctionInfo, Object)
@@ -29,6 +34,8 @@ ACCESSORS(SharedFunctionInfo, script, Object, kScriptOffset)
 ACCESSORS(SharedFunctionInfo, debug_info, Object, kDebugInfoOffset)
 ACCESSORS(SharedFunctionInfo, function_identifier, Object,
           kFunctionIdentifierOffset)
+ACCESSORS(SharedFunctionInfo, preparsed_scope_data, Object,
+          kPreParsedScopeDataOffset)
 
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, start_position_and_type,
                     is_named_expression,
@@ -56,6 +63,10 @@ INT_ACCESSORS(SharedFunctionInfo, opt_count_and_bailout_reason,
 INT_ACCESSORS(SharedFunctionInfo, counters, kCountersOffset)
 INT_ACCESSORS(SharedFunctionInfo, ast_node_count, kAstNodeCountOffset)
 INT_ACCESSORS(SharedFunctionInfo, profiler_ticks, kProfilerTicksOffset)
+
+bool PreParsedScopeDataOnHeap::HasData() const {
+  return scope_data()->length() > 0 || child_data()->length() > 0;
+}
 
 bool SharedFunctionInfo::has_shared_name() const {
   return raw_name() != kNoSharedNameSentinel;
@@ -383,6 +394,10 @@ bool SharedFunctionInfo::IsUserJavaScript() {
 
 bool SharedFunctionInfo::IsSubjectToDebugging() {
   return IsUserJavaScript() && !HasAsmWasmData();
+}
+
+bool SharedFunctionInfo::HasPreParsedScopeData() const {
+  return PreParsedScopeDataOnHeap::cast(preparsed_scope_data())->HasData();
 }
 
 }  // namespace internal
