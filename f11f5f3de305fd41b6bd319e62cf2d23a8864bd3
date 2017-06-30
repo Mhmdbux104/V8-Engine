@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c0be91f_3750a777",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T07:51:16Z",
+      "side": 1,
+      "message": "nit:\n\n CSA_ASSERT(this, IntPtrOrSmiLessThanOrEqual(capacity_node), \n  IntPtrOrSmiConstant(PropertyArray::kMaxLength, mode), mode)",
+      "revId": "f11f5f3de305fd41b6bd319e62cf2d23a8864bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f84997f_47473256",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T07:51:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be:\n\n new_length_field \u003d (length() \u0026 kHashMask + new_length \u0026 kLengthMask)",
+      "revId": "f11f5f3de305fd41b6bd319e62cf2d23a8864bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f947e10a_f8da893a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T07:51:16Z",
+      "side": 1,
+      "message": "probably passing in the write barrier mode makes sense, currently you only use this for a fresh array.",
+      "revId": "f11f5f3de305fd41b6bd319e62cf2d23a8864bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56456785_9976c434",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2365,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T07:51:16Z",
+      "side": 1,
+      "message": "you could use DecodeWord",
+      "revId": "f11f5f3de305fd41b6bd319e62cf2d23a8864bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e26db44_9ce64b44",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T07:51:16Z",
+      "side": 1,
+      "message": "spurious change?",
+      "revId": "f11f5f3de305fd41b6bd319e62cf2d23a8864bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ba7037_ef9e19d6",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T07:51:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure we can handle reading separate bits directly.\nSo probably this would be a LengthAndHash accessor (on 64bit we should be able to read the the upper or lower 32bit as a smi directly though)",
+      "revId": "f11f5f3de305fd41b6bd319e62cf2d23a8864bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8334b4b6_a7a32173",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T07:51:16Z",
+      "side": 1,
+      "message": "that\u0027s rather confusing :).\nI\u0027d have a set_length_and_hash(...) and expect set_length and length to handle the same data (aka. you would use kLengthMask here).",
+      "revId": "f11f5f3de305fd41b6bd319e62cf2d23a8864bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c509e7aa_26023baf",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T07:51:16Z",
+      "side": 1,
+      "message": "You definitely have to connect this constant to kMaxNumberOfDescriptors / kDescriptorIndexBitCount",
+      "revId": "f11f5f3de305fd41b6bd319e62cf2d23a8864bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9bf42d6_1dbc0f4e",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3060,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T07:51:16Z",
+      "side": 1,
+      "message": "How much magic do you want to apply? (first let\u0027s get 32bit working...)\nBitFields might work nicely on 32bit but could slightly harder to read on 64bit.",
+      "revId": "f11f5f3de305fd41b6bd319e62cf2d23a8864bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
