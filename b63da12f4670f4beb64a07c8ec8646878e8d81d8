@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00db5155_8f8f5f46",
+        "filename": "src/wasm/compilation-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T07:14:18Z",
+      "side": 1,
+      "message": "You can use the iterator here, to save another hash table lookup:\njobs_.erase(item);",
+      "revId": "b63da12f4670f4beb64a07c8ec8646878e8d81d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
