@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33fb5696_01a34c9a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-06-30T11:06:49Z",
+      "side": 1,
+      "message": "This is going to make a deep copy of the LocalNames, which includes embedded vectors. Is there a way to do this avoiding the copy, perhaps by the caller allocating and passing a ref?",
+      "range": {
+        "startLine": 1456,
+        "startChar": 2,
+        "endLine": 1456,
+        "endChar": 8
+      },
+      "revId": "c4f6fe4a9a7117aa2d9c11e0b5626e425b0dd8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
