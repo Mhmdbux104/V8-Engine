@@ -609,6 +609,24 @@
     },
     {
       "key": {
+        "uuid": "3ce981b6_381d47d0",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T07:16:28Z",
+      "side": 1,
+      "message": "Given the experimental nature of this, I can buy that it makes sense for now. Might want to reconsider if it makes sense for this to still exist in the long term.",
+      "parentUuid": "c038d648_e36612b1",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69e169bb_e17ec185",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 15
@@ -638,6 +656,24 @@
       "side": 1,
       "message": "These are intentionally CHECKs: I rather crash here than restore the data into a wrong Scope. This way I\u0027ll get less weird bug reports if/when stuff goes wrong. Wdyt?",
       "parentUuid": "69e169bb_e17ec185",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a10631_8f75a15a",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T07:16:28Z",
+      "side": 1,
+      "message": "Same as above: while this is experimental, sgtm.",
+      "parentUuid": "93dd9697_a77fb6fc",
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -676,6 +712,24 @@
       "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c127e053_6761ac21",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T07:16:28Z",
+      "side": 1,
+      "message": "I think you actually fixed this above where I didn\u0027t ask, but not here :)",
+      "parentUuid": "bc6e4d38_8a1f1423",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -960,6 +1014,30 @@
       "side": 1,
       "message": "I got rid of the silly out param and using a return value instead.",
       "parentUuid": "e61c3a64_19b982e1",
+      "range": {
+        "startLine": 148,
+        "startChar": 66,
+        "endLine": 148,
+        "endChar": 76
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c9c34c5_0e4a71b9",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T07:16:28Z",
+      "side": 1,
+      "message": "Hmm, but the other arguments before Zone* are still out params. Not a big deal, but it does scan funny; I\u0027d prefer if zone were the first arg.",
+      "parentUuid": "c3dd6a4c_2ce99109",
       "range": {
         "startLine": 148,
         "startChar": 66,

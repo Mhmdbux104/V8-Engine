@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69746318_eb615c0a",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T07:16:28Z",
+      "side": 1,
+      "message": "In this file, please also add verification to SharedFunctionInfo that preparsed_scope_data is either a PreParsedScopeData or null.",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee97f05_687f73fa",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T07:16:28Z",
+      "side": 1,
+      "message": "It might be useful to also add preparsed scope data printing to SharedFunctionInfo printing, WDYT?",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36db686_329d850d",
+        "filename": "src/objects.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T07:16:28Z",
+      "side": 1,
+      "message": "Please add PreParsedScopeData here (I think it\u0027s kind of silly we have this, but while we do, it should be here).",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d7e82d_d764f466",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T07:16:28Z",
+      "side": 1,
+      "message": "This can be:\n\npreparsed_scope_data()-\u003eIsPreParsedScopeData()",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b432198a_f28b5a07",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T07:16:28Z",
+      "side": 1,
+      "message": "Please add a comment here about the fact that this uses null as the sentinel value.",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
