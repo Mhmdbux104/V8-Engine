@@ -161,8 +161,7 @@ inline bool IsFastHoleyElementsKind(ElementsKind kind) {
          kind == HOLEY_ELEMENTS;
 }
 
-
-inline bool IsHoleyElementsKind(ElementsKind kind) {
+inline bool IsHoleyOrDictionaryElementsKind(ElementsKind kind) {
   return IsFastHoleyElementsKind(kind) ||
       kind == DICTIONARY_ELEMENTS;
 }
