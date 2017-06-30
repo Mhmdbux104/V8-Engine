@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "6ea2ad8e_82c3ba1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-30T05:50:27Z",
+      "side": 1,
+      "message": "It is coming on the main thread. There is a direct sequence of calls from ResolvePromise to Isolate::Deinit.",
+      "parentUuid": "23083e7c_4ccd3ad5",
+      "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ab9c7bd_0a77672c",
         "filename": "src/wasm/compilation-manager.h",
         "patchSetId": 2
