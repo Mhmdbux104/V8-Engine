@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "d461c1c5_f454861d",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-30T05:35:52Z",
+      "side": 1,
+      "message": "hmm, I thought about the \"AddMany\" approach, and the problem is, how do you provide the many to the AddMany function? \n* Let compilation units be created outside the ModuleCompiler? Sounds bad to me. \n* Introduce an extra class which is then transformed internally to a compilation unit? Sounds also bad.\n* Pass a callback to AddMany which does magic? Same problem again, how does the callback provide the parameters for the compilation unit?\n\nI think the {Commit} function provides a very clean alternative to locking-for-every-single-unit. We could position the {Commit} function differently though, but I\u0027m not sure how that would be done best.",
+      "parentUuid": "ced45812_c15472cd",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71655c2d_1d09a30d",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
