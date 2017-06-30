@@ -289,7 +289,7 @@ void ProducedPreParsedScopeData::SaveDataForScope(Scope* scope) {
 #ifdef DEBUG
   backing_store_.push_back(scope->scope_type());
 #endif
-  backing_store_.push_back(scope->inner_scope_calls_eval());
+  backing_store_.push_back(scope->scope_calls_eval());
 
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
     Variable* function = scope->AsDeclarationScope()->function_var();
