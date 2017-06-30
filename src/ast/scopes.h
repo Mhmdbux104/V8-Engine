@@ -271,6 +271,14 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     }
   }
 
+  void RecordInnerScopeEvalCall() {
+    inner_scope_calls_eval_ = true;
+    for (Scope* scope = outer_scope(); scope != nullptr;
+         scope = scope->outer_scope()) {
+      scope->inner_scope_calls_eval_ = true;
+    }
+  }
+
   // Set the language mode flag (unless disabled by a global flag).
   void SetLanguageMode(LanguageMode language_mode) {
     DCHECK(!is_module_scope() || is_strict(language_mode));

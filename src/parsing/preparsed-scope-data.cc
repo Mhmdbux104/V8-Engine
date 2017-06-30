@@ -289,6 +289,7 @@ void ProducedPreParsedScopeData::SaveDataForScope(Scope* scope) {
 #ifdef DEBUG
   backing_store_.push_back(scope->scope_type());
 #endif
+  backing_store_.push_back(scope->calls_eval());
   backing_store_.push_back(scope->inner_scope_calls_eval());
 
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
@@ -456,6 +457,10 @@ void ConsumedPreParsedScopeData::RestoreData(Scope* scope,
 
   if (scope_data->get(index_++)) {
     scope->RecordEvalCall();
+  }
+
+  if (scope_data->get(index_++)) {
+    scope->RecordInnerScopeEvalCall();
   }
 
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
