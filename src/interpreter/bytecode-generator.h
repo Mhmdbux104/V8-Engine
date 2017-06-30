@@ -145,6 +145,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                         FeedbackSlot load_slot, FeedbackSlot call_slot,
                         FeedbackSlot async_load_slot,
                         FeedbackSlot async_call_slot);
+  void BuildAsyncGeneratorResumeReturn(Suspend* expr, Register input);
 
   void VisitArgumentsObject(Variable* variable);
   void VisitRestArgumentsArray(Variable* rest);
