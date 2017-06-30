@@ -1037,6 +1037,13 @@ SPECULATIVE_NUMBER_BINOP_LIST(SPECULATIVE_NUMBER_BINOP)
 ACCESS_OP_LIST(ACCESS)
 #undef ACCESS
 
+const Operator* SimplifiedOperatorBuilder::TransitionAndStoreElement() {
+  return new (zone())
+      Operator(IrOpcode::kTransitionAndStoreElement,
+               Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoRead,
+               "TransitionAndStoreElement", 3, 1, 1, 0, 1, 0);
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
