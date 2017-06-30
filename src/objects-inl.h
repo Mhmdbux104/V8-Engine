@@ -22,8 +22,6 @@
 #include "src/field-index-inl.h"
 #include "src/field-type.h"
 #include "src/handles-inl.h"
-#include "src/heap/heap-inl.h"
-#include "src/heap/heap.h"
 #include "src/isolate-inl.h"
 #include "src/isolate.h"
 #include "src/keys.h"
