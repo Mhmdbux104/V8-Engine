@@ -490,6 +490,9 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   // store-element [base + index], value
   const Operator* StoreElement(ElementAccess const&);
 
+  // store-element
+  const Operator* TransitionAndStoreElement();
+
   // load-typed-element buffer, [base + external + index]
   const Operator* LoadTypedElement(ExternalArrayType const&);
 
