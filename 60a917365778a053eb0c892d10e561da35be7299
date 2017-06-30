@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f3ac92a_9a8636fa",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-30T11:10:01Z",
+      "side": 1,
+      "message": "Please refactor in a way that you only record the sub type stats when this is actually a FixedArray (HasSlowProperties). The way it is right now it is mixing up instance types.",
+      "range": {
+        "startLine": 413,
+        "startChar": 14,
+        "endLine": 413,
+        "endChar": 37
+      },
+      "revId": "60a917365778a053eb0c892d10e561da35be7299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab06e273_a8cd3a34",
+        "filename": "src/heap/object-stats.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-06-30T11:10:01Z",
+      "side": 1,
+      "message": "This is wrong. We only support subtypes of FIXED_ARRAY_TYPE here that don\u0027t have their own instance type.\n\nSince property array has its own type we don\u0027t need this.",
+      "range": {
+        "startLine": 64,
+        "startChar": 31,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "60a917365778a053eb0c892d10e561da35be7299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
