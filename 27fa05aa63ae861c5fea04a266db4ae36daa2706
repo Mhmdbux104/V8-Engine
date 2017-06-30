@@ -120,6 +120,24 @@
     },
     {
       "key": {
+        "uuid": "50ec5591_57f98c1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-30T06:16:05Z",
+      "side": 1,
+      "message": "Huh... thanks for checking! So deinit is coming as part of resolving the promise, like this?\n\nWebAssembly.compile(foobar)\n.then(quit)\n\nIf so, should we add it as a regression test?",
+      "parentUuid": "6ea2ad8e_82c3ba1d",
+      "revId": "27fa05aa63ae861c5fea04a266db4ae36daa2706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ab9c7bd_0a77672c",
         "filename": "src/wasm/compilation-manager.h",
         "patchSetId": 2
