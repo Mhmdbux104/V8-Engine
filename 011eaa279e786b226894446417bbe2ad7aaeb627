@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "ced45812_c15472cd",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-30T03:16:59Z",
+      "side": 1,
+      "message": "I\u0027m making a usability argument, not a functionality/performance one: I think we can achieve all the desired goals with a design that (and this is a subjective point) feels closer to a likely more familiar design - that of a thread-safe collection. All it needs is an \"AddMany\". \n\nThe benefit is to the engineer reading the code - they don\u0027t need to dig too deep in the implementation to understand how the design works.",
+      "parentUuid": "926e8b00_81ce1e1c",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71655c2d_1d09a30d",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
