@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bf5729c_f71f8d3f",
+        "filename": "src/compiler/mips64/code-generator-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-30T12:54:37Z",
+      "side": 0,
+      "message": "You should remove MSubS and MsubD as well since these are basically same instructions",
+      "revId": "547c5d32d7111cf332dba29678a187623c31eb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f979ebf_1bc8bb96",
+        "filename": "src/compiler/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-30T12:54:37Z",
+      "side": 0,
+      "message": "This shoud go away as well",
+      "revId": "547c5d32d7111cf332dba29678a187623c31eb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3bd5a7_5942e9ac",
+        "filename": "src/compiler/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-06-30T12:54:37Z",
+      "side": 0,
+      "message": "This shoud go away as well",
+      "revId": "547c5d32d7111cf332dba29678a187623c31eb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
