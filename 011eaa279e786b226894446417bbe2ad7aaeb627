@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "2814f94b_0a5d24f3",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-06-30T06:10:00Z",
+      "side": 1,
+      "message": "Perhaps I\u0027m missing something - I was thinking, if a WasmModule* were held by CompilationUnitBuilder, can we just have:\n\nAddNextBatch(const std::vector\u003cVector\u003cconst uint8_t\u003e\u003e\u0026 batch)\n\nIt appears we can get the rest of the parameters - name, buffer_offset, and wasm function - from the WasmModule.\n\nThis assumes we receive the functions in consecutive index batches, like I assume we are in streaming. To calculate the wasm function index, which we need to get the extra stuff (name, byte_offset, etc), we just accumulate the sizes of batches we receive.",
+      "parentUuid": "d461c1c5_f454861d",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71655c2d_1d09a30d",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
