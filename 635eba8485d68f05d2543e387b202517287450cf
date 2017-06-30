@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bba19cff_ae7adf42",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-06-30T11:59:45Z",
+      "side": 1,
+      "message": "Maybe add a SetToStringTag(Handle\u003cJSObject\u003e, Handle\u003cString) helper to the bootstrapper in a future CL.",
+      "revId": "635eba8485d68f05d2543e387b202517287450cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
