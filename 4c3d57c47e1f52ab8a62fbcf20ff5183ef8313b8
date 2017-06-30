@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c499eb9_6be38b1f",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-30T17:27:29Z",
+      "side": 1,
+      "message": "The last suspend id is created implicitly without it having a getter? I understand that it was this way before, but still, it is confusing to have getters for all but the last one.",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c87933b_46816523",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-30T17:27:29Z",
+      "side": 1,
+      "message": "flags should only indicate a yield or an await here, never a yield*, right? Can we guard this with a DCHECK?",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f00c6e_06f4f22a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-30T17:27:29Z",
+      "side": 1,
+      "message": "// if (IS_ASYNC_GENERATOR) output \u003d await output;",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd9362b_12bd71b3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-30T17:27:29Z",
+      "side": 1,
+      "message": "// if (IS_ASYNC_GENERATOR) output \u003d await output;",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6571bd_ff68f6b6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-30T17:27:29Z",
+      "side": 1,
+      "message": "//  if(IS_ASYNC_GENERATOR) output \u003d await output.value;",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec7a034_c0825193",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-30T17:27:29Z",
+      "side": 1,
+      "message": "I can\u0027t see this await in the spec (https://tc39.github.io/proposal-async-iteration). Am I missing something?",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "675baf54_0f193993",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4180,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-30T17:27:29Z",
+      "side": 1,
+      "message": "Is this function ever called for non-async generators? I cannot spot the callsite.",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a6b84cb_f0465be4",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-06-30T17:27:29Z",
+      "side": 1,
+      "message": "nit: I think it would more readable if the rethrow_on_exception argument would have type Suspend::OnAbruptResume, raw booleans are confusing.",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
