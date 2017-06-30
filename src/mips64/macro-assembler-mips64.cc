@@ -2613,24 +2613,16 @@ void MacroAssembler::Trunc_ul_s(FPURegister fd, Register rs,
 
 void MacroAssembler::Madd_s(FPURegister fd, FPURegister fr, FPURegister fs,
                             FPURegister ft, FPURegister scratch) {
-  if (kArchVariant == kMips64r2) {
-    madd_s(fd, fr, fs, ft);
-  } else {
-    DCHECK(!fr.is(scratch) && !fs.is(scratch) && !ft.is(scratch));
-    mul_s(scratch, fs, ft);
-    add_s(fd, fr, scratch);
-  }
+  DCHECK(!fr.is(scratch) && !fs.is(scratch) && !ft.is(scratch));
+  mul_s(scratch, fs, ft);
+  add_s(fd, fr, scratch);
 }
 
 void MacroAssembler::Madd_d(FPURegister fd, FPURegister fr, FPURegister fs,
     FPURegister ft, FPURegister scratch) {
-  if (kArchVariant == kMips64r2) {
-    madd_d(fd, fr, fs, ft);
-  } else {
-    DCHECK(!fr.is(scratch) && !fs.is(scratch) && !ft.is(scratch));
-    mul_d(scratch, fs, ft);
-    add_d(fd, fr, scratch);
-  }
+  DCHECK(!fr.is(scratch) && !fs.is(scratch) && !ft.is(scratch));
+  mul_d(scratch, fs, ft);
+  add_d(fd, fr, scratch);
 }
 
 void MacroAssembler::Msub_s(FPURegister fd, FPURegister fr, FPURegister fs,
