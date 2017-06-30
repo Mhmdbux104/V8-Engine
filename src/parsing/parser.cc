@@ -3902,11 +3902,16 @@ Expression* Parser::RewriteAwaitExpression(Expression* value, int await_pos) {
   // In the case of Async Generators, `.await_result_var` is not actually used
   // for anything, but exists because of the current requirement that
   // Do Expressions have a result variable.
+
   Variable* generator_object_variable =
       function_state_->scope()->generator_object_var();
   DCHECK_NOT_NULL(generator_object_variable);
 
   const int nopos = kNoSourcePosition;
+
+  if (value == nullptr) {
+    value = factory()->NewUndefinedLiteral(nopos);
+  }
 
   Block* do_block = factory()->NewBlock(nullptr, 2, false, nopos);
   Expression* generator_object =
@@ -4627,11 +4632,14 @@ Expression* Parser::RewriteYieldStar(Expression* iterable, int pos) {
       VariableProxy* output_proxy = factory()->NewVariableProxy(var_output);
       Expression* literal = factory()->NewStringLiteral(
           ast_value_factory()->value_string(), nopos);
-      Assignment* assign = factory()->NewAssignment(
-          Token::ASSIGN, output_proxy,
+
+      Expression* value = RewriteAwaitExpression(
           factory()->NewProperty(factory()->NewVariableProxy(var_output),
                                  literal, nopos),
           nopos);
+
+      Assignment* assign =
+          factory()->NewAssignment(Token::ASSIGN, output_proxy, value, nopos);
       loop_body->statements()->Add(
           factory()->NewExpressionStatement(assign, nopos), zone());
     }
