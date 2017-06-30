@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44d765d0_202cc220",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-06-30T09:26:18Z",
+      "side": 1,
+      "message": "I\u0027m not fully sure about the need of this line.",
+      "revId": "0a9a6b3e839c43a45e3adf1d8a187b9e58bc1b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
