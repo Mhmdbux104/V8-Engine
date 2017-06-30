@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "083137e9_f83c0f87",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "That\u0027s a great proposal, thanks! It would change compared to the current output then, but I think that\u0027s worth it.\nDone.",
+      "parentUuid": "161c4e89_90eef2bd",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2eeb0d_fb502442",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bab1c192_91f131b4",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "Oh man, the style guide for these tests seems to change rapidly ;)\nI wrapped everything in async functions now. I am not using runAsyncTestSuite, since it\u0027s really just one test we are executing there. But the main test function has just 6 lines now.",
+      "parentUuid": "3b2eeb0d_fb502442",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93d9351b_81cacc67",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2017-06-29T20:13:04Z",
       "side": 1,
       "message": "Should never happen, right? Please remove this method completely and check error output explicitly when protocol call should produce error.",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a099eaf3_993452eb",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "In a correct run, this would never happen. It makes debugging a lot easier though. Without this output, anything can happen on an error: hangs, undefined values somewhere, ...\nSo we would have to add it back when debugging failures, or how do you debug such things?",
+      "parentUuid": "93d9351b_81cacc67",
       "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9051b22e_9c2602a6",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "I added compileWasmScript, but still wait explicitly for the first script which starts with \"wasm://\". That seems to be more robust to me.",
+      "parentUuid": "a00971c7_da112061",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5dd92a6_4ab88fd9",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e66f11e6_8bc6710f",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "With Session.locSourceLocation, I don\u0027t actually need to get the source myself here, so I just removed this whole code.",
+      "parentUuid": "b5dd92a6_4ab88fd9",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "794c079f_5a99572c",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "414910e7_aceb56b0",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6a18d65_b5279a2e",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 2
@@ -118,6 +226,24 @@
       "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac1d5079_c5bbdf60",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "With \"returnByValue: true\" and \"functionDeclaration: \u0027function () { return this; }\u0027\", I get an object back, which I can then JSON.stringify afterwards. But this does not save us anything.\nI now use \u0027Protocol.Runtime.getProperties\u0027 on the objectId, since this also gives us the type of each property.",
+      "parentUuid": "d6a18d65_b5279a2e",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "98aa7bc4_e5115100",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9728cd87_3b187776",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e74f74ed_76ef2a4a",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 2
@@ -152,6 +296,24 @@
       "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf61edb_3e3e0279",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74f74ed_76ef2a4a",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "28c3bba7_1080918c",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "I made this an async function now as well. But it has to run \"concurrenctly\" to the execution, since I don\u0027t want to hardcode the number of pauses, it should print each time it stops, and then continue.",
+      "parentUuid": "d6cb8b2b_3ec30c32",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a50777f_b05cf309",
         "filename": "test/inspector/debugger/wasm-stepping-expected.txt",
         "patchSetId": 2
@@ -186,6 +366,24 @@
       "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd0914b_d43495fc",
+        "filename": "test/inspector/debugger/wasm-stepping-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-06-30T09:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a50777f_b05cf309",
+      "revId": "87e817481a42d8ae8d4c29d66d5c12be68e62608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
