@@ -223,9 +223,11 @@ void CallPrinter::VisitRegExpLiteral(RegExpLiteral* node) {
 
 
 void CallPrinter::VisitObjectLiteral(ObjectLiteral* node) {
+  Print("{");
   for (int i = 0; i < node->properties()->length(); i++) {
     Find(node->properties()->at(i)->value());
   }
+  Print("}");
 }
 
 
@@ -241,7 +243,14 @@ void CallPrinter::VisitArrayLiteral(ArrayLiteral* node) {
 
 void CallPrinter::VisitVariableProxy(VariableProxy* node) {
   if (is_user_js_) {
-    PrintLiteral(node->name(), false);
+    // This is a desugared variable without a name. Let's print it's value.
+    if (node->name().equals(isolate_->factory()->empty_string())) {
+      if (node->points_to() != nullptr) {
+        Visit(node->points_to());
+      }
+    } else {
+      PrintLiteral(node->name(), false);
+    }
   } else {
     // Variable names of non-user code are meaningless due to minification.
     Print("(var)");

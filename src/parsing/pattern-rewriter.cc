@@ -252,9 +252,10 @@ void Parser::PatternRewriter::VisitVariableProxy(VariableProxy* pattern) {
 Variable* Parser::PatternRewriter::CreateTempVar(Expression* value) {
   auto temp = scope()->NewTemporary(ast_value_factory()->empty_string());
   if (value != nullptr) {
-    auto assignment = factory()->NewAssignment(
-        Token::ASSIGN, factory()->NewVariableProxy(temp), value,
-        kNoSourcePosition);
+    auto temp_proxy = factory()->NewVariableProxy(temp);
+    temp_proxy->set_points_to(value);
+    auto assignment = factory()->NewAssignment(Token::ASSIGN, temp_proxy, value,
+                                               kNoSourcePosition);
 
     block_->statements()->Add(
         factory()->NewExpressionStatement(assignment, kNoSourcePosition),
