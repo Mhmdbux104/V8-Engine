@@ -349,6 +349,7 @@ void ProducedPreParsedScopeData::SaveDataForInnerScopes(Scope* scope) {
 }
 
 void ConsumedPreParsedScopeData::SetData(Handle<PreParsedScopeData> data) {
+  DCHECK(data->IsPreParsedScopeData());
   data_ = data;
 #ifdef DEBUG
   DisallowHeapAllocation no_gc;
@@ -393,9 +394,12 @@ ConsumedPreParsedScopeData::GetDataForSkippableFunction(
   // can be skipped when the skipped function is eagerly parsed.
   FixedArray* children = data_->child_data();
   CHECK_GT(children->length(), child_index_);
-  PreParsedScopeData* child_data =
-      PreParsedScopeData::cast(children->get(child_index_++));
-  Handle<PreParsedScopeData> child_data_handle(child_data);
+  Object* child_data_object = children->get(child_index_++);
+  if (!child_data_object->IsPreParsedScopeData()) {
+    return nullptr;
+  }
+  Handle<PreParsedScopeData> child_data_handle(
+      PreParsedScopeData::cast(child_data_object));
   return new (zone) ProducedPreParsedScopeData(child_data_handle, zone);
 }
 
