@@ -1575,6 +1575,8 @@ class VariableProxy final : public Expression {
 
   void set_next_unresolved(VariableProxy* next) { next_unresolved_ = next; }
   VariableProxy* next_unresolved() { return next_unresolved_; }
+  Assignment* points_to() { return points_to_; }
+  void set_points_to(Assignment* points_to) { points_to_ = points_to; }
 
  private:
   friend class AstNodeFactory;
@@ -1584,6 +1586,7 @@ class VariableProxy final : public Expression {
   VariableProxy(const AstRawString* name, VariableKind variable_kind,
                 int start_position)
       : Expression(start_position, kVariableProxy),
+        points_to_(nullptr),
         raw_name_(name),
         next_unresolved_(nullptr) {
     bit_field_ |= IsThisField::encode(variable_kind == THIS_VARIABLE) |
@@ -1602,6 +1605,7 @@ class VariableProxy final : public Expression {
   class HoleCheckModeField
       : public BitField<HoleCheckMode, IsNewTargetField::kNext, 1> {};
 
+  Assignment* points_to_;
   FeedbackSlot variable_feedback_slot_;
   union {
     const AstRawString* raw_name_;  // if !is_resolved_
@@ -2893,6 +2897,8 @@ class GetIterator final : public Expression {
   FeedbackSlot AsyncIteratorCallFeedbackSlot() const {
     return async_iterator_call_feedback_slot_;
   }
+
+  Expression* object;
 
  private:
   friend class AstNodeFactory;
