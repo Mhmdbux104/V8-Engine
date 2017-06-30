@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bbaae9a_2a4f44ae",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-30T11:00:14Z",
+      "side": 1,
+      "message": "This is where \"fast\" is used as a generalization of \"packed\"/\"holey\". Let\u0027s keep the name FIRST_FAST_ELEMENTS_KIND for now, until we have an idea for a good alternative.\nSame for LAST_FAST_ELEMENTS_KIND and TERMINAL_FAST_ELEMENTS_KIND.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "5e844cf2a955dbf4cdcde4260f5429f57fd151d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "722733a7_5e8b8076",
+        "filename": "src/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-06-30T11:00:14Z",
+      "side": 1,
+      "message": "This comment is outdated; should be:\n// Returns true if an object has PACKED_SMI_ELEMENTS or HOLEY_SMI_ELEMENTS.\n\nThe other comments below need updating too. Check the respective implementations for the source of truth.",
+      "range": {
+        "startLine": 2157,
+        "startChar": 2,
+        "endLine": 2157,
+        "endChar": 80
+      },
+      "revId": "5e844cf2a955dbf4cdcde4260f5429f57fd151d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
