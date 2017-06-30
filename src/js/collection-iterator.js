@@ -76,7 +76,6 @@ DEFINE_METHODS(
 // -------------------------------------------------------------------
 
 %SetCode(SetIterator, SetIteratorConstructor);
-%FunctionSetInstanceClassName(SetIterator, 'Set Iterator');
 
 var SetIteratorNext = SetIterator.prototype.next;
 
@@ -156,7 +155,6 @@ DEFINE_METHODS(
 // -------------------------------------------------------------------
 
 %SetCode(MapIterator, MapIteratorConstructor);
-%FunctionSetInstanceClassName(MapIterator, 'Map Iterator');
 
 var MapIteratorNext = MapIterator.prototype.next;
 
