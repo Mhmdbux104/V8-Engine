@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70e55922_75901138",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7076,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "You don\u0027t use \"*\" consistently in these comments (the next one isn\u0027t Undefined*), so I\u0027d suggest just leaving them out; the \"*\" is implied, since we of course can\u0027t embed any HeapObject type directly.",
+      "range": {
+        "startLine": 7076,
+        "startChar": 27,
+        "endLine": 7076,
+        "endChar": 28
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cefe8f33_e9866dfb",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7077,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "Style (or maybe just personal style?) nit: Please add a blank line after each DECL_ACCESSORS line that\u0027s commented. This helps my brain somehow.",
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33e07cee_225e4e77",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7082,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "s/retreive/retrieve/",
+      "range": {
+        "startLine": 7082,
+        "startChar": 35,
+        "endLine": 7082,
+        "endChar": 43
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5205a757_6157f19a",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7089,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "These can be undefined too, right? I think they\u0027re still worth a comment, even if they\u0027re at least a little more straightforward than most of these others.",
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "988e721a_3d8d61d1",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7091,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "Here and below, you refer to a FunctionTemplateInfo creating a \"JSFunction\", but my understanding was more that it created a SharedFunctionInfo, from which JSFunctions could be created. Is my thinking out of date (or just wrong)?",
+      "range": {
+        "startLine": 7091,
+        "startChar": 63,
+        "endLine": 7091,
+        "endChar": 73
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efaeb78d_e0453c42",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7098,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "Super grammar nit: s/aka./i.e./",
+      "range": {
+        "startLine": 7098,
+        "startChar": 74,
+        "endLine": 7098,
+        "endChar": 78
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2551b34d_c761f505",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7110,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "s/Length/\"length\"/",
+      "range": {
+        "startLine": 7110,
+        "startChar": 5,
+        "endLine": 7110,
+        "endChar": 11
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb8aa65_18bed949",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7112,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "Duplicate?",
+      "range": {
+        "startLine": 7112,
+        "startChar": 26,
+        "endLine": 7112,
+        "endChar": 41
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad9cd5f_2c32207e",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7117,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "I don\u0027t actually see this defined (or called) anywhere, am I missing something? I was suspicious because I wouldn\u0027t have thought you could cache a JSFunction on a FunctionTemplateInfo, since it\u0027s supposed to be Context-independent.",
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e098d7_58914adc",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7126,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:35:42Z",
+      "side": 1,
+      "message": "s/bit // (as you do below)",
+      "range": {
+        "startLine": 7126,
+        "startChar": 8,
+        "endLine": 7126,
+        "endChar": 12
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
