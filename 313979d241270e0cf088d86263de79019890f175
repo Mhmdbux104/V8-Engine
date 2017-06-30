@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38c74a89_81c6cc4d",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-06-30T13:44:42Z",
+      "side": 1,
+      "message": "We already have this, it\u0027s called \"calls_eval()\" below.\n\nAlso, note that we really only need that for sloppy DeclarationScopes, for your future space-optimization work.",
+      "revId": "313979d241270e0cf088d86263de79019890f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
