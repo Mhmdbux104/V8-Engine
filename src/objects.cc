@@ -3178,6 +3178,8 @@ String* JSReceiver::class_name() {
     FunctionTemplateInfo* info = FunctionTemplateInfo::cast(maybe_constructor);
     return info->class_name()->IsString() ? String::cast(info->class_name())
                                           : GetHeap()->empty_string();
+  } else if (IsJSArgumentsObject()) {
+    return GetHeap()->Arguments_string();
   }
 
   // If the constructor is not present, return "Object".
