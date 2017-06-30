@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6be239f4_4e49dcc7",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-30T07:53:23Z",
+      "side": 1,
+      "message": "Done\n\n  CHECK(preparsed_scope_data()-\u003eIsNull(isolate) || preparsed_scope_data()-\u003eIsPreParsedScopeData());\n  VerifyObjectField(kPreParsedScopeDataOffset);",
+      "parentUuid": "69746318_eb615c0a",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ee97f05_687f73fa",
         "filename": "src/objects-printer.cc",
         "patchSetId": 19
@@ -33,6 +51,24 @@
       "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed262c1e_71e25c04",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-30T07:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee97f05_687f73fa",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "20e974cc_52e59049",
+        "filename": "src/objects.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-30T07:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d36db686_329d850d",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0d7e82d_d764f466",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 19
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "ee495859_289da72c",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-30T07:53:23Z",
+      "side": 1,
+      "message": "Ah cool, didn\u0027t know that it\u0027s that simple :)\n\nDone",
+      "parentUuid": "e0d7e82d_d764f466",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b432198a_f28b5a07",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 19
@@ -84,6 +156,24 @@
       "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12476b0_a9ea6b2c",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-30T07:53:23Z",
+      "side": 1,
+      "message": "Done\n\n  // PreParsedScopeData or null.",
+      "parentUuid": "b432198a_f28b5a07",
+      "revId": "09579d9acb4c2711b8b1923d45c23feb7e5831c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

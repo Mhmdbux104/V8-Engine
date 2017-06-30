@@ -733,6 +733,24 @@
     },
     {
       "key": {
+        "uuid": "7ee71b52_bed93c34",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-30T07:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c127e053_6761ac21",
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5d50dc7_809ec4f9",
         "filename": "src/parsing/preparsed-scope-data.cc",
         "patchSetId": 15
@@ -1038,6 +1056,30 @@
       "side": 1,
       "message": "Hmm, but the other arguments before Zone* are still out params. Not a big deal, but it does scan funny; I\u0027d prefer if zone were the first arg.",
       "parentUuid": "c3dd6a4c_2ce99109",
+      "range": {
+        "startLine": 148,
+        "startChar": 66,
+        "endLine": 148,
+        "endChar": 76
+      },
+      "revId": "3886d434a0c1646b41515e962743f143aa3a7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e6a4496_0cbd774c",
+        "filename": "src/parsing/preparsed-scope-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-06-30T07:53:23Z",
+      "side": 1,
+      "message": "Ahh, I was somehow under the impression that we typically put Zone* last, but that looked untrue -\u003e changed the order here.",
+      "parentUuid": "7c9c34c5_0e4a71b9",
       "range": {
         "startLine": 148,
         "startChar": 66,
