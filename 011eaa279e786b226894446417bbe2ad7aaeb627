@@ -217,6 +217,30 @@
     },
     {
       "key": {
+        "uuid": "4f7c6be2_f7bceb51",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-06-30T10:38:13Z",
+      "side": 1,
+      "message": "I think this is a minor design decision and no matter how we do it we will always have similar problems. I will think a bit more about the naming, but then land this CL more or less how it is.",
+      "parentUuid": "2814f94b_0a5d24f3",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "011eaa279e786b226894446417bbe2ad7aaeb627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71655c2d_1d09a30d",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
