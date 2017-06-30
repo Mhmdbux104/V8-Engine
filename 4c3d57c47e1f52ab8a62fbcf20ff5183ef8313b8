@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "455688fe_d5b9f1ed",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-30T17:48:49Z",
+      "side": 1,
+      "message": "BuildAwait() doesn\u0027t take an AST node, because there isn\u0027t always an AST node available. But it needs to be able to call BuildAbruptResume(). I could add an extra parameter to BuildAbruptResume() to hold the await_for_return suspend id, but only async generators would use it. That would be the only caller of the getter, if it existed, I think.",
+      "parentUuid": "1c499eb9_6be38b1f",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c87933b_46816523",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "7fc38f7b_443ba06a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-30T17:48:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0f00c6e_06f4f22a",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cd9362b_12bd71b3",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -67,6 +103,24 @@
       "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c777c61_1fd70dcb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-30T17:48:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2cd9362b_12bd71b3",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "a9413bc8_1ea6d586",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-30T17:48:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee6571bd_ff68f6b6",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bec7a034_c0825193",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -98,6 +170,24 @@
       "writtenOn": "2017-06-30T17:27:29Z",
       "side": 1,
       "message": "I can\u0027t see this await in the spec (https://tc39.github.io/proposal-async-iteration). Am I missing something?",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b81df3_8648240a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-30T17:48:49Z",
+      "side": 1,
+      "message": "This is from https://tc39.github.io/proposal-async-iteration/#sec-asyncgeneratoryield step 8.b.\n\nWhen an async generator returns a value, it really performs `return await \u003cvalue\u003e`. So when an async generator yield is resumed with `.return(\u003cvalue\u003e)`, the sent value needs to be awaited before returning, for consistency with the rest of the language feature.\n\nThis has been discussed at length (https://github.com/tc39/proposal-async-iteration/pull/102#discussion_r122203376 and the surrounding discussion relate to this)",
+      "parentUuid": "bec7a034_c0825193",
       "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "eb1bd70e_5a0eb09d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4180,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-30T17:48:49Z",
+      "side": 1,
+      "message": "Currently this is done in RewriteAwaitExpression() in parser.cc, but I think it\u0027s now possible to move it 100% to BytecodeGenerator without affecting debugger, which was the main reason it\u0027s still implemented in a DoExpression. So in the near future it will probably have a caller.",
+      "parentUuid": "675baf54_0f193993",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a6b84cb_f0465be4",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 3
@@ -132,6 +240,24 @@
       "writtenOn": "2017-06-30T17:27:29Z",
       "side": 1,
       "message": "nit: I think it would more readable if the rethrow_on_exception argument would have type Suspend::OnAbruptResume, raw booleans are confusing.",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9173c12_bbf7a388",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-06-30T17:48:49Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "2a6b84cb_f0465be4",
       "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
