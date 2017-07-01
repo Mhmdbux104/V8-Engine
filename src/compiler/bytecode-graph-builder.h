@@ -40,6 +40,22 @@ class BytecodeGraphBuilder {
   class Environment;
   struct SubEnvironment;
 
+  struct IteratorsStates {
+    int exception_handler_index_;
+    SourcePositionTableIterator::IndexAndPosition source_iterator_state_;
+  };
+
+  // Restore various variables to be able to revisit so bytecode in the OSR
+  // peeling of loops.
+  void JumpBackwardForOSRRestoreIteratorsAndEnvironmentStates(
+      int target_offset, int new_parent_offset, int current_offset,
+      interpreter::BytecodeArrayIterator* bytecode_iterator,
+      SourcePositionTableIterator* source_position_iterator,
+      ZoneStack<IteratorsStates>& outer_loop_saved_states);
+  void RemoveMergeEnvironmentsBeforeOffset(int limit_offset);
+
+  void VisitSingleBytecode(bool* stack_check,
+                           interpreter::BytecodeArrayIterator& iterator);
   void VisitBytecodes(bool stack_check);
 
   // Get or create the node that represents the outer function closure.
@@ -254,7 +270,7 @@ class BytecodeGraphBuilder {
 
   // Update the current position of the {SourcePositionTable} to that of the
   // bytecode at {offset}, if any.
-  void UpdateCurrentSourcePosition(SourcePositionTableIterator* it, int offset);
+  void UpdateSourcePosition(SourcePositionTableIterator* it, int offset);
 
   // Growth increment for the temporary buffer used to construct input lists to
   // new nodes.
@@ -314,6 +330,13 @@ class BytecodeGraphBuilder {
     bytecode_analysis_ = bytecode_analysis;
   }
 
+  int limit_loopexit_building_offset() const {
+    return limit_loopexit_building_offset_;
+  }
+  void set_limit_loopexit_building_offset(int limit_offset) {
+    limit_loopexit_building_offset_ = limit_offset;
+  }
+
   bool needs_eager_checkpoint() const { return needs_eager_checkpoint_; }
   void mark_as_needing_eager_checkpoint(bool value) {
     needs_eager_checkpoint_ = value;
@@ -335,6 +358,7 @@ class BytecodeGraphBuilder {
   const BytecodeAnalysis* bytecode_analysis_;
   Environment* environment_;
   BailoutId osr_ast_id_;
+  int limit_loopexit_building_offset_;
 
   // Merge environments are snapshots of the environment at points where the
   // control flow merges. This models a forward data flow propagation of all

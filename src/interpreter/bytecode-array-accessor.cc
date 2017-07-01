@@ -195,6 +195,13 @@ int BytecodeArrayAccessor::GetJumpTargetOffset() const {
   }
 }
 
+int BytecodeArrayAccessor::GetJumpLoopTargetOffset() const {
+  return current_bytecode() == interpreter::Bytecode::kJumpLoop
+             ? GetAbsoluteOffset(
+                   -static_cast<int>(GetUnsignedImmediateOperand(0)))
+             : -1;
+}
+
 JumpTableTargetOffsets BytecodeArrayAccessor::GetJumpTableTargetOffsets()
     const {
   DCHECK_EQ(current_bytecode(), Bytecode::kSwitchOnSmiNoFeedback);

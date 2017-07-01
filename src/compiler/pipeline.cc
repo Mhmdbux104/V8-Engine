@@ -1009,6 +1009,9 @@ struct OsrDeconstructionPhase {
   static const char* phase_name() { return "OSR deconstruction"; }
 
   void Run(PipelineData* data, Zone* temp_zone) {
+    // When the bytecode comes from Ignition, we do the OSR implementation
+    // during the graph building phase.
+    if (data->info()->is_optimizing_from_bytecode()) return;
     GraphTrimmer trimmer(temp_zone, data->graph());
     NodeVector roots(temp_zone);
     data->jsgraph()->GetCachedNodes(&roots);
