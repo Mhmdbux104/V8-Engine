@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "260379a8_2c4570da",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a6090a6_965c7cd2",
+      "range": {
+        "startLine": 597,
+        "startChar": 4,
+        "endLine": 597,
+        "endChar": 9
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec6c4e60_247751f5",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd2b346_a3b7a219",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "You\u0027re right... For some reasons I misunderstood the \"continue\" which was there. Still no test failed :O But I\u0027m of course correcting that.\nActually there would not be any infinite loop because stack_check is set to true, so next time we go again and we advance the iterator. But it modifies the behaviour.",
+      "parentUuid": "ec6c4e60_247751f5",
+      "range": {
+        "startLine": 605,
+        "startChar": 6,
+        "endLine": 605,
+        "endChar": 12
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fa6b08fe_d781c718",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c13e9a_7df5e5e7",
+      "range": {
+        "startLine": 621,
+        "startChar": 32,
+        "endLine": 621,
+        "endChar": 45
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e38080a2_bae845b2",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7764ee5_476c3084",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e38080a2_bae845b2",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 45
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "83ddd362_076d1dbd",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f92ee3d3_7cea1056",
+      "range": {
+        "startLine": 661,
+        "startChar": 4,
+        "endLine": 661,
+        "endChar": 59
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccecaa95_8a1ab107",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -137,6 +257,30 @@
       "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f251dcf_79c07a03",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccecaa95_8a1ab107",
+      "range": {
+        "startLine": 662,
+        "startChar": 19,
+        "endLine": 662,
+        "endChar": 50
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "780733d2_229bd418",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e69853_6d64af12",
+      "range": {
+        "startLine": 668,
+        "startChar": 10,
+        "endLine": 668,
+        "endChar": 76
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "021d9e53_48c0d4ad",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -183,6 +351,30 @@
       "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afbc489d_c2c8ced3",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "I will investigate, but unless I had another bug, I discovered I could not UpdateSourcePosition to a specific location, I need to to this for every bytecode. Hence advancing the iterator gives me what bytecode offsets exist.",
+      "parentUuid": "021d9e53_48c0d4ad",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 58
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "5f28ee7c_fd30d52a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "I understand it may be, but if the if is false, then I will never use the cur_parent_loop variable. I need it to live outside the following loop. But if the OSR loop is not nested, then I don\u0027t use it. I am forced to initialise it to some value, so the easiest one is the osr_loop. I will add some comment, and if you still disagree, explain to me what you have in mind.",
+      "parentUuid": "674e2757_6ae40ebf",
+      "range": {
+        "startLine": 696,
+        "startChar": 4,
+        "endLine": 697,
+        "endChar": 60
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5b0bcbe_2f5857c9",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -229,6 +445,30 @@
       "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcfaabc_89b183a5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Actually for some mysterious reasons I thought it was needed in case the OSR loop is not nested... but it is done first thing in the \"standard\" building loop, so I remove it from here.",
+      "parentUuid": "e5b0bcbe_2f5857c9",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 704,
+        "endChar": 64
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "cdb90fa5_d3e1289d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "I thought it was not necessary, but it fails many tests if I move it to the else, so they are needed it seems.",
+      "parentUuid": "843a11db_18818a43",
+      "range": {
+        "startLine": 724,
+        "startChar": 6,
+        "endLine": 724,
+        "endChar": 70
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20f934b8_2a5e7ab1",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -275,6 +539,30 @@
       "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2181bdd_f227a72c",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "I feel the result is a bit heavy, so you should have a look. Maybe we could put the two iterators inside the BytecodeGraphBuilder class?",
+      "parentUuid": "20f934b8_2a5e7ab1",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 46
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,54 @@
     },
     {
       "key": {
+        "uuid": "6112b346_e590918d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "147b1d7f_44637843",
+      "range": {
+        "startLine": 763,
+        "startChar": 4,
+        "endLine": 763,
+        "endChar": 28
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58f513c2_e7f25aea",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "147b1d7f_44637843",
+      "range": {
+        "startLine": 763,
+        "startChar": 4,
+        "endLine": 763,
+        "endChar": 28
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33906f33_d696e09f",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -324,6 +660,30 @@
     },
     {
       "key": {
+        "uuid": "0499e26c_be76a818",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33906f33_d696e09f",
+      "range": {
+        "startLine": 989,
+        "startChar": 5,
+        "endLine": 989,
+        "endChar": 7
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "330ae0ff_d3d3a200",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -344,6 +704,30 @@
       "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf6ddfa_4059784d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "330ae0ff_d3d3a200",
+      "range": {
+        "startLine": 2653,
+        "startChar": 41,
+        "endLine": 2653,
+        "endChar": 53
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

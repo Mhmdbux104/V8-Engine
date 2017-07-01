@@ -379,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "4b53a1ff_940278b2",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-01T07:47:43Z",
+      "side": 1,
+      "message": "I did it at low expenses. Just explicited the inner loop, without needing to store the JumpLoop offsets in bytecode_analysis.",
+      "parentUuid": "5f0aa6ac_5b1a162a",
+      "range": {
+        "startLine": 668,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 19
+      },
+      "revId": "1323b11898b6a953e0c3941487afe9bf7a6844f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64dfae73_3ec5d8fa",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 6
