@@ -69,6 +69,24 @@
       "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4f3c38_ae2a1d08",
+        "filename": "test/message/paren_in_arg_string.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-07-02T06:17:30Z",
+      "side": 1,
+      "message": "That would make updating tests easier for sure. I\u0027ll look into how to do that.\n\nI don\u0027t know how important this is in practice, since this error seems like it would be pretty rare, and we\u0027re talking about one detail of how the problem is reported. But still, keeping behavior the same seems better than changing it.",
+      "parentUuid": "3ed411e0_0e52237b",
+      "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
