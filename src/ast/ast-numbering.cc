@@ -234,16 +234,7 @@ void AstNumberingVisitor::VisitReturnStatement(ReturnStatement* node) {
 
 void AstNumberingVisitor::VisitSuspend(Suspend* node) {
   node->set_suspend_id(suspend_count_);
-  suspend_count_++;
-
-  if (node->IsAsyncGeneratorYield()) {
-    // Add an extra suspend id for Await, inserted as part of the `return`
-    // resumption.
-    suspend_count_++;
-
-    // Record the catch prediction mode for that field
-    node->set_is_await_uncaught(catch_prediction_ == HandlerTable::ASYNC_AWAIT);
-  }
+  suspend_count_ += node->suspend_count();
 
   IncrementNodeCount();
   Visit(node->expression());
