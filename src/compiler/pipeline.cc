@@ -1009,12 +1009,19 @@ struct OsrDeconstructionPhase {
   static const char* phase_name() { return "OSR deconstruction"; }
 
   void Run(PipelineData* data, Zone* temp_zone) {
+    // When the bytecode comes from Ignition, we do the OSR implementation
+    // during the graph building phase.
+    if (data->info()->is_optimizing_from_bytecode()) return;
+
     GraphTrimmer trimmer(temp_zone, data->graph());
     NodeVector roots(temp_zone);
     data->jsgraph()->GetCachedNodes(&roots);
     trimmer.TrimGraph(roots.begin(), roots.end());
 
     // TODO(neis): Use data->osr_helper() here once AST graph builder is gone.
+    // Update on the note above: now we only use this when we come from the
+    // AST graph builder. When it is gone, the whole OSR phase should be
+    // removed.
     OsrHelper osr_helper(data->info());
     osr_helper.Deconstruct(data->jsgraph(), data->common(), temp_zone);
   }
