@@ -11,13 +11,20 @@
 namespace v8 {
 namespace internal {
 
+class Worklist;
+
 class Scavenger {
  public:
-  explicit Scavenger(Heap* heap)
-      : heap_(heap), is_logging_(false), is_incremental_marking_(false) {}
-
-  Scavenger(Heap* heap, bool is_logging, bool is_incremental_marking)
+  explicit Scavenger(Heap* heap, Worklist* promotion_queue)
       : heap_(heap),
+        promotion_queue_(promotion_queue),
+        is_logging_(false),
+        is_incremental_marking_(false) {}
+
+  Scavenger(Heap* heap, Worklist* promotion_queue, bool is_logging,
+            bool is_incremental_marking)
+      : heap_(heap),
+        promotion_queue_(promotion_queue),
         is_logging_(is_logging),
         is_incremental_marking_(is_incremental_marking) {}
 
@@ -29,7 +36,8 @@ class Scavenger {
 
   inline SlotCallbackResult CheckAndScavengeObject(Heap* heap,
                                                    Address slot_address);
-  inline Heap* heap() { return heap_; }
+  inline Heap* heap() const { return heap_; }
+  inline Worklist* promotion_queue() const { return promotion_queue_; }
 
  private:
   V8_INLINE HeapObject* MigrateObject(HeapObject* source, HeapObject* target,
@@ -60,7 +68,8 @@ class Scavenger {
 
   void RecordCopiedObject(HeapObject* obj);
 
-  Heap* heap_;
+  Heap* const heap_;
+  Worklist* const promotion_queue_;
   bool is_logging_;
   bool is_incremental_marking_;
 };

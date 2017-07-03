@@ -40,6 +40,7 @@
 #include "src/heap/scavenge-job.h"
 #include "src/heap/scavenger-inl.h"
 #include "src/heap/store-buffer.h"
+#include "src/heap/worklist.h"
 #include "src/interpreter/interpreter.h"
 #include "src/objects/object-macros.h"
 #include "src/objects/shared-function-info.h"
@@ -1798,7 +1799,8 @@ void Heap::Scavenge() {
   Address new_space_front = new_space_->ToSpaceStart();
   promotion_queue_.Initialize();
 
-  Scavenger scavenger(this, IsLogging(isolate()),
+  Worklist promotion_queue;
+  Scavenger scavenger(this, &promotion_queue, IsLogging(isolate()),
                       incremental_marking()->IsMarking());
   RootScavengeVisitor root_scavenge_visitor(this, &scavenger);
 
@@ -2074,21 +2076,12 @@ Address Heap::DoScavenge(Scavenger* scavenger, Address new_space_front) {
       }
     }
 
-    // Promote and process all the to-be-promoted objects.
     {
-      while (!promotion_queue()->is_empty()) {
-        HeapObject* target;
-        int32_t size;
-        promotion_queue()->remove(&target, &size);
-
-        // Promoted object might be already partially visited
-        // during old space pointer iteration. Thus we search specifically
-        // for pointers to from semispace instead of looking for pointers
-        // to new space.
+      HeapObject* target = nullptr;
+      while (scavenger->promotion_queue()->Pop(0, &target)) {
         DCHECK(!target->IsMap());
 
-        IterateAndScavengePromotedObject(scavenger, target,
-                                         static_cast<int>(size));
+        IterateAndScavengePromotedObject(scavenger, target, target->Size());
       }
     }
 
