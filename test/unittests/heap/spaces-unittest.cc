@@ -52,5 +52,30 @@ TEST_F(SpacesTest, CompactionSpaceMerge) {
   delete compaction_space;
 }
 
+TEST_F(SpacesTest, ASLR) {
+  Heap* heap = i_isolate()->heap();
+  OldSpace* old_space = heap->old_space();
+  EXPECT_TRUE(old_space != nullptr);
+  std::set<void*> hints;
+  for (int i = 0; i < 1000; i++) {
+    hints.insert(old_space->GetRandomMmapAddr());
+  }
+  if (hints.size() == 1) {
+    EXPECT_TRUE((*hints.begin()) == nullptr);
+    EXPECT_TRUE(base::OS::GetRandomMmapAddr() == nullptr);
+  } else {
+    // It is unlikely that 1000 random samples will collide to less then 100
+    // values.
+    EXPECT_GT(hints.size(), 100u);
+    const uintptr_t kRegionMask = 0xFFFFFFFFu;
+    void* first = *hints.begin();
+    for (void* hint : hints) {
+      uintptr_t diff = reinterpret_cast<uintptr_t>(first) ^
+                       reinterpret_cast<uintptr_t>(hint);
+      EXPECT_LE(diff, kRegionMask);
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -35,12 +35,12 @@ void OS::SignalCodeMovingGC() {
 
 VirtualMemory::VirtualMemory() : address_(NULL), size_(0) {}
 
-VirtualMemory::VirtualMemory(size_t size)
+VirtualMemory::VirtualMemory(size_t size, void* hint)
     : address_(ReserveRegion(size)), size_(size) {
   CHECK(false);  // TODO(fuchsia): Port, https://crbug.com/731217.
 }
 
-VirtualMemory::VirtualMemory(size_t size, size_t alignment)
+VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
     : address_(NULL), size_(0) {}
 
 VirtualMemory::~VirtualMemory() {}
@@ -56,7 +56,7 @@ bool VirtualMemory::Uncommit(void* address, size_t size) { return false; }
 bool VirtualMemory::Guard(void* address) { return false; }
 
 // static
-void* VirtualMemory::ReserveRegion(size_t size) {
+void* VirtualMemory::ReserveRegion(size_t size, void* hint) {
   CHECK(false);  // TODO(fuchsia): Port, https://crbug.com/731217.
   return NULL;
 }

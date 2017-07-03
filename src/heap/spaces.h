@@ -916,7 +916,8 @@ class Space : public Malloced {
         id_(id),
         executable_(executable),
         committed_(0),
-        max_committed_(0) {}
+        max_committed_(0),
+        mmap_region_address_hint_(base::OS::GetRandomMmapAddr()) {}
 
   virtual ~Space() {}
 
@@ -982,6 +983,8 @@ class Space : public Malloced {
     committed_ -= bytes;
   }
 
+  void* GetRandomMmapAddr();
+
 #ifdef DEBUG
   virtual void Print() = 0;
 #endif
@@ -998,6 +1001,9 @@ class Space : public Malloced {
   // Keeps track of committed memory in a space.
   size_t committed_;
   size_t max_committed_;
+
+  static const size_t kMmapRegionOffsetMask = 0xFFFFFFFFu;
+  void* mmap_region_address_hint_;
 
   DISALLOW_COPY_AND_ASSIGN(Space);
 };
@@ -1356,11 +1362,11 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
   MemoryChunk* AllocateChunk(size_t reserve_area_size, size_t commit_area_size,
                              Executability executable, Space* space);
 
-  Address ReserveAlignedMemory(size_t requested, size_t alignment,
+  Address ReserveAlignedMemory(size_t requested, size_t alignment, void* hint,
                                base::VirtualMemory* controller);
   Address AllocateAlignedMemory(size_t reserve_size, size_t commit_size,
                                 size_t alignment, Executability executable,
-                                base::VirtualMemory* controller);
+                                void* hint, base::VirtualMemory* controller);
 
   bool CommitMemory(Address addr, size_t size, Executability executable);
 
