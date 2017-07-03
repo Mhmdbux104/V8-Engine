@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6e58c1c_f6f2d3b6",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-03T08:10:41Z",
+      "side": 1,
+      "message": "The code between [267..271] lines may be replaced with RecordInnerScopeEvalCall();\nBut I guess it should rather be outer_scope()-\u003eRecordInnerScopeEvalCall();",
+      "revId": "99b2118b0342893e8c9adf9822ce61bc734a312d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be803a0_c07b7e4d",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-03T08:10:41Z",
+      "side": 1,
+      "message": "Does it make sense to stop the loop once we found a scope which is already marked?",
+      "revId": "99b2118b0342893e8c9adf9822ce61bc734a312d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9154f089_4ec8be16",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-03T08:10:41Z",
+      "side": 1,
+      "message": "bool?",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "99b2118b0342893e8c9adf9822ce61bc734a312d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
