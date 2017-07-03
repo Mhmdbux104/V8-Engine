@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a01a923d_dc69e53c",
+        "filename": "src/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-03T15:45:23Z",
+      "side": 1,
+      "message": "GetUnoptimizedCode calls parsing::ParseAny, and afaik we need to have parsed to allocate a feedback vector.\n\nThat said, the only time we need it *right now* is for GetOptimizedCode, so I moved it into that if and out of these two blocks.",
+      "parentUuid": "b7e7e7e0_83461187",
+      "range": {
+        "startLine": 1021,
+        "startChar": 16,
+        "endLine": 1021,
+        "endChar": 30
+      },
+      "revId": "743175f7ec0b964b400e146f26a68d330fbb6f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf0e30ca_d63ecb67",
         "filename": "src/compiler.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "78c8e2b3_82958201",
+        "filename": "src/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-03T15:45:23Z",
+      "side": 1,
+      "message": "There was, it was no longer needed on the GetLazyCode path (because it\u0027s done by GetLazyCode), but it\u0027s still needed on the compiler dispatcher path because the compiler dispatcher currently doesn\u0027t have access to the JSFunction.\n\nBut, I removed it from the common paths of GetLazyCode, so now it\u0027s back where it was.",
+      "parentUuid": "cf0e30ca_d63ecb67",
+      "range": {
+        "startLine": 1180,
+        "startChar": 4,
+        "endLine": 1180,
+        "endChar": 41
+      },
+      "revId": "743175f7ec0b964b400e146f26a68d330fbb6f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be758977_f347c991",
         "filename": "src/runtime-profiler.cc",
         "patchSetId": 5
@@ -62,6 +110,24 @@
       "revId": "743175f7ec0b964b400e146f26a68d330fbb6f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bbd8821_d4710f0a",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-03T15:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be758977_f347c991",
+      "revId": "743175f7ec0b964b400e146f26a68d330fbb6f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
