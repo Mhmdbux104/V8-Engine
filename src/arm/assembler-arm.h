@@ -1166,7 +1166,7 @@ class Assembler : public AssemblerBase {
 
   void vmov(const SwVfpRegister dst, float imm);
   void vmov(const DwVfpRegister dst,
-            double imm,
+            uint64_t double_imm_as_int,
             const Register scratch = no_reg);
   void vmov(const SwVfpRegister dst,
             const SwVfpRegister src,

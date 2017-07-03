@@ -2677,19 +2677,9 @@ void Assembler::vstm(BlockAddrMode am, Register base, SwVfpRegister first,
        0xA*B8 | count);
 }
 
-
-static void DoubleAsTwoUInt32(double d, uint32_t* lo, uint32_t* hi) {
-  uint64_t i;
-  memcpy(&i, &d, 8);
-
-  *lo = i & 0xffffffff;
-  *hi = i >> 32;
-}
-
-
 // Only works for little endian floating point formats.
 // We don't support VFP on the mixed endian floating point platform.
-static bool FitsVmovFPImmediate(double d, uint32_t* encoding) {
+static bool FitsVmovFPImmediate(uint64_t double_as_int, uint32_t* encoding) {
   // VMOV can accept an immediate of the form:
   //
   //  +/- m * 2^(-n) where 16 <= m <= 31 and 0 <= n <= 7
@@ -2709,7 +2699,8 @@ static bool FitsVmovFPImmediate(double d, uint32_t* encoding) {
   //
 
   uint32_t lo, hi;
-  DoubleAsTwoUInt32(d, &lo, &hi);
+  lo = double_as_int & 0xffffffff;
+  hi = double_as_int >> 32;
 
   // The most obvious constraint is the long block of zeroes.
   if ((lo != 0) || ((hi & 0xffff) != 0)) {
@@ -2734,7 +2725,11 @@ static bool FitsVmovFPImmediate(double d, uint32_t* encoding) {
 
   return true;
 }
-
+// Only works for little endian floating point formats.
+// We don't support VFP on the mixed endian floating point platform.
+static bool FitsVmovFPImmediate(double d, uint32_t* encoding) {
+  return FitsVmovFPImmediate(bit_cast<uint64_t>(d), encoding);
+}
 
 void Assembler::vmov(const SwVfpRegister dst, float imm) {
   uint32_t enc;
@@ -2755,14 +2750,13 @@ void Assembler::vmov(const SwVfpRegister dst, float imm) {
   }
 }
 
-
-void Assembler::vmov(const DwVfpRegister dst,
-                     double imm,
+void Assembler::vmov(const DwVfpRegister dst, uint64_t double_imm_as_int,
                      const Register scratch) {
   DCHECK(VfpRegisterIsAvailable(dst));
   DCHECK(!scratch.is(ip));
   uint32_t enc;
-  if (CpuFeatures::IsSupported(VFPv3) && FitsVmovFPImmediate(imm, &enc)) {
+  if (CpuFeatures::IsSupported(VFPv3) &&
+      FitsVmovFPImmediate(double_imm_as_int, &enc)) {
     CpuFeatureScope scope(this, VFPv3);
     // The double can be encoded in the instruction.
     //
@@ -2790,12 +2784,13 @@ void Assembler::vmov(const DwVfpRegister dst,
     //           The code could also randomize the order of values, though
     //           that's tricky because vldr has a limited reach. Furthermore
     //           it breaks load locality.
-    ConstantPoolAddEntry(pc_offset(), imm);
+    ConstantPoolAddEntry(pc_offset(), double_imm_as_int);
     vldr(dst, MemOperand(pc, 0));
   } else {
     // Synthesise the double from ARM immediates.
     uint32_t lo, hi;
-    DoubleAsTwoUInt32(imm, &lo, &hi);
+    lo = double_imm_as_int & 0xffffffff;
+    hi = double_imm_as_int >> 32;
 
     if (lo == hi) {
       // Move the low and high parts of the double to a D register in one
@@ -2822,7 +2817,6 @@ void Assembler::vmov(const DwVfpRegister dst,
     }
   }
 }
-
 
 void Assembler::vmov(const SwVfpRegister dst,
                      const SwVfpRegister src,
