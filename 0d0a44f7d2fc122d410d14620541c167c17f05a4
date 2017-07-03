@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd71344f_abbf1163",
+        "filename": "src/elements.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-03T14:44:09Z",
+      "side": 1,
+      "message": "if (FLAG_enable_slow_asserts) {\n  ...\n}",
+      "revId": "0d0a44f7d2fc122d410d14620541c167c17f05a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1639644_2a92480f",
+        "filename": "src/elements.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-03T14:44:09Z",
+      "side": 1,
+      "message": "DCHECK_GE(0.0, k-\u003eNumber()); ?",
+      "revId": "0d0a44f7d2fc122d410d14620541c167c17f05a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2982ffcc_8ee099e8",
+        "filename": "src/elements.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-03T14:44:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be\n  DCHECK_EQ(requires_slow_elements, dictionary-\u003erequires_slow_elements());\n  if (!requires_slow_elements) {\n    DCHECK_LE(max_key, dictionary-\u003emax_number_key());\n  }\ninstead?",
+      "revId": "0d0a44f7d2fc122d410d14620541c167c17f05a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
