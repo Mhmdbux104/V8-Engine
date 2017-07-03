@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6c634f58_e98af0f0",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-07-03T08:36:07Z",
+      "side": 1,
+      "message": "Done:\n\nAs \"inner_scope_calls_eval_\" really means \"this or an inner scope calls eval\", it needs to be RecordInnerScopeEvalCall.",
+      "parentUuid": "b6e58c1c_f6f2d3b6",
+      "revId": "99b2118b0342893e8c9adf9822ce61bc734a312d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7be803a0_c07b7e4d",
         "filename": "src/ast/scopes.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "99b2118b0342893e8c9adf9822ce61bc734a312d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05a7b4b_43a5d8b5",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-07-03T08:36:07Z",
+      "side": 1,
+      "message": "Sure, why not.",
+      "parentUuid": "7be803a0_c07b7e4d",
+      "revId": "99b2118b0342893e8c9adf9822ce61bc734a312d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "99b2118b0342893e8c9adf9822ce61bc734a312d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3efe14e6_1894c1d6",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-07-03T08:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9154f089_4ec8be16",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "99b2118b0342893e8c9adf9822ce61bc734a312d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
