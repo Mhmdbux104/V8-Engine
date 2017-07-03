@@ -97,6 +97,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
   // bytecode is not a switch.
   JumpTableTargetOffsets GetJumpTableTargetOffsets() const;
 
+  // Returns the target offset if the bytecode is a JumpLoop, or -1 otherwise
+  int GetJumpLoopTargetOffset() const;
+
   // Returns the absolute offset of the bytecode at the given relative offset
   // from the current bytecode.
   int GetAbsoluteOffset(int relative_offset) const;
