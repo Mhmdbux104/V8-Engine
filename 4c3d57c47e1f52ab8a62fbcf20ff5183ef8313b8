@@ -266,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "ae191272_203e8bb8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-07-03T11:09:22Z",
+      "side": 1,
+      "message": "I understand why an await is correct at this place. But I cannot see how it follows from the spec text (https://tc39.github.io/proposal-async-iteration/#sec-asyncgenerator-definitions-evaluation, yield*, 6.c.iii.), which just spec-returns the received completion, while the runtime-semantics of a JS return explicitly mentions an Await() (https://tc39.github.io/proposal-async-iteration/#sec-return-statement-runtime-semantics-evaluation).",
+      "parentUuid": "09b81df3_8648240a",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "675baf54_0f193993",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
