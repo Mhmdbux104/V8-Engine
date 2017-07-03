@@ -43,6 +43,17 @@ class CompilerDispatcherJobTest : public TestWithContext {
     save_flags_ = nullptr;
   }
 
+  static CompileJobStatus GetStatus(CompilerDispatcherJob* job) {
+    return job->status();
+  }
+
+  static Variable* LookupVariableByName(CompilerDispatcherJob* job,
+                                        const char* name) {
+    const AstRawString* name_raw_string =
+        job->parse_info_->ast_value_factory()->GetOneByteString(name);
+    return job->parse_info_->literal()->scope()->Lookup(name_raw_string);
+  }
+
  private:
   CompilerDispatcherTracer tracer_;
   static SaveFlags* save_flags_;
@@ -82,23 +93,23 @@ TEST_F(CompilerDispatcherJobTest, StateTransitions) {
       i_isolate(), tracer(),
       test::CreateSharedFunctionInfo(i_isolate(), nullptr), FLAG_stack_size));
 
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
-  job->PrepareToParseOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kReadyToParse);
-  job->Parse();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kParsed);
-  ASSERT_TRUE(job->FinalizeParsingOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kReadyToAnalyze);
-  ASSERT_TRUE(job->AnalyzeOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kAnalyzed);
-  ASSERT_TRUE(job->PrepareToCompileOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kReadyToCompile);
-  job->Compile();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kCompiled);
-  ASSERT_TRUE(job->FinalizeCompilingOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kDone);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kReadyToParse);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kParsed);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kReadyToAnalyze);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kAnalyzed);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kReadyToCompile);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kCompiled);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kDone);
   job->ResetOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
 }
 
 TEST_F(CompilerDispatcherJobTest, StateTransitionsParseWithCallback) {
@@ -112,11 +123,11 @@ TEST_F(CompilerDispatcherJobTest, StateTransitionsParseWithCallback) {
       i_isolate()->heap()->HashSeed(), i_isolate()->allocator(),
       ScriptCompiler::kNoCompileOptions, i_isolate()->ast_string_constants(),
       callback.get()));
-  ASSERT_TRUE(job->status() == CompileJobStatus::kReadyToParse);
-  job->Parse();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kDone);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kReadyToParse);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kDone);
   job->ResetOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
   ASSERT_TRUE(callback->result() != nullptr);
 }
 
@@ -126,16 +137,16 @@ TEST_F(CompilerDispatcherJobTest, SyntaxError) {
       i_isolate(), tracer(),
       test::CreateSharedFunctionInfo(i_isolate(), &script), FLAG_stack_size));
 
-  job->PrepareToParseOnMainThread();
-  job->Parse();
-  ASSERT_FALSE(job->FinalizeParsingOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kFailed);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_FALSE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kFailed);
   ASSERT_TRUE(i_isolate()->has_pending_exception());
 
   i_isolate()->clear_pending_exception();
 
   job->ResetOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
 }
 
 TEST_F(CompilerDispatcherJobTest, ScopeChain) {
@@ -148,27 +159,23 @@ TEST_F(CompilerDispatcherJobTest, ScopeChain) {
   std::unique_ptr<CompilerDispatcherJob> job(new CompilerDispatcherJob(
       i_isolate(), tracer(), handle(f->shared()), FLAG_stack_size));
 
-  job->PrepareToParseOnMainThread();
-  job->Parse();
-  ASSERT_TRUE(job->FinalizeParsingOnMainThread());
-  ASSERT_TRUE(job->AnalyzeOnMainThread());
-  ASSERT_TRUE(job->PrepareToCompileOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kReadyToCompile);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kReadyToCompile);
 
-  const AstRawString* var_x =
-      job->parse_info_->ast_value_factory()->GetOneByteString("x");
-  Variable* var = job->parse_info_->literal()->scope()->Lookup(var_x);
+  Variable* var = LookupVariableByName(job.get(), "x");
   ASSERT_TRUE(var);
   ASSERT_TRUE(var->IsParameter());
 
-  const AstRawString* var_y =
-      job->parse_info_->ast_value_factory()->GetOneByteString("y");
-  var = job->parse_info_->literal()->scope()->Lookup(var_y);
+  var = LookupVariableByName(job.get(), "y");
   ASSERT_TRUE(var);
   ASSERT_TRUE(var->IsContextSlot());
 
   job->ResetOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
 }
 
 TEST_F(CompilerDispatcherJobTest, CompileAndRun) {
@@ -186,20 +193,20 @@ TEST_F(CompilerDispatcherJobTest, CompileAndRun) {
   std::unique_ptr<CompilerDispatcherJob> job(new CompilerDispatcherJob(
       i_isolate(), tracer(), handle(f->shared()), FLAG_stack_size));
 
-  job->PrepareToParseOnMainThread();
-  job->Parse();
-  job->FinalizeParsingOnMainThread();
-  job->AnalyzeOnMainThread();
-  job->PrepareToCompileOnMainThread();
-  job->Compile();
-  ASSERT_TRUE(job->FinalizeCompilingOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kDone);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kDone);
 
   Smi* value = Smi::cast(*test::RunJS(isolate(), "f(100);"));
   ASSERT_TRUE(value == Smi::FromInt(160));
 
   job->ResetOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
 }
 
 TEST_F(CompilerDispatcherJobTest, CompileFailureToAnalyse) {
@@ -213,16 +220,16 @@ TEST_F(CompilerDispatcherJobTest, CompileFailureToAnalyse) {
       i_isolate(), tracer(),
       test::CreateSharedFunctionInfo(i_isolate(), &script), 100));
 
-  job->PrepareToParseOnMainThread();
-  job->Parse();
-  job->FinalizeParsingOnMainThread();
-  ASSERT_FALSE(job->AnalyzeOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kFailed);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_FALSE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kFailed);
   ASSERT_TRUE(i_isolate()->has_pending_exception());
 
   i_isolate()->clear_pending_exception();
   job->ResetOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
 }
 
 TEST_F(CompilerDispatcherJobTest, CompileFailureToFinalize) {
@@ -236,19 +243,19 @@ TEST_F(CompilerDispatcherJobTest, CompileFailureToFinalize) {
       i_isolate(), tracer(),
       test::CreateSharedFunctionInfo(i_isolate(), &script), 50));
 
-  job->PrepareToParseOnMainThread();
-  job->Parse();
-  job->FinalizeParsingOnMainThread();
-  job->AnalyzeOnMainThread();
-  job->PrepareToCompileOnMainThread();
-  job->Compile();
-  ASSERT_FALSE(job->FinalizeCompilingOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kFailed);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_FALSE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kFailed);
   ASSERT_TRUE(i_isolate()->has_pending_exception());
 
   i_isolate()->clear_pending_exception();
   job->ResetOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
 }
 
 class CompileTask : public Task {
@@ -258,7 +265,7 @@ class CompileTask : public Task {
   ~CompileTask() override {}
 
   void Run() override {
-    job_->Compile();
+    ASSERT_TRUE(job_->StepNextOnBackgroundThread());
     semaphore_->Signal();
   }
 
@@ -281,22 +288,23 @@ TEST_F(CompilerDispatcherJobTest, CompileOnBackgroundThread) {
       i_isolate(), tracer(),
       test::CreateSharedFunctionInfo(i_isolate(), &script), 100));
 
-  job->PrepareToParseOnMainThread();
-  job->Parse();
-  job->FinalizeParsingOnMainThread();
-  job->AnalyzeOnMainThread();
-  job->PrepareToCompileOnMainThread();
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
 
   base::Semaphore semaphore(0);
   CompileTask* background_task = new CompileTask(job.get(), &semaphore);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kReadyToCompile);
   V8::GetCurrentPlatform()->CallOnBackgroundThread(background_task,
                                                    Platform::kShortRunningTask);
   semaphore.Wait();
-  ASSERT_TRUE(job->FinalizeCompilingOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kDone);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kDone);
 
   job->ResetOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
 }
 
 TEST_F(CompilerDispatcherJobTest, LazyInnerFunctions) {
@@ -315,14 +323,14 @@ TEST_F(CompilerDispatcherJobTest, LazyInnerFunctions) {
   std::unique_ptr<CompilerDispatcherJob> job(new CompilerDispatcherJob(
       i_isolate(), tracer(), handle(f->shared()), FLAG_stack_size));
 
-  job->PrepareToParseOnMainThread();
-  job->Parse();
-  ASSERT_TRUE(job->FinalizeParsingOnMainThread());
-  ASSERT_TRUE(job->AnalyzeOnMainThread());
-  ASSERT_TRUE(job->PrepareToCompileOnMainThread());
-  job->Compile();
-  ASSERT_TRUE(job->FinalizeCompilingOnMainThread());
-  ASSERT_TRUE(job->status() == CompileJobStatus::kDone);
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_TRUE(job->StepNextOnMainThread());
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kDone);
 
   Handle<JSFunction> e =
       Handle<JSFunction>::cast(test::RunJS(isolate(), "f();"));
@@ -330,7 +338,7 @@ TEST_F(CompilerDispatcherJobTest, LazyInnerFunctions) {
   ASSERT_FALSE(e->shared()->HasBaselineCode());
 
   job->ResetOnMainThread();
-  ASSERT_TRUE(job->status() == CompileJobStatus::kInitial);
+  ASSERT_EQ(GetStatus(job.get()), CompileJobStatus::kInitial);
 }
 
 }  // namespace internal
