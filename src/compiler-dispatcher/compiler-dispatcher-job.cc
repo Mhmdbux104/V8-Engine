@@ -179,7 +179,52 @@ bool CompilerDispatcherJob::IsAssociatedWith(
   return *shared_ == *shared;
 }
 
-void CompilerDispatcherJob::PrepareToParseOnMainThread() {
+bool CompilerDispatcherJob::StepNextOnMainThread() {
+  switch (status()) {
+    case CompileJobStatus::kInitial:
+      return PrepareToParseOnMainThread();
+
+    case CompileJobStatus::kReadyToParse:
+      return Parse();
+
+    case CompileJobStatus::kParsed:
+      return FinalizeParsingOnMainThread();
+
+    case CompileJobStatus::kReadyToAnalyze:
+      return AnalyzeOnMainThread();
+
+    case CompileJobStatus::kAnalyzed:
+      return PrepareToCompileOnMainThread();
+
+    case CompileJobStatus::kReadyToCompile:
+      return Compile();
+
+    case CompileJobStatus::kCompiled:
+      return FinalizeCompilingOnMainThread();
+
+    case CompileJobStatus::kFailed:
+      return false;
+    case CompileJobStatus::kDone:
+      return true;
+  }
+  UNREACHABLE();
+}
+
+bool CompilerDispatcherJob::StepNextOnBackgroundThread() {
+  DCHECK(CanRunOnAnyThread());
+  switch (status()) {
+    case CompileJobStatus::kReadyToParse:
+      return Parse();
+
+    case CompileJobStatus::kReadyToCompile:
+      return Compile();
+
+    default:
+      UNREACHABLE();
+  }
+}
+
+bool CompilerDispatcherJob::PrepareToParseOnMainThread() {
   DCHECK(ThreadId::Current().Equals(isolate_->thread_id()));
   DCHECK(status() == CompileJobStatus::kInitial);
   COMPILER_DISPATCHER_TRACE_SCOPE(tracer_, kPrepareToParse);
@@ -287,9 +332,10 @@ void CompilerDispatcherJob::PrepareToParseOnMainThread() {
   parse_info_->set_function_name(
       parse_info_->ast_value_factory()->GetString(name));
   status_ = CompileJobStatus::kReadyToParse;
+  return true;
 }
 
-void CompilerDispatcherJob::Parse() {
+bool CompilerDispatcherJob::Parse() {
   DCHECK(status() == CompileJobStatus::kReadyToParse);
   COMPILER_DISPATCHER_TRACE_SCOPE_WITH_NUM(
       tracer_, kParse,
@@ -313,6 +359,7 @@ void CompilerDispatcherJob::Parse() {
   } else {
     status_ = CompileJobStatus::kParsed;
   }
+  return true;
 }
 
 bool CompilerDispatcherJob::FinalizeParsingOnMainThread() {
@@ -415,7 +462,7 @@ bool CompilerDispatcherJob::PrepareToCompileOnMainThread() {
   return true;
 }
 
-void CompilerDispatcherJob::Compile() {
+bool CompilerDispatcherJob::Compile() {
   DCHECK(status() == CompileJobStatus::kReadyToCompile);
   COMPILER_DISPATCHER_TRACE_SCOPE_WITH_NUM(
       tracer_, kCompile, parse_info_->literal()->ast_node_count());
@@ -435,6 +482,7 @@ void CompilerDispatcherJob::Compile() {
   // Always transition to kCompiled - errors will be reported by
   // FinalizeCompilingOnMainThread.
   status_ = CompileJobStatus::kCompiled;
+  return true;
 }
 
 bool CompilerDispatcherJob::FinalizeCompilingOnMainThread() {
