@@ -284,6 +284,24 @@
     },
     {
       "key": {
+        "uuid": "5e6527d1_608d9161",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-03T11:36:11Z",
+      "side": 1,
+      "message": "Yes, I suppose the spec text that\u0027s needed is missing in yield*. I\u0027ve pinged Domenic suggesting an Await clause before step 6.c.iii needs to be added.",
+      "parentUuid": "ae191272_203e8bb8",
+      "revId": "4c3d57c47e1f52ab8a62fbcf20ff5183ef8313b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "675baf54_0f193993",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
