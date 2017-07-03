@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf346c26_d2fe3c2e",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-03T14:28:42Z",
+      "side": 1,
+      "message": "How about we drop the boolean returns from here and StepNextXXX since they aren\u0027t used by compiler dispatcher (it checks IsFailed explicitly)",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 14
+      },
+      "revId": "f3c7432ed0c8042cf2c5fa5479f58d2cfbc7080b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f94d5e_a9645a4b",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-03T14:28:42Z",
+      "side": 1,
+      "message": "Can we rename this CanStepNextOnAnyThread and add a comment please?",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "f3c7432ed0c8042cf2c5fa5479f58d2cfbc7080b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
