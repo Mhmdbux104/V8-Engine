@@ -722,7 +722,7 @@ Oddball* Heap::ToBoolean(bool condition) {
 
 uint32_t Heap::HashSeed() {
   uint32_t seed = static_cast<uint32_t>(hash_seed()->value());
-  DCHECK(FLAG_randomize_hashes || seed == 0);
+  DCHECK_IMPLIES(!FLAG_randomize_hashes, seed == 0);
   return seed;
 }
 
