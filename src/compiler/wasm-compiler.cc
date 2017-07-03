@@ -3102,10 +3102,10 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
   return load;
 }
 
-
 Node* WasmGraphBuilder::StoreMem(MachineType memtype, Node* index,
                                  uint32_t offset, uint32_t alignment, Node* val,
-                                 wasm::WasmCodePosition position) {
+                                 wasm::WasmCodePosition position,
+                                 wasm::ValueType type) {
   Node* store;
 
   // Wasm semantics throw on OOB. Introduce explicit bounds check.
@@ -3114,7 +3114,15 @@ Node* WasmGraphBuilder::StoreMem(MachineType memtype, Node* index,
   }
 
 #if defined(V8_TARGET_BIG_ENDIAN)
-  val = BuildChangeEndianness(val, memtype);
+  if (type == wasm::kWasmI64 &&
+      memtype.representation() > MachineRepresentation::kWord8 &&
+      memtype.representation() < MachineRepresentation::kWord64) {
+    val = BuildChangeEndianness(
+        graph()->NewNode(jsgraph()->machine()->TruncateInt64ToInt32(), val),
+        memtype);
+  } else {
+    val = BuildChangeEndianness(val, memtype);
+  }
 #endif
 
   if (memtype.representation() == MachineRepresentation::kWord8 ||
