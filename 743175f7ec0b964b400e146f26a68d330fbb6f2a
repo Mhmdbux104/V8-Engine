@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e7e7e0_83461187",
+        "filename": "src/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-03T13:40:29Z",
+      "side": 1,
+      "message": "Can we pull this out of the if/else blocks above both or do we need to do it after compiling lazy code here? Also please add a comment on why this is needed even if we have compiled the function (for another native context).",
+      "range": {
+        "startLine": 1021,
+        "startChar": 16,
+        "endLine": 1021,
+        "endChar": 30
+      },
+      "revId": "743175f7ec0b964b400e146f26a68d330fbb6f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0e30ca_d63ecb67",
+        "filename": "src/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-03T13:40:29Z",
+      "side": 1,
+      "message": "Any reason to move this?",
+      "range": {
+        "startLine": 1180,
+        "startChar": 4,
+        "endLine": 1180,
+        "endChar": 41
+      },
+      "revId": "743175f7ec0b964b400e146f26a68d330fbb6f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be758977_f347c991",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-03T13:40:29Z",
+      "side": 1,
+      "message": "nit - remove newline",
+      "revId": "743175f7ec0b964b400e146f26a68d330fbb6f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
