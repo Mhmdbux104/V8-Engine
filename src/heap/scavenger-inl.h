@@ -6,6 +6,7 @@
 #define V8_HEAP_SCAVENGER_INL_H_
 
 #include "src/heap/scavenger.h"
+#include "src/heap/worklist.h"
 #include "src/objects/map.h"
 
 namespace v8 {
@@ -116,7 +117,7 @@ bool Scavenger::PromoteObject(Map* map, HeapObject** slot, HeapObject* object,
                                  reinterpret_cast<base::AtomicWord>(target));
 
     if (!ContainsOnlyData(static_cast<VisitorId>(map->visitor_id()))) {
-      heap()->promotion_queue()->insert(target, object_size);
+      promotion_queue_->Push(0, target);
     }
     heap()->IncrementPromotedObjectsSize(object_size);
     return true;
