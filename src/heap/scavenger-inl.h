@@ -203,7 +203,7 @@ void Scavenger::EvacuateShortcutCandidate(Map* map, HeapObject** slot,
       return;
     }
 
-    Scavenger::ScavengeObjectSlow(slot, first);
+    ScavengeObjectSlow(slot, first);
     object->set_map_word(MapWord::FromForwardingAddress(*slot));
     return;
   }
@@ -262,8 +262,7 @@ void Scavenger::ScavengeObjectSlow(HeapObject** p, HeapObject* object) {
   MapWord first_word = object->map_word();
   SLOW_DCHECK(!first_word.IsForwardingAddress());
   Map* map = first_word.ToMap();
-  Scavenger* scavenger = map->GetHeap()->scavenge_collector_;
-  scavenger->EvacuateObject(p, map, object);
+  EvacuateObject(p, map, object);
 }
 
 SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap,
@@ -295,8 +294,8 @@ void ScavengeVisitor::VisitPointers(HeapObject* host, Object** start,
   for (Object** p = start; p < end; p++) {
     Object* object = *p;
     if (!heap_->InNewSpace(object)) continue;
-    Scavenger::ScavengeObject(reinterpret_cast<HeapObject**>(p),
-                              reinterpret_cast<HeapObject*>(object));
+    scavenger_->ScavengeObject(reinterpret_cast<HeapObject**>(p),
+                               reinterpret_cast<HeapObject*>(object));
   }
 }
 
