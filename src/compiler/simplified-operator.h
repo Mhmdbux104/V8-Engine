@@ -228,6 +228,31 @@ std::ostream& operator<<(std::ostream&, ElementsTransition);
 ElementsTransition const& ElementsTransitionOf(const Operator* op)
     WARN_UNUSED_RESULT;
 
+// Parameters for the TransitionAndStoreElement opcode.
+class TransitionAndStoreElementParameters final {
+ public:
+  explicit TransitionAndStoreElementParameters(Handle<Context> native_context);
+
+  Handle<Map> double_map() const { return double_map_; }
+  Handle<Map> fast_map() const { return fast_map_; }
+
+ private:
+  Handle<Map> const double_map_;
+  Handle<Map> const fast_map_;
+};
+
+bool operator==(TransitionAndStoreElementParameters const&,
+                TransitionAndStoreElementParameters const&);
+bool operator!=(TransitionAndStoreElementParameters const&,
+                TransitionAndStoreElementParameters const&);
+
+size_t hash_value(TransitionAndStoreElementParameters);
+
+std::ostream& operator<<(std::ostream&, TransitionAndStoreElementParameters);
+
+TransitionAndStoreElementParameters const&
+TransitionAndStoreElementParametersOf(const Operator* op) WARN_UNUSED_RESULT;
+
 // A hint for speculative number operations.
 enum class NumberOperationHint : uint8_t {
   kSignedSmall,      // Inputs were always Smi so far, output was in Smi range.
@@ -489,6 +514,10 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
 
   // store-element [base + index], value
   const Operator* StoreElement(ElementAccess const&);
+
+  // store-element
+  const Operator* TransitionAndStoreElement(
+      TransitionAndStoreElementParameters const&);
 
   // load-typed-element buffer, [base + external + index]
   const Operator* LoadTypedElement(ExternalArrayType const&);
