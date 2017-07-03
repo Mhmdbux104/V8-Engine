@@ -77,7 +77,7 @@ function SparseJoinWithSeparatorJS(array, keys, length, use_locale, separator) {
 function SparseJoin(array, keys, use_locale) {
   var keys_length = keys.length;
   var elements = new InternalArray(keys_length);
-  for (var i = 0; i < keys_length; i++) {
+  for (var i = 0; i < keys_length-1; i++) {
     elements[i] = ConvertToString(use_locale, array[keys[i]]);
   }
   return %StringBuilderConcat(elements, keys_length, '');
