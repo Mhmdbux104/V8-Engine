@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5fa0b51_8b7e2841",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16405,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-03T13:50:30Z",
+      "side": 0,
+      "message": "I keep track of the max_key here, in the new version.",
+      "revId": "9e7b928f0f8be2de8f63424f9adb31cf52f3be81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45635d0_c9657152",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16429,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-03T13:50:30Z",
+      "side": 0,
+      "message": "This line changed in the copied code.",
+      "revId": "9e7b928f0f8be2de8f63424f9adb31cf52f3be81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62240a18_79d22ad4",
+        "filename": "src/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-03T13:50:30Z",
+      "side": 0,
+      "message": "These helpers moved to runtime-array.cc",
+      "revId": "9e7b928f0f8be2de8f63424f9adb31cf52f3be81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
