@@ -733,18 +733,23 @@ function InnerArraySort(array, length, comparefn) {
     };
   }
   function InsertionSort(a, from, to) {
+    %GlobalPrint("insertion from=" + from + " to=" + to + "\n");
     for (var i = from + 1; i < to; i++) {
       var element = a[i];
+      %GlobalPrint("    element[" + i + "]=" + element +"\n");
       for (var j = i - 1; j >= from; j--) {
         var tmp = a[j];
+        %GlobalPrint("    element[" + j + "]=" + tmp +"\n");
         var order = comparefn(tmp, element);
         if (order > 0) {
           a[j + 1] = tmp;
+          %GlobalPrint("    swap[" + (j+1) + "]=" + a[j+1] +"\n");
         } else {
           break;
         }
       }
       a[j + 1] = element;
+      %GlobalPrint("    set[" + (j+1) + "]=" + a[j+1] +"\n");
     }
   };
 
@@ -767,6 +772,7 @@ function InnerArraySort(array, length, comparefn) {
   }
 
   function QuickSort(a, from, to) {
+    %GlobalPrint("quick from=" + from + " to=" + to + "\n");
     var third_index = 0;
     while (true) {
       // Insertion sort is faster for short arrays.
@@ -966,6 +972,7 @@ function InnerArraySort(array, length, comparefn) {
   };
 
   if (length < 2) return array;
+  %GlobalPrint("=================================================\n");
 
   var is_array = IS_ARRAY(array);
   var max_prototype_element;
@@ -983,14 +990,17 @@ function InnerArraySort(array, length, comparefn) {
 
   // %RemoveArrayHoles returns -1 if fast removal is not supported.
   var num_non_undefined = %RemoveArrayHoles(array, length);
+  %GlobalPrint("num_non_undefined=" + num_non_undefined + "\n");
 
   if (num_non_undefined == -1) {
     // There were indexed accessors in the array.
     // Move array holes and undefineds to the end using a Javascript function
     // that is safe in the presence of accessors.
     num_non_undefined = SafeRemoveArrayHoles(array);
+    %GlobalPrint("num_non_undefined2=" + num_non_undefined + "\n");
   }
-
+  %DebugPrint(array);
+  %GlobalPrint("------------------------------------- \n");
   QuickSort(array, 0, num_non_undefined);
 
   if (!is_array && (num_non_undefined + 1 < max_prototype_element)) {
