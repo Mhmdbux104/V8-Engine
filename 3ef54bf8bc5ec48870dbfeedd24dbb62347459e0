@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c07accf_b4e01a17",
+        "filename": "src/js/array.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-03T15:43:05Z",
+      "side": 1,
+      "message": "please fix this.",
+      "revId": "3ef54bf8bc5ec48870dbfeedd24dbb62347459e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb813e17_f2644785",
+        "filename": "src/js/array.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-03T15:43:05Z",
+      "side": 1,
+      "message": "nit: please reformat",
+      "revId": "3ef54bf8bc5ec48870dbfeedd24dbb62347459e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
