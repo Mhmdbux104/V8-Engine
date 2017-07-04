@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b498e127_38659aa2",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T08:56:10Z",
+      "side": 1,
+      "message": "Sure, the boolean was only used in tests. I\u0027ve updated them to check IsFailed instead.",
+      "parentUuid": "cf346c26_d2fe3c2e",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 14
+      },
+      "revId": "f3c7432ed0c8042cf2c5fa5479f58d2cfbc7080b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78f94d5e_a9645a4b",
         "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "f3c7432ed0c8042cf2c5fa5479f58d2cfbc7080b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b24e26e2_3a6f7106",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T08:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f94d5e_a9645a4b",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "f3c7432ed0c8042cf2c5fa5479f58d2cfbc7080b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
