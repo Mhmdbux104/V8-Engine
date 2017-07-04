@@ -4032,17 +4032,17 @@ void CodeStubAssembler::DerefIndirectString(Variable* var_string,
 
 void CodeStubAssembler::MaybeDerefIndirectString(Variable* var_string,
                                                  Node* instance_type,
-                                                 Variable* var_did_something) {
-  Label deref(this), done(this, var_did_something);
+                                                 Label* did_deref,
+                                                 Label* cannot_deref) {
+  Label deref(this);
   BranchIfCanDerefIndirectString(var_string->value(), instance_type, &deref,
-                                 &done);
+                                 cannot_deref);
 
   BIND(&deref);
-  DerefIndirectString(var_string, instance_type);
-  var_did_something->Bind(IntPtrConstant(1));
-  Goto(&done);
-
-  BIND(&done);
+  {
+    DerefIndirectString(var_string, instance_type);
+    Goto(did_deref);
+  }
 }
 
 void CodeStubAssembler::MaybeDerefIndirectStrings(Variable* var_left,
@@ -4050,11 +4050,30 @@ void CodeStubAssembler::MaybeDerefIndirectStrings(Variable* var_left,
                                                   Variable* var_right,
                                                   Node* right_instance_type,
                                                   Label* did_something) {
+  Label maybe_deref_right(this), did_something_left(this),
+      did_something_right(this), done(this);
   VARIABLE(var_did_something, MachineType::PointerRepresentation(),
            IntPtrConstant(0));
-  MaybeDerefIndirectString(var_left, left_instance_type, &var_did_something);
-  MaybeDerefIndirectString(var_right, right_instance_type, &var_did_something);
+  MaybeDerefIndirectString(var_left, left_instance_type, &did_something_left,
+                           &maybe_deref_right);
 
+  BIND(&did_something_left);
+  {
+    var_did_something.Bind(IntPtrConstant(1));
+    Goto(&maybe_deref_right);
+  }
+
+  BIND(&maybe_deref_right);
+  MaybeDerefIndirectString(var_right, right_instance_type, &did_something_right,
+                           &done);
+
+  BIND(&did_something_right);
+  {
+    var_did_something.Bind(IntPtrConstant(1));
+    Goto(&done);
+  }
+
+  BIND(&done);
   GotoIf(WordNotEqual(var_did_something.value(), IntPtrConstant(0)),
          did_something);
   // Fall through if neither string was an indirect string.
