@@ -294,7 +294,7 @@ class IncrementalMarkingMarkingVisitor final
     Object* target = *p;
     if (target->IsHeapObject()) {
       collector_->RecordSlot(host, p, target);
-      MarkObject(target);
+      MarkObject(host, target);
     }
   }
 
@@ -304,14 +304,16 @@ class IncrementalMarkingMarkingVisitor final
       Object* target = *p;
       if (target->IsHeapObject()) {
         collector_->RecordSlot(host, p, target);
-        MarkObject(target);
+        MarkObject(host, target);
       }
     }
   }
 
   // Marks the object grey and pushes it on the marking stack.
-  V8_INLINE void MarkObject(Object* obj) {
-    incremental_marking_->WhiteToGreyAndPush(HeapObject::cast(obj));
+  V8_INLINE void MarkObject(HeapObject* host, Object* obj) {
+    if (incremental_marking_->WhiteToGreyAndPush(HeapObject::cast(obj))) {
+      heap_->RegisterEdge(host, HeapObject::cast(obj));
+    }
   }
 
   // Marks the object black without pushing it on the marking stack.

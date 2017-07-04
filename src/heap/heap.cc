@@ -413,6 +413,8 @@ void Heap::IncrementDeferredCount(v8::Isolate::UseCounterFeature feature) {
 bool Heap::UncommitFromSpace() { return new_space_->UncommitFromSpace(); }
 
 void Heap::GarbageCollectionPrologue() {
+  parent_.clear();
+  root_.clear();
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_PROLOGUE);
   {
     AllowHeapAllocation for_the_first_part_of_prologue;
@@ -973,6 +975,7 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
       break;
     }
   }
+
   set_current_gc_flags(kNoGCFlags);
   new_space_->Shrink();
   UncommitFromSpace();
@@ -4468,6 +4471,27 @@ bool Heap::PerformIdleTimeAction(GCIdleTimeAction action,
   return result;
 }
 
+void Heap::PrintRetainingPath(HeapObject* obj) {
+  PrintF("\n\n\n\nRetaining path for %p\n", static_cast<void*>(obj));
+  int root = 0;
+  while (obj) {
+    obj->Print();
+    PrintF("\n");
+    root = root_.count(obj) ? root_[obj] : -1010101;
+    PrintF("^^ %d\n", root);
+    obj = parent_.count(obj) ? parent_[obj] : nullptr;
+  }
+  PrintF("Root id %d\n", root);
+  PrintF("==============================\n");
+}
+
+void Heap::RegisterEdge(HeapObject* parent, HeapObject* child, int root) {
+  parent_[child] = parent;
+  root_[child] = root;
+  if (child->IsFixedArray() && FixedArray::cast(child)->IsNativeContext()) {
+    PrintRetainingPath(child);
+  }
+}
 
 void Heap::IdleNotificationEpilogue(GCIdleTimeAction action,
                                     GCIdleTimeHeapState heap_state,
@@ -5936,7 +5960,7 @@ void Heap::RegisterExternallyReferencedObject(Object** object) {
     incremental_marking()->WhiteToGreyAndPush(heap_object);
   } else {
     DCHECK(mark_compact_collector()->in_use());
-    mark_compact_collector()->MarkObject(heap_object);
+    mark_compact_collector()->MarkObject(nullptr, heap_object, -1);
   }
 }
 

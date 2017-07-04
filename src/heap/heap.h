@@ -841,6 +841,8 @@ class Heap {
   // Implements the corresponding V8 API function.
   bool IdleNotification(double deadline_in_seconds);
   bool IdleNotification(int idle_time_in_ms);
+  void RegisterEdge(HeapObject* parent, HeapObject* child, int root = -100);
+  void PrintRetainingPath(HeapObject* obj);
 
   void MemoryPressureNotification(MemoryPressureLevel level,
                                   bool is_isolate_locked);
@@ -2391,6 +2393,9 @@ class Heap {
   bool delay_sweeper_tasks_for_testing_;
 
   HeapObject* pending_layout_change_object_;
+
+  std::map<HeapObject*, HeapObject*> parent_;
+  std::map<HeapObject*, int> root_;
 
   // Classes in "heap" can be friends.
   friend class AlwaysAllocateScope;

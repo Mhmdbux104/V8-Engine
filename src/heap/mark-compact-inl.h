@@ -21,10 +21,12 @@ void MarkCompactCollector::PushBlack(HeapObject* obj) {
   }
 }
 
-void MarkCompactCollector::MarkObject(HeapObject* obj) {
+void MarkCompactCollector::MarkObject(HeapObject* host, HeapObject* obj,
+                                      int root) {
   if (ObjectMarking::WhiteToBlack<AccessMode::NON_ATOMIC>(
           obj, MarkingState::Internal(obj))) {
     PushBlack(obj);
+    heap_->RegisterEdge(host, obj, root);
   }
 }
 

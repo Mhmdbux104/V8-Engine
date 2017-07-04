@@ -375,7 +375,7 @@ void PrintFixedArrayElements(std::ostream& os, FixedArray* array) {
   Object* value = nullptr;
   int previous_index = 0;
   int i;
-  for (i = 1; i <= array->length(); i++) {
+  for (i = 1; i <= std::min(array->length(), 200); i++) {
     if (i < array->length()) value = array->get(i);
     if (previous_value == value && i != array->length()) {
       continue;
@@ -1222,7 +1222,7 @@ void Code::CodePrint(std::ostream& os) {  // NOLINT
   os << "\n";
 #ifdef ENABLE_DISASSEMBLER
   if (FLAG_use_verbose_printer) {
-    Disassemble(NULL, os);
+    // Disassemble(NULL, os);
   }
 #endif
 }

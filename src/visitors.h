@@ -48,7 +48,8 @@ enum class Root {
   // TODO(ulan): Merge with the ROOT_ID_LIST.
   kCodeFlusher,
   kPartialSnapshotCache,
-  kWeakCollections
+  kWeakCollections,
+  kUnknown
 };
 
 // Abstract base class for visiting, and optionally modifying, the
