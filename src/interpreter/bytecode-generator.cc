@@ -1606,6 +1606,8 @@ void BytecodeGenerator::VisitTryCatchStatement(TryCatchStatement* stmt) {
   builder()->LoadAccumulatorWithRegister(context);
 
   // Evaluate the catch-block.
+  int catch_slot = AllocateBlockCoverageSlotIfEnabled(stmt->catch_range());
+  BuildIncrementBlockCoverageCounterIfEnabled(catch_slot);
   VisitInScope(stmt->catch_block(), stmt->scope());
   try_control_builder.EndCatch();
 }
@@ -1662,6 +1664,8 @@ void BytecodeGenerator::VisitTryFinallyStatement(TryFinallyStatement* stmt) {
       message);
 
   // Evaluate the finally-block.
+  int finally_slot = AllocateBlockCoverageSlotIfEnabled(stmt->finally_range());
+  BuildIncrementBlockCoverageCounterIfEnabled(finally_slot);
   Visit(stmt->finally_block());
   try_control_builder.EndFinally();
 
@@ -2943,6 +2947,8 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
 }
 
 void BytecodeGenerator::VisitThrow(Throw* expr) {
+  AllocateBlockCoverageSlotIfEnabled(
+      {expr->continuation_pos(), kNoSourcePosition});
   VisitForAccumulatorValue(expr->exception());
   builder()->SetExpressionPosition(expr);
   builder()->Throw();
