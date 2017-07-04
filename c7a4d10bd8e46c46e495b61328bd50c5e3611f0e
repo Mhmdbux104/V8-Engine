@@ -16,6 +16,24 @@
       "revId": "c7a4d10bd8e46c46e495b61328bd50c5e3611f0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fba11f2b_f2d7f9ca",
+        "filename": "test/js-perf-test/Array/reduce-right.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-04T08:34:24Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ve set it to smi 0 initially with a comment now. I didn\u0027t notice a difference in some local runs, but better safe than sorry.",
+      "parentUuid": "49b195bb_722c39bb",
+      "revId": "c7a4d10bd8e46c46e495b61328bd50c5e3611f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
