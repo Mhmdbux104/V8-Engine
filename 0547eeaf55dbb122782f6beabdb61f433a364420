@@ -1,0 +1,475 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9919a6d7_ccf8b052",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "nit: only one newline",
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "810ddeb0_b8dc8a16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "nit: separate paragraphs with newlines",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 2
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a456b797_631a328a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "nit: bugs on separate lines\n\nBug: v8:6112\nBug: v8:6518",
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18ab395_cd1c0993",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "move the advance out of this function, back into VisitBytecodes",
+      "range": {
+        "startLine": 628,
+        "startChar": 2,
+        "endLine": 628,
+        "endChar": 21
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b45d137_42e81699",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "could you calculate the new parent offset from e.g. looking up the current loop?",
+      "range": {
+        "startLine": 644,
+        "startChar": 31,
+        "endLine": 644,
+        "endChar": 48
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "810e0218_0271c280",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "you don\u0027t need to pass the current offset, it\u0027s on the bytecode iterator",
+      "range": {
+        "startLine": 644,
+        "startChar": 54,
+        "endLine": 644,
+        "endChar": 68
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68be4f9e_fe629ec9",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "nit: if it\u0027s mutated, pass it by pointer. Or, change the method to just take an IteratorsStates and do the top/pop outside of it.",
+      "range": {
+        "startLine": 647,
+        "startChar": 8,
+        "endLine": 647,
+        "endChar": 35
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0a154c_18732ff5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "nit: extract to variable",
+      "range": {
+        "startLine": 654,
+        "startChar": 6,
+        "endLine": 654,
+        "endChar": 35
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b840abd_760520ab",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "I would be ok with a set_source_position_iterator, similar to set_bytecode_iterator above, which allows us to avoid passing the SourcePositionTableIterator around the various methods below.",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 669,
+        "endChar": 55
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00cca62_0ef943fe",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 687,
+        "endChar": 47
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b69f7184_a41a4a08",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "It would still be nice to extract all of this to another method, which returns ZoneStack\u003cIteratorsStates\u003e (and which updates the iterators)",
+      "range": {
+        "startLine": 690,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 5
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39766a3a_c55a37c3",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "you could move this inside the while loop below, and skip the if (cur_parent_offset !\u003d -1) check at the end of the loop.",
+      "range": {
+        "startLine": 728,
+        "startChar": 6,
+        "endLine": 729,
+        "endChar": 60
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2058da84_673da620",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "variable not needed? You could DCHECK_EQ(iterator.current_offset(), osr_offset) though.",
+      "range": {
+        "startLine": 742,
+        "startChar": 4,
+        "endLine": 742,
+        "endChar": 36
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3553520a_89614382",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "I still don\u0027t like using the jump target as the condition for this loop. Are you sure you can\u0027t just get the loop\u0027s end offset somehow?",
+      "range": {
+        "startLine": 746,
+        "startChar": 11,
+        "endLine": 746,
+        "endChar": 59
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "462c3e8d_54db3c2a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "move these into VisitSingleBytecode",
+      "range": {
+        "startLine": 748,
+        "startChar": 7,
+        "endLine": 750,
+        "endChar": 49
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8058df5_50797e5a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "move this comment closer to where this stuff actually happens.",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 54
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5bc20c_c36dc9a9",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "There\u0027s no way this is needed here, considering that source_position_iterator is reset by the below call",
+      "range": {
+        "startLine": 763,
+        "startChar": 6,
+        "endLine": 763,
+        "endChar": 26
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3825604e_b4959983",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "There has to be a shorter name for this, how about just RestoreIteratorState and move the environment clearing call out of it?",
+      "range": {
+        "startLine": 767,
+        "startChar": 6,
+        "endLine": 767,
+        "endChar": 60
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ca6add_57ac544f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "could this be something like \"currently_peeling_loop_offset_\"? Or something similar that indicates meaning rather than usage.",
+      "range": {
+        "startLine": 2650,
+        "startChar": 6,
+        "endLine": 2650,
+        "endChar": 37
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "798599a7_1fb8e519",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "Just change the whole thing to TODO: Remove when AST graph builder is gone.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 7,
+        "endLine": 1024,
+        "endChar": 15
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b943031_09856fd6",
+        "filename": "src/interpreter/bytecode-array-accessor.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "I don\u0027t particularly like this function here, given how context specific its use is. If you insist on having something like it, then make it a helper function in an anonymous namespace in bytecode-graph-builder.cc",
+      "range": {
+        "startLine": 198,
+        "startChar": 27,
+        "endLine": 198,
+        "endChar": 50
+      },
+      "revId": "0547eeaf55dbb122782f6beabdb61f433a364420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

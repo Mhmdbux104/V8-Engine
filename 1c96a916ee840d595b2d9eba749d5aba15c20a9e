@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "ed5d5a91_5fda315a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-04T13:05:36Z",
+      "side": 1,
+      "message": "what I mean is something like\n\n  // Advance to the header of each parent loop of the OSR entry\n  while (!outer_loop_offsets.empty()) {\n    int next_loop_offset \u003d outer_loop_offsets.top();\n    while (iterator.current_offset() !\u003d next_loop_offset) {\n      UpdateSourcePosition(...);\n      iterator.Advance();\n    }\n    // Save state for outer loop\n    ... save state ...\n    outer_loop_offsets.pop();\n  }\n  // Advance to OSR entry\n  while (iterator.current_offset() !\u003d osr_offset) {\n    UpdateSourcePosition(...);\n    iterator.Advance();\n  }",
+      "parentUuid": "afbc489d_c2c8ced3",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 58
+      },
+      "revId": "1c96a916ee840d595b2d9eba749d5aba15c20a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "674e2757_6ae40ebf",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
