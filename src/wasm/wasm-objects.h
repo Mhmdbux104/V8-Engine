@@ -13,6 +13,11 @@
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 
+#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
+
+#include "src/objects/object-macros.h"
+
 namespace v8 {
 namespace internal {
 namespace wasm {
@@ -25,34 +30,34 @@ class WasmDebugInfo;
 class WasmInstanceObject;
 class WasmInstanceWrapper;
 
-#define DECLARE_CASTS(name)             \
-  static bool Is##name(Object* object); \
-  static name* cast(Object* object)
+#define DECL_OOL_QUERY(type) static bool Is##type(Object* object);
+#define DECL_OOL_CAST(type) static type* cast(Object* object);
 
-#define DECLARE_GETTER(name, type) type* name()
+#define DECL_GETTER(name, type) type* name();
 
-#define DECLARE_ACCESSORS(name, type) \
-  void set_##name(type* value);       \
-  DECLARE_GETTER(name, type)
+#define DECL_OPTIONAL_ACCESSORS(name, type) \
+  INLINE(bool has_##name());                \
+  DECL_ACCESSORS(name, type)
 
-#define DECLARE_OPTIONAL_ACCESSORS(name, type) \
-  bool has_##name();                           \
-  DECLARE_ACCESSORS(name, type)
-
-#define DECLARE_OPTIONAL_GETTER(name, type) \
-  bool has_##name();                        \
-  DECLARE_GETTER(name, type)
+#define DECL_OPTIONAL_GETTER(name, type) \
+  INLINE(bool has_##name());             \
+  DECL_GETTER(name, type)
 
 // Representation of a WebAssembly.Module JavaScript-level object.
 class WasmModuleObject : public JSObject {
  public:
-  // If a second field is added, we need a kWrapperTracerHeader field as well.
-  // TODO(titzer): add the brand as an embedder field instead of a property.
-  enum Fields { kCompiledModule, kFieldCount };
+  DECL_CAST(WasmModuleObject)
 
-  DECLARE_CASTS(WasmModuleObject);
+  // Shared compiled code between multiple WebAssembly.Module objects.
+  DECL_ACCESSORS(compiled_module, WasmCompiledModule)
 
-  WasmCompiledModule* compiled_module();
+  enum {  // --
+    kCompiledModuleIndex,
+    kFieldCount
+  };
+
+  static const int kHeaderSize =
+      JSObject::kHeaderSize + kFieldCount * kPointerSize;
 
   static Handle<WasmModuleObject> New(
       Isolate* isolate, Handle<WasmCompiledModule> compiled_module);
@@ -61,23 +66,24 @@ class WasmModuleObject : public JSObject {
 // Representation of a WebAssembly.Table JavaScript-level object.
 class WasmTableObject : public JSObject {
  public:
-  // The 0-th field is used by the Blink Wrapper Tracer.
-  // TODO(titzer): add the brand as an embedder field instead of a property.
-  enum Fields {
-    kWrapperTracerHeader,
-    kFunctions,
-    kMaximum,
-    kDispatchTables,
+  DECL_CAST(WasmTableObject)
+
+  DECL_ACCESSORS(functions, FixedArray)
+  DECL_INT_ACCESSORS(maximum_length)
+  DECL_ACCESSORS(dispatch_tables, FixedArray)
+
+  enum {  // --
+    kFunctionsIndex,
+    kMaximumLengthIndex,
+    kDispatchTablesIndex,
     kFieldCount
   };
 
-  DECLARE_CASTS(WasmTableObject);
-  DECLARE_ACCESSORS(functions, FixedArray);
-  DECLARE_GETTER(dispatch_tables, FixedArray);
+  static const int kHeaderSize =
+      kFieldCount * kPointerSize + JSObject::kHeaderSize;
 
-  uint32_t current_length();
-  bool has_maximum_length();
-  int64_t maximum_length();  // Returns < 0 if no maximum.
+  inline uint32_t current_length() { return functions()->length(); }
+  inline bool has_maximum_length() { return maximum_length() >= 0; }
   void grow(Isolate* isolate, uint32_t count);
 
   static Handle<WasmTableObject> New(Isolate* isolate, uint32_t initial,
@@ -92,25 +98,26 @@ class WasmTableObject : public JSObject {
 // Representation of a WebAssembly.Memory JavaScript-level object.
 class WasmMemoryObject : public JSObject {
  public:
-  // The 0-th field is used by the Blink Wrapper Tracer.
-  // TODO(titzer): add the brand as an embedder field instead of a property.
-  enum Fields : uint8_t {
-    kWrapperTracerHeader,
-    kArrayBuffer,
-    kMaximum,
-    kInstancesLink,
+  DECL_CAST(WasmMemoryObject)
+
+  DECL_ACCESSORS(array_buffer, JSArrayBuffer)
+  DECL_INT_ACCESSORS(maximum_pages)
+  DECL_OPTIONAL_ACCESSORS(instances_link, WasmInstanceWrapper)
+
+  enum {  // --
+    kArrayBufferIndex,
+    kMaximumPagesIndex,
+    kInstancesLinkIndex,
     kFieldCount
   };
 
-  DECLARE_CASTS(WasmMemoryObject);
-  DECLARE_ACCESSORS(buffer, JSArrayBuffer);
-  DECLARE_OPTIONAL_ACCESSORS(instances_link, WasmInstanceWrapper);
+  static const int kHeaderSize =
+      kPointerSize * kFieldCount + JSObject::kHeaderSize;
 
   void AddInstance(Isolate* isolate, Handle<WasmInstanceObject> object);
   void ResetInstancesLink(Isolate* isolate);
   uint32_t current_pages();
-  bool has_maximum_pages();
-  int32_t maximum_pages();  // Returns < 0 if there is no maximum.
+  inline bool has_maximum_pages() { return maximum_pages() >= 0; }
 
   static Handle<WasmMemoryObject> New(Isolate* isolate,
                                       Handle<JSArrayBuffer> buffer,
@@ -119,33 +126,33 @@ class WasmMemoryObject : public JSObject {
   static int32_t Grow(Isolate*, Handle<WasmMemoryObject>, uint32_t pages);
 };
 
-// Representation of a WebAssembly.Instance JavaScript-level object.
+// A WebAssembly.Instance JavaScript-level object.
 class WasmInstanceObject : public JSObject {
  public:
-  // The 0-th field is used by the Blink Wrapper Tracer.
-  // TODO(titzer): add the brand as an embedder field instead of a property.
-  enum Fields {
-    kWrapperTracerHeader,
-    kCompiledModule,
-    kMemoryObject,
-    kMemoryArrayBuffer,
-    kGlobalsArrayBuffer,
-    kDebugInfo,
-    kWasmMemInstanceWrapper,
-    // FixedArray of wasm instances whose code we imported (to keep them alive).
-    kDirectlyCalledInstances,
+  DECL_CAST(WasmInstanceObject)
+
+  DECL_ACCESSORS(compiled_module, WasmCompiledModule)
+  DECL_OPTIONAL_ACCESSORS(memory_object, WasmMemoryObject)
+  DECL_OPTIONAL_ACCESSORS(memory_buffer, JSArrayBuffer)
+  DECL_OPTIONAL_ACCESSORS(globals_buffer, JSArrayBuffer)
+  DECL_OPTIONAL_ACCESSORS(debug_info, WasmDebugInfo)
+  DECL_OPTIONAL_ACCESSORS(instance_wrapper, WasmInstanceWrapper)
+  // FixedArray of all instances whose code was imported
+  DECL_OPTIONAL_ACCESSORS(directly_called_instances, FixedArray)
+
+  enum {  // --
+    kCompiledModuleIndex,
+    kMemoryObjectIndex,
+    kMemoryBufferIndex,
+    kGlobalsBufferIndex,
+    kDebugInfoIndex,
+    kInstanceWrapperIndex,
+    kDirectlyCalledInstancesIndex,
     kFieldCount
   };
 
-  DECLARE_CASTS(WasmInstanceObject);
-
-  DECLARE_ACCESSORS(compiled_module, WasmCompiledModule);
-  DECLARE_OPTIONAL_ACCESSORS(globals_buffer, JSArrayBuffer);
-  DECLARE_OPTIONAL_ACCESSORS(memory_buffer, JSArrayBuffer);
-  DECLARE_OPTIONAL_ACCESSORS(memory_object, WasmMemoryObject);
-  DECLARE_OPTIONAL_ACCESSORS(debug_info, WasmDebugInfo);
-  DECLARE_OPTIONAL_ACCESSORS(instance_wrapper, WasmInstanceWrapper);
-  DECLARE_OPTIONAL_ACCESSORS(directly_called_instances, FixedArray);
+  static const int kHeaderSize =
+      kPointerSize * kFieldCount + JSObject::kHeaderSize;
 
   WasmModuleObject* module_object();
   V8_EXPORT_PRIVATE wasm::WasmModule* module();
@@ -164,16 +171,20 @@ class WasmInstanceObject : public JSObject {
   uint32_t GetMaxMemoryPages();
 };
 
-// Representation of an exported wasm function.
+// A WASM function that is wrapped and exported to JavaScript.
 class WasmExportedFunction : public JSFunction {
  public:
-  // The 0-th field is used by the Blink Wrapper Tracer.
-  enum Fields { kWrapperTracerHeader, kInstance, kIndex, kFieldCount };
+  DECL_OOL_QUERY(WasmExportedFunction)
+  DECL_OOL_CAST(WasmExportedFunction)
 
-  DECLARE_CASTS(WasmExportedFunction);
+  DECL_ACCESSORS(instance, WasmInstanceObject)
+  DECL_INT_ACCESSORS(function_index);
 
-  WasmInstanceObject* instance();
-  int function_index();
+  enum {  // --
+    kInstanceIndex,
+    kFunctionIndexIndex,
+    kFieldCount
+  };
 
   static Handle<WasmExportedFunction> New(Isolate* isolate,
                                           Handle<WasmInstanceObject> instance,
@@ -184,31 +195,27 @@ class WasmExportedFunction : public JSFunction {
 
 // Information shared by all WasmCompiledModule objects for the same module.
 class WasmSharedModuleData : public FixedArray {
-  // The 0-th field is used by the Blink Wrapper Tracer.
-  enum Fields {
-    kWrapperTracerHeader,
-    kModuleWrapper,
-    kModuleBytes,
-    kScript,
-    kAsmJsOffsetTable,
-    kBreakPointInfos,
-    kLazyCompilationOrchestrator,
+ public:
+  DECL_OOL_QUERY(WasmSharedModuleData)
+  DECL_OOL_CAST(WasmSharedModuleData)
+
+  DECL_GETTER(module, wasm::WasmModule)
+  DECL_OPTIONAL_ACCESSORS(module_bytes, SeqOneByteString)
+  DECL_ACCESSORS(script, Script)
+  DECL_OPTIONAL_ACCESSORS(asm_js_offset_table, ByteArray)
+  DECL_OPTIONAL_ACCESSORS(breakpoint_infos, FixedArray)
+
+  enum {  // --
+    kModuleWrapperIndex,
+    kModuleBytesIndex,
+    kScriptIndex,
+    kAsmJsOffsetTableIndex,
+    kBreakPointInfosIndex,
+    kLazyCompilationOrchestratorIndex,
     kFieldCount
   };
 
- public:
-  DECLARE_CASTS(WasmSharedModuleData);
-
-  DECLARE_GETTER(module, wasm::WasmModule);
-  DECLARE_OPTIONAL_ACCESSORS(module_bytes, SeqOneByteString);
-  DECLARE_GETTER(script, Script);
-  DECLARE_OPTIONAL_ACCESSORS(asm_js_offset_table, ByteArray);
-  DECLARE_OPTIONAL_GETTER(breakpoint_infos, FixedArray);
-
-  static Handle<WasmSharedModuleData> New(
-      Isolate* isolate, Handle<Foreign> module_wrapper,
-      Handle<SeqOneByteString> module_bytes, Handle<Script> script,
-      Handle<ByteArray> asm_js_offset_table);
+  static const int kHeaderSize = kFieldCount * kPointerSize;
 
   // Check whether this module was generated from asm.js source.
   bool is_asm_js();
@@ -224,8 +231,13 @@ class WasmSharedModuleData : public FixedArray {
 
   static void PrepareForLazyCompilation(Handle<WasmSharedModuleData>);
 
+  static Handle<WasmSharedModuleData> New(
+      Isolate* isolate, Handle<Foreign> module_wrapper,
+      Handle<SeqOneByteString> module_bytes, Handle<Script> script,
+      Handle<ByteArray> asm_js_offset_table);
+
  private:
-  DECLARE_OPTIONAL_GETTER(lazy_compilation_orchestrator, Foreign);
+  DECL_OPTIONAL_GETTER(lazy_compilation_orchestrator, Foreign);
   friend class WasmCompiledModule;
 };
 
@@ -255,7 +267,9 @@ class WasmSharedModuleData : public FixedArray {
 // we embed them as objects, and they may move.
 class WasmCompiledModule : public FixedArray {
  public:
-  enum Fields { kFieldCount };
+  enum {  // --
+    kFieldCount
+  };
 
   static WasmCompiledModule* cast(Object* fixed_array) {
     SLOW_DCHECK(IsWasmCompiledModule(fixed_array));
@@ -544,18 +558,19 @@ class WasmCompiledModule : public FixedArray {
 
 class WasmDebugInfo : public FixedArray {
  public:
-  // The 0-th field is used by the Blink Wrapper Tracer.
-  enum Fields {
-    kWrapperTracerHeader,
-    kInstance,
-    kInterpreterHandle,
-    kInterpretedFunctions,
-    // FixedArray of FixedArray of <undefined|String>.
-    kLocalsNames,
+  DECL_OOL_QUERY(WasmDebugInfo)
+  DECL_OOL_CAST(WasmDebugInfo)
+
+  enum {  // --
+    kInstanceIndex,
+    kInterpreterHandleIndex,
+    kInterpretedFunctionsIndex,
+    kLocalsNamesIndex,
     kFieldCount
   };
 
-  DECLARE_OPTIONAL_ACCESSORS(locals_names, FixedArray);
+  DECL_GETTER(wasm_instance, WasmInstanceObject)
+  DECL_OPTIONAL_ACCESSORS(locals_names, FixedArray);
 
   static Handle<WasmDebugInfo> New(Handle<WasmInstanceObject>);
 
@@ -565,9 +580,6 @@ class WasmDebugInfo : public FixedArray {
   // Use for testing only.
   V8_EXPORT_PRIVATE static wasm::WasmInterpreter* SetupForTesting(
       Handle<WasmInstanceObject>, wasm::WasmInstance*);
-
-  static bool IsDebugInfo(Object*);
-  static WasmDebugInfo* cast(Object*);
 
   // Set a breakpoint in the given function at the given byte offset within that
   // function. This will redirect all future calls to this function to the
@@ -605,8 +617,6 @@ class WasmDebugInfo : public FixedArray {
   // Returns the number of calls / function frames executed in the interpreter.
   uint64_t NumInterpretedCalls();
 
-  DECLARE_GETTER(wasm_instance, WasmInstanceObject);
-
   // Update the memory view of the interpreter after executing GrowMemory in
   // compiled code.
   void UpdateMemory(JSArrayBuffer* new_memory);
@@ -625,63 +635,148 @@ class WasmDebugInfo : public FixedArray {
 
 class WasmInstanceWrapper : public FixedArray {
  public:
-  static Handle<WasmInstanceWrapper> New(Isolate* isolate,
-                                         Handle<WasmInstanceObject> instance);
+  enum {  // --
+    kWrapperInstanceObjectIndex,
+    kNextInstanceWrapperIndex,
+    kPreviousInstanceWrapperIndex,
+    kFieldCount
+  };
+
   static WasmInstanceWrapper* cast(Object* fixed_array) {
     SLOW_DCHECK(IsWasmInstanceWrapper(fixed_array));
     return reinterpret_cast<WasmInstanceWrapper*>(fixed_array);
   }
   static bool IsWasmInstanceWrapper(Object* obj);
-  bool has_instance() { return get(kWrapperInstanceObject)->IsWeakCell(); }
+  bool has_instance() { return get(kWrapperInstanceObjectIndex)->IsWeakCell(); }
   Handle<WasmInstanceObject> instance_object() {
-    Object* obj = get(kWrapperInstanceObject);
+    Object* obj = get(kWrapperInstanceObjectIndex);
     DCHECK(obj->IsWeakCell());
     WeakCell* cell = WeakCell::cast(obj);
     DCHECK(cell->value()->IsJSObject());
     return handle(WasmInstanceObject::cast(cell->value()));
   }
-  bool has_next() { return IsWasmInstanceWrapper(get(kNextInstanceWrapper)); }
+  bool has_next() {
+    return IsWasmInstanceWrapper(get(kNextInstanceWrapperIndex));
+  }
   bool has_previous() {
-    return IsWasmInstanceWrapper(get(kPreviousInstanceWrapper));
+    return IsWasmInstanceWrapper(get(kPreviousInstanceWrapperIndex));
   }
   void set_next_wrapper(Object* obj) {
     DCHECK(IsWasmInstanceWrapper(obj));
-    set(kNextInstanceWrapper, obj);
+    set(kNextInstanceWrapperIndex, obj);
   }
   void set_previous_wrapper(Object* obj) {
     DCHECK(IsWasmInstanceWrapper(obj));
-    set(kPreviousInstanceWrapper, obj);
+    set(kPreviousInstanceWrapperIndex, obj);
   }
   Handle<WasmInstanceWrapper> next_wrapper() {
-    Object* obj = get(kNextInstanceWrapper);
+    Object* obj = get(kNextInstanceWrapperIndex);
     DCHECK(IsWasmInstanceWrapper(obj));
     return handle(WasmInstanceWrapper::cast(obj));
   }
   Handle<WasmInstanceWrapper> previous_wrapper() {
-    Object* obj = get(kPreviousInstanceWrapper);
+    Object* obj = get(kPreviousInstanceWrapperIndex);
     DCHECK(IsWasmInstanceWrapper(obj));
     return handle(WasmInstanceWrapper::cast(obj));
   }
-  void reset_next_wrapper() { set_undefined(kNextInstanceWrapper); }
-  void reset_previous_wrapper() { set_undefined(kPreviousInstanceWrapper); }
+  void reset_next_wrapper() { set_undefined(kNextInstanceWrapperIndex); }
+  void reset_previous_wrapper() {
+    set_undefined(kPreviousInstanceWrapperIndex);
+  }
   void reset() {
-    for (int kID = 0; kID < kWrapperPropertyCount; kID++) set_undefined(kID);
+    for (int kID = 0; kID < kFieldCount; kID++) set_undefined(kID);
   }
 
- private:
-  enum {
-    kWrapperInstanceObject,
-    kNextInstanceWrapper,
-    kPreviousInstanceWrapper,
-    kWrapperPropertyCount
-  };
+  static Handle<WasmInstanceWrapper> New(Isolate* isolate,
+                                         Handle<WasmInstanceObject> instance);
 };
 
-#undef DECLARE_CASTS
-#undef DECLARE_GETTER
-#undef DECLARE_ACCESSORS
-#undef DECLARE_OPTIONAL_ACCESSORS
-#undef DECLARE_OPTIONAL_GETTER
+// TODO(titzer): these should be moved to wasm-objects-inl.h
+CAST_ACCESSOR(WasmInstanceObject)
+CAST_ACCESSOR(WasmMemoryObject)
+CAST_ACCESSOR(WasmModuleObject)
+CAST_ACCESSOR(WasmTableObject)
+
+#define OFF(x) (JSObject::kHeaderSize + (x)*kPointerSize)
+#define ARR_OFF(x) (FixedArray::kHeaderSize + ((x)*kPointerSize))
+
+// WasmModuleObject
+ACCESSORS(WasmModuleObject, compiled_module, WasmCompiledModule,
+          OFF(kCompiledModuleIndex))
+
+// WasmTableObject
+ACCESSORS(WasmTableObject, functions, FixedArray, OFF(kFunctionsIndex))
+SMI_ACCESSORS(WasmTableObject, maximum_length, OFF(kMaximumLengthIndex))
+ACCESSORS(WasmTableObject, dispatch_tables, FixedArray,
+          OFF(kDispatchTablesIndex))
+
+// WasmMemoryObject
+ACCESSORS(WasmMemoryObject, array_buffer, JSArrayBuffer, OFF(kArrayBufferIndex))
+SMI_ACCESSORS(WasmMemoryObject, maximum_pages, OFF(kMaximumPagesIndex))
+ACCESSORS(WasmMemoryObject, instances_link, WasmInstanceWrapper,
+          OFF(kInstancesLinkIndex))
+
+// WasmInstanceObject
+ACCESSORS(WasmInstanceObject, compiled_module, WasmCompiledModule,
+          OFF(kCompiledModuleIndex))
+ACCESSORS(WasmInstanceObject, memory_object, WasmMemoryObject,
+          OFF(kMemoryObjectIndex))
+ACCESSORS(WasmInstanceObject, memory_buffer, JSArrayBuffer,
+          OFF(kMemoryBufferIndex))
+ACCESSORS(WasmInstanceObject, globals_buffer, JSArrayBuffer,
+          OFF(kGlobalsBufferIndex))
+ACCESSORS(WasmInstanceObject, debug_info, WasmDebugInfo, OFF(kDebugInfoIndex))
+ACCESSORS(WasmInstanceObject, instance_wrapper, WasmInstanceWrapper,
+          OFF(kInstanceWrapperIndex))
+ACCESSORS(WasmInstanceObject, directly_called_instances, FixedArray,
+          OFF(kDirectlyCalledInstancesIndex))
+
+// WasmExportedFunction
+ACCESSORS(WasmExportedFunction, instance, WasmInstanceObject,
+          JSFunction::kSize + kInstanceIndex * kPointerSize)
+SMI_ACCESSORS(WasmExportedFunction, function_index,
+              JSFunction::kSize + kFunctionIndexIndex * kPointerSize)
+
+// WasmSharedModuleData
+ACCESSORS(WasmSharedModuleData, module_bytes, SeqOneByteString,
+          ARR_OFF(kModuleBytesIndex))
+ACCESSORS(WasmSharedModuleData, script, Script, ARR_OFF(kScriptIndex))
+ACCESSORS(WasmSharedModuleData, asm_js_offset_table, ByteArray,
+          ARR_OFF(kAsmJsOffsetTableIndex))
+ACCESSORS(WasmSharedModuleData, breakpoint_infos, FixedArray,
+          ARR_OFF(kBreakPointInfosIndex))
+
+#define OPTIONAL_ACCESSOR(holder, name, offset)                  \
+  bool holder::has_##name() {                                    \
+    return !READ_FIELD(this, offset)->IsUndefined(GetIsolate()); \
+  }
+
+OPTIONAL_ACCESSOR(WasmInstanceObject, debug_info, OFF(kDebugInfoIndex))
+OPTIONAL_ACCESSOR(WasmInstanceObject, memory_buffer, OFF(kMemoryBufferIndex))
+OPTIONAL_ACCESSOR(WasmInstanceObject, memory_object, OFF(kMemoryObjectIndex))
+OPTIONAL_ACCESSOR(WasmInstanceObject, instance_wrapper,
+                  OFF(kInstanceWrapperIndex))
+
+OPTIONAL_ACCESSOR(WasmMemoryObject, instances_link, OFF(kInstancesLinkIndex))
+
+OPTIONAL_ACCESSOR(WasmSharedModuleData, breakpoint_infos,
+                  ARR_OFF(kBreakPointInfosIndex))
+OPTIONAL_ACCESSOR(WasmSharedModuleData, asm_js_offset_table,
+                  ARR_OFF(kAsmJsOffsetTableIndex))
+OPTIONAL_ACCESSOR(WasmSharedModuleData, lazy_compilation_orchestrator,
+                  ARR_OFF(kLazyCompilationOrchestratorIndex))
+
+ACCESSORS(WasmDebugInfo, locals_names, FixedArray, ARR_OFF(kLocalsNamesIndex))
+
+OPTIONAL_ACCESSOR(WasmDebugInfo, locals_names, ARR_OFF(kLocalsNamesIndex))
+
+#undef OFF
+#undef ARR_OFF
+#undef DECL_OOL_QUERY
+#undef DECL_OOL_CAST
+#undef DECL_GETTER
+#undef DECL_OPTIONAL_ACCESSORS
+#undef DECL_OPTIONAL_GETTER
 
 }  // namespace internal
 }  // namespace v8
