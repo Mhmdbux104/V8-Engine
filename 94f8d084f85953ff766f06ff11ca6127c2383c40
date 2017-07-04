@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5525d5c_297aa239",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-07-04T13:00:26Z",
+      "side": 1,
+      "message": "32-bit signalling NaNs will need similar treatment.",
+      "revId": "94f8d084f85953ff766f06ff11ca6127c2383c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
