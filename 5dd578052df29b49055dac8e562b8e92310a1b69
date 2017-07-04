@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e7c90c9_4a3ea67a",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-04T09:01:45Z",
+      "side": 1,
+      "message": "Cannot do that because it collides with the containing class name.",
+      "parentUuid": "9a001438_15ee5ce1",
+      "range": {
+        "startLine": 399,
+        "startChar": 10,
+        "endLine": 399,
+        "endChar": 35
+      },
+      "revId": "5dd578052df29b49055dac8e562b8e92310a1b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdde1e29_89da0b53",
         "filename": "src/heap/worklist.h",
         "patchSetId": 1
