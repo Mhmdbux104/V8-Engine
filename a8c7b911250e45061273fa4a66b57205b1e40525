@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1eda60_bfdcf892",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-04T09:51:49Z",
+      "side": 1,
+      "message": "I cannot find a use where this one is actually set. By removing this branch we would allow \"saved_code_index\" to completely go away.",
+      "range": {
+        "startLine": 345,
+        "startChar": 31,
+        "endLine": 345,
+        "endChar": 53
+      },
+      "revId": "a8c7b911250e45061273fa4a66b57205b1e40525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
