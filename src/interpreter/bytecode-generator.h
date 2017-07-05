@@ -145,6 +145,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                         FeedbackSlot load_slot, FeedbackSlot call_slot,
                         FeedbackSlot async_load_slot,
                         FeedbackSlot async_call_slot);
+  void BuildAsyncGeneratorResumeReturn(Suspend* expr, Register input);
 
   void VisitArgumentsObject(Variable* variable);
   void VisitRestArgumentsArray(Variable* rest);
@@ -265,6 +266,11 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   }
   inline void set_catch_prediction(HandlerTable::CatchPrediction value) {
     catch_prediction_ = value;
+  }
+
+  inline bool is_await_uncaught() const {
+    DCHECK(catch_prediction_ != HandlerTable::UNCAUGHT);
+    return catch_prediction_ == HandlerTable::ASYNC_AWAIT;
   }
 
   Zone* zone_;
