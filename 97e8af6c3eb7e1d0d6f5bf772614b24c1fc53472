@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c62adecd_03e5a152",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-05T13:35:35Z",
+      "side": 1,
+      "message": "Could you check all matching types here explicitly instead of doing this range check? I think it should just be for two types anyways, and the code would be easier to read.",
+      "revId": "97e8af6c3eb7e1d0d6f5bf772614b24c1fc53472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
