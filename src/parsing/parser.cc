@@ -2107,7 +2107,8 @@ Statement* Parser::InitializeForOfStatement(
   {
     assign_iterator = factory()->NewAssignment(
         Token::ASSIGN, factory()->NewVariableProxy(iterator),
-        factory()->NewGetIterator(iterable, type, iterable->position()),
+        factory()->NewGetIterator(iterable, iterable, type,
+                                  iterable->position()),
         iterable->position());
   }
 
@@ -4367,7 +4368,8 @@ Expression* Parser::RewriteYieldStar(Expression* iterable, int pos) {
   Variable* var_iterator = NewTemporary(ast_value_factory()->empty_string());
   Statement* get_iterator;
   {
-    Expression* iterator = factory()->NewGetIterator(iterable, type, nopos);
+    Expression* iterator =
+        factory()->NewGetIterator(iterable, iterable, type, nopos);
     Expression* iterator_proxy = factory()->NewVariableProxy(var_iterator);
     Expression* assignment = factory()->NewAssignment(
         Token::ASSIGN, iterator_proxy, iterator, nopos);

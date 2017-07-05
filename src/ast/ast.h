@@ -2914,14 +2914,27 @@ class GetIterator final : public Expression {
     return async_iterator_call_feedback_slot_;
   }
 
+  Expression* raw_iterable() { return raw_iterable_; }
+  Expression* object;
+
  private:
   friend class AstNodeFactory;
 
-  explicit GetIterator(Expression* iterable, IteratorType hint, int pos)
-      : Expression(pos, kGetIterator), hint_(hint), iterable_(iterable) {}
+  explicit GetIterator(Expression* iterable, Expression* raw_iterable,
+                       IteratorType hint, int pos)
+      : Expression(pos, kGetIterator),
+        hint_(hint),
+        iterable_(iterable),
+        raw_iterable_(raw_iterable) {}
 
   IteratorType hint_;
   Expression* iterable_;
+
+  // iterable_ is the variable proxy, while raw_iterable_ points to
+  // the raw value stored in the variable proxy. This is only used for
+  // pretty printing error messages.
+  Expression* raw_iterable_;
+
   FeedbackSlot iterator_property_feedback_slot_;
   FeedbackSlot iterator_call_feedback_slot_;
   FeedbackSlot async_iterator_property_feedback_slot_;
@@ -3522,9 +3535,9 @@ class AstNodeFactory final BASE_EMBEDDED {
     return new (zone_) EmptyParentheses(pos);
   }
 
-  GetIterator* NewGetIterator(Expression* iterable, IteratorType hint,
-                              int pos) {
-    return new (zone_) GetIterator(iterable, hint, pos);
+  GetIterator* NewGetIterator(Expression* iterable, Expression* raw_iterable,
+                              IteratorType hint, int pos) {
+    return new (zone_) GetIterator(iterable, raw_iterable, hint, pos);
   }
 
   ImportCallExpression* NewImportCallExpression(Expression* args, int pos) {
