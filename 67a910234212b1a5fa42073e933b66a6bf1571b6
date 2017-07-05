@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49574d8e_bb7b8c5a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "Same comment as in https://chromium-review.googlesource.com/c/543042/13/src%252Fcompiler%252Fbytecode-graph-builder.cc#681, I think it\u0027d be neater to phrase this as an iteration until the next loop header.",
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da43be5f_16049184",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "nit: new line before this, no new line after it.",
+      "range": {
+        "startLine": 740,
+        "startChar": 4,
+        "endLine": 742,
+        "endChar": 21
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e3c7d06_b04194bd",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need to include loops inside the OSR loop, so that can be loop_n. E.g.\n\n\"Suppose the OSR entry is inside n nested loops, loop_0 being the outermost one, and loop_n being the OSR loop. We peel part of the body of loop_{n-1}, starting at the header of loop_n. Then, we rewind the iterator to the header of loop_{n-1}...\"",
+      "range": {
+        "startLine": 753,
+        "startChar": 7,
+        "endLine": 754,
+        "endChar": 58
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacc38aa_42270c4d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "avoid saying \"body\" if you mean the entire loop, \"body\" implies not header or end. Body is appropriate for describing the peeling (see above suggestion)",
+      "range": {
+        "startLine": 760,
+        "startChar": 13,
+        "endLine": 760,
+        "endChar": 30
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858a0ab2_0c2f72a3",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "Add a comment that you are iterating until the back edge of the loop",
+      "range": {
+        "startLine": 772,
+        "startChar": 6,
+        "endLine": 772,
+        "endChar": 9
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa4e4a7c_db06709f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "\"... because the omitted JumpLoop bytecode can still be the target of jumps or the first bytecode after a try block.\"",
+      "range": {
+        "startLine": 781,
+        "startChar": 18,
+        "endLine": 781,
+        "endChar": 19
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f55570c2_3599a128",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "nit: use a word which implies the \"go back\" property of this, like \"rewind\" or \"restore to the value at the jump_target\".",
+      "range": {
+        "startLine": 786,
+        "startChar": 48,
+        "endLine": 786,
+        "endChar": 54
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12545bf7_78ad9dcd",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "\"new nodes corresponding to the same bytecode offsets\"",
+      "range": {
+        "startLine": 789,
+        "startChar": 43,
+        "endLine": 789,
+        "endChar": 59
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03923a34_b8f27b0a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "nit: \"Clearing the environment completely is not possible because merge environment for forward jumps out of the loop need to be preserved\"",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 54
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47543088_c7d206ca",
+        "filename": "src/compiler/bytecode-graph-builder.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "not used?",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 3
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b4f975_c1ac9d2c",
+        "filename": "src/compiler/bytecode-graph-builder.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "update getter name?",
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca33568_bfd3c002",
+        "filename": "src/compiler/bytecode-graph-builder.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-05T11:58:55Z",
+      "side": 1,
+      "message": "not used?",
+      "range": {
+        "startLine": 368,
+        "startChar": 37,
+        "endLine": 368,
+        "endChar": 62
+      },
+      "revId": "67a910234212b1a5fa42073e933b66a6bf1571b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
