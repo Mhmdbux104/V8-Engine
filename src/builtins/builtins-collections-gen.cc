@@ -43,6 +43,7 @@ class CollectionsBuiltinsAssembler : public CodeStubAssembler {
 
   // Specialization for Smi.
   void FindOrderedHashMapEntryForSmiKey(Node* table, Node* key_tagged,
+                                        Node* hash_word,
                                         Variable* entry_start_position,
                                         Label* entry_found, Label* not_found);
   void SameValueZeroSmi(Node* key_smi, Node* candidate_key, Label* if_same,
@@ -50,7 +51,7 @@ class CollectionsBuiltinsAssembler : public CodeStubAssembler {
 
   // Specialization for String.
   void FindOrderedHashMapEntryForStringKey(Node* context, Node* table,
-                                           Node* key_tagged,
+                                           Node* key_tagged, Node* hash_word,
                                            Variable* entry_start_position,
                                            Label* entry_found,
                                            Label* not_found);
@@ -425,13 +426,10 @@ void CollectionsBuiltinsAssembler::SameValueZeroSmi(Node* key_smi,
 }
 
 void CollectionsBuiltinsAssembler::FindOrderedHashMapEntryForSmiKey(
-    Node* table, Node* smi_key, Variable* entry_start_position,
+    Node* table, Node* smi_key, Node* hash_word, Variable* entry_start_position,
     Label* entry_found, Label* not_found) {
-  Node* const key = SmiUntag(smi_key);
-  Node* const hash =
-      ChangeInt32ToIntPtr(ComputeIntegerHash(key, Int32Constant(0)));
   FindOrderedHashMapEntry(
-      table, smi_key, hash,
+      table, smi_key, hash_word,
       [&](Node* other_key, Label* if_same, Label* if_not_same) {
         SameValueZeroSmi(smi_key, other_key, if_same, if_not_same);
       },
@@ -439,11 +437,10 @@ void CollectionsBuiltinsAssembler::FindOrderedHashMapEntryForSmiKey(
 }
 
 void CollectionsBuiltinsAssembler::FindOrderedHashMapEntryForStringKey(
-    Node* context, Node* table, Node* key_tagged,
+    Node* context, Node* table, Node* key_tagged, Node* hash_word,
     Variable* entry_start_position, Label* entry_found, Label* not_found) {
-  Node* const hash = ComputeIntegerHashForString(context, key_tagged);
   FindOrderedHashMapEntry(
-      table, key_tagged, hash,
+      table, key_tagged, hash_word,
       [&](Node* other_key, Label* if_same, Label* if_not_same) {
         SameValueZeroString(context, key_tagged, other_key, if_same,
                             if_not_same);
@@ -549,72 +546,43 @@ void CollectionsBuiltinsAssembler::FindOrderedHashMapEntry(
 
 TF_BUILTIN(MapGet, CollectionsBuiltinsAssembler) {
   Node* const receiver = Parameter(Descriptor::kReceiver);
-  Node* const key_tagged = Parameter(Descriptor::kKey);
+  Node* const key = Parameter(Descriptor::kKey);
   Node* const context = Parameter(Descriptor::kContext);
 
   ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.get");
 
   Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
+  Node* index = CallBuiltin(Builtins::kMapLookupHashIndex, context, table, key);
 
-  VARIABLE(entry_start_position, MachineType::PointerRepresentation(),
-           IntPtrConstant(0));
-  Label if_key_smi(this), if_key_string(this);
-  GotoIf(TaggedIsSmi(key_tagged), &if_key_smi);
-  GotoIf(IsString(key_tagged), &if_key_string);
+  Label if_found(this), if_not_found(this);
+  Branch(SmiGreaterThanOrEqual(index, SmiConstant(0)), &if_found,
+         &if_not_found);
 
-  Return(CallGetRaw(table, key_tagged));
+  BIND(&if_found);
+  Return(LoadFixedArrayElement(table, SmiUntag(index)));
 
-  BIND(&if_key_smi);
-  Label entry_found(this, &entry_start_position), not_found(this);
-  FindOrderedHashMapEntryForSmiKey(table, key_tagged, &entry_start_position,
-                                   &entry_found, &not_found);
-
-  BIND(&if_key_string);
-  FindOrderedHashMapEntryForStringKey(context, table, key_tagged,
-                                      &entry_start_position, &entry_found,
-                                      &not_found);
-
-  BIND(&entry_found);
-  Return(LoadFixedArrayElement(
-      table, entry_start_position.value(),
-      (OrderedHashMap::kHashTableStartIndex + OrderedHashMap::kValueOffset) *
-          kPointerSize));
-
-  BIND(&not_found);
+  BIND(&if_not_found);
   Return(UndefinedConstant());
 }
 
 TF_BUILTIN(MapHas, CollectionsBuiltinsAssembler) {
   Node* const receiver = Parameter(Descriptor::kReceiver);
-  Node* const key_tagged = Parameter(Descriptor::kKey);
+  Node* const key = Parameter(Descriptor::kKey);
   Node* const context = Parameter(Descriptor::kContext);
 
   ThrowIfNotInstanceType(context, receiver, JS_MAP_TYPE, "Map.prototype.has");
 
   Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
+  Node* index = CallBuiltin(Builtins::kMapLookupHashIndex, context, table, key);
 
-  VARIABLE(entry_start_position, MachineType::PointerRepresentation(),
-           IntPtrConstant(0));
-  Label if_key_smi(this), if_key_string(this);
-  GotoIf(TaggedIsSmi(key_tagged), &if_key_smi);
-  GotoIf(IsString(key_tagged), &if_key_string);
+  Label if_found(this), if_not_found(this);
+  Branch(SmiGreaterThanOrEqual(index, SmiConstant(0)), &if_found,
+         &if_not_found);
 
-  Return(CallHasRaw<OrderedHashMap, 2>(table, key_tagged));
-
-  BIND(&if_key_smi);
-  Label entry_found(this), not_found(this);
-  FindOrderedHashMapEntryForSmiKey(table, key_tagged, &entry_start_position,
-                                   &entry_found, &not_found);
-
-  BIND(&if_key_string);
-  FindOrderedHashMapEntryForStringKey(context, table, key_tagged,
-                                      &entry_start_position, &entry_found,
-                                      &not_found);
-
-  BIND(&entry_found);
+  BIND(&if_found);
   Return(TrueConstant());
 
-  BIND(&not_found);
+  BIND(&if_not_found);
   Return(FalseConstant());
 }
 
@@ -627,6 +595,63 @@ TF_BUILTIN(SetHas, CollectionsBuiltinsAssembler) {
 
   Node* const table = LoadObjectField(receiver, JSMap::kTableOffset);
   Return(CallHasRaw<OrderedHashSet, 1>(table, key));
+}
+
+TF_BUILTIN(MapLookupHashIndex, CollectionsBuiltinsAssembler) {
+  Node* const table = Parameter(Descriptor::kTable);
+  Node* const key = Parameter(Descriptor::kKey);
+  Node* const context = Parameter(Descriptor::kContext);
+
+  VARIABLE(entry_start_position, MachineType::PointerRepresentation(),
+           IntPtrConstant(0));
+  VARIABLE(result, MachineRepresentation::kTaggedSigned, IntPtrConstant(0));
+  Label if_key_smi(this), if_key_string(this), entry_found(this),
+      not_found(this), done(this);
+
+  GotoIf(TaggedIsSmi(key), &if_key_smi);
+  GotoIf(IsString(key), &if_key_string);
+
+  {
+    Node* const hash =
+        SmiUntag(CallRuntime(Runtime::kGenericHash, context, key));
+    FindOrderedHashMapEntry(
+        table, key, hash,
+        [&](Node* other_key, Label* if_same, Label* if_not_same) {
+          Branch(SameValueZero(key, other_key), if_same, if_not_same);
+        },
+        &entry_start_position, &entry_found, &not_found);
+  }
+
+  BIND(&if_key_smi);
+  {
+    Node* const key_untagged = SmiUntag(key);
+    Node* const hash =
+        ChangeInt32ToIntPtr(ComputeIntegerHash(key_untagged, Int32Constant(0)));
+    FindOrderedHashMapEntryForSmiKey(table, key, hash, &entry_start_position,
+                                     &entry_found, &not_found);
+  }
+
+  BIND(&if_key_string);
+  {
+    Node* const hash = ComputeIntegerHashForString(context, key);
+    FindOrderedHashMapEntryForStringKey(context, table, key, hash,
+                                        &entry_start_position, &entry_found,
+                                        &not_found);
+  }
+
+  BIND(&entry_found);
+  Node* index = IntPtrAdd(entry_start_position.value(),
+                          IntPtrConstant(OrderedHashMap::kHashTableStartIndex +
+                                         OrderedHashMap::kValueOffset));
+  result.Bind(SmiTag(index));
+  Goto(&done);
+
+  BIND(&not_found);
+  result.Bind(SmiConstant(-1));
+  Goto(&done);
+
+  BIND(&done);
+  Return(result.value());
 }
 
 }  // namespace internal

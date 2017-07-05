@@ -8519,6 +8519,103 @@ Node* CodeStubAssembler::SameValue(Node* lhs, Node* rhs) {
   return var_result.value();
 }
 
+// ECMA#sec-samevaluezero
+// This algorithm differs from the Strict Equality Comparison Algorithm in its
+// treatment of NaNs (unlike SameValue, it identifies 0 and -0).
+Node* CodeStubAssembler::SameValueZero(Node* lhs, Node* rhs) {
+  VARIABLE(var_result, MachineRepresentation::kWord32);
+  Label strict_equal(this), out(this);
+
+  Node* const int_false = Int32Constant(0);
+  Node* const int_true = Int32Constant(1);
+
+  Label if_equal(this), if_notequal(this);
+  Branch(WordEqual(lhs, rhs), &if_equal, &if_notequal);
+
+  BIND(&if_equal);
+  {
+    // This covers the case when {lhs} == {rhs}. We can simply return true
+    // because SameValue considers two NaNs to be equal.
+
+    var_result.Bind(int_true);
+    Goto(&out);
+  }
+
+  BIND(&if_notequal);
+  {
+    // This covers the case when {lhs} != {rhs}. We only handle numbers here
+    // and defer to StrictEqual for the rest.
+    Label if_lhs_smi(this), if_rhs_smi(this), if_not_same(this);
+
+    GotoIf(TaggedIsSmi(lhs), &if_lhs_smi);
+    GotoIf(TaggedIsSmi(rhs), &if_rhs_smi);
+    GotoIfNot(IsHeapNumber(lhs), &strict_equal);
+    GotoIfNot(IsHeapNumber(rhs), &strict_equal);
+
+    {
+      Node* const lhs_float = LoadHeapNumberValue(lhs);
+      Node* const rhs_float = LoadHeapNumberValue(rhs);
+
+      Label if_lhsisnan(this), if_not_lhsisnan(this);
+      BranchIfFloat64IsNaN(lhs_float, &if_lhsisnan, &if_not_lhsisnan);
+
+      BIND(&if_lhsisnan);
+      {
+        // Return true iff {rhs} is NaN.
+        Node* const result =
+            SelectConstant(Float64Equal(rhs_float, rhs_float), int_false,
+                           int_true, MachineRepresentation::kWord32);
+        var_result.Bind(result);
+        Goto(&out);
+      }
+
+      BIND(&if_not_lhsisnan);
+      {
+        var_result.Bind(Float64Equal(lhs_float, rhs_float));
+        Goto(&out);
+      }
+    }
+
+    BIND(&if_lhs_smi);
+    {
+      // If both sides are smi, then the values cannot be same (we already
+      // checked for exact equality above).
+      GotoIf(TaggedIsSmi(rhs), &if_not_same);
+      // If it is not a heap number, it must be different.
+      GotoIfNot(IsHeapNumber(rhs), &if_not_same);
+      Node* const rhs_float = LoadHeapNumberValue(rhs);
+      var_result.Bind(Float64Equal(SmiToFloat64(lhs), rhs_float));
+      Goto(&out);
+    }
+
+    BIND(&if_rhs_smi);
+    {
+      // If it is not a heap number, it must be different.
+      GotoIfNot(IsHeapNumber(lhs), &if_not_same);
+      Node* const lhs_float = LoadHeapNumberValue(lhs);
+      var_result.Bind(Float64Equal(lhs_float, SmiToFloat64(rhs)));
+      Goto(&out);
+    }
+
+    BIND(&if_not_same);
+    {
+      var_result.Bind(int_false);
+      Goto(&out);
+    }
+  }
+
+  BIND(&strict_equal);
+  {
+    Node* const is_equal = StrictEqual(lhs, rhs);
+    Node* const result = WordEqual(is_equal, TrueConstant());
+    var_result.Bind(result);
+    Goto(&out);
+  }
+
+  BIND(&out);
+  return var_result.value();
+}
+
 Node* CodeStubAssembler::HasProperty(
     Node* object, Node* key, Node* context,
     Runtime::FunctionId fallback_runtime_function_id) {
