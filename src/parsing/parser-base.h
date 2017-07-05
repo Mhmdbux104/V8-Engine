@@ -1446,6 +1446,13 @@ class ParserBase {
     return factory()->NewSuspend(expr, pos, on_abrupt_resume, suspend_type);
   }
 
+  inline SuspendExpressionT BuildYieldStar(ExpressionT iterable, int pos) {
+    SuspendFlags flags = is_async_generator()
+                             ? SuspendFlags::kAsyncGeneratorYieldStar
+                             : SuspendFlags::kGeneratorYieldStar;
+    return factory()->NewYieldStar(iterable, pos, flags);
+  }
+
   // Validation per ES6 object literals.
   class ObjectLiteralChecker {
    public:
@@ -3037,7 +3044,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseYieldExpression(
   }
 
   if (delegating) {
-    return impl()->RewriteYieldStar(expression, pos);
+    return BuildYieldStar(expression, pos);
   }
 
   if (is_async_generator()) {
