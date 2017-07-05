@@ -11,29 +11,6 @@
 namespace v8 {
 namespace internal {
 
-namespace {
-
-// White list for objects that for sure only contain data.
-bool ContainsOnlyData(VisitorId visitor_id) {
-  switch (visitor_id) {
-    case kVisitSeqOneByteString:
-      return true;
-    case kVisitSeqTwoByteString:
-      return true;
-    case kVisitByteArray:
-      return true;
-    case kVisitFixedDoubleArray:
-      return true;
-    case kVisitDataObject:
-      return true;
-    default:
-      break;
-  }
-  return false;
-}
-
-}  // namespace
-
 // Helper function used by CopyObject to copy a source object to an
 // allocated target object and update the forwarding pointer in the source
 // object. Returns the target object.
@@ -83,7 +60,7 @@ bool Scavenger::SemiSpaceCopyObject(Map* map, HeapObject** slot,
     // filler for double alignment or migrating the object. Otherwise we
     // may end up overwriting promotion queue entries when we migrate the
     // object.
-    heap()->promotion_queue()->SetNewLimit(heap()->new_space()->top());
+    // heap()->promotion_queue()->SetNewLimit(heap()->new_space()->top());
 
     MigrateObject(object, target, object_size);
 
@@ -115,9 +92,10 @@ bool Scavenger::PromoteObject(Map* map, HeapObject** slot, HeapObject* object,
                                  reinterpret_cast<base::AtomicWord>(old),
                                  reinterpret_cast<base::AtomicWord>(target));
 
-    if (!ContainsOnlyData(static_cast<VisitorId>(map->visitor_id()))) {
-      heap()->promotion_queue()->insert(target, object_size);
-    }
+    // if (!ContainsOnlyData(static_cast<VisitorId>(map->visitor_id()))) {
+    //   heap()->promotion_queue()->insert(target, object_size);
+    // }
+    promo_queue_.Insert(target, object_size);
     heap()->IncrementPromotedObjectsSize(object_size);
     return true;
   }

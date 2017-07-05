@@ -7,9 +7,67 @@
 
 #include "src/heap/objects-visiting.h"
 #include "src/heap/slot-set.h"
+#include "src/heap/worklist.h"
 
 namespace v8 {
 namespace internal {
+
+class PromoQueue {
+ public:
+  PromoQueue() : current_start_(nullptr), current_end_(nullptr), worklist_(1) {}
+  ~PromoQueue() {
+    CHECK_NULL(current_start_);
+    CHECK_NULL(current_end_);
+    CHECK(worklist_.IsGlobalEmpty());
+  }
+
+  void Insert(HeapObject* object, int size) {
+    const Address object_address = object->address();
+    if (current_end_ != object_address) {
+      if (current_start_ != nullptr) {
+        worklist_.Push(0, std::make_pair(current_start_, current_end_));
+      }
+      current_start_ = object_address;
+      current_end_ = current_start_ + size;
+      return;
+    }
+    DCHECK_EQ(current_end_, object_address);
+    current_end_ += size;
+    return;
+  }
+
+  template <typename Callback>
+  void Process(Callback callback) {
+    PromoEntry entry;
+    while (!worklist_.IsGlobalEmpty() || current_start_ != nullptr) {
+      while (worklist_.Pop(0, &entry)) {
+        ProcessRange(callback, entry.first, entry.second);
+      }
+      Address start = current_start_;
+      Address end = current_end_;
+      current_start_ = current_end_ = nullptr;
+      ProcessRange(callback, start, end);
+    }
+  }
+
+ private:
+  template <typename Callback>
+  void ProcessRange(Callback callback, Address start, Address end) {
+    for (Address current = start; current < end;) {
+      HeapObject* object = HeapObject::FromAddress(current);
+      int size = object->Size();
+      callback(object, size);
+      current += size;
+    }
+  }
+
+  using PromoEntry = std::pair<Address, Address>;
+  using PromoWorklist = Worklist<PromoEntry, 256>;
+
+  Address current_start_;
+  Address current_end_;
+  PromoWorklist worklist_;
+};
 
 class Scavenger {
  public:
@@ -30,6 +88,7 @@ class Scavenger {
   inline SlotCallbackResult CheckAndScavengeObject(Heap* heap,
                                                    Address slot_address);
   inline Heap* heap() { return heap_; }
+  inline PromoQueue* promo_queue() { return &promo_queue_; }
 
  private:
   V8_INLINE HeapObject* MigrateObject(HeapObject* source, HeapObject* target,
@@ -61,6 +120,7 @@ class Scavenger {
   void RecordCopiedObject(HeapObject* obj);
 
   Heap* heap_;
+  PromoQueue promo_queue_;
   bool is_logging_;
   bool is_incremental_marking_;
 };
