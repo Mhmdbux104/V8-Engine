@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9a7fe6e9_64c9e96b",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-07-05T12:15:37Z",
+      "side": 1,
+      "message": "Double has no float constructor, so I think the implicit cast here from float to double will quieten a float NaN. It shouldn\u0027t affect the result, as no NaN fits a vmov fp immediate.",
+      "revId": "1cd00c27b446bd04a59fb46a17b0ddf5f9f562ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0408ab1e_9924cf91",
         "filename": "src/arm/macro-assembler-arm.cc",
         "patchSetId": 2
