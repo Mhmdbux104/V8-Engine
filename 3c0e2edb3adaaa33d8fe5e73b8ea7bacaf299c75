@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc69fff2_e1fd57ce",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7076,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "70e55922_75901138",
+      "range": {
+        "startLine": 7076,
+        "startChar": 27,
+        "endLine": 7076,
+        "endChar": 28
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cefe8f33_e9866dfb",
         "filename": "src/objects.h",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8dcf27_b68a7231",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7077,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cefe8f33_e9866dfb",
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "09dc8d51_06995d13",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7082,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33e07cee_225e4e77",
+      "range": {
+        "startLine": 7082,
+        "startChar": 35,
+        "endLine": 7082,
+        "endChar": 43
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5205a757_6157f19a",
         "filename": "src/objects.h",
         "patchSetId": 2
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "1cc5112b_ccd8bc47",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7089,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5205a757_6157f19a",
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "988e721a_3d8d61d1",
         "filename": "src/objects.h",
         "patchSetId": 2
@@ -93,6 +177,30 @@
       "writtenOn": "2017-06-30T13:35:42Z",
       "side": 1,
       "message": "Here and below, you refer to a FunctionTemplateInfo creating a \"JSFunction\", but my understanding was more that it created a SharedFunctionInfo, from which JSFunctions could be created. Is my thinking out of date (or just wrong)?",
+      "range": {
+        "startLine": 7091,
+        "startChar": 63,
+        "endLine": 7091,
+        "endChar": 73
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec1b809_db728fe1",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7091,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "Yes you\u0027re right, we only have a direct link to the SFI.\n\nI was thinking in terms of the InstantiationsCache we use in api-natives.cc which is context-specific and keeps the instances alive.\n\nI thought it more in terms of a high-level user, the SFI has not much meaning in this case, hence I\u0027m not sure how I would phrase this properly otherwise.",
+      "parentUuid": "988e721a_3d8d61d1",
       "range": {
         "startLine": 7091,
         "startChar": 63,
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "3853c7b7_bff35f33",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7098,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efaeb78d_e0453c42",
+      "range": {
+        "startLine": 7098,
+        "startChar": 74,
+        "endLine": 7098,
+        "endChar": 78
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2551b34d_c761f505",
         "filename": "src/objects.h",
         "patchSetId": 2
@@ -148,6 +280,30 @@
       "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b005fd6_e5d9ed16",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7110,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2551b34d_c761f505",
+      "range": {
+        "startLine": 7110,
+        "startChar": 5,
+        "endLine": 7110,
+        "endChar": 11
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "0687dfe4_2bcbac20",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7112,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fb8aa65_18bed949",
+      "range": {
+        "startLine": 7112,
+        "startChar": 26,
+        "endLine": 7112,
+        "endChar": 41
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad9cd5f_2c32207e",
         "filename": "src/objects.h",
         "patchSetId": 2
@@ -185,6 +365,24 @@
       "writtenOn": "2017-06-30T13:35:42Z",
       "side": 1,
       "message": "I don\u0027t actually see this defined (or called) anywhere, am I missing something? I was suspicious because I wouldn\u0027t have thought you could cache a JSFunction on a FunctionTemplateInfo, since it\u0027s supposed to be Context-independent.",
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce7b70d_450e4683",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "You\u0027re right, that only makes sense for the SFI itself.\nI removed this for now.",
+      "parentUuid": "3ad9cd5f_2c32207e",
       "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -211,6 +409,30 @@
       "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d140a2_eaa3ed78",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7126,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e098d7_58914adc",
+      "range": {
+        "startLine": 7126,
+        "startChar": 8,
+        "endLine": 7126,
+        "endChar": 12
+      },
+      "revId": "3c0e2edb3adaaa33d8fe5e73b8ea7bacaf299c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
