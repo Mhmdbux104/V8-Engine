@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8379d46a_6d336e57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-07-05T16:20:23Z",
+      "side": 1,
+      "message": "BUG\u003dv8:1956",
+      "revId": "313aad465d766418ca012f8450623c72fa94c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7c39a0f_044b685b",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 11
