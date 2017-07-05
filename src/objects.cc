@@ -14098,9 +14098,7 @@ Code* Code::GetCodeAgeStub(Isolate* isolate, Age age) {
     }
     default:
       UNREACHABLE();
-      break;
   }
-  return NULL;
 }
 
 

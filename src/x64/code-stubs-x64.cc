@@ -1817,7 +1817,7 @@ void NameDictionaryLookupStub::GenerateNegativeLookup(MacroAssembler* masm,
 
   NameDictionaryLookupStub stub(masm->isolate(), properties, r0, r0,
                                 NEGATIVE_LOOKUP);
-  __ Push(Handle<Object>(name));
+  __ Push(name);
   __ Push(Immediate(name->Hash()));
   __ CallStub(&stub);
   __ testp(r0, r0);
@@ -2101,10 +2101,11 @@ void ProfileEntryHookStub::MaybeCallEntryHook(MacroAssembler* masm) {
   }
 }
 
-void ProfileEntryHookStub::MaybeCallEntryHookDelayed(MacroAssembler* masm,
+void ProfileEntryHookStub::MaybeCallEntryHookDelayed(TurboAssembler* tasm,
                                                      Zone* zone) {
-  if (masm->isolate()->function_entry_hook() != nullptr) {
-    masm->CallStubDelayed(new (zone) ProfileEntryHookStub(nullptr));
+  if (tasm->isolate_for_safe_uses()->function_entry_hook() != nullptr) {
+    // XXX Never changes.
+    tasm->CallStubDelayed(new (zone) ProfileEntryHookStub(nullptr));
   }
 }
 
