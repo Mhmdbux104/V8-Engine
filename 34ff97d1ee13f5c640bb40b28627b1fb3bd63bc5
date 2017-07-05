@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b45f0841_8f02e631",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T08:31:35Z",
+      "side": 1,
+      "message": "nit: you have the same accessors as on the isolate available directly on the native_context directly.",
+      "revId": "34ff97d1ee13f5c640bb40b28627b1fb3bd63bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
