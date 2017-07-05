@@ -2074,23 +2074,11 @@ Address Heap::DoScavenge(Scavenger* scavenger, Address new_space_front) {
       }
     }
 
-    // Promote and process all the to-be-promoted objects.
-    {
-      while (!promotion_queue()->is_empty()) {
-        HeapObject* target;
-        int32_t size;
-        promotion_queue()->remove(&target, &size);
-
-        // Promoted object might be already partially visited
-        // during old space pointer iteration. Thus we search specifically
-        // for pointers to from semispace instead of looking for pointers
-        // to new space.
-        DCHECK(!target->IsMap());
-
-        IterateAndScavengePromotedObject(scavenger, target,
-                                         static_cast<int>(size));
-      }
-    }
+    scavenger->promo_queue()->Process(
+        [this, &scavenger](HeapObject* object, int size) {
+          DCHECK(!object->IsMap());
+          IterateAndScavengePromotedObject(scavenger, object, size);
+        });
 
     // Take another spin if there are now unswept objects in new space
     // (there are currently no more unswept promoted objects).
