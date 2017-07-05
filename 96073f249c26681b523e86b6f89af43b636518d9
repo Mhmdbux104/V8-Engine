@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ea5e1c0_4143517a",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T12:54:56Z",
+      "side": 1,
+      "message": "I presume you\u0027re going to add many more benchmarks here. How about a helper:\n\n newBenchmark(\"ProxyConstructorWithArrowFunc\", {\n   setup() { },\n   run() {\n     var proxy \u003d ...;\n     ...;\n   },\n   teardown() {\n     return (typeof result \u003d\u003d ...);\n   });",
+      "revId": "96073f249c26681b523e86b6f89af43b636518d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
