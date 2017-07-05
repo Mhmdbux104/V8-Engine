@@ -40,6 +40,23 @@ class BytecodeGraphBuilder {
   class Environment;
   struct SubEnvironment;
 
+  struct IteratorsStates;
+
+  ZoneStack<IteratorsStates> ProcessOsrPreludeAndSaveIterators(
+      interpreter::BytecodeArrayIterator* iterator,
+      SourcePositionTableIterator* source_position_iterator,
+      const BytecodeAnalysis& bytecode_analysis);
+  // Restore various variables to be able to revisit so bytecode in the OSR
+  // peeling of loops.
+  void RestoreIteratorsStates(
+      int target_offset, int new_parent_offset,
+      interpreter::BytecodeArrayIterator* iterator,
+      SourcePositionTableIterator* source_position_iterator,
+      ZoneStack<IteratorsStates>* outer_loop_saved_states);
+  void RemoveMergeEnvironmentsBeforeOffset(int limit_offset);
+
+  void VisitSingleBytecode(
+      bool* stack_check, SourcePositionTableIterator* source_position_iterator);
   void VisitBytecodes(bool stack_check);
 
   // Get or create the node that represents the outer function closure.
@@ -254,7 +271,7 @@ class BytecodeGraphBuilder {
 
   // Update the current position of the {SourcePositionTable} to that of the
   // bytecode at {offset}, if any.
-  void UpdateCurrentSourcePosition(SourcePositionTableIterator* it, int offset);
+  void UpdateSourcePosition(SourcePositionTableIterator* it, int offset);
 
   // Growth increment for the temporary buffer used to construct input lists to
   // new nodes.
@@ -302,8 +319,17 @@ class BytecodeGraphBuilder {
   }
 
   void set_bytecode_iterator(
-      const interpreter::BytecodeArrayIterator* bytecode_iterator) {
+      interpreter::BytecodeArrayIterator* bytecode_iterator) {
     bytecode_iterator_ = bytecode_iterator;
+  }
+
+  const SourcePositionTableIterator& source_position_iterator() const {
+    return *source_position_iterator_;
+  }
+
+  void set_source_position_iterator(
+      SourcePositionTableIterator* source_position_iterator) {
+    source_position_iterator_ = source_position_iterator;
   }
 
   const BytecodeAnalysis* bytecode_analysis() const {
@@ -312,6 +338,13 @@ class BytecodeGraphBuilder {
 
   void set_bytecode_analysis(const BytecodeAnalysis* bytecode_analysis) {
     bytecode_analysis_ = bytecode_analysis;
+  }
+
+  int limit_loopexit_building_offset() const {
+    return currently_peeled_loop_offset_;
+  }
+  void set_limit_loopexit_building_offset(int limit_offset) {
+    currently_peeled_loop_offset_ = limit_offset;
   }
 
   bool needs_eager_checkpoint() const { return needs_eager_checkpoint_; }
@@ -332,9 +365,11 @@ class BytecodeGraphBuilder {
   const JSTypeHintLowering type_hint_lowering_;
   const FrameStateFunctionInfo* frame_state_function_info_;
   const interpreter::BytecodeArrayIterator* bytecode_iterator_;
+  const SourcePositionTableIterator* source_position_iterator_;
   const BytecodeAnalysis* bytecode_analysis_;
   Environment* environment_;
   BailoutId osr_ast_id_;
+  int currently_peeled_loop_offset_;
 
   // Merge environments are snapshots of the environment at points where the
   // control flow merges. This models a forward data flow propagation of all

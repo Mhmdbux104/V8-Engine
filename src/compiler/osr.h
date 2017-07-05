@@ -6,6 +6,9 @@
 #define V8_COMPILER_OSR_H_
 
 #include "src/zone/zone.h"
+// This phase (and then the below explanations) are now only used when osring
+// from the ast graph builder. When using Ignition bytecode, the OSR
+// implementation is integrated directly to the graph building phase.
 
 // TurboFan structures OSR graphs in a way that separates almost all phases of
 // compilation from OSR implementation details. This is accomplished with
