@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a75ac61f_e3bf2dfd",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-05T12:28:36Z",
+      "side": 1,
+      "message": "Yes. I accepted this implicit conversion because it existed already in the original code. Adding a float constructor to Double would be really awkward, so I think the alternative here would just be an explicit cast instead of the implicit cast. Should I do that?",
+      "parentUuid": "9a7fe6e9_64c9e96b",
+      "revId": "1cd00c27b446bd04a59fb46a17b0ddf5f9f562ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0408ab1e_9924cf91",
         "filename": "src/arm/macro-assembler-arm.cc",
         "patchSetId": 2
