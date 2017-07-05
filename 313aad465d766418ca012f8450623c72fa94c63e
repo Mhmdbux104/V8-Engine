@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7c39a0f_044b685b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2827,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-05T13:34:45Z",
+      "side": 1,
+      "message": "Not: {array}",
+      "range": {
+        "startLine": 2827,
+        "startChar": 56,
+        "endLine": 2827,
+        "endChar": 62
+      },
+      "revId": "313aad465d766418ca012f8450623c72fa94c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64f7933b_411a4dd7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2899,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-05T13:34:45Z",
+      "side": 1,
+      "message": "Add comment: // {value} is a heap object.",
+      "range": {
+        "startLine": 2899,
+        "startChar": 3,
+        "endLine": 2899,
+        "endChar": 0
+      },
+      "revId": "313aad465d766418ca012f8450623c72fa94c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4447dd3_df3e4019",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-05T13:34:45Z",
+      "side": 1,
+      "message": "fast -\u003e PACKED.\nsmi -\u003e SMI.\ndouble -\u003e DOUBLE.",
+      "range": {
+        "startLine": 2904,
+        "startChar": 49,
+        "endLine": 2904,
+        "endChar": 53
+      },
+      "revId": "313aad465d766418ca012f8450623c72fa94c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a99ee13_d18d5cc4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-05T13:34:45Z",
+      "side": 1,
+      "message": "Add comment: // {value} is a heap number.",
+      "range": {
+        "startLine": 2910,
+        "startChar": 7,
+        "endLine": 2910,
+        "endChar": 0
+      },
+      "revId": "313aad465d766418ca012f8450623c72fa94c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
