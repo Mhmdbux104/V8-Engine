@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee99d48e_b810d442",
+        "filename": "src/mips/deoptimizer-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-07-05T12:49:58Z",
+      "side": 1,
+      "message": "count() has a maximum value of kMaxNumberOfEntries \u003d 16384, and on MIPSR6 kMaxEntriedBranchReach is much greater than this number. So for MIPSR6, we always land here",
+      "parentUuid": "5287c2cc_9a6dee37",
+      "revId": "dc33d028dd7ed2cca4acc27aea5de5908c7f1b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d08df25d_aa929220",
         "filename": "src/mips/deoptimizer-mips.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "dc33d028dd7ed2cca4acc27aea5de5908c7f1b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e046a773_5f9baf99",
+        "filename": "src/mips/deoptimizer-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-07-05T12:49:58Z",
+      "side": 1,
+      "message": "It is impossible to reach this branch on MIPSR6 with the current max value of optimization table.",
+      "parentUuid": "d08df25d_aa929220",
+      "revId": "dc33d028dd7ed2cca4acc27aea5de5908c7f1b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
