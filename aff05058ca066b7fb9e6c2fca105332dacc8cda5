@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab059e60_e4910e7f",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-05T15:29:39Z",
+      "side": 1,
+      "message": "\\n is missing.",
+      "revId": "aff05058ca066b7fb9e6c2fca105332dacc8cda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
