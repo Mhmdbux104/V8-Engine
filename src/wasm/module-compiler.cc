@@ -160,10 +160,9 @@ size_t ModuleCompiler::InitializeParallelCompilation(
   compilation_units_.reserve(funcs_to_compile);
   for (uint32_t i = start; i < num_funcs; ++i) {
     const WasmFunction* func = &functions[i];
-    constexpr bool is_sync = true;
     compilation_units_.push_back(std::unique_ptr<compiler::WasmCompilationUnit>(
         new compiler::WasmCompilationUnit(isolate_, &module_env, func,
-                                          centry_stub_, !is_sync)));
+                                          centry_stub_, async_counters())));
   }
   return funcs_to_compile;
 }
@@ -757,7 +756,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   }
 
   // Record build time into correct bucket, then build instance.
-  HistogramTimerScope wasm_instantiate_module_time_scope(
+  TimedHistogramScope wasm_instantiate_module_time_scope(
       module_->is_wasm() ? counters()->wasm_instantiate_wasm_module_time()
                          : counters()->wasm_instantiate_asm_module_time());
   Factory* factory = isolate_->factory();
