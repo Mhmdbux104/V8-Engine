@@ -87,6 +87,24 @@
       "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f2bb48_3681140b",
+        "filename": "test/message/paren_in_arg_string.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-07-05T19:49:32Z",
+      "side": 1,
+      "message": "Then again, there is an argument for changing the behavior (leaving this CL the way it is), which is that it becomes consistent with how every other syntax error is reported for CreateDynamicFunction. These examples all report the SyntaxError in the \"undefined\" file:\n\n* new Function(\"a b c\");\n* new Function(\"a b\", \"c\");\n* new Function(\"a\u003db\u003d\u003e{\", \"c\");\n* new Function(\"a\u003d[\", \"b\");\n* new Function(\"a\u003d`\", \"b\");\n\nCurrently, only this kind of error reports the SyntaxError on the invocation to Function():\n\n* new Function(\")\", \"a\");\n\nWith --harmony-function-tostring as it is now, all SyntaxErrors go in the first category. Are we sure we want to preserve the above case as an exception to the pattern?",
+      "parentUuid": "3b4f3c38_ae2a1d08",
+      "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
