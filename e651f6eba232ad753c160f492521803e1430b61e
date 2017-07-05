@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f056a6b0_eebde0ab",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6846,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-07-05T17:27:41Z",
+      "side": 1,
+      "message": "Even though this was specifically a 64-bit issue, this test could as well run on 32 bit systems and be expected to pass.",
+      "revId": "e651f6eba232ad753c160f492521803e1430b61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
