@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2e576dfb_011043ee",
+        "filename": "src/mips/deoptimizer-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1212320
+      },
+      "writtenOn": "2017-07-05T14:52:55Z",
+      "side": 1,
+      "message": "If I understand this code correctly, count() returns actual number of entries. If this fits into the maximum number of entries branch can reach, the code inside if block if generated, otherwise code that uses trampoline in else block is generated. Using r6 branch, this reach is increased greatly but the problem is li instruction which will generate two instructions for values greater than max_uint16 + 1, in total generating three instead of two instructions and causing failure in DCHECK below. Therefore this increases number of entries for r6 to 65536 as this is the last value that li can load with only one instruction. This is significantly more than (1 \u003c\u003c 14) / 2 \u003d 8192 but the difference is not as big as kMaxNumberOfEntries value for r6 would indicate. Another problem remains and that is DCHECK above which will fail as soon as count() returns a value larger than max_int16 + 1.",
+      "parentUuid": "ee99d48e_b810d442",
+      "revId": "dc33d028dd7ed2cca4acc27aea5de5908c7f1b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d08df25d_aa929220",
         "filename": "src/mips/deoptimizer-mips.cc",
         "patchSetId": 1
