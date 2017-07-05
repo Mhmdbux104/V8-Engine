@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "86f508f9_37224927",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-05T14:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cb603bc_d6043c67",
+      "revId": "9ed981682d3624f0c7e35e4933120fb3d57c9938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "779a850e_90b058a2",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-28T15:01:46Z",
       "side": 1,
       "message": "Does this variant do something else than just store a map? If it only stores a map we could do it inline here (less generated code and faster). Perhaps copy-on-write needs to be turned into writable (although I don\u0027t think so...)?",
+      "revId": "9ed981682d3624f0c7e35e4933120fb3d57c9938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e72b7770_ba99946f",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-05T14:06:50Z",
+      "side": 1,
+      "message": "thanks, great idea! Done.",
+      "parentUuid": "779a850e_90b058a2",
       "revId": "9ed981682d3624f0c7e35e4933120fb3d57c9938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "9ed981682d3624f0c7e35e4933120fb3d57c9938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "797e5ca4_60bf64bc",
+        "filename": "src/code-stubs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-05T14:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed2dc20a_e3c72ef1",
+      "revId": "9ed981682d3624f0c7e35e4933120fb3d57c9938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
