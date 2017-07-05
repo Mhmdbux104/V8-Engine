@@ -34,6 +34,24 @@
       "revId": "9f7474e89e0b4ccb65b9bab9a3cd0eeb4f3dc1a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa470e6e_4762bdf5",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2784,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-07-05T16:40:55Z",
+      "side": 1,
+      "message": "It could be used to implement it, but I don\u0027t think there is one currently.",
+      "parentUuid": "a0fe3f78_dea79ad7",
+      "revId": "9f7474e89e0b4ccb65b9bab9a3cd0eeb4f3dc1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
