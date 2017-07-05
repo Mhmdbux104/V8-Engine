@@ -1,0 +1,5 @@
+*%(basename)s:5: TypeError: {} is not iterable
+var [a] = {};
+          ^
+TypeError: {} is not iterable
+    at *%(basename)s:5:11

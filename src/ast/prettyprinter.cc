@@ -22,9 +22,12 @@ CallPrinter::CallPrinter(Isolate* isolate, bool is_user_js)
   num_prints_ = 0;
   found_ = false;
   done_ = false;
+  is_iterator_error_ = false;
   is_user_js_ = is_user_js;
   InitializeAstVisitor(isolate);
 }
+
+bool CallPrinter::IsIteratorError() const { return is_iterator_error_; }
 
 Handle<String> CallPrinter::Print(FunctionLiteral* program, int position) {
   num_prints_ = 0;
@@ -223,9 +226,11 @@ void CallPrinter::VisitRegExpLiteral(RegExpLiteral* node) {
 
 
 void CallPrinter::VisitObjectLiteral(ObjectLiteral* node) {
+  Print("{");
   for (int i = 0; i < node->properties()->length(); i++) {
     Find(node->properties()->at(i)->value());
   }
+  Print("}");
 }
 
 
@@ -379,10 +384,9 @@ void CallPrinter::VisitGetIterator(GetIterator* node) {
   bool was_found = !found_ && node->position() == position_;
   if (was_found) {
     found_ = true;
+    is_iterator_error_ = true;
   }
-  Find(node->iterable(), true);
-  Print(node->hint() == IteratorType::kNormal ? "[Symbol.iterator]"
-                                              : "[Symbol.asyncIterator]");
+  Find(node->raw_iterable(), true);
   if (was_found) done_ = true;
 }
 
