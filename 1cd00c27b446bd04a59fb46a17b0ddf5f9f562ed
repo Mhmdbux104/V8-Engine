@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0408ab1e_9924cf91",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-07-05T11:51:59Z",
+      "side": 1,
+      "message": "What about using a uint64 here?",
+      "range": {
+        "startLine": 999,
+        "startChar": 21,
+        "endLine": 999,
+        "endChar": 24
+      },
+      "revId": "1cd00c27b446bd04a59fb46a17b0ddf5f9f562ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8ca9c4_74804d5e",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-07-05T11:51:59Z",
+      "side": 1,
+      "message": "Should probably also use Double(0.0).AsUint64() here as well.",
+      "revId": "1cd00c27b446bd04a59fb46a17b0ddf5f9f562ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
