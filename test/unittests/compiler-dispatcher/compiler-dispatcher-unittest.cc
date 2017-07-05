@@ -889,7 +889,7 @@ TEST_F(CompilerDispatcherTest, EnqueueJob) {
       Handle<JSFunction>::cast(test::RunJS(isolate(), script));
   Handle<SharedFunctionInfo> shared(f->shared(), i_isolate());
   std::unique_ptr<CompilerDispatcherJob> job(
-      new CompilerDispatcherJob(i_isolate(), dispatcher.tracer_.get(), shared,
+      new UnoptimizedCompileJob(i_isolate(), dispatcher.tracer_.get(), shared,
                                 dispatcher.max_stack_size_));
   ASSERT_FALSE(dispatcher.IsEnqueued(shared));
   dispatcher.Enqueue(std::move(job));
