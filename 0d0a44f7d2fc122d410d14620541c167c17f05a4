@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5301919f_e6c6edcc",
+        "filename": "src/elements.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd71344f_abbf1163",
+      "revId": "0d0a44f7d2fc122d410d14620541c167c17f05a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1639644_2a92480f",
         "filename": "src/elements.cc",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "84bdc884_ec3ce3c4",
+        "filename": "src/elements.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1639644_2a92480f",
+      "revId": "0d0a44f7d2fc122d410d14620541c167c17f05a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2982ffcc_8ee099e8",
         "filename": "src/elements.cc",
         "patchSetId": 8
@@ -47,6 +83,24 @@
       "writtenOn": "2017-07-03T14:44:09Z",
       "side": 1,
       "message": "Shouldn\u0027t this be\n  DCHECK_EQ(requires_slow_elements, dictionary-\u003erequires_slow_elements());\n  if (!requires_slow_elements) {\n    DCHECK_LE(max_key, dictionary-\u003emax_number_key());\n  }\ninstead?",
+      "revId": "0d0a44f7d2fc122d410d14620541c167c17f05a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ce3f4c_d0d52f4a",
+        "filename": "src/elements.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-05T11:05:36Z",
+      "side": 1,
+      "message": "I think we don\u0027t update requires_slow_elements if we remove the max-key from the elements dict.",
+      "parentUuid": "2982ffcc_8ee099e8",
       "revId": "0d0a44f7d2fc122d410d14620541c167c17f05a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
