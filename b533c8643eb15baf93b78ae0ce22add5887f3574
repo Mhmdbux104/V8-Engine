@@ -16,6 +16,24 @@
       "revId": "b533c8643eb15baf93b78ae0ce22add5887f3574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0951f222_4eb250d5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-05T22:14:36Z",
+      "side": 1,
+      "message": "New patchset handles this correctly. But I\u0027m not the right reviewer for these builtins.",
+      "parentUuid": "fbb8f554_5f0fbd57",
+      "revId": "b533c8643eb15baf93b78ae0ce22add5887f3574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
