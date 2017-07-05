@@ -1352,9 +1352,15 @@ void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
   for (int i = 0; i < clauses->length(); i++) {
     CaseClause* clause = clauses->at(i);
     switch_builder.SetCaseTarget(i);
+    int clause_slot =
+        AllocateBlockCoverageSlotIfEnabled(clause->clause_range());
+    BuildIncrementBlockCoverageCounterIfEnabled(clause_slot);
     VisitStatements(clause->statements());
   }
   switch_builder.BindBreakTarget();
+  int continuation_slot =
+      AllocateBlockCoverageSlotIfEnabled(stmt->continuation_range());
+  BuildIncrementBlockCoverageCounterIfEnabled(continuation_slot);
 }
 
 void BytecodeGenerator::VisitCaseClause(CaseClause* clause) {
