@@ -16,6 +16,24 @@
       "revId": "34ff97d1ee13f5c640bb40b28627b1fb3bd63bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d478174_1de6cd00",
+        "filename": "src/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-05T08:36:51Z",
+      "side": 1,
+      "message": "The issue is that those accessors do Map::cast() which crashes when the value is undefined which is the case when we create the empty function.",
+      "parentUuid": "b45f0841_8f02e631",
+      "revId": "34ff97d1ee13f5c640bb40b28627b1fb3bd63bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
