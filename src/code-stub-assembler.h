@@ -1426,6 +1426,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // instructions, e.g. Branch(SameValue(...), &label).
   Node* SameValue(Node* lhs, Node* rhs);
 
+  // ECMA#sec-samevaluezero
+  // Similar to StrictEqual except that NaNs are treated as equal.
+  // Unlike Equal and StrictEqual, returns a value suitable for use in Branch.
+  Node* SameValueZero(Node* lhs, Node* rhs);
+
   Node* HasProperty(
       Node* object, Node* key, Node* context,
       Runtime::FunctionId fallback_runtime_function_id = Runtime::kHasProperty);

@@ -64,6 +64,8 @@ class V8_EXPORT_PRIVATE JSBuiltinReducer final
   Reduction ReduceFunctionBind(Node* node);
   Reduction ReduceGlobalIsFinite(Node* node);
   Reduction ReduceGlobalIsNaN(Node* node);
+  Reduction ReduceMapHas(Node* node);
+  Reduction ReduceMapGet(Node* node);
   Reduction ReduceMathAbs(Node* node);
   Reduction ReduceMathAcos(Node* node);
   Reduction ReduceMathAcosh(Node* node);
@@ -118,6 +120,8 @@ class V8_EXPORT_PRIVATE JSBuiltinReducer final
 
   Node* ToNumber(Node* value);
   Node* ToUint32(Node* value);
+
+  bool EnsureJSMap(Node* receiver, Node** effect, Node* control);
 
   Flags flags() const { return flags_; }
   Graph* graph() const;
