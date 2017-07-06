@@ -8,7 +8,7 @@ vars = {
 
 deps = {
   "v8/build":
-    Var("chromium_url") + "/chromium/src/build.git" + "@" + "e9a431763efcffd2b1c211badf304e2603c1d980",
+    Var("chromium_url") + "/chromium/src/build.git" + "@" + "40b03dd59e0b0dea624f9c1da53fd168f9779513",
   "v8/tools/gyp":
     Var("chromium_url") + "/external/gyp.git" + "@" + "eb296f67da078ec01f5e3a9ea9cdc6d26d680161",
   "v8/third_party/icu":
@@ -48,7 +48,7 @@ deps_os = {
     "v8/third_party/android_tools":
       Var("chromium_url") + "/android_tools.git" + "@" + "e9d4018e149d50172ed462a7c21137aa915940ec",
     "v8/third_party/catapult":
-      Var('chromium_url') + "/external/github.com/catapult-project/catapult.git" + "@" + "3b0c0e04db0bd422a420e3e9b45bbbaad1dd978b",
+      Var('chromium_url') + "/external/github.com/catapult-project/catapult.git" + "@" + "c9afbf3de780b8ea8f3685a15ca8e6d152154a09",
   },
 }
 
