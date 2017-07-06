@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2ea9e6b_e32d0007",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1001040
+      },
+      "writtenOn": "2017-07-06T19:25:42Z",
+      "side": 1,
+      "message": "Won\u0027t this get sign-extended to 0xFFFFFFFFFFFFFFFFULL?\n\nWhy do this on all platforms, and not just on macOS where the bug exists? (I consider this an OS bug.)",
+      "revId": "ee775b0776c57f6b7b64047470d0344183cc2e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
