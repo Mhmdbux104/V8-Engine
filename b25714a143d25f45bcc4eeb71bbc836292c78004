@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "52e18a7c_55a631f2",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T21:17:19Z",
+      "side": 1,
+      "message": "Rather than having this logic here, couldn\u0027t we just remove this SetReturnPosition and instead have SetReturnPosition(ReturnStatement* stmt) set latest_source_info_ to literal_-\u003ereturn_position() if the continuation position is empty?  There are some cases which output a return without calling your new SetReturnPosition: \n - yields / awaits (see BytecodeGenerator::BuildGeneratorSuspend)\n - the implicit return\n\nNot sure what we want to do about those? Should they just use the literal\u0027s return position?",
+      "range": {
+        "startLine": 1466,
+        "startChar": 27,
+        "endLine": 1466,
+        "endChar": 44
+      },
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7644c44_d3191f28",
         "filename": "test/inspector/debugger/break-locations-var-init-expected.txt",
         "patchSetId": 4
