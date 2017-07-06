@@ -1,11 +1,12 @@
 Return break locations within function
 
 Running test: testTailCall
-[
-    [0] : {
-        columnNumber : 0
-        lineNumber : 6
-        scriptId : <scriptId>
-        type : return
-    }
-]
+
+function fib(x) {
+  |_|if (x < 0) |_|return;|R|
+  |_|if (x === 0) |_|return 1;|R|
+  |_|if (x === 1) |_|return |C|fib(0);|R|
+  |_|return x > 2 ? |C|fib(x - 1) + |C|fib(x - 2) : |C|fib(1) + |C|fib(0);|R|
+}
+
+

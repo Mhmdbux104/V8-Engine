@@ -1433,14 +1433,15 @@ class ParserBase {
 
   inline SuspendExpressionT BuildSuspend(
       ExpressionT expr, int pos, Suspend::OnAbruptResume on_abrupt_resume,
-      SuspendFlags suspend_type) {
+      SuspendFlags suspend_type, int continuation_pos) {
     DCHECK_EQ(0,
               static_cast<int>(suspend_type & ~SuspendFlags::kSuspendTypeMask));
     if (V8_UNLIKELY(is_async_generator())) {
       suspend_type = static_cast<SuspendFlags>(suspend_type |
                                                SuspendFlags::kAsyncGenerator);
     }
-    return factory()->NewSuspend(expr, pos, on_abrupt_resume, suspend_type);
+    return factory()->NewSuspend(expr, pos, on_abrupt_resume, suspend_type,
+                                 continuation_pos);
   }
 
   // Validation per ES6 object literals.
@@ -3037,10 +3038,11 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseYieldExpression(
     return impl()->RewriteYieldStar(expression, pos);
   }
 
+  int continuation_pos = scanner_->location().end_pos;
   // Hackily disambiguate o from o.next and o [Symbol.iterator]().
   // TODO(verwaest): Come up with a better solution.
   ExpressionT yield = BuildSuspend(expression, pos, Suspend::kOnExceptionThrow,
-                                   SuspendFlags::kYield);
+                                   SuspendFlags::kYield, continuation_pos);
   return yield;
 }
 
@@ -3211,7 +3213,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseUnaryExpression(
 
     ExpressionT value = ParseUnaryExpression(CHECK_OK);
 
-    return impl()->RewriteAwaitExpression(value, await_pos);
+    int continuation_pos = scanner_->location().end_pos;
+    return impl()->RewriteAwaitExpression(value, await_pos, continuation_pos);
   } else {
     return ParsePostfixExpression(ok);
   }

@@ -36,7 +36,7 @@ TEST(InterpreterReturn) {
   Handle<Object> undefined_value = isolate->factory()->undefined_value();
 
   BytecodeArrayBuilder builder(isolate, zone, 1, 0);
-  builder.Return();
+  builder.Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -52,7 +52,7 @@ TEST(InterpreterLoadUndefined) {
   Handle<Object> undefined_value = isolate->factory()->undefined_value();
 
   BytecodeArrayBuilder builder(isolate, zone, 1, 0);
-  builder.LoadUndefined().Return();
+  builder.LoadUndefined().Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -68,7 +68,7 @@ TEST(InterpreterLoadNull) {
   Handle<Object> null_value = isolate->factory()->null_value();
 
   BytecodeArrayBuilder builder(isolate, zone, 1, 0);
-  builder.LoadNull().Return();
+  builder.LoadNull().Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -84,7 +84,7 @@ TEST(InterpreterLoadTheHole) {
   Handle<Object> the_hole_value = isolate->factory()->the_hole_value();
 
   BytecodeArrayBuilder builder(isolate, zone, 1, 0);
-  builder.LoadTheHole().Return();
+  builder.LoadTheHole().Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -100,7 +100,7 @@ TEST(InterpreterLoadTrue) {
   Handle<Object> true_value = isolate->factory()->true_value();
 
   BytecodeArrayBuilder builder(isolate, zone, 1, 0);
-  builder.LoadTrue().Return();
+  builder.LoadTrue().Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -116,7 +116,7 @@ TEST(InterpreterLoadFalse) {
   Handle<Object> false_value = isolate->factory()->false_value();
 
   BytecodeArrayBuilder builder(isolate, zone, 1, 0);
-  builder.LoadFalse().Return();
+  builder.LoadFalse().Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -133,7 +133,7 @@ TEST(InterpreterLoadLiteral) {
   // Small Smis.
   for (int i = -128; i < 128; i++) {
     BytecodeArrayBuilder builder(isolate, zone, 1, 0);
-    builder.LoadLiteral(Smi::FromInt(i)).Return();
+    builder.LoadLiteral(Smi::FromInt(i)).Return(kNoSourcePosition);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array);
@@ -146,7 +146,7 @@ TEST(InterpreterLoadLiteral) {
   {
     BytecodeArrayBuilder builder(isolate, zone, 1, 0);
 
-    builder.LoadLiteral(Smi::FromInt(0x12345678)).Return();
+    builder.LoadLiteral(Smi::FromInt(0x12345678)).Return(kNoSourcePosition);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array);
@@ -162,7 +162,8 @@ TEST(InterpreterLoadLiteral) {
 
     BytecodeArrayBuilder builder(isolate, zone, 1, 0);
 
-    builder.LoadLiteral(ast_factory.NewNumber(-2.1e19)).Return();
+    builder.LoadLiteral(ast_factory.NewNumber(-2.1e19))
+        .Return(kNoSourcePosition);
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -181,7 +182,7 @@ TEST(InterpreterLoadLiteral) {
     BytecodeArrayBuilder builder(isolate, zone, 1, 0);
 
     const AstRawString* raw_string = ast_factory.GetOneByteString("String");
-    builder.LoadLiteral(raw_string).Return();
+    builder.LoadLiteral(raw_string).Return(kNoSourcePosition);
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -206,7 +207,7 @@ TEST(InterpreterLoadStoreRegisters) {
         .StoreAccumulatorInRegister(reg)
         .LoadFalse()
         .LoadAccumulatorWithRegister(reg)
-        .Return();
+        .Return(kNoSourcePosition);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
     InterpreterTester tester(isolate, bytecode_array);
@@ -296,7 +297,7 @@ TEST(InterpreterShiftOpsSmi) {
             .StoreAccumulatorInRegister(reg)
             .LoadLiteral(Smi::FromInt(rhs))
             .BinaryOperation(kShiftOperators[o], reg, GetIndex(slot))
-            .Return();
+            .Return(kNoSourcePosition);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
         InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -334,7 +335,7 @@ TEST(InterpreterBinaryOpsSmi) {
             .StoreAccumulatorInRegister(reg)
             .LoadLiteral(Smi::FromInt(rhs))
             .BinaryOperation(kArithmeticOperators[o], reg, GetIndex(slot))
-            .Return();
+            .Return(kNoSourcePosition);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
         InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -375,7 +376,7 @@ TEST(InterpreterBinaryOpsHeapNumber) {
             .StoreAccumulatorInRegister(reg)
             .LoadLiteral(ast_factory.NewNumber(rhs))
             .BinaryOperation(kArithmeticOperators[o], reg, GetIndex(slot))
-            .Return();
+            .Return(kNoSourcePosition);
         ast_factory.Internalize(isolate);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -446,7 +447,7 @@ TEST(InterpreterStringAdd) {
         .StoreAccumulatorInRegister(reg)
         .LoadLiteral(test_cases[i].rhs)
         .BinaryOperation(Token::Value::ADD, reg, GetIndex(slot))
-        .Return();
+        .Return(kNoSourcePosition);
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -468,7 +469,8 @@ TEST(InterpreterParameter1) {
   Zone* zone = handles.main_zone();
   BytecodeArrayBuilder builder(isolate, zone, 1, 0);
 
-  builder.LoadAccumulatorWithRegister(builder.Receiver()).Return();
+  builder.LoadAccumulatorWithRegister(builder.Receiver())
+      .Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -513,7 +515,7 @@ TEST(InterpreterParameter8) {
       .BinaryOperation(Token::Value::ADD, builder.Parameter(4), GetIndex(slot4))
       .BinaryOperation(Token::Value::ADD, builder.Parameter(5), GetIndex(slot5))
       .BinaryOperation(Token::Value::ADD, builder.Parameter(6), GetIndex(slot6))
-      .Return();
+      .Return(kNoSourcePosition);
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -663,7 +665,7 @@ TEST(InterpreterBinaryOpTypeFeedback) {
         .StoreAccumulatorInRegister(reg)
         .LoadLiteral(test_case.arg2)
         .BinaryOperation(test_case.op, reg, GetIndex(slot0))
-        .Return();
+        .Return(kNoSourcePosition);
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -776,7 +778,7 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
         .StoreAccumulatorInRegister(reg)
         .LoadLiteral(Smi::FromInt(test_case.arg2))
         .BinaryOperation(test_case.op, reg, GetIndex(slot0))
-        .Return();
+        .Return(kNoSourcePosition);
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -833,7 +835,7 @@ TEST(InterpreterUnaryOpFeedback) {
         .CountOperation(test_case.op, GetIndex(slot2))
         .LoadAccumulatorWithRegister(builder.Parameter(2))
         .CountOperation(test_case.op, GetIndex(slot3))
-        .Return();
+        .Return(kNoSourcePosition);
 
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -892,7 +894,7 @@ TEST(InterpreterBitwiseTypeFeedback) {
         .BinaryOperation(op, builder.Parameter(0), GetIndex(slot0))
         .BinaryOperation(op, builder.Parameter(1), GetIndex(slot1))
         .BinaryOperation(op, builder.Parameter(2), GetIndex(slot2))
-        .Return();
+        .Return(kNoSourcePosition);
 
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -934,7 +936,7 @@ TEST(InterpreterParameter1Assign) {
   builder.LoadLiteral(Smi::FromInt(5))
       .StoreAccumulatorInRegister(builder.Receiver())
       .LoadAccumulatorWithRegister(builder.Receiver())
-      .Return();
+      .Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -1056,7 +1058,8 @@ TEST(InterpreterLoadNamedProperty) {
 
   BytecodeArrayBuilder builder(isolate, zone, 1, 0);
 
-  builder.LoadNamedProperty(builder.Receiver(), name, GetIndex(slot)).Return();
+  builder.LoadNamedProperty(builder.Receiver(), name, GetIndex(slot))
+      .Return(kNoSourcePosition);
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -1110,7 +1113,7 @@ TEST(InterpreterLoadKeyedProperty) {
 
   builder.LoadLiteral(key)
       .LoadKeyedProperty(builder.Receiver(), GetIndex(slot))
-      .Return();
+      .Return(kNoSourcePosition);
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -1152,7 +1155,7 @@ TEST(InterpreterStoreNamedProperty) {
 
   builder.LoadLiteral(Smi::FromInt(999))
       .StoreNamedProperty(builder.Receiver(), name, GetIndex(slot), STRICT)
-      .Return();
+      .Return(kNoSourcePosition);
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -1217,7 +1220,7 @@ TEST(InterpreterStoreKeyedProperty) {
       .LoadLiteral(Smi::FromInt(999))
       .StoreKeyedProperty(builder.Receiver(), Register(0), GetIndex(slot),
                           i::SLOPPY)
-      .Return();
+      .Return(kNoSourcePosition);
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -1281,7 +1284,7 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
       builder.CallProperty(reg, args, call_slot_index);
     }
 
-    builder.Return();
+    builder.Return(kNoSourcePosition);
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -1307,7 +1310,7 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
     } else {
       builder.CallProperty(reg, args, call_slot_index);
     }
-    builder.Return();
+    builder.Return(kNoSourcePosition);
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
@@ -1344,7 +1347,7 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
       builder.CallProperty(reg, args, call_slot_index);
     }
 
-    builder.Return();
+    builder.Return(kNoSourcePosition);
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -1397,7 +1400,7 @@ static void TestInterpreterCall(TailCallMode tail_call_mode) {
       builder.CallProperty(reg, args, call_slot_index);
     }
 
-    builder.Return();
+    builder.Return(kNoSourcePosition);
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -1471,7 +1474,7 @@ TEST(InterpreterJumps) {
   SetRegister(builder, reg, 4096, scratch).Bind(&label[2]);
   IncrementRegister(builder, reg, 4, scratch, GetIndex(slot2))
       .LoadAccumulatorWithRegister(reg)
-      .Return();
+      .Return(kNoSourcePosition);
 
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
   InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1520,7 +1523,7 @@ TEST(InterpreterConditionalJumps) {
       .LoadAccumulatorWithRegister(reg)
       .Bind(&done)
       .Bind(&done1)
-      .Return();
+      .Return(kNoSourcePosition);
 
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
   InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1570,7 +1573,7 @@ TEST(InterpreterConditionalJumps2) {
       .LoadAccumulatorWithRegister(reg)
       .Bind(&done)
       .Bind(&done1)
-      .Return();
+      .Return(kNoSourcePosition);
 
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
   InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1616,7 +1619,7 @@ TEST(InterpreterJumpConstantWith16BitOperand) {
   }
   builder.Bind(&done);
   builder.LoadAccumulatorWithRegister(reg);
-  builder.Return();
+  builder.Return(kNoSourcePosition);
 
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -1660,7 +1663,7 @@ TEST(InterpreterJumpWith32BitOperand) {
   builder.Jump(&done);
   builder.LoadLiteral(Smi::kZero);
   builder.Bind(&done);
-  builder.Return();
+  builder.Return(kNoSourcePosition);
 
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -1748,7 +1751,7 @@ TEST(InterpreterSmiComparisons) {
             .StoreAccumulatorInRegister(r0)
             .LoadLiteral(Smi::FromInt(inputs[j]))
             .CompareOperation(comparison, r0, GetIndex(slot))
-            .Return();
+            .Return(kNoSourcePosition);
 
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
         InterpreterTester tester(isolate, bytecode_array, metadata);
@@ -1796,7 +1799,7 @@ TEST(InterpreterHeapNumberComparisons) {
             .StoreAccumulatorInRegister(r0)
             .LoadLiteral(ast_factory.NewNumber(inputs[j]))
             .CompareOperation(comparison, r0, GetIndex(slot))
-            .Return();
+            .Return(kNoSourcePosition);
 
         ast_factory.Internalize(isolate);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -1844,7 +1847,7 @@ TEST(InterpreterStringComparisons) {
             .StoreAccumulatorInRegister(r0)
             .LoadLiteral(ast_factory.GetOneByteString(rhs))
             .CompareOperation(comparison, r0, GetIndex(slot))
-            .Return();
+            .Return(kNoSourcePosition);
 
         ast_factory.Internalize(isolate);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -1962,7 +1965,7 @@ TEST(InterpreterMixedComparisons) {
             }
 
             builder.CompareOperation(comparison, lhs_reg, GetIndex(slot))
-                .Return();
+                .Return(kNoSourcePosition);
 
             ast_factory.Internalize(isolate);
             Handle<BytecodeArray> bytecode_array =
@@ -2096,7 +2099,7 @@ TEST(InterpreterCompareTypeOf) {
     BytecodeArrayBuilder builder(isolate, zone, 1, 0);
     builder.LoadAccumulatorWithRegister(builder.Receiver())
         .CompareTypeOf(kLiterals[l])
-        .Return();
+        .Return(kNoSourcePosition);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
     InterpreterTester tester(isolate, bytecode_array);
     auto callable = tester.GetCallable<Handle<Object>>();
@@ -2132,7 +2135,7 @@ TEST(InterpreterInstanceOf) {
     builder.SetDeferredConstantPoolEntry(func_entry, func);
     builder.LoadConstantPoolEntry(func_entry)
         .CompareOperation(Token::Value::INSTANCEOF, r0)
-        .Return();
+        .Return(kNoSourcePosition);
 
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
     InterpreterTester tester(isolate, bytecode_array);
@@ -2167,7 +2170,7 @@ TEST(InterpreterTestIn) {
     builder.SetDeferredConstantPoolEntry(array_entry, array);
     builder.LoadConstantPoolEntry(array_entry)
         .CompareOperation(Token::Value::IN, r0)
-        .Return();
+        .Return(kNoSourcePosition);
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -2192,7 +2195,7 @@ TEST(InterpreterUnaryNot) {
     for (size_t j = 0; j < i; j++) {
       builder.LogicalNot(ToBooleanMode::kAlreadyBoolean);
     }
-    builder.Return();
+    builder.Return(kNoSourcePosition);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
     InterpreterTester tester(isolate, bytecode_array);
     auto callable = tester.GetCallable<>();
@@ -2228,7 +2231,7 @@ TEST(InterpreterUnaryNotNonBoolean) {
     Register r0(0);
     builder.LoadLiteral(object_type_tuples[i].first);
     builder.LogicalNot(ToBooleanMode::kConvertToBoolean);
-    builder.Return();
+    builder.Return(kNoSourcePosition);
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
     InterpreterTester tester(isolate, bytecode_array);
@@ -2279,7 +2282,7 @@ TEST(InterpreterCallRuntime) {
       .LoadLiteral(Smi::FromInt(40))
       .StoreAccumulatorInRegister(args[1])
       .CallRuntime(Runtime::kAdd, args)
-      .Return();
+      .Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -2299,7 +2302,7 @@ TEST(InterpreterInvokeIntrinsic) {
   builder.LoadLiteral(Smi::FromInt(15))
       .StoreAccumulatorInRegister(Register(0))
       .CallRuntime(Runtime::kInlineIsArray, Register(0))
-      .Return();
+      .Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
@@ -4965,7 +4968,7 @@ TEST(InterpreterToPrimitiveToString) {
     builder.LoadAccumulatorWithRegister(builder.Receiver())
         .ToPrimitiveToString(reg0, GetIndex(slot))
         .LoadAccumulatorWithRegister(reg0)
-        .Return();
+        .Return(kNoSourcePosition);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
     InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallable<Handle<Object>>();
@@ -5055,7 +5058,7 @@ TEST(InterpreterStringConcat) {
 
   BytecodeArrayBuilder builder(isolate, zone, 3, 0, 0);
   RegisterList args(builder.Receiver().index(), 3);
-  builder.StringConcat(args).Return();
+  builder.StringConcat(args).Return(kNoSourcePosition);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
   InterpreterTester tester(isolate, bytecode_array);
   typedef Handle<Object> H;

@@ -102,8 +102,12 @@ class BytecodeGenerator::ControlScope BASE_EMBEDDED {
 
   void Break(Statement* stmt) { PerformCommand(CMD_BREAK, stmt); }
   void Continue(Statement* stmt) { PerformCommand(CMD_CONTINUE, stmt); }
-  void ReturnAccumulator() { PerformCommand(CMD_RETURN, nullptr); }
-  void AsyncReturnAccumulator() { PerformCommand(CMD_ASYNC_RETURN, nullptr); }
+  void ReturnAccumulator(Statement* stmt = nullptr) {
+    PerformCommand(CMD_RETURN, stmt);
+  }
+  void AsyncReturnAccumulator(Statement* stmt = nullptr) {
+    PerformCommand(CMD_ASYNC_RETURN, stmt);
+  }
   void ReThrowAccumulator() { PerformCommand(CMD_RETHROW, nullptr); }
 
   class DeferredCommands;
@@ -167,7 +171,7 @@ class BytecodeGenerator::ControlScope::DeferredCommands final {
 
     DCHECK_LT(token, deferred_.size());
     DCHECK_EQ(deferred_[token].command, command);
-    DCHECK_EQ(deferred_[token].statement, statement);
+    // DCHECK_EQ(deferred_[token].statement, statement);
     DCHECK_EQ(deferred_[token].token, token);
 
     builder()->StoreAccumulatorInRegister(result_register_);
@@ -237,9 +241,9 @@ class BytecodeGenerator::ControlScope::DeferredCommands final {
   int GetTokenForCommand(Command command, Statement* statement) {
     switch (command) {
       case CMD_RETURN:
-        return GetReturnToken();
+        return GetReturnToken(statement);
       case CMD_ASYNC_RETURN:
-        return GetAsyncReturnToken();
+        return GetAsyncReturnToken(statement);
       case CMD_RETHROW:
         return GetRethrowToken();
       default:
@@ -249,16 +253,16 @@ class BytecodeGenerator::ControlScope::DeferredCommands final {
     }
   }
 
-  int GetReturnToken() {
+  int GetReturnToken(Statement* statement) {
     if (return_token_ == -1) {
-      return_token_ = GetNewTokenForCommand(CMD_RETURN, nullptr);
+      return_token_ = GetNewTokenForCommand(CMD_RETURN, statement);
     }
     return return_token_;
   }
 
-  int GetAsyncReturnToken() {
+  int GetAsyncReturnToken(Statement* statement) {
     if (async_return_token_ == -1) {
-      async_return_token_ = GetNewTokenForCommand(CMD_ASYNC_RETURN, nullptr);
+      async_return_token_ = GetNewTokenForCommand(CMD_ASYNC_RETURN, statement);
     }
     return async_return_token_;
   }
@@ -302,11 +306,17 @@ class BytecodeGenerator::ControlScopeForTopLevel final
         UNREACHABLE();
       case CMD_RETURN:
         // No need to pop contexts, execution leaves the method body.
-        generator()->BuildReturn();
+        generator()->BuildReturn(
+            statement && statement->IsReturnStatement()
+                ? statement->AsReturnStatement()->continuation_pos()
+                : kNoSourcePosition);
         return true;
       case CMD_ASYNC_RETURN:
         // No need to pop contexts, execution leaves the method body.
-        generator()->BuildAsyncReturn();
+        generator()->BuildAsyncReturn(
+            statement && statement->IsReturnStatement()
+                ? statement->AsReturnStatement()->continuation_pos()
+                : kNoSourcePosition);
         return true;
       case CMD_RETHROW:
         // No need to pop contexts, execution leaves the method body.
@@ -957,7 +967,7 @@ void BytecodeGenerator::GenerateBytecodeBody() {
   // end of the function without an explicit return being present on all paths.
   if (builder()->RequiresImplicitReturn()) {
     builder()->LoadUndefined();
-    BuildReturn();
+    BuildReturn(info()->literal()->return_position());
   }
 }
 
@@ -1297,9 +1307,9 @@ void BytecodeGenerator::VisitReturnStatement(ReturnStatement* stmt) {
   builder()->SetStatementPosition(stmt);
   VisitForAccumulatorValue(stmt->expression());
   if (stmt->is_async_return()) {
-    execution_control()->AsyncReturnAccumulator();
+    execution_control()->AsyncReturnAccumulator(stmt);
   } else {
-    execution_control()->ReturnAccumulator();
+    execution_control()->ReturnAccumulator(stmt);
   }
 }
 
@@ -2247,7 +2257,7 @@ void BytecodeGenerator::BuildVariableLoadForAccumulatorValue(
   BuildVariableLoad(variable, slot, hole_check_mode, typeof_mode);
 }
 
-void BytecodeGenerator::BuildReturn() {
+void BytecodeGenerator::BuildReturn(int position) {
   if (FLAG_trace) {
     RegisterAllocationScope register_scope(this);
     Register result = register_allocator()->NewRegister();
@@ -2272,10 +2282,12 @@ void BytecodeGenerator::BuildReturn() {
         .CallRuntime(Runtime::kInlineGeneratorClose, generator_object_)
         .LoadAccumulatorWithRegister(result);
   }
-  builder()->Return();
+  builder()->Return(position != kNoSourcePosition
+                        ? position
+                        : info()->literal()->return_position());
 }
 
-void BytecodeGenerator::BuildAsyncReturn() {
+void BytecodeGenerator::BuildAsyncReturn(int position) {
   RegisterAllocationScope register_scope(this);
 
   if (IsAsyncGeneratorFunction(info()->literal()->kind())) {
@@ -2314,7 +2326,9 @@ void BytecodeGenerator::BuildAsyncReturn() {
         .LoadAccumulatorWithRegister(promise);
   }
 
-  BuildReturn();
+  BuildReturn(position != kNoSourcePosition
+                  ? position
+                  : info()->literal()->return_position());
 }
 
 void BytecodeGenerator::BuildReThrow() { builder()->ReThrow(); }
@@ -2627,7 +2641,8 @@ void BytecodeGenerator::BuildGeneratorSuspend(Suspend* expr, Register value,
   } else {
     builder()->LoadAccumulatorWithRegister(value);
   }
-  builder()->Return();  // Hard return (ignore any finally blocks).
+  builder()->Return(
+      expr->continuation_pos());  // Hard return (ignore any finally blocks).
 }
 
 void BytecodeGenerator::BuildGeneratorResume(

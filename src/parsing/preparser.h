@@ -648,7 +648,7 @@ class PreParserFactory {
   }
   PreParserExpression NewSuspend(PreParserExpression expression, int pos,
                                  Suspend::OnAbruptResume on_abrupt_resume,
-                                 SuspendFlags flags) {
+                                 SuspendFlags flags, int continuation_pos) {
     return PreParserExpression::Default();
   }
   PreParserExpression NewConditional(PreParserExpression condition,
@@ -1024,8 +1024,8 @@ class PreParser : public ParserBase<PreParser> {
     return left;
   }
 
-  V8_INLINE PreParserExpression
-  RewriteAwaitExpression(PreParserExpression value, int pos) {
+  V8_INLINE PreParserExpression RewriteAwaitExpression(
+      PreParserExpression value, int pos, int continuation_pos) {
     return value;
   }
   V8_INLINE void PrepareAsyncFunctionBody(PreParserStatementList body,

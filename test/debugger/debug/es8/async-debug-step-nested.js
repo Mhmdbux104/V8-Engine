@@ -37,8 +37,9 @@ async function f1() {
   a +=               // B1 StepIn
        await         // B7 StepNext
              f2();   // B2 StepIn
-  return a;          // B5 StepNext
-}                    // B6 Continue
+  return a           // B5 StepNext
+  ;                  // B6 Continue
+}
 
 async function f2() {
   var b = 0 +        // B2 StepIn

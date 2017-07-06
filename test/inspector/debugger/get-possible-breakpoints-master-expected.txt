@@ -19,8 +19,8 @@ function testProcedure() {
 |R|}
 
 function returnTrue() {
-  |_|return true;
-|R|}
+  |_|return true;|R|
+}
 
 function testIf() {
   var a;
@@ -56,37 +56,37 @@ function testNested() {
       function nested3() {
       |R|}
       |C|nested3();
-      |_|return;
-    |R|}
-    |_|return |C|nested2();
-  |R|}
+      |_|return;|R|
+    }
+    |_|return |C|nested2();|R|
+  }
   |C|nested1();
 |R|}
 
 function return42() {
-  |_|return 42;
-|R|}
+  |_|return 42;|R|
+}
 
 function returnCall() {
-  |_|return |C|return42();
-|R|}
+  |_|return |C|return42();|R|
+}
 
 function testCallAtReturn() {
-  |_|return |C|returnCall();
-|R|}
+  |_|return |C|returnCall();|R|
+}
 
 function returnObject() {
-  |_|return ({ foo: () => |_|42|R| });
-|R|}
+  |_|return ({ foo: () => |_|42|R| });|R|
+}
 
 function testWith() {
   |_|with (|C|returnObject()) {
     |C|foo();
   }
   |_|with({}) {
-    |_|return;
+    |_|return;|R|
   }
-|R|}
+}
 
 function testForLoop() {
   for (var i = |_|0; i |_|< 1; ++|_|i) {}
@@ -139,23 +139,23 @@ function testChainedWithNative() {
 |R|}
 
 function testPromiseThen() {
-  |_|return Promise.|C|resolve().|C|then(v => v |_|* 2|R|).|C|then(v => v |_|* 2|R|);
-|R|}
+  |_|return Promise.|C|resolve().|C|then(v => v |_|* 2|R|).|C|then(v => v |_|* 2|R|);|R|
+}
 
 function testSwitch() {
   for (var i = |_|0; i |_|< 3; ++|_|i) {
     |_|switch(i) {
       case 0: |_|continue;
       case 1: |C|return42(); |_|break;
-      default: |_|return;
+      default: |_|return;|R|
     }
   }
 |R|}
 
 function* idMaker() {
-  |_|yield 1;
-  |_|yield 2;
-  |_|yield 3;
+  |_|yield 1|R|;
+  |_|yield 2|R|;
+  |_|yield 3|R|;
 |R|}
 
 function testGenerator() {
@@ -178,7 +178,7 @@ function testCaughtException() {
   try {
     |C|throwException()
   } catch (e) {
-    |_|return;
+    |_|return;|R|
   }
 |R|}
 
@@ -204,18 +204,18 @@ function testClasses() {
 |R|}
 
 async function asyncFoo() {
-  |_|await Promise.|C|resolve().|C|then(v => v |_|* 2|R|);
+  |_|await Promise.|C|resolve().|C|then(v => v |_|* 2|R|)|R|;
   |C|return42();
-  |_|await |C|asyncBoo();
+  |_|await |C|asyncBoo()|R|;
 |R|}
 
 async function asyncBoo() {
-  |_|await Promise.|C|resolve();
+  |_|await Promise.|C|resolve()|R|;
 |R|}
 
 async function testAsyncAwait() {
-  |_|await |C|asyncFoo();
-  |_|await |C|awaitBoo();
+  |_|await |C|asyncFoo()|R|;
+  |_|await |C|awaitBoo()|R|;
 |R|}
 
 // TODO(kozyatinskiy): fix this.
@@ -227,36 +227,36 @@ async function testPromiseAsyncWithCode() {
       var resolveNested;
       var p = |C|new Promise(resolve => resolveNested |_|= resolve|R|);
       |C|setTimeout(resolveNested, 0);
-      |_|await |C|p;
+      |_|await |C|p|R|;
     |R|}
     |C|setTimeout(returnCall, 0);
-    |_|await |C|foo();
-    |_|await |C|foo();
+    |_|await |C|foo()|R|;
+    |_|await |C|foo()|R|;
     |C|nextTest();
   |R|}
   |C|main();
-  |_|return testPromise;
+  |_|return testPromise;|R|
 |R|}
 
 function returnFunction() {
-  |_|return returnObject;
-|R|}
+  |_|return returnObject;|R|
+}
 
 async function testPromiseComplex() {
   var nextTest;
   var testPromise = |C|new Promise(resolve => nextTest |_|= resolve|R|);
   async function main() {
     async function foo() {
-      |_|await Promise.|C|resolve();
-      |_|return 42;
+      |_|await Promise.|C|resolve()|R|;
+      |_|return 42;|R|
     |R|}
     var x = |_|1;
     var y = |_|2;
-    |C|returnFunction(|C|emptyFunction(), x++, --y, x => 2 |_|* x|R|, |C|returnCall())|C|().a = await |C|foo((a => 2 |_|*a|R|)|C|(5));
+    |C|returnFunction(|C|emptyFunction(), x++, --y, x => 2 |_|* x|R|, |C|returnCall())|C|().a = await |C|foo((a => 2 |_|*a|R|)|C|(5))|R|;
     |C|nextTest();
   |R|}
   |C|main();
-  |_|return testPromise;
+  |_|return testPromise;|R|
 |R|}
 
 function twiceDefined() {
@@ -264,8 +264,8 @@ function twiceDefined() {
 }
 
 function twiceDefined() {
-  |_|return a + b;
-|R|}
+  |_|return a + b;|R|
+}
 
 
 

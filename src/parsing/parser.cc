@@ -1899,7 +1899,7 @@ Expression* Parser::BuildIteratorNextResult(Expression* iterator,
   Expression* next_call =
       factory()->NewCall(next_property, next_arguments, kNoSourcePosition);
   if (type == IteratorType::kAsync) {
-    next_call = RewriteAwaitExpression(next_call, pos);
+    next_call = RewriteAwaitExpression(next_call, pos, kNoSourcePosition);
   }
   Expression* result_proxy = factory()->NewVariableProxy(result);
   Expression* left =
@@ -3194,7 +3194,8 @@ Expression* Parser::BuildInitialYield(int pos, FunctionKind kind) {
   // caused by calling the .throw method on a generator suspended at the
   // initial yield (i.e. right after generator instantiation).
   return BuildSuspend(yield_result, scope()->start_position(),
-                      Suspend::kOnExceptionThrow, SuspendFlags::kYield);
+                      Suspend::kOnExceptionThrow, SuspendFlags::kYield,
+                      scope()->end_position());
 }
 
 ZoneList<Statement*>* Parser::ParseFunction(
@@ -3875,7 +3876,8 @@ void Parser::RewriteAsyncFunctionBody(ZoneList<Statement*>* body, Block* block,
   body->Add(block, zone());
 }
 
-Expression* Parser::RewriteAwaitExpression(Expression* value, int await_pos) {
+Expression* Parser::RewriteAwaitExpression(Expression* value, int await_pos,
+                                           int continuation_pos) {
   // In an Async Function:
   //   yield do {
   //     %AsyncFunctionAwait(.generator_object, <operand>, .promise);
@@ -3929,7 +3931,7 @@ Expression* Parser::RewriteAwaitExpression(Expression* value, int await_pos) {
     Expression* do_expr = factory()->NewDoExpression(
         do_block, AsyncGeneratorAwaitVariable(), nopos);
     return BuildSuspend(do_expr, await_pos, Suspend::kOnExceptionRethrow,
-                        SuspendFlags::kAwait);
+                        SuspendFlags::kAwait, continuation_pos);
   }
 
   // The parser emits calls to AsyncFunctionAwaitCaught or but the
@@ -3949,7 +3951,7 @@ Expression* Parser::RewriteAwaitExpression(Expression* value, int await_pos) {
       factory()->NewDoExpression(do_block, PromiseVariable(), nopos);
 
   return factory()->NewSuspend(do_expr, await_pos, Suspend::kOnExceptionRethrow,
-                               SuspendFlags::kAwait);
+                               SuspendFlags::kAwait, continuation_pos);
 }
 
 class NonPatternRewriter : public AstExpressionRewriter {
@@ -4387,7 +4389,7 @@ Expression* Parser::RewriteYieldStar(Expression* iterable, int pos) {
     args->Add(input_proxy, zone());
     Expression* call = factory()->NewCall(next_property, args, nopos);
     if (type == IteratorType::kAsync) {
-      call = RewriteAwaitExpression(call, nopos);
+      call = RewriteAwaitExpression(call, nopos, nopos);
     }
     Expression* output_proxy = factory()->NewVariableProxy(var_output);
     Expression* assignment =
@@ -4468,7 +4470,7 @@ Expression* Parser::RewriteYieldStar(Expression* iterable, int pos) {
     Expression* call =
         factory()->NewCallRuntime(Runtime::kInlineCall, args, nopos);
     if (type == IteratorType::kAsync) {
-      call = RewriteAwaitExpression(call, nopos);
+      call = RewriteAwaitExpression(call, nopos, nopos);
     }
     Expression* assignment = factory()->NewAssignment(
         Token::ASSIGN, factory()->NewVariableProxy(var_output), call, nopos);
@@ -4517,7 +4519,7 @@ Expression* Parser::RewriteYieldStar(Expression* iterable, int pos) {
   {
     Expression* output_proxy = factory()->NewVariableProxy(var_output);
     Suspend* yield = BuildSuspend(output_proxy, nopos, Suspend::kNoControl,
-                                  SuspendFlags::kYield);
+                                  SuspendFlags::kYield, nopos);
     yield_output = factory()->NewExpressionStatement(yield, nopos);
   }
 
@@ -4749,7 +4751,7 @@ void Parser::BuildIteratorClose(ZoneList<Statement*>* statements,
     Expression* call =
         factory()->NewCallRuntime(Runtime::kInlineCall, args, nopos);
     if (type == IteratorType::kAsync) {
-      call = RewriteAwaitExpression(call, nopos);
+      call = RewriteAwaitExpression(call, nopos, nopos);
     }
     Expression* output_proxy = factory()->NewVariableProxy(var_output);
     Expression* assignment =
@@ -4970,7 +4972,7 @@ void Parser::BuildIteratorCloseForCompletion(Scope* scope,
         factory()->NewCallRuntime(Runtime::kInlineCall, args, nopos);
 
     if (type == IteratorType::kAsync) {
-      call = RewriteAwaitExpression(call, nopos);
+      call = RewriteAwaitExpression(call, nopos, nopos);
     }
 
     Block* try_block = factory()->NewBlock(nullptr, 1, false, nopos);
@@ -4998,7 +5000,7 @@ void Parser::BuildIteratorCloseForCompletion(Scope* scope,
       Expression* call =
           factory()->NewCallRuntime(Runtime::kInlineCall, args, nopos);
       if (type == IteratorType::kAsync) {
-        call = RewriteAwaitExpression(call, nopos);
+        call = RewriteAwaitExpression(call, nopos, nopos);
       }
 
       Expression* output_proxy = factory()->NewVariableProxy(var_output);

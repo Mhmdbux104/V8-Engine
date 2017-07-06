@@ -2327,19 +2327,26 @@ class Suspend : public Expression {
     bit_field_ = FlagsField::update(bit_field_, type);
   }
 
+  int continuation_pos() const { return continuation_pos_; }
+
  private:
   friend class AstNodeFactory;
   friend class YieldStar;
 
   Suspend(NodeType node_type, Expression* expression, int pos,
-          OnAbruptResume on_abrupt_resume, SuspendFlags flags)
-      : Expression(pos, node_type), suspend_id_(-1), expression_(expression) {
+          OnAbruptResume on_abrupt_resume, SuspendFlags flags,
+          int continuation_pos = kNoSourcePosition)
+      : Expression(pos, node_type),
+        suspend_id_(-1),
+        expression_(expression),
+        continuation_pos_(continuation_pos) {
     bit_field_ |= OnAbruptResumeField::encode(on_abrupt_resume) |
                   FlagsField::encode(flags);
   }
 
   int suspend_id_;
   Expression* expression_;
+  int continuation_pos_;
 
   class OnAbruptResumeField
       : public BitField<OnAbruptResume, Expression::kNextBitFieldIndex, 2> {};
@@ -3421,10 +3428,10 @@ class AstNodeFactory final BASE_EMBEDDED {
 
   Suspend* NewSuspend(Expression* expression, int pos,
                       Suspend::OnAbruptResume on_abrupt_resume,
-                      SuspendFlags flags) {
+                      SuspendFlags flags, int continuation_pos) {
     if (!expression) expression = NewUndefinedLiteral(pos);
-    return new (zone_)
-        Suspend(AstNode::kSuspend, expression, pos, on_abrupt_resume, flags);
+    return new (zone_) Suspend(AstNode::kSuspend, expression, pos,
+                               on_abrupt_resume, flags, continuation_pos);
   }
 
   YieldStar* NewYieldStar(Expression* expression, int pos, SuspendFlags flags) {
