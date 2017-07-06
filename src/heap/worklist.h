@@ -106,6 +106,14 @@ class Worklist {
            private_push_segment_[task_id]->IsEmpty();
   }
 
+  bool IsLocalPushSegmentEmpty(int task_id) {
+    return private_push_segment_[task_id]->IsEmpty();
+  }
+
+  size_t LocalPushSegmentSize(int task_id) {
+    return private_push_segment_[task_id]->Size();
+  }
+
   bool IsGlobalPoolEmpty() {
     base::LockGuard<base::Mutex> guard(&lock_);
     return global_pool_.empty();

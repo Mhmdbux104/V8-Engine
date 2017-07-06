@@ -1788,8 +1788,9 @@ void Heap::Scavenge() {
   Address new_space_front = new_space_->ToSpaceStart();
   promotion_queue_.Initialize();
 
+  PromotionList promotion_list(1);
   Scavenger scavenger(this, IsLogging(isolate()),
-                      incremental_marking()->IsMarking());
+                      incremental_marking()->IsMarking(), &promotion_list);
   RootScavengeVisitor root_scavenge_visitor(this, &scavenger);
 
   isolate()->global_handles()->IdentifyWeakUnmodifiedObjects(
@@ -2048,12 +2049,14 @@ void Heap::VisitExternalResources(v8::ExternalResourceVisitor* visitor) {
 
 Address Heap::DoScavenge(Scavenger* scavenger, Address new_space_front) {
   ScavengeVisitor scavenge_visitor(this, scavenger);
+  PromotionList* promotion_list = scavenger->promotion_list();
   do {
     SemiSpace::AssertValidRange(new_space_front, new_space_->top());
     // The addresses new_space_front and new_space_.top() define a
     // queue of unprocessed copied objects.  Process them until the
     // queue is empty.
-    while (new_space_front != new_space_->top()) {
+    while (promotion_list->LocalPushSegmentSize(0) < 32 &&
+           new_space_front != new_space_->top()) {
       if (!Page::IsAlignedToPageSize(new_space_front)) {
         HeapObject* object = HeapObject::FromAddress(new_space_front);
         new_space_front += scavenge_visitor.Visit(object);
@@ -2064,22 +2067,12 @@ Address Heap::DoScavenge(Scavenger* scavenger, Address new_space_front) {
       }
     }
 
-    // Promote and process all the to-be-promoted objects.
-    {
-      while (!promotion_queue()->is_empty()) {
-        HeapObject* target;
-        int32_t size;
-        promotion_queue()->remove(&target, &size);
-
-        // Promoted object might be already partially visited
-        // during old space pointer iteration. Thus we search specifically
-        // for pointers to from semispace instead of looking for pointers
-        // to new space.
-        DCHECK(!target->IsMap());
-
-        IterateAndScavengePromotedObject(scavenger, target,
-                                         static_cast<int>(size));
-      }
+    ObjectAndSize object_and_size;
+    while (promotion_list->Pop(0, &object_and_size)) {
+      HeapObject* target = object_and_size.first;
+      int size = object_and_size.second;
+      DCHECK(!target->IsMap());
+      IterateAndScavengePromotedObject(scavenger, target, size);
     }
 
     // Take another spin if there are now unswept objects in new space
