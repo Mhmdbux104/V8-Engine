@@ -1418,6 +1418,55 @@ inline const char* SuspendTypeFor(SuspendFlags flags) {
   UNREACHABLE();
 }
 
+inline bool IsAwait(SuspendFlags flags) {
+  return (flags & SuspendFlags::kSuspendTypeMask) == SuspendFlags::kAwait;
+}
+
+inline bool IsAsyncGenerator(SuspendFlags flags) {
+  return (flags & SuspendFlags::kGeneratorTypeMask) ==
+         SuspendFlags::kAsyncGenerator;
+}
+
+inline bool IsAsyncGeneratorYield(SuspendFlags flags) {
+  return flags == SuspendFlags::kAsyncGeneratorYield;
+}
+
+inline bool IsAsyncGeneratorYieldStar(SuspendFlags flags) {
+  return flags == SuspendFlags::kAsyncGeneratorYieldStar;
+}
+
+inline bool IsGeneratorYield(SuspendFlags flags) {
+  return flags == SuspendFlags::kGeneratorYield;
+}
+
+inline bool IsGeneratorYieldStar(SuspendFlags flags) {
+  return flags == SuspendFlags::kGeneratorYieldStar;
+}
+
+inline bool IsInitialYield(int suspend_id, SuspendFlags flags) {
+  return suspend_id == 0 &&
+         (flags & SuspendFlags::kSuspendTypeMask) == SuspendFlags::kYield;
+}
+inline std::ostream& operator<<(std::ostream& os, SuspendFlags flags) {
+  os << "SuspendFlags::k";
+  if (IsAsyncGenerator(flags)) {
+    os << "Async";
+  }
+  os << "Generator";
+
+  switch (flags & SuspendFlags::kSuspendTypeMask) {
+    case SuspendFlags::kYield:
+      return os << "Yield";
+    case SuspendFlags::kYieldStar:
+      return os << "YieldStar";
+    case SuspendFlags::kAwait:
+      return os << "Await";
+    default:
+      break;
+  }
+  UNREACHABLE();
+}
+
 struct AssemblerDebugInfo {
   AssemblerDebugInfo(const char* name, const char* file, int line)
       : name(name), file(file), line(line) {}
