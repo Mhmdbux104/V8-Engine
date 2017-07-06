@@ -260,11 +260,11 @@ bytecodes: [
                 B(SwitchOnSmiNoFeedback), U8(10), U8(2), I8(0),
                 B(Jump), U8(8),
                 B(Ldar), R(10),
-  /*   85 S> */ B(Return),
+  /*   82 S> */ B(Return),
                 B(Ldar), R(10),
                 B(ReThrow),
                 B(LdaUndefined),
-  /*   85 S> */ B(Return),
+  /*   82 S> */ B(Return),
 ]
 constant pool: [
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["potatoes"],
@@ -555,11 +555,11 @@ bytecodes: [
                 B(SwitchOnSmiNoFeedback), U8(12), U8(2), I8(0),
                 B(Jump), U8(8),
                 B(Ldar), R(8),
-  /*  105 S> */ B(Return),
+  /*  102 S> */ B(Return),
                 B(Ldar), R(8),
                 B(ReThrow),
                 B(LdaUndefined),
-  /*  105 S> */ B(Return),
+  /*  102 S> */ B(Return),
 ]
 constant pool: [
   FIXED_ARRAY_TYPE,

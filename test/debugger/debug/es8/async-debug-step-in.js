@@ -28,8 +28,8 @@ function g() {
     function(res, rej) {
       late_resolve = res;  // B3 StepIn
     }                      // B4 StepIn
-  );
-}                      // B5 StepIn
+  );                       // B5 StepIn
+}
 
 async function f() {
   var a = 1;
@@ -37,8 +37,9 @@ async function f() {
   a +=                 // B1 StepIn
        await
              g();
-  return a;            // B6 StepIn
-}                      // B7 Continue
+  return a             // B6 StepIn
+  ;                    // B7 Continue
+}
 
 f().then(value => assertEquals(4, value));
 

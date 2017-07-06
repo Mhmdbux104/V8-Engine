@@ -10,6 +10,7 @@ function listener(event, exec_state, event_data, data) {
   if (event != Debug.DebugEvent.Break) return;
   try {
     var source = exec_state.frame(0).sourceLineText();
+    print(source);
     assertTrue(RegExp(`B${breaks++}`).test(source));
     if (/stop/.test(source)) return;
     if (/step out/.test(source)) {
