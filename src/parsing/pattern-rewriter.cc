@@ -215,9 +215,9 @@ void Parser::PatternRewriter::VisitVariableProxy(VariableProxy* pattern) {
 Variable* Parser::PatternRewriter::CreateTempVar(Expression* value) {
   auto temp = scope()->NewTemporary(ast_value_factory()->empty_string());
   if (value != nullptr) {
-    auto assignment = factory()->NewAssignment(
-        Token::ASSIGN, factory()->NewVariableProxy(temp), value,
-        kNoSourcePosition);
+    auto temp_proxy = factory()->NewVariableProxy(temp);
+    auto assignment = factory()->NewAssignment(Token::ASSIGN, temp_proxy, value,
+                                               kNoSourcePosition);
 
     block_->statements()->Add(
         factory()->NewExpressionStatement(assignment, kNoSourcePosition),
@@ -399,7 +399,7 @@ void Parser::PatternRewriter::VisitArrayLiteral(ArrayLiteral* node,
 
   auto temp = *temp_var = CreateTempVar(current_value_);
   auto iterator = CreateTempVar(factory()->NewGetIterator(
-      factory()->NewVariableProxy(temp), IteratorType::kNormal,
+      factory()->NewVariableProxy(temp), current_value_, IteratorType::kNormal,
       current_value_->position()));
   auto done =
       CreateTempVar(factory()->NewBooleanLiteral(false, kNoSourcePosition));
