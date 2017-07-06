@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9c42ff35_a1c72d2f",
+        "filename": "src/mips/deoptimizer-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-07-06T13:53:51Z",
+      "side": 1,
+      "message": "count() cannot return number greater than 16384. therefore i cannot be greater than 16384. therefore DCHECK(is_int16(i)) is always true, and this guarantees that only one instruction will be emitted for LI.",
+      "parentUuid": "2e576dfb_011043ee",
+      "revId": "dc33d028dd7ed2cca4acc27aea5de5908c7f1b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d08df25d_aa929220",
         "filename": "src/mips/deoptimizer-mips.cc",
         "patchSetId": 1
