@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b3a5424_f7e3bd7e",
+        "filename": "test/webkit/exception-for-nonobject-expected.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-06T03:19:53Z",
+      "side": 1,
+      "message": "what sort of output does this produce when the object has many properties, or nested object literals?",
+      "revId": "469b34e70d80662003fd5a39576ae613546ca419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
