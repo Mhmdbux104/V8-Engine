@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19c81679_c459cd21",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26263,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T23:53:52Z",
+      "side": 1,
+      "message": "This pattern doesn\u0027t seem ideal, but I see that it\u0027s what we already use for IteratorPrototype, so I don\u0027t want to hold up the CL on that.\n\nIn the long run it seems like it would be better to have a SetIntrinsicPrototype() method in the API.",
+      "revId": "16edb9ef08e7b5f5b7bf49dc0f9301cccd042274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
