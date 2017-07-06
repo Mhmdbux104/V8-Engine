@@ -240,7 +240,13 @@ void RecordLazyCodeStats(Code* code, Counters* counters) {
   counters->wasm_reloc_size()->Increment(code->relocation_info()->length());
 }
 
+const ValueType empty_signature_array[] = {};
+
 }  // namespace
+
+// static
+wasm::WasmExceptionSignature::UnderlyingSignature
+    wasm::WasmExceptionSignature::empty_signature_(0, 0, empty_signature_array);
 
 Handle<JSArrayBuffer> wasm::SetupArrayBuffer(Isolate* isolate,
                                              void* allocation_base,
