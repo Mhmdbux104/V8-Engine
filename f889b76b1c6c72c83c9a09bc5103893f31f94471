@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "782ee334_6a9e73ee",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "nit - could you move this to be directly above VisitBytecodes and move all the OSR functions (including the new one I suggest to pull out the \"if (OSR) block from VistiBytecodes) to be together.",
+      "range": {
+        "startLine": 606,
+        "startChar": 27,
+        "endLine": 606,
+        "endChar": 46
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c116af_af1a1d07",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "Not keen on this being a pointer argument. Could you make this a field on BytecodeGraphBuilder which is updated appropriately.",
+      "range": {
+        "startLine": 607,
+        "startChar": 4,
+        "endLine": 607,
+        "endChar": 21
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff367f5c_5aef6216",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "Do we need this extra helper? Why not just explicitly check whether the iterator is a JumpLoop and if so get the target (the saving a lot of tests argument doesn\u0027t really offset the extra complexity to me).",
+      "range": {
+        "startLine": 661,
+        "startChar": 1,
+        "endLine": 664,
+        "endChar": 28
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39d7a43d_e703632d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "Could you split the OSR branch of this code out into a separate function to make it clear what is run during OSR compared to normal compilation.",
+      "range": {
+        "startLine": 735,
+        "startChar": 2,
+        "endLine": 735,
+        "endChar": 45
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8434152e_9c09f6ba",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "is the",
+      "range": {
+        "startLine": 754,
+        "startChar": 14,
+        "endLine": 754,
+        "endChar": 17
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b25919_699584e0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "This is a bit confusing. Would it be clearer as: \"We start iterating the bytecode at the header of loop_n the OSR loop, and then we peel part of the body of loop_{n-1} following the end of loop_n.\" Is this valid?",
+      "range": {
+        "startLine": 754,
+        "startChar": 28,
+        "endLine": 755,
+        "endChar": 27
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6493327e_8fa2fe5d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "nit - move this to immediately after ProcessOsrPreludeAndSaveIterators (since that\u0027s what updates the iterator)",
+      "range": {
+        "startLine": 764,
+        "startChar": 14,
+        "endLine": 764,
+        "endChar": 39
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ea6b44_00cd0154",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "Just make source_position_iterator a field I think.",
+      "range": {
+        "startLine": 774,
+        "startChar": 42,
+        "endLine": 774,
+        "endChar": 67
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea6c2175_1d6f1696",
+        "filename": "src/compiler/bytecode-graph-builder.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "Extra \"so\" or missing words?",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ec020e_cef37f15",
+        "filename": "src/compiler/osr.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "Can you add a DCHECK(!info-\u003eis_optimizing_from_bytecode) in the OsrHelper constructor please.",
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29855f4b_03f7c9b0",
+        "filename": "test/mjsunit/compiler/osr-try.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T16:57:15Z",
+      "side": 1,
+      "message": "caught",
+      "range": {
+        "startLine": 15,
+        "startChar": 48,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "f889b76b1c6c72c83c9a09bc5103893f31f94471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
