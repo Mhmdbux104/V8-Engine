@@ -101,6 +101,10 @@ class Worklist {
     return true;
   }
 
+  size_t LocalPushSegmentSize(int task_id) {
+    return private_push_segment_[task_id]->Size();
+  }
+
   bool IsLocalEmpty(int task_id) {
     return private_pop_segment_[task_id]->IsEmpty() &&
            private_push_segment_[task_id]->IsEmpty();
