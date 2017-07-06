@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "4bd50656_f25c4862",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2347,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-06T18:09:14Z",
+      "side": 1,
+      "message": "This seems like it would make code in BytecodeGenerator a bit harder to read, due to the extra casting that would be needed.",
+      "parentUuid": "36dc9621_f1931ef7",
+      "range": {
+        "startLine": 2346,
+        "startChar": 3,
+        "endLine": 2347,
+        "endChar": 25
+      },
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a46009e1_99f1b9e6",
         "filename": "src/globals.h",
         "patchSetId": 9
@@ -68,6 +92,30 @@
       "revId": "76aad867ae3c891be7fd5028017af9546845e172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95632f7e_3a4ba1ae",
+        "filename": "src/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-06T18:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46009e1_99f1b9e6",
+      "range": {
+        "startLine": 1430,
+        "startChar": 12,
+        "endLine": 1430,
+        "endChar": 44
+      },
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "80c325eb_5c29d8fe",
+        "filename": "src/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-06T18:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65b2abba_91374c2f",
+      "range": {
+        "startLine": 1435,
+        "startChar": 0,
+        "endLine": 1435,
+        "endChar": 12
+      },
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20e575aa_c4f32175",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 9
@@ -108,6 +180,24 @@
       "revId": "76aad867ae3c891be7fd5028017af9546845e172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "697f5842_46e8bbc8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-06T18:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e575aa_c4f32175",
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +221,30 @@
       "revId": "76aad867ae3c891be7fd5028017af9546845e172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bca22be_a8cfaaa3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2921,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-06T18:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a42d08_262f19ff",
+      "range": {
+        "startLine": 2921,
+        "startChar": 25,
+        "endLine": 2921,
+        "endChar": 56
+      },
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
