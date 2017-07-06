@@ -29,6 +29,15 @@ namespace wasm {
 #else
 #define TRACE(...)
 #endif
+namespace {
+
+const char* kNameString = "name";
+const size_t kNameStringLength = 4;
+
+const char* kExceptionString = "exception";
+const size_t kExceptionStringLength = 9;
+
+}  // namespace
 
 const char* SectionName(SectionCode code) {
   switch (code) {
@@ -57,16 +66,15 @@ const char* SectionName(SectionCode code) {
     case kDataSectionCode:
       return "Data";
     case kNameSectionCode:
-      return "Name";
+      return kNameString;
+    case kExceptionSectionCode:
+      return kExceptionString;
     default:
       return "<unknown>";
   }
 }
 
 namespace {
-
-const char* kNameString = "name";
-const size_t kNameStringLength = 4;
 
 ValueType TypeOf(const WasmModule* module, const WasmInitExpr& expr) {
   switch (expr.kind) {
@@ -207,6 +215,11 @@ class WasmSectionIterator {
           strncmp(reinterpret_cast<const char*>(section_name_start),
                   kNameString, kNameStringLength) == 0) {
         section_code = kNameSectionCode;
+      } else if (FLAG_experimental_wasm_eh &&
+                 string.length() == kExceptionStringLength &&
+                 strncmp(reinterpret_cast<const char*>(section_name_start),
+                         kExceptionString, kExceptionStringLength) == 0) {
+        section_code = kExceptionSectionCode;
       }
     } else if (!IsValidSectionCode(section_code)) {
       decoder_.errorf(decoder_.pc(), "unknown section code #0x%02x",
@@ -358,6 +371,9 @@ class ModuleDecoder : public Decoder {
         break;
       case kNameSectionCode:
         DecodeNameSection();
+        break;
+      case kExceptionSectionCode:
+        DecodeExceptionSection();
         break;
       default:
         errorf(pc(), "unexpected section: %s", SectionName(section_code));
@@ -747,6 +763,17 @@ class ModuleDecoder : public Decoder {
     }
     // Skip the whole names section in the outer decoder.
     consume_bytes(static_cast<uint32_t>(end_ - start_), nullptr);
+  }
+
+  void DecodeExceptionSection() {
+    uint32_t exception_count =
+        consume_count("exception count", kV8MaxWasmExceptions);
+    for (uint32_t i = 0; ok() && i < exception_count; ++i) {
+      TRACE("DecodeExceptionSignature[%d] module+%d\n", i,
+            static_cast<int>(pc_ - start_));
+      module_->exceptions.emplace_back(
+          consume_exception_sig(module_->signature_zone.get()));
+    }
   }
 
   ModuleResult FinishDecoding(bool verify_functions = true) {
@@ -1208,6 +1235,18 @@ class ModuleDecoder : public Decoder {
     for (uint32_t i = 0; i < param_count; ++i) buffer[b++] = params[i];
 
     return new (zone) FunctionSig(return_count, param_count, buffer);
+  }
+
+  // Parses an exception signature.
+  WasmExceptionSignature consume_exception_sig(Zone* zone) {
+    uint32_t type_count =
+        consume_count("exception type count", kV8MaxWasmExceptionTypes);
+    WasmExceptionSignature::Builder builder(zone, type_count);
+    for (uint32_t i = 0; ok() && i < type_count; ++i) {
+      ValueType except_type = consume_value_type();
+      builder.AddType(except_type);
+    }
+    return builder.Build();
   }
 };
 
