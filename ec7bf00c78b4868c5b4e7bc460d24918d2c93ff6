@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0d1e03db_b92cf27c",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-06T18:41:37Z",
+      "side": 1,
+      "message": "oops done",
+      "parentUuid": "bb2ad9ab_499868f3",
+      "revId": "ec7bf00c78b4868c5b4e7bc460d24918d2c93ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84c73439_76baeaec",
         "filename": "test/message/destructuring-array-non-iterable-object-literal-complex.out",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-06T18:39:02Z",
       "side": 1,
       "message": "hmmm, I don\u0027t know if the braces really add much here. I don\u0027t think making this better is a blocker, but maybe something like `{[\u0027a\u0027]: {b: 1}, ...}` would look good, if we could convince the callprinter to print it like that. Like, printing all properties for a max of 20 characters or something like that.",
+      "revId": "ec7bf00c78b4868c5b4e7bc460d24918d2c93ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0adc6fd6_109c149b",
+        "filename": "test/message/destructuring-array-non-iterable-object-literal-complex.out",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-06T18:41:37Z",
+      "side": 1,
+      "message": "I agree that this could be improved. Will try in a follow on patch",
+      "parentUuid": "84c73439_76baeaec",
       "revId": "ec7bf00c78b4868c5b4e7bc460d24918d2c93ff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
