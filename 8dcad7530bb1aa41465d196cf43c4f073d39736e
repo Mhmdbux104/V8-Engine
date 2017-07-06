@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "875abae1_ca8d1986",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-06T21:47:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89739e8a_8a9c4c27",
+      "range": {
+        "startLine": 768,
+        "startChar": 7,
+        "endLine": 768,
+        "endChar": 26
+      },
+      "revId": "8dcad7530bb1aa41465d196cf43c4f073d39736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63844001_27145175",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "8dcad7530bb1aa41465d196cf43c4f073d39736e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "763d5a93_9a564e51",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-06T21:47:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63844001_27145175",
+      "range": {
+        "startLine": 774,
+        "startChar": 26,
+        "endLine": 774,
+        "endChar": 35
+      },
+      "revId": "8dcad7530bb1aa41465d196cf43c4f073d39736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d901e468_bad82362",
+        "filename": "src/wasm/module-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-06T21:47:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49f82937_ccce43a2",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "8dcad7530bb1aa41465d196cf43c4f073d39736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6544b69_e9502507",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "8dcad7530bb1aa41465d196cf43c4f073d39736e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e72c013d_e501e6d0",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-06T21:47:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6544b69_e9502507",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 25
+      },
+      "revId": "8dcad7530bb1aa41465d196cf43c4f073d39736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a36d2576_0e8dd9bc",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-06T21:47:05Z",
+      "side": 1,
+      "message": "Redefined to always have a non-null signature, and Build() constructs the signature (rather than passing in signature to build into).",
+      "parentUuid": "3b6674db_b8b948ef",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "8dcad7530bb1aa41465d196cf43c4f073d39736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd577569_b181ca0c",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "8dcad7530bb1aa41465d196cf43c4f073d39736e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c4b06f_3d4e446c",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-06T21:47:05Z",
+      "side": 1,
+      "message": "I agree, but was just mimicking the pattern I saw. Removing these comments.",
+      "parentUuid": "cd577569_b181ca0c",
+      "range": {
+        "startLine": 234,
+        "startChar": 60,
+        "endLine": 234,
+        "endChar": 61
+      },
+      "revId": "8dcad7530bb1aa41465d196cf43c4f073d39736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
