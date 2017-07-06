@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7644c44_d3191f28",
+        "filename": "test/inspector/debugger/break-locations-var-init-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-07-06T19:29:12Z",
+      "side": 1,
+      "message": "Why this one?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e2f9ee_12bf1e0b",
+        "filename": "test/inspector/debugger/for-of-loops-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-07-06T19:29:12Z",
+      "side": 1,
+      "message": "This is nice!",
+      "range": {
+        "startLine": 24,
+        "startChar": 55,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caafb742_03406eb7",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-07-06T19:29:12Z",
+      "side": 1,
+      "message": "Why both of these?",
+      "range": {
+        "startLine": 67,
+        "startChar": 105,
+        "endLine": 67,
+        "endChar": 108
+      },
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "496674a3_289c3abb",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-07-06T19:29:12Z",
+      "side": 1,
+      "message": "And here?",
+      "range": {
+        "startLine": 264,
+        "startChar": 20,
+        "endLine": 264,
+        "endChar": 23
+      },
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af36f9f_a458fb7b",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-master-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-07-06T19:29:12Z",
+      "side": 1,
+      "message": "It\u0027s interesting there is no break position here. What happens if I step over the for loop?",
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eee4b09_0294f965",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-master-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-07-06T19:29:12Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de931f84_817d0f7a",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-master-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-07-06T19:29:12Z",
+      "side": 1,
+      "message": "This one has two positions.",
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
