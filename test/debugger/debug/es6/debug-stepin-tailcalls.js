@@ -12,9 +12,9 @@ var breaks = 0;
 
 function f(x) {
   if (x > 0) {            // B3 B5 B7 B9
-    return f(x - 1);      // B4 B6 B8
+    return f(x - 1);      // B4 B6 B8 B10
   }
-}                         // B10
+}
 
 function g(x) {
   return f(x);            // B2

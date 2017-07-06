@@ -37,8 +37,9 @@ async function f() {
   a +=                 // B1 StepIn
        await
              g();
-  return a;            // B3 StepNext
-}                      // B4 Continue
+  return a             // B3 StepNext
+  ;                    // B4 Continue
+}
 
 f();
 
