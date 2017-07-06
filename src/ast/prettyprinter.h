@@ -21,6 +21,8 @@ class CallPrinter final : public AstVisitor<CallPrinter> {
   // string.
   Handle<String> Print(FunctionLiteral* program, int position);
 
+  bool IsIteratorError() const;
+
 // Individual nodes
 #define DECLARE_VISIT(type) void Visit##type(type* node);
   AST_NODE_LIST(DECLARE_VISIT)
@@ -39,6 +41,7 @@ class CallPrinter final : public AstVisitor<CallPrinter> {
   bool found_;
   bool done_;
   bool is_user_js_;
+  bool is_iterator_error_;
 
   DEFINE_AST_VISITOR_SUBCLASS_MEMBERS();
 
