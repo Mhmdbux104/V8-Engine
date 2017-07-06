@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0af16820_dd2eda34",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T15:21:45Z",
+      "side": 1,
+      "message": "I don\u0027t think we need macro magic for this (even when we have a whole two different dispatcher job types :).",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 66
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9753b14d_aed06373",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T15:21:45Z",
+      "side": 1,
+      "message": "I think the context stuff should just move into UnoptimizedCompilerDispatcherJob\u0027s StepNextOnMainThread. I\u0027m not sure we will need it for optimized compiler jobs (and we might be able to remove it depending on what we do with background IIFE compile tasks anyway).",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02734406_a8abd09d",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T15:21:45Z",
+      "side": 1,
+      "message": "Could you do this now\u003e?  - e.g., use AsUnoptimizedCompilerDispatcherJob() casting function and move these to UnoptimizedCompilerDispatcherJob ?",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb9890d1_72dc9270",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T15:21:45Z",
+      "side": 1,
+      "message": "Could these be somehow non-virtual (either an extra field in the base class or have the status_ field be here with known constants for failed and finished)?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b3f2e5_6ac0b491",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T15:21:45Z",
+      "side": 1,
+      "message": "Any idea why is this needed here? Was it the friend test thing you removed?",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
