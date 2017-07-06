@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae20ca32_6723ec12",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-06T23:36:42Z",
+      "side": 1,
+      "message": "Could you declare this:\n\nconstexpr char[] kNameString \u003d \"name\";\n\nand use sizeof(kNameString) instead of hand-defining another constant? (I realize this is a pre-existing code pattern here.)",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "efcc05923436422b2c698cf384dd04b6e9d4bef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8264ff8a_4f9405f7",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-06T23:36:42Z",
+      "side": 1,
+      "message": "I\u0027m sorry I didn\u0027t quite grok the structure of your patch at first. Would it be a problem if we don\u0027t have this class and just store Signature\u003cValueType\u003e instances (AKA FunctionSig\u0027s) like we do for the module signatures?\n\nAlso, it seems like consume_exception_sig should look a lot like consume_sig (and perhaps some common code could be factored out, or the functions combined.)",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "revId": "efcc05923436422b2c698cf384dd04b6e9d4bef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
