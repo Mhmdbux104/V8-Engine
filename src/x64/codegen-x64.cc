@@ -17,7 +17,7 @@ namespace internal {
 // Platform-specific RuntimeCallHelper functions.
 
 void StubRuntimeCallHelper::BeforeCall(MacroAssembler* masm) const {
-  masm->EnterFrame(StackFrame::INTERNAL);
+  masm->TurboAssembler::EnterFrame(StackFrame::INTERNAL);
   DCHECK(!masm->has_frame());
   masm->set_has_frame(true);
 }

@@ -142,7 +142,6 @@ class Node;
 
 static const int kHasReturnedMinusZeroSentinel = 1;
 
-// Stub is base classes of all stubs.
 class CodeStub : public ZoneObject {
  public:
   enum Major {
@@ -178,6 +177,7 @@ class CodeStub : public ZoneObject {
   static const char* MajorName(Major major_key);
 
   explicit CodeStub(Isolate* isolate) : minor_key_(0), isolate_(isolate) {}
+  // XXX Don't add any code to the destructor.
   virtual ~CodeStub() {}
 
   static void GenerateStubsAheadOfTime(Isolate* isolate);
@@ -1426,8 +1426,8 @@ class ProfileEntryHookStub : public PlatformCodeStub {
   bool SometimesSetsUpAFrame() override { return false; }
 
   // Generates a call to the entry hook if it's enabled.
-  static void MaybeCallEntryHook(MacroAssembler* masm);
-  static void MaybeCallEntryHookDelayed(MacroAssembler* masm, Zone* zone);
+  static void MaybeCallEntryHook(MacroAssembler* tasm);
+  static void MaybeCallEntryHookDelayed(TurboAssembler* tasm, Zone* zone);
 
  private:
   static void EntryHookTrampoline(intptr_t function,

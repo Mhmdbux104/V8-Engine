@@ -510,7 +510,6 @@ void FullCodeGenerator::AccumulatorValueContext::Plug(
   }
 }
 
-
 void FullCodeGenerator::StackValueContext::Plug(Handle<Object> lit) const {
   // Immediates cannot be pushed directly.
   if (lit->IsHeapObject()) {
