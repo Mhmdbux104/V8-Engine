@@ -20,10 +20,10 @@ function testFunction() {
   var b = |_|obj1.a;
   |_|(async function asyncF() {
     let r = |_|await Promise.|C|resolve(42);
-    |_|return r;
+    |_|return r;|R|
   |R|})|C|();
-  |_|return promise;
-|R|}
+  |_|return promise;|R|
+}
 
 (anonymous) (expr.js:0:0)
 
