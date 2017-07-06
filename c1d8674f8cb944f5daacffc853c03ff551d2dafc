@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "f66510d2_fb587af7",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-06T17:17:20Z",
+      "side": 1,
+      "message": "this is referring to how CallPrinter would not know if the failed GetIterator call referred to `iterable[Symbol.asyncIterator]()` or `iterable[Symbol.iterator]()`, since GetIterator with hint type \"async\" can call both methods.\n\nSince the reported error is different now, it\u0027s a moot point and better to just remove the comment.",
+      "parentUuid": "88a45f73_effddb23",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57df4bd6_061059cf",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 5
