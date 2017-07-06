@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ddb52cb_e15c50a9",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001040
+      },
+      "writtenOn": "2017-07-06T19:29:20Z",
+      "side": 1,
+      "message": "Maybe leave a TODO(crbug.com/700928) so that people know to come back and remove this when the macOS bug is fixed?",
+      "revId": "a9724237c4f0c564454b01e0099fc9251dff2979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
