@@ -105,6 +105,24 @@
       "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a5fec3e_34b3e028",
+        "filename": "test/message/paren_in_arg_string.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-07-06T11:01:41Z",
+      "side": 1,
+      "message": "OK, if all these other cases have a similar error, this regression does not seem so serious, and it doesn\u0027t seem like it needs to block this patch. The stack trace does include where the function constructor was called, anyway.",
+      "parentUuid": "79f2bb48_3681140b",
+      "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
