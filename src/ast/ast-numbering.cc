@@ -233,6 +233,13 @@ void AstNumberingVisitor::VisitReturnStatement(ReturnStatement* node) {
 void AstNumberingVisitor::VisitSuspend(Suspend* node) {
   node->set_suspend_id(suspend_count_);
   suspend_count_++;
+
+  if (node->IsAsyncGeneratorYield()) {
+    // Add an extra suspend id for Await, inserted as part of the `return`
+    // resumption.
+    suspend_count_++;
+  }
+
   IncrementNodeCount();
   Visit(node->expression());
 }

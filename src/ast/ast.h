@@ -2312,8 +2312,12 @@ class Suspend : public Expression {
   }
   inline bool IsNonInitialAsyncGeneratorYield() const {
     // Return true if is_async_generator() && !is_await() && yield_id() > 0
-    return suspend_id() > 0 && (flags() & SuspendFlags::kAsyncGeneratorAwait) ==
-                                   SuspendFlags::kAsyncGenerator;
+    return suspend_id() > 0 && IsAsyncGeneratorYield();
+  }
+  inline bool IsAsyncGeneratorYield() const {
+    // Return true if is_async_generator() && !is_await()
+    return (flags() & SuspendFlags::kAsyncGeneratorAwait) ==
+           SuspendFlags::kAsyncGenerator;
   }
   inline bool IsNonInitialGeneratorYield() const {
     // Return true if is_generator() && !is_await() && yield_id() > 0

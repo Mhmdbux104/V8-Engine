@@ -2665,8 +2665,9 @@ void BytecodeGenerator::BuildAbruptResume(Suspend* expr) {
 
   // Now dispatch on resume mode.
   STATIC_ASSERT(JSGeneratorObject::kNext + 1 == JSGeneratorObject::kReturn);
+  int num_cases = expr->is_await() ? 1 : 2;
   BytecodeJumpTable* jump_table =
-      builder()->AllocateJumpTable(2, JSGeneratorObject::kNext);
+      builder()->AllocateJumpTable(num_cases, JSGeneratorObject::kNext);
 
   builder()->SwitchOnSmiNoFeedback(jump_table);
 
@@ -2683,13 +2684,13 @@ void BytecodeGenerator::BuildAbruptResume(Suspend* expr) {
     }
   }
 
-  {
+  if (!expr->is_await()) {
     // Resume with return.
     builder()->Bind(jump_table, JSGeneratorObject::kReturn);
     builder()->LoadAccumulatorWithRegister(input);
     if (expr->is_async_generator()) {
       // Async generator methods will produce the iter result object.
-      execution_control()->AsyncReturnAccumulator();
+      BuildAsyncGeneratorResumeReturn(expr, input);
     } else {
       execution_control()->ReturnAccumulator();
     }
@@ -2699,6 +2700,93 @@ void BytecodeGenerator::BuildAbruptResume(Suspend* expr) {
     // Resume with next.
     builder()->Bind(jump_table, JSGeneratorObject::kNext);
     builder()->LoadAccumulatorWithRegister(input);
+  }
+}
+
+void BytecodeGenerator::BuildAsyncGeneratorResumeReturn(Suspend* expr,
+                                                        Register input) {
+  DCHECK(expr->IsAsyncGeneratorYield());
+
+  int await_id = expr->suspend_id() + 1;
+  RegisterList registers(0, register_allocator()->next_register_index());
+
+  {  // Await(input) and suspend.
+    RegisterAllocationScope register_scope(this);
+
+    // Save context, registers, and state. Then return.
+    builder()
+        ->LoadLiteral(Smi::FromInt(await_id))
+        .SuspendGenerator(generator_object_, registers,
+                          SuspendFlags::kAsyncGeneratorAwait);
+
+    // Perform the Await.
+    RegisterList args = register_allocator()->NewRegisterList(3);
+    Register receiver = args[0];
+    Register generator = args[1];
+    Register value = args[2];
+
+    int context_index = Context::ASYNC_GENERATOR_AWAIT_CAUGHT;
+    if (is_await_uncaught()) {
+      context_index = Context::ASYNC_GENERATOR_AWAIT_UNCAUGHT;
+    }
+
+    builder()->LoadUndefined();
+    builder()->StoreAccumulatorInRegister(receiver);
+    builder()->MoveRegister(generator_object_, generator);
+    builder()->MoveRegister(input, value);
+    builder()->CallJSRuntime(context_index, args);
+    builder()->Return();  // Hard return (ignore any finally blocks).
+  }
+
+  builder()->Bind(generator_jump_table_, await_id);
+
+  {  // Resume the generator again for returning.
+    RegisterAllocationScope register_scope(this);
+
+    // Clobbers all registers.
+    builder()->RestoreGeneratorRegisters(generator_object_, registers);
+
+    // Update state to indicate that we have finished resuming. Loop headers
+    // rely on this.
+    builder()
+        ->LoadLiteral(Smi::FromInt(JSGeneratorObject::kGeneratorExecuting))
+        .StoreAccumulatorInRegister(generator_state_);
+
+    Register input = register_allocator()->NewRegister();
+
+    builder()->CallRuntime(
+        Runtime::kInlineAsyncGeneratorGetAwaitInputOrDebugPos,
+        generator_object_);
+    builder()->StoreAccumulatorInRegister(input);
+    builder()->CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
+                           generator_object_);
+
+    // Now dispatch on resume mode.
+    STATIC_ASSERT(JSGeneratorObject::kNext + 1 == JSGeneratorObject::kReturn);
+    BytecodeJumpTable* jump_table =
+        builder()->AllocateJumpTable(1, JSGeneratorObject::kNext);
+
+    builder()->SwitchOnSmiNoFeedback(jump_table);
+
+    {
+      // Resume with throw (reject handler).
+      // TODO(leszeks): Add a debug-only check that the accumulator is
+      // JSGeneratorObject::kThrow.
+      builder()->SetExpressionPosition(expr);
+      builder()->LoadAccumulatorWithRegister(input);
+      if (expr->rethrow_on_exception()) {
+        builder()->ReThrow();
+      } else {
+        builder()->Throw();
+      }
+    }
+
+    {
+      // Resume with next (resolve handler).
+      builder()->Bind(jump_table, JSGeneratorObject::kNext);
+      builder()->LoadAccumulatorWithRegister(input);
+      execution_control()->AsyncReturnAccumulator();
+    }
   }
 }
 
