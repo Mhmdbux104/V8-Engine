@@ -280,20 +280,20 @@ std::unique_ptr<V8StackTrace> V8InspectorImpl::captureStackTrace(
   return m_debugger->captureStackTrace(fullStack);
 }
 
-void V8InspectorImpl::asyncTaskScheduled(const StringView& taskName, void* task,
-                                         bool recurring) {
+void V8InspectorImpl::asyncTaskScheduled(const StringView& taskName,
+                                         TaskId task, bool recurring) {
   m_debugger->asyncTaskScheduled(taskName, task, recurring);
 }
 
-void V8InspectorImpl::asyncTaskCanceled(void* task) {
+void V8InspectorImpl::asyncTaskCanceled(TaskId task) {
   m_debugger->asyncTaskCanceled(task);
 }
 
-void V8InspectorImpl::asyncTaskStarted(void* task) {
+void V8InspectorImpl::asyncTaskStarted(TaskId task) {
   m_debugger->asyncTaskStarted(task);
 }
 
-void V8InspectorImpl::asyncTaskFinished(void* task) {
+void V8InspectorImpl::asyncTaskFinished(TaskId task) {
   m_debugger->asyncTaskFinished(task);
 }
 
@@ -359,6 +359,24 @@ void V8InspectorImpl::forEachSession(
     auto sessionIt = it->second.find(sessionId);
     if (sessionIt != it->second.end()) callback(sessionIt->second);
   }
+}
+
+// Legacy overloads taking a void* task id.
+void V8Inspector::asyncTaskScheduled(const StringView& taskName, void* task,
+                                     bool recurring) {
+  asyncTaskScheduled(taskName, TaskId{task}, recurring);
+}
+
+void V8Inspector::asyncTaskCanceled(void* task) {
+  asyncTaskCanceled(TaskId{task});
+}
+
+void V8Inspector::asyncTaskStarted(void* task) {
+  asyncTaskStarted(TaskId{task});
+}
+
+void V8Inspector::asyncTaskFinished(void* task) {
+  asyncTaskFinished(TaskId{task});
 }
 
 }  // namespace v8_inspector

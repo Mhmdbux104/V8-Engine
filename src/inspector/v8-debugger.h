@@ -99,11 +99,11 @@ class V8Debugger : public v8::debug::DebugDelegate {
   v8::MaybeLocal<v8::Array> internalProperties(v8::Local<v8::Context>,
                                                v8::Local<v8::Value>);
 
-  void asyncTaskScheduled(const StringView& taskName, void* task,
+  void asyncTaskScheduled(const StringView& taskName, TaskId task,
                           bool recurring);
-  void asyncTaskCanceled(void* task);
-  void asyncTaskStarted(void* task);
-  void asyncTaskFinished(void* task);
+  void asyncTaskCanceled(TaskId task);
+  void asyncTaskStarted(TaskId task);
+  void asyncTaskFinished(TaskId task);
   void allAsyncTasksCanceled();
 
   void muteScriptParsedEvents();
@@ -149,17 +149,17 @@ class V8Debugger : public v8::debug::DebugDelegate {
   v8::MaybeLocal<v8::Value> generatorScopes(v8::Local<v8::Context>,
                                             v8::Local<v8::Value>);
 
-  void asyncTaskCreatedForStack(void* task, void* parentTask);
-  void asyncTaskScheduledForStack(const String16& taskName, void* task,
+  void asyncTaskCreatedForStack(TaskId task, TaskId parentTask);
+  void asyncTaskScheduledForStack(const String16& taskName, TaskId task,
                                   bool recurring);
-  void asyncTaskCanceledForStack(void* task);
-  void asyncTaskStartedForStack(void* task);
-  void asyncTaskFinishedForStack(void* task);
+  void asyncTaskCanceledForStack(TaskId task);
+  void asyncTaskStartedForStack(TaskId task);
+  void asyncTaskFinishedForStack(TaskId task);
 
-  void asyncTaskCandidateForStepping(void* task);
-  void asyncTaskStartedForStepping(void* task);
-  void asyncTaskFinishedForStepping(void* task);
-  void asyncTaskCanceledForStepping(void* task);
+  void asyncTaskCandidateForStepping(TaskId task);
+  void asyncTaskStartedForStepping(TaskId task);
+  void asyncTaskFinishedForStepping(TaskId task);
+  void asyncTaskCanceledForStepping(TaskId task);
 
   // v8::debug::DebugEventListener implementation.
   void PromiseEventOccurred(v8::debug::PromiseDebugActionType type, int id,
@@ -197,16 +197,16 @@ class V8Debugger : public v8::debug::DebugDelegate {
   std::unique_ptr<V8StackTraceImpl> m_continueToLocationStack;
 
   using AsyncTaskToStackTrace =
-      protocol::HashMap<void*, std::weak_ptr<AsyncStackTrace>>;
+      protocol::HashMap<TaskId, std::weak_ptr<AsyncStackTrace>>;
   AsyncTaskToStackTrace m_asyncTaskStacks;
   AsyncTaskToStackTrace m_asyncTaskCreationStacks;
-  protocol::HashSet<void*> m_recurringTasks;
-  protocol::HashMap<void*, void*> m_parentTask;
+  protocol::HashSet<TaskId> m_recurringTasks;
+  protocol::HashMap<TaskId, TaskId> m_parentTask;
 
   int m_maxAsyncCallStacks;
   int m_maxAsyncCallStackDepth;
 
-  std::vector<void*> m_currentTasks;
+  std::vector<TaskId> m_currentTasks;
   std::vector<std::shared_ptr<AsyncStackTrace>> m_currentAsyncParent;
   std::vector<std::shared_ptr<AsyncStackTrace>> m_currentAsyncCreation;
 
@@ -218,7 +218,7 @@ class V8Debugger : public v8::debug::DebugDelegate {
   std::map<int, std::weak_ptr<StackFrame>> m_framesCache;
 
   protocol::HashMap<V8DebuggerAgentImpl*, int> m_maxAsyncCallStackDepthMap;
-  void* m_taskWithScheduledBreak = nullptr;
+  TaskId m_taskWithScheduledBreak;
 
   std::unique_ptr<ScheduleStepIntoAsyncCallback> m_stepIntoAsyncCallback;
   bool m_breakRequested = false;

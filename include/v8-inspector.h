@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <cctype>
 
+#include <functional>  // std::hash
 #include <memory>
 
 #include "v8.h"  // NOLINT(build/include)
@@ -32,6 +33,8 @@ class Domain;
 }
 }
 }  // namespace protocol
+
+class V8Debugger;
 
 class V8_EXPORT StringView {
  public:
@@ -213,6 +216,31 @@ class V8_EXPORT V8InspectorClient {
   virtual bool canExecuteScripts(int contextGroupId) { return true; }
 };
 
+class TaskId {
+ public:
+  // |value| needs to be less than 2**62.
+  explicit TaskId(uint64_t value);
+  // |value| needs to be 2-byte aligned.
+  template <typename T>
+  explicit TaskId(T* value);
+  TaskId();
+
+  bool operator==(const TaskId& other) const;
+  bool operator!=(const TaskId& other) const;
+  operator bool() const;
+
+ private:
+  static TaskId ForPromise(uint64_t promiseId);
+
+  static constexpr uint64_t kPointerFlag = 1;
+  static constexpr uint64_t kPromiseFlag = 2;
+
+  uint64_t m_value;
+
+  friend class V8Debugger;
+  friend struct std::hash<TaskId>;
+};
+
 class V8_EXPORT V8Inspector {
  public:
   static std::unique_ptr<V8Inspector> create(v8::Isolate*, V8InspectorClient*);
@@ -228,12 +256,19 @@ class V8_EXPORT V8Inspector {
   virtual void idleFinished() = 0;
 
   // Async stack traces instrumentation.
-  virtual void asyncTaskScheduled(const StringView& taskName, void* task,
+  virtual void asyncTaskScheduled(const StringView& taskName, TaskId task,
                                   bool recurring) = 0;
-  virtual void asyncTaskCanceled(void* task) = 0;
-  virtual void asyncTaskStarted(void* task) = 0;
-  virtual void asyncTaskFinished(void* task) = 0;
+  virtual void asyncTaskCanceled(TaskId task) = 0;
+  virtual void asyncTaskStarted(TaskId task) = 0;
+  virtual void asyncTaskFinished(TaskId task) = 0;
   virtual void allAsyncTasksCanceled() = 0;
+
+  // Legacy overloads taking a void* task id.
+  virtual void asyncTaskScheduled(const StringView& taskName, void* task,
+                                  bool recurring);
+  virtual void asyncTaskCanceled(void* task);
+  virtual void asyncTaskStarted(void* task);
+  virtual void asyncTaskFinished(void* task);
 
   // Exceptions instrumentation.
   virtual unsigned exceptionThrown(
@@ -262,6 +297,35 @@ class V8_EXPORT V8Inspector {
   virtual std::unique_ptr<V8StackTrace> captureStackTrace(bool fullStack) = 0;
 };
 
+inline TaskId::TaskId(uint64_t value) : m_value(value << 2) {}
+template <typename T>
+inline TaskId::TaskId(T* value)
+    : m_value(kPointerFlag | reinterpret_cast<uint64_t>(value)) {}
+inline TaskId::TaskId() : m_value(0) {}
+inline bool TaskId::operator==(const TaskId& other) const {
+  return m_value == other.m_value;
+}
+inline bool TaskId::operator!=(const TaskId& other) const {
+  return m_value != other.m_value;
+}
+inline TaskId::operator bool() const { return m_value != 0; }
+inline TaskId TaskId::ForPromise(uint64_t promiseId) {
+  TaskId id(promiseId);
+  id.m_value |= kPromiseFlag;
+  return id;
+}
+
 }  // namespace v8_inspector
+
+namespace std {
+
+template <>
+struct hash<v8_inspector::TaskId> {
+  typedef v8_inspector::TaskId argument_type;
+  typedef uint64_t result_type;
+  result_type operator()(const argument_type& s) const { return s.m_value; }
+};
+
+}  // namespace std
 
 #endif  // V8_V8_INSPECTOR_H_

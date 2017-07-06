@@ -54,10 +54,10 @@ class IsolateData : public v8_inspector::V8InspectorClient {
                                     const v8_inspector::StringView& reason,
                                     const v8_inspector::StringView& details);
   void CancelPauseOnNextStatement(int context_group_id);
-  void AsyncTaskScheduled(const v8_inspector::StringView& name, void* task,
-                          bool recurring);
-  void AsyncTaskStarted(void* task);
-  void AsyncTaskFinished(void* task);
+  void AsyncTaskScheduled(const v8_inspector::StringView& name,
+                          v8_inspector::TaskId task, bool recurring);
+  void AsyncTaskStarted(v8_inspector::TaskId task);
+  void AsyncTaskFinished(v8_inspector::TaskId task);
   void AddInspectedObject(int session_id, v8::Local<v8::Value> object);
 
   // Test utilities.

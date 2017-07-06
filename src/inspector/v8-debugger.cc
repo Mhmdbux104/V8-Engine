@@ -190,7 +190,7 @@ void V8Debugger::disable() {
   m_debuggerScript.Reset();
   m_debuggerContext.Reset();
   allAsyncTasksCanceled();
-  m_taskWithScheduledBreak = nullptr;
+  m_taskWithScheduledBreak = TaskId{};
   m_wasmTranslation.Clear();
   v8::debug::SetDebugDelegate(m_isolate, nullptr);
   v8::debug::SetOutOfMemoryCallback(m_isolate, nullptr, nullptr);
@@ -768,9 +768,9 @@ void V8Debugger::PromiseEventOccurred(v8::debug::PromiseDebugActionType type,
                                       bool createdByUser) {
   // Async task events from Promises are given misaligned pointers to prevent
   // from overlapping with other Blink task identifiers.
-  void* task = reinterpret_cast<void*>(id * 2 + 1);
-  void* parentTask =
-      parentId ? reinterpret_cast<void*>(parentId * 2 + 1) : nullptr;
+  TaskId task = TaskId::ForPromise(id);
+  TaskId parentTask;
+  if (parentId) parentTask = TaskId::ForPromise(parentId);
   switch (type) {
     case v8::debug::kDebugPromiseCreated:
       asyncTaskCreatedForStack(task, parentTask);
@@ -968,7 +968,7 @@ void V8Debugger::setAsyncCallStackDepth(V8DebuggerAgentImpl* agent, int depth) {
   if (!maxAsyncCallStackDepth) allAsyncTasksCanceled();
 }
 
-void V8Debugger::asyncTaskCreatedForStack(void* task, void* parentTask) {
+void V8Debugger::asyncTaskCreatedForStack(TaskId task, TaskId parentTask) {
   if (!m_maxAsyncCallStackDepth) return;
   if (parentTask) m_parentTask[task] = parentTask;
   v8::HandleScope scope(m_isolate);
@@ -984,29 +984,29 @@ void V8Debugger::asyncTaskCreatedForStack(void* task, void* parentTask) {
   }
 }
 
-void V8Debugger::asyncTaskScheduled(const StringView& taskName, void* task,
+void V8Debugger::asyncTaskScheduled(const StringView& taskName, TaskId task,
                                     bool recurring) {
   asyncTaskScheduledForStack(toString16(taskName), task, recurring);
   asyncTaskCandidateForStepping(task);
 }
 
-void V8Debugger::asyncTaskCanceled(void* task) {
+void V8Debugger::asyncTaskCanceled(TaskId task) {
   asyncTaskCanceledForStack(task);
   asyncTaskCanceledForStepping(task);
 }
 
-void V8Debugger::asyncTaskStarted(void* task) {
+void V8Debugger::asyncTaskStarted(TaskId task) {
   asyncTaskStartedForStack(task);
   asyncTaskStartedForStepping(task);
 }
 
-void V8Debugger::asyncTaskFinished(void* task) {
+void V8Debugger::asyncTaskFinished(TaskId task) {
   asyncTaskFinishedForStack(task);
   asyncTaskFinishedForStepping(task);
 }
 
 void V8Debugger::asyncTaskScheduledForStack(const String16& taskName,
-                                            void* task, bool recurring) {
+                                            TaskId task, bool recurring) {
   if (!m_maxAsyncCallStackDepth) return;
   v8::HandleScope scope(m_isolate);
   std::shared_ptr<AsyncStackTrace> asyncStack =
@@ -1021,7 +1021,7 @@ void V8Debugger::asyncTaskScheduledForStack(const String16& taskName,
   }
 }
 
-void V8Debugger::asyncTaskCanceledForStack(void* task) {
+void V8Debugger::asyncTaskCanceledForStack(TaskId task) {
   if (!m_maxAsyncCallStackDepth) return;
   m_asyncTaskStacks.erase(task);
   m_recurringTasks.erase(task);
@@ -1029,7 +1029,7 @@ void V8Debugger::asyncTaskCanceledForStack(void* task) {
   m_asyncTaskCreationStacks.erase(task);
 }
 
-void V8Debugger::asyncTaskStartedForStack(void* task) {
+void V8Debugger::asyncTaskStartedForStack(TaskId task) {
   if (!m_maxAsyncCallStackDepth) return;
   // Needs to support following order of events:
   // - asyncTaskScheduled
@@ -1061,7 +1061,7 @@ void V8Debugger::asyncTaskStartedForStack(void* task) {
   }
 }
 
-void V8Debugger::asyncTaskFinishedForStack(void* task) {
+void V8Debugger::asyncTaskFinishedForStack(TaskId task) {
   if (!m_maxAsyncCallStackDepth) return;
   // We could start instrumenting half way and the stack is empty.
   if (!m_currentTasks.size()) return;
@@ -1077,7 +1077,7 @@ void V8Debugger::asyncTaskFinishedForStack(void* task) {
   }
 }
 
-void V8Debugger::asyncTaskCandidateForStepping(void* task) {
+void V8Debugger::asyncTaskCandidateForStepping(TaskId task) {
   if (!m_stepIntoAsyncCallback) return;
   DCHECK(m_targetContextGroupId);
   if (currentContextGroupId() != m_targetContextGroupId) return;
@@ -1087,22 +1087,22 @@ void V8Debugger::asyncTaskCandidateForStepping(void* task) {
   m_stepIntoAsyncCallback.reset();
 }
 
-void V8Debugger::asyncTaskStartedForStepping(void* task) {
+void V8Debugger::asyncTaskStartedForStepping(TaskId task) {
   if (m_breakRequested) return;
   if (task != m_taskWithScheduledBreak) return;
   v8::debug::DebugBreak(m_isolate);
 }
 
-void V8Debugger::asyncTaskFinishedForStepping(void* task) {
+void V8Debugger::asyncTaskFinishedForStepping(TaskId task) {
   if (task != m_taskWithScheduledBreak) return;
-  m_taskWithScheduledBreak = nullptr;
+  m_taskWithScheduledBreak = TaskId{};
   if (m_breakRequested) return;
   v8::debug::CancelDebugBreak(m_isolate);
 }
 
-void V8Debugger::asyncTaskCanceledForStepping(void* task) {
+void V8Debugger::asyncTaskCanceledForStepping(TaskId task) {
   if (task != m_taskWithScheduledBreak) return;
-  m_taskWithScheduledBreak = nullptr;
+  m_taskWithScheduledBreak = TaskId{};
 }
 
 void V8Debugger::allAsyncTasksCanceled() {

@@ -183,9 +183,9 @@ void RunAsyncTask(TaskRunner* task_runner, const char* task_name,
     virtual ~AsyncTask() = default;
     bool is_priority_task() override { return inner_->is_priority_task(); }
     void Run(IsolateData* data) override {
-      data->AsyncTaskStarted(inner_.get());
+      data->AsyncTaskStarted(v8_inspector::TaskId{inner_.get()});
       inner_->Run(data);
-      data->AsyncTaskFinished(inner_.get());
+      data->AsyncTaskFinished(v8_inspector::TaskId{inner_.get()});
     }
 
    private:
@@ -196,7 +196,7 @@ void RunAsyncTask(TaskRunner* task_runner, const char* task_name,
   task_runner->data()->AsyncTaskScheduled(
       v8_inspector::StringView(reinterpret_cast<const uint8_t*>(task_name),
                                strlen(task_name)),
-      task, false);
+      v8_inspector::TaskId{task}, false);
   task_runner->Append(new AsyncTask(task));
 }
 

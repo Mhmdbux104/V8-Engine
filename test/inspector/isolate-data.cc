@@ -184,15 +184,16 @@ void IsolateData::CancelPauseOnNextStatement(int context_group_id) {
 }
 
 void IsolateData::AsyncTaskScheduled(const v8_inspector::StringView& name,
-                                     void* task, bool recurring) {
+                                     v8_inspector::TaskId task,
+                                     bool recurring) {
   inspector_->asyncTaskScheduled(name, task, recurring);
 }
 
-void IsolateData::AsyncTaskStarted(void* task) {
+void IsolateData::AsyncTaskStarted(v8_inspector::TaskId task) {
   inspector_->asyncTaskStarted(task);
 }
 
-void IsolateData::AsyncTaskFinished(void* task) {
+void IsolateData::AsyncTaskFinished(v8_inspector::TaskId task) {
   inspector_->asyncTaskFinished(task);
 }
 
