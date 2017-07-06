@@ -112,6 +112,55 @@ struct WasmGlobal {
   bool exported;         // true if exported.
 };
 
+// Representation of the type signature of an exception.
+struct ExceptionSignature {
+  ExceptionSignature() {}
+
+  size_t TypeCount() const {
+    DCHECK_NOT_NULL(sig_);
+    return sig_->parameter_count();
+  }
+
+  ValueType GetType(size_t index) const {
+    DCHECK_NOT_NULL(sig_);
+    return sig_->GetParam(index);
+  }
+
+  base::iterator_range<const ValueType*> types() const {
+    DCHECK_NOT_NULL(sig_);
+    return sig_->parameters();
+  }
+
+  bool Equals(const ExceptionSignature& that) const {
+    DCHECK_NOT_NULL(sig_);
+    DCHECK_NOT_NULL(that.sig_);
+    return sig_->Equals(that.sig_);
+  }
+
+  struct Builder {
+    Builder(ExceptionSignature& sig, Zone* zone, size_t type_count)
+        : builder_(zone, 0, type_count), sig_(&sig.sig_) {}
+
+    void AddType(ValueType ty) { builder_.AddParam(ty); }
+
+    void Build() { *sig_ = builder_.Build(); }
+
+   private:
+    Signature<ValueType>::Builder builder_;
+    Signature<ValueType>** sig_;
+  };
+
+ private:
+  Signature<ValueType>* sig_;
+};
+
+// Static repressentation of a wasm exception declaration.
+struct WasmException {
+  WasmException() {}
+
+  ExceptionSignature sig;  // type signature of the exception.
+};
+
 // Static representation of a wasm data segment.
 struct WasmDataSegment {
   WasmInitExpr dest_addr;  // destination memory address of the data.
@@ -182,6 +231,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
   std::vector<WasmIndirectFunctionTable> function_tables;  // function tables.
   std::vector<WasmImport> import_table;        // import table.
   std::vector<WasmExport> export_table;        // export table.
+  std::vector<WasmException> exceptions;       // exceptions of this module.
   std::vector<WasmTableInit> table_inits;      // initializations of tables
 
   WasmModule() : WasmModule(nullptr) {}

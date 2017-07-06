@@ -34,6 +34,7 @@ enum SectionCode : int8_t {
   kCodeSectionCode = 10,     // Function code
   kDataSectionCode = 11,     // Data segments
   kNameSectionCode = 12,     // Name section (encoded as a string)
+  kExceptSectionCode = 13,   // Exception section (encoded as a string)
 
   // Helper values
   kFirstSectionInModule = kTypeSectionCode,
