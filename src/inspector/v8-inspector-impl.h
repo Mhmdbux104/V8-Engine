@@ -88,11 +88,11 @@ class V8InspectorImpl : public V8Inspector {
   std::unique_ptr<V8StackTrace> createStackTrace(
       v8::Local<v8::StackTrace>) override;
   std::unique_ptr<V8StackTrace> captureStackTrace(bool fullStack) override;
-  void asyncTaskScheduled(const StringView& taskName, void* task,
+  void asyncTaskScheduled(const StringView& taskName, TaskId task,
                           bool recurring) override;
-  void asyncTaskCanceled(void* task) override;
-  void asyncTaskStarted(void* task) override;
-  void asyncTaskFinished(void* task) override;
+  void asyncTaskCanceled(TaskId task) override;
+  void asyncTaskStarted(TaskId task) override;
+  void asyncTaskFinished(TaskId task) override;
   void allAsyncTasksCanceled() override;
 
   unsigned nextExceptionId() { return ++m_lastExceptionId; }
