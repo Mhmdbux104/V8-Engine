@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bf2f58ac_3d624f2a",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2917,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-06T00:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "000858a8_b5e69e5c",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74f476d1_1ce07ee7",
         "filename": "src/ast/ast.h",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "63e25bdf_b8b6ad69",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-06T00:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f476d1_1ce07ee7",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a576ed8_6c2e3827",
         "filename": "src/ast/prettyprinter.cc",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2017-07-06T00:11:43Z",
       "side": 1,
       "message": "This comment needs updating.",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d052da44_09a73263",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-06T00:31:08Z",
+      "side": 1,
+      "message": "I don\u0027t really understand the comment, especially the last line. Can you or caitp reword it for me? Thanks",
+      "parentUuid": "0a576ed8_6c2e3827",
       "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "31973f37_8e1e5b70",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-06T00:31:08Z",
+      "side": 1,
+      "message": "Sorry this is left over from prototyping. Removed",
+      "parentUuid": "57df4bd6_061059cf",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1f41806_712aadd5",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 5
@@ -90,6 +162,30 @@
       "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3fdfe9c_312a19ab",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-06T00:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f41806_712aadd5",
+      "range": {
+        "startLine": 402,
+        "startChar": 41,
+        "endLine": 402,
+        "endChar": 55
+      },
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

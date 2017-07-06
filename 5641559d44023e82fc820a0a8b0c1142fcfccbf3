@@ -22,6 +22,30 @@
       "revId": "5641559d44023e82fc820a0a8b0c1142fcfccbf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2517c41_df3f4edf",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-06T00:31:08Z",
+      "side": 0,
+      "message": "Hmm, I\u0027m not sure if there\u0027s a need to explicitly say \"async iterable\". We previously distinguished it because the Symbol\u0027s were different (iterator vs asyncIterator). \n\n+caitp, WDYT?",
+      "parentUuid": "832df1fd_72acfe0c",
+      "range": {
+        "startLine": 385,
+        "startChar": 50,
+        "endLine": 385,
+        "endChar": 70
+      },
+      "revId": "5641559d44023e82fc820a0a8b0c1142fcfccbf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
