@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3cd192ea_66a40cf0",
+        "filename": "test/cctest/test-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-07-06T18:16:29Z",
+      "side": 1,
+      "message": "I removed the --harmony-function-tostring behavior from CompileFunctionInContext here:\nhttps://chromium-review.googlesource.com/c/558220/\nSo there\u0027s no longer an observable change to line and column numbers, and this test change isn\u0027t necessary anymore.",
+      "parentUuid": "da6d5f02_07c8ccbe",
+      "revId": "2b039ef063bbdf71ea8015db6482d94939d18660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ed411e0_0e52237b",
         "filename": "test/message/paren_in_arg_string.out",
         "patchSetId": 1
