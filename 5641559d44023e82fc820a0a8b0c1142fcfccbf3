@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "832df1fd_72acfe0c",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T00:11:43Z",
+      "side": 0,
+      "message": "Looks like this will now give the same error for\n\nfor await (x of {}) {}\n\nas\n\nfor (x of {}) {}\n\nwhich seems not ideal. Can you add a new message for this? \"%s is not async iterable\"? Not sure if that\u0027s a standard way of saying this, but at least google results for it are reasonable.",
+      "range": {
+        "startLine": 385,
+        "startChar": 50,
+        "endLine": 385,
+        "endChar": 70
+      },
+      "revId": "5641559d44023e82fc820a0a8b0c1142fcfccbf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

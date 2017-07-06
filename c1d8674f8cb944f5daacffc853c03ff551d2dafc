@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "000858a8_b5e69e5c",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2917,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T00:11:43Z",
+      "side": 1,
+      "message": "This can be a const method.",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f476d1_1ce07ee7",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T00:11:43Z",
+      "side": 1,
+      "message": "Delete this?",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a576ed8_6c2e3827",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T00:11:43Z",
+      "side": 1,
+      "message": "This comment needs updating.",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57df4bd6_061059cf",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T00:11:43Z",
+      "side": 1,
+      "message": "Any reason for this change?",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f41806_712aadd5",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T00:11:43Z",
+      "side": 1,
+      "message": "Given that this is the only call site where the \"raw_iterable\" is passed, what about making the raw_iterable an optional argument to NewGetIterator()? That would nicely avoid the\n\nNewGetIterator(iterable, iterable, ...)\n\ncalls in parser.cc.",
+      "range": {
+        "startLine": 402,
+        "startChar": 41,
+        "endLine": 402,
+        "endChar": 55
+      },
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
