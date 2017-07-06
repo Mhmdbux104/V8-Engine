@@ -2618,7 +2618,7 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
       __ lea(esp, Operand(esp, ebx, times_pointer_size, 0));
       {
         FrameScope scope(masm, StackFrame::MANUAL);
-        __ EnterFrame(StackFrame::INTERNAL);
+        __ TurboAssembler::EnterFrame(StackFrame::INTERNAL);
         __ CallRuntime(Runtime::kThrowStackOverflow);
       }
       __ bind(&done);

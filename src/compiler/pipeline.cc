@@ -325,10 +325,15 @@ class PipelineData {
     osr_helper_.emplace(info());
   }
 
+  void InitializeStartSourcePosition() {
+    DCHECK_EQ(start_source_position_, kNoSourcePosition);
+    start_source_position_ = info_->shared_info()->start_position();
+  }
+
   void InitializeCodeGenerator(Linkage* linkage) {
     DCHECK_NULL(code_generator_);
-    code_generator_ =
-        new CodeGenerator(frame(), linkage, sequence(), info(), osr_helper_);
+    code_generator_ = new CodeGenerator(frame(), linkage, sequence(), info(),
+                                        osr_helper_, start_source_position_);
   }
 
   void BeginPhaseKind(const char* phase_kind_name) {
@@ -356,6 +361,7 @@ class PipelineData {
   bool verify_graph_ = false;
   bool is_asm_ = false;
   base::Optional<OsrHelper> osr_helper_;
+  int start_source_position_ = kNoSourcePosition;
   Handle<Code> code_ = Handle<Code>::null();
   CodeGenerator* code_generator_ = nullptr;
 
@@ -639,6 +645,7 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl() {
   }
 
   if (info()->is_osr()) data_.InitializeOsrHelper();
+  data_.InitializeStartSourcePosition();
 
   // Make sure that we have generated the maximal number of deopt entries.
   // This is in order to avoid triggering the generation of deopt entries later
@@ -650,11 +657,11 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl() {
 
 PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl() {
   if (!pipeline_.OptimizeGraph(linkage_)) return FAILED;
+  pipeline_.AssembleCode(linkage_);  // XXX
   return SUCCEEDED;
 }
 
 PipelineCompilationJob::Status PipelineCompilationJob::FinalizeJobImpl() {
-  pipeline_.AssembleCode(linkage_);
   Handle<Code> code = pipeline_.FinalizeCode();
   if (code.is_null()) {
     if (info()->bailout_reason() == kNoReason) {
@@ -796,6 +803,7 @@ PipelineWasmCompilationJob::ExecuteJobImpl() {
   }
 
   if (!pipeline_.ScheduleAndSelectInstructions(&linkage_, true)) return FAILED;
+  pipeline_.AssembleCode(&linkage_);  // XXX
   return SUCCEEDED;
 }
 
@@ -805,7 +813,6 @@ size_t PipelineWasmCompilationJob::AllocatedMemory() const {
 
 PipelineWasmCompilationJob::Status
 PipelineWasmCompilationJob::FinalizeJobImpl() {
-  pipeline_.AssembleCode(&linkage_);
   pipeline_.FinalizeCode();
   return SUCCEEDED;
 }
