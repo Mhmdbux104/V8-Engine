@@ -211,6 +211,7 @@ class TagRevision(Step):
 class CleanUp(Step):
   MESSAGE = "Cleanup."
 
+
   def RunStep(self):
     self.CommonCleanup()
     print "*** SUMMARY ***"
