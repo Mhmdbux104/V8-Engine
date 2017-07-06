@@ -462,6 +462,11 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
     latest_source_info_.MakeStatementPosition(expr->position());
   }
 
+  void SetReturnPosition(ReturnStatement* stmt) {
+    if (stmt->continuation_pos() == kNoSourcePosition) return;
+    return_position_.MakeStatementPosition(stmt->continuation_pos());
+  }
+
   bool RequiresImplicitReturn() const { return !return_seen_in_block_; }
 
   // Returns the raw operand value for the given register or register list.
@@ -559,12 +564,12 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   bool return_seen_in_block_;
   int parameter_count_;
   int local_register_count_;
-  int return_position_;
   BytecodeRegisterAllocator register_allocator_;
   BytecodeArrayWriter bytecode_array_writer_;
   BytecodeRegisterOptimizer* register_optimizer_;
   BytecodeSourceInfo latest_source_info_;
   BytecodeSourceInfo deferred_source_info_;
+  BytecodeSourceInfo return_position_;
 
   static int const kNoFeedbackSlot = 0;
 
