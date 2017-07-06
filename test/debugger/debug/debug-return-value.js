@@ -66,8 +66,13 @@ function listener(event, exec_state, event_data, data) {
         exec_state.prepareStep(Debug.StepAction.StepIn);
       } else {
         // Position at the end of the function.
-        assertEquals(debugger_source_position + 50,
-        exec_state.frame(0).sourcePosition());
+        if (expected_return_value == 1) {
+          assertEquals(debugger_source_position + 28,
+                       exec_state.frame(0).sourcePosition());
+        } else {
+          assertEquals(debugger_source_position + 47,
+                       exec_state.frame(0).sourcePosition());
+        }
 
         // Just about to return from the function.
         assertEquals(expected_return_value,
