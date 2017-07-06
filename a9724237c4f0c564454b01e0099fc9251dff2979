@@ -16,6 +16,24 @@
       "revId": "a9724237c4f0c564454b01e0099fc9251dff2979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "236c2f83_31489b89",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2017-07-06T19:36:32Z",
+      "side": 1,
+      "message": "Even if Apple considers this a bug...which they may or may not, it\u0027s unlikely they\u0027ll port the fix back more than 1 major version [e.g. to 10.12], whereas Chrome still supports down to 10.9. You\u0027re welcome to add a comment, but please make sure to include this context.",
+      "parentUuid": "2ddb52cb_e15c50a9",
+      "revId": "a9724237c4f0c564454b01e0099fc9251dff2979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
