@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "886f977e_19f50cb8",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T19:21:01Z",
+      "side": 1,
+      "message": "Nit: no need for \"explicit\" here or below",
+      "revId": "ec7bf00c78b4868c5b4e7bc460d24918d2c93ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb2ad9ab_499868f3",
         "filename": "src/ast/prettyprinter.cc",
         "patchSetId": 11
