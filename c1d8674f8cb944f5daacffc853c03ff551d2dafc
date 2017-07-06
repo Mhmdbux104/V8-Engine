@@ -72,6 +72,23 @@
     },
     {
       "key": {
+        "uuid": "f5ecde62_6982aa42",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T16:29:04Z",
+      "side": 1,
+      "message": "Can you add a test that covers this loop (you could make your empty case include a single property), and then a case with many properties? I wonder if output like:\n\n{...} is not iterable\n\nAlso fine to do this in a followup, since this isn\u0027t new to this CL.",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a576ed8_6c2e3827",
         "filename": "src/ast/prettyprinter.cc",
         "patchSetId": 5
@@ -101,6 +118,24 @@
       "side": 1,
       "message": "I don\u0027t really understand the comment, especially the last line. Can you or caitp reword it for me? Thanks",
       "parentUuid": "0a576ed8_6c2e3827",
+      "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a45f73_effddb23",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-06T16:29:04Z",
+      "side": 1,
+      "message": "The last sentence is similarly a mystery to me. Caitlin?",
+      "parentUuid": "d052da44_09a73263",
       "revId": "c1d8674f8cb944f5daacffc853c03ff551d2dafc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
