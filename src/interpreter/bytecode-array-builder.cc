@@ -61,8 +61,6 @@ BytecodeArrayBuilder::BytecodeArrayBuilder(
         zone, &register_allocator_, fixed_register_count(), parameter_count,
         new (zone) RegisterTransferWriter(this));
   }
-
-  return_position_ = literal ? literal->return_position() : kNoSourcePosition;
 }
 
 Register BytecodeArrayBuilder::Parameter(int parameter_index) const {
@@ -1466,8 +1464,13 @@ void BytecodeArrayBuilder::SetDeferredConstantPoolEntry(size_t entry,
 }
 
 void BytecodeArrayBuilder::SetReturnPosition() {
-  if (return_position_ == kNoSourcePosition) return;
-  latest_source_info_.MakeStatementPosition(return_position_);
+  latest_source_info_.set_invalid();
+  if (return_position_.is_statement()) {
+    latest_source_info_ = return_position_;
+    return_position_.set_invalid();
+  } else if (literal_ && literal_->return_position() != kNoSourcePosition) {
+    latest_source_info_.MakeStatementPosition(literal_->return_position());
+  }
 }
 
 bool BytecodeArrayBuilder::RegisterIsValid(Register reg) const {

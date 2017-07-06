@@ -5,7 +5,7 @@ Running test: testBreakLocations
 function testFunction() {
   async function f1() {
     for (let x = |_|0; x |_|< 1; ++|_|x) |_|await |C|x;
-    |_|return await Promise.|C|resolve(2);
+    |_|return await Promise.|C|resolve(2);|R|
   |R|}
 
   async function f2() {
@@ -16,11 +16,11 @@ function testFunction() {
     |_|await Promise.|C|resolve().|C|then(x => x |_|* 2|R|);
     let p = |_|Promise.|C|resolve(42);
     |_|await |C|p;
-    |_|return r;
+    |_|return r;|R|
   |R|}
 
-  |_|return |C|f2();
-|R|}
+  |_|return |C|f2();|R|
+}
 
 
 Running test: testStepInto
