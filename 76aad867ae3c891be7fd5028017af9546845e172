@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fefec4d_023f9f99",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T14:20:04Z",
+      "side": 1,
+      "message": "Rather than having these nested could you make it:\nif (IsAsyncGeneratorYield) {\n  //...\n  return 2;\n} else if (IsAsyncGeneratorYieldStar) {\n  //...\n  return 6;\n} else {\n  return 1;\n}",
+      "range": {
+        "startLine": 1105,
+        "startChar": 2,
+        "endLine": 1106,
+        "endChar": 25
+      },
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36dc9621_f1931ef7",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2347,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T14:20:04Z",
+      "side": 1,
+      "message": "Would it be worth making a separate AsyncYieldStar that subclasses YieldStar node to be clear what functions are valid?",
+      "range": {
+        "startLine": 2346,
+        "startChar": 3,
+        "endLine": 2347,
+        "endChar": 25
+      },
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a46009e1_99f1b9e6",
+        "filename": "src/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T14:20:04Z",
+      "side": 1,
+      "message": "I\u0027m not keen on functions with \"And\" or \"Or\" in the name (in particular I initiallly thought this was for async generators or (non-async) yield stars. Could you just make two seperate helpers for this and use IsAsyncGenerator || IsAsyncGeneratorYieldStar in the code please.",
+      "range": {
+        "startLine": 1430,
+        "startChar": 12,
+        "endLine": 1430,
+        "endChar": 44
+      },
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b2abba_91374c2f",
+        "filename": "src/globals.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T14:20:04Z",
+      "side": 1,
+      "message": "Don\u0027t think this needs to be wrapped in #ifdef DEBUG (the linker will just strip it out of release builds if it\u0027s not referenced, and it would be useful to have it available on all builds if needed).",
+      "range": {
+        "startLine": 1435,
+        "startChar": 0,
+        "endLine": 1435,
+        "endChar": 12
+      },
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20e575aa_c4f32175",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T14:20:04Z",
+      "side": 1,
+      "message": "Could we restructure this as something like:\n\nif (IsInitialYield(flags) || IsGeneratorYieldStar(flags)) {\n  ...\n} else if (IsGeneratorYield(flags)) {\n  ...\n} else {\n  DCHECK(IsAsyncGeneratorYield(flags) || IsAsyncGeneratorYieldStar(flags));\n  ...\n}",
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a42d08_262f19ff",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2921,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-06T14:20:04Z",
+      "side": 1,
+      "message": "The virtual accumulator register should never be used outside the register optimizer since it doesn\u0027t correspond to a valid register. Allocate a register here and store the accumulator into it instead (which is what BuildAwait does if it sees virtual_accumulator anyway).",
+      "range": {
+        "startLine": 2921,
+        "startChar": 25,
+        "endLine": 2921,
+        "endChar": 56
+      },
+      "revId": "76aad867ae3c891be7fd5028017af9546845e172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
