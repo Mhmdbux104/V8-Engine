@@ -1296,6 +1296,7 @@ void BytecodeGenerator::VisitReturnStatement(ReturnStatement* stmt) {
       {stmt->continuation_pos(), kNoSourcePosition});
   builder()->SetStatementPosition(stmt);
   VisitForAccumulatorValue(stmt->expression());
+  builder()->SetReturnPosition(stmt);
   if (stmt->is_async_return()) {
     execution_control()->AsyncReturnAccumulator();
   } else {
