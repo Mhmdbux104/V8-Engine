@@ -15,12 +15,13 @@ function fib(x) {
 
 InspectorTest.runAsyncTestSuite([
   async function testTailCall() {
+    session.setupScriptMap();
     var scriptPromise = Protocol.Debugger.onceScriptParsed();
     Protocol.Debugger.enable();
     var scriptId = (await scriptPromise).params.scriptId;
     var locations = (await Protocol.Debugger.getPossibleBreakpoints({
       start: { lineNumber: 0, columnNumber: 0, scriptId }
     })).result.locations;
-    InspectorTest.logMessage(locations.filter(location => location.type === 'return'));
+    await session.logBreakLocations(locations);
   }
 ]);

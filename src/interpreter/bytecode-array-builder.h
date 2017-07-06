@@ -386,7 +386,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
 
   BytecodeArrayBuilder& Throw();
   BytecodeArrayBuilder& ReThrow();
-  BytecodeArrayBuilder& Return();
+  BytecodeArrayBuilder& Return(int position = kNoSourcePosition);
   BytecodeArrayBuilder& ThrowReferenceErrorIfHole(const AstRawString* name);
   BytecodeArrayBuilder& ThrowSuperNotCalledIfHole();
   BytecodeArrayBuilder& ThrowSuperAlreadyCalledIfNotHole();
@@ -512,9 +512,6 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
 
   bool RegisterIsValid(Register reg) const;
   bool RegisterListIsValid(RegisterList reg_list) const;
-
-  // Set position for return.
-  void SetReturnPosition();
 
   // Sets a deferred source info which should be emitted before any future
   // source info (either attached to a following bytecode or as a nop).

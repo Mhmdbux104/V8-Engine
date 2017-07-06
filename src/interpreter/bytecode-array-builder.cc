@@ -1184,8 +1184,12 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::ReThrow() {
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::Return() {
-  SetReturnPosition();
+BytecodeArrayBuilder& BytecodeArrayBuilder::Return(int position) {
+  if (position != kNoSourcePosition) {
+    latest_source_info_.MakeStatementPosition(position);
+  } else if (return_position_ != kNoSourcePosition) {
+    latest_source_info_.MakeStatementPosition(return_position_);
+  }
   OutputReturn();
   return_seen_in_block_ = true;
   return *this;
@@ -1463,11 +1467,6 @@ size_t BytecodeArrayBuilder::AllocateDeferredConstantPoolEntry() {
 void BytecodeArrayBuilder::SetDeferredConstantPoolEntry(size_t entry,
                                                         Handle<Object> object) {
   constant_array_builder()->SetDeferredAt(entry, object);
-}
-
-void BytecodeArrayBuilder::SetReturnPosition() {
-  if (return_position_ == kNoSourcePosition) return;
-  latest_source_info_.MakeStatementPosition(return_position_);
 }
 
 bool BytecodeArrayBuilder::RegisterIsValid(Register reg) const {
