@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "914d8fdd_ed127c08",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9783,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T17:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e6caf44_01cf49e9",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d5f7b4_ccf200cf",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "15a9f1cf_e4bfee94",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T17:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d5f7b4_ccf200cf",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3271e83b_a96791e0",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2017-07-07T13:03:55Z",
       "side": 1,
       "message": "Nit: Please add a CSA_ASSERT to verify the table type.",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61e6458_aab9a51a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T17:06:56Z",
+      "side": 1,
+      "message": "The table is always just a FixedArray, so there\u0027s not a lot to verify.",
+      "parentUuid": "3271e83b_a96791e0",
       "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c4096ad5_347e7ee8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T17:06:56Z",
+      "side": 1,
+      "message": "For now it\u0027s the same as Jaro\u0027s code above. I guess once all Map/Set stuff is in CSA we need a round of refactoring with proper helpers.",
+      "parentUuid": "a68333f3_e0c0bbd7",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa0fa802_813a9e96",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2017-07-07T13:03:55Z",
       "side": 1,
       "message": "Increment(var_index)",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd35fbf_a80905b4",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T17:06:56Z",
+      "side": 1,
+      "message": "Cool!",
+      "parentUuid": "aa0fa802_813a9e96",
       "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -101,6 +191,24 @@
       "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485ebf95_c987e5af",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3146,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T17:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0340dc5_67fcc7de",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
