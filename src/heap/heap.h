@@ -1543,6 +1543,12 @@ class Heap {
   void ReportHeapStatistics(const char* title);
   void ReportCodeStatistics(const char* title);
 #endif
+  void* GetRandomMmapAddr() {
+    uintptr_t offset =
+        reinterpret_cast<uintptr_t>(base::OS::GetRandomMmapAddr()) &
+        kMmapRegionMask;
+    return reinterpret_cast<void*>(mmap_region_base_ + offset);
+  }
 
   static const char* GarbageCollectionReasonToString(
       GarbageCollectionReason gc_reason);
@@ -2235,6 +2241,9 @@ class Heap {
 
   // How many gc happened.
   unsigned int gc_count_;
+
+  static const uintptr_t kMmapRegionMask = 0xFFFFFFFFu;
+  uintptr_t mmap_region_base_;
 
   // For post mortem debugging.
   int remembered_unmapped_pages_index_;
