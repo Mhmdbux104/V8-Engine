@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68ae70fd_cb0e6054",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1211504
+      },
+      "writtenOn": "2017-07-07T15:25:14Z",
+      "side": 1,
+      "message": "You can use .immediate() instead of .value_.immediate, right?",
+      "range": {
+        "startLine": 550,
+        "startChar": 20,
+        "endLine": 550,
+        "endChar": 36
+      },
+      "revId": "5b3bd480f5c973916e1db014a2da6444431925a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4691acf9_bd72032a",
+        "filename": "src/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1211504
+      },
+      "writtenOn": "2017-07-07T15:25:14Z",
+      "side": 1,
+      "message": "Same as for mips32.",
+      "range": {
+        "startLine": 623,
+        "startChar": 19,
+        "endLine": 623,
+        "endChar": 36
+      },
+      "revId": "5b3bd480f5c973916e1db014a2da6444431925a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
