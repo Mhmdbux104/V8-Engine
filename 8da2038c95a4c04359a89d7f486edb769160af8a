@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a261767_5810a15f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T17:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12656ea8_74a802d3",
+      "range": {
+        "startLine": 1299,
+        "startChar": 13,
+        "endLine": 1299,
+        "endChar": 37
+      },
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26cbd505_d7fb1061",
         "filename": "test/debugger/debug/debug-return-value.js",
         "patchSetId": 9
@@ -39,6 +63,24 @@
       "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d60b0ee2_3d12f388",
+        "filename": "test/debugger/debug/debug-return-value.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T17:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26cbd505_d7fb1061",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "b6b0551b_4adb08b8",
+        "filename": "test/debugger/debug/debug-stepin-foreach.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T17:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e4c825_f1d911c7",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b721d78_0f0db1b7",
         "filename": "test/debugger/debug/es6/debug-promises/stepin-handler.js",
         "patchSetId": 9
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "8ce84414_de33d67a",
+        "filename": "test/debugger/debug/es6/debug-promises/stepin-handler.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T17:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b721d78_0f0db1b7",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45af23a0_16f9b9db",
         "filename": "test/debugger/debug/regress/regress-crbug-424142.js",
         "patchSetId": 9
@@ -87,6 +165,24 @@
       "writtenOn": "2017-07-07T11:33:06Z",
       "side": 1,
       "message": "Nit: Let\u0027s change line instead? I\u0027m also still a bit confused why this changes, is it due to an implicit return statement at the end of `outer`?",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c280f962_829fbf57",
+        "filename": "test/debugger/debug/regress/regress-crbug-424142.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T17:02:33Z",
+      "side": 1,
+      "message": "It\u0027s because line 14 is actually line with \"    };\" (line is 0-based). And there is no break location any more at that line.",
+      "parentUuid": "45af23a0_16f9b9db",
       "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
