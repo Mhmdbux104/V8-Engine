@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "139cf0f5_cf29f349",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-07T21:15:22Z",
+      "side": 1,
+      "message": "sizeof(kNameString) doesn\u0027t work (there is a null character at the end). However, I could write a constexpr function to do the same thing.  Changing to use new constexpr funtion num_chars().",
+      "parentUuid": "ae20ca32_6723ec12",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "efcc05923436422b2c698cf384dd04b6e9d4bef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8264ff8a_4f9405f7",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "efcc05923436422b2c698cf384dd04b6e9d4bef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0153d823_376f9a79",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-07T21:15:22Z",
+      "side": 1,
+      "message": "A function signature and and exception signature is NOT the same thing. The binary encodings are different. A function signature has a list of parameters and a list of return values. An exception signature is just a list of values to be copied from the throw to the catch (there is no concept of a return type). Hence, consume_sig and consume_exception_sig do not accept the same input patterns.\n\nThat said, I mainly created WasmExceptionSignature to use a function signature to reduce the amount of code written, but allow the implementation to easily be changed without effecting users.\n\nRefactoring the code to use FunctionSig (with no results) for an exception signature, and to use a common consume method.",
+      "parentUuid": "8264ff8a_4f9405f7",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "revId": "efcc05923436422b2c698cf384dd04b6e9d4bef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
