@@ -28,7 +28,9 @@
 function MjsUnitAssertionError(message) {
   this.message = message;
   // This allows fetching the stack trace using TryCatch::StackTrace.
+  MjsUnitAssertionError.formatErrors = true;
   this.stack = new Error("").stack;
+  MjsUnitAssertionError.formatErrors = false;
 }
 
 /*
@@ -36,6 +38,47 @@ function MjsUnitAssertionError(message) {
  * framework expects lines that signal failed tests to start with
  * the f-word and ignore all other lines.
  */
+
+MjsUnitAssertionError.formatErrors = false;
+
+Error.prepareStackTrace = function(error, stack) {
+  // Trigger default formatting with recursion.
+  if (!MjsUnitAssertionError.formatErrors) return error.stack;
+  try {
+    let max_length = 0;
+
+    stack.forEach(each => {
+      let name = each.getFunctionName();
+      if (name == null) name = "";
+      if (each.isEval()) {
+        name = "eval " + name + each.getEvalOrigin();
+      } else if (each.isConstructor()) {
+        name = "new " + name;
+      } else if (each.isNative()) {
+        name = "native " + name;
+      } else if (!each.isToplevel()) {
+        name = each.getTypeName()+"."+name;
+      }
+      each.name = name;
+    });
+    stack.forEach(each => {
+      let name = each.name;
+      if (name) max_length = Math.max(name.length, max_length)
+    });
+    let result = "" + error + error.message+ "\n";
+    stack.forEach(each => {
+      result += "    " + each.name.padEnd(max_length);
+      let fileName = each.getFileName();
+      result += " " + (fileName == null ? "" : fileName); 
+      let line= each.getLineNumber();
+      result += " " + (line == null ? "" : line);
+      let column = each.getColumnNumber();
+      result += (column == null ? "" : ":" + column) + "\n";
+    });
+    return result;
+  } catch(e) {};
+  return error.stack 
+}
 
 
 MjsUnitAssertionError.prototype.toString = function () {
