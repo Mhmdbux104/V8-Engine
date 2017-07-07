@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01798ae2_c13cd602",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-07T13:37:35Z",
+      "side": 1,
+      "message": "I thought it would make sense to always internalize names during bootstrapping. Probably this doesn\u0027t make much of a difference anyway.",
+      "revId": "1307283a79ee1a04893c2f56b969bb22fb4328f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
