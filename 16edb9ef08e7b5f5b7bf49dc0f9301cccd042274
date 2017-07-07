@@ -16,6 +16,24 @@
       "revId": "16edb9ef08e7b5f5b7bf49dc0f9301cccd042274",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74bb73a2_a10388ef",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26263,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2017-07-07T06:40:25Z",
+      "side": 1,
+      "message": "Thanks! I agree with the API part, this is something that\u0027s crossed my mind before but I\u0027ve never had the time to push forward (plus I think it\u0027d require more knowledge of V8\u0027s internals than I have :-)",
+      "parentUuid": "19c81679_c459cd21",
+      "revId": "16edb9ef08e7b5f5b7bf49dc0f9301cccd042274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
