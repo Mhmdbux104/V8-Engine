@@ -16,6 +16,24 @@
       "revId": "1307283a79ee1a04893c2f56b969bb22fb4328f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a88013_7d39b312",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-07T18:27:00Z",
+      "side": 1,
+      "message": "In some cases the property name is different from the function name. We should internalize property names because they will be internalized by lookup iterator upon property addition but the function name does not have to be internalized because we never try to compare the function name internally. \nFor the cases where property name and function name are the same we do internalize \"both\". See the helper function below.",
+      "parentUuid": "01798ae2_c13cd602",
+      "revId": "1307283a79ee1a04893c2f56b969bb22fb4328f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
