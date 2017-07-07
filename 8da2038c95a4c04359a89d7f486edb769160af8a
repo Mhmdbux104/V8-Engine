@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12656ea8_74a802d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-07T11:09:33Z",
+      "side": 1,
+      "message": "This issue with this is that execution_control()-\u003eReturnAccumulator might not build a return bytecode (as you saw with try { } finally {}), but this call sets the next return to use this statement\u0027s position (which might be some later return or the implicit return in the case of try/finally).\n\nI\u0027m not sure on the best approach here, maybe we should feed a source position through the ControlScope execute methods and pass it into BuildReturn / BuildAsyncReturn and then call SetStatementPosition just before emitting the return bytecode ?",
+      "range": {
+        "startLine": 1299,
+        "startChar": 13,
+        "endLine": 1299,
+        "endChar": 37
+      },
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
