@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3624622f_9b6a7e8a",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-07T10:16:46Z",
+      "side": 1,
+      "message": "Is this 6, looks like there are only 5 used in the current implementation.",
+      "range": {
+        "startLine": 1110,
+        "startChar": 3,
+        "endLine": 1116,
+        "endChar": 45
+      },
+      "revId": "f764e5fe499de61f370e5146153153ca56109029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721d2412_fd3a0bb9",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-07T10:16:46Z",
+      "side": 1,
+      "message": "It\u0027s 5 for AsyncGenerators here.",
+      "range": {
+        "startLine": 2354,
+        "startChar": 21,
+        "endLine": 2354,
+        "endChar": 61
+      },
+      "revId": "f764e5fe499de61f370e5146153153ca56109029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "978eaa23_370d630b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2781,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-07T10:16:46Z",
+      "side": 1,
+      "message": "Is this what the code is doing? It looks like it is actually doing:\nif (IS_ASYNC_GENERATOR) {\n  output \u003d await output;\n  output \u003d await output.value;\n}",
+      "range": {
+        "startLine": 2781,
+        "startChar": 42,
+        "endLine": 2781,
+        "endChar": 60
+      },
+      "revId": "f764e5fe499de61f370e5146153153ca56109029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
