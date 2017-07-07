@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b25c7711_f0ad922a",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-07T11:40:47Z",
+      "side": 1,
+      "message": "But unless I\u0027m missing something, we only hand out 5 suspend ids:\n await_return_id()\n await_return_for_throw_id() \n await_output_id()\n await_output_value_id()\n yield_output_id() \n\nWhere does the extra one go?",
+      "parentUuid": "3ae97416_326f34b2",
+      "range": {
+        "startLine": 1110,
+        "startChar": 3,
+        "endLine": 1116,
+        "endChar": 45
+      },
+      "revId": "f764e5fe499de61f370e5146153153ca56109029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "721d2412_fd3a0bb9",
         "filename": "src/ast/ast.h",
         "patchSetId": 11
@@ -65,6 +89,29 @@
         "startChar": 21,
         "endLine": 2354,
         "endChar": 61
+      },
+      "revId": "f764e5fe499de61f370e5146153153ca56109029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20fa221a_3338e0c8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2758,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-07T11:40:47Z",
+      "side": 1,
+      "message": "Missing await here (which is in the code below)",
+      "range": {
+        "startLine": 2758,
+        "startChar": 55,
+        "endLine": 2758,
+        "endChar": 67
       },
       "revId": "f764e5fe499de61f370e5146153153ca56109029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -107,6 +154,30 @@
       "side": 1,
       "message": "Well, awaiting output in this comment already happened, but yes. The key is that checking `output.done` happens first.",
       "parentUuid": "978eaa23_370d630b",
+      "range": {
+        "startLine": 2781,
+        "startChar": 42,
+        "endLine": 2781,
+        "endChar": 60
+      },
+      "revId": "f764e5fe499de61f370e5146153153ca56109029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a063c26_ea0d13ad",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2781,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-07T11:40:47Z",
+      "side": 1,
+      "message": "Where is the awaiting on output happening in the comments? I think you are missing it from above \"if (!IS_RECEIVER(output)) %ThrowIterResultNotAnObject(output);\"",
+      "parentUuid": "af6bfe2f_e7f39972",
       "range": {
         "startLine": 2781,
         "startChar": 42,
