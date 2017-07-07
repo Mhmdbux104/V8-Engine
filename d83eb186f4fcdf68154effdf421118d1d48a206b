@@ -22,6 +22,30 @@
       "revId": "d83eb186f4fcdf68154effdf421118d1d48a206b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6036801_b4761823",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-07-07T09:45:30Z",
+      "side": 1,
+      "message": "done, I also change line 3218 to retrieve the uint64_t representation (value.AsUint64() instead of value.value() which would have returned the double representation)",
+      "parentUuid": "5eb2aa08_2decbbe1",
+      "range": {
+        "startLine": 3210,
+        "startChar": 4,
+        "endLine": 3210,
+        "endChar": 10
+      },
+      "revId": "d83eb186f4fcdf68154effdf421118d1d48a206b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
