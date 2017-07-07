@@ -34,6 +34,24 @@
       "revId": "ee775b0776c57f6b7b64047470d0344183cc2e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6545c51_e9c381a3",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-07T08:11:36Z",
+      "side": 1,
+      "message": "I changed the constant to 0xFFFFFFFFu.\n\n\u003e Why do this on all platforms, and not just on macOS where the bug exists? (I consider this an OS bug.)\n\nI would prefer non-trivial program logic to be uniform across platforms. We try to avoid platform specific code outside base/platform. Making this logic macOS specific would require ifdef in heap.cc.\n\nBesides, we don\u0027t know if the same bug/feature exists in other OSes (caching top level page table entries seems like a reasonable optimization).",
+      "parentUuid": "793f253e_f2b0e736",
+      "revId": "ee775b0776c57f6b7b64047470d0344183cc2e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
