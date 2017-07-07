@@ -22,6 +22,74 @@
       "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26cbd505_d7fb1061",
+        "filename": "test/debugger/debug/debug-return-value.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T11:33:06Z",
+      "side": 1,
+      "message": "Suggestion: We could add an expected_break_position variable instead.",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e4c825_f1d911c7",
+        "filename": "test/debugger/debug/debug-stepin-foreach.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T11:33:06Z",
+      "side": 1,
+      "message": "Could you move the ; to a separate line just to clarify where exactly breaks happen?",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b721d78_0f0db1b7",
+        "filename": "test/debugger/debug/es6/debug-promises/stepin-handler.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T11:33:06Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45af23a0_16f9b9db",
+        "filename": "test/debugger/debug/regress/regress-crbug-424142.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T11:33:06Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s change line instead? I\u0027m also still a bit confused why this changes, is it due to an implicit return statement at the end of `outer`?",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
