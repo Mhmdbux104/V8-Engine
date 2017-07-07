@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e6caf44_01cf49e9",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9783,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T13:03:55Z",
+      "side": 1,
+      "message": "Suggestion: We could just set MapAsArrayKind::kKeys \u003d i::JS_MAP_KEY_ITERATOR_TYPE above and static_cast here.",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d5f7b4_ccf200cf",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T13:03:55Z",
+      "side": 1,
+      "message": "NoWriteBarrier?",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3271e83b_a96791e0",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T13:03:55Z",
+      "side": 1,
+      "message": "Nit: Please add a CSA_ASSERT to verify the table type.",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a68333f3_e0c0bbd7",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T13:03:55Z",
+      "side": 1,
+      "message": "AFAIK all are powers of 2, do you think it\u0027d make sense to shift instead?",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa0fa802_813a9e96",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T13:03:55Z",
+      "side": 1,
+      "message": "Increment(var_index)",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0340dc5_67fcc7de",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3146,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-07T13:03:55Z",
+      "side": 1,
+      "message": "Nit: CStringConstant()",
+      "revId": "35f29d79cf858f9d4772e571163c61db4e098839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
