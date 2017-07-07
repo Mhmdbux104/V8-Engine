@@ -22,6 +22,57 @@
       "revId": "1ce96fade2e071c191d28e1cf9b23ef172fba119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7714771a_c89ec088",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-07-07T21:27:17Z",
+      "side": 1,
+      "message": "Why would this fail?",
+      "revId": "1ce96fade2e071c191d28e1cf9b23ef172fba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c16bd8_54ceb863",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-07-07T21:27:17Z",
+      "side": 1,
+      "message": "Why not just always pass through and dcheck that the flag is not shared in SetupArrayBuffer?",
+      "revId": "1ce96fade2e071c191d28e1cf9b23ef172fba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d375dd85_eb8e8244",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-07-07T21:27:17Z",
+      "side": 1,
+      "message": "It shouldn\u0027t ever be shared if the flag isn\u0027t set, so maybe dcheck instead?",
+      "revId": "1ce96fade2e071c191d28e1cf9b23ef172fba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
