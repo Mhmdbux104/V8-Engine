@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "00beb089_a2c1dffd",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-07T12:50:21Z",
+      "side": 1,
+      "message": "Great idea, done, thanks!",
+      "parentUuid": "b058c813_644e6607",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65faa39f_9cc0024e",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51cdcc58_76feb6fe",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-07T12:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65faa39f_9cc0024e",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c4c33fed_e7d1b064",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-07T12:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d62b178_f388d5dd",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4375ed04_5f61b351",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 13
@@ -67,6 +121,24 @@
       "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2150e391_aae0e401",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-07T12:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4375ed04_5f61b351",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "aea53a0d_3f2ca609",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-07T12:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce56e75_a059fd65",
+      "range": {
+        "startLine": 761,
+        "startChar": 64,
+        "endLine": 761,
+        "endChar": 72
+      },
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4507d10d_fe3c9ddf",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 13
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "64ad13ce_7abd7e99",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-07T12:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4507d10d_fe3c9ddf",
+      "range": {
+        "startLine": 778,
+        "startChar": 2,
+        "endLine": 778,
+        "endChar": 37
+      },
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32f96083_8ddb93ac",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 13
@@ -127,6 +247,24 @@
       "writtenOn": "2017-07-07T04:07:04Z",
       "side": 1,
       "message": "Nice! Can you add a comment describing the semantics of this please?",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b0ca83_56965983",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-07T12:50:21Z",
+      "side": 1,
+      "message": "Done, also added code to ComputeLoopState().",
+      "parentUuid": "32f96083_8ddb93ac",
       "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
