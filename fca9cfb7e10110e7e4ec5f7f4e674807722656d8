@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b70d85e1_84436d14",
+        "filename": "src/compiler/ppc/code-generator-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-07T08:15:06Z",
+      "side": 1,
+      "message": "I think here you can use std::numeric_limits\u003cdouble\u003e::quiet_NaN() immediately, since the std::numeric_limits\u003cfloat\u003e::quiet_NaN() will be casted implicitly to double in the constructor anyways.",
+      "revId": "fca9cfb7e10110e7e4ec5f7f4e674807722656d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66164ad2_32e8071c",
+        "filename": "src/compiler/ppc/code-generator-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-07T08:15:06Z",
+      "side": 1,
+      "message": "I think you can put src.ToFloat64AsInt() directly into the Double, and skip the if/else below, e.g.\nvalue \u003d Double(src.ToFloat64AsInt());",
+      "revId": "fca9cfb7e10110e7e4ec5f7f4e674807722656d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd72473_b288844c",
+        "filename": "src/double.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-07T08:15:06Z",
+      "side": 1,
+      "message": "Can you add a comment here to say that this field is not constant because we want to use the copy constructor?",
+      "revId": "fca9cfb7e10110e7e4ec5f7f4e674807722656d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
