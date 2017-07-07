@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9839d3ef_e2f8bcbd",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T00:13:23Z",
+      "side": 1,
+      "message": "I actually figured out that this CL would not work in case when we have finally block like following:\ntry {\nreturn 1;\n} finally {\nreturn 2;\n}\nIn explicit case like this it\u0027s probably fine, since we don\u0027t return from function at return 1; But it means that for any async function (each has try .. finally from desugarring) we wouldn\u0027t be able to get correct return location, since there is no real return bytecode.\nI updated CL description with more details.",
+      "parentUuid": "9a744d5c_dc49a87c",
+      "range": {
+        "startLine": 1466,
+        "startChar": 27,
+        "endLine": 1466,
+        "endChar": 44
+      },
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7644c44_d3191f28",
         "filename": "test/inspector/debugger/break-locations-var-init-expected.txt",
         "patchSetId": 4
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "421fdc8a_c90d7b6e",
+        "filename": "test/inspector/debugger/break-locations-var-init-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T00:13:23Z",
+      "side": 1,
+      "message": "This one is for await. I\u0027d like to address it separately as part of work on making debugging of asynchronous function more synchronous (I actually think that we can just remove it).",
+      "parentUuid": "c7644c44_d3191f28",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87e2f9ee_12bf1e0b",
         "filename": "test/inspector/debugger/for-of-loops-expected.txt",
         "patchSetId": 4
@@ -83,6 +131,30 @@
       "writtenOn": "2017-07-06T19:29:12Z",
       "side": 1,
       "message": "This is nice!",
+      "range": {
+        "startLine": 24,
+        "startChar": 55,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93e8e08_fc071d29",
+        "filename": "test/inspector/debugger/for-of-loops-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T00:13:23Z",
+      "side": 1,
+      "message": "Woohoo!",
+      "parentUuid": "87e2f9ee_12bf1e0b",
       "range": {
         "startLine": 24,
         "startChar": 55,
@@ -158,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "c6f773f8_3bcde44b",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-master-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T00:13:23Z",
+      "side": 1,
+      "message": "Fixed!",
+      "parentUuid": "5af36f9f_a458fb7b",
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1eee4b09_0294f965",
         "filename": "test/inspector/debugger/get-possible-breakpoints-master-expected.txt",
         "patchSetId": 4
@@ -175,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "b20d9290_3320759d",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-master-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T00:13:23Z",
+      "side": 1,
+      "message": "Fixed!",
+      "parentUuid": "1eee4b09_0294f965",
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de931f84_817d0f7a",
         "filename": "test/inspector/debugger/get-possible-breakpoints-master-expected.txt",
         "patchSetId": 4
@@ -186,6 +294,24 @@
       "writtenOn": "2017-07-06T19:29:12Z",
       "side": 1,
       "message": "This one has two positions.",
+      "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e625b34_4418df05",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-master-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-07T00:13:23Z",
+      "side": 1,
+      "message": "Async functions are tricky and would be addressed separately.",
+      "parentUuid": "de931f84_817d0f7a",
       "revId": "b25714a143d25f45bcc4eeb71bbc836292c78004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
