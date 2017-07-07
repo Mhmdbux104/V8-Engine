@@ -4,95 +4,6 @@
 
 import("../../gni/v8.gni")
 
-_inspector_protocol = v8_path_prefix + "/third_party/inspector_protocol"
-import("$_inspector_protocol/inspector_protocol.gni")
-
-_protocol_generated = [
-  "protocol/Forward.h",
-  "protocol/Protocol.cpp",
-  "protocol/Protocol.h",
-  "protocol/Console.cpp",
-  "protocol/Console.h",
-  "protocol/Debugger.cpp",
-  "protocol/Debugger.h",
-  "protocol/HeapProfiler.cpp",
-  "protocol/HeapProfiler.h",
-  "protocol/Profiler.cpp",
-  "protocol/Profiler.h",
-  "protocol/Runtime.cpp",
-  "protocol/Runtime.h",
-  "protocol/Schema.cpp",
-  "protocol/Schema.h",
-  "../../include/inspector/Debugger.h",
-  "../../include/inspector/Runtime.h",
-  "../../include/inspector/Schema.h",
-]
-
-action("protocol_compatibility") {
-  visibility = [ ":*" ]  # Only targets in this file can depend on this.
-  script = "$_inspector_protocol/CheckProtocolCompatibility.py"
-  inputs = [
-    "js_protocol.json",
-  ]
-  _stamp = "$target_gen_dir/js_protocol.stamp"
-  outputs = [
-    _stamp,
-  ]
-  args = [
-    "--stamp",
-    rebase_path(_stamp, root_build_dir),
-    rebase_path("js_protocol.json", root_build_dir),
-  ]
-}
-
-inspector_protocol_generate("protocol_generated_sources") {
-  visibility = [ ":*" ]  # Only targets in this file can depend on this.
-  deps = [
-    ":protocol_compatibility",
-  ]
-
-  inspector_protocol_dir = _inspector_protocol
-  out_dir = target_gen_dir
-  config_file = "inspector_protocol_config.json"
-  inputs = [
-    "js_protocol.json",
-    "inspector_protocol_config.json",
-  ]
-  outputs = _protocol_generated
-}
-
-action("inspector_injected_script") {
-  visibility = [ ":*" ]  # Only targets in this file can depend on this.
-  script = "build/xxd.py"
-  inputs = [
-    "injected-script-source.js",
-  ]
-  outputs = [
-    "$target_gen_dir/injected-script-source.h",
-  ]
-  args = [
-    "InjectedScriptSource_js",
-    rebase_path("injected-script-source.js", root_build_dir),
-    rebase_path("$target_gen_dir/injected-script-source.h", root_build_dir),
-  ]
-}
-
-action("inspector_debugger_script") {
-  visibility = [ ":*" ]  # Only targets in this file can depend on this.
-  script = "build/xxd.py"
-  inputs = [
-    "debugger-script.js",
-  ]
-  outputs = [
-    "$target_gen_dir/debugger-script.h",
-  ]
-  args = [
-    "DebuggerScript_js",
-    rebase_path("debugger-script.js", root_build_dir),
-    rebase_path("$target_gen_dir/debugger-script.h", root_build_dir),
-  ]
-}
-
 config("inspector_config") {
   visibility = [ ":*" ]  # Only targets in this file can depend on this.
   cflags = []
@@ -112,32 +23,42 @@ config("inspector_config") {
 }
 
 v8_source_set("inspector") {
-  deps = [
-    ":inspector_debugger_script",
-    ":inspector_injected_script",
-    ":protocol_generated_sources",
-  ]
   configs = [ ":inspector_config" ]
   include_dirs = [
     "../..",
     "../../include",
-    "$target_gen_dir/../..",
-    "$target_gen_dir/../../include",
   ]
-  sources = rebase_path(_protocol_generated, ".", target_gen_dir)
-  sources += [
+  sources = [
     "../../include/v8-inspector-protocol.h",
     "../../include/v8-inspector.h",
   ]
-  sources += get_target_outputs(":inspector_injected_script")
-  sources += get_target_outputs(":inspector_debugger_script")
   sources += [
+    "../../include/inspector/Debugger.h",
+    "../../include/inspector/Runtime.h",
+    "../../include/inspector/Schema.h",
+    "debugger-script.h",
+    "injected-script-source.h",
     "injected-script.cc",
     "injected-script.h",
     "inspected-context.cc",
     "inspected-context.h",
     "java-script-call-frame.cc",
     "java-script-call-frame.h",
+    "protocol/Console.cpp",
+    "protocol/Console.h",
+    "protocol/Debugger.cpp",
+    "protocol/Debugger.h",
+    "protocol/Forward.h",
+    "protocol/HeapProfiler.cpp",
+    "protocol/HeapProfiler.h",
+    "protocol/Profiler.cpp",
+    "protocol/Profiler.h",
+    "protocol/Protocol.cpp",
+    "protocol/Protocol.h",
+    "protocol/Runtime.cpp",
+    "protocol/Runtime.h",
+    "protocol/Schema.cpp",
+    "protocol/Schema.h",
     "remote-object-id.cc",
     "remote-object-id.h",
     "script-breakpoint.h",
