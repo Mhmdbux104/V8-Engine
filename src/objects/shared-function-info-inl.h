@@ -102,6 +102,8 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, compiler_hints, must_use_ignition,
                     SharedFunctionInfo::MustUseIgnitionBit)
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, compiler_hints, is_asm_wasm_broken,
                     SharedFunctionInfo::IsAsmWasmBrokenBit)
+BIT_FIELD_ACCESSORS(SharedFunctionInfo, compiler_hints, marked_for_baseline,
+                    SharedFunctionInfo::MarkedForBaselineBit)
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, compiler_hints, optimization_disabled,
                     SharedFunctionInfo::OptimizationDisabledBit)
 

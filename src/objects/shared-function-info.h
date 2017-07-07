@@ -332,6 +332,8 @@ class SharedFunctionInfo : public HeapObject {
   // Indicates that asm->wasm conversion failed and should not be re-attempted.
   DECL_BOOLEAN_ACCESSORS(is_asm_wasm_broken)
 
+  DECL_BOOLEAN_ACCESSORS(marked_for_baseline)
+
   inline FunctionKind kind() const;
   inline void set_kind(FunctionKind kind);
 
@@ -513,8 +515,9 @@ class SharedFunctionInfo : public HeapObject {
   V(MustUseIgnitionBit, bool, 1, _)        \
   V(IsDeclarationBit, bool, 1, _)          \
   V(IsAsmWasmBrokenBit, bool, 1, _)        \
+  V(MarkedForBaselineBit, bool, 1, _)      \
   V(FunctionMapIndexBits, int, 4, _)       \
-  /* Bits 26-31 are unused. */
+  /* Bits 27-31 are unused. */
 
   DEFINE_BIT_FIELDS(COMPILER_HINTS_BIT_FIELDS)
 #undef COMPILER_HINTS_BIT_FIELDS

@@ -368,6 +368,9 @@ OptimizationReason RuntimeProfiler::ShouldOptimizeIgnition(
   SharedFunctionInfo* shared = function->shared();
   int ticks = function->feedback_vector()->profiler_ticks();
 
+  // Always mark for baseline.
+  shared->set_marked_for_baseline(true);
+
   if (shared->bytecode_array()->Size() > kMaxSizeOptIgnition) {
     return OptimizationReason::kDoNotOptimize;
   }

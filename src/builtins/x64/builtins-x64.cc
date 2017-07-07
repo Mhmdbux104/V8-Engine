@@ -886,6 +886,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ movp(rax, FieldOperand(closure, JSFunction::kSharedFunctionInfoOffset));
   __ movp(kInterpreterBytecodeArrayRegister,
           FieldOperand(rax, SharedFunctionInfo::kFunctionDataOffset));
+
+  // Load compiler hints.
+  __ movp(kInterpreterDispatchTableRegister,
+          FieldOperand(rax, SharedFunctionInfo::kCompilerHintsOffset));
+
   __ JumpIfNotSmi(FieldOperand(rax, SharedFunctionInfo::kDebugInfoOffset),
                   &maybe_load_debug_bytecode_array);
   __ bind(&bytecode_array_loaded);
@@ -958,9 +963,27 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
 
   // Load accumulator and dispatch table into registers.
   __ LoadRoot(kInterpreterAccumulatorRegister, Heap::kUndefinedValueRootIndex);
-  __ Move(kInterpreterDispatchTableRegister,
-          ExternalReference::interpreter_dispatch_table_of_nop_address(
-              masm->isolate()));
+
+  {
+    Label is_baseline;
+    Label dispatch_table_loaded;
+
+    __ testl(kInterpreterDispatchTableRegister,
+             Immediate(SharedFunctionInfo::MarkedForBaselineBit::kMask));
+    __ j(not_zero, &is_baseline, Label::kNear);
+
+    __ Move(kInterpreterDispatchTableRegister,
+            ExternalReference::interpreter_dispatch_table_of_nop_address(
+                masm->isolate()));
+    __ jmp(&dispatch_table_loaded, Label::kNear);
+
+    __ bind(&is_baseline);
+    __ Move(
+        kInterpreterDispatchTableRegister,
+        ExternalReference::interpreter_dispatch_table_address(masm->isolate()));
+
+    __ bind(&dispatch_table_loaded);
+  }
 
   // Dispatch to the first bytecode handler for the function.
   __ movzxbp(rbx, Operand(kInterpreterBytecodeArrayRegister,
