@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eb2aa08_2decbbe1",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-07T09:27:20Z",
+      "side": 1,
+      "message": "I think this should now be a uint64_t as well.",
+      "range": {
+        "startLine": 3210,
+        "startChar": 4,
+        "endLine": 3210,
+        "endChar": 10
+      },
+      "revId": "d83eb186f4fcdf68154effdf421118d1d48a206b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
