@@ -26,8 +26,8 @@ Debug.setListener(function(){});
 
 var script = Debug.findScript(sentinel);
 var line = 14;
-var line_start = Debug.findScriptSourcePosition(script, line, 0);
-var line_end = Debug.findScriptSourcePosition(script, line + 1, 0) - 1;
+var line_start = Debug.findScriptSourcePosition(script, line - 1, 0);
+var line_end = Debug.findScriptSourcePosition(script, line, 0) - 1;
 var actual = Debug.setBreakPointByScriptIdAndPosition(
                  script.id, line_start).actual_position;
 // Make sure the actual break position is within the line where we set
