@@ -6516,7 +6516,7 @@ TEST(DebugStepNextTailCallEliminiation) {
       "  if (x-- > 0) {          // Break b                    \n"
       "    return f(x);          // Break c                    \n"
       "  }                                                     \n"
-      "}                         // Break e                    \n"
+      "}                                                       \n"
       "function listener(event, exec_state, event_data, data) {\n"
       "  if (event != Debug.DebugEvent.Break) return;          \n"
       "  try {                                                 \n"
@@ -6545,7 +6545,7 @@ TEST(DebugStepNextTailCallEliminiation) {
       "Debug.setListener(null);  // Break f \n");
   ExpectNull("exception");
   ExpectString("JSON.stringify(log)",
-               "[\"a4\",\"b2\",\"c4\",\"e0\",\"e0\",\"e0\",\"e0\",\"f0\"]");
+               "[\"a4\",\"b2\",\"c4\",\"c16\",\"c16\",\"c16\",\"c16\",\"f0\"]");
 }
 
 size_t current_action = 0;
