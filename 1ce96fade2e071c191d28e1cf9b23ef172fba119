@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be90547d_2337971d",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-07-07T21:27:00Z",
+      "side": 1,
+      "message": "Ben, I\u0027ve just reused the existing atomics flag as it\u0027s not being used right now, let me know if you\u0027d like these two to be different.",
+      "range": {
+        "startLine": 567,
+        "startChar": 12,
+        "endLine": 567,
+        "endChar": 37
+      },
+      "revId": "1ce96fade2e071c191d28e1cf9b23ef172fba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
