@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a085f01a_675d7628",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-07-07T12:45:21Z",
+      "side": 1,
+      "message": "Was removing the new line before WeakCell::kValueOffet intended?",
+      "revId": "d0d77320bd1a16c61f93faba9d48536c9c8d402b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
