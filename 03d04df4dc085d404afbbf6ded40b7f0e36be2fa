@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c65e3ac_1ccfd497",
+        "filename": "test/mjsunit/regress/regress-crbug-734395.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-07T16:52:53Z",
+      "side": 1,
+      "message": "I\u0027d rather see these as parsing tests (in test/cctest/test-parsing.cc); that ensures they\u0027re properly handled by the parser and preparser. Can you add them to ObjectSpreadNegativeTests there?",
+      "revId": "03d04df4dc085d404afbbf6ded40b7f0e36be2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
