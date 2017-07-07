@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "ea4622fc_987f4be9",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-07-07T21:57:42Z",
+      "side": 1,
+      "message": "This falls through to PreventExtensionsWithTransition, which can fail, though it still fails with a TypeError, so I can get rid of the i::Object::DONT_THROW, and the error below. Added this mainly so we have a TypeError that is descriptive of what\u0027s in the spec. \nhttps://cs.corp.google.com/clankium/src/v8/src/objects.cc?l\u003d7993",
+      "parentUuid": "7714771a_c89ec088",
+      "revId": "1ce96fade2e071c191d28e1cf9b23ef172fba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9c16bd8_54ceb863",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
@@ -59,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "8ca36484_941b1268",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-07-07T21:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9c16bd8_54ceb863",
+      "revId": "1ce96fade2e071c191d28e1cf9b23ef172fba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d375dd85_eb8e8244",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 1
@@ -73,6 +109,24 @@
       "revId": "1ce96fade2e071c191d28e1cf9b23ef172fba119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "181122d2_6f23f9c9",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-07-07T21:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d375dd85_eb8e8244",
+      "revId": "1ce96fade2e071c191d28e1cf9b23ef172fba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
