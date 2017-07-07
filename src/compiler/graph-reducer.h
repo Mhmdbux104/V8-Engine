@@ -46,6 +46,8 @@ class V8_EXPORT_PRIVATE Reducer {
  public:
   virtual ~Reducer() {}
 
+  virtual const char* reducer_name() = 0;
+
   // Try to reduce a node if possible.
   virtual Reduction Reduce(Node* node) = 0;
 
