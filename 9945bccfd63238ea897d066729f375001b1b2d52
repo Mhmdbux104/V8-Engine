@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b058c813_644e6607",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T04:07:04Z",
+      "side": 1,
+      "message": "Since storing HOLEY_SMI_ELEMENTS and HOLEY_ELEMENTS is exactly the same code, you can optimize this by just checking for HOLEY_DOUBLE_ELEMENTS, and otherwise just perform a StoreElement[HOLEY_ELEMENTS] with the tagged value.",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65faa39f_9cc0024e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T04:07:04Z",
+      "side": 1,
+      "message": "Remove this TODO. Repeating the store is just one additional instruction, but fewer control merges to deal with for TurboFan.",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d62b178_f388d5dd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T04:07:04Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this dependency in general. It should only be required for holey backing stores.",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4375ed04_5f61b351",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T04:07:04Z",
+      "side": 1,
+      "message": "Only start taking dependencies once all checks are done, i.e. once there\u0027s no \"return NoChange();\" anymore. Otherwise we have code objects depending on conditions for no reason.",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce56e75_a059fd65",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T04:07:04Z",
+      "side": 1,
+      "message": "Nit: jsgraph()-\u003eOneConstant()",
+      "range": {
+        "startLine": 761,
+        "startChar": 64,
+        "endLine": 761,
+        "endChar": 72
+      },
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4507d10d_fe3c9ddf",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T04:07:04Z",
+      "side": 1,
+      "message": "Pass the two maps to TransitionAndStoreElement method and create the parameters internally like we do for the other operators.",
+      "range": {
+        "startLine": 778,
+        "startChar": 2,
+        "endLine": 778,
+        "endChar": 37
+      },
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f96083_8ddb93ac",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-07T04:07:04Z",
+      "side": 1,
+      "message": "Nice! Can you add a comment describing the semantics of this please?",
+      "revId": "9945bccfd63238ea897d066729f375001b1b2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
