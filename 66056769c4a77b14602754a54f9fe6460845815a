@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9acdf07c_abd0e27b",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5769,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-07T09:58:01Z",
+      "side": 1,
+      "message": "This accessor should probably be private.",
+      "revId": "66056769c4a77b14602754a54f9fe6460845815a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
