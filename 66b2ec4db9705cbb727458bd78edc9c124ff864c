@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ddd5ace_34e6dcf9",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-09T16:53:38Z",
+      "side": 1,
+      "message": "The type doesn\u0027t change anything here really, since CheckMaps doesn\u0027t rename.",
+      "range": {
+        "startLine": 1406,
+        "startChar": 25,
+        "endLine": 1406,
+        "endChar": 31
+      },
+      "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32e493e_78d35dd0",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-09T16:53:38Z",
+      "side": 1,
+      "message": "All of this is unnecessary. Even if the information about the receiver is unreliable, instance types can never change. So if it ever had a map of type JS_MAP_TYPE, it will always have a map with that instance type. No need to repeat the check here or depend on the concrete receiver_map.",
+      "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "914ba748_0430192a",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-09T16:53:38Z",
+      "side": 1,
+      "message": "These operators don\u0027t have any JS observable side-effects, and should thus be marked as kNoWrite. Otherwise they\u0027ll block various optimizations for no reason. Also I think they should be kNoDeopt (so overall kEliminatable).",
+      "range": {
+        "startLine": 590,
+        "startChar": 64,
+        "endLine": 590,
+        "endChar": 72
+      },
+      "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a81e67_617797d7",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-09T16:53:38Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 597,
+        "startChar": 58,
+        "endLine": 597,
+        "endChar": 66
+      },
+      "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
