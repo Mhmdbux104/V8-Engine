@@ -192,6 +192,9 @@ struct SourceRange {
     return that.IsEmpty() ? SourceRange()
                           : SourceRange(that.end, kNoSourcePosition);
   }
+  static SourceRange Singleton(int32_t start) {
+    return SourceRange(start, kNoSourcePosition);
+  }
   int32_t start, end;
 };
 
@@ -872,6 +875,8 @@ class CaseClause final : public Expression {
   Label* body_target() { return &body_target_; }
   ZoneList<Statement*>* statements() const { return statements_; }
 
+  SourceRange clause_range() const { return clause_range_; }
+
   void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
                            FeedbackSlotCache* cache);
 
@@ -880,26 +885,33 @@ class CaseClause final : public Expression {
  private:
   friend class AstNodeFactory;
 
-  CaseClause(Expression* label, ZoneList<Statement*>* statements, int pos);
+  CaseClause(Expression* label, ZoneList<Statement*>* statements, int pos,
+             const SourceRange& clause_range);
 
   FeedbackSlot feedback_slot_;
   Expression* label_;
   Label body_target_;
   ZoneList<Statement*>* statements_;
+  SourceRange clause_range_;
 };
 
 
 class SwitchStatement final : public BreakableStatement {
  public:
-  void Initialize(Expression* tag, ZoneList<CaseClause*>* cases) {
+  void Initialize(Expression* tag, ZoneList<CaseClause*>* cases,
+                  int32_t continuation_pos) {
     tag_ = tag;
     cases_ = cases;
+    continuation_pos_ = continuation_pos;
   }
 
   Expression* tag() const { return tag_; }
   ZoneList<CaseClause*>* cases() const { return cases_; }
 
   void set_tag(Expression* t) { tag_ = t; }
+  SourceRange continuation_range() const {
+    return SourceRange::Singleton(continuation_pos_);
+  }
 
  private:
   friend class AstNodeFactory;
@@ -907,10 +919,12 @@ class SwitchStatement final : public BreakableStatement {
   SwitchStatement(ZoneList<const AstRawString*>* labels, int pos)
       : BreakableStatement(labels, TARGET_FOR_ANONYMOUS, pos, kSwitchStatement),
         tag_(NULL),
-        cases_(NULL) {}
+        cases_(NULL),
+        continuation_pos_(kNoSourcePosition) {}
 
   Expression* tag_;
   ZoneList<CaseClause*>* cases_;
+  int32_t continuation_pos_;
 };
 
 
@@ -3272,9 +3286,9 @@ class AstNodeFactory final BASE_EMBEDDED {
         SloppyBlockFunctionStatement(NewEmptyStatement(kNoSourcePosition));
   }
 
-  CaseClause* NewCaseClause(
-      Expression* label, ZoneList<Statement*>* statements, int pos) {
-    return new (zone_) CaseClause(label, statements, pos);
+  CaseClause* NewCaseClause(Expression* label, ZoneList<Statement*>* statements,
+                            int pos, const SourceRange& clause_range = {}) {
+    return new (zone_) CaseClause(label, statements, pos, clause_range);
   }
 
   Literal* NewStringLiteral(const AstRawString* string, int pos) {

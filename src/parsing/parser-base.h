@@ -99,7 +99,9 @@ class SourceRangeScope final {
     DCHECK_NE(range_->start, kNoSourcePosition);
   }
 
-  ~SourceRangeScope() {
+  ~SourceRangeScope() { Finalize(); }
+
+  void Finalize() {
     range_->end = GetPosition(post_kind_);
     DCHECK_NE(range_->end, kNoSourcePosition);
   }
@@ -5464,6 +5466,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
     while (peek() != Token::RBRACE) {
       // An empty label indicates the default case.
       ExpressionT label = impl()->EmptyExpression();
+      SourceRange clause_range;
+      SourceRangeScope range_scope(scanner(), &clause_range);
       if (Check(Token::CASE)) {
         label = ParseExpression(true, CHECK_OK);
       } else {
@@ -5483,14 +5487,19 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
         StatementT stat = ParseStatementListItem(CHECK_OK);
         statements->Add(stat, zone());
       }
-      auto clause = factory()->NewCaseClause(label, statements, clause_pos);
+      range_scope.Finalize();
+      auto clause =
+          factory()->NewCaseClause(label, statements, clause_pos, clause_range);
       cases->Add(clause, zone());
     }
     Expect(Token::RBRACE, CHECK_OK);
 
-    scope()->set_end_position(scanner()->location().end_pos);
+    int end_position = scanner()->location().end_pos;
+    scope()->set_end_position(end_position);
+    int continuation_pos = end_position;
     return impl()->RewriteSwitchStatement(tag, switch_statement, cases,
-                                          scope()->FinalizeBlockScope());
+                                          scope()->FinalizeBlockScope(),
+                                          continuation_pos);
   }
 }
 
