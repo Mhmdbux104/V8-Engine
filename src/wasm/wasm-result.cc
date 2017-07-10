@@ -20,6 +20,8 @@ namespace {
 PRINTF_FORMAT(3, 0)
 void VPrintFToString(std::string& str, size_t str_offset, const char* format,
                      va_list args) {
+  // TODO(clemensh): vsnprintf(nullptr, 0, ...) returns num characters. Make
+  // this available and use it here.
   DCHECK_LE(str_offset, str.size());
   size_t len = str_offset + strlen(format);
   // Allocate increasingly large buffers until the message fits.

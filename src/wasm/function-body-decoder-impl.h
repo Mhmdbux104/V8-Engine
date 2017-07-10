@@ -187,7 +187,7 @@ struct CallIndirectOperand {
     index = decoder->read_u32v<checked>(pc + 1, &len, "signature index");
     table_index = decoder->read_u8<checked>(pc + 1 + len, "table index");
     if (!CHECKED_COND(table_index == 0)) {
-      decoder->errorf(pc + 1 + len, "expected table index 0, found %u",
+      decoder->errorf(pc + 1 + len, "expected table index 0, found ",
                       table_index);
     }
     length = 1 + len;
@@ -211,7 +211,7 @@ struct MemoryIndexOperand {
   inline MemoryIndexOperand(Decoder* decoder, const byte* pc) {
     index = decoder->read_u8<checked>(pc + 1, "memory index");
     if (!CHECKED_COND(index == 0)) {
-      decoder->errorf(pc + 1, "expected memory index 0, found %u", index);
+      decoder->errorf(pc + 1, "expected memory index 0, found ", index);
     }
   }
 };
@@ -280,9 +280,8 @@ struct MemoryAccessOperand {
         decoder->read_u32v<checked>(pc + 1, &alignment_length, "alignment");
     if (!CHECKED_COND(alignment <= max_alignment)) {
       decoder->errorf(pc + 1,
-                      "invalid alignment; expected maximum alignment is %u, "
-                      "actual alignment is %u",
-                      max_alignment, alignment);
+                      "invalid alignment; expected maximum alignment is ",
+                      max_alignment, ", actual alignment is ", alignment);
     }
     unsigned offset_length;
     offset = decoder->read_u32v<checked>(pc + 1 + alignment_length,
