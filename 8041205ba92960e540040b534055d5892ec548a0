@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8e4133f_0720946c",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-10T17:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d3cd40b_5b1a8fc1",
+      "range": {
+        "startLine": 465,
+        "startChar": 7,
+        "endLine": 470,
+        "endChar": 52
+      },
+      "revId": "8041205ba92960e540040b534055d5892ec548a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e60f4525_8f6380de",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "598e182a_75c624f5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-10T17:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60f4525_8f6380de",
+      "range": {
+        "startLine": 105,
+        "startChar": 25,
+        "endLine": 105,
+        "endChar": 40
+      },
+      "revId": "8041205ba92960e540040b534055d5892ec548a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4576868_76ea7c65",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 11
@@ -59,6 +107,30 @@
       "writtenOn": "2017-07-10T13:47:22Z",
       "side": 1,
       "message": "Any reason why? Seems like it could give better position information for try/finallys ?",
+      "range": {
+        "startLine": 436,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 5
+      },
+      "revId": "8041205ba92960e540040b534055d5892ec548a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1d7c3b_9ab5fade",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-10T17:43:45Z",
+      "side": 1,
+      "message": "It looks like in case of:\ntry {\nif (a) return 1;\nif (b) return 2;\n} finally {\n  // do something\n}\nWe will record RETURN stmt twice with different stmts and we actually wouldn\u0027t generate return right here, it means that we wouldn\u0027t be able to show return value at that point in debugger.\nIf return exists in finally block we\u0027ll generate return bytecode with corresponded position there, otherwise will use end of function as return location - I think it\u0027s right behavior here.",
+      "parentUuid": "b4576868_76ea7c65",
       "range": {
         "startLine": 436,
         "startChar": 4,
