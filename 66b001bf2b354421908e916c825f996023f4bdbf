@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2849f2d0_a321adef",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-07-10T08:47:18Z",
+      "side": 1,
+      "message": "The `if` check is redundant",
+      "parentUuid": "794d381e_d87e433e",
+      "revId": "66b001bf2b354421908e916c825f996023f4bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cadbf867_182ac622",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 5
