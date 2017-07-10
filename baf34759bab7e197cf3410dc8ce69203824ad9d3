@@ -22,6 +22,30 @@
       "revId": "baf34759bab7e197cf3410dc8ce69203824ad9d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e54a999_870cfa82",
+        "filename": "test/mjsunit/regress/regress-crbug-740116.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-10T14:10:55Z",
+      "side": 1,
+      "message": "I once saw a presentation by Axel where he kept pronouncing the \"__proto__\" as \"dunder-proto\" and it enabled him to actually refer to it in spoken conversations. Somehow it stuck in my head since. Happy to change the name of the test to anything else if you prefer.\n\nhttp://2ality.com/2012/10/dunder.html",
+      "parentUuid": "71795d96_57092d94",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "baf34759bab7e197cf3410dc8ce69203824ad9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
