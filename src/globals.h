@@ -1366,22 +1366,19 @@ enum ExternalArrayType {
 // order to determine where to store bytecode offset in generator.
 enum class SuspendFlags {
   kYield = 0,
-  kYieldStar = 1,
-  kAwait = 2,
-  kSuspendTypeMask = 3,
+  kAwait = 1,
+  kSuspendTypeMask = 1,
 
-  kGenerator = 0 << 2,
-  kAsyncGenerator = 1 << 2,
-  kGeneratorTypeMask = 1 << 2,
+  kGenerator = 0 << 1,
+  kAsyncGenerator = 1 << 1,
+  kGeneratorTypeMask = 1 << 1,
 
-  kBitWidth = 3,
+  kBitWidth = 2,
 
   // Aliases
   kGeneratorYield = kGenerator | kYield,
-  kGeneratorYieldStar = kGenerator | kYieldStar,
   kGeneratorAwait = kGenerator | kAwait,
   kAsyncGeneratorYield = kAsyncGenerator | kYield,
-  kAsyncGeneratorYieldStar = kAsyncGenerator | kYieldStar,
   kAsyncGeneratorAwait = kAsyncGenerator | kAwait
 };
 
@@ -1408,8 +1405,6 @@ inline const char* SuspendTypeFor(SuspendFlags flags) {
   switch (flags & SuspendFlags::kSuspendTypeMask) {
     case SuspendFlags::kYield:
       return "yield";
-    case SuspendFlags::kYieldStar:
-      return "yield*";
     case SuspendFlags::kAwait:
       return "await";
     default:

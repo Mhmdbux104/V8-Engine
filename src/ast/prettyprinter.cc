@@ -263,7 +263,7 @@ void CallPrinter::VisitAssignment(Assignment* node) {
 
 void CallPrinter::VisitSuspend(Suspend* node) { Find(node->expression()); }
 
-void CallPrinter::VisitYieldStar(YieldStar* node) { Find(node->expression()); }
+void CallPrinter::VisitYieldStar(YieldStar* node) { Find(node->iterator()); }
 
 void CallPrinter::VisitThrow(Throw* node) { Find(node->exception()); }
 
@@ -1120,9 +1120,10 @@ void AstPrinter::VisitSuspend(Suspend* node) {
 
 void AstPrinter::VisitYieldStar(YieldStar* node) {
   EmbeddedVector<char, 128> buf;
-  SNPrintF(buf, "YIELD_STAR id %d", node->suspend_id());
+  SNPrintF(buf, "YIELD_STAR");
   IndentedScope indent(this, buf.start(), node->position());
-  Visit(node->expression());
+  Visit(node->iterator());
+  Visit(node->yield());
 }
 
 void AstPrinter::VisitThrow(Throw* node) {

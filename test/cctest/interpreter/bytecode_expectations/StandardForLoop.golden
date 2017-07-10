@@ -703,7 +703,7 @@ bytecodes: [
   /*   58 E> */ B(CallJSRuntime), U8(%async_function_await_uncaught), R(13), U8(4),
                 B(LdaZero),
                 B(Mov), R(3), R(13),
-                B(SuspendGenerator), R(7), R(0), U8(13), U8(2),
+                B(SuspendGenerator), R(7), R(0), U8(13), U8(1),
                 B(Ldar), R(13),
   /*   61 S> */ B(Return),
                 B(RestoreGeneratorRegisters), R(7), R(0), U8(13),

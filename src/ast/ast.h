@@ -2283,7 +2283,6 @@ class RewritableExpression final : public Expression {
 // There are several types of Suspend node:
 //
 // Yield
-// YieldStar
 // Await
 //
 // Our Yield is different from the JS yield in that it "returns" its argument as
@@ -2313,21 +2312,19 @@ class Suspend : public Expression {
     return flags() & SuspendFlags::kGeneratorTypeMask;
   }
   bool is_yield() const { return suspend_type() == SuspendFlags::kYield; }
-  bool is_yield_star() const {
-    return suspend_type() == SuspendFlags::kYieldStar;
-  }
   bool is_await() const { return suspend_type() == SuspendFlags::kAwait; }
   bool is_async_generator() const {
     return generator_type() == SuspendFlags::kAsyncGenerator;
   }
-  inline bool IsNonInitialAsyncGeneratorYield() const {
-    // Return true if is_async_generator() && !is_await() && yield_id() > 0
+  inline bool ShouldResolveAsyncGeneratorIteratorResult() const {
+    // Return true if it's a non-initial, async generator yield.
     return suspend_id() > 0 && (flags() & SuspendFlags::kAsyncGeneratorAwait) ==
                                    SuspendFlags::kAsyncGenerator;
   }
-  inline bool IsNonInitialGeneratorYield() const {
-    // Return true if is_generator() && !is_await() && yield_id() > 0
-    return suspend_id() > 0 && (flags() == SuspendFlags::kGeneratorYield);
+  inline bool ShouldWrapGeneratorIteratorResult() const {
+    // Return true if it's a non-initial, normal generator yield.
+    return suspend_id() > 0 && on_abrupt_resume() != Suspend::kNoControl &&
+           (flags() == SuspendFlags::kGeneratorYield);
   }
 
   void set_expression(Expression* e) { expression_ = e; }
@@ -2339,11 +2336,12 @@ class Suspend : public Expression {
 
  private:
   friend class AstNodeFactory;
-  friend class YieldStar;
 
-  Suspend(NodeType node_type, Expression* expression, int pos,
-          OnAbruptResume on_abrupt_resume, SuspendFlags flags)
-      : Expression(pos, node_type), suspend_id_(-1), expression_(expression) {
+  Suspend(Expression* expression, int pos, OnAbruptResume on_abrupt_resume,
+          SuspendFlags flags)
+      : Expression(pos, AstNode::kSuspend),
+        suspend_id_(-1),
+        expression_(expression) {
     bit_field_ |= OnAbruptResumeField::encode(on_abrupt_resume) |
                   FlagsField::encode(flags);
   }
@@ -2358,7 +2356,7 @@ class Suspend : public Expression {
                         static_cast<int>(SuspendFlags::kBitWidth)> {};
 };
 
-class YieldStar final : public Suspend {
+class YieldStar final : public Expression {
  public:
   void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
                            FeedbackSlotCache* cache) {
@@ -2375,6 +2373,10 @@ class YieldStar final : public Suspend {
     call_iterator_throw_slot_ = spec->AddCallICSlot();
   }
 
+  Variable* output() const { return output_; }
+  Expression* iterator() const { return iterator_; }
+  void set_iterator(Expression* e) { iterator_ = e; }
+  Suspend* yield() const { return yield_; }
   FeedbackSlot load_iterable_iterator_slot() const {
     return load_iterable_iterator_slot_;
   }
@@ -2410,10 +2412,15 @@ class YieldStar final : public Suspend {
  private:
   friend class AstNodeFactory;
 
-  YieldStar(Expression* expression, int pos, SuspendFlags flags)
-      : Suspend(kYieldStar, expression, pos,
-                Suspend::OnAbruptResume::kNoControl, flags) {}
+  YieldStar(Expression* iterator, Suspend* yield, Variable* output, int pos)
+      : Expression(pos, AstNode::kYieldStar),
+        output_(output),
+        iterator_(iterator),
+        yield_(yield) {}
 
+  Variable* output_;
+  Expression* iterator_;
+  Suspend* yield_;
   FeedbackSlot load_iterable_iterator_slot_;
   FeedbackSlot load_iterator_return_slot_;
   FeedbackSlot load_iterator_next_slot_;
@@ -3463,13 +3470,16 @@ class AstNodeFactory final BASE_EMBEDDED {
                       Suspend::OnAbruptResume on_abrupt_resume,
                       SuspendFlags flags) {
     if (!expression) expression = NewUndefinedLiteral(pos);
-    return new (zone_)
-        Suspend(AstNode::kSuspend, expression, pos, on_abrupt_resume, flags);
+    return new (zone_) Suspend(expression, pos, on_abrupt_resume, flags);
   }
 
-  YieldStar* NewYieldStar(Expression* expression, int pos, SuspendFlags flags) {
-    if (!expression) expression = NewUndefinedLiteral(pos);
-    return new (zone_) YieldStar(expression, pos, flags);
+  YieldStar* NewYieldStar(Expression* iterable_expression, Variable* var_output,
+                          int pos) {
+    if (!iterable_expression) iterable_expression = NewUndefinedLiteral(pos);
+    Expression* output_proxy = NewVariableProxy(var_output);
+    Suspend* yield = NewSuspend(output_proxy, kNoSourcePosition,
+                                Suspend::kNoControl, SuspendFlags::kYield);
+    return new (zone_) YieldStar(iterable_expression, yield, var_output, pos);
   }
 
   Throw* NewThrow(Expression* exception, int pos,

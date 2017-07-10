@@ -368,7 +368,8 @@ void AstTraversalVisitor<Subclass>::VisitSuspend(Suspend* expr) {
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitYieldStar(YieldStar* expr) {
   PROCESS_EXPRESSION(expr);
-  RECURSE_EXPRESSION(Visit(expr->expression()));
+  RECURSE_EXPRESSION(Visit(expr->iterator()));
+  RECURSE_EXPRESSION(Visit(expr->yield()));
 }
 
 template <class Subclass>

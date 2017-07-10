@@ -238,7 +238,9 @@ void AstNumberingVisitor::VisitSuspend(Suspend* node) {
 }
 
 void AstNumberingVisitor::VisitYieldStar(YieldStar* node) {
-  VisitSuspend(node);
+  IncrementNodeCount();
+  Visit(node->iterator());
+  Visit(node->yield());
   ReserveFeedbackSlots(node);
 }
 

@@ -4326,8 +4326,8 @@ Expression* Parser::RewriteYieldStar(Expression* iterable, int pos) {
       is_async_generator() ? IteratorType::kAsync : IteratorType::kNormal;
 
   if (type == IteratorType::kNormal) {
-    return factory()->NewYieldStar(iterable, pos,
-                                   SuspendFlags::kGeneratorYieldStar);
+    Variable* var_output = NewTemporary(ast_value_factory()->empty_string());
+    return factory()->NewYieldStar(iterable, var_output, pos);
   }
 
   // Forward definition for break/continue statements.

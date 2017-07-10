@@ -2594,16 +2594,19 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
   }
 }
 
-void BytecodeGenerator::BuildGeneratorSuspend(Suspend* expr, Register value,
+void BytecodeGenerator::BuildGeneratorSuspend(Suspend* expr,
                                               RegisterList registers_to_save) {
   RegisterAllocationScope register_scope(this);
+
+  builder()->SetExpressionPosition(expr);
+  Register value = VisitForRegisterValue(expr->expression());
 
   // Save context, registers, and state. Then return.
   builder()
       ->LoadLiteral(Smi::FromInt(expr->suspend_id()))
       .SuspendGenerator(generator_object_, registers_to_save, expr->flags());
 
-  if (expr->IsNonInitialGeneratorYield()) {
+  if (expr->ShouldWrapGeneratorIteratorResult()) {
     // GeneratorYield: Wrap the value into IteratorResult.
     RegisterList args = register_allocator()->NewRegisterList(2);
     builder()
@@ -2611,7 +2614,7 @@ void BytecodeGenerator::BuildGeneratorSuspend(Suspend* expr, Register value,
         .LoadFalse()
         .StoreAccumulatorInRegister(args[1])
         .CallRuntime(Runtime::kInlineCreateIterResultObject, args);
-  } else if (expr->IsNonInitialAsyncGeneratorYield()) {
+  } else if (expr->ShouldResolveAsyncGeneratorIteratorResult()) {
     // AsyncGenerator yields (with the exception of the initial yield) delegate
     // to AsyncGeneratorResolve(), implemented via the runtime call below.
     RegisterList args = register_allocator()->NewRegisterList(3);
@@ -2652,70 +2655,63 @@ void BytecodeGenerator::BuildGeneratorResume(
           : Runtime::kInlineGeneratorGetInputOrDebugPos;
 
   builder()->CallRuntime(get_generator_input, generator_object_);
-}
 
-void BytecodeGenerator::BuildAbruptResume(Suspend* expr) {
-  RegisterAllocationScope register_scope(this);
+  if (expr->on_abrupt_resume() != Suspend::kNoControl) {
+    RegisterAllocationScope register_scope(this);
 
-  Register input = register_allocator()->NewRegister();
-  builder()->StoreAccumulatorInRegister(input);
+    Register input = register_allocator()->NewRegister();
+    builder()->StoreAccumulatorInRegister(input);
 
-  builder()->CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
-                         generator_object_);
+    builder()->CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
+                           generator_object_);
 
-  // Now dispatch on resume mode.
-  STATIC_ASSERT(JSGeneratorObject::kNext + 1 == JSGeneratorObject::kReturn);
-  BytecodeJumpTable* jump_table =
-      builder()->AllocateJumpTable(2, JSGeneratorObject::kNext);
+    // Now dispatch on resume mode.
+    STATIC_ASSERT(JSGeneratorObject::kNext + 1 == JSGeneratorObject::kReturn);
+    BytecodeJumpTable* jump_table =
+        builder()->AllocateJumpTable(2, JSGeneratorObject::kNext);
 
-  builder()->SwitchOnSmiNoFeedback(jump_table);
+    builder()->SwitchOnSmiNoFeedback(jump_table);
 
-  {
-    // Resume with throw (switch fallthrough).
-    // TODO(leszeks): Add a debug-only check that the accumulator is
-    // JSGeneratorObject::kThrow.
-    builder()->SetExpressionPosition(expr);
-    builder()->LoadAccumulatorWithRegister(input);
-    if (expr->rethrow_on_exception()) {
-      builder()->ReThrow();
-    } else {
-      builder()->Throw();
+    {
+      // Resume with throw (switch fallthrough).
+      // TODO(leszeks): Add a debug-only check that the accumulator is
+      // JSGeneratorObject::kThrow.
+      builder()->SetExpressionPosition(expr);
+      builder()->LoadAccumulatorWithRegister(input);
+      if (expr->rethrow_on_exception()) {
+        builder()->ReThrow();
+      } else {
+        builder()->Throw();
+      }
     }
-  }
 
-  {
-    // Resume with return.
-    builder()->Bind(jump_table, JSGeneratorObject::kReturn);
-    builder()->LoadAccumulatorWithRegister(input);
-    if (expr->is_async_generator()) {
-      // Async generator methods will produce the iter result object.
-      execution_control()->AsyncReturnAccumulator();
-    } else {
-      execution_control()->ReturnAccumulator();
+    {
+      // Resume with return.
+      builder()->Bind(jump_table, JSGeneratorObject::kReturn);
+      builder()->LoadAccumulatorWithRegister(input);
+      if (expr->is_async_generator()) {
+        // Async generator methods will produce the iter result object.
+        execution_control()->AsyncReturnAccumulator();
+      } else {
+        execution_control()->ReturnAccumulator();
+      }
     }
-  }
 
-  {
-    // Resume with next.
-    builder()->Bind(jump_table, JSGeneratorObject::kNext);
-    builder()->LoadAccumulatorWithRegister(input);
+    {
+      // Resume with next.
+      builder()->Bind(jump_table, JSGeneratorObject::kNext);
+      builder()->LoadAccumulatorWithRegister(input);
+    }
   }
 }
 
 void BytecodeGenerator::VisitSuspend(Suspend* expr) {
   RegisterList registers(0, register_allocator()->next_register_index());
+  BuildGeneratorSuspend(expr, registers);
 
-  {
-    RegisterAllocationScope scope(this);
-    builder()->SetExpressionPosition(expr);
-    Register value = VisitForRegisterValue(expr->expression());
-
-    BuildGeneratorSuspend(expr, value, registers);
-  }
   builder()->Bind(generator_jump_table_, static_cast<int>(expr->suspend_id()));
   // Upon resume, we continue here.
   BuildGeneratorResume(expr, registers);
-  if (expr->on_abrupt_resume() != Suspend::kNoControl) BuildAbruptResume(expr);
 }
 
 // Desugaring of (yield* iterable)
@@ -2772,9 +2768,7 @@ void BytecodeGenerator::VisitSuspend(Suspend* expr) {
 //   }
 void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
   // TODO(tebbi): Also desugar async generator yield* in the BytecodeGenerator.
-  DCHECK(!expr->is_async_generator());
-
-  Register output = register_allocator()->NewRegister();
+  Register output = GetRegisterForLocalVariable(expr->output());
   Register resume_mode = register_allocator()->NewRegister();
 
   {
@@ -2783,7 +2777,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
     RegisterList iterator_and_input = register_allocator()->NewRegisterList(2);
 
     Register iterator = iterator_and_input[0];
-    BuildGetIterator(expr->expression(), IteratorType::kNormal,
+    BuildGetIterator(expr->iterator(), IteratorType::kNormal,
                      expr->load_iterable_iterator_slot(),
                      expr->call_iterable_iterator_slot(),
                      FeedbackSlot::Invalid(), FeedbackSlot::Invalid());
@@ -2796,7 +2790,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
 
     {
       LoopBuilder loop(builder());
-      VisitIterationHeader(expr->suspend_id(), 1, &loop);
+      VisitIterationHeader(expr->yield()->suspend_id(), 1, &loop);
 
       {
         BytecodeLabels after_switch(zone());
@@ -2917,16 +2911,13 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
       loop.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
 
       // Suspend the current generator.
-      RegisterList registers(0, register_allocator()->next_register_index());
-      BuildGeneratorSuspend(expr, output, registers);
-      builder()->Bind(generator_jump_table_,
-                      static_cast<int>(expr->suspend_id()));
-      // Upon resume, we continue here.
-      BuildGeneratorResume(expr, registers);
-      builder()->StoreAccumulatorInRegister(input);
+      Visit(expr->yield());
+
+      // Get resume mode and loop again.
       builder()
-          ->CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
-                        generator_object_)
+          ->StoreAccumulatorInRegister(input)
+          .CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
+                       generator_object_)
           .StoreAccumulatorInRegister(resume_mode);
 
       loop.BindContinueTarget();
@@ -4176,6 +4167,11 @@ void BytecodeGenerator::BuildIncrementBlockCoverageCounterIfEnabled(
     int slot = block_coverage_builder_->AllocateBlockCoverageSlot(range);
     block_coverage_builder_->IncrementBlockCounter(slot);
   }
+}
+
+Register BytecodeGenerator::GetRegisterForLocalVariable(Variable* variable) {
+  DCHECK_EQ(VariableLocation::LOCAL, variable->location());
+  return builder()->Local(variable->index());
 }
 
 // Visits the expression |expr| and places the result in the accumulator.

@@ -151,7 +151,7 @@ void ALAA::VisitArrayLiteral(ArrayLiteral* e) { VisitExpressions(e->values()); }
 
 void ALAA::VisitSuspend(Suspend* e) { Visit(e->expression()); }
 
-void ALAA::VisitYieldStar(YieldStar* e) { Visit(e->expression()); }
+void ALAA::VisitYieldStar(YieldStar* e) { Visit(e->iterator()); }
 
 void ALAA::VisitThrow(Throw* stmt) { Visit(stmt->exception()); }
 
