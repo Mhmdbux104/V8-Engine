@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd8dc57f_90d09281",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-10T19:35:51Z",
+      "side": 1,
+      "message": "The problem is that this is used by SectionName() which expects to return a null-terminated char string. Hence, this change would not work.",
+      "parentUuid": "ee8636eb_7aaded34",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "91c1b364f216b38c2a2786380c2603c2e3c401fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15f53c8f_ce670b3a",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "91c1b364f216b38c2a2786380c2603c2e3c401fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffd7ea4c_bf794159",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-10T19:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f53c8f_ce670b3a",
+      "range": {
+        "startLine": 1218,
+        "startChar": 53,
+        "endLine": 1218,
+        "endChar": 67
+      },
+      "revId": "91c1b364f216b38c2a2786380c2603c2e3c401fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "80259651_5dd045ab",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-10T19:35:51Z",
+      "side": 1,
+      "message": "We want an address to the empty_sig_ (see constructor), not the signature itself. Hence, we can\u0027t use a constexpr (which generates a (temporary) rvalue. Hence, we generate a (single) POD initialized instance to define the default instance.",
+      "parentUuid": "837e8a2a_59486649",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 8
+      },
+      "revId": "91c1b364f216b38c2a2786380c2603c2e3c401fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89b004c2_ec91a35a",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "91c1b364f216b38c2a2786380c2603c2e3c401fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4bc1c9_b059088d",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-10T19:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b004c2_ec91a35a",
+      "range": {
+        "startLine": 402,
+        "startChar": 10,
+        "endLine": 402,
+        "endChar": 23
+      },
+      "revId": "91c1b364f216b38c2a2786380c2603c2e3c401fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
