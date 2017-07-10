@@ -1569,7 +1569,7 @@ void JSObject::RawFastPropertyAtPut(FieldIndex index, Object* value) {
 
 void JSObject::RawFastDoublePropertyAsBitsAtPut(FieldIndex index,
                                                 uint64_t bits) {
-  WRITE_UINT64_FIELD(this, index.offset(), bits);
+  RELAXED_WRITE_UINT64_FIELD(this, index.offset(), bits);
 }
 
 void JSObject::FastPropertyAtPut(FieldIndex index, Object* value) {
