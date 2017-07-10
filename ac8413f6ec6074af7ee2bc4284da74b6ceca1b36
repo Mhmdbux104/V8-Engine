@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f6a45da_4719f7e7",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-10T14:09:01Z",
+      "side": 1,
+      "message": "Yes, the list of instrumented ranges was:\n\nIterationStatement\nJumpStatement\nCaseClause\nIfStatement\nThrow\n\nFYI: I\u0027m working on moving source ranges out of the AST, planning to land that next.",
+      "parentUuid": "67d9322f_7b179e48",
+      "range": {
+        "startLine": 895,
+        "startChar": 2,
+        "endLine": 895,
+        "endChar": 28
+      },
+      "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53f33dc6_5d2cff50",
         "filename": "src/ast/ast.h",
         "patchSetId": 3
