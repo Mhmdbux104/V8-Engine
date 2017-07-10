@@ -57,7 +57,7 @@ class JSCallReducer final : public AdvancedReducer {
   Reduction ReduceFunctionPrototypeApply(Node* node);
   Reduction ReduceFunctionPrototypeCall(Node* node);
   Reduction ReduceFunctionPrototypeHasInstance(Node* node);
-  Reduction ReduceObjectGetPrototype(Node* node, Node* object);
+  Reduction ReduceObjectGetPrototype(Node* node, Node* object, bool to_object);
   Reduction ReduceObjectGetPrototypeOf(Node* node);
   Reduction ReduceObjectPrototypeGetProto(Node* node);
   Reduction ReduceObjectPrototypeIsPrototypeOf(Node* node);

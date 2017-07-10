@@ -341,7 +341,22 @@ Reduction JSCallReducer::ReduceFunctionPrototypeHasInstance(Node* node) {
   return Changed(node);
 }
 
-Reduction JSCallReducer::ReduceObjectGetPrototype(Node* node, Node* object) {
+namespace {
+
+// Simulates the effect that [[ToObject]] would have on objects with the given
+// map if {to_object} is specified, acts as the identity function otherwise.
+Handle<Map> MaybeToObject(Isolate* isolate, Handle<Map> map, bool to_object) {
+  if (to_object) {
+    return handle(map->GetPrototypeChainRootMap(isolate), isolate);
+  } else {
+    return map;
+  }
+}
+
+}  // namespace
+
+Reduction JSCallReducer::ReduceObjectGetPrototype(Node* node, Node* object,
+                                                  bool to_object) {
   Node* effect = NodeProperties::GetEffectInput(node);
 
   // Try to determine the {object} map.
@@ -349,23 +364,21 @@ Reduction JSCallReducer::ReduceObjectGetPrototype(Node* node, Node* object) {
   NodeProperties::InferReceiverMapsResult result =
       NodeProperties::InferReceiverMaps(object, effect, &object_maps);
   if (result != NodeProperties::kNoReceiverMaps) {
-    Handle<Map> candidate_map(
-        object_maps[0]->GetPrototypeChainRootMap(isolate()));
+    Handle<Map> candidate_map =
+        MaybeToObject(isolate(), object_maps[0], to_object);
     Handle<Object> candidate_prototype(candidate_map->prototype(), isolate());
-
-    // We cannot deal with primitives here.
-    if (candidate_map->IsPrimitiveMap()) return NoChange();
 
     // Check if we can constant-fold the {candidate_prototype}.
     for (size_t i = 0; i < object_maps.size(); ++i) {
-      Handle<Map> const object_map(
-          object_maps[i]->GetPrototypeChainRootMap(isolate()));
+      Handle<Map> object_map =
+          MaybeToObject(isolate(), object_maps[i], to_object);
       if (object_map->IsSpecialReceiverMap() ||
           object_map->has_hidden_prototype() ||
           object_map->prototype() != *candidate_prototype) {
         // We exclude special receivers, like JSProxy or API objects that
         // might require access checks here; we also don't want to deal
-        // with hidden prototypes at this point.
+        // with hidden prototypes at this point. This also excludes maps
+        // for primitive values in case [[ToObject]] was not applied.
         return NoChange();
       }
       if (result == NodeProperties::kUnreliableReceiverMaps &&
@@ -392,14 +405,14 @@ Reduction JSCallReducer::ReduceObjectGetPrototypeOf(Node* node) {
   Node* object = (node->op()->ValueInputCount() >= 3)
                      ? NodeProperties::GetValueInput(node, 2)
                      : jsgraph()->UndefinedConstant();
-  return ReduceObjectGetPrototype(node, object);
+  return ReduceObjectGetPrototype(node, object, true);
 }
 
 // ES6 section B.2.2.1.1 get Object.prototype.__proto__
 Reduction JSCallReducer::ReduceObjectPrototypeGetProto(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   Node* receiver = NodeProperties::GetValueInput(node, 1);
-  return ReduceObjectGetPrototype(node, receiver);
+  return ReduceObjectGetPrototype(node, receiver, true);
 }
 
 // ES #sec-object.prototype.isprototypeof
@@ -485,7 +498,7 @@ Reduction JSCallReducer::ReduceReflectGetPrototypeOf(Node* node) {
   Node* target = (node->op()->ValueInputCount() >= 3)
                      ? NodeProperties::GetValueInput(node, 2)
                      : jsgraph()->UndefinedConstant();
-  return ReduceObjectGetPrototype(node, target);
+  return ReduceObjectGetPrototype(node, target, false);
 }
 
 Reduction JSCallReducer::ReduceArrayForEach(Handle<JSFunction> function,
