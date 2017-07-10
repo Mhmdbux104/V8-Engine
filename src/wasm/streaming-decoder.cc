@@ -237,32 +237,30 @@ StreamingDecoder::DecodeVarInt32::Next(StreamingDecoder* streaming) {
     return nullptr;
   }
   if (value() > max_value_) {
-    streaming->decoder()->errorf(buffer(), "size > maximum function size: %zu",
-                                 value());
+    streaming->decoder()->errorf(buffer(),
+                                 "size > maximum function size: ", value());
     return nullptr;
   }
 
   return NextWithValue(streaming);
 }
 
-#define BYTES(x) (x & 0xff), (x >> 8) & 0xff, (x >> 16) & 0xff, (x >> 24) & 0xff
+#define BYTES(x)                                                             \
+  AsHex(x & 0xff, 2), AsHex((x >> 8) & 0xff, 2), AsHex((x >> 16) & 0xff, 2), \
+      AsHex((x >> 24) & 0xff, 2)
 // Decode the module header. The error state of the decoder stores the result.
 void StreamingDecoder::DecodeModuleHeader::CheckHeader(Decoder* decoder) {
   // TODO(ahaas): Share code with the module-decoder.
   decoder->Reset(buffer(), buffer() + size());
   uint32_t magic_word = decoder->consume_u32("wasm magic");
   if (magic_word != kWasmMagic) {
-    decoder->errorf(buffer(),
-                    "expected magic word %02x %02x %02x %02x, "
-                    "found %02x %02x %02x %02x",
-                    BYTES(kWasmMagic), BYTES(magic_word));
+    decoder->errorf(buffer(), "expected magic word ", BYTES(kWasmMagic),
+                    ", found ", BYTES(magic_word));
   }
   uint32_t magic_version = decoder->consume_u32("wasm version");
   if (magic_version != kWasmVersion) {
-    decoder->errorf(buffer(),
-                    "expected version %02x %02x %02x %02x, "
-                    "found %02x %02x %02x %02x",
-                    BYTES(kWasmVersion), BYTES(magic_version));
+    decoder->errorf(buffer(), "expected version ", BYTES(kWasmVersion),
+                    ", found ", BYTES(magic_version));
   }
 }
 #undef BYTES
