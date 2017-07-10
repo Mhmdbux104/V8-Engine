@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "7bdeaed1_4e025880",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bcd36caf_3ed98a31",
+      "range": {
+        "startLine": 637,
+        "startChar": 22,
+        "endLine": 640,
+        "endChar": 46
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19c41035_97b163df",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 26
@@ -296,6 +320,30 @@
       "side": 1,
       "message": "I put a different comment: the reason of this loop is to synchronise the source_position iterator which cannot be advanced other than step by step.",
       "parentUuid": "96ad003c_50606096",
+      "range": {
+        "startLine": 653,
+        "startChar": 2,
+        "endLine": 654,
+        "endChar": 58
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75aadd39_a6d2a6ce",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d918db48_ec006059",
       "range": {
         "startLine": 653,
         "startChar": 2,
@@ -878,6 +926,30 @@
     },
     {
       "key": {
+        "uuid": "2ead72e9_eb9b6cf0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": "Indeed :) thanks, looks clearer to me.",
+      "parentUuid": "92da8dc9_42e6c69b",
+      "range": {
+        "startLine": 721,
+        "startChar": 4,
+        "endLine": 736,
+        "endChar": 5
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1982781_4bd76718",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 26
@@ -1019,6 +1091,30 @@
     },
     {
       "key": {
+        "uuid": "07f0b859_d5916385",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d16514f_447ea8c7",
+      "range": {
+        "startLine": 746,
+        "startChar": 57,
+        "endLine": 746,
+        "endChar": 64
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07efc162_0021e42e",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 26
@@ -1113,6 +1209,30 @@
     },
     {
       "key": {
+        "uuid": "2aaf5401_7e7df1f1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": "Right, but a labeled break (what you\u0027ve called a double break elsewhere) would also exit outer loops.",
+      "parentUuid": "068c73d9_24942d33",
+      "range": {
+        "startLine": 756,
+        "startChar": 13,
+        "endLine": 756,
+        "endChar": 48
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea8c7dd9_60c7636d",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 26
@@ -1148,6 +1268,30 @@
       "side": 1,
       "message": "Ok for this part of the code, now only a few calls.",
       "parentUuid": "ea8c7dd9_60c7636d",
+      "range": {
+        "startLine": 757,
+        "startChar": 40,
+        "endLine": 757,
+        "endChar": 66
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7695e0d4_c55bdc87",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f65ed55f_f003d1b7",
       "range": {
         "startLine": 757,
         "startChar": 40,
@@ -1277,6 +1421,30 @@
       "side": 1,
       "message": "I tried something better using your suggestion.",
       "parentUuid": "57456bf1_4e0f2ad9",
+      "range": {
+        "startLine": 813,
+        "startChar": 50,
+        "endLine": 813,
+        "endChar": 54
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17a7e597_95b68b67",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8375de32_92beaad0",
       "range": {
         "startLine": 813,
         "startChar": 50,

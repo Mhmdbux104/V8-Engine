@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39167229_b2625fcd",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 725,
+        "startChar": 17,
+        "endLine": 725,
+        "endChar": 18
+      },
+      "revId": "215db58bc54363d836276b5b15490158ecc36368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d10bbf_9c88167a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 812,
+        "startChar": 68,
+        "endLine": 813,
+        "endChar": 35
+      },
+      "revId": "215db58bc54363d836276b5b15490158ecc36368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e0c0244_bbbc0c98",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T15:49:19Z",
+      "side": 1,
+      "message": ". This will",
+      "range": {
+        "startLine": 814,
+        "startChar": 29,
+        "endLine": 814,
+        "endChar": 32
+      },
+      "revId": "215db58bc54363d836276b5b15490158ecc36368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
