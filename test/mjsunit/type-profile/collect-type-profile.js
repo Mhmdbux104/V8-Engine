@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --type-profile --ignition --allow-natives-syntax
+// Flags: --type-profile --no-stress-fullcodegen --allow-natives-syntax
 
 function check_collect_types(name, expected) {
   const type_profile = %TypeProfile(name);
