@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "794d381e_d87e433e",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-07-10T08:41:20Z",
+      "side": 1,
+      "message": "Why not move this up to the previous `forEach` body?",
+      "revId": "66b001bf2b354421908e916c825f996023f4bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cadbf867_182ac622",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-07-10T08:41:20Z",
+      "side": 1,
+      "message": "Nit: space before `+`\n\nMaybe use a template literal instead? \n`${ error }${ error.message }\\n${ stack.join(\u0027\\n\u0027)`",
+      "revId": "66b001bf2b354421908e916c825f996023f4bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f197252_9a69beb4",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-07-10T08:41:20Z",
+      "side": 1,
+      "message": "Nit: semicolon",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 8
+      },
+      "revId": "66b001bf2b354421908e916c825f996023f4bdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
