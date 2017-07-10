@@ -27,16 +27,67 @@
 
 function MjsUnitAssertionError(message) {
   this.message = message;
-  // This allows fetching the stack trace using TryCatch::StackTrace.
-  this.stack = new Error("").stack;
+  // Temporarily install a custom stack trace formatter and restore the
+  // previous value.
+  let prevPrepareStackTrace = Error.prepareStackTrace;
+  try {
+    Error.prepareStackTrace = MjsUnitAssertionError.prepareStackTrace;
+    // This allows fetching the stack trace using TryCatch::StackTrace.
+    this.stack = new Error("").stack;
+  } finally {
+    Error.prepareStackTrace = prevPrepareStackTrace;
+  }
 }
+
+// Custom V8-specific stack trace formatter that is temporarily installed on
+// the Error object.
+MjsUnitAssertionError.prepareStackTrace = function(error, stack) {
+  // Trigger default formatting with recursion.
+  try {
+    let max_length = 0;
+
+    stack.forEach(each => {
+      let name = each.getFunctionName();
+      if (name == null) name = "";
+      if (each.isEval()) {
+        name = name;
+      } else if (each.isConstructor()) {
+        name = "new " + name;
+      } else if (each.isNative()) {
+        name = "native " + name;
+      } else if (!each.isToplevel()) {
+        name = each.getTypeName()+"."+name;
+      }
+      each.name = name;
+    });
+    stack.forEach(each => {
+      let name = each.name;
+      if (name) max_length = Math.max(name.length, max_length)
+    });
+    stack = stack.map(each => {
+      let frame = "    at " + each.name.padEnd(max_length);
+      let fileName = each.getFileName();
+      if (each.isEval()) {
+        return frame + " " + each.getEvalOrigin();
+      }
+      frame += " " + (fileName == null ? "" : fileName);
+      let line= each.getLineNumber();
+      frame += " " + (line == null ? "" : line);
+      let column = each.getColumnNumber();
+      frame += (column == null ? "" : ":" + column);
+      return frame;
+    });
+    return "" + error + error.message+ "\n" + stack.join("\n");
+  } catch(e) {};
+  return error.stack
+}
+
 
 /*
  * This file is included in all mini jsunit test cases.  The test
  * framework expects lines that signal failed tests to start with
  * the f-word and ignore all other lines.
  */
-
 
 MjsUnitAssertionError.prototype.toString = function () {
   return this.message + "\n\nStack: " + this.stack;
