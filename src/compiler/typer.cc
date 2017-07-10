@@ -847,6 +847,8 @@ Type* Typer::Visitor::TypeTypedObjectState(Node* node) {
   return Type::Internal();
 }
 
+Type* Typer::Visitor::TypeObjectId(Node* node) { UNREACHABLE(); }
+
 Type* Typer::Visitor::TypeCall(Node* node) { return Type::Any(); }
 
 

@@ -1075,18 +1075,13 @@ struct EscapeAnalysisPhase {
   static const char* phase_name() { return "escape analysis"; }
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    EscapeAnalysis escape_analysis(data->graph(), data->jsgraph()->common(),
-                                   temp_zone);
-    if (!escape_analysis.Run()) return;
-    JSGraphReducer graph_reducer(data->jsgraph(), temp_zone);
-    EscapeAnalysisReducer escape_reducer(&graph_reducer, data->jsgraph(),
+    EscapeAnalysis escape_analysis(data->jsgraph(), temp_zone);
+    escape_analysis.ReduceGraph();
+    JSGraphReducer reducer(data->jsgraph(), temp_zone);
+    EscapeAnalysisReducer escape_reducer(&reducer, data->jsgraph(),
                                          &escape_analysis, temp_zone);
-    AddReducer(data, &graph_reducer, &escape_reducer);
-    graph_reducer.ReduceGraph();
-    if (escape_reducer.compilation_failed()) {
-      data->set_compilation_failed();
-      return;
-    }
+    AddReducer(data, &reducer, &escape_reducer);
+    reducer.ReduceGraph();
     escape_reducer.VerifyReplacement();
   }
 };

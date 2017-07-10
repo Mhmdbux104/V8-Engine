@@ -835,6 +835,7 @@
         'compiler/operator.h',
         'compiler/osr.cc',
         'compiler/osr.h',
+        'compiler/persistent.h',
         'compiler/pipeline.cc',
         'compiler/pipeline.h',
         'compiler/pipeline-statistics.cc',

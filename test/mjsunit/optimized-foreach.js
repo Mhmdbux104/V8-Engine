@@ -218,8 +218,8 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 })();
 
 (function() {
-  var re = /Array\.forEach/;
-  var lazyDeopt = function(deopt) {
+  var re = /forEach/;
+  var lazyDeoptInt = function(deopt) {
     var b = [1,2,3];
     var result = 0;
     var sum = function(v,i,o) {
@@ -232,10 +232,10 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
     var o = [1,2,3];
     b.forEach(sum);
   }
-  lazyDeopt();
-  lazyDeopt();
-  %OptimizeFunctionOnNextCall(lazyDeopt);
-  lazyDeopt();
+  lazyDeoptInt();
+  lazyDeoptInt();
+  %OptimizeFunctionOnNextCall(lazyDeoptInt);
+  lazyDeoptInt();
 })();
 
 (function() {
