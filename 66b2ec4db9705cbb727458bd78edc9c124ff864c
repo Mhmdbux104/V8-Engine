@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1fd373e5_dffd681c",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-10T10:57:19Z",
+      "side": 1,
+      "message": "Well, we would have to have CheckJSMap, just like we have CheckString.",
+      "parentUuid": "9ddd5ace_34e6dcf9",
+      "range": {
+        "startLine": 1406,
+        "startChar": 25,
+        "endLine": 1406,
+        "endChar": 31
+      },
+      "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b32e493e_78d35dd0",
         "filename": "src/compiler/js-builtin-reducer.cc",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2017-07-09T16:53:38Z",
       "side": 1,
       "message": "All of this is unnecessary. Even if the information about the receiver is unreliable, instance types can never change. So if it ever had a map of type JS_MAP_TYPE, it will always have a map with that instance type. No need to repeat the check here or depend on the concrete receiver_map.",
+      "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfbf1f0f_6f8197d1",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-10T10:57:19Z",
+      "side": 1,
+      "message": "That very much depends on what the semantics of kUnreliableReceiverMaps is. It was not quite clear to me whether it could mean that we saw the map only on one incoming path.\n\nI rewrote the function assuming the instance type is reliable.",
+      "parentUuid": "b32e493e_78d35dd0",
       "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "3c3e71d2_33b0fe0e",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-10T10:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "914ba748_0430192a",
+      "range": {
+        "startLine": 590,
+        "startChar": 64,
+        "endLine": 590,
+        "endChar": 72
+      },
+      "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4a81e67_617797d7",
         "filename": "src/compiler/simplified-operator.cc",
         "patchSetId": 5
@@ -85,6 +151,30 @@
       "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37077d5d_928e6112",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-10T10:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4a81e67_617797d7",
+      "range": {
+        "startLine": 597,
+        "startChar": 58,
+        "endLine": 597,
+        "endChar": 66
+      },
+      "revId": "66b2ec4db9705cbb727458bd78edc9c124ff864c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
