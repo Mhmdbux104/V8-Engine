@@ -175,14 +175,27 @@ class Decoder {
       base::OS::DebugBreak();
     }
 #endif
-    constexpr int kMaxErrorMsg = 256;
-    EmbeddedVector<char, kMaxErrorMsg> buffer;
-    va_list arguments;
-    va_start(arguments, format);
-    int len = VSNPrintF(buffer, format, arguments);
-    CHECK_LT(0, len);
-    va_end(arguments);
-    error_msg_.assign(buffer.start(), len);
+
+    // TODO(clemensh): vsnprintf(nullptr, 0, ...) returns num characters. Make
+    // this available and use it here.
+    size_t len = strlen(format);
+    va_list args;
+    va_start(args, format);
+    // Allocate increasingly large buffers until the message fits.
+    for (;; len = base::bits::RoundUpToPowerOfTwo64(len + 1)) {
+      DCHECK_GE(kMaxInt, len);
+      error_msg_.resize(len);
+      va_list args_copy;
+      va_copy(args_copy, args);
+      int written =
+          VSNPrintF(Vector<char>(&error_msg_.front(), static_cast<int>(len)),
+                    format, args_copy);
+      va_end(args_copy);
+      if (written >= 0) {
+        error_msg_.resize(written);
+        break;
+      }
+    }
     DCHECK_GE(pc, start_);
     error_offset_ = static_cast<uint32_t>(pc - start_) + buffer_offset_;
     onFirstError();
