@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "67d9322f_7b179e48",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T13:59:44Z",
+      "side": 1,
+      "message": "Did you original AST analysis include these source ranges on every case statement?",
+      "range": {
+        "startLine": 895,
+        "startChar": 2,
+        "endLine": 895,
+        "endChar": 28
+      },
+      "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53f33dc6_5d2cff50",
         "filename": "src/ast/ast.h",
         "patchSetId": 3
