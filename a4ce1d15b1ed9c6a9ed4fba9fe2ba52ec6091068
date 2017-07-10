@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f96b8324_8a2cb25f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T08:57:55Z",
+      "side": 1,
+      "message": "[Turbofan] Enable reducers to report their name to make reducer tracing clearer",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "a4ce1d15b1ed9c6a9ed4fba9fe2ba52ec6091068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d212c6_f17aad90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T08:57:55Z",
+      "side": 1,
+      "message": "in a row (no quotes)",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "a4ce1d15b1ed9c6a9ed4fba9fe2ba52ec6091068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ddc2d0_1620550f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T08:57:55Z",
+      "side": 1,
+      "message": "Did the current code not show a message about the replace though?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "a4ce1d15b1ed9c6a9ed4fba9fe2ba52ec6091068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6934ea27_375b61a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T08:57:55Z",
+      "side": 1,
+      "message": "You\u0027ve also made the same change for replacement reductions, or did they always get shown every time?",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "a4ce1d15b1ed9c6a9ed4fba9fe2ba52ec6091068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34642ab3_4dffb2be",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T08:57:55Z",
+      "side": 1,
+      "message": "Move down below tracing code.",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "a4ce1d15b1ed9c6a9ed4fba9fe2ba52ec6091068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a1f1d70_97800bc8",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T08:57:55Z",
+      "side": 1,
+      "message": "Replacement of",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "a4ce1d15b1ed9c6a9ed4fba9fe2ba52ec6091068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
