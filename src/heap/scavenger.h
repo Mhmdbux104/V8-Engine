@@ -84,11 +84,14 @@ class Scavenger {
 
   inline SlotCallbackResult CheckAndScavengeObject(Heap* heap,
                                                    Address slot_address);
-  inline Heap* heap() { return heap_; }
-  inline PromotionList::View* promotion_list() { return &promotion_list_; }
-  inline CopiedRangesList* copied_list() { return &copied_list_; }
+
+  // Processes remaining worker after single objects have been scavenged using
+  // {ScavengeObject} or {CheckAndScavengeObject}.
+  void Finish();
 
  private:
+  inline Heap* heap() { return heap_; }
+
   V8_INLINE HeapObject* MigrateObject(HeapObject* source, HeapObject* target,
                                       int size);
 
@@ -114,6 +117,8 @@ class Scavenger {
 
   inline void EvacuateShortcutCandidate(Map* map, HeapObject** slot,
                                         ConsString* object, int object_size);
+
+  void IterateAndScavengePromotedObject(HeapObject* target, int size);
 
   void RecordCopiedObject(HeapObject* obj);
 
