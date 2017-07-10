@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d3cd40b_5b1a8fc1",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T13:47:22Z",
+      "side": 1,
+      "message": "Rather than having two, could you just have a single one which takes both arguments and chooses literal if stmt is nullptr",
+      "range": {
+        "startLine": 465,
+        "startChar": 7,
+        "endLine": 470,
+        "endChar": 52
+      },
+      "revId": "8041205ba92960e540040b534055d5892ec548a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60f4525_8f6380de",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T13:47:22Z",
+      "side": 1,
+      "message": "just make this default nullptr rather than adding a nullptr argument everywhere we don\u0027t have a ReturnStatement. Also, please make this a ReturnStatement type (and below for Async)",
+      "range": {
+        "startLine": 105,
+        "startChar": 25,
+        "endLine": 105,
+        "endChar": 40
+      },
+      "revId": "8041205ba92960e540040b534055d5892ec548a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4576868_76ea7c65",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-10T13:47:22Z",
+      "side": 1,
+      "message": "Any reason why? Seems like it could give better position information for try/finallys ?",
+      "range": {
+        "startLine": 436,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 5
+      },
+      "revId": "8041205ba92960e540040b534055d5892ec548a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
