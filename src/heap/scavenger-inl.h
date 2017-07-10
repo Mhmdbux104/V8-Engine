@@ -78,7 +78,7 @@ bool Scavenger::SemiSpaceCopyObject(Map* map, HeapObject** slot,
     // Update slot to new target.
     *slot = target;
 
-    copied_list()->Insert(target, object_size);
+    copied_list_.Insert(target, object_size);
     heap()->IncrementSemiSpaceCopiedObjectSize(object_size);
     return true;
   }
@@ -105,7 +105,7 @@ bool Scavenger::PromoteObject(Map* map, HeapObject** slot, HeapObject* object,
                                  reinterpret_cast<base::AtomicWord>(target));
 
     if (!ContainsOnlyData(static_cast<VisitorId>(map->visitor_id()))) {
-      promotion_list()->Push(ObjectAndSize(target, object_size));
+      promotion_list_.Push(ObjectAndSize(target, object_size));
     }
     heap()->IncrementPromotedObjectsSize(object_size);
     return true;
