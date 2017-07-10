@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eae106a8_15a84ef1",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-10T16:02:18Z",
+      "side": 1,
+      "message": "nit: Typo.",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "98f9f522e5cd7f1c3e76d4294a6248f8ad819720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24e0b5e_a3d65215",
+        "filename": "src/compiler/graph-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-10T16:02:18Z",
+      "side": 1,
+      "message": "nit: Needs a short comment explaining the purpose (i.e. mentioning it is only used for tracing).",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "98f9f522e5cd7f1c3e76d4294a6248f8ad819720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8104f8d_e5e7103b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-10T16:02:18Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t this delegate to the underlying \"reducer_\" instead?",
+      "range": {
+        "startLine": 488,
+        "startChar": 46,
+        "endLine": 488,
+        "endChar": 76
+      },
+      "revId": "98f9f522e5cd7f1c3e76d4294a6248f8ad819720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce9ed52_01a0d7e8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-10T16:02:18Z",
+      "side": 1,
+      "message": "nit: s/RemoveTypedReducer/RemoveTypeReducer/",
+      "range": {
+        "startLine": 999,
+        "startChar": 58,
+        "endLine": 999,
+        "endChar": 76
+      },
+      "revId": "98f9f522e5cd7f1c3e76d4294a6248f8ad819720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740f9924_13d463a9",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-10T16:02:18Z",
+      "side": 1,
+      "message": "nit: Empty new-line after function definition.",
+      "range": {
+        "startLine": 76,
+        "startChar": 14,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "98f9f522e5cd7f1c3e76d4294a6248f8ad819720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
