@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bdab48e_8d2bf243",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-10T12:41:28Z",
+      "side": 1,
+      "message": "nit: Branch(IsCallable(target), \u0026callable_target, \u0026none_target)",
+      "revId": "f2af839b1938b55b4d32a2a1eb6704c49c8d877d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
