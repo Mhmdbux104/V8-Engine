@@ -102,8 +102,12 @@ class BytecodeGenerator::ControlScope BASE_EMBEDDED {
 
   void Break(Statement* stmt) { PerformCommand(CMD_BREAK, stmt); }
   void Continue(Statement* stmt) { PerformCommand(CMD_CONTINUE, stmt); }
-  void ReturnAccumulator() { PerformCommand(CMD_RETURN, nullptr); }
-  void AsyncReturnAccumulator() { PerformCommand(CMD_ASYNC_RETURN, nullptr); }
+  void ReturnAccumulator(Statement* stmt = nullptr) {
+    PerformCommand(CMD_RETURN, stmt);
+  }
+  void AsyncReturnAccumulator(Statement* stmt = nullptr) {
+    PerformCommand(CMD_ASYNC_RETURN, stmt);
+  }
 
   class DeferredCommands;
 
@@ -301,11 +305,13 @@ class BytecodeGenerator::ControlScopeForTopLevel final
         UNREACHABLE();
       case CMD_RETURN:
         // No need to pop contexts, execution leaves the method body.
-        generator()->BuildReturn();
+        generator()->BuildReturn(statement ? statement->AsReturnStatement()
+                                           : nullptr);
         return true;
       case CMD_ASYNC_RETURN:
         // No need to pop contexts, execution leaves the method body.
-        generator()->BuildAsyncReturn();
+        generator()->BuildAsyncReturn(statement ? statement->AsReturnStatement()
+                                                : nullptr);
         return true;
       case CMD_RETHROW:
         // No need to pop contexts, execution leaves the method body.
@@ -428,6 +434,11 @@ class BytecodeGenerator::ControlScopeForTryFinally final
 
  protected:
   bool Execute(Command command, Statement* statement) override {
+    if (command == CMD_RETURN || command == CMD_ASYNC_RETURN) {
+      // For CMD_RETURN and CMD_ASYNC_RETURN we use statement to provide correct
+      // location only, we don't need to store it if we defer return bytecode.
+      statement = nullptr;
+    }
     switch (command) {
       case CMD_BREAK:
       case CMD_CONTINUE:
@@ -956,7 +967,7 @@ void BytecodeGenerator::GenerateBytecodeBody() {
   // end of the function without an explicit return being present on all paths.
   if (builder()->RequiresImplicitReturn()) {
     builder()->LoadUndefined();
-    BuildReturn();
+    BuildReturn(nullptr);
   }
 }
 
@@ -1294,9 +1305,9 @@ void BytecodeGenerator::VisitReturnStatement(ReturnStatement* stmt) {
   builder()->SetStatementPosition(stmt);
   VisitForAccumulatorValue(stmt->expression());
   if (stmt->is_async_return()) {
-    execution_control()->AsyncReturnAccumulator();
+    execution_control()->AsyncReturnAccumulator(stmt);
   } else {
-    execution_control()->ReturnAccumulator();
+    execution_control()->ReturnAccumulator(stmt);
   }
 }
 
@@ -2246,7 +2257,7 @@ void BytecodeGenerator::BuildVariableLoadForAccumulatorValue(
   BuildVariableLoad(variable, slot, hole_check_mode, typeof_mode);
 }
 
-void BytecodeGenerator::BuildReturn() {
+void BytecodeGenerator::BuildReturn(ReturnStatement* return_statement) {
   if (FLAG_trace) {
     RegisterAllocationScope register_scope(this);
     Register result = register_allocator()->NewRegister();
@@ -2271,10 +2282,11 @@ void BytecodeGenerator::BuildReturn() {
         .CallRuntime(Runtime::kInlineGeneratorClose, generator_object_)
         .LoadAccumulatorWithRegister(result);
   }
+  builder()->SetReturnPosition(return_statement, info()->literal());
   builder()->Return();
 }
 
-void BytecodeGenerator::BuildAsyncReturn() {
+void BytecodeGenerator::BuildAsyncReturn(ReturnStatement* return_statement) {
   RegisterAllocationScope register_scope(this);
 
   if (IsAsyncGeneratorFunction(info()->literal()->kind())) {
@@ -2313,7 +2325,7 @@ void BytecodeGenerator::BuildAsyncReturn() {
         .LoadAccumulatorWithRegister(promise);
   }
 
-  BuildReturn();
+  BuildReturn(return_statement);
 }
 
 void BytecodeGenerator::BuildReThrow() { builder()->ReThrow(); }
@@ -2626,6 +2638,7 @@ void BytecodeGenerator::BuildGeneratorSuspend(Suspend* expr, Register value,
   } else {
     builder()->LoadAccumulatorWithRegister(value);
   }
+  builder()->SetReturnPosition(nullptr, info()->literal());
   builder()->Return();  // Hard return (ignore any finally blocks).
 }
 
