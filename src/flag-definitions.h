@@ -211,7 +211,6 @@ DEFINE_IMPLICATION(es_staging, harmony)
 
 // Features that are complete (but still behind --harmony/es-staging flag).
 #define HARMONY_STAGED(V)                                               \
-  V(harmony_function_tostring, "harmony Function.prototype.toString")   \
   V(harmony_regexp_dotall, "harmony regexp dotall flag")                \
   V(harmony_regexp_lookbehind, "harmony regexp lookbehind")             \
   V(harmony_regexp_named_captures, "harmony regexp named captures")     \
@@ -226,9 +225,10 @@ DEFINE_IMPLICATION(es_staging, harmony)
   V(harmony_dynamic_import, "harmony dynamic import")
 
 // Features that are shipping (turned on by default, but internal flag remains).
-#define HARMONY_SHIPPING(V)                           \
-  V(harmony_restrictive_generators,                   \
-    "harmony restrictions on generator declarations") \
+#define HARMONY_SHIPPING(V)                                           \
+  V(harmony_restrictive_generators,                                   \
+    "harmony restrictions on generator declarations")                 \
+  V(harmony_function_tostring, "harmony Function.prototype.toString") \
   V(harmony_object_rest_spread, "harmony object rest spread properties")
 
 // Once a shipping feature has proved stable in the wild, it will be dropped

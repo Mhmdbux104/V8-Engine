@@ -550,8 +550,8 @@ TEST(CompileFunctionInContextScriptOrigin) {
   CHECK(!stack.IsEmpty());
   CHECK(stack->GetFrameCount() > 0);
   v8::Local<v8::StackFrame> frame = stack->GetFrame(0);
-  CHECK_EQ(23, frame->GetLineNumber());
-  CHECK_EQ(42 + strlen("throw "), static_cast<unsigned>(frame->GetColumn()));
+  CHECK_EQ(25, frame->GetLineNumber());
+  CHECK_EQ(1 + strlen("throw "), static_cast<unsigned>(frame->GetColumn()));
 }
 
 TEST(CompileFunctionInContextHarmonyFunctionToString) {
