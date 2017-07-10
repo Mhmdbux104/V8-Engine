@@ -22,17 +22,16 @@ import v8_suppressions
 CONFIGS = dict(
   default=[],
   fullcode=[
+    '--stress-fullcodegen',
     '--noopt',
     '--turbo-filter=~',
   ],
   ignition=[
-    '--ignition',
     '--turbo-filter=~',
     '--hydrogen-filter=~',
     '--noopt',
   ],
   ignition_asm=[
-    '--ignition',
     '--turbo-filter=~',
     '--hydrogen-filter=~',
     '--noopt',
@@ -41,7 +40,6 @@ CONFIGS = dict(
     '--suppress-asm-messages',
   ],
   ignition_eager=[
-    '--ignition',
     '--turbo-filter=~',
     '--hydrogen-filter=~',
     '--noopt',
@@ -53,12 +51,10 @@ CONFIGS = dict(
     '--turbo',
   ],
   ignition_turbo_opt=[
-    '--ignition',
     '--turbo',
     '--always-opt',
   ],
   ignition_turbo_opt_eager=[
-    '--ignition',
     '--turbo',
     '--always-opt',
     '--no-lazy',
