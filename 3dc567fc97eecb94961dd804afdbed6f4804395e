@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63c644f3_7bf42513",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-10T11:49:44Z",
+      "side": 1,
+      "message": "nit: I propose to use use DCHECK_IMPLIES for readability.",
+      "range": {
+        "startLine": 2950,
+        "startChar": 2,
+        "endLine": 2950,
+        "endChar": 8
+      },
+      "revId": "3dc567fc97eecb94961dd804afdbed6f4804395e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
