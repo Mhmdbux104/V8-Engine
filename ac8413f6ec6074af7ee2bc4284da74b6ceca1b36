@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d2b9785f_843b4480",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-10T10:56:49Z",
+      "side": 1,
+      "message": "Does \"OpenEnded\" make sense? I still don\u0027t understand what this range represents. Will the end point ever be set?",
+      "parentUuid": "f72b63e0_2b5b68db",
+      "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eca32586_803609d2",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "That was my initial solution, but I find it potentially more invasive in the code to artificially add blocks just for SourceRangeScope. Especially when it would require moving variable declarations (e.g. `statements` and `clause_pos` below) out of the block.\n\nWDYT? No strong opinion from me but I think a Finalize() method is cleaner for these situations.",
       "parentUuid": "eca32586_803609d2",
+      "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a220271c_8e6d44aa",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-10T10:56:49Z",
+      "side": 1,
+      "message": "I don\u0027t like the Finalize because calling it explicitly doesn\u0027t keep it from getting called implicitly again, overwriting the previously stored position.\nSo maybe you can find a better name or change the destructor to only finalize if finalization hasn\u0027t happened already.",
+      "parentUuid": "304cd0d2_38992539",
       "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
