@@ -16,6 +16,24 @@
       "revId": "f2af839b1938b55b4d32a2a1eb6704c49c8d877d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb9b4f5_fa3cf554",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-10T12:46:20Z",
+      "side": 1,
+      "message": "Thanks! Will add this to my next CL.",
+      "parentUuid": "5bdab48e_8d2bf243",
+      "revId": "f2af839b1938b55b4d32a2a1eb6704c49c8d877d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
