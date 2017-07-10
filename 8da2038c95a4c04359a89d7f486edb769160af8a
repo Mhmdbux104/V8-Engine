@@ -186,6 +186,24 @@
       "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a21c59_80ef699b",
+        "filename": "test/debugger/debug/regress/regress-crbug-424142.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-10T06:31:09Z",
+      "side": 1,
+      "message": "Ah I see, I was counting line numbers from the wrong spot, makes sense now. Could we change L28 to read \u0027var line \u003d 13\u0027?",
+      "parentUuid": "c280f962_829fbf57",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
