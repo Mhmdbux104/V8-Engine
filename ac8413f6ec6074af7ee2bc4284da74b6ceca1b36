@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f72b63e0_2b5b68db",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-10T09:34:10Z",
+      "side": 1,
+      "message": "Hmm, the name used to make sense to me - it\u0027s a range with only a start point. But I see that it can lead to confusion with the singleton pattern. Let me see if I can come up with a better name.",
+      "parentUuid": "53f33dc6_5d2cff50",
+      "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eca32586_803609d2",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-10T08:58:19Z",
       "side": 1,
       "message": "Could you leave that as it was and instead just put braces around the block below?",
+      "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304cd0d2_38992539",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-10T09:34:10Z",
+      "side": 1,
+      "message": "That was my initial solution, but I find it potentially more invasive in the code to artificially add blocks just for SourceRangeScope. Especially when it would require moving variable declarations (e.g. `statements` and `clause_pos` below) out of the block.\n\nWDYT? No strong opinion from me but I think a Finalize() method is cleaner for these situations.",
+      "parentUuid": "eca32586_803609d2",
       "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
