@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "69beec71_6cee8676",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-11T11:42:09Z",
+      "side": 1,
+      "message": "If I put the IteratorsStates struct, I get the following error: \"non-friend class member \u0027IteratorsStates\u0027 cannot have a qualified name\n  struct BytecodeGraphBuilder::IteratorsStates {\"\n\nSo I did the rest, but left the IteratorsStates struct outside of the new helper class.\nAlso I had to add accessor/setter methods for the current_exception_handler_ field of the BytecodeGraphBuilder class.\n\nTell me what you think, please.",
+      "parentUuid": "7bdeaed1_4e025880",
+      "range": {
+        "startLine": 637,
+        "startChar": 22,
+        "endLine": 640,
+        "endChar": 46
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19c41035_97b163df",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 26
@@ -1230,6 +1254,30 @@
       "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af757df3_cbaf79cf",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-11T11:42:09Z",
+      "side": 1,
+      "message": "I added \"labeled break\" as other example.",
+      "parentUuid": "2aaf5401_7e7df1f1",
+      "range": {
+        "startLine": 756,
+        "startChar": 13,
+        "endLine": 756,
+        "endChar": 48
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
