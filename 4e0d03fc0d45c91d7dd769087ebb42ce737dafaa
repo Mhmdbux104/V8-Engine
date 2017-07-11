@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de02fc98_42ea9a4f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-11T22:05:13Z",
+      "side": 1,
+      "message": "Removed. Heh, this is from AllocateFixedArray (which I think was copied from AllocateJSArray)",
+      "parentUuid": "72246f9c_368bc42e",
+      "range": {
+        "startLine": 2357,
+        "startChar": 2,
+        "endLine": 2358,
+        "endChar": 20
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a04ad6c_ef5ae68a",
         "filename": "src/heap/object-stats.cc",
         "patchSetId": 33
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ad9685ce_e1c1819e",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-11T22:05:13Z",
+      "side": 1,
+      "message": "Done.Thanks for the heads up!",
+      "parentUuid": "5a04ad6c_ef5ae68a",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 18
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb18a8a_26095640",
         "filename": "src/objects-inl.h",
         "patchSetId": 33
@@ -68,6 +116,30 @@
       "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5549671f_2aa6775b",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-11T22:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb18a8a_26095640",
+      "range": {
+        "startLine": 320,
+        "startChar": 17,
+        "endLine": 320,
+        "endChar": 32
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "e7a8c901_33c32e7d",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 5632,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-11T22:05:13Z",
+      "side": 1,
+      "message": "I changed the DCHECK to be the conditional for now, but agreed, we should change to a better default sentinel",
+      "parentUuid": "3942a565_00910c44",
+      "range": {
+        "startLine": 5632,
+        "startChar": 11,
+        "endLine": 5632,
+        "endChar": 32
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "642b4c9b_440a1322",
         "filename": "src/objects.cc",
         "patchSetId": 33
@@ -138,6 +234,30 @@
       "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17dfdf02_a97e9892",
+        "filename": "src/objects.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6065,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-11T22:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "642b4c9b_440a1322",
+      "range": {
+        "startLine": 6065,
+        "startChar": 18,
+        "endLine": 6065,
+        "endChar": 29
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "00174cfa_77caede7",
+        "filename": "src/objects.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6108,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-11T22:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef16715e_d4ae8c8a",
+      "range": {
+        "startLine": 6108,
+        "startChar": 8,
+        "endLine": 6108,
+        "endChar": 27
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c7362f7_349ac0a6",
         "filename": "src/objects.h",
         "patchSetId": 33
@@ -187,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "f0d0cdc7_ab34138e",
+        "filename": "src/objects.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-11T22:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7362f7_349ac0a6",
+      "range": {
+        "startLine": 1968,
+        "startChar": 36,
+        "endLine": 1968,
+        "endChar": 40
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d78a01db_50cd1b8a",
         "filename": "src/objects.h",
         "patchSetId": 33
@@ -207,6 +375,30 @@
       "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cbc019f_84247f3a",
+        "filename": "src/objects.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-11T22:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78a01db_50cd1b8a",
+      "range": {
+        "startLine": 1971,
+        "startChar": 25,
+        "endLine": 1971,
+        "endChar": 51
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
