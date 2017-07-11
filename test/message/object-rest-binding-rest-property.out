@@ -1,0 +1,4 @@
+*%(basename)s:5: SyntaxError: Only identifiers are allowed in binding rest pattern
+var {...{x}} = { x: 1};
+     ^^^^^^
+SyntaxError: Only identifiers are allowed in binding rest pattern
