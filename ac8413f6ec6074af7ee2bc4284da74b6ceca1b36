@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "93fb8447_0cf3a305",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-11T08:20:47Z",
+      "side": 1,
+      "message": "Went with OpenEnded, that accurately reflects the semantics.\n\nOpen-ended ranges are created when we know only the beginning of a range at parse-time. For instance:\n\nfunction f() {\n  for (;;) {\n    /* ... */\n  } // \u003c- open-ended range R starts after the loop body.\n  /* ... statements without branching control-flow ...  */\n  if (.) { // \u003c- later rewritten to end before the then body.\n  }\n}\n\nOpen-ended ranges are closed during coverage collection (i.e. when DevTools requests coverage information). In our example, R will begin after the loop body, and end before the if statement\u0027s then body.",
+      "parentUuid": "d2b9785f_843b4480",
+      "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eca32586_803609d2",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 3
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "I don\u0027t like the Finalize because calling it explicitly doesn\u0027t keep it from getting called implicitly again, overwriting the previously stored position.\nSo maybe you can find a better name or change the destructor to only finalize if finalization hasn\u0027t happened already.",
       "parentUuid": "304cd0d2_38992539",
+      "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3fcfe4f_1e8b3fd8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-11T08:20:47Z",
+      "side": 1,
+      "message": "I see, good point. Finalize() now ensures it\u0027s only executed once.",
+      "parentUuid": "a220271c_8e6d44aa",
       "revId": "ac8413f6ec6074af7ee2bc4284da74b6ceca1b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
