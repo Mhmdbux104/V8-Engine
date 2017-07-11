@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd8ad8f8_b2158c4a",
+        "filename": "test/inspector/runtime/regression-736302.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-11T15:19:38Z",
+      "side": 1,
+      "message": "Please to simplify the repro to make the issue clearer. From looking at it I\u0027m not sure where the exception is being triggered?",
+      "revId": "83a3324d8b204526ef782651b64aa336649f0c3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
