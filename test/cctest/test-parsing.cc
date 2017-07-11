@@ -7368,7 +7368,6 @@ TEST(DestructuringPositiveTests) {
     "[{x:x, y:y, ...z}, [a,b,c]]",
     "[{x:x = 1, y:y = 2, ...z}, [a = 3, b = 4, c = 5]]",
     "{...x}",
-    "{...{ x = 5} }",
     "{x, ...y}",
     "{x = 42, y = 15, ...z}",
     "{42 : x = 42, ...y}",
@@ -7536,6 +7535,10 @@ TEST(DestructuringNegativeTests) {
       "{ ...method() {} }",
       "{ ...function() {} }",
       "{ ...*method() {} }",
+      "{...{x} }",
+      "{...[x] }",
+      "{...{ x = 5 } }",
+      "{...[ x = 5 ] }",
       NULL
     };
 
