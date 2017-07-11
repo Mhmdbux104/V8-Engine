@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e8bdb02_7ebf1077",
+        "filename": "test/inspector/runtime/regression-736302.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-11T16:54:19Z",
+      "side": 1,
+      "message": "Thanks, much clearer. Please also update the commit message to clarify it\u0027s not just console.timeStamp (this here uses console.count).",
+      "revId": "2a52a11895ecac2e0d80ac58832203bb27d3f5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
