@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72246f9c_368bc42e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-11T01:15:19Z",
+      "side": 1,
+      "message": "eh?",
+      "range": {
+        "startLine": 2357,
+        "startChar": 2,
+        "endLine": 2358,
+        "endChar": 20
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb18a8a_26095640",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-11T01:15:19Z",
+      "side": 1,
+      "message": "just:\nTYPE_CHECKER(PropertyArray, PROPERTY_ARRAY_TYPE)\n\n(you can put it with all the other TYPE_CHECKERs, around line 114)",
+      "range": {
+        "startLine": 320,
+        "startChar": 17,
+        "endLine": 320,
+        "endChar": 32
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00de4436_be68982b",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 5632,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-11T01:15:19Z",
+      "side": 1,
+      "message": "if properties() is indeed a Smi, then -\u003eIsPropertyArray in the line above will crash (trying to read the map).\n\nHow about you use the empty_property_array as the default sentinel (instead of empty_fixed_array), and then simply do a Smi-check here?",
+      "range": {
+        "startLine": 5632,
+        "startChar": 11,
+        "endLine": 5632,
+        "endChar": 32
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642b4c9b_440a1322",
+        "filename": "src/objects.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6065,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-11T01:15:19Z",
+      "side": 1,
+      "message": "nit: \"property array\"",
+      "range": {
+        "startLine": 6065,
+        "startChar": 18,
+        "endLine": 6065,
+        "endChar": 29
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef16715e_d4ae8c8a",
+        "filename": "src/objects.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 6108,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-11T01:15:19Z",
+      "side": 1,
+      "message": "nit: |fields| is a Handle\u003cPropertyArray\u003e, no need to cast.",
+      "range": {
+        "startLine": 6108,
+        "startChar": 8,
+        "endLine": 6108,
+        "endChar": 27
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7362f7_349ac0a6",
+        "filename": "src/objects.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-11T01:15:19Z",
+      "side": 1,
+      "message": "nit: s/it\u0027s/its/, s/This a/This is a/",
+      "range": {
+        "startLine": 1968,
+        "startChar": 36,
+        "endLine": 1968,
+        "endChar": 40
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78a01db_50cd1b8a",
+        "filename": "src/objects.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-11T01:15:19Z",
+      "side": 1,
+      "message": "\"This is the dictionary-mode backing store.\"\n\n(Using the term \"slow\" is often misleading, \"dictionary-mode\" is more descriptive.)",
+      "range": {
+        "startLine": 1971,
+        "startChar": 25,
+        "endLine": 1971,
+        "endChar": 51
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
