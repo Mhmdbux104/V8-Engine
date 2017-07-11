@@ -3550,6 +3550,8 @@ bool Map::IsJSTypedArrayMap() const {
 bool Map::IsJSDataViewMap() const {
   return instance_type() == JS_DATA_VIEW_TYPE;
 }
+bool Map::IsJSMapMap() const { return instance_type() == JS_MAP_TYPE; }
+bool Map::IsJSSetMap() const { return instance_type() == JS_SET_TYPE; }
 
 bool Map::IsSpecialReceiverMap() const {
   bool result = IsSpecialReceiverInstanceType(instance_type());
