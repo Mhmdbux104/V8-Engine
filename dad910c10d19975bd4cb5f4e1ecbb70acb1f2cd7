@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5635576c_98314a31",
+        "filename": "src/mips/macro-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-07-11T13:07:38Z",
+      "side": 1,
+      "message": "nit: This comment is kind of opaque...is it suggesting that jmp() shouldn\u0027t be used? And it indicates that a NOP should be in the branch delay slot...can it assert that in addition to the comment? (here I don\u0027t see an assert so I wonder if we really mean it).\n\n(edit - I see this is a move of existing code, but still...)",
+      "range": {
+        "startLine": 179,
+        "startChar": 5,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "dad910c10d19975bd4cb5f4e1ecbb70acb1f2cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
