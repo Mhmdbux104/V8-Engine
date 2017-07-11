@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9edb8c98_fb48d25b",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-11T12:17:08Z",
+      "side": 1,
+      "message": "nit: Here I would print the raw value that is actually being written into the frame (i.e. smi_bytecode_offset) instead. That way one sees two value in the debug output, the raw encoded hex value appearing in the frame, and the semantic interpretation as a bytecode offset without any header.",
+      "range": {
+        "startLine": 1002,
+        "startChar": 52,
+        "endLine": 1002,
+        "endChar": 55
+      },
+      "revId": "c1c085c78ce258579c5ccbec121907069363696c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8796f67_93da863c",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-11T12:17:08Z",
+      "side": 1,
+      "message": "nit: Just \u0027PrintF(trace_scope_-\u003efile(), \"%d\", bytecode_offset)\u0027 is easier to read IMHO.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 4,
+        "endLine": 1004,
+        "endChar": 42
+      },
+      "revId": "c1c085c78ce258579c5ccbec121907069363696c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f5362ac_bd90609d",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-11T12:17:08Z",
+      "side": 1,
+      "message": "nit: Since this value is not read from the input frame, but is contained directly in the translation, I would vote for dropping this line completely. It doesn\u0027t seem to provide real information.",
+      "range": {
+        "startLine": 1005,
+        "startChar": 4,
+        "endLine": 1005,
+        "endChar": 55
+      },
+      "revId": "c1c085c78ce258579c5ccbec121907069363696c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8157ad0a_04c0d912",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14298,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-11T12:17:08Z",
+      "side": 1,
+      "message": "nit: Please wrap this helper in an anonymous namespace.",
+      "range": {
+        "startLine": 14298,
+        "startChar": 5,
+        "endLine": 14298,
+        "endChar": 13
+      },
+      "revId": "c1c085c78ce258579c5ccbec121907069363696c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
