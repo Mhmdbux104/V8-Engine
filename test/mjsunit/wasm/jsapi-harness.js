@@ -16,8 +16,6 @@ const known_failures = {
     'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
   "'WebAssembly.Instance.prototype.exports' accessor property":
     'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
-  "'WebAssembly.Memory.prototype.grow' method":
-    'https://bugs.chromium.org/p/v8/issues/detail?id=6546'
 };
 
 let failures = [];
