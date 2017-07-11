@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb865f42_9f2b7060",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-11T07:08:20Z",
+      "side": 1,
+      "message": "Please add a short comment documenting these functions, e.g. from hash-table.h:\n\n  // Transitions the iterator to the non obsolete backing store. This is a NOP\n  // if the [table] is not obsolete.",
+      "revId": "a035c1adab00190b6758807fa035e0b09ff1be1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef8af90_7d14921e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-11T07:08:20Z",
+      "side": 1,
+      "message": "Nit: state-\u003etable?",
+      "revId": "a035c1adab00190b6758807fa035e0b09ff1be1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a73e2bbe_55df9a2a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-11T07:08:20Z",
+      "side": 1,
+      "message": "Nit: AFAIK we usually use the [\u003d] style in builtins/.",
+      "revId": "a035c1adab00190b6758807fa035e0b09ff1be1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8011c764_c6efbad6",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-11T07:08:20Z",
+      "side": 1,
+      "message": "Could we extract this (and the other use in PrototypeNext) into a helper function? Also fine in a follow-up.",
+      "revId": "a035c1adab00190b6758807fa035e0b09ff1be1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
