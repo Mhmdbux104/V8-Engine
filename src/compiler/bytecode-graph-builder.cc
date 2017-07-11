@@ -1295,6 +1295,19 @@ void BytecodeGraphBuilder::VisitCreateArrayLiteral() {
   environment()->BindAccumulator(literal, Environment::kAttachFrameState);
 }
 
+void BytecodeGraphBuilder::VisitCreateEmptyArrayLiteral() {
+  // TODO(cbruni): create empty constant elements pair.
+  Handle<ConstantElementsPair> constant_elements;
+  int literal_index = bytecode_iterator().GetIndexOperand(1);
+  // Only unoptimized code will collect feedback about allocation sites.
+  int flags = ArrayLiteral::kDisableMementos;
+  int size = 0;
+  Node* literal = NewNode(javascript()->CreateLiteralArray(
+                              constant_elements, flags, literal_index, size),
+                          GetFunctionClosure());
+  environment()->BindAccumulator(literal, Environment::kAttachFrameState);
+}
+
 void BytecodeGraphBuilder::VisitCreateObjectLiteral() {
   Handle<BoilerplateDescription> constant_properties =
       Handle<BoilerplateDescription>::cast(

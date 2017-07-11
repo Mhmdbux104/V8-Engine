@@ -2707,6 +2707,29 @@ IGNITION_HANDLER(CreateArrayLiteral, InterpreterAssembler) {
   }
 }
 
+// CreateEmptyArrayLiteral
+//
+// Creates an empty JSArray.
+IGNITION_HANDLER(CreateEmptyArrayLiteral, InterpreterAssembler) {
+  Node* literal_index = BytecodeOperandIdxSmi(1);
+  Node* closure = LoadRegister(Register::function_closure());
+  // Array literals always have a valid AllocationSite to properly track
+  // elements transitions.
+
+  Node* allocation_site = LoadAllocationSuite(...);
+  Branch
+
+      Node* native_context = LoadNativeContext(GetContext());
+  ElementsKind elements_kind = GetInitialFastElementsKind();
+  Node* array_map = LoadJSArrayElementsMap(elements_kind, native_context);
+  Node* zero = SmiConstant(0);
+  Node* result =
+      AllocateJSArray(elements_kind, array_map, zero, zero, allocation_site,
+                      ParameterMode::SMI_PARAMETERS);
+  SetAccumulator(result);
+  Dispatch();
+}
+
 // CreateObjectLiteral <element_idx> <literal_idx> <flags>
 //
 // Creates an object literal for literal index <literal_idx> with
