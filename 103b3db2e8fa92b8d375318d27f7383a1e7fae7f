@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23bb2174_42db06ff",
+        "filename": "src/compiler/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-11T11:53:36Z",
+      "side": 1,
+      "message": "Happy to move this constant into an architecture independent file it that is preferred. Just let me know.",
+      "range": {
+        "startLine": 2043,
+        "startChar": 22,
+        "endLine": 2043,
+        "endChar": 47
+      },
+      "revId": "103b3db2e8fa92b8d375318d27f7383a1e7fae7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
