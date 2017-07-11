@@ -16,6 +16,24 @@
       "revId": "83a3324d8b204526ef782651b64aa336649f0c3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3258552_2b2c4ccb",
+        "filename": "test/inspector/runtime/regression-736302.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-11T16:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8ad8f8_b2158c4a",
+      "revId": "83a3324d8b204526ef782651b64aa336649f0c3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
