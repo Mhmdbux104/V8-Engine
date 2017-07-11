@@ -16,6 +16,24 @@
       "revId": "61246bb6e4ab8bfe2731aa479ecf7345d43415d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631cd4fb_e0b73265",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-11T16:20:06Z",
+      "side": 1,
+      "message": "codegen_zone_ is set to nullptr here in DeleteCodegenZone, and DeleteCodegenZone may be called more than once, e.g. the first time it is called explicitly, and the second time in the destructor of the PipelineData.",
+      "parentUuid": "01653738_d9c8d80b",
+      "revId": "61246bb6e4ab8bfe2731aa479ecf7345d43415d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
