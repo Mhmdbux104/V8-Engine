@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "3942a565_00910c44",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 5632,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-11T16:14:07Z",
+      "side": 1,
+      "message": "If IsPropertyArray follows the this-\u003eIsHeapObject() \u0026\u0026 HeapObject:cast(this)-\u003eIsPropertyArray() pattern in Object::IsXXX we\u0027re fine.\n\nUsing the empty_property_array makes this CL even bigger than it already is, so I\u0027d postpone this to a follow-up CL.",
+      "parentUuid": "00de4436_be68982b",
+      "range": {
+        "startLine": 5632,
+        "startChar": 11,
+        "endLine": 5632,
+        "endChar": 32
+      },
+      "revId": "4e0d03fc0d45c91d7dd769087ebb42ce737dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "642b4c9b_440a1322",
         "filename": "src/objects.cc",
         "patchSetId": 33
