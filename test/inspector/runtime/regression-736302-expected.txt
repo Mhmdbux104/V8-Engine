@@ -1,0 +1,2 @@
+crbug.com/736302
+RangeError: Maximum call stack size exceeded     at Number.toLocaleString (native)     at Arguments.<anonymous> (<anonymous>:5:6)     at Number.toLocaleString (native)     at Arguments.<anonymous> (<anonymous>:5:6)     at Number.toLocaleString (native)     at Arguments.<anonymous> (<anonymous>:5:6)     at Number.toLocaleString (native)     at Arguments.<anonymous> (<anonymous>:5:6)     at Number.toLocaleString (native)     at Arguments.<anonymous> (<anonymous>:5:6)
