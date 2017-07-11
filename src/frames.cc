@@ -1734,7 +1734,7 @@ Code* WasmCompiledFrame::unchecked_code() const {
 }
 
 void WasmCompiledFrame::Iterate(RootVisitor* v) const {
-  IterateCompiledFrame(v);
+  // Wasm frames do not contain objects.
 }
 
 Address WasmCompiledFrame::GetCallerStackPointer() const {
