@@ -145,9 +145,7 @@ void IncrementalMarking::MarkBlackAndPush(HeapObject* obj) {
 #ifdef V8_CONCURRENT_MARKING
     marking_worklist()->PushBailout(obj);
 #else
-    if (!marking_worklist()->Push(obj)) {
-      ObjectMarking::BlackToGrey<kAtomicity>(obj, marking_state(obj));
-    }
+    marking_worklist()->Push(obj);
 #endif
   }
 }
