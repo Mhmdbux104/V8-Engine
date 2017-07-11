@@ -22,6 +22,30 @@
       "revId": "dad910c10d19975bd4cb5f4e1ecbb70acb1f2cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f796ad86_b5f8d53c",
+        "filename": "src/mips/macro-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-11T13:33:01Z",
+      "side": 1,
+      "message": "I think your reading is correct and I suspect the comment is still valid. Branch delay slot seems to be the instruction immediately following the jump, so there\u0027s no easy way of asserting something about it.",
+      "parentUuid": "5635576c_98314a31",
+      "range": {
+        "startLine": 179,
+        "startChar": 5,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "dad910c10d19975bd4cb5f4e1ecbb70acb1f2cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
