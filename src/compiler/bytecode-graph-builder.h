@@ -40,7 +40,17 @@ class BytecodeGraphBuilder {
   class Environment;
   struct SubEnvironment;
 
-  void VisitBytecodes(bool stack_check);
+  class OsrIteratorState;
+  struct IteratorsStates;
+
+  void RemoveMergeEnvironmentsBeforeOffset(int limit_offset);
+  void AdvanceToOsrEntryAndPeelLoops(
+      interpreter::BytecodeArrayIterator* iterator,
+      SourcePositionTableIterator* source_position_iterator);
+
+  void VisitSingleBytecode(
+      SourcePositionTableIterator* source_position_iterator);
+  void VisitBytecodes();
 
   // Get or create the node that represents the outer function closure.
   Node* GetFunctionClosure();
@@ -254,7 +264,7 @@ class BytecodeGraphBuilder {
 
   // Update the current position of the {SourcePositionTable} to that of the
   // bytecode at {offset}, if any.
-  void UpdateCurrentSourcePosition(SourcePositionTableIterator* it, int offset);
+  void UpdateSourcePosition(SourcePositionTableIterator* it, int offset);
 
   // Growth increment for the temporary buffer used to construct input lists to
   // new nodes.
@@ -302,7 +312,7 @@ class BytecodeGraphBuilder {
   }
 
   void set_bytecode_iterator(
-      const interpreter::BytecodeArrayIterator* bytecode_iterator) {
+      interpreter::BytecodeArrayIterator* bytecode_iterator) {
     bytecode_iterator_ = bytecode_iterator;
   }
 
@@ -312,6 +322,24 @@ class BytecodeGraphBuilder {
 
   void set_bytecode_analysis(const BytecodeAnalysis* bytecode_analysis) {
     bytecode_analysis_ = bytecode_analysis;
+  }
+
+  int currently_peeled_loop_offset() const {
+    return currently_peeled_loop_offset_;
+  }
+
+  void set_currently_peeled_loop_offset(int offset) {
+    currently_peeled_loop_offset_ = offset;
+  }
+
+  bool stack_check() const { return stack_check_; }
+
+  void set_stack_check(bool stack_check) { stack_check_ = stack_check; }
+
+  int current_exception_handler() { return current_exception_handler_; }
+
+  void set_current_exception_handler(int index) {
+    current_exception_handler_ = index;
   }
 
   bool needs_eager_checkpoint() const { return needs_eager_checkpoint_; }
@@ -335,6 +363,8 @@ class BytecodeGraphBuilder {
   const BytecodeAnalysis* bytecode_analysis_;
   Environment* environment_;
   BailoutId osr_ast_id_;
+  int currently_peeled_loop_offset_;
+  bool stack_check_;
 
   // Merge environments are snapshots of the environment at points where the
   // control flow merges. This models a forward data flow propagation of all
