@@ -10,7 +10,6 @@
 
 #include "src/base/bits.h"
 #include "src/heap/marking.h"
-#include "src/heap/sequential-marking-deque.h"
 #include "src/heap/spaces.h"
 #include "src/heap/worklist.h"
 
@@ -66,15 +65,6 @@ class ObjectMarking : public AllStatic {
   V8_INLINE static bool IsBlackOrGrey(HeapObject* obj,
                                       const MarkingState& state) {
     return Marking::IsBlackOrGrey<access_mode>(MarkBitFrom(obj, state));
-  }
-
-  template <AccessMode access_mode = AccessMode::NON_ATOMIC>
-  V8_INLINE static bool BlackToGrey(HeapObject* obj,
-                                    const MarkingState& state) {
-    MarkBit markbit = MarkBitFrom(obj, state);
-    if (!Marking::BlackToGrey<access_mode>(markbit)) return false;
-    state.IncrementLiveBytes<access_mode>(-obj->Size());
-    return true;
   }
 
   template <AccessMode access_mode = AccessMode::NON_ATOMIC>
@@ -348,7 +338,7 @@ class MinorMarkCompactCollector final : public MarkCompactCollectorBase {
   void CleanupSweepToIteratePages();
 
  private:
-  using MarkingWorklist = Worklist<HeapObject*, 64 /* segment size */>;
+  using MarkingWorklist = Worklist<HeapObject*, 128 /* segment size */>;
   class RootMarkingVisitorSeedOnly;
   class RootMarkingVisitor;
 
@@ -390,7 +380,6 @@ class MinorMarkCompactCollector final : public MarkCompactCollectorBase {
 // Collector for young and old generation.
 class MarkCompactCollector final : public MarkCompactCollectorBase {
  public:
-#ifdef V8_CONCURRENT_MARKING
   // Wrapper for the shared and bailout worklists.
   class MarkingWorklist {
    public:
@@ -408,7 +397,9 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
     HeapObject* Pop() {
       HeapObject* result;
+#ifdef V8_CONCURRENT_MARKING
       if (bailout_.Pop(kMainThread, &result)) return result;
+#endif
       if (shared_.Pop(kMainThread, &result)) return result;
       return nullptr;
     }
@@ -458,9 +449,6 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     ConcurrentMarkingWorklist shared_;
     ConcurrentMarkingWorklist bailout_;
   };
-#else
-  using MarkingWorklist = SequentialMarkingDeque;
-#endif
 
   class RootMarkingVisitor;
 
@@ -686,19 +674,6 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   // This function empties the marking stack, but may leave overflowed objects
   // in the heap, in which case the marking stack's overflow flag will be set.
   void EmptyMarkingWorklist() override;
-
-  // Refill the marking stack with overflowed objects from the heap.  This
-  // function either leaves the marking stack full or clears the overflow
-  // flag on the marking stack.
-  void RefillMarkingWorklist();
-
-  // Helper methods for refilling the marking stack by discovering grey objects
-  // on various pages of the heap. Used by {RefillMarkingWorklist} only.
-  template <class T>
-  void DiscoverGreyObjectsWithIterator(T* it);
-  void DiscoverGreyObjectsOnPage(MemoryChunk* p);
-  void DiscoverGreyObjectsInSpace(PagedSpace* space);
-  void DiscoverGreyObjectsInNewSpace();
 
   // Callback function for telling whether the object *p is an unmarked
   // heap object.

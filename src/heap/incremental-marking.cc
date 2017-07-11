@@ -145,9 +145,7 @@ void IncrementalMarking::MarkBlackAndPush(HeapObject* obj) {
 #ifdef V8_CONCURRENT_MARKING
     marking_worklist()->PushBailout(obj);
 #else
-    if (!marking_worklist()->Push(obj)) {
-      ObjectMarking::BlackToGrey<kAtomicity>(obj, marking_state(obj));
-    }
+    marking_worklist()->Push(obj);
 #endif
   }
 }
@@ -241,14 +239,7 @@ class IncrementalMarkingMarkingVisitor final
 #ifdef V8_CONCURRENT_MARKING
         incremental_marking_->marking_worklist()->PushBailout(object);
 #else
-        if (ObjectMarking::IsGrey<IncrementalMarking::kAtomicity>(
-                object, incremental_marking_->marking_state(object))) {
-          incremental_marking_->marking_worklist()->Push(object);
-        } else {
-          DCHECK(ObjectMarking::IsBlack<IncrementalMarking::kAtomicity>(
-              object, incremental_marking_->marking_state(object)));
-          collector_->PushBlack(object);
-        }
+        incremental_marking_->marking_worklist()->Push(object);
 #endif
         int end_offset =
             Min(object_size, start_offset + kProgressBarScanningChunk);
