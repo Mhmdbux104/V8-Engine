@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b658413_302717f8",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-11T16:21:24Z",
+      "side": 1,
+      "message": "nit - I think this should go as a comment on the class (and be rewritten to be more of a class description, e.g., \"Stores the state of iterators at the offset of parent loops for a given OSR offset to enable restoring to these states when peeling the parent loops during OSR graph generation.\"",
+      "range": {
+        "startLine": 609,
+        "startChar": 4,
+        "endLine": 611,
+        "endChar": 21
+      },
+      "revId": "6a92064865a8057b5be03daefc80229fa25708ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4ff0b5_88bf10a5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-11T16:21:24Z",
+      "side": 1,
+      "message": "Commented out code? Please remove",
+      "range": {
+        "startLine": 612,
+        "startChar": 4,
+        "endLine": 613,
+        "endChar": 56
+      },
+      "revId": "6a92064865a8057b5be03daefc80229fa25708ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6240945_e3a90b83",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-11T16:21:24Z",
+      "side": 1,
+      "message": "by advancing",
+      "range": {
+        "startLine": 656,
+        "startChar": 17,
+        "endLine": 656,
+        "endChar": 27
+      },
+      "revId": "6a92064865a8057b5be03daefc80229fa25708ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
