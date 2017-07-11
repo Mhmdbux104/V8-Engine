@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5310208e_b1aeb4c4",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-11T15:23:45Z",
+      "side": 1,
+      "message": "Move into OsrIteratorState helper as a private struct.",
+      "range": {
+        "startLine": 596,
+        "startChar": 7,
+        "endLine": 596,
+        "endChar": 44
+      },
+      "revId": "39067e465225aa47b81606c8a8351d46588435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74665a91_248f8dbd",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-11T15:23:45Z",
+      "side": 1,
+      "message": "Remove all this :)",
+      "range": {
+        "startLine": 607,
+        "startChar": 45,
+        "endLine": 607,
+        "endChar": 64
+      },
+      "revId": "39067e465225aa47b81606c8a8351d46588435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85330827_a90c5cf7",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-11T15:23:45Z",
+      "side": 1,
+      "message": "As discussed offline, no need to return this, just maintain it in the OsrIteratorState as an internal field",
+      "range": {
+        "startLine": 616,
+        "startChar": 2,
+        "endLine": 616,
+        "endChar": 29
+      },
+      "revId": "39067e465225aa47b81606c8a8351d46588435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0cf078_7dd1240d",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-11T15:23:45Z",
+      "side": 1,
+      "message": "As discussed offline, just inline both  ProcessOsrPrelude and RestoreState functions into class definition.",
+      "range": {
+        "startLine": 617,
+        "startChar": 7,
+        "endLine": 617,
+        "endChar": 19
+      },
+      "revId": "39067e465225aa47b81606c8a8351d46588435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6886676e_74106000",
+        "filename": "src/compiler/bytecode-graph-builder.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-11T15:23:45Z",
+      "side": 1,
+      "message": "nit - move up to other forward inner class declarations (in alphabetical order so below Environment)",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "39067e465225aa47b81606c8a8351d46588435f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
