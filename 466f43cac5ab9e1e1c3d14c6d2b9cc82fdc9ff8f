@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70c20678_630abea9",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-11T17:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a7fe9af_f1e2b32d",
+      "range": {
+        "startLine": 194,
+        "startChar": 15,
+        "endLine": 194,
+        "endChar": 21
+      },
+      "revId": "466f43cac5ab9e1e1c3d14c6d2b9cc82fdc9ff8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79b99e1_e39a07a6",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "466f43cac5ab9e1e1c3d14c6d2b9cc82fdc9ff8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c150f0_5d6cc2c5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2321,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-11T17:21:26Z",
+      "side": 1,
+      "message": "One interpreter is fixed to one instance. I added a DCHECK to check that if there is already an instance set, it must be the same as the instance we want to set.",
+      "parentUuid": "d79b99e1_e39a07a6",
+      "revId": "466f43cac5ab9e1e1c3d14c6d2b9cc82fdc9ff8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
