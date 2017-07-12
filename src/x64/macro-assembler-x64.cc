@@ -218,7 +218,7 @@ void MacroAssembler::RememberedSetHelper(Register object,  // For debug tests.
   // Increment buffer top.
   addp(scratch, Immediate(kPointerSize));
   // Write back new top of buffer.
-  movp(ExternalOperand(store_buffer), scratch);
+  movp(Operand(kScratchRegister, 0), scratch);
   // Call stub on end of buffer.
   Label done;
   // Check for end of buffer.
