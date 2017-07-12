@@ -1146,16 +1146,6 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return parameters_end_pos_ != kNoSourcePosition;
   }
 
-  V8_INLINE void MaybeRecordBlockSourceRange(Block* node,
-                                             int32_t continuation_position) {
-    if (source_range_map_ == nullptr) return;
-    // Only record a continuation source range for blocks that either contain a
-    // jump or are labeled.
-    if (!node->IsJump() && node->labels() == nullptr) return;
-    source_range_map_->Insert(
-        node, new (zone()) BlockSourceRanges(continuation_position));
-  }
-
   V8_INLINE void RecordCaseClauseSourceRange(CaseClause* node,
                                              const SourceRange& body_range) {
     if (source_range_map_ == nullptr) return;
@@ -1176,7 +1166,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                               const SourceRange& else_range) {
     if (source_range_map_ == nullptr) return;
     source_range_map_->Insert(
-        static_cast<IfStatement*>(node),
+        node->AsIfStatement(),
         new (zone()) IfStatementSourceRanges(then_range, else_range));
   }
 
@@ -1191,7 +1181,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
       Statement* node, int32_t continuation_position) {
     if (source_range_map_ == nullptr) return;
     source_range_map_->Insert(
-        static_cast<SwitchStatement*>(node),
+        node->AsSwitchStatement(),
         new (zone()) SwitchStatementSourceRanges(continuation_position));
   }
 
@@ -1199,7 +1189,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                         int32_t continuation_position) {
     if (source_range_map_ == nullptr) return;
     ExpressionStatement* expr_stmt = static_cast<ExpressionStatement*>(node);
-    Throw* throw_expr = static_cast<Throw*>(expr_stmt->expression());
+    Throw* throw_expr = expr_stmt->expression()->AsThrow();
     source_range_map_->Insert(
         throw_expr, new (zone()) ThrowSourceRanges(continuation_position));
   }
