@@ -33,6 +33,57 @@
       "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "383fe3e0_ede978a8",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001040
+      },
+      "writtenOn": "2017-07-12T21:58:39Z",
+      "side": 1,
+      "message": "Nit: Typo: \"than\"",
+      "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019b15a3_eddbc8ea",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001040
+      },
+      "writtenOn": "2017-07-12T21:58:39Z",
+      "side": 1,
+      "message": "We should see well over 100 unique hints, right? Should be very near 1,000? What have you found in practice?",
+      "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a167aa_86c425e4",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001040
+      },
+      "writtenOn": "2017-07-12T21:58:39Z",
+      "side": 1,
+      "message": "Do you mean \u0026 here, not ^ ? What happens if sizeof(void*) \u003d\u003d sizeof(uintptr_t) \u003d\u003d 8, and |first| has some bits in the high-order 32 bits set?",
+      "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
