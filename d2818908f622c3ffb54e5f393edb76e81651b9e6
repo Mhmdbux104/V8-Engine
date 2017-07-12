@@ -16,6 +16,23 @@
       "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "299c15a3_94be13e8",
+        "filename": "src/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1115582
+      },
+      "writtenOn": "2017-07-12T21:00:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this somehow get a hold of a heap to use heap-\u003eGetRAndomMmapAddr()?",
+      "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
