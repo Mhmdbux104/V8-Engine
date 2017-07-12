@@ -55,8 +55,11 @@ bool CanInlineFunction(Handle<SharedFunctionInfo> shared) {
   // Only choose user code for inlining.
   if (!shared->IsUserJavaScript()) return false;
 
-  // Quick check on the size of the AST to avoid parsing large candidate.
-  if (shared->ast_node_count() > FLAG_max_inlined_nodes) {
+  // Don't inline a function that is not compiled yet.
+  if (!shared->is_compiled()) return true;
+
+  // Quick check on the size of the bytecode to avoid inlining large function.
+  if (shared->bytecode_array()->length() > FLAG_max_inlined_nodes) {
     return false;
   }
 
@@ -67,10 +70,11 @@ bool CanInlineFunction(Handle<SharedFunctionInfo> shared) {
 
 bool IsSmallInlineFunction(Handle<SharedFunctionInfo> shared) {
   // Don't forcibly inline functions that weren't compiled yet.
-  if (shared->ast_node_count() == 0) return false;
+  if (!shared->is_compiled()) return false;
 
   // Forcibly inline small functions.
-  if (shared->ast_node_count() <= FLAG_max_inlined_nodes_small) return true;
+  if (shared->bytecode_array()->length() <= FLAG_max_inlined_nodes_small)
+    return true;
   return false;
 }
 
@@ -212,7 +216,9 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
             : handle(candidate.functions[0]->shared());
     Reduction const reduction = inliner_.ReduceJSCall(node);
     if (reduction.Changed()) {
-      cumulative_count_ += shared->ast_node_count();
+      cumulative_count_ += shared->bytecode_array()->length();
+      // printf("inlineSize %d (%d)\n", shared->bytecode_array()->length(),
+      // shared->ast_node_count());
     }
     return reduction;
   }
@@ -302,7 +308,7 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
         // Killing the call node is not strictly necessary, but it is safer to
         // make sure we do not resurrect the node.
         node->Kill();
-        cumulative_count_ += function->shared()->ast_node_count();
+        cumulative_count_ += function->shared()->bytecode_array()->length();
       }
     }
   }
@@ -312,23 +318,42 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
 
 bool JSInliningHeuristic::CandidateCompare::operator()(
     const Candidate& left, const Candidate& right) const {
+  // 1. Sort functions by (call_frequency, polymorphism, size, node_id)
   if (right.frequency.IsUnknown()) {
-    if (left.frequency.IsUnknown()) {
-      // If left and right are both unknown then the ordering is indeterminate,
-      // which breaks strict weak ordering requirements, so we fall back to the
-      // node id as a tie breaker.
-      return left.node->id() > right.node->id();
+    if (!left.frequency.IsUnknown()) {
+      return true;
     }
-    return true;
   } else if (left.frequency.IsUnknown()) {
     return false;
   } else if (left.frequency.value() > right.frequency.value()) {
     return true;
   } else if (left.frequency.value() < right.frequency.value()) {
     return false;
-  } else {
-    return left.node->id() > right.node->id();
   }
+
+  // TODO(mythria): We can prioritize non-polymorphic functions over
+  // polymorphic functions and also we can base it on the size.
+  //  printf("CandidateCompare %d %d \n", left.num_functions,
+  //  right.num_functions);
+  /*  if (left.num_functions == 1 && right.num_functions > 1) {
+    return true;
+  } else if (right.num_functions == 1 && left.num_functions > 1) {
+    return false;
+  } else if (left.num_functions == 1) {
+    Handle<SharedFunctionInfo> left_shared = left.functions[0].is_null() ?
+  left.shared_info : handle(left.functions[0]->shared());
+    Handle<SharedFunctionInfo> right_shared = right.functions[0].is_null() ?
+  right.shared_info : handle(right.functions[0]->shared()); if
+  (left_shared->bytecode_array()->length() <
+  right_shared->bytecode_array()->length()) { return true; } else if
+  (left_shared->bytecode_array()->length() >
+  right_shared->bytecode_array()->length()) { return false;
+    }
+  } */
+  // If left and right are both unknown then the ordering is indeterminate,
+  // which breaks strict weak ordering requirements, so we fall back to the
+  // node id as a tie breaker.
+  return left.node->id() > right.node->id();
 }
 
 void JSInliningHeuristic::PrintCandidates() {
@@ -343,8 +368,8 @@ void JSInliningHeuristic::PrintCandidates() {
           candidate.functions[i].is_null()
               ? candidate.shared_info
               : handle(candidate.functions[i]->shared());
-      PrintF("  - size:%d, name: %s\n", shared->ast_node_count(),
-             shared->DebugName()->ToCString().get());
+      PrintF("  - size:%d (%d), name: %s\n", shared->bytecode_array()->length(),
+             shared->ast_node_count(), shared->DebugName()->ToCString().get());
     }
   }
 }
