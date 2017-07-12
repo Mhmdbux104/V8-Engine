@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dcdd8c2_dd4a0b0e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5918,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-12T16:44:04Z",
+      "side": 1,
+      "message": "Maybe keep these changes for a separate CL, or add tests for for-await.",
+      "range": {
+        "startLine": 5918,
+        "startChar": 56,
+        "endLine": 5918,
+        "endChar": 78
+      },
+      "revId": "a6f00f24867b669bd1981a7190b995babd3c0e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a31dec4c_bad82024",
+        "filename": "test/mjsunit/code-coverage-block.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-12T16:44:04Z",
+      "side": 1,
+      "message": "s/each/in/",
+      "range": {
+        "startLine": 207,
+        "startChar": 33,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "a6f00f24867b669bd1981a7190b995babd3c0e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1f5426_e9a429a0",
+        "filename": "test/mjsunit/code-coverage-block.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-12T16:44:04Z",
+      "side": 1,
+      "message": "Please add some tests involving destructuring (where i and j are patterns).",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "a6f00f24867b669bd1981a7190b995babd3c0e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
