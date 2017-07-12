@@ -99,8 +99,13 @@ void StackFrameIterator::Advance() {
 
 void StackFrameIterator::Reset(ThreadLocalTop* top) {
   StackFrame::State state;
-  StackFrame::Type type = ExitFrame::GetStateForFramePointer(
-      Isolate::c_entry_fp(top), &state);
+  StackFrame::Type type;
+  if (isolate_->wasm_to_runtime_caller().pc_address) {
+    state = isolate_->wasm_to_runtime_caller();
+    type = StackFrame::Type::WASM_COMPILED;
+  } else {
+    type = ExitFrame::GetStateForFramePointer(Isolate::c_entry_fp(top), &state);
+  }
   handler_ = StackHandler::FromAddress(Isolate::handler(top));
   frame_ = SingletonFor(type, &state);
 }
@@ -1733,9 +1738,7 @@ Code* WasmCompiledFrame::unchecked_code() const {
   return isolate()->FindCodeObject(pc());
 }
 
-void WasmCompiledFrame::Iterate(RootVisitor* v) const {
-  IterateCompiledFrame(v);
-}
+void WasmCompiledFrame::Iterate(RootVisitor* v) const { return; }
 
 Address WasmCompiledFrame::GetCallerStackPointer() const {
   return fp() + ExitFrameConstants::kCallerSPOffset;

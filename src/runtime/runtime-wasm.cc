@@ -41,29 +41,6 @@ Context* GetWasmContextOnStackTop(Isolate* isolate) {
 }
 }  // namespace
 
-RUNTIME_FUNCTION(Runtime_WasmMemorySize) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(0, args.length());
-
-  int32_t mem_size = GetWasmInstanceOnStackTop(isolate)->GetMemorySize();
-  return *isolate->factory()->NewNumberFromInt(mem_size);
-}
-
-RUNTIME_FUNCTION(Runtime_WasmGrowMemory) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
-  CONVERT_UINT32_ARG_CHECKED(delta_pages, 0);
-  Handle<WasmInstanceObject> instance(GetWasmInstanceOnStackTop(isolate),
-                                      isolate);
-
-  // Set the current isolate's context.
-  DCHECK_NULL(isolate->context());
-  isolate->set_context(instance->compiled_module()->ptr_to_native_context());
-
-  return *isolate->factory()->NewNumberFromInt(
-      WasmInstanceObject::GrowMemory(isolate, instance, delta_pages));
-}
-
 Object* ThrowRuntimeError(Isolate* isolate, int message_id, int byte_offset,
                           bool patch_source_position) {
   HandleScope scope(isolate);
@@ -165,16 +142,6 @@ RUNTIME_FUNCTION(Runtime_WasmGetCaughtExceptionValue) {
   // lives in Isolate::is_catchable_by_wasm(Object*).
   CHECK(exception->IsNumber());
   return exception;
-}
-
-RUNTIME_FUNCTION(Runtime_SetThreadInWasm) {
-  trap_handler::SetThreadInWasm();
-  return isolate->heap()->undefined_value();
-}
-
-RUNTIME_FUNCTION(Runtime_ClearThreadInWasm) {
-  trap_handler::ClearThreadInWasm();
-  return isolate->heap()->undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {

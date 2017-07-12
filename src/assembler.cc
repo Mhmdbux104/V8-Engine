@@ -1028,6 +1028,23 @@ ExternalReference ExternalReference::wasm_float32_to_int64(Isolate* isolate) {
       Redirect(isolate, FUNCTION_ADDR(wasm::float32_to_int64_wrapper)));
 }
 
+ExternalReference ExternalReference::wasm_set_thread(Isolate* isolate) {
+  return ExternalReference(Redirect(isolate, FUNCTION_ADDR(wasm::set_thread)));
+}
+
+ExternalReference ExternalReference::wasm_clear_thread(Isolate* isolate) {
+  return ExternalReference(
+      Redirect(isolate, FUNCTION_ADDR(wasm::clear_thread)));
+}
+
+ExternalReference ExternalReference::wasm_memory_size(Isolate* isolate) {
+  return ExternalReference(Redirect(isolate, FUNCTION_ADDR(wasm::memory_size)));
+}
+
+ExternalReference ExternalReference::wasm_grow_memory(Isolate* isolate) {
+  return ExternalReference(Redirect(isolate, FUNCTION_ADDR(wasm::grow_memory)));
+}
+
 ExternalReference ExternalReference::wasm_float32_to_uint64(Isolate* isolate) {
   return ExternalReference(
       Redirect(isolate, FUNCTION_ADDR(wasm::float32_to_uint64_wrapper)));

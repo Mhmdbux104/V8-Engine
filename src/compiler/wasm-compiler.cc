@@ -1640,28 +1640,15 @@ Node* WasmGraphBuilder::BuildFloatToIntConversionInstruction(
 
 Node* WasmGraphBuilder::GrowMemory(Node* input) {
   SetNeedsStackCheck();
-  Diamond check_input_range(
-      graph(), jsgraph()->common(),
-      graph()->NewNode(jsgraph()->machine()->Uint32LessThanOrEqual(), input,
-                       jsgraph()->Uint32Constant(FLAG_wasm_max_mem_pages)),
-      BranchHint::kTrue);
+  MachineSignature::Builder sig_builder(jsgraph()->zone(), 1, 1);
+  sig_builder.AddParam(MachineType::Uint32());
+  sig_builder.AddReturn(MachineType::Int32());
+  Node* function =
+      jsgraph()->graph()->NewNode(jsgraph()->common()->ExternalConstant(
+          ExternalReference::wasm_grow_memory(jsgraph()->isolate())));
 
-  check_input_range.Chain(*control_);
-
-  Node* parameters[] = {BuildChangeUint32ToSmi(input)};
-  Node* old_effect = *effect_;
-  *control_ = check_input_range.if_true;
-  Node* call = BuildCallToRuntime(Runtime::kWasmGrowMemory, parameters,
-                                  arraysize(parameters));
-
-  Node* result = BuildChangeSmiToInt32(call);
-
-  result = check_input_range.Phi(MachineRepresentation::kWord32, result,
-                                 jsgraph()->Int32Constant(-1));
-  *effect_ = graph()->NewNode(jsgraph()->common()->EffectPhi(2), *effect_,
-                              old_effect, check_input_range.merge);
-  *control_ = check_input_range.merge;
-  return result;
+  Node* parameters[] = {function, input};
+  return BuildCCall(sig_builder.Build(), parameters);
 }
 
 Node* WasmGraphBuilder::Throw(Node* input) {
@@ -2832,9 +2819,16 @@ Node* WasmGraphBuilder::CurrentMemoryPages() {
   // CurrentMemoryPages can not be called from asm.js.
   DCHECK_EQ(wasm::kWasmOrigin, module_->module->origin());
   SetNeedsStackCheck();
-  Node* call = BuildCallToRuntime(Runtime::kWasmMemorySize, nullptr, 0);
-  Node* result = BuildChangeSmiToInt32(call);
-  return result;
+  MachineSignature::Builder sig_builder(jsgraph()->zone(), 1, 0);
+  sig_builder.AddReturn(MachineType::Uint32());
+
+  Node* function =
+      jsgraph()->graph()->NewNode(jsgraph()->common()->ExternalConstant(
+          ExternalReference::wasm_memory_size(jsgraph()->isolate())));
+  Node* args[1];
+  args[0] = function;
+
+  return BuildCCall(sig_builder.Build(), args);
 }
 
 Node* WasmGraphBuilder::MemSize() {
@@ -2871,29 +2865,19 @@ Node* WasmGraphBuilder::BuildModifyThreadInWasmFlag(bool new_value) {
   if (!trap_handler::UseTrapHandler()) {
     return *control_;
   }
+  Isolate* isolate = jsgraph()->isolate();
+  ExternalReference f = new_value
+                            ? ExternalReference::wasm_set_thread(isolate)
+                            : ExternalReference::wasm_clear_thread(isolate);
+  MachineSignature::Builder sig_builder(jsgraph()->zone(), 0, 0);
 
-  const Runtime::FunctionId f =
-      new_value ? Runtime::kSetThreadInWasm : Runtime::kClearThreadInWasm;
-  const Runtime::Function* fun = Runtime::FunctionForId(f);
-  DCHECK_EQ(0, fun->nargs);
-  const CallDescriptor* desc = Linkage::GetRuntimeCallDescriptor(
-      jsgraph()->zone(), f, fun->nargs, Operator::kNoProperties,
-      CallDescriptor::kNoFlags);
-  // CEntryStubConstant nodes have to be created and cached in the main
-  // thread. At the moment this is only done for CEntryStubConstant(1).
-  DCHECK_EQ(1, fun->result_size);
-  Node* inputs[] = {centry_stub_node_,
-                    jsgraph()->ExternalConstant(
-                        ExternalReference(f, jsgraph()->isolate())),  // ref
-                    jsgraph()->Int32Constant(fun->nargs),             // arity
-                    jsgraph()->NoContextConstant(),
-                    *effect_,
-                    *control_};
+  Node* function =
+      jsgraph()->graph()->NewNode(jsgraph()->common()->ExternalConstant(f));
+  Node* args[1];
+  args[0] = function;
 
-  Node* node = jsgraph()->graph()->NewNode(jsgraph()->common()->Call(desc),
-                                           arraysize(inputs), inputs);
-  *effect_ = node;
-  return node;
+  *effect_ = BuildCCall(sig_builder.Build(), args);
+  return *effect_;
 }
 
 // Only call this function for code which is not reused across instantiations,
@@ -2902,10 +2886,6 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
                                                       Node* context,
                                                       Node** parameters,
                                                       int parameter_count) {
-  // Setting and clearing the thread-in-wasm flag should not be done as a normal
-  // runtime call.
-  DCHECK_NE(f, Runtime::kSetThreadInWasm);
-  DCHECK_NE(f, Runtime::kClearThreadInWasm);
   // We're leaving Wasm code, so clear the flag.
   *control_ = BuildModifyThreadInWasmFlag(false);
 

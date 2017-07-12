@@ -67,6 +67,14 @@ void set_trap_callback_for_testing(WasmTrapCallbackForTesting callback);
 
 void call_trap_callback_for_testing();
 
+void set_thread();
+
+void clear_thread();
+
+uint32_t memory_size();
+
+int32_t grow_memory(uint32_t);
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

@@ -10,12 +10,39 @@
 #include "include/v8config.h"
 
 #include "src/base/bits.h"
+#include "src/objects-inl.h"
+
+#include "src/trap-handler/trap-handler.h"
 #include "src/utils.h"
 #include "src/wasm/wasm-external-refs.h"
+#include "src/wasm/wasm-objects.h"
 
 namespace v8 {
 namespace internal {
 namespace wasm {
+
+namespace {
+
+#if defined(V8_LIBC_MSVCRT)
+#define RETURN_ADDRESS _ReturnAddress()
+#define FP _AddressOfReturnAddress()
+#else
+#define RETURN_ADDRESS __builtin_return_address(0)
+#define FP __builtin_frame_address(1)
+#endif
+
+WasmInstanceObject* GetWasmInstanceOnStackTop(Isolate* isolate, void* caller) {
+  DisallowHeapAllocation no_allocation;
+  Code* code = isolate->inner_pointer_to_code_cache()
+                   ->GetCacheEntry(static_cast<Address>(caller))
+                   ->code;
+  DCHECK_EQ(Code::WASM_FUNCTION, code->kind());
+  WasmInstanceObject* owning_instance = wasm::GetOwningWasmInstance(code);
+  CHECK_NOT_NULL(owning_instance);
+  return owning_instance;
+}
+
+}  // namespace
 
 void f32_trunc_wrapper(float* param) { *param = truncf(*param); }
 
@@ -233,6 +260,48 @@ void call_trap_callback_for_testing() {
   if (wasm_trap_callback_for_testing) {
     wasm_trap_callback_for_testing();
   }
+}
+
+void set_thread() { trap_handler::SetThreadInWasm(); }
+
+void clear_thread() { trap_handler::ClearThreadInWasm(); }
+
+uint32_t memory_size() {
+  DisallowHeapAllocation no_gc;
+  trap_handler::SetThreadInWasm();
+  i::Isolate* isolate = reinterpret_cast<Isolate*>(v8::Isolate::GetCurrent());
+  void* caller = RETURN_ADDRESS;
+  int32_t mem_size =
+      GetWasmInstanceOnStackTop(isolate, caller)->GetMemorySize();
+  trap_handler::ClearThreadInWasm();
+  return static_cast<uint32_t>(mem_size);
+}
+
+int32_t grow_memory(uint32_t delta_pages) {
+  trap_handler::SetThreadInWasm();
+  int32_t retval = -1;
+  if (delta_pages > FLAG_wasm_max_mem_pages) return retval;
+  i::Isolate* isolate = reinterpret_cast<Isolate*>(v8::Isolate::GetCurrent());
+  void* caller = RETURN_ADDRESS;
+  void* caller_fp = FP;
+  DCHECK_NULL(isolate->wasm_to_runtime_caller().pc_address);
+  // take the address of caller, the lifetime of pc_address below doesn't escape
+  // this scope
+  isolate->wasm_to_runtime_caller().pc_address =
+      reinterpret_cast<Address*>(&caller);
+  isolate->wasm_to_runtime_caller().fp = reinterpret_cast<Address>(caller_fp);
+  HandleScope scope(isolate);
+  Handle<WasmInstanceObject> instance(
+      GetWasmInstanceOnStackTop(isolate, caller), isolate);
+  Handle<Context> old_ctx(isolate->context(), isolate);
+  isolate->set_context(instance->compiled_module()->ptr_to_native_context());
+
+  retval = WasmInstanceObject::GrowMemory(isolate, instance, delta_pages);
+  old_ctx.is_null() ? isolate->set_context(nullptr)
+                    : isolate->set_context(*old_ctx);
+  trap_handler::ClearThreadInWasm();
+  isolate->wasm_to_runtime_caller() = {};
+  return retval;
 }
 
 }  // namespace wasm
