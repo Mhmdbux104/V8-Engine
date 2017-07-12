@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28f9c7ef_b98b116a",
+        "filename": "test/mjsunit/mjsunit-assertion-error.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-12T11:49:35Z",
+      "side": 1,
+      "message": "title is unused. Wanna check that too?",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "c7cebd001eb28a59f0cda200121ae862bff93ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddbd1f84_c01e7642",
+        "filename": "test/mjsunit/mjsunit-assertion-error.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-12T11:49:35Z",
+      "side": 1,
+      "message": "All these test cases don\u0027t really have mjsunit.js stack frames right? Couldn\u0027t you add something like assertEquals with non equal data and then catch this again, which demonstrates that the other frames from mjsunit.js are indeed skipped?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "c7cebd001eb28a59f0cda200121ae862bff93ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae596db9_f74f61ab",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-12T11:49:35Z",
+      "side": 1,
+      "message": "Suggestion (only if you\u0027re up to it) - pseudo code:\n\nfunction foo(stack) { return index i that interests us}\nstack \u003d slice of stack from foo(stack) to end of stack",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "c7cebd001eb28a59f0cda200121ae862bff93ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
