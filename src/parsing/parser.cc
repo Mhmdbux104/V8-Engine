@@ -2453,7 +2453,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
   }
 
   outer_loop->Initialize(NULL, NULL, NULL, inner_block);
-  impl()->RecordIterationStatementSourceRange(outer_loop, body_range);
+  RecordIterationStatementSourceRange(outer_loop, body_range);
 
   return outer_block;
 }

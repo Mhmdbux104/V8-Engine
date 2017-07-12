@@ -1176,7 +1176,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                               const SourceRange& else_range) {
     if (source_range_map_ == nullptr) return;
     source_range_map_->Insert(
-        static_cast<IfStatement*>(node),
+        node->AsIfStatement(),
         new (zone()) IfStatementSourceRanges(then_range, else_range));
   }
 
@@ -1191,7 +1191,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
       Statement* node, int32_t continuation_position) {
     if (source_range_map_ == nullptr) return;
     source_range_map_->Insert(
-        static_cast<SwitchStatement*>(node),
+        node->AsSwitchStatement(),
         new (zone()) SwitchStatementSourceRanges(continuation_position));
   }
 
@@ -1199,7 +1199,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                         int32_t continuation_position) {
     if (source_range_map_ == nullptr) return;
     ExpressionStatement* expr_stmt = static_cast<ExpressionStatement*>(node);
-    Throw* throw_expr = static_cast<Throw*>(expr_stmt->expression());
+    Throw* throw_expr = expr_stmt->expression()->AsThrow();
     source_range_map_->Insert(
         throw_expr, new (zone()) ThrowSourceRanges(continuation_position));
   }
