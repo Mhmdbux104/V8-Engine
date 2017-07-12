@@ -204,6 +204,24 @@
       "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d234b4d2_231b1ed7",
+        "filename": "test/debugger/debug/regress/regress-crbug-424142.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-12T23:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2a21c59_80ef699b",
+      "revId": "8da2038c95a4c04359a89d7f486edb769160af8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
