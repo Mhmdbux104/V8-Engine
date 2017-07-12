@@ -22,6 +22,30 @@
       "revId": "f2af839b1938b55b4d32a2a1eb6704c49c8d877d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2fbe1db_6ae5d4da",
+        "filename": "tools/foozzie/v8_foozzie.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-12T16:06:03Z",
+      "side": 0,
+      "message": "As discussed offline: The only remaining use of this flag is in a tracing code, which should not affect any of the repros. I suspect that the the difference you see has to do with the warning that is no longer printed now that --turbo is no longer passed. The new flag set still looks good to me.",
+      "parentUuid": "b7819c86_67cc4a82",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "f2af839b1938b55b4d32a2a1eb6704c49c8d877d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
