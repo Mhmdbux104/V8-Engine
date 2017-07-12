@@ -22,6 +22,30 @@
       "revId": "dcfefc63f819a16a3a8f60c91c2c37825e60e169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7878d36b_9cdb9535",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-12T19:50:17Z",
+      "side": 1,
+      "message": "Simplified to size_counter.",
+      "parentUuid": "325255e4_17e3de2f",
+      "range": {
+        "startLine": 1272,
+        "startChar": 7,
+        "endLine": 1272,
+        "endChar": 23
+      },
+      "revId": "dcfefc63f819a16a3a8f60c91c2c37825e60e169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
