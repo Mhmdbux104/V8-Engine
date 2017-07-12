@@ -55,8 +55,11 @@ bool CanInlineFunction(Handle<SharedFunctionInfo> shared) {
   // Only choose user code for inlining.
   if (!shared->IsUserJavaScript()) return false;
 
-  // Quick check on the size of the AST to avoid parsing large candidate.
-  if (shared->ast_node_count() > FLAG_max_inlined_nodes) {
+  // Don't inline a function that is not compiled yet.
+  if (!shared->is_compiled()) return true;
+
+  // Quick check on the size of the bytecode to avoid inlining large function.
+  if (shared->bytecode_array()->length() > FLAG_max_inlined_nodes) {
     return false;
   }
 
@@ -67,10 +70,11 @@ bool CanInlineFunction(Handle<SharedFunctionInfo> shared) {
 
 bool IsSmallInlineFunction(Handle<SharedFunctionInfo> shared) {
   // Don't forcibly inline functions that weren't compiled yet.
-  if (shared->ast_node_count() == 0) return false;
+  if (!shared->is_compiled()) return false;
 
   // Forcibly inline small functions.
-  if (shared->ast_node_count() <= FLAG_max_inlined_nodes_small) return true;
+  if (shared->bytecode_array()->length() <= FLAG_max_inlined_nodes_small)
+    return true;
   return false;
 }
 
@@ -212,7 +216,7 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
             : handle(candidate.functions[0]->shared());
     Reduction const reduction = inliner_.ReduceJSCall(node);
     if (reduction.Changed()) {
-      cumulative_count_ += shared->ast_node_count();
+      cumulative_count_ += shared->bytecode_array()->length();
     }
     return reduction;
   }
@@ -302,7 +306,7 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
         // Killing the call node is not strictly necessary, but it is safer to
         // make sure we do not resurrect the node.
         node->Kill();
-        cumulative_count_ += function->shared()->ast_node_count();
+        cumulative_count_ += function->shared()->bytecode_array()->length();
       }
     }
   }
@@ -343,8 +347,8 @@ void JSInliningHeuristic::PrintCandidates() {
           candidate.functions[i].is_null()
               ? candidate.shared_info
               : handle(candidate.functions[i]->shared());
-      PrintF("  - size:%d, name: %s\n", shared->ast_node_count(),
-             shared->DebugName()->ToCString().get());
+      PrintF("  - size:%d (%d), name: %s\n", shared->bytecode_array()->length(),
+             shared->ast_node_count(), shared->DebugName()->ToCString().get());
     }
   }
 }
