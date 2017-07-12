@@ -325,6 +325,7 @@ class ThreadLocalTop BASE_EMBEDDED {
   Address c_entry_fp_;  // the frame pointer of the top c entry frame
   Address handler_;     // try-blocks are chained through the stack
   Address c_function_;  // C function that was called at c entry.
+  StackFrame::State wasm_to_runtime_caller_ = {};
 
   // Throwing an exception may cause a Promise rejection.  For this purpose
   // we keep track of a stack of nested promises and the corresponding
@@ -627,6 +628,9 @@ class Isolate {
   inline Address* handler_address() { return &thread_local_top_.handler_; }
   inline Address* c_function_address() {
     return &thread_local_top_.c_function_;
+  }
+  inline StackFrame::State& wasm_to_runtime_caller() {
+    return thread_local_top_.wasm_to_runtime_caller_;
   }
 
   // Bottom JS entry.

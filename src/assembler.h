@@ -888,6 +888,10 @@ class ExternalReference BASE_EMBEDDED {
   static ExternalReference wasm_word32_popcnt(Isolate* isolate);
   static ExternalReference wasm_word64_popcnt(Isolate* isolate);
   static ExternalReference wasm_float64_pow(Isolate* isolate);
+  static ExternalReference wasm_set_thread(Isolate* isolate);
+  static ExternalReference wasm_clear_thread(Isolate* isolate);
+  static ExternalReference wasm_memory_size(Isolate* isolate);
+  static ExternalReference wasm_grow_memory(Isolate* isolate);
 
   static ExternalReference f64_acos_wrapper_function(Isolate* isolate);
   static ExternalReference f64_asin_wrapper_function(Isolate* isolate);
