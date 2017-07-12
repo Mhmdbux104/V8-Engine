@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "325255e4_17e3de2f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-12T19:45:40Z",
+      "side": 1,
+      "message": "nit: module_size_counter isn\u0027t much longer and is clearer, given other meanings for \u0027mod\u0027. Or perhaps just size_counter to be consistent with naming below.",
+      "range": {
+        "startLine": 1272,
+        "startChar": 7,
+        "endLine": 1272,
+        "endChar": 23
+      },
+      "revId": "dcfefc63f819a16a3a8f60c91c2c37825e60e169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
