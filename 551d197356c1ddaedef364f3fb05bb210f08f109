@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f812801c_13b54df3",
+        "filename": "test/inspector/runtime/regression-736302.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-12T05:55:38Z",
+      "side": 1,
+      "message": "Are console methods in general expected to not propagate these errors outwards? I just checked firefox and it seems to have the same behavior.",
+      "revId": "551d197356c1ddaedef364f3fb05bb210f08f109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
