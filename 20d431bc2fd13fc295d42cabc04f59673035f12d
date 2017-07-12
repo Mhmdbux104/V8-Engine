@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74c87a93_a881734a",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-12T18:56:09Z",
+      "side": 1,
+      "message": "I think after https://chromium-review.googlesource.com/c/568495, you won\u0027t even need this special case.",
+      "range": {
+        "startLine": 805,
+        "startChar": 10,
+        "endLine": 805,
+        "endChar": 37
+      },
+      "revId": "20d431bc2fd13fc295d42cabc04f59673035f12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
