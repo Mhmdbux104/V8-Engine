@@ -140,6 +140,30 @@
       "revId": "8041205ba92960e540040b534055d5892ec548a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b68085b8_29ad227a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-12T16:11:26Z",
+      "side": 1,
+      "message": "Ahh right, it\u0027s because we only have one return token which might be triggered from multiple return points. I think this use of Statement for different things is a bit confusing. How about we add a SourcePosition argument to PerformCommand / Execute and just don\u0027t record that here, but emit the source position in BuildReturn if we execute the command immediately (i.e., out-with a try/catch)?",
+      "parentUuid": "8f1d7c3b_9ab5fade",
+      "range": {
+        "startLine": 436,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 5
+      },
+      "revId": "8041205ba92960e540040b534055d5892ec548a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
