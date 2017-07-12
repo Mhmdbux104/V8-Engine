@@ -2,7 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+/ /
+    #define AA
 #include <functional>
+#include <iostream>
 #include <limits>
 
 #include "src/compiler/graph.h"
@@ -11,7 +14,7 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/verifier.h"
 
-namespace v8 {
+    namespace v8 {
 namespace internal {
 namespace compiler {
 
@@ -74,9 +77,18 @@ void GraphReducer::ReduceNode(Node* node) {
   DCHECK(stack_.empty());
 }
 
-
-void GraphReducer::ReduceGraph() { ReduceNode(graph()->end()); }
-
+void GraphReducer::ReduceGraph() {
+  need_revisit_ = true;
+  while (need_revisit_) {
+    need_revisit_ = false;
+    ReduceNode(graph()->end());
+    if (need_revisit_) {
+      graph_->increment_mark_max(4);  // TODO(foobar) move to nodemarker and
+                                      // pass graph pointer by argument?
+      state_.increment(4);
+    }
+  }
+}
 
 Reduction GraphReducer::Reduce(Node* const node) {
   auto skip = reducers_.end();
@@ -128,6 +140,18 @@ void GraphReducer::ReduceTop() {
 
   Node::Inputs node_inputs = node->inputs();
 
+#ifdef AA
+  const Operator* previous_op = node->op();
+  ZoneVector<Node*> previous_inputs(
+      graph_->zone());  // TODO(foobar) right zone?
+  int nb_previous_inputs = node_inputs.count();
+  previous_inputs.resize(nb_previous_inputs);
+  for (int i = 0; i < nb_previous_inputs; i++) {
+    previous_inputs[i] = node->InputAt(i);
+  }
+  Type* previous_type = node->type();
+#endif
+
   // Recurse on an input if necessary.
   int start = entry.input_index < node_inputs.count() ? entry.input_index : 0;
   for (int i = start; i < node_inputs.count(); ++i) {
@@ -156,6 +180,7 @@ void GraphReducer::ReduceTop() {
 
   // Check if the reduction is an in-place update of the {node}.
   Node* const replacement = reduction.replacement();
+
   if (replacement == node) {
     // In-place update of {node}, may need to recurse on an input.
     Node::Inputs node_inputs = node->inputs();
@@ -175,6 +200,22 @@ void GraphReducer::ReduceTop() {
   if (replacement != node) {
     Replace(node, replacement, max_id);
   } else {
+#ifdef AA
+    if (replacement->op() == previous_op &&
+        replacement->type() == previous_type &&
+        replacement->inputs().count() == nb_previous_inputs) {
+      int i = 0;
+      for (; i != nb_previous_inputs &&
+             replacement->InputAt(i) == previous_inputs[i];
+           ++i) {
+      }
+      if (i == nb_previous_inputs) {
+        std::cout << "PROBLEM, SAME REPLACEMENT BUT SAID IT CHANGED\n";
+      }
+      // CHECK_NE(i, nb_previous_inputs);
+    }
+#endif
+
     // Revisit all uses of the node.
     for (Node* const user : node->uses()) {
       // Don't revisit this node if it refers to itself.
@@ -284,6 +325,10 @@ bool GraphReducer::Recurse(Node* node) {
 
 void GraphReducer::Revisit(Node* node) {
   if (state_.Get(node) == State::kVisited) {
+    need_revisit_ = true;
+    //    std::cout << *node << " set revisit to true " << std::endl <<
+    //    std::endl;
+    return;  // TODO(foobar)
     state_.Set(node, State::kRevisit);
     revisit_.push(node);
   }

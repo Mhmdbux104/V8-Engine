@@ -34,9 +34,14 @@ class NodeMarkerBase {
     node->set_mark(mark + mark_min_);
   }
 
+  void increment(int add) {
+    mark_min_ += add;
+    mark_max_ += add;
+  }
+
  private:
-  Mark const mark_min_;
-  Mark const mark_max_;
+  Mark mark_min_;  // TODO(foobar) remember it was const
+  Mark mark_max_;
 
   DISALLOW_COPY_AND_ASSIGN(NodeMarkerBase);
 };

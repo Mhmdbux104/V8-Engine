@@ -295,6 +295,8 @@ class V8_EXPORT_PRIVATE Node final {
     OutOfLineInputs* outline_;
   } inputs_;
 
+  // friend added for checking
+  friend class GraphReducer;
   friend class Edge;
   friend class NodeMarkerBase;
   friend class NodeProperties;

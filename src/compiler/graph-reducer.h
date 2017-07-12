@@ -140,6 +140,7 @@ class V8_EXPORT_PRIVATE GraphReducer
   void ReduceGraph();
 
  private:
+  bool need_revisit_;
   enum class State : uint8_t;
   struct NodeState {
     Node* node;
