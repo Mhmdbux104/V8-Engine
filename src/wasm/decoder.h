@@ -37,6 +37,31 @@ namespace wasm {
 // a buffer of bytes.
 class Decoder {
  public:
+  class ErrorFormatter {
+   public:
+    // Allow move, but nothing else.
+    ErrorFormatter(ErrorFormatter&&) = default;
+    ~ErrorFormatter() {
+      if (!destination_) return;
+      DCHECK(destination_->empty());
+      *destination_ = message_builder_.str();
+    }
+
+    template <typename T>
+    ErrorFormatter& operator<<(T&& arg) {
+      if (destination_) message_builder_ << std::forward<T>(arg);
+      return *this;
+    }
+
+   private:
+    friend class Decoder;
+    std::string* destination_;
+    std::ostringstream message_builder_;
+    ErrorFormatter(std::string* destination)  // NOLINT(runtime/explicit)
+        : destination_(destination) {}
+    DISALLOW_COPY_AND_ASSIGN(ErrorFormatter);
+  };
+
   Decoder(const byte* start, const byte* end, uint32_t buffer_offset = 0)
       : start_(start), pc_(start), end_(end), buffer_offset_(buffer_offset) {}
   Decoder(const byte* start, const byte* pc, const byte* end,
@@ -48,7 +73,7 @@ class Decoder {
   inline bool check(const byte* pc, uint32_t length, const char* msg) {
     DCHECK_LE(start_, pc);
     if (V8_UNLIKELY(pc + length > end_)) {
-      error(pc, msg);
+      error(pc) << msg;
       return false;
     }
     return true;
@@ -125,13 +150,13 @@ class Decoder {
   }
 
   // Reads a LEB128 variable-length unsigned 32-bit integer and advances {pc_}.
-  uint32_t consume_u32v(const char* name = nullptr) {
+  uint32_t consume_u32v(const char* name = "uint32_t") {
     uint32_t length = 0;
     return read_leb<uint32_t, true, true, true>(pc_, &length, name);
   }
 
   // Reads a LEB128 variable-length signed 32-bit integer and advances {pc_}.
-  int32_t consume_i32v(const char* name = nullptr) {
+  int32_t consume_i32v(const char* name = "int32_t") {
     uint32_t length = 0;
     return read_leb<int32_t, true, true, true>(pc_, &length, name);
   }
@@ -152,40 +177,32 @@ class Decoder {
   bool checkAvailable(int size) {
     intptr_t pc_overflow_value = std::numeric_limits<intptr_t>::max() - size;
     if (size < 0 || (intptr_t)pc_ > pc_overflow_value) {
-      errorf(pc_, "reading %d bytes would underflow/overflow", size);
+      error(pc_) << "reading " << size << " bytes would underflow/overflow";
       return false;
     } else if (pc_ < start_ || end_ < (pc_ + size)) {
-      errorf(pc_, "expected %d bytes, fell off end", size);
+      error(pc_) << "expected " << size << "bytes, fell off end";
       return false;
     } else {
       return true;
     }
   }
 
-  void error(const char* msg) { errorf(pc_, "%s", msg); }
-
-  void error(const byte* pc, const char* msg) { errorf(pc, "%s", msg); }
-
-  // Sets internal error state.
-  void PRINTF_FORMAT(3, 4) errorf(const byte* pc, const char* format, ...) {
+  // ErrorFormatter sets internal error state in its destructor.
+  ErrorFormatter error(const byte* pc = nullptr) {
     // Only report the first error.
-    if (!ok()) return;
+    if (!ok()) return {nullptr};
 #if DEBUG
     if (FLAG_wasm_break_on_decoder_error) {
       base::OS::DebugBreak();
     }
 #endif
-    constexpr int kMaxErrorMsg = 256;
-    EmbeddedVector<char, kMaxErrorMsg> buffer;
-    va_list arguments;
-    va_start(arguments, format);
-    int len = VSNPrintF(buffer, format, arguments);
-    CHECK_LT(0, len);
-    va_end(arguments);
-    error_msg_.assign(buffer.start(), len);
+
+    if (!pc) pc = pc_;
     DCHECK_GE(pc, start_);
     error_offset_ = static_cast<uint32_t>(pc - start_) + buffer_offset_;
     onFirstError();
+
+    return {&error_msg_};
   }
 
   // Behavior triggered on first error, overridden in subclasses.
@@ -319,7 +336,7 @@ class Decoder {
     *length = byte_index + (at_end ? 0 : 1);
     if (checked && (at_end || (b & 0x80))) {
       TRACE_IF(trace, at_end ? "<end> " : "<length overflow> ");
-      errorf(pc, "expected %s", name);
+      error(pc) << "expected " << name;
       result = 0;
     }
     if (is_last_byte) {
@@ -339,7 +356,7 @@ class Decoder {
       if (!checked) {
         DCHECK(valid_extra_bits);
       } else if (!valid_extra_bits) {
-        error(pc, "extra bits in varint");
+        error(pc) << "extra bits in varint";
         result = 0;
       }
     }
