@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67cdb84f_d825461a",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-12T06:58:23Z",
+      "side": 1,
+      "message": "What\u0027s at stack[i] when above condition is true? It looks like stack[i] already is not mjsunit anymore, but is still skipped since this continue is executed anyways.",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "54f0440b27d249b87c5b297c4623d20ac3e1722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a6d519_1e984724",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-12T06:58:23Z",
+      "side": 1,
+      "message": "nit: some spacing.",
+      "range": {
+        "startLine": 78,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "revId": "54f0440b27d249b87c5b297c4623d20ac3e1722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "054ca7b8_024eb9d0",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-12T06:58:23Z",
+      "side": 1,
+      "message": "I\u0027m confused... Shouldn\u0027t this be inverse?",
+      "range": {
+        "startLine": 93,
+        "startChar": 16,
+        "endLine": 93,
+        "endChar": 23
+      },
+      "revId": "54f0440b27d249b87c5b297c4623d20ac3e1722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
