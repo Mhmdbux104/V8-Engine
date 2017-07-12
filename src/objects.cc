@@ -4234,13 +4234,19 @@ Handle<Map> Map::CopyGeneralizeAllFields(Handle<Map> map,
   return new_map;
 }
 
-
-void Map::DeprecateTransitionTree() {
+void Map::DeprecateTransitionTree(Isolate* isolate) {
   if (is_deprecated()) return;
+  Heap* heap = isolate->heap();
   Object* transitions = raw_transitions();
   int num_transitions = TransitionArray::NumberOfTransitions(transitions);
   for (int i = 0; i < num_transitions; ++i) {
-    TransitionArray::GetTarget(transitions, i)->DeprecateTransitionTree();
+    Name* key;
+    Map* target;
+    std::tie(key, target) = TransitionArray::GetKeyAndTarget(transitions, i);
+    // Don't follow transition shortcuts during deprecation, otherwise
+    // we will deprecate unrelated maps.
+    if (key == heap->elements_transition_shortcut_symbol()) continue;
+    target->DeprecateTransitionTree(isolate);
   }
   DCHECK(!constructor_or_backpointer()->IsFunctionTemplateInfo());
   deprecate();
@@ -4330,6 +4336,7 @@ void Map::UpdateFieldType(int descriptor, Handle<Name> name,
     Object* transitions = current->raw_transitions();
     int num_transitions = TransitionArray::NumberOfTransitions(transitions);
     for (int i = 0; i < num_transitions; ++i) {
+      // Push all transitions including shortcuts to the backlog.
       Map* target = TransitionArray::GetTarget(transitions, i);
       backlog.push(target);
     }
@@ -4378,6 +4385,25 @@ Handle<FieldType> Map::GeneralizeFieldType(Representation rep1,
   return FieldType::Any(isolate);
 }
 
+namespace {
+
+// Deoptimizes depended field owner code for given |field_owner| map and
+// for all other maps along the elements kind transition shortcuts chain.
+void DeoptimizeDependentFieldOwnerGroup(Isolate* isolate,
+                                        Handle<Map> field_owner) {
+  Handle<Symbol> name =
+      isolate->factory()->elements_transition_shortcut_symbol();
+
+  for (;;) {
+    field_owner->dependent_code()->DeoptimizeDependentCodeGroup(
+        isolate, DependentCode::kFieldOwnerGroup);
+    Map* transition = TransitionArray::SearchSpecial(*field_owner, *name);
+    if (!transition) break;
+    field_owner = handle(transition, isolate);
+  }
+}
+
+}  // namespace
 
 // static
 void Map::GeneralizeField(Handle<Map> map, int modify_index,
@@ -4429,8 +4455,7 @@ void Map::GeneralizeField(Handle<Map> map, int modify_index,
   Handle<Object> wrapped_type(WrapFieldType(new_field_type));
   field_owner->UpdateFieldType(modify_index, name, new_constness,
                                new_representation, wrapped_type);
-  field_owner->dependent_code()->DeoptimizeDependentCodeGroup(
-      isolate, DependentCode::kFieldOwnerGroup);
+  DeoptimizeDependentFieldOwnerGroup(isolate, field_owner);
 
   if (FLAG_trace_generalization) {
     map->PrintGeneralization(
@@ -4447,14 +4472,14 @@ Handle<Map> Map::ReconfigureProperty(Handle<Map> map, int modify_index,
                                      PropertyKind new_kind,
                                      PropertyAttributes new_attributes,
                                      Representation new_representation,
-                                     Handle<FieldType> new_field_type) {
+                                     Handle<FieldType> new_field_type,
+                                     PropertyConstness new_constness) {
   DCHECK_EQ(kData, new_kind);  // Only kData case is supported.
   MapUpdater mu(map->GetIsolate(), map);
-  return mu.ReconfigureToDataField(modify_index, new_attributes, kConst,
+  return mu.ReconfigureToDataField(modify_index, new_attributes, new_constness,
                                    new_representation, new_field_type);
 }
 
-// TODO(ishell): remove.
 // static
 Handle<Map> Map::ReconfigureElementsKind(Handle<Map> map,
                                          ElementsKind new_elements_kind) {
@@ -9159,6 +9184,83 @@ Handle<Map> Map::CopyAsElementsKind(Handle<Map> map, ElementsKind kind,
   return new_map;
 }
 
+// Find the right place for the elements kind transition shortcut in the chain
+// of elements kind transitions shortcuts starting from |map|.
+void Map::InsertElementsKindTransitionShortcut(Isolate* isolate,
+                                               Handle<Map> map,
+                                               Handle<Map> transition) {
+  DCHECK_NE(*map, *transition);
+  Handle<Symbol> name =
+      isolate->factory()->elements_transition_shortcut_symbol();
+  ElementsKind transition_elements_kind = transition->elements_kind();
+
+  for (;;) {
+    Map* maybe_transition = TransitionArray::SearchSpecial(*map, *name);
+    // If shortcut to the |transition| is already added then we are done.
+    if (maybe_transition == *transition) return;
+    // If we reach the end of elements kind transition chain then this is
+    // point where we are going to add the shortcut |map|->|transition|.
+    if (maybe_transition == NULL) break;
+
+    Handle<Map> next_map(maybe_transition, isolate);
+    DCHECK_NE(maybe_transition->elements_kind(), transition_elements_kind);
+    if (!IsMoreGeneralElementsKindTransition(maybe_transition->elements_kind(),
+                                             transition_elements_kind)) {
+      // |maybe_transition| has more general elements kind than |transition|,
+      // so rewire the chain this way: |map|->|transition|->|maybe_transition|.
+      Map::ConnectTransition(map, transition, name,
+                             SPECIAL_SHORTCUT_TRANSITION);
+      Map::ConnectTransition(transition, next_map, name,
+                             SPECIAL_SHORTCUT_TRANSITION);
+      return;
+    }
+    map = next_map;
+  }
+  Map::ConnectTransition(map, transition, name, SPECIAL_SHORTCUT_TRANSITION);
+}
+
+void Map::RegisterElementsKindTransitionShortcut(Handle<Map> map,
+                                                 Handle<Map> transition) {
+  DCHECK_NE(*map, *transition);
+  DCHECK(map->EquivalentToForTransition(*transition));
+  DCHECK(IsMoreGeneralElementsKindTransition(map->elements_kind(),
+                                             transition->elements_kind()));
+#ifdef ENABLE_SLOW_DCHECKS
+  if (FLAG_enable_slow_asserts) {
+    // Ensure that all fields in |transition| are compatible with fields
+    // in |map|. Otherwise it's incorrect to register such an elements kind
+    // transition.
+    MapHandles map_list;
+    map_list.push_back(transition);
+    Map* transitioned_map = map->FindElementsKindTransitionedMap(map_list);
+    CHECK_EQ(*transition, transitioned_map);
+  }
+#endif
+
+  int root_nof;
+  {
+    Map* root_map = map->FindRootMap();
+    root_nof = root_map->NumberOfOwnDescriptors();
+    if (map->NumberOfOwnDescriptors() == root_nof) {
+      // If there were no descriptors added from the root map then the shortcut
+      // transition is not needed because at this position we will insert
+      // regular elements kind transitions.
+      // At this point the map must have already been marked as unstable.
+      DCHECK(!map->is_stable());
+      return;
+    }
+  }
+
+  Isolate* isolate = map->GetIsolate();
+  while (map->NumberOfOwnDescriptors() != root_nof) {
+    map->NotifyLeafMapLayoutChange();
+    InsertElementsKindTransitionShortcut(isolate, map, transition);
+
+    map = handle(Map::cast(map->GetBackPointer()), isolate);
+    transition = handle(Map::cast(transition->GetBackPointer()), isolate);
+  }
+}
+
 Handle<Map> Map::AsLanguageMode(Handle<Map> initial_map,
                                 Handle<SharedFunctionInfo> shared_info) {
   DCHECK_EQ(JS_FUNCTION_TYPE, initial_map->instance_type());
@@ -9420,7 +9522,7 @@ Handle<Map> Map::TransitionToDataProperty(Handle<Map> map, Handle<Name> name,
                 constructor->context()->native_context()->object_function());
       Handle<Map> initial_map(constructor->initial_map(), isolate);
       result = Map::Normalize(initial_map, CLEAR_INOBJECT_PROPERTIES, reason);
-      initial_map->DeprecateTransitionTree();
+      initial_map->DeprecateTransitionTree(isolate);
       Handle<Object> prototype(result->prototype(), isolate);
       JSFunction::SetInitialMap(constructor, result, prototype);
 
