@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d1fa494_34bb1ef5",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-12T16:54:57Z",
+      "side": 1,
+      "message": "IsJump seems to be implemented as an approximation only: it\u0027s true of a block only if its _last_ statement is a jump (which happens to be the case in your tests). So I guess you should either change IsJump or always record a range. And please extend your tests to check this situation.",
+      "revId": "685f165cbd7c8262330b8500f9085210ea0423a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
