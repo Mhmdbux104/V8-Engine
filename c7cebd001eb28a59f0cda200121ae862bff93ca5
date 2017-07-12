@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f62a1e8d_d68c50f0",
+        "filename": "test/mjsunit/mjsunit-assertion-error.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-12T12:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f9c7ef_b98b116a",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "c7cebd001eb28a59f0cda200121ae862bff93ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddbd1f84_c01e7642",
         "filename": "test/mjsunit/mjsunit-assertion-error.js",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "c7cebd001eb28a59f0cda200121ae862bff93ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7f2ee0_f07f9025",
+        "filename": "test/mjsunit/mjsunit-assertion-error.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-12T12:13:41Z",
+      "side": 1,
+      "message": "somehow I had buggy code so assertTrue was not working reliably.\nUsing assertTrue(false) now instead which does have an mjsunit stack",
+      "parentUuid": "ddbd1f84_c01e7642",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "c7cebd001eb28a59f0cda200121ae862bff93ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
