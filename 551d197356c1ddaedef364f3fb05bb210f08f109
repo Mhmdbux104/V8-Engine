@@ -16,6 +16,24 @@
       "revId": "551d197356c1ddaedef364f3fb05bb210f08f109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd417f83_ffe2d2e1",
+        "filename": "test/inspector/runtime/regression-736302.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-12T06:00:17Z",
+      "side": 1,
+      "message": "Yes. Console should be safe to be called.",
+      "parentUuid": "f812801c_13b54df3",
+      "revId": "551d197356c1ddaedef364f3fb05bb210f08f109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
