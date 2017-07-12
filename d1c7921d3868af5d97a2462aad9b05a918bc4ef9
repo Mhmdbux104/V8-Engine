@@ -16,6 +16,24 @@
       "revId": "d1c7921d3868af5d97a2462aad9b05a918bc4ef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "190cdf0d_332cc639",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1223559
+      },
+      "writtenOn": "2017-07-12T11:49:57Z",
+      "side": 1,
+      "message": "I initially considered that but the string is always zero-terminated and it would start doing the wrong thing if ICU adds e.g. en_US_POSIXLY_CORRECT (unlikely, but still.)",
+      "parentUuid": "796daf6b_e988551b",
+      "revId": "d1c7921d3868af5d97a2462aad9b05a918bc4ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
