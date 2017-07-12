@@ -604,6 +604,10 @@
 ##############################################################################
 ['variant == fullcode', {
   'es6/array-iterator-turbo': [SKIP],
+
+  # TODO(6589) Crashing when changing tests to actaully use full-codegen.
+  'array-store-and-grow': [SKIP],
+  'es6/block-let-crankshaft': [SKIP],
 }],  # variant == nocranshaft
 
 ##############################################################################

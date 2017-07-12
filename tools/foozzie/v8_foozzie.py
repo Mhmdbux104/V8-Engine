@@ -21,6 +21,7 @@ import v8_suppressions
 
 CONFIGS = dict(
   default=[],
+    '--stress-fullcodegen',
   ignition=[
     '--turbo-filter=~',
     '--noopt',
