@@ -16,6 +16,24 @@
       "revId": "c1331042fb9bd0e93586ef1c774dbeb33eb30f9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c3f7889_b6cc0e2b",
+        "filename": "test/mjsunit/regress/regress-crbug-740803.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-12T20:24:37Z",
+      "side": 1,
+      "message": "It\u0027s .this_function (because it\u0027s a method). If we actually got to analysis time, it would of course be dropped, but by that time the var is in the wrong zone, and badness happens.",
+      "parentUuid": "fbf3381b_6b6bd236",
+      "revId": "c1331042fb9bd0e93586ef1c774dbeb33eb30f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
