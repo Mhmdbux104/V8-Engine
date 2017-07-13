@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c2a4f25_94265174",
+        "filename": "src/messages.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-13T22:19:03Z",
+      "side": 1,
+      "message": "Nit: seems like this should fit on the previous line?",
+      "revId": "09a70ac2880551645fbb7176bbb7dc354fe138d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
