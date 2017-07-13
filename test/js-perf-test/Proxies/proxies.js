@@ -70,6 +70,9 @@ newBenchmark("ProxyConstructorWithProxy", {
   }
 });
 
+var SOME_VALUE = 42;
+var SOME_OTHER_VALUE = 1337;
+
 // ----------------------------------------------------------------------------
 
 const SOME_NUMBER = 42;
