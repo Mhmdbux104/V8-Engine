@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33f24470_329b519f",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T13:34:17Z",
+      "side": 1,
+      "message": "GetMethod turns null into undefined, see https://tc39.github.io/ecma262/#sec-getmethod. I\u0027ve also run into this, we should probably add a GetMethod helper to c-s-a.h.",
+      "revId": "0063c349ee9dd27f9bd3aac3d7ea0f8d1b74cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
