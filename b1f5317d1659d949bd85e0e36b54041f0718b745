@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "3a541b6c_5a80b7d0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-13T09:41:35Z",
+      "side": 1,
+      "message": "Ack. Makes sense. Thanks! This definitely deserves a comment. Lets add one at the call to {RecordCommand} as Ross suggested.",
+      "parentUuid": "4cdd035c_c0c2cf0e",
+      "range": {
+        "startLine": 217,
+        "startChar": 27,
+        "endLine": 217,
+        "endChar": 41
+      },
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "463d3425_28e800c1",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
@@ -153,6 +177,30 @@
       "writtenOn": "2017-07-13T09:26:25Z",
       "side": 1,
       "message": "Could you add a comment here as to why we don\u0027t record the source position for later re-executing given the discussion in the comment above.",
+      "range": {
+        "startLine": 450,
+        "startChar": 19,
+        "endLine": 450,
+        "endChar": 32
+      },
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089e7dcf_1b1d61df",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-13T09:41:35Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "463d3425_28e800c1",
       "range": {
         "startLine": 450,
         "startChar": 19,
