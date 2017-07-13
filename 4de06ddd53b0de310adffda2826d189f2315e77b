@@ -107,6 +107,23 @@
     },
     {
       "key": {
+        "uuid": "7f9e7547_b2791aee",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-13T14:46:43Z",
+      "side": 1,
+      "message": "I\u0027d suggest to do this instead of calling Add() separately below:\n  // Also add this reference to break cyclic dependency.\n  DEF_ENTRY(CallProxy)",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "424ea6f2_f9c553ae",
         "filename": "src/external-reference-table.cc",
         "patchSetId": 1
@@ -136,6 +153,24 @@
       "side": 1,
       "message": "There are a lot of them, so I can\u0027t make this decision currently. Asked the others for opinion as well.",
       "parentUuid": "424ea6f2_f9c553ae",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "986c4ec5_e3fd2149",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-13T14:46:43Z",
+      "side": 1,
+      "message": "Given that it\u0027s a super rare case when we have such a cycle I think it\u0027s fine to not add references for all the builtins.",
+      "parentUuid": "37d8d356_d8a29558",
       "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
