@@ -16,6 +16,24 @@
       "revId": "75ff80da27b86940c1ea6470336fe906d5295234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb6fbc2_dea855d8",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T15:11:41Z",
+      "side": 1,
+      "message": "It\u0027s not unrelated - see the call to EndBlock in the bytecode generator. The condition has just moved from the caller to the callee. That was necessary since the Bind \u0026 BindBreakTarget should only be called if the block is labeled, whereas block coverage logic below should always be executed.",
+      "parentUuid": "9e8a05d5_8a0a8bc6",
+      "revId": "75ff80da27b86940c1ea6470336fe906d5295234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
