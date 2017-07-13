@@ -49,6 +49,8 @@ class AstNumberingVisitor final : public AstVisitor<AstNumberingVisitor> {
   void VisitArguments(ZoneList<Expression*>* arguments);
   void VisitLiteralProperty(LiteralProperty* property);
 
+  void VisitSuspend(Suspend* node);
+
   int ReserveId() {
     int tmp = next_id_;
     next_id_ += 1;
@@ -237,6 +239,7 @@ void AstNumberingVisitor::VisitSuspend(Suspend* node) {
   Visit(node->expression());
 }
 
+void AstNumberingVisitor::VisitYield(Yield* node) { VisitSuspend(node); }
 void AstNumberingVisitor::VisitYieldStar(YieldStar* node) {
   VisitSuspend(node);
   ReserveFeedbackSlots(node);
