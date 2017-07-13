@@ -270,6 +270,8 @@ void AstExpressionRewriter::VisitSuspend(Suspend* node) {
   AST_REWRITE_PROPERTY(Expression, node, expression);
 }
 
+void AstExpressionRewriter::VisitYield(Yield* node) { VisitSuspend(node); }
+
 void AstExpressionRewriter::VisitYieldStar(YieldStar* node) {
   VisitSuspend(node);
 }
