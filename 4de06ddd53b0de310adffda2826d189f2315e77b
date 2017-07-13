@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "67e8a0a7_c2b9bbda",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-13T13:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5121561d_cd545aff",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1a5537a_5f7e2933",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "486b35bf_45a21c29",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-13T13:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a5537a_5f7e2933",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e92c6f2d_376e8411",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-13T13:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8cbafa6_c6bb4163",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "424ea6f2_f9c553ae",
         "filename": "src/external-reference-table.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2017-07-13T13:27:32Z",
       "side": 1,
       "message": "I wonder if it\u0027d make sense to just add BUILTIN_LIST_TFJ, BUILTIN_LIST_TFS, BUILTIN_LIST_TFC to builtins[] above. We\u0027d trade a bit more consumed memory per isolate against not having to debug this again in the future.",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d8d356_d8a29558",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-13T13:41:10Z",
+      "side": 1,
+      "message": "There are a lot of them, so I can\u0027t make this decision currently. Asked the others for opinion as well.",
+      "parentUuid": "424ea6f2_f9c553ae",
       "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a92ccf_012561bd",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-13T13:41:10Z",
+      "side": 1,
+      "message": "Thanks, merge leftovers.",
+      "parentUuid": "5064299b_6196410f",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
