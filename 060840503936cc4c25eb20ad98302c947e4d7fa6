@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b92b342d_0cc0d021",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3036,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-07-13T10:47:16Z",
+      "side": 1,
+      "message": "Can we get a macro assembler method for this?",
+      "revId": "060840503936cc4c25eb20ad98302c947e4d7fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
