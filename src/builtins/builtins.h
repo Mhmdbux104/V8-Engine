@@ -129,6 +129,9 @@ class Builtins {
   static void Generate_CallBoundFunctionImpl(MacroAssembler* masm,
                                              TailCallMode tail_call_mode);
 
+  static void Generate_CallProxy(MacroAssembler* masm, ConvertReceiverMode mode,
+                                 TailCallMode tail_call_mode);
+
   static void Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode,
                             TailCallMode tail_call_mode);
 
