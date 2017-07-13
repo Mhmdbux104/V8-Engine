@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba662197_41b855ba",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-13T21:38:29Z",
+      "side": 1,
+      "message": "As noted below, this name isn\u0027t particularly clear. What is it the position of? How is it different from what ReturnStatement::position() refers to?",
+      "revId": "d44e09857fac175328ad33efd927cfe1f7be2870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035af526_3a0605ee",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-13T21:38:29Z",
+      "side": 1,
+      "message": "Why is this called \"continuation_pos\" while the one in the AST is \"return_position\"? Seems like they should be the same, though I have to admit that neither name conveys much meaning.",
+      "range": {
+        "startLine": 1434,
+        "startChar": 37,
+        "endLine": 1434,
+        "endChar": 53
+      },
+      "revId": "d44e09857fac175328ad33efd927cfe1f7be2870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
