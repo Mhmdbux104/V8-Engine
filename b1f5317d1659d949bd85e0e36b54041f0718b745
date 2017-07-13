@@ -16,6 +16,24 @@
       "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36de29e5_2fd900cf",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T07:30:02Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t realize continuation_pos had found another user in the short time it\u0027s existed. Adding it back sgtm, but I\u0027m not an ast/ \u0026 parsing/ owner.",
+      "parentUuid": "57d21572_3d595f08",
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
