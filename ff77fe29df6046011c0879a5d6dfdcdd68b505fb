@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "172aa175_1ade9a36",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T16:15:34Z",
+      "side": 1,
+      "message": "If undefined is the expected value, I\u0027d go with\n\nGotoIf(IsUndefined, ...\nBranch(IsNull, ...\n\nto save one comparison and one or on the fast path.\nAlso, please update the comment.",
+      "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
