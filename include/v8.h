@@ -2437,7 +2437,7 @@ enum class NewStringType {
  */
 class V8_EXPORT String : public Name {
  public:
-  static const int kMaxLength = (1 << 28) - 16;
+  static const int kMaxLength = (1 << 29) - 16;
 
   enum Encoding {
     UNKNOWN_ENCODING = 0x1,

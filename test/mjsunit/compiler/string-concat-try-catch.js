@@ -4,7 +4,7 @@
 
 // Flags: --allow-natives-syntax
 
-var a = "a".repeat(268435440);
+var a = "a".repeat(536870896);
 
 (function() {
   function foo(a) {

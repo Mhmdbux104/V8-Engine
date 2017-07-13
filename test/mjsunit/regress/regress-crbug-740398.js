@@ -4,7 +4,7 @@
 
 var longString = (function() {
   var str = "";
-  for (var i = 0; i < 24; i++) {
+  for (var i = 0; i < 25; i++) {
     str += "abcdefgh12345678" + str;
   }
   return str;

@@ -13,7 +13,7 @@ foo("a");
 %OptimizeFunctionOnNextCall(foo);
 foo("a");
 
-var a = "a".repeat(268435440);
+var a = "a".repeat(536870896);
 assertThrows(function() { foo(a); });
 
 %OptimizeFunctionOnNextCall(foo);
