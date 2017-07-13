@@ -22,6 +22,30 @@
       "revId": "20d431bc2fd13fc295d42cabc04f59673035f12d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b48399_d3db420f",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-13T17:12:15Z",
+      "side": 1,
+      "message": "That other CL landed now.",
+      "parentUuid": "74c87a93_a881734a",
+      "range": {
+        "startLine": 805,
+        "startChar": 10,
+        "endLine": 805,
+        "endChar": 37
+      },
+      "revId": "20d431bc2fd13fc295d42cabc04f59673035f12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
