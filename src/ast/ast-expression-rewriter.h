@@ -34,6 +34,8 @@ class AstExpressionRewriter : public AstVisitor<AstExpressionRewriter> {
 
   virtual void VisitLiteralProperty(LiteralProperty* property);
 
+  virtual void VisitSuspend(Suspend* suspend);
+
  protected:
   virtual bool RewriteExpression(Expression* expr) = 0;
 
