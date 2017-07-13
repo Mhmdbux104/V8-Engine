@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff3a52ac_f019eb66",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-13T07:33:03Z",
+      "side": 1,
+      "message": "You could just use pc_offset() instead.",
+      "revId": "8849f549279085b996f0527590ec4f2658227349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
