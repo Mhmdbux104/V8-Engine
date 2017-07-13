@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ee6a167_60e3570a",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-07-13T13:01:09Z",
+      "side": 1,
+      "message": "I\u0027m not so sure; similar tests pass with other array operations, and some of these fail more eagerly, without first calculating for a while. This might be fixable.",
+      "parentUuid": "aeec2d4e_a37a8429",
+      "revId": "99cdf522506311f5305efa0d0fd69abdec6541be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "984fab27_e305ff65",
         "filename": "test/test262/test262.status",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I take the last one back. The other green bots I saw, don\u0027t run test262. So it was just asan. Maybe also add some extra trybots, e.g. tsan, msan, etc?",
       "parentUuid": "275afb48_40b26688",
+      "revId": "99cdf522506311f5305efa0d0fd69abdec6541be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b829962_dd944cdf",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-07-13T13:01:09Z",
+      "side": 1,
+      "message": "It seems like this is acting like PASS/FAIL; I set it that way in the status file, and further investigation can happen when debugging the issue. Added other trybots.",
+      "parentUuid": "13ea28fd_6368be7c",
       "revId": "99cdf522506311f5305efa0d0fd69abdec6541be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
