@@ -23,11 +23,12 @@ let instance0 = new WebAssembly.Instance(module0);
 
 let builder1 = new WasmModuleBuilder();
 builder1.setName('module_1');
-builder1.addFunction('main', kSig_i_i).addBody([0]);
+builder1.addFunction('f', kSig_i_i).addBody([kExprGetLocal, 0]);
 builder1.addImportedTable('z', 'table');
 builder1.addFunctionTableInit(0, false, [0], true);
 let module1 = new WebAssembly.Module(builder1.toBuffer());
 let instance1 =
     new WebAssembly.Instance(module1, {z: {table: instance0.exports.table}});
 assertThrows(
-    () => instance0.exports.main(0), WebAssembly.RuntimeError, 'unreachable');
+    () => instance0.exports.main(0), WebAssembly.RuntimeError,
+    /signature mismatch/);
