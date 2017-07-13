@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcfcedba_fa38de77",
+        "filename": "src/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-13T11:26:17Z",
+      "side": 1,
+      "message": "I think you should add\n#include\u003ccstddef\u003e\nfor the offsetof.",
+      "revId": "24269282a496d7283dec0a1110c7ca2103b7c228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
