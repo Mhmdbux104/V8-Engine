@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "a473fd33_309ac4ed",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-13T09:26:25Z",
+      "side": 1,
+      "message": "I\u0027m not an AST owner, but I\u0027d argue for calling this return_position or something similar instead, since it is no longer to do with block coverage but instead explicitly the position of the return bytecode.",
+      "range": {
+        "startLine": 792,
+        "startChar": 6,
+        "endLine": 792,
+        "endChar": 22
+      },
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a073ba8c_db030a94",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-13T09:26:25Z",
+      "side": 1,
+      "message": "I think this would be cleaner as:\nif (source_position !\u003d kNoSourcePosition) {\n  latest_source_info_.MakeStatementPosition(source_position);\n} else if (literal-\u003ereturn_position() !\u003d kNoSourcePosition) {\n  latest_source_info_.MakeStatementPosition(literal-\u003ereturn_position());\n}",
+      "range": {
+        "startLine": 466,
+        "startChar": 2,
+        "endLine": 471,
+        "endChar": 2
+      },
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "225e70f2_231f7174",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 14
@@ -13,6 +59,30 @@
       "writtenOn": "2017-07-13T08:20:19Z",
       "side": 1,
       "message": "nit: Since this is an internal method, I\u0027d vote for not having a default parameter here, but rather be explicit at all call-sites.",
+      "range": {
+        "startLine": 124,
+        "startChar": 44,
+        "endLine": 124,
+        "endChar": 61
+      },
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca785791_ca2aa209",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-13T09:26:25Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "225e70f2_231f7174",
       "range": {
         "startLine": 124,
         "startChar": 44,
@@ -41,6 +111,53 @@
         "startChar": 27,
         "endLine": 217,
         "endChar": 41
+      },
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cdd035c_c0c2cf0e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-13T09:26:25Z",
+      "side": 1,
+      "message": "There was some discussion about this in the previous set of comments. I think the issue is that we only emit one return in the finally no matter how many there are in the try block, so for example:\n\ntry {\n  if (a) {\n    return 1;\n  } else {\n    return 2;\n  } \n} finally {\n  // nothing;\n}\n\nWe could only associate the actual return bytecode in the finally with one of the two return statements in the try block. As a result, it\u0027s probably better just to attach the end-of-function return position instead.",
+      "parentUuid": "b9802c63_9ed24270",
+      "range": {
+        "startLine": 217,
+        "startChar": 27,
+        "endLine": 217,
+        "endChar": 41
+      },
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463d3425_28e800c1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-13T09:26:25Z",
+      "side": 1,
+      "message": "Could you add a comment here as to why we don\u0027t record the source position for later re-executing given the discussion in the comment above.",
+      "range": {
+        "startLine": 450,
+        "startChar": 19,
+        "endLine": 450,
+        "endChar": 32
       },
       "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
