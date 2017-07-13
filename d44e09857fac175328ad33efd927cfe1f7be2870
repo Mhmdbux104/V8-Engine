@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7630853c_dc470fad",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-13T22:13:10Z",
+      "side": 1,
+      "message": "\"end_position\" sounds great (and is consistent with what we do elsewhere in the AST).",
+      "parentUuid": "9d875fed_89aeb6b2",
+      "revId": "d44e09857fac175328ad33efd927cfe1f7be2870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "035af526_3a0605ee",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 16
