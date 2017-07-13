@@ -375,6 +375,8 @@ void ExternalReferenceTable::AddBuiltins(Isolate* isolate) {
   static const BuiltinEntry builtins[] = {
 #define DEF_ENTRY(Name, ...) {Builtins::k##Name, "Builtin_" #Name},
       BUILTIN_LIST_C(DEF_ENTRY) BUILTIN_LIST_A(DEF_ENTRY)
+      // Also add this reference to break cyclic dependency
+      DEF_ENTRY(CallProxy)
 #undef DEF_ENTRY
   };
   for (unsigned i = 0; i < arraysize(builtins); ++i) {
