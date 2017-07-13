@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "030c03c4_cd08d1e7",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2962,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-13T17:17:12Z",
+      "side": 1,
+      "message": "Haha, good catch. Yes unfortunately. I hope once src/js/ is empty we can remove BuiltinFunctionId and always use the Builtins::Id instead.",
+      "parentUuid": "8182381c_8b244dee",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "903d234b_3e6eecf2",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-13T15:12:35Z",
       "side": 1,
       "message": "Nit: We\u0027d save a couple of tagging/untagging ops if we kept index as a smi (this one, before returning, and once per loop iteration).",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e0abaf_74b57911",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-13T17:17:12Z",
+      "side": 1,
+      "message": "Good suggestion! Done. thanks",
+      "parentUuid": "903d234b_3e6eecf2",
       "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "df6aebde_8101d267",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-13T17:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cba8692_994c27e9",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4d371e5_f1b7dcb3",
         "filename": "src/compiler/js-builtin-reducer.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2017-07-13T15:12:35Z",
       "side": 1,
       "message": "I\u0027m curious - in the TF world, there\u0027s no (easy) way to keep index/table in a variable without writing and reading from {receiver} on each iteration?",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5b0d440_2ae80ab6",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-13T17:17:12Z",
+      "side": 1,
+      "message": "We could manually add appropriate Phis, but TurboFan\u0027s escape analysis automatically turns this into locals for us, so just storing and loading is fine and way easier to read :-D",
+      "parentUuid": "d4d371e5_f1b7dcb3",
       "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "54367814_c9118bde",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-13T17:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "404c5def_fd3f6cbd",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71708060_cd5921f0",
         "filename": "src/compiler/js-builtin-reducer.cc",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2017-07-13T15:12:35Z",
       "side": 1,
       "message": "Nit: I\u0027m still a bit irritated by the Entries / KEY_VALUE mismatch. Was there a reason to change the name?",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7f53c4_9f29b8e9",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-13T17:17:12Z",
+      "side": 1,
+      "message": "I think Caitlin followed the spec naming \"key+value\", see https://tc39.github.io/ecma262/#sec-set.prototype.entries.",
+      "parentUuid": "71708060_cd5921f0",
       "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "fadaf2a2_53e8a220",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4863,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-13T17:17:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e9e2896_d8690fcd",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "482035c6_a91483c5",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2017-07-13T15:12:35Z",
       "side": 1,
       "message": "Nit: Leftover code.",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e56132a_5d2cad7a",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-13T17:17:12Z",
+      "side": 1,
+      "message": "Improved to JSCollectionIteratorPrint :-D",
+      "parentUuid": "482035c6_a91483c5",
       "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
