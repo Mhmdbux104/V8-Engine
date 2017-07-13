@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5acac83c_5acd8768",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-13T12:28:38Z",
+      "side": 1,
+      "message": "The intention is that in a concurrent world only the task winning the migration should update the incremental marker and the allocation sites.",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "64c71b3eab7d1dc2605e9394965bbee744291b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479a24cb_f7f06c76",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-13T12:28:38Z",
+      "side": 1,
+      "message": "Drive-by: Avoid re-reading the map field.",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 33
+      },
+      "revId": "64c71b3eab7d1dc2605e9394965bbee744291b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
