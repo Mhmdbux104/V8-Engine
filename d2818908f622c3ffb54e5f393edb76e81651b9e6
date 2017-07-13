@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "47acd430_6a6a4095",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-13T10:44:13Z",
+      "side": 1,
+      "message": "I think we will leak at most 4 page directories (i.e. 4 * 4KB \u003d 16KB).\n\nContiguous 4GB region is covered by 4 page directories because each page directory covers 1GB range:\n1) each page directory contains 512 PDEs\n2) each PDE covers 2MB region.",
+      "parentUuid": "87c0205c_18fe6d75",
+      "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "299c15a3_94be13e8",
         "filename": "src/api.cc",
         "patchSetId": 16
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-12T21:00:05Z",
       "side": 1,
       "message": "Shouldn\u0027t this somehow get a hold of a heap to use heap-\u003eGetRAndomMmapAddr()?",
+      "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9949e7_cc220c60",
+        "filename": "src/api.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-13T10:44:13Z",
+      "side": 1,
+      "message": "There is no heap available at this point because the allocator is outside the heap.\n\nAFAIK this code is used in wasm to allocate a single huge region - wasm heap (~512MB). So this shouldn\u0027t be a problem.",
+      "parentUuid": "299c15a3_94be13e8",
       "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "29170a34_5919a861",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-13T10:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383fe3e0_ede978a8",
+      "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "019b15a3_eddbc8ea",
         "filename": "test/unittests/heap/heap-unittest.cc",
         "patchSetId": 16
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "fad181a1_8bc9656f",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-13T10:44:13Z",
+      "side": 1,
+      "message": "In practice it is close to 1000. I increased the constant to 500u.",
+      "parentUuid": "019b15a3_eddbc8ea",
+      "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01a167aa_86c425e4",
         "filename": "test/unittests/heap/heap-unittest.cc",
         "patchSetId": 16
@@ -81,6 +153,24 @@
       "writtenOn": "2017-07-12T21:58:39Z",
       "side": 1,
       "message": "Do you mean \u0026 here, not ^ ? What happens if sizeof(void*) \u003d\u003d sizeof(uintptr_t) \u003d\u003d 8, and |first| has some bits in the high-order 32 bits set?",
+      "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e16645e_1d7ac4e3",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-13T10:44:13Z",
+      "side": 1,
+      "message": "The ^ is correct: diff[i] !\u003d 0 \u003c\u003d\u003e first[i] !\u003d hint[i].\nIf diff[i] !\u003d 0 for i \u003e\u003d 32, then first and hint are in different 4GB regions, so the check below will fail as expected.\n\nIf diff[i] \u003d\u003d 0 for all i \u003e\u003d 32, then first and hint are in the same 4GB region, so the check below fill pass.\n\nIf we would use \u0026 here, then we can have diff[32] \u003d 1 if first[32] \u003d 1 and first \u003d hint. So the check below can fail even if first and hint are in the same 4GB region.",
+      "parentUuid": "01a167aa_86c425e4",
       "revId": "d2818908f622c3ffb54e5f393edb76e81651b9e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
