@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cb8e528_56203bc0",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-13T13:37:02Z",
+      "side": 1,
+      "message": "Are the other flags still turbofan related? Could we remove this comment or are there still some of these flags we want to remove?",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 23
+      },
+      "revId": "ec6da23bfefe83627e5b7bc3f2b587802accc7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4d6ac1_dba97dfb",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-13T13:37:02Z",
+      "side": 1,
+      "message": "Can we remove hydrogen_filter as well and replace it\u0027s use in runtime-profiler with turbo_filter?",
+      "range": {
+        "startLine": 339,
+        "startChar": 13,
+        "endLine": 339,
+        "endChar": 29
+      },
+      "revId": "ec6da23bfefe83627e5b7bc3f2b587802accc7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
