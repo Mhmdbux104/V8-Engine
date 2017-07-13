@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "225e70f2_231f7174",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-13T08:20:19Z",
+      "side": 1,
+      "message": "nit: Since this is an internal method, I\u0027d vote for not having a default parameter here, but rather be explicit at all call-sites.",
+      "range": {
+        "startLine": 124,
+        "startChar": 44,
+        "endLine": 124,
+        "endChar": 61
+      },
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9802c63_9ed24270",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-13T08:20:19Z",
+      "side": 1,
+      "message": "Is it OK to not pass through the source position here? Does the following snippet produce the expected source position?\n\ntry {\n  return 23;\n} finally {\n  // nothing\n}",
+      "range": {
+        "startLine": 217,
+        "startChar": 27,
+        "endLine": 217,
+        "endChar": 41
+      },
+      "revId": "b1f5317d1659d949bd85e0e36b54041f0718b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57d21572_3d595f08",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 14
