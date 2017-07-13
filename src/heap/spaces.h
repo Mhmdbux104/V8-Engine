@@ -598,6 +598,8 @@ class MemoryChunk {
 
   base::VirtualMemory* reserved_memory() { return &reservation_; }
 
+  void MemoryBarrier();
+
   size_t size_;
   Flags flags_;
 
