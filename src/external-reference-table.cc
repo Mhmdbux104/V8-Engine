@@ -380,6 +380,10 @@ void ExternalReferenceTable::AddBuiltins(Isolate* isolate) {
   for (unsigned i = 0; i < arraysize(builtins); ++i) {
     Add(isolate->builtins()->builtin_address(builtins[i].id), builtins[i].name);
   }
+
+  // Load this address here to break cyclic dependency
+  Add(isolate->builtins()->builtin_address(Builtins::kCallProxy),
+      Builtins::name(Builtins::kCallProxy));
 }
 
 void ExternalReferenceTable::AddRuntimeFunctions(Isolate* isolate) {
