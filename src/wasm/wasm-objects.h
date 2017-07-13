@@ -457,7 +457,7 @@ class WasmCompiledModule : public FixedArray {
   uint32_t mem_size() const;
   uint32_t default_mem_size() const;
 
-  void ResetSpecializationMemInfoIfNeeded();
+  void ResetSpecializationMemInfo();
   static void SetSpecializationMemInfoFrom(
       Factory* factory, Handle<WasmCompiledModule> compiled_module,
       Handle<JSArrayBuffer> buffer);

@@ -282,9 +282,9 @@ Handle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
   return new_buffer;
 }
 
-// May GC, because SetSpecializationMemInfoFrom may GC
 void SetInstanceMemory(Isolate* isolate, Handle<WasmInstanceObject> instance,
                        Handle<JSArrayBuffer> buffer) {
+  DisallowHeapAllocation no_gc;
   instance->set_memory_buffer(*buffer);
   WasmCompiledModule::SetSpecializationMemInfoFrom(
       isolate->factory(), handle(instance->compiled_module()), buffer);
@@ -792,6 +792,14 @@ Handle<WasmCompiledModule> WasmCompiledModule::New(
   compiled_module->set_min_mem_pages(shared->module()->min_mem_pages);
   compiled_module->set_num_imported_functions(
       shared->module()->num_imported_functions);
+
+  // Ensure we have embedded mem size and start, to avoid heap allocations when
+  // we do GrowMemory.
+  WasmCompiledModule::recreate_embedded_mem_start(compiled_module,
+                                                  isolate->factory(), 0);
+  WasmCompiledModule::recreate_embedded_mem_size(compiled_module,
+                                                 isolate->factory(), 0);
+
   return compiled_module;
 }
 
@@ -807,17 +815,17 @@ Handle<WasmCompiledModule> WasmCompiledModule::Clone(
   ret->reset_weak_next_instance();
   ret->reset_weak_prev_instance();
   ret->reset_weak_exported_functions();
-  if (ret->has_embedded_mem_start()) {
-    WasmCompiledModule::recreate_embedded_mem_start(ret, isolate->factory(),
-                                                    ret->embedded_mem_start());
-  }
+
+  DCHECK(ret->has_embedded_mem_start());
+  WasmCompiledModule::recreate_embedded_mem_start(ret, isolate->factory(),
+                                                  ret->embedded_mem_start());
+  DCHECK(ret->has_embedded_mem_size());
+  WasmCompiledModule::recreate_embedded_mem_size(ret, isolate->factory(),
+                                                 ret->embedded_mem_size());
+
   if (ret->has_globals_start()) {
     WasmCompiledModule::recreate_globals_start(ret, isolate->factory(),
                                                ret->globals_start());
-  }
-  if (ret->has_embedded_mem_size()) {
-    WasmCompiledModule::recreate_embedded_mem_size(ret, isolate->factory(),
-                                                   ret->embedded_mem_size());
   }
   return ret;
 }
@@ -894,7 +902,7 @@ void WasmCompiledModule::Reset(Isolate* isolate,
       }
     }
   }
-  compiled_module->ResetSpecializationMemInfoIfNeeded();
+  compiled_module->ResetSpecializationMemInfo();
 }
 
 void WasmCompiledModule::InitId() {
@@ -905,30 +913,24 @@ void WasmCompiledModule::InitId() {
 #endif
 }
 
-void WasmCompiledModule::ResetSpecializationMemInfoIfNeeded() {
+void WasmCompiledModule::ResetSpecializationMemInfo() {
   DisallowHeapAllocation no_gc;
-  if (has_embedded_mem_start()) {
-    set_embedded_mem_size(default_mem_size());
-    set_embedded_mem_start(0);
-  }
+  DCHECK(has_embedded_mem_start());
+  set_embedded_mem_size(default_mem_size());
+  set_embedded_mem_start(0);
 }
 
 void WasmCompiledModule::SetSpecializationMemInfoFrom(
     Factory* factory, Handle<WasmCompiledModule> compiled_module,
     Handle<JSArrayBuffer> buffer) {
+  DisallowHeapAllocation no_gc;
   DCHECK(!buffer.is_null());
   size_t start_address = reinterpret_cast<size_t>(buffer->backing_store());
   uint32_t size = static_cast<uint32_t>(buffer->byte_length()->Number());
-  if (!compiled_module->has_embedded_mem_start()) {
-    DCHECK(!compiled_module->has_embedded_mem_size());
-    WasmCompiledModule::recreate_embedded_mem_start(compiled_module, factory,
-                                                    start_address);
-    WasmCompiledModule::recreate_embedded_mem_size(compiled_module, factory,
-                                                   size);
-  } else {
-    compiled_module->set_embedded_mem_start(start_address);
-    compiled_module->set_embedded_mem_size(size);
-  }
+  DCHECK(compiled_module->has_embedded_mem_start());
+  DCHECK(compiled_module->has_embedded_mem_size());
+  compiled_module->set_embedded_mem_start(start_address);
+  compiled_module->set_embedded_mem_size(size);
 }
 
 void WasmCompiledModule::SetGlobalsStartAddressFrom(
@@ -1028,8 +1030,13 @@ void WasmCompiledModule::ReinitializeAfterDeserialization(
 }
 
 uint32_t WasmCompiledModule::mem_size() const {
-  DCHECK(has_embedded_mem_size() == has_embedded_mem_start());
-  return has_embedded_mem_start() ? embedded_mem_size() : default_mem_size();
+  DCHECK(has_embedded_mem_size() && has_embedded_mem_start());
+
+  if (embedded_mem_start() != 0) {
+    return embedded_mem_size();
+  } else {
+    return default_mem_size();
+  }
 }
 
 uint32_t WasmCompiledModule::default_mem_size() const {
