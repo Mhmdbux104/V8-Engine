@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b26d4855_f15079b6",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-13T16:32:14Z",
+      "side": 0,
+      "message": "This is already done in CompileTopLevel",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 608,
+        "endChar": 42
+      },
+      "revId": "2a02ed5bdbaacd89edeb6d726f15ca7e99d327e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f9272d_41ffa5b5",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-13T16:32:14Z",
+      "side": 0,
+      "message": "This is also already done in CompileTopLevel",
+      "range": {
+        "startLine": 1131,
+        "startChar": 4,
+        "endLine": 1131,
+        "endChar": 42
+      },
+      "revId": "2a02ed5bdbaacd89edeb6d726f15ca7e99d327e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
