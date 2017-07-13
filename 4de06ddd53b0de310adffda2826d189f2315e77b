@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c76a6d1e_8965f450",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-13T15:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f9e7547_b2791aee",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "424ea6f2_f9c553ae",
         "filename": "src/external-reference-table.cc",
         "patchSetId": 1
