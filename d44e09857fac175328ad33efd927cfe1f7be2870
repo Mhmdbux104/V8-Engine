@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d875fed_89aeb6b2",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-13T22:08:59Z",
+      "side": 1,
+      "message": "It refers position right after expression inside of return statement, or after return keyword if there is no expression. I think we can call it end_position, looks like parser uses end position as position at the end of statement, WDYT?",
+      "parentUuid": "ba662197_41b855ba",
+      "revId": "d44e09857fac175328ad33efd927cfe1f7be2870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "035af526_3a0605ee",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 16
