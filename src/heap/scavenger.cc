@@ -28,6 +28,7 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
       Object* target = *slot;
 
       if (target->IsHeapObject()) {
+        scavenger_->PageMemoryFence(target);
         if (heap_->InFromSpace(target)) {
           scavenger_->ScavengeObject(reinterpret_cast<HeapObject**>(slot),
                                      HeapObject::cast(target));
@@ -84,27 +85,30 @@ void Scavenger::IterateAndScavengePromotedObject(HeapObject* target, int size) {
   }
 }
 
-void Scavenger::Process() {
+void Scavenger::Process(Barrier* barrier) {
   // Threshold when to switch processing the promotion list to avoid
   // allocating too much backing store in the worklist.
   const int kProcessPromotionListThreshold = kPromotionListSegmentSize / 2;
   ScavengeVisitor scavenge_visitor(heap(), this);
 
   bool done;
+  size_t objects = 0;
   do {
     done = true;
-    AddressRange range;
+    ObjectAndSize o1;
     while ((promotion_list_.LocalPushSegmentSize() <
             kProcessPromotionListThreshold) &&
-           copied_list_.Pop(&range)) {
-      for (Address current = range.first; current < range.second;) {
-        HeapObject* object = HeapObject::FromAddress(current);
-        int size = object->Size();
-        scavenge_visitor.Visit(object);
-        current += size;
-      }
+           copied_list_.Pop(&o1)) {
+      scavenge_visitor.Visit(o1.first);
       done = false;
+      objects++;
+      if (barrier && (objects % 128) == 0) {
+        if (!copied_list_.IsGlobalPoolEmpty()) {
+          barrier->NotifyAll();
+        }
+      }
     }
+
     ObjectAndSize object_and_size;
     while (promotion_list_.Pop(&object_and_size)) {
       HeapObject* target = object_and_size.first;
@@ -112,6 +116,12 @@ void Scavenger::Process() {
       DCHECK(!target->IsMap());
       IterateAndScavengePromotedObject(target, size);
       done = false;
+      objects++;
+      if (barrier && (objects % 128) == 0) {
+        if (!promotion_list_.IsGlobalPoolEmpty()) {
+          barrier->NotifyAll();
+        }
+      }
     }
   } while (!done);
 }
@@ -134,6 +144,7 @@ void Scavenger::Finalize() {
   heap()->MergeAllocationSitePretenuringFeedback(local_pretenuring_feedback_);
   heap()->IncrementSemiSpaceCopiedObjectSize(copied_size_);
   heap()->IncrementPromotedObjectsSize(promoted_size_);
+  allocator_.Finalize();
 }
 
 void RootScavengeVisitor::VisitRootPointer(Root root, Object** p) {

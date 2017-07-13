@@ -34,32 +34,44 @@ bool ContainsOnlyData(VisitorId visitor_id) {
 
 }  // namespace
 
-void Scavenger::MigrateObject(Map* map, HeapObject* source, HeapObject* target,
+void Scavenger::PageMemoryFence(Object* object) {
+#ifdef THREAD_SANITIZER
+  // Perform a dummy acquire load to tell TSAN that there is no data race
+  // with  page initialization.
+  if (object->IsHeapObject()) {
+    MemoryChunk* chunk =
+        MemoryChunk::FromAddress(HeapObject::cast(object)->address());
+    CHECK_NOT_NULL(chunk->synchronized_heap());
+  }
+#endif
+}
+
+bool Scavenger::MigrateObject(Map* map, HeapObject* source, HeapObject* target,
                               int size) {
-  // If we migrate into to-space, then the to-space top pointer should be
-  // right after the target object. Incorporate double alignment
-  // over-allocation.
-  DCHECK(!heap()->InToSpace(target) ||
-         target->address() + size == heap()->new_space()->top() ||
-         target->address() + size + kPointerSize == heap()->new_space()->top());
-
   // Copy the content of source to target.
-  heap()->CopyBlock(target->address(), source->address(), size);
+  target->set_map_word(MapWord::FromMap(map));
+  heap()->CopyBlock(target->address() + kPointerSize,
+                    source->address() + kPointerSize, size - kPointerSize);
 
-  // Set the forwarding address.
-  source->set_map_word(MapWord::FromForwardingAddress(target));
+  HeapObject* old = base::AsAtomicWord::Release_CompareAndSwap(
+      reinterpret_cast<HeapObject**>(source->address()), map,
+      MapWord::FromForwardingAddress(target).ToMap());
+  const bool successful = old == map;
+  if (successful) {
+    if (V8_UNLIKELY(is_logging_)) {
+      // Update NewSpace stats if necessary.
+      RecordCopiedObject(target);
+      heap()->OnMoveEvent(target, source, size);
+    }
 
-  if (V8_UNLIKELY(is_logging_)) {
-    // Update NewSpace stats if necessary.
-    RecordCopiedObject(target);
-    heap()->OnMoveEvent(target, source, size);
+    if (is_incremental_marking_) {
+      heap()->incremental_marking()->TransferColor(source, target);
+    }
+    heap()->UpdateAllocationSite<Heap::kCached>(map, source,
+                                                &local_pretenuring_feedback_);
+    return true;
   }
-
-  if (is_incremental_marking_) {
-    heap()->incremental_marking()->TransferColor(source, target);
-  }
-  heap()->UpdateAllocationSite<Heap::kCached>(map, source,
-                                              &local_pretenuring_feedback_);
+  return false;
 }
 
 bool Scavenger::SemiSpaceCopyObject(Map* map, HeapObject** slot,
@@ -67,16 +79,22 @@ bool Scavenger::SemiSpaceCopyObject(Map* map, HeapObject** slot,
   DCHECK(heap()->AllowedToBeMigrated(object, NEW_SPACE));
   AllocationAlignment alignment = object->RequiredAlignment();
   AllocationResult allocation =
-      heap()->new_space()->AllocateRaw(object_size, alignment);
+      allocator_.Allocate<NEW_SPACE>(object_size, alignment);
 
   HeapObject* target = nullptr;
   if (allocation.To(&target)) {
     DCHECK(ObjectMarking::IsWhite(
         target, heap()->mark_compact_collector()->marking_state(target)));
-    MigrateObject(map, object, target, object_size);
+    const bool success = MigrateObject(map, object, target, object_size);
+    if (!success) {
+      allocator_.FreeLast<NEW_SPACE>(target, object_size);
+      MapWord map_word = object->map_word();
+      *slot = map_word.ToForwardingAddress();
+      return true;
+    }
     *slot = target;
 
-    copied_list_.Insert(target, object_size);
+    copied_list_.Push(ObjectAndSize(target, object_size));
     copied_size_ += object_size;
     return true;
   }
@@ -87,13 +105,19 @@ bool Scavenger::PromoteObject(Map* map, HeapObject** slot, HeapObject* object,
                               int object_size) {
   AllocationAlignment alignment = object->RequiredAlignment();
   AllocationResult allocation =
-      heap()->old_space()->AllocateRaw(object_size, alignment);
+      allocator_.Allocate<OLD_SPACE>(object_size, alignment);
 
   HeapObject* target = nullptr;
   if (allocation.To(&target)) {
     DCHECK(ObjectMarking::IsWhite(
         target, heap()->mark_compact_collector()->marking_state(target)));
-    MigrateObject(map, object, target, object_size);
+    const bool success = MigrateObject(map, object, target, object_size);
+    if (!success) {
+      allocator_.FreeLast<OLD_SPACE>(target, object_size);
+      MapWord map_word = object->map_word();
+      *slot = map_word.ToForwardingAddress();
+      return true;
+    }
     *slot = target;
 
     if (!ContainsOnlyData(static_cast<VisitorId>(map->visitor_id()))) {
@@ -222,10 +246,7 @@ void Scavenger::EvacuateObject(HeapObject** slot, Map* map,
 void Scavenger::ScavengeObject(HeapObject** p, HeapObject* object) {
   DCHECK(heap()->InFromSpace(object));
 
-  // We use the first word (where the map pointer usually is) of a heap
-  // object to record the forwarding pointer.  A forwarding pointer can
-  // point to an old space, the code space, or the to space of the new
-  // generation.
+  // Relaxed load here. We either load a forwarding pointer or the map.
   MapWord first_word = object->map_word();
 
   // If the first word is a forwarding address, the object has already been
@@ -248,6 +269,7 @@ SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap,
                                                      Address slot_address) {
   Object** slot = reinterpret_cast<Object**>(slot_address);
   Object* object = *slot;
+  PageMemoryFence(object);
   if (heap->InFromSpace(object)) {
     HeapObject* heap_object = reinterpret_cast<HeapObject*>(object);
     DCHECK(heap_object->IsHeapObject());
@@ -255,6 +277,7 @@ SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap,
     ScavengeObject(reinterpret_cast<HeapObject**>(slot), heap_object);
 
     object = *slot;
+    PageMemoryFence(object);
     // If the object was in from space before and is after executing the
     // callback in to space, the object is still live.
     // Unfortunately, we do not know about the slot. It could be in a
@@ -262,6 +285,10 @@ SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap,
     if (heap->InToSpace(object)) {
       return KEEP_SLOT;
     }
+  } else if (heap->InToSpace(object)) {
+    // Already updated slot. This can happen when processing of the work list
+    // is interleaved with processing roots.
+    return KEEP_SLOT;
   }
   // Slots can point to "to" space if the slot has been recorded multiple
   // times in the remembered set. We remove the redundant slot now.
