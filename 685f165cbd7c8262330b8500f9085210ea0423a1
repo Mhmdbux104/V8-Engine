@@ -16,6 +16,24 @@
       "revId": "685f165cbd7c8262330b8500f9085210ea0423a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bced71d_dd63804d",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T09:35:00Z",
+      "side": 1,
+      "message": "Good point. I began investigating a solution that involved conservatively determining whether a block contained any jump statements during parsing, until I realized that BytecodeGenerator\u0027s ControlScopeForBreakable (\u0026 co) may already do what we want.",
+      "parentUuid": "2d1fa494_34bb1ef5",
+      "revId": "685f165cbd7c8262330b8500f9085210ea0423a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
