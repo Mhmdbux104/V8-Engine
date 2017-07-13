@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5121561d_cd545aff",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T13:27:32Z",
+      "side": 1,
+      "message": "Nit: An IsJSProxy assert would be nice here.",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a5537a_5f7e2933",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T13:27:32Z",
+      "side": 1,
+      "message": "This seems a bit heavy-weight, as it also checks IsJSProxy (and we already do this in native code) and loads kHandlerOffset again. What about just\n\nCSA_ASSERT(IsJSReceiver(handler) || IsNull(handler))\nGotoIf(IsNull(handler), ...);",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8cbafa6_c6bb4163",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T13:27:32Z",
+      "side": 1,
+      "message": "Nit: Leftover code?",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "424ea6f2_f9c553ae",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T13:27:32Z",
+      "side": 1,
+      "message": "I wonder if it\u0027d make sense to just add BUILTIN_LIST_TFJ, BUILTIN_LIST_TFS, BUILTIN_LIST_TFC to builtins[] above. We\u0027d trade a bit more consumed memory per isolate against not having to debug this again in the future.",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5064299b_6196410f",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T13:27:32Z",
+      "side": 1,
+      "message": "Nit: These seem unused.",
+      "revId": "4de06ddd53b0de310adffda2826d189f2315e77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
