@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8182381c_8b244dee",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2962,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T15:12:35Z",
+      "side": 1,
+      "message": "So GetSize is assigned the SetSize id? Confusing :) But I guess it\u0027s the naming convention so let\u0027s stick with it.",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903d234b_3e6eecf2",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T15:12:35Z",
+      "side": 1,
+      "message": "Nit: We\u0027d save a couple of tagging/untagging ops if we kept index as a smi (this one, before returning, and once per loop iteration).",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cba8692_994c27e9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T15:12:35Z",
+      "side": 1,
+      "message": "Suggestion: Just Return(SmiConstant(0)).",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d371e5_f1b7dcb3",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T15:12:35Z",
+      "side": 1,
+      "message": "I\u0027m curious - in the TF world, there\u0027s no (easy) way to keep index/table in a variable without writing and reading from {receiver} on each iteration?",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "404c5def_fd3f6cbd",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T15:12:35Z",
+      "side": 1,
+      "message": "Nit: Iterator",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71708060_cd5921f0",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T15:12:35Z",
+      "side": 1,
+      "message": "Nit: I\u0027m still a bit irritated by the Entries / KEY_VALUE mismatch. Was there a reason to change the name?",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e9e2896_d8690fcd",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4863,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T15:12:35Z",
+      "side": 1,
+      "message": "Nice.",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "482035c6_a91483c5",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-13T15:12:35Z",
+      "side": 1,
+      "message": "Nit: Leftover code.",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
