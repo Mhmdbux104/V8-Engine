@@ -554,6 +554,10 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
       PatchCache(name, slow_stub());
       TRACE_IC("LoadIC", name);
     }
+
+    if (*name == isolate()->heap()->iterator_symbol()) {
+      return Runtime::ThrowNotIterable(isolate(), object);
+    }
     return TypeError(MessageTemplate::kNonObjectPropertyLoad, object, name);
   }
 

@@ -416,6 +416,13 @@ Handle<String> RenderCallSite(Isolate* isolate, Handle<Object> object,
 
 }  // namespace
 
+MaybeHandle<Object> Runtime::ThrowNotIterable(Isolate* isolate,
+                                              Handle<Object> object) {
+  MessageTemplate::Template id = MessageTemplate::kNotIterable;
+  Handle<String> callsite = RenderCallSite(isolate, object, &id);
+  THROW_NEW_ERROR(isolate, NewTypeError(id, callsite), Object);
+}
+
 RUNTIME_FUNCTION(Runtime_ThrowCalledNonCallable) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
