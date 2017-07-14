@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "664ad733_be2b7320",
+        "filename": "test/message/undefined-load-property.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-14T23:10:39Z",
+      "side": 1,
+      "message": "Do you know why this position is chosen?",
+      "revId": "62fefb1d621a18a7bbe400c3e7e314be8f7b11e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
