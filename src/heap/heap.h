@@ -1611,7 +1611,13 @@ class Heap {
 
   static const int kInitialFeedbackCapacity = 256;
 
+  static const int kMaxScavengerTasks = 8;
+
+  inline void PageMemoryFence(Object* object);
+
   Heap();
+
+  int NumberOfScavengeTasks();
 
   static String* UpdateNewSpaceReferenceInExternalStringTableEntry(
       Heap* heap, Object** pointer);
@@ -2302,6 +2308,7 @@ class Heap {
   ObjectStats* dead_object_stats_;
 
   ScavengeJob* scavenge_job_;
+  base::Semaphore parallel_scavenge_semaphore_;
 
   AllocationObserver* idle_scavenge_observer_;
 
