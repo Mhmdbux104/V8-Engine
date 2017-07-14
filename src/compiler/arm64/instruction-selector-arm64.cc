@@ -3060,6 +3060,30 @@ bool TryMatchConcat(const uint8_t* shuffle, uint8_t mask, uint8_t* vext) {
 
 namespace {
 
+// Tries to match 8x16 byte shuffle to scalar dup. Returns index of scalar
+// if successful.
+template <int LANES>
+bool TryMatchDup(const uint8_t* shuffle, int* index) {
+  const int kBytesPerLane = kSimd128Size / LANES;
+  // Get the first lane's worth of bytes and check that indices start at a lane
+  // boundary and are consecutive.
+  uint8_t lane0[kBytesPerLane];
+  lane0[0] = shuffle[0];
+  if (lane0[0] % kBytesPerLane != 0) return false;
+  for (int i = 1; i < kBytesPerLane; ++i) {
+    lane0[i] = shuffle[i];
+    if (lane0[i] != lane0[0] + i) return false;
+  }
+  // Now check that other lanes are identical to first.
+  for (int i = 1; i < LANES; ++i) {
+    for (int j = 0; j < kBytesPerLane; j++) {
+      if (lane0[j] != shuffle[i * kBytesPerLane + j]) return false;
+    }
+  }
+  *index = lane0[0] / kBytesPerLane;
+  return true;
+}
+
 static const int kShuffleLanes = 16;
 static const int kMaxLaneIndex = 15;
 static const int kMaxShuffleIndex = 31;
@@ -3211,10 +3235,32 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
          g.UseRegister(input1), g.UseImmediate(bias));
     return;
   }
+  int index = 0;
   if (TryMatch32x4Shuffle(shuffle, shuffle32x4)) {
-    Emit(kArm64S32x4Shuffle, g.DefineAsRegister(node),
-         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
-         g.UseImmediate(Pack4Lanes(shuffle32x4, mask)));
+    if (TryMatchDup<4>(shuffle, &index)) {
+      InstructionOperand src = index < 4 ? g.UseRegister(node->InputAt(0))
+                                         : g.UseRegister(node->InputAt(1));
+      Emit(kArm64S128Dup, g.DefineAsRegister(node), src, g.UseImmediate(4),
+           g.UseImmediate(index % 4));
+    } else {
+      Emit(kArm64S32x4Shuffle, g.DefineAsRegister(node),
+           g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+           g.UseImmediate(Pack4Lanes(shuffle32x4, mask)));
+    }
+    return;
+  }
+  if (TryMatchDup<8>(shuffle, &index)) {
+    InstructionOperand src = index < 8 ? g.UseRegister(node->InputAt(0))
+                                       : g.UseRegister(node->InputAt(1));
+    Emit(kArm64S128Dup, g.DefineAsRegister(node), src, g.UseImmediate(8),
+         g.UseImmediate(index % 8));
+    return;
+  }
+  if (TryMatchDup<16>(shuffle, &index)) {
+    InstructionOperand src = index < 16 ? g.UseRegister(node->InputAt(0))
+                                        : g.UseRegister(node->InputAt(1));
+    Emit(kArm64S128Dup, g.DefineAsRegister(node), src, g.UseImmediate(16),
+         g.UseImmediate(index % 16));
     return;
   }
   // Code generator uses vtbl, arrange sources to form a valid lookup table.
