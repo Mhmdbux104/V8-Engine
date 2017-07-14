@@ -43,5 +43,16 @@ TF_BUILTIN(SymbolPrototypeValueOf, CodeStubAssembler) {
   Return(result);
 }
 
+// ES2018 proposal
+TF_BUILTIN(SymbolPrototypeDescription, CodeStubAssembler) {
+  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = Parameter(Descriptor::kReceiver);
+
+  Node* value = ToThisValue(context, receiver, PrimitiveType::kSymbol,
+                            "Symbol.prototype.description");
+  Node* result = CallRuntime(Runtime::kSymbolDescription, context, value);
+  Return(result);
+}
+
 }  // namespace internal
 }  // namespace v8

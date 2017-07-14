@@ -958,6 +958,8 @@ namespace internal {
   TFJ(SymbolPrototypeToString, 0)                                              \
   /* ES6 #sec-symbol.prototype.valueof */                                      \
   TFJ(SymbolPrototypeValueOf, 0)                                               \
+  /* ES2018 proposal */                                                        \
+  TFJ(SymbolPrototypeDescription, 0)                                           \
                                                                                \
   /* TypedArray */                                                             \
   TFS(TypedArrayInitialize, kHolder, kLength, kElementSize, kInitialize)       \

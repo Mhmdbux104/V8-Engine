@@ -4120,6 +4120,15 @@ void Genesis::InitializeGlobal_harmony_array_prototype_values() {
                         NONE);
 }
 
+void Genesis::InitializeGlobal_harmony_symbol_prototype_description() {
+  if (!FLAG_harmony_symbol_prototype_description) return;
+  Handle<JSFunction> symbol_fun(native_context()->symbol_function());
+  Handle<JSObject> symbol_prototype(
+      JSObject::cast(symbol_fun->instance_prototype()));
+  SimpleInstallGetter(symbol_prototype, factory()->description_string(),
+                      Builtins::kSymbolPrototypeDescription, true);
+}
+
 void Genesis::InitializeGlobal_harmony_async_iteration() {
   if (!FLAG_harmony_async_iteration) return;
   Handle<JSFunction> symbol_fun(native_context()->symbol_function());

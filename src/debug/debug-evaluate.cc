@@ -622,6 +622,7 @@ bool BuiltinHasNoSideEffect(Builtins::Name id) {
     case Builtins::kSymbolKeyFor:
     case Builtins::kSymbolPrototypeToString:
     case Builtins::kSymbolPrototypeValueOf:
+    case Builtins::kSymbolPrototypeDescription:
     case Builtins::kSymbolPrototypeToPrimitive:
     // JSON builtins.
     case Builtins::kJsonParse:
