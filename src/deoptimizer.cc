@@ -291,7 +291,7 @@ void Deoptimizer::DeoptimizeMarkedCodeForContext(Context* context) {
 
       // Turbofan deopt is checked when we are patching addresses on stack.
       bool turbofanned =
-          code->is_turbofanned() && function->shared()->asm_function();
+          code->is_turbofanned() && !function->shared()->HasBytecodeArray();
       bool safe_to_deopt =
           deopt_index != Safepoint::kNoDeoptimizationIndex || turbofanned;
       bool builtin = code->kind() == Code::BUILTIN;
