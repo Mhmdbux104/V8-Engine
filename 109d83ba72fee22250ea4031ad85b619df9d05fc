@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bd6b1cb_c8c9ed16",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-14T09:59:16Z",
+      "side": 1,
+      "message": "I think you can remove this comment.",
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2881e36_8ad62d2e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-14T09:59:16Z",
+      "side": 1,
+      "message": "s/slot //",
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeac9d32_ce34cba7",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5604,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-14T09:59:16Z",
+      "side": 1,
+      "message": "This label isn\u0027t needed.",
+      "range": {
+        "startLine": 5604,
+        "startChar": 8,
+        "endLine": 5604,
+        "endChar": 13
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26889f5c_0743b479",
+        "filename": "src/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6132,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-14T09:59:16Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 6132,
+        "startChar": 8,
+        "endLine": 6132,
+        "endChar": 13
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
