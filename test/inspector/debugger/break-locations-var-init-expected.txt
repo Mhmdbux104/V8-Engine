@@ -15,9 +15,9 @@ function testFunction() {
   var y = |_|(a = 100);
   var z = |_|x + (a = 1) + (a = 2) + (a = 3) + |C|f();
   function f() {
-    for (let { x, y } = |_|{ x: 0, y: 1 }; y |_|> 0; --|_|y) { let z = |_|x + y; }
+    for (let { x, y } = |_|{ x: 0, y: 1 }; y |_|> 0; --|_|y) { let z = x |_|+ y; }
   |R|}
-  var b = |_|obj1.a;
+  var b = obj1.|_|a;
   |_|(async function asyncF() {
     let r = |_|await Promise.|C|resolve(42);
     |_|return r;
@@ -96,11 +96,11 @@ testFunction (test.js:10:44)
     for (let { x, y } = { x: 0, y: 1 }; y #> 0; --y) { let z = x + y; }
   }
 
-f (test.js:12:62)
+f (test.js:12:64)
 testFunction (test.js:10:44)
 (anonymous) (expr.js:0:0)
   function f() {
-    for (let { x, y } = { x: 0, y: 1 }; y > 0; --y) { let z = #x + y; }
+    for (let { x, y } = { x: 0, y: 1 }; y > 0; --y) { let z = x #+ y; }
   }
 
 f (test.js:12:49)
@@ -124,10 +124,10 @@ testFunction (test.js:10:44)
   #}
   var b = obj1.a;
 
-testFunction (test.js:14:10)
+testFunction (test.js:14:15)
 (anonymous) (expr.js:0:0)
   }
-  var b = #obj1.a;
+  var b = obj1.#a;
   (async function asyncF() {
 
 testFunction (test.js:15:2)
