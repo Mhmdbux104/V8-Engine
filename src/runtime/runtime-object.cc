@@ -370,14 +370,12 @@ MaybeHandle<Object> Runtime::SetObjectProperty(Isolate* isolate,
   return value;
 }
 
-
 RUNTIME_FUNCTION(Runtime_GetPrototype) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, obj, 0);
   RETURN_RESULT_OR_FAILURE(isolate, JSReceiver::GetPrototype(isolate, obj));
 }
-
 
 RUNTIME_FUNCTION(Runtime_InternalSetPrototype) {
   HandleScope scope(isolate);
@@ -414,7 +412,6 @@ RUNTIME_FUNCTION(Runtime_OptimizeObjectForAddingMultipleProperties) {
   }
   return *object;
 }
-
 
 RUNTIME_FUNCTION(Runtime_GetProperty) {
   HandleScope scope(isolate);
@@ -461,7 +458,6 @@ RUNTIME_FUNCTION(Runtime_AddNamedProperty) {
                                         object, name, value, attrs));
 }
 
-
 // Adds an element to an array.
 // This is used to create an indexed data property into an array.
 RUNTIME_FUNCTION(Runtime_AddElement) {
@@ -492,7 +488,6 @@ RUNTIME_FUNCTION(Runtime_AddElement) {
                                         object, index, value, NONE));
 }
 
-
 RUNTIME_FUNCTION(Runtime_AppendElement) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -510,7 +505,6 @@ RUNTIME_FUNCTION(Runtime_AppendElement) {
   return *array;
 }
 
-
 RUNTIME_FUNCTION(Runtime_SetProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
@@ -524,7 +518,6 @@ RUNTIME_FUNCTION(Runtime_SetProperty) {
       isolate,
       Runtime::SetObjectProperty(isolate, object, key, value, language_mode));
 }
-
 
 namespace {
 
@@ -588,7 +581,6 @@ RUNTIME_FUNCTION(Runtime_HasProperty) {
   return isolate->heap()->ToBoolean(maybe.FromJust());
 }
 
-
 RUNTIME_FUNCTION(Runtime_GetOwnPropertyKeys) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -604,7 +596,6 @@ RUNTIME_FUNCTION(Runtime_GetOwnPropertyKeys) {
 
   return *isolate->factory()->NewJSArrayWithElements(keys);
 }
-
 
 // Return information on whether an object has a named or indexed interceptor.
 // args[0]: object
@@ -623,7 +614,6 @@ RUNTIME_FUNCTION(Runtime_GetInterceptorInfo) {
   return Smi::FromInt(result);
 }
 
-
 RUNTIME_FUNCTION(Runtime_ToFastProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -635,13 +625,11 @@ RUNTIME_FUNCTION(Runtime_ToFastProperties) {
   return *object;
 }
 
-
 RUNTIME_FUNCTION(Runtime_AllocateHeapNumber) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
   return *isolate->factory()->NewHeapNumber(0);
 }
-
 
 RUNTIME_FUNCTION(Runtime_NewObject) {
   HandleScope scope(isolate);
@@ -650,7 +638,6 @@ RUNTIME_FUNCTION(Runtime_NewObject) {
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, new_target, 1);
   RETURN_RESULT_OR_FAILURE(isolate, JSObject::New(target, new_target));
 }
-
 
 RUNTIME_FUNCTION(Runtime_FinalizeInstanceSize) {
   HandleScope scope(isolate);
@@ -661,7 +648,6 @@ RUNTIME_FUNCTION(Runtime_FinalizeInstanceSize) {
 
   return isolate->heap()->undefined_value();
 }
-
 
 RUNTIME_FUNCTION(Runtime_LoadMutableDouble) {
   HandleScope scope(isolate);
@@ -682,7 +668,6 @@ RUNTIME_FUNCTION(Runtime_LoadMutableDouble) {
                                    field_index);
 }
 
-
 RUNTIME_FUNCTION(Runtime_TryMigrateInstance) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -699,7 +684,6 @@ RUNTIME_FUNCTION(Runtime_TryMigrateInstance) {
   return *object;
 }
 
-
 RUNTIME_FUNCTION(Runtime_IsJSGlobalProxy) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
@@ -710,7 +694,6 @@ RUNTIME_FUNCTION(Runtime_IsJSGlobalProxy) {
 static bool IsValidAccessor(Isolate* isolate, Handle<Object> obj) {
   return obj->IsNullOrUndefined(isolate) || obj->IsCallable();
 }
-
 
 // Implements part of 8.12.9 DefineOwnProperty.
 // There are 3 cases that lead here:
@@ -734,7 +717,6 @@ RUNTIME_FUNCTION(Runtime_DefineAccessorPropertyUnchecked) {
       isolate, JSObject::DefineAccessor(obj, name, getter, setter, attrs));
   return isolate->heap()->undefined_value();
 }
-
 
 RUNTIME_FUNCTION(Runtime_DefineDataPropertyInLiteral) {
   HandleScope scope(isolate);
@@ -840,7 +822,6 @@ RUNTIME_FUNCTION(Runtime_HasFastPackedElements) {
       IsFastPackedElementsKind(obj->map()->elements_kind()));
 }
 
-
 RUNTIME_FUNCTION(Runtime_ValueOf) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
@@ -849,14 +830,12 @@ RUNTIME_FUNCTION(Runtime_ValueOf) {
   return JSValue::cast(obj)->value();
 }
 
-
 RUNTIME_FUNCTION(Runtime_IsJSReceiver) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_CHECKED(Object, obj, 0);
   return isolate->heap()->ToBoolean(obj->IsJSReceiver());
 }
-
 
 RUNTIME_FUNCTION(Runtime_ClassOf) {
   SealHandleScope shs(isolate);
@@ -865,7 +844,6 @@ RUNTIME_FUNCTION(Runtime_ClassOf) {
   if (!obj->IsJSReceiver()) return isolate->heap()->null_value();
   return JSReceiver::cast(obj)->class_name();
 }
-
 
 RUNTIME_FUNCTION(Runtime_DefineGetterPropertyUnchecked) {
   HandleScope scope(isolate);
@@ -972,10 +950,9 @@ RUNTIME_FUNCTION(Runtime_DefineMethodsInternal) {
 
   Handle<FixedArray> keys;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, keys,
-      KeyAccumulator::GetKeys(source, KeyCollectionMode::kOwnOnly,
-                              ALL_PROPERTIES,
-                              GetKeysConversion::kConvertToString));
+      isolate, keys, KeyAccumulator::GetKeys(
+                         source, KeyCollectionMode::kOwnOnly, ALL_PROPERTIES,
+                         GetKeysConversion::kConvertToString));
 
   for (int i = 0; i < keys->length(); ++i) {
     Handle<Name> key = Handle<Name>::cast(FixedArray::get(*keys, i, isolate));
@@ -1022,7 +999,6 @@ RUNTIME_FUNCTION(Runtime_DefineSetterPropertyUnchecked) {
   return isolate->heap()->undefined_value();
 }
 
-
 RUNTIME_FUNCTION(Runtime_ToObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -1030,14 +1006,12 @@ RUNTIME_FUNCTION(Runtime_ToObject) {
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToObject(isolate, object));
 }
 
-
 RUNTIME_FUNCTION(Runtime_ToPrimitive) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToPrimitive(input));
 }
-
 
 RUNTIME_FUNCTION(Runtime_ToPrimitive_Number) {
   HandleScope scope(isolate);
@@ -1054,14 +1028,12 @@ RUNTIME_FUNCTION(Runtime_ToNumber) {
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToNumber(input));
 }
 
-
 RUNTIME_FUNCTION(Runtime_ToInteger) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToInteger(isolate, input));
 }
-
 
 RUNTIME_FUNCTION(Runtime_ToLength) {
   HandleScope scope(isolate);
@@ -1070,7 +1042,6 @@ RUNTIME_FUNCTION(Runtime_ToLength) {
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToLength(isolate, input));
 }
 
-
 RUNTIME_FUNCTION(Runtime_ToString) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -1078,14 +1049,12 @@ RUNTIME_FUNCTION(Runtime_ToString) {
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToString(isolate, input));
 }
 
-
 RUNTIME_FUNCTION(Runtime_ToName) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToName(isolate, input));
 }
-
 
 RUNTIME_FUNCTION(Runtime_SameValue) {
   SealHandleScope scope(isolate);
@@ -1095,7 +1064,6 @@ RUNTIME_FUNCTION(Runtime_SameValue) {
   return isolate->heap()->ToBoolean(x->SameValue(y));
 }
 
-
 RUNTIME_FUNCTION(Runtime_SameValueZero) {
   SealHandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
@@ -1103,7 +1071,6 @@ RUNTIME_FUNCTION(Runtime_SameValueZero) {
   CONVERT_ARG_CHECKED(Object, y, 1);
   return isolate->heap()->ToBoolean(x->SameValueZero(y));
 }
-
 
 // TODO(bmeurer): Kill this special wrapper and use TF compatible LessThan,
 // GreaterThan, etc. which return true or false.
@@ -1141,7 +1108,6 @@ RUNTIME_FUNCTION(Runtime_HasInPrototypeChain) {
   MAYBE_RETURN(result, isolate->heap()->exception());
   return isolate->heap()->ToBoolean(result.FromJust());
 }
-
 
 // ES6 section 7.4.7 CreateIterResultObject ( value, done )
 RUNTIME_FUNCTION(Runtime_CreateIterResultObject) {

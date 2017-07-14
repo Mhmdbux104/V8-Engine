@@ -31,7 +31,6 @@ namespace internal {
 // * Each compiler has an explicit list of intrisics it supports, falling back
 //   to a simple runtime call if necessary.
 
-
 // Entries have the form F(name, number of arguments, number of values):
 // A variable number of arguments is specified by a -1, additional restrictions
 // are specified by inline comments
@@ -214,9 +213,9 @@ namespace internal {
 #define FOR_EACH_INTRINSIC_INTERPRETER_TRACE(F)
 #endif
 
-#define FOR_EACH_INTRINSIC_INTERPRETER(F)      \
-  FOR_EACH_INTRINSIC_INTERPRETER_TRACE(F)      \
-  F(InterpreterNewClosure, 4, 1)               \
+#define FOR_EACH_INTRINSIC_INTERPRETER(F) \
+  FOR_EACH_INTRINSIC_INTERPRETER_TRACE(F) \
+  F(InterpreterNewClosure, 4, 1)          \
   F(InterpreterAdvanceBytecodeOffset, 2, 1)
 
 #define FOR_EACH_INTRINSIC_FUNCTION(F)     \
@@ -362,18 +361,18 @@ namespace internal {
   F(LoadModuleVariable, 1, 1)        \
   F(StoreModuleVariable, 2, 1)
 
-#define FOR_EACH_INTRINSIC_NUMBERS(F)  \
-  F(IsValidSmi, 1, 1)                  \
-  F(StringToNumber, 1, 1)              \
-  F(StringParseInt, 2, 1)              \
-  F(StringParseFloat, 1, 1)            \
-  F(NumberToString, 1, 1)              \
-  F(NumberToStringSkipCache, 1, 1)     \
-  F(NumberToSmi, 1, 1)                 \
-  F(SmiLexicographicCompare, 2, 1)     \
-  F(MaxSmi, 0, 1)                      \
-  F(IsSmi, 1, 1)                       \
-  F(GetHoleNaNUpper, 0, 1)             \
+#define FOR_EACH_INTRINSIC_NUMBERS(F) \
+  F(IsValidSmi, 1, 1)                 \
+  F(StringToNumber, 1, 1)             \
+  F(StringParseInt, 2, 1)             \
+  F(StringParseFloat, 1, 1)           \
+  F(NumberToString, 1, 1)             \
+  F(NumberToStringSkipCache, 1, 1)    \
+  F(NumberToSmi, 1, 1)                \
+  F(SmiLexicographicCompare, 2, 1)    \
+  F(MaxSmi, 0, 1)                     \
+  F(IsSmi, 1, 1)                      \
+  F(GetHoleNaNUpper, 0, 1)            \
   F(GetHoleNaNLower, 0, 1)
 
 #define FOR_EACH_INTRINSIC_OBJECT(F)                            \
@@ -651,11 +650,9 @@ namespace internal {
   F(ClearThreadInWasm, 0, 1)           \
   F(WasmCompileLazy, 0, 1)
 
-#define FOR_EACH_INTRINSIC_RETURN_PAIR(F) \
-  F(LoadLookupSlotForCall, 1, 2)
+#define FOR_EACH_INTRINSIC_RETURN_PAIR(F) F(LoadLookupSlotForCall, 1, 2)
 
-#define FOR_EACH_INTRINSIC_RETURN_TRIPLE(F) \
-  F(ForInPrepare, 1, 3)
+#define FOR_EACH_INTRINSIC_RETURN_TRIPLE(F) F(ForInPrepare, 1, 3)
 
 // Most intrinsics are implemented in the runtime/ directory, but ICs are
 // implemented in ic.cc for now.
@@ -714,7 +711,6 @@ namespace internal {
   FOR_EACH_INTRINSIC_RETURN_TRIPLE(F) \
   FOR_EACH_INTRINSIC_RETURN_PAIR(F)   \
   FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
-
 
 #define F(name, nargs, ressize)                                 \
   Object* Runtime_##name(int args_length, Object** args_object, \
@@ -784,8 +780,10 @@ class Runtime : public AllStatic {
 
   MUST_USE_RESULT static MaybeHandle<JSArray> GetInternalProperties(
       Isolate* isolate, Handle<Object>);
-};
 
+  MUST_USE_RESULT static MaybeHandle<Object> ThrowNotIterable(Isolate* isolate,
+                                                              Handle<Object>);
+};
 
 class RuntimeState {
  public:

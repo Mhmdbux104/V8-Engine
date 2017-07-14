@@ -52,7 +52,6 @@ char IC::TransitionMarkFromState(IC::State state) {
   UNREACHABLE();
 }
 
-
 const char* GetTransitionMarkModifier(KeyedAccessStoreMode mode) {
   if (mode == STORE_NO_TRANSITION_HANDLE_COW) return ".COW";
   if (mode == STORE_NO_TRANSITION_IGNORE_OUT_OF_BOUNDS) {
@@ -166,7 +165,6 @@ void IC::TraceIC(const char* type, Handle<Object> name, State old_state,
   // TODO(lpy) Add name as key field in ICStats.
   ICStats::instance()->End();
 }
-
 
 #define TRACE_IC(type, name) TraceIC(type, name)
 
@@ -348,7 +346,6 @@ bool IC::RecomputeHandlerForName(Handle<Object> name) {
   return true;
 }
 
-
 void IC::UpdateState(Handle<Object> receiver, Handle<Object> name) {
   update_receiver_map(receiver);
   if (!name->IsString()) return;
@@ -363,20 +360,17 @@ void IC::UpdateState(Handle<Object> receiver, Handle<Object> name) {
   }
 }
 
-
 MaybeHandle<Object> IC::TypeError(MessageTemplate::Template index,
                                   Handle<Object> object, Handle<Object> key) {
   HandleScope scope(isolate());
   THROW_NEW_ERROR(isolate(), NewTypeError(index, key, object), Object);
 }
 
-
 MaybeHandle<Object> IC::ReferenceError(Handle<Name> name) {
   HandleScope scope(isolate());
   THROW_NEW_ERROR(
       isolate(), NewReferenceError(MessageTemplate::kNotDefined, name), Object);
 }
-
 
 static void ComputeTypeInfoCountDelta(IC::State old_state, IC::State new_state,
                                       int* polymorphic_delta,
@@ -554,6 +548,11 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
       PatchCache(name, slow_stub());
       TRACE_IC("LoadIC", name);
     }
+
+    if (*name == isolate()->heap()->iterator_symbol()) {
+      return Runtime::ThrowNotIterable(isolate(), object);
+    }
+
     return TypeError(MessageTemplate::kNonObjectPropertyLoad, object, name);
   }
 
@@ -696,7 +695,6 @@ void IC::UpdateMonomorphicIC(Handle<Object> handler, Handle<Name> name) {
   ConfigureVectorState(name, receiver_map(), handler);
 }
 
-
 void IC::CopyICToMegamorphicCache(Handle<Name> name) {
   MapHandles maps;
   List<Handle<Object>> handlers;
@@ -706,7 +704,6 @@ void IC::CopyICToMegamorphicCache(Handle<Name> name) {
     UpdateMegamorphicCache(*maps.at(i), *name, *handlers.at(i));
   }
 }
-
 
 bool IC::IsTransitionOfMonomorphicTarget(Map* source_map, Map* target_map) {
   if (source_map == NULL) return true;
@@ -1291,7 +1288,6 @@ Handle<Code> LoadIC::CompileHandler(LookupIterator* lookup) {
   return code;
 }
 
-
 static Handle<Object> TryConvertKey(Handle<Object> key, Isolate* isolate) {
   // This helper implements a few common fast cases for converting
   // non-smi keys of keyed loads/stores to a smi or a string.
@@ -1491,7 +1487,6 @@ MaybeHandle<Object> KeyedLoadIC::Load(Handle<Object> object,
                              Object);
   return result;
 }
-
 
 bool StoreIC::LookupForWrite(LookupIterator* it, Handle<Object> value,
                              JSReceiver::StoreFromKeyed store_mode) {
@@ -2037,7 +2032,6 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
   }
 }
 
-
 Handle<Map> KeyedStoreIC::ComputeTransitionedMap(
     Handle<Map> map, KeyedAccessStoreMode store_mode) {
   switch (store_mode) {
@@ -2177,7 +2171,6 @@ bool IsOutOfBoundsAccess(Handle<JSObject> receiver, uint32_t index) {
   return index >= length;
 }
 
-
 static KeyedAccessStoreMode GetStoreMode(Handle<JSObject> receiver,
                                          uint32_t index, Handle<Object> value) {
   bool oob_access = IsOutOfBoundsAccess(receiver, index);
@@ -2225,7 +2218,6 @@ static KeyedAccessStoreMode GetStoreMode(Handle<JSObject> receiver,
     }
   }
 }
-
 
 MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
                                         Handle<Object> key,
@@ -2334,9 +2326,7 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
   return store_handle;
 }
 
-
 #undef TRACE_IC
-
 
 // ----------------------------------------------------------------------------
 // Static IC stub generators.
@@ -2506,7 +2496,6 @@ RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Miss) {
   RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
 }
 
-
 RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Slow) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
@@ -2522,7 +2511,6 @@ RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Slow) {
       isolate,
       Runtime::SetObjectProperty(isolate, object, key, value, language_mode));
 }
-
 
 RUNTIME_FUNCTION(Runtime_ElementsTransitionAndStoreIC_Miss) {
   HandleScope scope(isolate);
@@ -2544,7 +2532,6 @@ RUNTIME_FUNCTION(Runtime_ElementsTransitionAndStoreIC_Miss) {
       isolate,
       Runtime::SetObjectProperty(isolate, object, key, value, language_mode));
 }
-
 
 Code* CompareIC::GetRawUninitialized(Isolate* isolate, Token::Value op) {
   CompareICStub stub(isolate, op, CompareICState::UNINITIALIZED,
@@ -2617,7 +2604,6 @@ Code* CompareIC::UpdateCaches(Handle<Object> x, Handle<Object> y) {
   return *new_target;
 }
 
-
 // Used from CompareICStub::GenerateMiss in code-stubs-<arch>.cc.
 RUNTIME_FUNCTION(Runtime_CompareIC_Miss) {
   HandleScope scope(isolate);
@@ -2626,13 +2612,11 @@ RUNTIME_FUNCTION(Runtime_CompareIC_Miss) {
   return ic.UpdateCaches(args.at(0), args.at(1));
 }
 
-
 RUNTIME_FUNCTION(Runtime_Unreachable) {
   UNREACHABLE();
   CHECK(false);
   return isolate->heap()->undefined_value();
 }
-
 
 RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   Handle<JSObject> receiver = args.at<JSObject>(0);
@@ -2669,7 +2653,6 @@ RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);
   return *value;
 }
-
 
 /**
  * Loads a property with an interceptor performing post interceptor
@@ -2728,7 +2711,6 @@ RUNTIME_FUNCTION(Runtime_LoadPropertyWithInterceptor) {
       isolate, NewReferenceError(MessageTemplate::kNotDefined, it.name()));
 }
 
-
 RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
@@ -2769,7 +2751,6 @@ RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
                isolate->heap()->exception());
   return *value;
 }
-
 
 RUNTIME_FUNCTION(Runtime_LoadElementWithInterceptor) {
   // TODO(verwaest): This should probably get the holder and receiver as input.
