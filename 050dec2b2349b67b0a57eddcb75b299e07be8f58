@@ -22,6 +22,30 @@
       "revId": "050dec2b2349b67b0a57eddcb75b299e07be8f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2673c1a6_2a8bdebb",
+        "filename": "src/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-14T13:27:14Z",
+      "side": 0,
+      "message": "Woot! This is cool!",
+      "parentUuid": "cdc254fe_e5654d6b",
+      "range": {
+        "startLine": 401,
+        "startChar": 34,
+        "endLine": 401,
+        "endChar": 59
+      },
+      "revId": "050dec2b2349b67b0a57eddcb75b299e07be8f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
