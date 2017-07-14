@@ -385,8 +385,21 @@ bool Heap::DeoptMaybeTenuredAllocationSites() {
   return new_space_->IsAtMaximumCapacity() && maximum_size_scavenges_ == 0;
 }
 
+void Heap::PageMemoryFence(Object* object) {
+#ifdef THREAD_SANITIZER
+  // Perform a dummy acquire load to tell TSAN that there is no data race
+  // with  page initialization.
+  if (object->IsHeapObject()) {
+    MemoryChunk* chunk =
+        MemoryChunk::FromAddress(HeapObject::cast(object)->address());
+    CHECK_NOT_NULL(chunk->synchronized_heap());
+  }
+#endif
+}
+
 bool Heap::InNewSpace(Object* object) {
   // Inlined check from NewSpace::Contains.
+  PageMemoryFence(object);
   bool result =
       object->IsHeapObject() &&
       Page::FromAddress(HeapObject::cast(object)->address())->InNewSpace();
@@ -397,6 +410,7 @@ bool Heap::InNewSpace(Object* object) {
 }
 
 bool Heap::InFromSpace(Object* object) {
+  PageMemoryFence(object);
   return object->IsHeapObject() &&
          MemoryChunk::FromAddress(HeapObject::cast(object)->address())
              ->IsFlagSet(Page::IN_FROM_SPACE);
@@ -404,12 +418,16 @@ bool Heap::InFromSpace(Object* object) {
 
 
 bool Heap::InToSpace(Object* object) {
+  PageMemoryFence(object);
   return object->IsHeapObject() &&
          MemoryChunk::FromAddress(HeapObject::cast(object)->address())
              ->IsFlagSet(Page::IN_TO_SPACE);
 }
 
-bool Heap::InOldSpace(Object* object) { return old_space_->Contains(object); }
+bool Heap::InOldSpace(Object* object) {
+  PageMemoryFence(object);
+  return old_space_->Contains(object);
+}
 
 bool Heap::InNewSpaceSlow(Address address) {
   return new_space_->ContainsSlow(address);

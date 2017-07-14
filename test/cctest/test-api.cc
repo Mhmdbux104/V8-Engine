@@ -47,6 +47,7 @@
 #include "src/execution.h"
 #include "src/futex-emulation.h"
 #include "src/heap/incremental-marking.h"
+#include "src/heap/local-allocator.h"
 #include "src/lookup.h"
 #include "src/objects-inl.h"
 #include "src/parsing/preparse-data.h"
@@ -7577,6 +7578,8 @@ static void SetFlag(const v8::WeakCallbackInfo<FlagAndPersistent>& data) {
 
 static void IndependentWeakHandle(bool global_gc, bool interlinked) {
   i::FLAG_stress_incremental_marking = false;
+  // Parallel scavenge introduces too much fragmentation.
+  i::FLAG_parallel_scavenge = false;
   v8::Isolate* iso = CcTest::isolate();
   v8::HandleScope scope(iso);
   v8::Local<Context> context = Context::New(iso);
@@ -7586,6 +7589,7 @@ static void IndependentWeakHandle(bool global_gc, bool interlinked) {
 
   size_t big_heap_size = 0;
   size_t big_array_size = 0;
+  size_t fragmentation = 0;
 
   {
     v8::HandleScope handle_scope(iso);
@@ -7601,6 +7605,7 @@ static void IndependentWeakHandle(bool global_gc, bool interlinked) {
       CcTest::CollectAllGarbage();
     } else {
       CcTest::CollectGarbage(i::NEW_SPACE);
+      fragmentation = i::LocalAllocator::kLabSize;
     }
     v8::Local<Value> big_array = v8::Array::New(CcTest::isolate(), 5000);
     // Verify that we created an array where the space was reserved up front.
@@ -7630,7 +7635,8 @@ static void IndependentWeakHandle(bool global_gc, bool interlinked) {
   }
   // A single GC should be enough to reclaim the memory, since we are using
   // phantom handles.
-  CHECK_GT(big_heap_size - big_array_size, CcTest::heap()->SizeOfObjects());
+  CHECK_GT(big_heap_size - big_array_size,
+           CcTest::heap()->SizeOfObjects() - fragmentation);
   CHECK(object_a.flag);
   CHECK(object_b.flag);
 }
