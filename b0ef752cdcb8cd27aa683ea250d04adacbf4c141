@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92c907cd_0caa720f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T15:12:55Z",
+      "side": 1,
+      "message": "nit - please move down with other helpers (maybe just above language_mode()",
+      "revId": "b0ef752cdcb8cd27aa683ea250d04adacbf4c141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae3b0475_eba041d5",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T15:12:55Z",
+      "side": 1,
+      "message": "nit - move up to below language_mode()",
+      "range": {
+        "startLine": 273,
+        "startChar": 15,
+        "endLine": 273,
+        "endChar": 28
+      },
+      "revId": "b0ef752cdcb8cd27aa683ea250d04adacbf4c141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
