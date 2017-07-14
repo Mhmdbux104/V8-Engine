@@ -46,6 +46,30 @@
       "revId": "20d431bc2fd13fc295d42cabc04f59673035f12d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c7413f_51c2aa0e",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-14T09:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b48399_d3db420f",
+      "range": {
+        "startLine": 805,
+        "startChar": 10,
+        "endLine": 805,
+        "endChar": 37
+      },
+      "revId": "20d431bc2fd13fc295d42cabc04f59673035f12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
