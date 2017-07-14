@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "053c4b07_cac5db45",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T13:24:44Z",
+      "side": 1,
+      "message": "compiled",
+      "range": {
+        "startLine": 58,
+        "startChar": 53,
+        "endLine": 58,
+        "endChar": 62
+      },
+      "revId": "3a098b568a8bab51361681e32958256f0d2a50d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "406fd114_4ddaa2da",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 5
@@ -30,6 +53,29 @@
       "writtenOn": "2017-07-14T12:10:06Z",
       "side": 1,
       "message": "ast_node_count to bytecode_length is roughly a factor of 2-3. So, I have scaled the limits roughly with the same scaling factor. There are known regerssions on ray trace and gameboy which will be fixed when we include size of parent function.",
+      "revId": "3a098b568a8bab51361681e32958256f0d2a50d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b91b3d2c_8862e8f8",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T13:24:44Z",
+      "side": 1,
+      "message": "Could you rename these flags to mention bytecodes instead of ast nodes and update the comments please.",
+      "range": {
+        "startLine": 348,
+        "startChar": 11,
+        "endLine": 356,
+        "endChar": 79
+      },
       "revId": "3a098b568a8bab51361681e32958256f0d2a50d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

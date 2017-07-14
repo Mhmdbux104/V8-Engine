@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc254fe_e5654d6b",
+        "filename": "src/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T13:24:44Z",
+      "side": 0,
+      "message": "It looks like we no longer need FunctionLiteral::ast_node_count. Could you remove this and the counting done in ast-numbering to set this please.",
+      "range": {
+        "startLine": 401,
+        "startChar": 34,
+        "endLine": 401,
+        "endChar": 59
+      },
+      "revId": "050dec2b2349b67b0a57eddcb75b299e07be8f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
