@@ -75,6 +75,30 @@
       "revId": "d44e09857fac175328ad33efd927cfe1f7be2870",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac572e89_61974370",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-14T06:34:16Z",
+      "side": 1,
+      "message": "`continuation_pos` was my naming back when I introduced this for block code coverage. The reasoning behind the name was that it specifies the source location where execution continues after e.g. an if-statement or a for-statement. Admittedly, the name makes less sense for jump-statements where `continuation_pos` still specifies \"the next position after this statement\" but control-flow-wise the continuation is elsewhere.\n\nJust FYI where this name came from. `end_pos` sgtm :)",
+      "parentUuid": "035af526_3a0605ee",
+      "range": {
+        "startLine": 1434,
+        "startChar": 37,
+        "endLine": 1434,
+        "endChar": 53
+      },
+      "revId": "d44e09857fac175328ad33efd927cfe1f7be2870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
