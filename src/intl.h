@@ -48,7 +48,7 @@ class ICUTimezoneCache : public base::TimezoneCache {
 
   double DaylightSavingsOffset(double time_ms) override;
 
-  double LocalTimeOffset() override;
+  double LocalTimeOffset(int64_t t, bool is_utc) override;
 
   void Clear() override;
 
