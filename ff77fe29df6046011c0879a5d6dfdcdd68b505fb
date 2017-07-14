@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "e6db682c_52d964e4",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-14T04:59:48Z",
+      "side": 1,
+      "message": "Please add another CSA_ASSERT here to check that proxy is callable, i.e.\n\nCSA_ASSERT(this, IsCallable(proxy));",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dffd27f_4ac80cb9",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-14T04:59:48Z",
+      "side": 1,
+      "message": "Nit: move this before the CSA_ASSERT",
+      "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "172aa175_1ade9a36",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 5
@@ -31,6 +71,41 @@
       "side": 1,
       "message": "The thing is that https://tc39.github.io/ecma262/#sec-getmethod states that undefined and null both should return undefined. We don\u0027t have currently a GetMethod helper (which should ideally check for both), therefore the Or here. Is it okay if I update the comment with link pointing to section 7.3.9 GetMethod ( V, P ) and explaining why the binary Or?",
       "parentUuid": "172aa175_1ade9a36",
+      "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b6702b_a0d61f23",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-14T04:59:48Z",
+      "side": 1,
+      "message": "The code suggested by Jakob is more efficient, i.e.\n\nGotoIf(IsUndefined(trap), \u0026trap_undefined);\nBranch(IsNull(trap), \u0026trap_undefined, \u0026trap_defined);\n\nThis avoids materializing bits for the outcomes of the two checks and then doing the bitwise-or on them.",
+      "parentUuid": "1ff5ef50_76174f22",
+      "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3627d31d_00b286c4",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-14T04:59:48Z",
+      "side": 1,
+      "message": "Can you encapsulate this in a helper method? I.e. something like\n\narray \u003d AllocateJSArrayForCodeStubArguments(context, args);\n\nwhich does essentially all the work in here. This can be reused for the construct trap later.",
       "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
