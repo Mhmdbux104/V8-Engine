@@ -48,6 +48,8 @@ namespace internal {
 UNINITIALIZED_TEST(PagePromotion_NewToOld) {
   if (!i::FLAG_incremental_marking) return;
   if (!i::FLAG_page_promotion) return;
+  // Parallel scavenge introduces too much fragmentation.
+  FLAG_parallel_scavenge = false;
 
   v8::Isolate* isolate = NewIsolateForPagePromotion();
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
