@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb06c6c8_da3e8cda",
+        "filename": "test/mjsunit/harmony/symbol-prototype-description.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1231345
+      },
+      "writtenOn": "2017-07-14T13:56:50Z",
+      "side": 1,
+      "message": "I think you mean to move this line and the next down below and use `getter.call(...)` instead.",
+      "revId": "4f81079416247c6f96cda26b629b78a93152f22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
