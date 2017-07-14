@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95c0c988_60600372",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-14T07:43:35Z",
+      "side": 1,
+      "message": "Nit: I find the _ptr suffix confusing, what do you think about either removing the suffix, changing it to _intptr, or (my favorite) passing in a ParameterMode and using ParameterToWord and ParameterToTagged when you need an IntPtr/Smi respectively?",
+      "revId": "849644fd150ce618ef5bcc1658abad3f0aa7facc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "927c088d_88b4b2fd",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-14T07:43:35Z",
+      "side": 1,
+      "message": "Slight simplification now that the Smi argc isn\u0027t used anymore in this function:\n\nNode* argc \u003d ChangeInt32ToIntPtr(Parameter(Descriptor::kActualArgumentsCount));",
+      "revId": "849644fd150ce618ef5bcc1658abad3f0aa7facc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
