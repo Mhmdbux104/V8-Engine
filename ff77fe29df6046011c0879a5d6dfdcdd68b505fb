@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f369a78_15eecbef",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-14T07:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6db682c_52d964e4",
+      "range": {
+        "startLine": 129,
+        "startChar": 19,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dffd27f_4ac80cb9",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e8aeeb_59c3a5bc",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-14T07:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dffd27f_4ac80cb9",
+      "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "ac37c528_10da0c9f",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-14T07:27:50Z",
+      "side": 1,
+      "message": "Done.\nSeems I missed the point of Jakob\u0027s comment, thanks for the further explanation!",
+      "parentUuid": "e5b6702b_a0d61f23",
+      "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3627d31d_00b286c4",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 5
@@ -109,6 +169,24 @@
       "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d32fac9_ccd3d5e3",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-14T07:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3627d31d_00b286c4",
+      "revId": "ff77fe29df6046011c0879a5d6dfdcdd68b505fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
