@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19c36bcd_a1ff31d8",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-14T09:00:09Z",
+      "side": 1,
+      "message": "I don\u0027t think this has anything to do with cyclic dependency. Adding builtins do not require any particular order.\n\nThis solution works because CallProxy is the first TFC builtin to have been used as ExternalReference. So far we only needed ExternalReferences to C++ builtins (BUILTIN_LIST_C) and hand-written assembly builtins (BUILTIN_LIST_A).\n\nI would either add all of BUILTIN_LIST_TFC, or create a new BUILTIN_LIST_EXTERNAL_REFS that includes all of BUILTIN_LIST_C, some (if not all) of BUILTIN_LIST_A, and CallProxy.\n\nThe current solution seems a bit ad hoc to me.",
+      "range": {
+        "startLine": 376,
+        "startChar": 26,
+        "endLine": 376,
+        "endChar": 0
+      },
+      "revId": "2f06cb7ebb805f7a049bba7c46b9d2efa7bcf068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
