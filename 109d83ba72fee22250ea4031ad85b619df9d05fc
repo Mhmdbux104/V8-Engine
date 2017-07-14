@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "c93641e1_237a7093",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T10:09:12Z",
+      "side": 1,
+      "message": "This is super confusing since the object register actually equals map, and is being used here as the type result.  Could you add \"Register type \u003d object;\" and use \"type\" throughout after this point.",
+      "range": {
+        "startLine": 2756,
+        "startChar": 27,
+        "endLine": 2756,
+        "endChar": 33
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a588b5cf_735c82c1",
+        "filename": "src/ast/ast-expression-rewriter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T10:09:12Z",
+      "side": 1,
+      "message": "We don\u0027t really have this kind of common helper for other ast nodes. Personally I would just inline the:\n  REWRITE_THIS(node);\n  AST_REWRITE_PROPERTY(Expression, node, exception);\ninto each of the VisitYield/YieldStar/Await to be consistent with other nodes.",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b172e73a_3b2ca57b",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T10:09:12Z",
+      "side": 1,
+      "message": "nit - move to be below VisitReference",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9382cb9f_7765a9a7",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T10:09:12Z",
+      "side": 1,
+      "message": "newline",
+      "range": {
+        "startLine": 242,
+        "startChar": 5,
+        "endLine": 242,
+        "endChar": 24
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1070a7_ab01b79e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2612,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T10:09:12Z",
+      "side": 1,
+      "message": "I think this might be clearer as if (expr-\u003eIsInitialYield() || !expr-\u003eIsYield()) {  .., } else { ... } WDYT?",
+      "range": {
+        "startLine": 2612,
+        "startChar": 6,
+        "endLine": 2612,
+        "endChar": 31
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0bd6b1cb_c8c9ed16",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -19,6 +134,52 @@
     },
     {
       "key": {
+        "uuid": "24b13d39_da8c779c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T10:09:12Z",
+      "side": 1,
+      "message": "no need for this comment",
+      "range": {
+        "startLine": 2619,
+        "startChar": 5,
+        "endLine": 2620,
+        "endChar": 68
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2cf1a2c_91cdf8ca",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T10:09:12Z",
+      "side": 1,
+      "message": "Generator yields (with the exception of the initial yield) wrap the value into IteratorResult.",
+      "range": {
+        "startLine": 2628,
+        "startChar": 9,
+        "endLine": 2628,
+        "endChar": 60
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2881e36_8ad62d2e",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -30,6 +191,52 @@
       "writtenOn": "2017-07-14T09:59:16Z",
       "side": 1,
       "message": "s/slot //",
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cade9336_16f6f897",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T10:09:12Z",
+      "side": 1,
+      "message": "Remove extra \u0027slot\u0027",
+      "range": {
+        "startLine": 2656,
+        "startChar": 49,
+        "endLine": 2656,
+        "endChar": 53
+      },
+      "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e138be63_473b1817",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3305,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-14T10:09:12Z",
+      "side": 1,
+      "message": "Store the bytecode offset in the [input_or_debug_pos] field, to be used by the inspector.",
+      "range": {
+        "startLine": 3304,
+        "startChar": 5,
+        "endLine": 3305,
+        "endChar": 33
+      },
       "revId": "109d83ba72fee22250ea4031ad85b619df9d05fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
