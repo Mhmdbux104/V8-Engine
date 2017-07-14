@@ -276,7 +276,8 @@ class ParserBase {
         allow_harmony_object_rest_spread_(false),
         allow_harmony_dynamic_import_(false),
         allow_harmony_async_iteration_(false),
-        allow_harmony_template_escapes_(false) {}
+        allow_harmony_template_escapes_(false),
+        allow_harmony_optional_catch_binding_(false) {}
 
 #define ALLOW_ACCESSORS(name)                           \
   bool allow_##name() const { return allow_##name##_; } \
@@ -292,6 +293,7 @@ class ParserBase {
   ALLOW_ACCESSORS(harmony_dynamic_import);
   ALLOW_ACCESSORS(harmony_async_iteration);
   ALLOW_ACCESSORS(harmony_template_escapes);
+  ALLOW_ACCESSORS(harmony_optional_catch_binding);
 
 #undef ALLOW_ACCESSORS
 
@@ -1584,6 +1586,7 @@ class ParserBase {
   bool allow_harmony_dynamic_import_;
   bool allow_harmony_async_iteration_;
   bool allow_harmony_template_escapes_;
+  bool allow_harmony_optional_catch_binding_;
 
   friend class DiscardableZoneScope;
 };
@@ -5544,7 +5547,13 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement(
 
   BlockT catch_block = impl()->NullBlock();
   if (Check(Token::CATCH)) {
-    Expect(Token::LPAREN, CHECK_OK);
+    bool omitted_binding = false;
+    if (allow_harmony_optional_catch_binding() && peek() == Token::LBRACE) {
+      omitted_binding = true;
+    } else {
+      Expect(Token::LPAREN, CHECK_OK);
+    }
+
     catch_info.scope = NewScope(CATCH_SCOPE);
     catch_info.scope->set_start_position(scanner()->location().beg_pos);
 
@@ -5567,16 +5576,19 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement(
         // ExpressionFromIdentifier from being called in the first
         // branch, which would introduce an unresolved symbol and mess
         // with arrow function names.
-        if (peek_any_identifier()) {
-          catch_info.name =
-              ParseIdentifier(kDontAllowRestrictedIdentifiers, CHECK_OK);
-        } else {
-          ExpressionClassifier pattern_classifier(this);
-          catch_info.pattern = ParsePrimaryExpression(CHECK_OK);
-          ValidateBindingPattern(CHECK_OK);
+        if (!omitted_binding) {
+          if (peek_any_identifier()) {
+            catch_info.name =
+                ParseIdentifier(kDontAllowRestrictedIdentifiers, CHECK_OK);
+          } else {
+            ExpressionClassifier pattern_classifier(this);
+            catch_info.pattern = ParsePrimaryExpression(CHECK_OK);
+            ValidateBindingPattern(CHECK_OK);
+          }
+
+          Expect(Token::RPAREN, CHECK_OK);
         }
 
-        Expect(Token::RPAREN, CHECK_OK);
         impl()->RewriteCatchPattern(&catch_info, CHECK_OK);
         if (!impl()->IsNullStatement(catch_info.init_block)) {
           catch_block->statements()->Add(catch_info.init_block, zone());

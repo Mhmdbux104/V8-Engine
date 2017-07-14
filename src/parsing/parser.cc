@@ -530,6 +530,7 @@ Parser::Parser(ParseInfo* info)
   set_allow_harmony_dynamic_import(FLAG_harmony_dynamic_import);
   set_allow_harmony_async_iteration(FLAG_harmony_async_iteration);
   set_allow_harmony_template_escapes(FLAG_harmony_template_escapes);
+  set_allow_harmony_optional_catch_binding(FLAG_harmony_optional_catch_binding);
   for (int feature = 0; feature < v8::Isolate::kUseCounterFeatureCount;
        ++feature) {
     use_counts_[feature] = 0;
@@ -1687,7 +1688,8 @@ Statement* Parser::RewriteSwitchStatement(Expression* tag,
 
 void Parser::RewriteCatchPattern(CatchInfo* catch_info, bool* ok) {
   if (catch_info->name == nullptr) {
-    DCHECK_NOT_NULL(catch_info->pattern);
+    DCHECK_IMPLIES(catch_info->pattern == nullptr,
+                   allow_harmony_optional_catch_binding());
     catch_info->name = ast_value_factory()->dot_catch_string();
   }
   Variable* catch_variable =
