@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "3bcf194e_00751c4a",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-14T06:43:49Z",
+      "side": 1,
+      "message": "I see, makes sense.",
+      "parentUuid": "c5b0d440_2ae80ab6",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "404c5def_fd3f6cbd",
         "filename": "src/compiler/js-builtin-reducer.cc",
         "patchSetId": 1
@@ -209,6 +227,24 @@
       "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5d5e69_b9273982",
+        "filename": "src/compiler/js-builtin-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-14T06:43:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be7f53c4_9f29b8e9",
+      "revId": "a3eaa0c4b81ef6b018a2d32b4f8f6b8d0d6e601d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
