@@ -217,6 +217,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArmS128Xor:
     case kArmS128Not:
     case kArmS128Select:
+    case kArmS32x4Dup:
     case kArmS32x4ZipLeft:
     case kArmS32x4ZipRight:
     case kArmS32x4UnzipLeft:
@@ -224,12 +225,14 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArmS32x4TransposeLeft:
     case kArmS32x4TransposeRight:
     case kArmS32x4Shuffle:
+    case kArmS16x8Dup:
     case kArmS16x8ZipLeft:
     case kArmS16x8ZipRight:
     case kArmS16x8UnzipLeft:
     case kArmS16x8UnzipRight:
     case kArmS16x8TransposeLeft:
     case kArmS16x8TransposeRight:
+    case kArmS8x16Dup:
     case kArmS8x16ZipLeft:
     case kArmS8x16ZipRight:
     case kArmS8x16UnzipLeft:

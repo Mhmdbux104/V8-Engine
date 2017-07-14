@@ -265,6 +265,7 @@ namespace compiler {
   V(Arm64S128Xor)                  \
   V(Arm64S128Not)                  \
   V(Arm64S128Select)               \
+  V(Arm64S32x4Dup)                 \
   V(Arm64S32x4ZipLeft)             \
   V(Arm64S32x4ZipRight)            \
   V(Arm64S32x4UnzipLeft)           \
@@ -272,12 +273,14 @@ namespace compiler {
   V(Arm64S32x4TransposeLeft)       \
   V(Arm64S32x4TransposeRight)      \
   V(Arm64S32x4Shuffle)             \
+  V(Arm64S16x8Dup)                 \
   V(Arm64S16x8ZipLeft)             \
   V(Arm64S16x8ZipRight)            \
   V(Arm64S16x8UnzipLeft)           \
   V(Arm64S16x8UnzipRight)          \
   V(Arm64S16x8TransposeLeft)       \
   V(Arm64S16x8TransposeRight)      \
+  V(Arm64S8x16Dup)                 \
   V(Arm64S8x16ZipLeft)             \
   V(Arm64S8x16ZipRight)            \
   V(Arm64S8x16UnzipLeft)           \

@@ -1612,7 +1612,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArmF32x4Splat: {
       int src_code = i.InputFloatRegister(0).code();
       __ vdup(Neon32, i.OutputSimd128Register(),
-              DwVfpRegister::from_code(src_code / 2), src_code & 0x1);
+              DwVfpRegister::from_code(src_code / 2), src_code % 2);
       break;
     }
     case kArmF32x4ExtractLane: {
@@ -2148,6 +2148,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ vbsl(dst, i.InputSimd128Register(1), i.InputSimd128Register(2));
       break;
     }
+    case kArmS32x4Dup: {
+      int index = i.InputInt32(1);
+      DCHECK(index < 4);
+      int src_code = i.InputSimd128Register(0).code() * 2 + index / 2;
+      __ vdup(Neon32, i.OutputSimd128Register(),
+              DwVfpRegister::from_code(src_code), index % 2);
+      break;
+    }
     case kArmS32x4ZipLeft: {
       Simd128Register dst = i.OutputSimd128Register(),
                       src1 = i.InputSimd128Register(1);
@@ -2232,6 +2240,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ vtrn(Neon32, kScratchQuadReg, dst);  // dst = [1, 5, 3, 7]
       break;
     }
+    case kArmS16x8Dup: {
+      int index = i.InputInt32(1);
+      DCHECK(index < 8);
+      int src_code = i.InputSimd128Register(0).code() * 2 + index / 4;
+      __ vdup(Neon16, i.OutputSimd128Register(),
+              DwVfpRegister::from_code(src_code), index % 4);
+      break;
+    }
     case kArmS16x8ZipLeft: {
       Simd128Register dst = i.OutputSimd128Register(),
                       src1 = i.InputSimd128Register(1);
@@ -2302,6 +2318,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       // src0 = [16, 17, 18, 19, ... 31], src1 = [0, 1, 2, 3, ... 15] (flipped).
       __ vmov(dst.low(), src1.high());
       __ vzip(Neon8, dst.low(), dst.high());  // dst = [8, 24, 9, 25, ... 31]
+      break;
+    }
+    case kArmS8x16Dup: {
+      int index = i.InputInt32(1);
+      DCHECK(index < 16);
+      int src_code = i.InputSimd128Register(0).code() * 2 + index / 8;
+      __ vdup(Neon8, i.OutputSimd128Register(),
+              DwVfpRegister::from_code(src_code), index % 8);
       break;
     }
     case kArmS8x16UnzipLeft: {
