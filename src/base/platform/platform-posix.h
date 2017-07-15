@@ -15,7 +15,7 @@ class PosixTimezoneCache : public TimezoneCache {
  public:
   const char* LocalTimezone(double time_ms) override;
   double DaylightSavingsOffset(double time_ms) override;
-  double LocalTimeOffset() override;
+  double LocalTimeOffset(double time_ms, bool is_utc) override;
   void Clear() override {}
   ~PosixTimezoneCache() override {}
 
