@@ -400,13 +400,12 @@ const char* PosixTimezoneCache::LocalTimezone(double time) {
   return t->tm_zone;
 }
 
-double PosixTimezoneCache::LocalTimeOffset() {
-  time_t tv = time(NULL);
+double PosixTimezoneCache::LocalTimeOffset(double time_ms, bool is_utc) {
+  if (std::isnan(time_ms)) return 0;
+  time_t tv = static_cast<time_t>(std::floor(time_ms / msPerSecond));
   struct tm tm;
   struct tm* t = localtime_r(&tv, &tm);
-  // tm_gmtoff includes any daylight savings offset, so subtract it.
-  return static_cast<double>(t->tm_gmtoff * msPerSecond -
-                             (t->tm_isdst > 0 ? 3600 * msPerSecond : 0));
+  return static_cast<double>(t->tm_gmtoff * msPerSecond);
 }
 #endif
 
