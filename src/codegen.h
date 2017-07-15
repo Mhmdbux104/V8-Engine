@@ -81,7 +81,8 @@ class CodeGenerator {
   static Handle<Code> MakeCodeEpilogue(TurboAssembler* tasm,
                                        EhFrameWriter* unwinding,
                                        CompilationInfo* info,
-                                       Handle<Object> self_reference);
+                                       Handle<Object> self_reference,
+                                       bool immovable = false);
 
   // Print the code after compiling it.
   static void PrintCode(Handle<Code> code, CompilationInfo* info);

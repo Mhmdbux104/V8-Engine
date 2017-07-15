@@ -229,12 +229,12 @@ void CodeGenerator::AssembleCode() {
   result_ = kSuccess;
 }
 
-Handle<Code> CodeGenerator::FinalizeCode() {
+Handle<Code> CodeGenerator::FinalizeCode(bool immovable) {
   if (result_ != kSuccess) return Handle<Code>();
 
   Handle<Code> result = v8::internal::CodeGenerator::MakeCodeEpilogue(
       tasm(), unwinding_info_writer_.eh_frame_writer(), info(),
-      Handle<Object>());
+      Handle<Object>(), immovable);
   result->set_is_turbofanned(true);
   result->set_stack_slots(frame()->GetTotalFrameSlotCount());
   result->set_safepoint_table_offset(safepoints()->GetCodeOffset());

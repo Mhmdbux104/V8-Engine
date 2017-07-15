@@ -113,7 +113,8 @@ void CodeGenerator::MakeCodePrologue(CompilationInfo* info, const char* kind) {
 Handle<Code> CodeGenerator::MakeCodeEpilogue(TurboAssembler* tasm,
                                              EhFrameWriter* eh_frame_writer,
                                              CompilationInfo* info,
-                                             Handle<Object> self_reference) {
+                                             Handle<Object> self_reference,
+                                             bool immovable) {
   Isolate* isolate = info->isolate();
 
   // Allocate and install the code.
@@ -126,7 +127,7 @@ Handle<Code> CodeGenerator::MakeCodeEpilogue(TurboAssembler* tasm,
   if (eh_frame_writer) eh_frame_writer->GetEhFrame(&desc);
 
   Handle<Code> code = isolate->factory()->NewCode(
-      desc, flags, self_reference, false, is_crankshafted,
+      desc, flags, self_reference, immovable, is_crankshafted,
       info->prologue_offset(), info->is_debug() && !is_crankshafted);
   isolate->counters()->total_compiled_code_size()->Increment(
       code->instruction_size());

@@ -452,7 +452,7 @@ class PipelineImpl final {
   void AssembleCode(Linkage* linkage);
 
   // Run the code finalization pass.
-  Handle<Code> FinalizeCode();
+  Handle<Code> FinalizeCode(bool immovable = false);
 
   bool ScheduleAndSelectInstructions(Linkage* linkage, bool trim_graph);
   void RunPrintAndVerify(const char* phase, bool untyped = false);
@@ -785,6 +785,12 @@ class PipelineWasmCompilationJob final : public CompilationJob {
 
  private:
   size_t AllocatedMemory() const override;
+  bool WantImmovable() const {
+    return info()->output_code_kind() == Code::WASM_FUNCTION ||
+           info()->output_code_kind() == Code::WASM_TO_JS_FUNCTION;
+  }
+
+  void ValidateImmovable();
 
   ZoneStats zone_stats_;
   std::unique_ptr<PipelineStatistics> pipeline_statistics_;
@@ -839,8 +845,36 @@ size_t PipelineWasmCompilationJob::AllocatedMemory() const {
 
 PipelineWasmCompilationJob::Status
 PipelineWasmCompilationJob::FinalizeJobImpl() {
-  pipeline_.FinalizeCode();
+  pipeline_.FinalizeCode(WantImmovable());
+  ValidateImmovable();
   return SUCCEEDED;
+}
+
+void PipelineWasmCompilationJob::ValidateImmovable() {
+#if !DEBUG
+  return;
+#endif
+  DisallowHeapAllocation no_gc;
+  if (!WantImmovable()) return;
+  Handle<Code> result = pipeline_.data_->code();
+  if (result.is_null()) return;
+
+  CHECK(Heap::IsImmovable(*result));
+  // TODO(aseemgarg): remove this restriction when
+  // wasm-to-js is also internally immovable.
+  if (result->kind() != Code::WASM_FUNCTION) return;
+
+  static const int kAllGCRefs = (1 << (RelocInfo::LAST_GCED_ENUM + 1)) - 1;
+  for (RelocIterator it(*result, kAllGCRefs); !it.done(); it.next()) {
+    Object* target =
+        it.rinfo()->rmode() == RelocInfo::CODE_TARGET
+            ? reinterpret_cast<Object*>(it.rinfo()->target_address())
+            : it.rinfo()->target_object();
+
+    bool is_immovable =
+        Heap::IsImmovable(HeapObject::cast(target)) || target->IsSmi();
+    CHECK(is_immovable || target->IsFixedArray());
+  }
 }
 
 template <typename Phase>
@@ -1596,8 +1630,8 @@ struct AssembleCodePhase {
 struct FinalizeCodePhase {
   static const char* phase_name() { return "finalize code"; }
 
-  void Run(PipelineData* data, Zone* temp_zone) {
-    data->set_code(data->code_generator()->FinalizeCode());
+  void Run(PipelineData* data, Zone* temp_zone, bool immovable) {
+    data->set_code(data->code_generator()->FinalizeCode(immovable));
   }
 };
 
@@ -2051,9 +2085,9 @@ void PipelineImpl::AssembleCode(Linkage* linkage) {
   data->DeleteInstructionZone();
 }
 
-Handle<Code> PipelineImpl::FinalizeCode() {
+Handle<Code> PipelineImpl::FinalizeCode(bool immovable) {
   PipelineData* data = this->data_;
-  Run<FinalizeCodePhase>();
+  Run<FinalizeCodePhase>(immovable);
 
   Handle<Code> code = data->code();
   if (data->profiler_data()) {
