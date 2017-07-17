@@ -53,7 +53,9 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                           Node* right,
                                           RelationalComparisonMode mode);
 
-  Node* ToSmiBetweenZeroAnd(Node* context, Node* value, Node* limit);
+  TNode<Smi> ToSmiBetweenZeroAnd(SloppyTNode<Context> context,
+                                 SloppyTNode<Object> value,
+                                 SloppyTNode<Smi> limit);
 
   Node* LoadSurrogatePairAt(Node* string, Node* length, Node* index,
                             UnicodeEncoding encoding);
