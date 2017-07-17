@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fac5f10_f3d6d5f4",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 10430,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T10:55:52Z",
+      "side": 1,
+      "message": "nit: Isn\u0027t this flag also gone now?",
+      "range": {
+        "startLine": 10430,
+        "startChar": 7,
+        "endLine": 10430,
+        "endChar": 26
+      },
+      "revId": "959ab0fb85aff4713cae2a13804f323504da1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3d121a_9e50b799",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 10431,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T10:55:52Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 10431,
+        "startChar": 7,
+        "endLine": 10431,
+        "endChar": 37
+      },
+      "revId": "959ab0fb85aff4713cae2a13804f323504da1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72666dca_94ac5645",
+        "filename": "test/mjsunit/compiler/alloc-object-huge.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T10:55:52Z",
+      "side": 1,
+      "message": "nit: Aren\u0027t the other flags also gone now?",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 29
+      },
+      "revId": "959ab0fb85aff4713cae2a13804f323504da1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8af95d7_36095b52",
+        "filename": "test/mjsunit/regress/regress-347914.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T10:55:52Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 5,
+        "startChar": 80,
+        "endLine": 5,
+        "endChar": 97
+      },
+      "revId": "959ab0fb85aff4713cae2a13804f323504da1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
