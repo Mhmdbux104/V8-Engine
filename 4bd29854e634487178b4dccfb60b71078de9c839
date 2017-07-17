@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50328925_4924b1cc",
+        "filename": "src/builtins/builtins-promise.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-17T19:01:14Z",
+      "side": 1,
+      "message": "You can use:\n\nSealHandleScope shs(isolate);\n\nhere (to disallow the creation of new handles). That\u0027ll make this ever-so-slightly faster.",
+      "revId": "4bd29854e634487178b4dccfb60b71078de9c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa822fdf_560d10e3",
+        "filename": "src/builtins/builtins-promise.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-17T19:01:14Z",
+      "side": 1,
+      "message": "No need for a separate branch here, Object::IsJSPromise() exists and does an IsHeapObject check.",
+      "revId": "4bd29854e634487178b4dccfb60b71078de9c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90cf30f_b0d5342b",
+        "filename": "src/builtins/builtins-promise.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-17T19:01:14Z",
+      "side": 1,
+      "message": "Heap::ToBoolean() is handy here, you can just say:\n\nreturn isolate-\u003eheap()-\u003eToBoolean(object-\u003eIsJSPromise());",
+      "revId": "4bd29854e634487178b4dccfb60b71078de9c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
