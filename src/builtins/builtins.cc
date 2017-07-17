@@ -179,6 +179,16 @@ Callable Builtins::CallableFor(Isolate* isolate, Name name) {
           isolate->builtins()->ArrayMapLoopLazyDeoptContinuation();
       return Callable(code, BuiltinDescriptor(isolate));
     }
+    case kArrayFilterLoopEagerDeoptContinuation: {
+      Handle<Code> code =
+          isolate->builtins()->ArrayFilterLoopEagerDeoptContinuation();
+      return Callable(code, BuiltinDescriptor(isolate));
+    }
+    case kArrayFilterLoopLazyDeoptContinuation: {
+      Handle<Code> code =
+          isolate->builtins()->ArrayFilterLoopLazyDeoptContinuation();
+      return Callable(code, BuiltinDescriptor(isolate));
+    }
     default:
       UNREACHABLE();
   }
