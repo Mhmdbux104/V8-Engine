@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66043c95_f842b860",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T09:22:03Z",
+      "side": 1,
+      "message": "nit: Lets also initialize {stack_check_} just for safety.",
+      "range": {
+        "startLine": 451,
+        "startChar": 6,
+        "endLine": 451,
+        "endChar": 35
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22b7771_c1af0cd4",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T09:22:03Z",
+      "side": 1,
+      "message": "question: Is it OK not to enter and exit exception handlers here (outside the outermost loop)? I understand that no code will be generated before said loop, but IIUC then we will use the saved state after the outermost loop.",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 20
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed51e2e0_19023fb1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T09:22:03Z",
+      "side": 1,
+      "message": "question: This seems to assume that there are no exception handlers being opened between the entry of the {loop_n} loop (i.e. the entry innermost loop surrounding the OSR entry) and the actual OSR entry. Does this hold?",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 657,
+        "endChar": 46
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228ce4dd_f0f4850f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T09:22:03Z",
+      "side": 1,
+      "message": "question: Can we also remove this special case (similar to the stores below)? Or is there a difference between the loads and the stores that I am missing?",
+      "range": {
+        "startLine": 2890,
+        "startChar": 2,
+        "endLine": 2890,
+        "endChar": 62
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c3999a9_c0e2dbf0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T09:22:03Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 2909,
+        "startChar": 2,
+        "endLine": 2909,
+        "endChar": 62
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b35619e_bda3c53a",
+        "filename": "src/compiler/bytecode-graph-builder.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T09:22:03Z",
+      "side": 1,
+      "message": "nit: Implementations of these are gone, lets also drop the declarations.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4ec776_9ecdfee1",
+        "filename": "src/compiler/osr.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T09:22:03Z",
+      "side": 1,
+      "message": "nit: Lets mark this paragraph with a TODO(6409) so that we know we can remove it once FCG is gone.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 69
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0df18c13_5e3f0d11",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T09:22:03Z",
+      "side": 1,
+      "message": "nit: The OSR helper is still used by CodeGenerator, I don\u0027t think we should aim for removing it. Am I missing something? When in doubt I would drop this TODO.",
+      "range": {
+        "startLine": 650,
+        "startChar": 2,
+        "endLine": 650,
+        "endChar": 76
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
