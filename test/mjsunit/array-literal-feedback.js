@@ -29,7 +29,7 @@
 // Flags: --opt --no-always-opt --no-stress-fullcodegen
 
 var elements_kind = {
-  fast_smi_only            :  'fast smi only elements',
+  fast_smi                 :  'fast smi elements',
   fast                     :  'fast elements',
   fast_double              :  'fast double elements',
   dictionary               :  'dictionary elements',
@@ -45,7 +45,7 @@ var elements_kind = {
 }
 
 function getKind(obj) {
-  if (%HasSmiElements(obj)) return elements_kind.fast_smi_only;
+  if (%HasSmiElements(obj)) return elements_kind.fast_smi;
   if (%HasObjectElements(obj)) return elements_kind.fast;
   if (%HasDoubleElements(obj)) return elements_kind.fast_double;
   if (%HasDictionaryElements(obj)) return elements_kind.dictionary;
@@ -104,4 +104,131 @@ assertOptimized(get_literal);
   a[1] = 'hi';
   b = bar(1, 2, 3);
   assertKind(elements_kind.fast, b);
+})();
+
+
+(function changeOptimizedEmptyArrayKind() {
+  function f() {
+    return new Array();
+  }
+  var a = f();
+  assertKind('fast smi elements', a);
+  a = f();
+  assertKind('fast smi elements', a);
+  a = f();
+  a.push(0.5);
+  assertKind('fast double elements', a);
+  %OptimizeFunctionOnNextCall(f);
+  a = f();
+  assertKind('fast double elements', a);
+})();
+
+(function changeOptimizedArrayLiteralKind() {
+  function f() {
+    return [1, 2];
+  }
+  var a = f();
+  assertKind('fast smi elements', a);
+
+  a = f();
+  a.push(0.5);
+  assertKind('fast double elements', a);
+
+  a = f();
+  assertKind('fast double elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  a.push(undefined);
+  assertKind('fast elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  assertKind('fast elements', a);
+  assertFalse(isHoley(a));
+
+  %OptimizeFunctionOnNextCall(f);
+
+  a = f();
+  assertKind('fast elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  assertKind('fast elements', a);
+  assertFalse(isHoley(a));
+})();
+
+(function changeOptimizedEmptyArrayLiteralKind() {
+  function f() {
+    return [];
+  }
+  var a = f();
+  assertKind('fast smi elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  a.push(0.5);
+  assertKind('fast double elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  assertKind('fast double elements', a);
+  assertFalse(isHoley(a));
+
+  %OptimizeFunctionOnNextCall(f);
+
+  a = f();
+  assertKind('fast double elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  assertKind('fast double elements', a);
+  assertFalse(isHoley(a));
+})();
+
+(function changeEmptyArrayLiteralKind2() {
+  function f() {
+    var literal = [];
+    %HeapObjectVerify(literal);
+    return literal;
+  }
+  var a = f();
+  assertKind('fast smi elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  a.push(0.5);
+  assertKind('fast double elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  assertKind('fast double elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  a.push(undefined);
+  assertKind('fast elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  assertKind('fast elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  a[10] = 1;
+  assertKind('fast elements', a);
+  assertTrue(isHoley(a));
+
+  a = f();
+  assertKind('fast elements', a);
+  assertTrue(isHoley(a));
+
+  a = f();
+  a[10000] = 1;
+  assertKind('dictionary elements', a);
+  assertFalse(isHoley(a));
+
+  a = f();
+  assertKind('fast elements', a);
+  assertTrue(isHoley(a));
 })();
