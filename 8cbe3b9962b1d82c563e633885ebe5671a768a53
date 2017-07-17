@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "906db28a_92828f15",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-17T14:40:13Z",
+      "side": 1,
+      "message": "nit: you can now use \n\n ThrowTypeError(context, MessageTemplate::kProxyConstructNonObject, new_obj)\n\nwhich includes the Unreachable()",
+      "revId": "8cbe3b9962b1d82c563e633885ebe5671a768a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a1d931f_014b21cb",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-17T14:40:13Z",
+      "side": 1,
+      "message": "nit: use ThrowTypeError",
+      "revId": "8cbe3b9962b1d82c563e633885ebe5671a768a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
