@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1fba59be_d2402631",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 10430,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-17T11:20:48Z",
+      "side": 1,
+      "message": "They should be changed to the max-inline-bytecode-size and similar shouldn\u0027t they?",
+      "parentUuid": "3fac5f10_f3d6d5f4",
+      "range": {
+        "startLine": 10430,
+        "startChar": 7,
+        "endLine": 10430,
+        "endChar": 26
+      },
+      "revId": "959ab0fb85aff4713cae2a13804f323504da1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b3d121a_9e50b799",
         "filename": "src/api.cc",
         "patchSetId": 6
@@ -48,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "06188a3d_18671f83",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-17T11:20:48Z",
+      "side": 1,
+      "message": "When you rebase the Flags field will also be gone. Can we remove AstProperties entirely now and just directly store the remaining FeedbackVectorSpec wherever it is needed (as a followup CL)?",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "959ab0fb85aff4713cae2a13804f323504da1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72666dca_94ac5645",
         "filename": "test/mjsunit/compiler/alloc-object-huge.js",
         "patchSetId": 6
@@ -59,6 +106,30 @@
       "writtenOn": "2017-07-17T10:55:52Z",
       "side": 1,
       "message": "nit: Aren\u0027t the other flags also gone now?",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 29
+      },
+      "revId": "959ab0fb85aff4713cae2a13804f323504da1567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb1b3f4_2caef661",
+        "filename": "test/mjsunit/compiler/alloc-object-huge.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-17T11:20:48Z",
+      "side": 1,
+      "message": "Same comment as above - this should be bytecode-size flag, no?",
+      "parentUuid": "72666dca_94ac5645",
       "range": {
         "startLine": 29,
         "startChar": 10,
