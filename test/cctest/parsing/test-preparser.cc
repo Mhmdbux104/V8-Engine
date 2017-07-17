@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/ast/ast.h"
+#include "src/compilation-info.h"
 #include "src/compiler.h"
 #include "src/objects-inl.h"
 #include "src/parsing/parse-info.h"
@@ -671,7 +672,11 @@ TEST(PreParserScopeAnalysis) {
       eager_normal.set_allow_lazy_parsing(false);
 
       CHECK(i::parsing::ParseProgram(&eager_normal, isolate));
-      CHECK(i::Compiler::Analyze(&eager_normal, isolate));
+      i::CompilationInfo compile_info(eager_normal.zone(), &eager_normal,
+                                      isolate,
+                                      i::Handle<i::SharedFunctionInfo>::null(),
+                                      i::Handle<i::JSFunction>::null());
+      CHECK(i::Compiler::Analyze(&compile_info));
 
       // Compare the allocation of the variables in two cases: 1) normal scope
       // allocation 2) allocation based on the preparse data.

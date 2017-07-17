@@ -36,6 +36,7 @@
 #include "src/ast/ast-numbering.h"
 #include "src/ast/ast-value-factory.h"
 #include "src/ast/ast.h"
+#include "src/compilation-info.h"
 #include "src/compiler.h"
 #include "src/execution.h"
 #include "src/flags.h"
@@ -889,7 +890,7 @@ static void CheckParsesToNumber(const char* source) {
   info.set_allow_lazy_parsing(false);
   info.set_toplevel(true);
 
-  CHECK(i::Compiler::ParseAndAnalyze(&info, isolate));
+  CHECK(i::parsing::ParseProgram(&info, isolate));
 
   CHECK_EQ(1, info.scope()->declarations()->LengthForTest());
   i::Declaration* decl = info.scope()->declarations()->AtForTest(0);
@@ -3361,7 +3362,7 @@ TEST(InnerAssignment) {
           i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
           i::Handle<i::SharedFunctionInfo> shared = i::handle(f->shared());
           info = std::unique_ptr<i::ParseInfo>(new i::ParseInfo(shared));
-          CHECK(i::parsing::ParseFunction(info.get(), isolate));
+          CHECK(i::parsing::ParseFunction(info.get(), shared, isolate));
         } else {
           i::Handle<i::String> source =
               factory->InternalizeUtf8String(program.start());
@@ -3372,7 +3373,11 @@ TEST(InnerAssignment) {
           info->set_allow_lazy_parsing(false);
           CHECK(i::parsing::ParseProgram(info.get(), isolate));
         }
-        CHECK(i::Compiler::Analyze(info.get(), isolate));
+        i::CompilationInfo compile_info(
+            info->zone(), info.get(), isolate,
+            i::Handle<i::SharedFunctionInfo>::null(),
+            i::Handle<i::JSFunction>::null());
+        CHECK(i::Compiler::Analyze(&compile_info));
         CHECK(info->literal() != NULL);
 
         i::Scope* scope = info->literal()->scope();
@@ -3475,8 +3480,10 @@ TEST(MaybeAssignedParameters) {
       i::Handle<i::SharedFunctionInfo> shared = i::handle(f->shared());
       info = std::unique_ptr<i::ParseInfo>(new i::ParseInfo(shared));
       info->set_allow_lazy_parsing(allow_lazy);
-      CHECK(i::parsing::ParseFunction(info.get(), isolate));
-      CHECK(i::Compiler::Analyze(info.get(), isolate));
+      CHECK(i::parsing::ParseFunction(info.get(), shared, isolate));
+      i::CompilationInfo compile_info(info->zone(), info.get(), isolate, shared,
+                                      i::Handle<i::JSFunction>::null());
+      CHECK(i::Compiler::Analyze(&compile_info));
       CHECK_NOT_NULL(info->literal());
 
       i::Scope* scope = info->literal()->scope();
@@ -3515,7 +3522,10 @@ static void TestMaybeAssigned(Input input, const char* variable, bool module,
   info->set_allow_lazy_parsing(allow_lazy_parsing);
 
   CHECK(i::parsing::ParseProgram(info.get(), isolate));
-  CHECK(i::Compiler::Analyze(info.get(), isolate));
+  i::CompilationInfo compile_info(info->zone(), info.get(), isolate,
+                                  i::Handle<i::SharedFunctionInfo>::null(),
+                                  i::Handle<i::JSFunction>::null());
+  CHECK(i::Compiler::Analyze(&compile_info));
 
   CHECK_NOT_NULL(info->literal());
   i::Scope* scope = info->literal()->scope();
@@ -6723,7 +6733,10 @@ TEST(ModuleParsingInternals) {
   i::ParseInfo info(script);
   info.set_module();
   CHECK(i::parsing::ParseProgram(&info, isolate));
-  CHECK(i::Compiler::Analyze(&info, isolate));
+  i::CompilationInfo compile_info(info.zone(), &info, isolate,
+                                  i::Handle<i::SharedFunctionInfo>::null(),
+                                  i::Handle<i::JSFunction>::null());
+  CHECK(i::Compiler::Analyze(&compile_info));
   i::FunctionLiteral* func = info.literal();
   i::ModuleScope* module_scope = func->scope()->AsModuleScope();
   i::Scope* outer_scope = module_scope->outer_scope();
@@ -9681,7 +9694,10 @@ TEST(NoPessimisticContextAllocation) {
       i::ParseInfo info(script);
 
       CHECK(i::parsing::ParseProgram(&info, isolate));
-      CHECK(i::Compiler::Analyze(&info, isolate));
+      i::CompilationInfo compile_info(info.zone(), &info, isolate,
+                                      i::Handle<i::SharedFunctionInfo>::null(),
+                                      i::Handle<i::JSFunction>::null());
+      CHECK(i::Compiler::Analyze(&compile_info));
       CHECK(info.literal() != NULL);
 
       i::Scope* scope = info.literal()->scope()->inner_scope();
