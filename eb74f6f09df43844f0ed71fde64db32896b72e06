@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2875d318_7add0e0c",
+        "filename": "src/heap/local-allocator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-17T08:05:20Z",
+      "side": 1,
+      "message": "It should be possible to split of the use of a LABs (LocalAllocator) in a separate CL.",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "eb74f6f09df43844f0ed71fde64db32896b72e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
