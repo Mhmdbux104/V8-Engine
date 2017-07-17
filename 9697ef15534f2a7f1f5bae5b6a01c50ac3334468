@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72a065e1_7da5ce94",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T10:35:50Z",
+      "side": 1,
+      "message": "nit: I think just having four separate base::Optional is a lot easier to read. WDYT?",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 16
+      },
+      "revId": "9697ef15534f2a7f1f5bae5b6a01c50ac3334468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
