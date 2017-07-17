@@ -16,7 +16,8 @@ StartupSerializer::StartupSerializer(
     : Serializer(isolate),
       clear_function_code_(function_code_handling ==
                            v8::SnapshotCreator::FunctionCodeHandling::kClear),
-      serializing_builtins_(false) {
+      serializing_builtins_(false),
+      can_be_rehashed_(true) {
   InitializeCodeAddressMap();
 }
 
@@ -76,6 +77,8 @@ void StartupSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
     Script::cast(obj)->set_context_data(
         isolate_->heap()->uninitialized_symbol());
   }
+
+  if (obj->IsHashTable()) CheckRehashability(obj);
 
   // Object has not yet been serialized.  Serialize it here.
   ObjectSerializer object_serializer(this, obj, &sink_, how_to_code,
@@ -186,6 +189,18 @@ bool StartupSerializer::RootShouldBeSkipped(int root_index) {
   }
   return Heap::RootIsImmortalImmovable(root_index) !=
          serializing_immortal_immovables_roots_;
+}
+
+void StartupSerializer::CheckRehashability(HeapObject* table) {
+  DCHECK(table->IsHashTable());
+  if (!can_be_rehashed_) return;
+  // Empty tables do not need to be rehashed.
+  if (table == isolate_->heap()->empty_slow_element_dictionary()) return;
+  if (table == isolate_->heap()->empty_property_dictionary()) return;
+  // We explicitly rehash these tables after deserialization.
+  if (table == isolate_->heap()->weak_object_to_code_table()) return;
+  if (table == isolate_->heap()->string_table()) return;
+  can_be_rehashed_ = false;
 }
 
 }  // namespace internal

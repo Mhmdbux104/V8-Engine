@@ -551,5 +551,46 @@ int TransitionArray::Search(PropertyKind kind, Name* name,
   if (transition == kNotFound) return kNotFound;
   return SearchDetails(transition, kind, attributes, out_insertion_index);
 }
+
+void TransitionArray::Sort() {
+  DisallowHeapAllocation no_gc;
+  // In-place insertion sort.
+  int length = number_of_transitions();
+  for (int i = 1; i < length; i++) {
+    Name* key = GetKey(i);
+    Map* target = GetTarget(i);
+    PropertyKind kind = kData;
+    PropertyAttributes attributes = NONE;
+    if (!IsSpecialTransition(key)) {
+      PropertyDetails details = GetTargetDetails(key, target);
+      kind = details.kind();
+      attributes = details.attributes();
+    }
+    int j;
+    for (j = i - 1; j >= 0; j--) {
+      Name* key_t = GetKey(j);
+      Map* target_t = GetTarget(j);
+      PropertyKind kind_t = kData;
+      PropertyAttributes attributes_t = NONE;
+      if (!IsSpecialTransition(key_t)) {
+        PropertyDetails details = GetTargetDetails(key, target);
+        kind_t = details.kind();
+        attributes_t = details.attributes();
+      }
+      int cmp = CompareKeys(key_t, key_t->Hash(), kind_t, attributes_t, key,
+                            key->Hash(), kind, attributes);
+      if (cmp > 0) {
+        SetKey(j + 1, key_t);
+        SetTarget(j + 1, target_t);
+      } else {
+        break;
+      }
+    }
+    SetKey(j + 1, key);
+    SetTarget(j + 1, target);
+  }
+  DCHECK(IsSortedNoDuplicates());
+}
+
 }  // namespace internal
 }  // namespace v8
