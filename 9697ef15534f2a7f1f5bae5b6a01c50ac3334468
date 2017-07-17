@@ -46,6 +46,30 @@
       "revId": "9697ef15534f2a7f1f5bae5b6a01c50ac3334468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec78198_25988121",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-17T11:16:27Z",
+      "side": 1,
+      "message": "Hmm, I think readability trumps 4 vs. 1 boolean fields (as well as the raw line-number count) here. After all we are starting to run a compilation job at this point, which will domination any optimization we put into this method. My vote is with four individual base::Optional here.",
+      "parentUuid": "52cd2e78_cd50a4bb",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 16
+      },
+      "revId": "9697ef15534f2a7f1f5bae5b6a01c50ac3334468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
