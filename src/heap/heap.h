@@ -1611,6 +1611,8 @@ class Heap {
 
   static const int kInitialFeedbackCapacity = 256;
 
+  inline void PageMemoryFence(Object* object);
+
   Heap();
 
   static String* UpdateNewSpaceReferenceInExternalStringTableEntry(
