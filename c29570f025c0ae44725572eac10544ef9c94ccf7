@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "dfdec1d6_fca54f44",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T15:32:15Z",
+      "side": 1,
+      "message": "Nit: Isn\u0027t the meaning closer to \u0027needs_rehashing\u0027?",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb46c91_ed667e7a",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T15:32:15Z",
+      "side": 1,
+      "message": "Is this related or a drive-by fix?",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8aa6f398_0f115f89",
         "filename": "src/js/array.js",
         "patchSetId": 2
@@ -13,6 +47,23 @@
       "writtenOn": "2017-07-17T15:24:54Z",
       "side": 1,
       "message": "not sure this makes much sense, unscopables should probably stay a dictionary, or was there a complication with your change?",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b502e421_d781ba5d",
+        "filename": "src/js/array.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T15:32:15Z",
+      "side": 1,
+      "message": "And here.",
       "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +104,23 @@
     },
     {
       "key": {
+        "uuid": "1b94be40_5dcfc6c1",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T15:32:15Z",
+      "side": 1,
+      "message": "If there\u0027s only a single native context per PartialSerializer, could we DCHECK_NULL(rehashable_global_dictionary) here? Also, I assume it isn\u0027t an issue that we don\u0027t AddAttachedReference for non-native contexts anymore?",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f47571cc_6a2eeaaa",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 2
@@ -87,6 +155,41 @@
     },
     {
       "key": {
+        "uuid": "314cfbdd_78ae2c6f",
+        "filename": "src/snapshot/partial-serializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T15:32:15Z",
+      "side": 1,
+      "message": "+1 I\u0027m a bit confused by the naming in general. Should \u0027can_be_rehashed\u0027 be true if any rehashable object is seen?",
+      "parentUuid": "444ef83f_4f6e2b08",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661afc62_ce1f79f2",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T15:32:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be kRehashabilityOffset?",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf52d64b_2d749c6f",
         "filename": "src/snapshot/startup-serializer.cc",
         "patchSetId": 2
@@ -98,6 +201,40 @@
       "writtenOn": "2017-07-17T15:24:54Z",
       "side": 1,
       "message": "this comment is confusing: if can_be_rehashed_ is set to true, then we\u0027d still rehash the 4 special cases here.",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf1d2d66_ba288eed",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T15:32:15Z",
+      "side": 1,
+      "message": "Suggestion: Wouldn\u0027t it be simpler to std::sort (or qsort if we want to avoid creating a fake type for the key/value pairs)?",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51421d7e_fda9b06e",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T15:32:15Z",
+      "side": 1,
+      "message": "Nit: The _t suffix is a bit confusing when not used as a type name.",
       "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
