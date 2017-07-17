@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fc3506a_744b2d10",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3967,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-17T12:05:53Z",
+      "side": 1,
+      "message": "I think I am missing something here. What is the point in passing in a shared_ptr, but then storing it as a raw pointer? This won\u0027t keep anything alive, so we should just pass a raw pointer directly.\n\nIs this *constructor* being called from a background thread anywhere? I fail to find such code. Otherwise, why can\u0027t we just always get it from the isolate?\nThe AsyncCompileJob already holds a shared_ptr to the Counters object and thereby makes sure that the Counters are created and stay alive.",
+      "revId": "4496294550d1e89863c8842139ffc13f6c37487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
