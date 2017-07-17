@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0c79e9b_c701a0b6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2980,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-17T23:08:39Z",
+      "side": 1,
+      "message": "nit: trailing full stop.",
+      "range": {
+        "startLine": 2980,
+        "startChar": 29,
+        "endLine": 2980,
+        "endChar": 39
+      },
+      "revId": "12c6592d7e9594bd5501b62c6115ed4cbde4a2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43f1e92_68a6e6ac",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4334,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-17T23:08:39Z",
+      "side": 1,
+      "message": "nit: the other way round it\u0027s slightly cheaper:\nHeap* heap \u003d GetHeap();\nIsolate* isolate \u003d heap-\u003eisolate();",
+      "range": {
+        "startLine": 4334,
+        "startChar": 21,
+        "endLine": 4334,
+        "endChar": 31
+      },
+      "revId": "12c6592d7e9594bd5501b62c6115ed4cbde4a2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2cfd19_4a5dbe10",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2259,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-17T23:08:39Z",
+      "side": 1,
+      "message": "This is surprising. According to the loop header, i \u003c expected_elements_kinds.size(), so \"i \u003c\u003d expected_elements_kinds.size() - 1\" should always be true. Am I missing something?",
+      "range": {
+        "startLine": 2259,
+        "startChar": 15,
+        "endLine": 2259,
+        "endChar": 17
+      },
+      "revId": "12c6592d7e9594bd5501b62c6115ed4cbde4a2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
