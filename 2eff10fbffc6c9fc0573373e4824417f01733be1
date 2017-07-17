@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5613652_f3a6a0d4",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-17T07:42:44Z",
+      "side": 1,
+      "message": "Same what chromium does:\nhttps://luci-logdog.appspot.com/v/?s\u003dchromium%2Fbb%2Fchromium.fyi%2FCFI_Linux_CF%2F5019%2F%2B%2Frecipes%2Fsteps%2Fgenerate_build_files%2F0%2Fstdout\n\nClusterfuzz has its own analysis methods for the diag output, hence setting recover\u003dtrue is desired.",
+      "range": {
+        "startLine": 543,
+        "startChar": 30,
+        "endLine": 544,
+        "endChar": 39
+      },
+      "revId": "2eff10fbffc6c9fc0573373e4824417f01733be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
