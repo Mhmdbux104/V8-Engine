@@ -22,6 +22,30 @@
       "revId": "dabfb7d9fe068ad1eb8ab66d357c5e68543b8359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a0ce77_e28eda97",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-17T19:04:54Z",
+      "side": 1,
+      "message": "Yep, you are right. I need only to correctly update source_position on passed to AttachedOrEmitDeferredSourceInfo node if it\u0027s expression and deferred_source_info_.is_statement().\nDone.",
+      "parentUuid": "542f9030_675c6c16",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "dabfb7d9fe068ad1eb8ab66d357c5e68543b8359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
