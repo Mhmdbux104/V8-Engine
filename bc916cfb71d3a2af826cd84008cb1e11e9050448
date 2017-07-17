@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dc4c04b_a6d9bf66",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T14:39:56Z",
+      "side": 1,
+      "message": "Oh wow, I didn\u0027t realize this basically reimplements the complete stack trace formatting logic.",
+      "revId": "bc916cfb71d3a2af826cd84008cb1e11e9050448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c40ffa6f_941e8749",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-17T14:39:56Z",
+      "side": 1,
+      "message": "Nit: If something in formatting throws, maybe we should just return a marker string that signals failure and lets us know where to debug. Accessing error.stack will just recursively call into this function, right?",
+      "revId": "bc916cfb71d3a2af826cd84008cb1e11e9050448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
