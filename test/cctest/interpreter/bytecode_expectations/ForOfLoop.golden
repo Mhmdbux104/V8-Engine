@@ -672,7 +672,7 @@ bytecodes: [
                 B(Mov), R(3), R(14),
   /*   11 E> */ B(SuspendGenerator), R(11), R(0), U8(14),
                 B(Ldar), R(14),
-  /*   55 S> */ B(Return),
+                B(Return),
                 B(RestoreGeneratorRegisters), R(11), R(0), U8(14),
                 B(LdaSmi), I8(-2),
                 B(Star), R(12),
@@ -824,7 +824,7 @@ snippet: "
 "
 frame size: 20
 parameter count: 2
-bytecode array length: 435
+bytecode array length: 437
 bytecodes: [
                 B(Mov), R(new_target), R(10),
                 B(Ldar), R(new_target),
@@ -853,7 +853,7 @@ bytecodes: [
                 B(Mov), R(2), R(13),
   /*   11 E> */ B(SuspendGenerator), R(10), R(0), U8(13),
                 B(Ldar), R(13),
-  /*   49 S> */ B(Return),
+                B(Return),
                 B(RestoreGeneratorRegisters), R(10), R(0), U8(13),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -894,7 +894,7 @@ bytecodes: [
                 B(JumpIfFalse), U8(7),
                 B(CallRuntime), U16(Runtime::kThrowIteratorResultNotAnObject), R(5), U8(1),
                 B(LdaNamedProperty), R(5), U8(7), U8(11),
-                B(JumpIfToBooleanTrue), U8(78),
+                B(JumpIfToBooleanTrue), U8(80),
                 B(LdaNamedProperty), R(5), U8(8), U8(13),
                 B(Star), R(7),
                 B(LdaSmi), I8(2),
@@ -902,14 +902,15 @@ bytecodes: [
                 B(Mov), R(7), R(3),
   /*   21 E> */ B(StackCheck),
                 B(Mov), R(3), R(0),
-  /*   40 S> */ B(LdaSmi), I8(1),
-                B(Mov), R(0), R(17),
-                B(SuspendGenerator), R(10), R(0), U8(17),
-                B(LdaFalse),
+  /*   40 S> */ B(LdaFalse),
                 B(Star), R(19),
-                B(Mov), R(17), R(18),
+                B(Mov), R(0), R(18),
                 B(InvokeIntrinsic), U8(Runtime::k_CreateIterResultObject), R(18), U8(2),
-  /*   49 S> */ B(Return),
+                B(LdaSmi), I8(1),
+                B(Mov), R(18), R(17),
+                B(SuspendGenerator), R(10), R(0), U8(17),
+                B(Ldar), R(17),
+                B(Return),
                 B(RestoreGeneratorRegisters), R(10), R(0), U8(17),
                 B(LdaSmi), I8(-2),
                 B(Star), R(11),
@@ -925,7 +926,7 @@ bytecodes: [
                 B(Jump), U8(56),
                 B(LdaZero),
                 B(Star), R(6),
-                B(JumpLoop), U8(124), I8(0),
+                B(JumpLoop), U8(126), I8(0),
                 B(Jump), U8(36),
                 B(Star), R(17),
                 B(Ldar), R(closure),
@@ -1012,7 +1013,7 @@ constant pool: [
   Smi [10],
   Smi [7],
   SYMBOL_TYPE,
-  Smi [86],
+  Smi [88],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["next"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["done"],
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["value"],
@@ -1027,9 +1028,9 @@ constant pool: [
   Smi [9],
 ]
 handlers: [
-  [103, 292, 298],
-  [106, 256, 258],
-  [359, 369, 371],
+  [103, 294, 300],
+  [106, 258, 260],
+  [361, 371, 373],
 ]
 
 ---
@@ -1329,7 +1330,7 @@ bytecodes: [
                 B(LdaZero),
                 B(SuspendGenerator), R(11), R(0), U8(22),
                 B(Ldar), R(22),
-  /*   54 S> */ B(Return),
+                B(Return),
                 B(RestoreGeneratorRegisters), R(11), R(0), U8(22),
                 B(LdaSmi), I8(-2),
                 B(Star), R(12),
