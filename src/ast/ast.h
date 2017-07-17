@@ -164,19 +164,16 @@ class AstProperties final BASE_EMBEDDED {
 
   typedef base::Flags<Flag> Flags;
 
-  explicit AstProperties(Zone* zone) : node_count_(0), spec_(zone) {}
+  explicit AstProperties(Zone* zone) : spec_(zone) {}
 
   Flags& flags() { return flags_; }
   Flags flags() const { return flags_; }
-  int node_count() { return node_count_; }
-  void add_node_count(int count) { node_count_ += count; }
 
   const FeedbackVectorSpec* get_spec() const { return &spec_; }
   FeedbackVectorSpec* get_spec() { return &spec_; }
 
  private:
   Flags flags_;
-  int node_count_;
   FeedbackVectorSpec spec_;
 };
 
@@ -2550,7 +2547,6 @@ class FunctionLiteral final : public Expression {
   }
   FunctionKind kind() const;
 
-  int ast_node_count() { return ast_properties_.node_count(); }
   AstProperties::Flags flags() const { return ast_properties_.flags(); }
   void set_ast_properties(AstProperties* ast_properties) {
     ast_properties_ = *ast_properties;
