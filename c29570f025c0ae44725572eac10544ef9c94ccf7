@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aa6f398_0f115f89",
+        "filename": "src/js/array.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-17T15:24:54Z",
+      "side": 1,
+      "message": "not sure this makes much sense, unscopables should probably stay a dictionary, or was there a complication with your change?",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c07c9e9f_93978563",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-17T15:24:54Z",
+      "side": 1,
+      "message": "nit: context-\u003eglobal_object()-\u003eglobal_dictionary()-\u003eRehash();",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d71c5f_bd6ed6e8",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-17T15:24:54Z",
+      "side": 1,
+      "message": "if (map()-\u003einstance_descriptors()-\u003eIsEmpty()) continue;",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f47571cc_6a2eeaaa",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-17T15:24:54Z",
+      "side": 1,
+      "message": "nit: ... \u003d context-\u003eglobal_object()-\u003eglobal_dictionary();",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444ef83f_4f6e2b08",
+        "filename": "src/snapshot/partial-serializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-17T15:24:54Z",
+      "side": 1,
+      "message": "I\u0027m confused by this bool, from my limited understanding of the code, it seems that if you see the hashtables in the wrong order you immediately set it false and leave it there.",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf52d64b_2d749c6f",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-17T15:24:54Z",
+      "side": 1,
+      "message": "this comment is confusing: if can_be_rehashed_ is set to true, then we\u0027d still rehash the 4 special cases here.",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
