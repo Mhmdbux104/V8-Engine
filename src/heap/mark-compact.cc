@@ -2973,6 +2973,35 @@ void MarkCompactCollector::ClearSimpleMapTransition(Map* map,
   }
 }
 
+namespace {
+
+Map* GetTransitionArrayOwnerMap(Heap* heap, TransitionArray* transitions,
+                                int num_transitions) {
+  // Search for non-shortcut transition
+  for (int i = 0; i < num_transitions; i++) {
+    Name* key = transitions->GetKey(i);
+    if (TransitionArray::IsShortcutTransition(key)) continue;
+    Map* target = transitions->GetTarget(i);
+    Map* parent = Map::cast(target->constructor_or_backpointer());
+    return parent;
+  }
+  return nullptr;
+}
+
+Map* FindNonWhiteTransitionShortcutTarget(Map* map, Symbol* key) {
+  for (;;) {
+    Map* maybe_transition = TransitionArray::SearchSpecial(map, key);
+    if (maybe_transition &&
+        ObjectMarking::IsWhite(maybe_transition,
+                               MarkingState::Internal(maybe_transition))) {
+      map = maybe_transition;
+      continue;
+    }
+    return maybe_transition;
+  }
+}
+
+}  // namespace
 
 void MarkCompactCollector::ClearFullMapTransitions() {
   HeapObject* undefined = heap()->undefined_value();
@@ -2982,16 +3011,20 @@ void MarkCompactCollector::ClearFullMapTransitions() {
     int num_transitions = array->number_of_entries();
     DCHECK_EQ(TransitionArray::NumberOfTransitions(array), num_transitions);
     if (num_transitions > 0) {
-      Map* map = array->GetTarget(0);
-      Map* parent = Map::cast(map->constructor_or_backpointer());
-      bool parent_is_alive =
-          ObjectMarking::IsBlackOrGrey(parent, MarkingState::Internal(parent));
-      DescriptorArray* descriptors =
-          parent_is_alive ? parent->instance_descriptors() : nullptr;
-      bool descriptors_owner_died =
-          CompactTransitionArray(parent, array, descriptors);
-      if (descriptors_owner_died) {
-        TrimDescriptorArray(parent, descriptors);
+      Map* parent = GetTransitionArrayOwnerMap(heap(), array, num_transitions);
+      if (!parent) {
+        // The transition array contains only shortcut transitions.
+        CompactTransitionArray(parent, array, nullptr);
+      } else {
+        bool parent_is_alive = ObjectMarking::IsBlackOrGrey(
+            parent, MarkingState::Internal(parent));
+        DescriptorArray* descriptors =
+            parent_is_alive ? parent->instance_descriptors() : nullptr;
+        bool descriptors_owner_died =
+            CompactTransitionArray(parent, array, descriptors);
+        if (descriptors_owner_died) {
+          TrimDescriptorArray(parent, descriptors);
+        }
       }
     }
     obj = array->next_link();
@@ -3008,24 +3041,46 @@ bool MarkCompactCollector::CompactTransitionArray(
   int transition_index = 0;
   // Compact all live transitions to the left.
   for (int i = 0; i < num_transitions; ++i) {
+    Name* key = transitions->GetKey(i);
     Map* target = transitions->GetTarget(i);
-    DCHECK_EQ(target->constructor_or_backpointer(), map);
+    bool is_shortcut_transition =
+        TransitionArray::IsShortcutTransition(heap(), key);
+    // Only shortcut transitions
+    DCHECK(is_shortcut_transition ||
+           (target->constructor_or_backpointer() == map));
     if (ObjectMarking::IsWhite(target, MarkingState::Internal(target))) {
-      if (descriptors != nullptr &&
-          target->instance_descriptors() == descriptors) {
-        descriptors_owner_died = true;
-      }
-    } else {
-      if (i != transition_index) {
-        Name* key = transitions->GetKey(i);
-        transitions->SetKey(transition_index, key);
-        Object** key_slot = transitions->GetKeySlot(transition_index);
-        RecordSlot(transitions, key_slot, key);
+      if (is_shortcut_transition) {
+        // Follow the shortcut transition chain in order to find another non
+        // white target.
+        Map* maybe_target =
+            FindNonWhiteTransitionShortcutTarget(target, Symbol::cast(key));
+        if (maybe_target == nullptr) {
+          // Remove this dead transition shortcut.
+          continue;
+        }
+        // Update current entry and let the code below move it to the proper
+        // place if necessary.
         // Target slots do not need to be recorded since maps are not compacted.
-        transitions->SetTarget(transition_index, transitions->GetTarget(i));
+        transitions->SetTarget(i, maybe_target);
+
+      } else {
+        if (descriptors != nullptr &&
+            target->instance_descriptors() == descriptors) {
+          descriptors_owner_died = true;
+        }
+        // Remove this dead transition.
+        continue;
       }
-      transition_index++;
     }
+    if (i != transition_index) {
+      Name* key = transitions->GetKey(i);
+      transitions->SetKey(transition_index, key);
+      Object** key_slot = transitions->GetKeySlot(transition_index);
+      RecordSlot(transitions, key_slot, key);
+      // Target slots do not need to be recorded since maps are not compacted.
+      transitions->SetTarget(transition_index, transitions->GetTarget(i));
+    }
+    transition_index++;
   }
   // If there are no transitions to be cleared, return.
   if (transition_index == num_transitions) {
