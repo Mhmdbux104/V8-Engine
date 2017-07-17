@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bfca47f_4052d216",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 17
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-17T16:08:18Z",
+      "side": 1,
+      "message": "The 2 `await` suspends for each `yield` can be combined into a single suspend, provided a new builtin for AsyncGeneratorYield. This would shrink bytecode for async generators a lot, and is similar to what gskachkov is doing in JSC. What do you think?",
+      "revId": "d434ba771726f9da0112659a4a9c7e89f3dd3a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
