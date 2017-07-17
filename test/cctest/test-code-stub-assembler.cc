@@ -1418,7 +1418,7 @@ TEST(AllocateJSObjectFromMap) {
 
 #define VERIFY(result, map_value, properties_value, elements_value) \
   CHECK_EQ(result->map(), map_value);                               \
-  CHECK_EQ(result->properties(), properties_value);                 \
+  CHECK_EQ(result->properties_or_hash(), properties_value);         \
   CHECK_EQ(result->elements(), elements_value);
 
   {
@@ -1442,12 +1442,13 @@ TEST(AllocateJSObjectFromMap) {
                                           "object")));
     JSObject::NormalizeProperties(object, KEEP_INOBJECT_PROPERTIES, 0,
                                   "Normalize");
-    Handle<JSObject> result =
-        Handle<JSObject>::cast(ft.Call(handle(object->map(), isolate),
-                                       handle(object->properties(), isolate),
-                                       handle(object->elements(), isolate))
-                                   .ToHandleChecked());
-    VERIFY(result, object->map(), object->properties(), object->elements());
+    Handle<JSObject> result = Handle<JSObject>::cast(
+        ft.Call(handle(object->map(), isolate),
+                handle(object->properties_or_hash(), isolate),
+                handle(object->elements(), isolate))
+            .ToHandleChecked());
+    VERIFY(result, object->map(), object->properties_or_hash(),
+           object->elements());
     CHECK(!result->HasFastProperties());
 #ifdef VERIFY_HEAP
     isolate->heap()->Verify();
@@ -2300,7 +2301,7 @@ TEST(AllocateFunctionWithMapAndContext) {
       ft.Call(isolate->factory()->undefined_value()).ToHandleChecked();
   CHECK(result_obj->IsJSFunction());
   Handle<JSFunction> fun = Handle<JSFunction>::cast(result_obj);
-  CHECK_EQ(isolate->heap()->empty_fixed_array(), fun->properties());
+  CHECK_EQ(isolate->heap()->empty_fixed_array(), fun->properties_or_hash());
   CHECK_EQ(isolate->heap()->empty_fixed_array(), fun->elements());
   CHECK_EQ(isolate->heap()->undefined_cell(), fun->feedback_vector_cell());
   CHECK_EQ(isolate->heap()->the_hole_value(), fun->prototype_or_initial_map());

@@ -79,7 +79,7 @@ TEST(JSObjectAddingProperties) {
   Handle<JSObject> object = factory->NewJSObject(function);
   Handle<Map> previous_map(object->map());
   CHECK_EQ(HOLEY_ELEMENTS, previous_map->elements_kind());
-  CHECK(EQUALS(object->properties(), empty_fixed_array));
+  CHECK(EQUALS(object->properties_or_hash(), empty_fixed_array));
   CHECK(EQUALS(object->elements(), empty_fixed_array));
 
   // for the default constructor function no in-object properties are reserved
@@ -110,7 +110,7 @@ TEST(JSObjectInObjectAddingProperties) {
   Handle<JSObject> object = factory->NewJSObject(function);
   Handle<Map> previous_map(object->map());
   CHECK_EQ(HOLEY_ELEMENTS, previous_map->elements_kind());
-  CHECK(EQUALS(object->properties(), empty_fixed_array));
+  CHECK(EQUALS(object->properties_or_hash(), empty_fixed_array));
   CHECK(EQUALS(object->elements(), empty_fixed_array));
 
   // we have reserved space for in-object properties, hence adding up to
@@ -122,7 +122,7 @@ TEST(JSObjectInObjectAddingProperties) {
   }
   CHECK_NE(object->map(), *previous_map);
   CHECK_EQ(HOLEY_ELEMENTS, object->map()->elements_kind());
-  CHECK(EQUALS(object->properties(), empty_fixed_array));
+  CHECK(EQUALS(object->properties_or_hash(), empty_fixed_array));
   CHECK(EQUALS(object->elements(), empty_fixed_array));
 
   // adding one more property will not fit in the in-object properties, thus
@@ -153,7 +153,7 @@ TEST(JSObjectAddingElements) {
   Handle<JSObject> object = factory->NewJSObject(function);
   Handle<Map> previous_map(object->map());
   CHECK_EQ(HOLEY_ELEMENTS, previous_map->elements_kind());
-  CHECK(EQUALS(object->properties(), empty_fixed_array));
+  CHECK(EQUALS(object->properties_or_hash(), empty_fixed_array));
   CHECK(EQUALS(object->elements(), empty_fixed_array));
 
   // Adding an indexed element initializes the elements array
@@ -163,7 +163,7 @@ TEST(JSObjectAddingElements) {
   // no change in elements_kind => no map transition
   CHECK_EQ(object->map(), *previous_map);
   CHECK_EQ(HOLEY_ELEMENTS, object->map()->elements_kind());
-  CHECK(EQUALS(object->properties(), empty_fixed_array));
+  CHECK(EQUALS(object->properties_or_hash(), empty_fixed_array));
   CHECK_LE(1, object->elements()->length());
 
   // Adding more consecutive elements without a change in the backing store
@@ -176,7 +176,7 @@ TEST(JSObjectAddingElements) {
   // no change in elements_kind => no map transition
   CHECK_EQ(object->map(), *previous_map);
   CHECK_EQ(HOLEY_ELEMENTS, object->map()->elements_kind());
-  CHECK(EQUALS(object->properties(), empty_fixed_array));
+  CHECK(EQUALS(object->properties_or_hash(), empty_fixed_array));
   CHECK_LE(non_dict_backing_store_limit, object->elements()->length());
 
   // Adding an element at an very large index causes a change to
@@ -187,7 +187,7 @@ TEST(JSObjectAddingElements) {
   // change in elements_kind => map transition
   CHECK_NE(object->map(), *previous_map);
   CHECK_EQ(DICTIONARY_ELEMENTS, object->map()->elements_kind());
-  CHECK(EQUALS(object->properties(), empty_fixed_array));
+  CHECK(EQUALS(object->properties_or_hash(), empty_fixed_array));
   CHECK_LE(non_dict_backing_store_limit, object->elements()->length());
 }
 
@@ -205,7 +205,7 @@ TEST(JSArrayAddingProperties) {
       factory->NewJSArray(ElementsKind::PACKED_SMI_ELEMENTS, 0, 0);
   Handle<Map> previous_map(array->map());
   CHECK_EQ(PACKED_SMI_ELEMENTS, previous_map->elements_kind());
-  CHECK(EQUALS(array->properties(), empty_fixed_array));
+  CHECK(EQUALS(array->properties_or_hash(), empty_fixed_array));
   CHECK(EQUALS(array->elements(), empty_fixed_array));
   CHECK_EQ(0, Smi::ToInt(array->length()));
 
@@ -237,7 +237,7 @@ TEST(JSArrayAddingElements) {
       factory->NewJSArray(ElementsKind::PACKED_SMI_ELEMENTS, 0, 0);
   Handle<Map> previous_map(array->map());
   CHECK_EQ(PACKED_SMI_ELEMENTS, previous_map->elements_kind());
-  CHECK(EQUALS(array->properties(), empty_fixed_array));
+  CHECK(EQUALS(array->properties_or_hash(), empty_fixed_array));
   CHECK(EQUALS(array->elements(), empty_fixed_array));
   CHECK_EQ(0, Smi::ToInt(array->length()));
 
@@ -248,7 +248,7 @@ TEST(JSArrayAddingElements) {
   // no change in elements_kind => no map transition
   CHECK_EQ(array->map(), *previous_map);
   CHECK_EQ(PACKED_SMI_ELEMENTS, array->map()->elements_kind());
-  CHECK(EQUALS(array->properties(), empty_fixed_array));
+  CHECK(EQUALS(array->properties_or_hash(), empty_fixed_array));
   CHECK_LE(1, array->elements()->length());
   CHECK_EQ(1, Smi::ToInt(array->length()));
 
@@ -262,7 +262,7 @@ TEST(JSArrayAddingElements) {
   // no change in elements_kind => no map transition
   CHECK_EQ(array->map(), *previous_map);
   CHECK_EQ(PACKED_SMI_ELEMENTS, array->map()->elements_kind());
-  CHECK(EQUALS(array->properties(), empty_fixed_array));
+  CHECK(EQUALS(array->properties_or_hash(), empty_fixed_array));
   CHECK_LE(non_dict_backing_store_limit, array->elements()->length());
   CHECK_EQ(non_dict_backing_store_limit, Smi::ToInt(array->length()));
 
@@ -275,7 +275,7 @@ TEST(JSArrayAddingElements) {
   // change in elements_kind => map transition
   CHECK_NE(array->map(), *previous_map);
   CHECK_EQ(DICTIONARY_ELEMENTS, array->map()->elements_kind());
-  CHECK(EQUALS(array->properties(), empty_fixed_array));
+  CHECK(EQUALS(array->properties_or_hash(), empty_fixed_array));
   CHECK_LE(non_dict_backing_store_limit, array->elements()->length());
   CHECK_LE(array->elements()->length(), index);
   CHECK_EQ(index + 1, Smi::ToInt(array->length()));

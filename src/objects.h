@@ -1968,8 +1968,8 @@ class JSReceiver: public HeapObject {
   // 4) NameDictionary - This is the dictionary-mode backing store.
   //
   // This is used only in the deoptimizer and heap. Please use the
-  // above typed getters and setters to access the properties.
-  DECL_ACCESSORS(properties, Object)
+  // above typed getters to access the properties.
+  DECL_ACCESSORS(properties_or_hash, Object)
 
   inline void initialize_properties();
 

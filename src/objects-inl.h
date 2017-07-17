@@ -1087,7 +1087,7 @@ inline Object* OrderedHashMap::ValueAt(int entry) {
   return get(EntryToIndex(entry) + kValueOffset);
 }
 
-void JSReceiver::set_properties(Object* value, WriteBarrierMode mode) {
+void JSReceiver::set_properties_or_hash(Object* value, WriteBarrierMode mode) {
   Heap* heap = GetHeap();
   DCHECK_NE(value, heap->empty_property_array());
 
@@ -1095,7 +1095,7 @@ void JSReceiver::set_properties(Object* value, WriteBarrierMode mode) {
   CONDITIONAL_WRITE_BARRIER(heap, this, kPropertiesOrHashOffset, value, mode);
 }
 
-Object* JSReceiver::properties() const {
+Object* JSReceiver::properties_or_hash() const {
   return Object::cast(READ_FIELD(this, kPropertiesOrHashOffset));
 }
 
@@ -5475,13 +5475,13 @@ bool JSObject::HasIndexedInterceptor() {
 
 void JSGlobalObject::set_global_dictionary(GlobalDictionary* dictionary) {
   DCHECK(IsJSGlobalObject());
-  return set_properties(dictionary);
+  return set_properties_or_hash(dictionary);
 }
 
 GlobalDictionary* JSGlobalObject::global_dictionary() {
   DCHECK(!HasFastProperties());
   DCHECK(IsJSGlobalObject());
-  return GlobalDictionary::cast(properties());
+  return GlobalDictionary::cast(properties_or_hash());
 }
 
 
@@ -5596,13 +5596,13 @@ void JSReceiver::initialize_properties() {
 }
 
 bool JSReceiver::HasFastProperties() const {
-  DCHECK_EQ(properties()->IsDictionary(), map()->is_dictionary_map());
+  DCHECK_EQ(properties_or_hash()->IsDictionary(), map()->is_dictionary_map());
   return !map()->is_dictionary_map();
 }
 
 NameDictionary* JSReceiver::property_dictionary() const {
   DCHECK(!IsJSGlobalObject());
-  return NameDictionary::cast(properties());
+  return NameDictionary::cast(properties_or_hash());
 }
 
 // TODO(gsathya): Pass isolate directly to this function and access
@@ -5610,7 +5610,7 @@ NameDictionary* JSReceiver::property_dictionary() const {
 PropertyArray* JSReceiver::property_array() const {
   DCHECK(HasFastProperties());
 
-  Object* prop = properties();
+  Object* prop = properties_or_hash();
   if (prop->IsSmi() || prop == GetHeap()->empty_fixed_array()) {
     return GetHeap()->empty_property_array();
   }
