@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "542f9030_675c6c16",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-17T09:12:06Z",
+      "side": 1,
+      "message": "I don\u0027t think any of this change is necessary any longer since you aren\u0027t really changing how deferred source position is emitted (other than making it potentially not emitted since we don\u0027t emit nops for it any longer). Isn\u0027t the deferred_source_info_.set_invalid() on AttachOrEmitDeferredSourceInfo enough?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "dabfb7d9fe068ad1eb8ab66d357c5e68543b8359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
