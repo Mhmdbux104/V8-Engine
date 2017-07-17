@@ -1,0 +1,5 @@
+*%(basename)s:7: TypeError: Cannot read property 'Symbol(Symbol.iterator)' of undefined
+x[Symbol.iterator]
+         ^
+TypeError: Cannot read property 'Symbol(Symbol.iterator)' of undefined
+    at *%(basename)s:7:10
