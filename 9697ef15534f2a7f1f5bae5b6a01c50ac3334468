@@ -22,6 +22,30 @@
       "revId": "9697ef15534f2a7f1f5bae5b6a01c50ac3334468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52cd2e78_cd50a4bb",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-17T11:10:18Z",
+      "side": 1,
+      "message": "Agreed, but each Optional has it\u0027s own boolean field to track whether it was initialized. Here, one field is sufficient.\nThis version also saves some LOC since we only need a single emplace.\n\nBut if you want me to change it back to four individual Optional objects, I am also totally fine with that.",
+      "parentUuid": "72a065e1_7da5ce94",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 16
+      },
+      "revId": "9697ef15534f2a7f1f5bae5b6a01c50ac3334468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
