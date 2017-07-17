@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95981892_03c82a87",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-07-17T18:18:30Z",
+      "side": 1,
+      "message": "This helper function seems generic enough that other backends would use it too. Is there a suitable shared source file it can live in?",
+      "revId": "1c1b48549815ee42797a4836a4379181ae3c59e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
