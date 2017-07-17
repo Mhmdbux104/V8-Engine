@@ -136,6 +136,7 @@ class PromiseBuiltinsAssembler : public CodeStubAssembler {
 
   void InitializeFunctionContext(Node* native_context, Node* context, int len);
   Node* CreatePromiseContext(Node* native_context, int slots);
+  Node* InitPromiseContext(Node* new_context, Node* native_context, int slots);
   void PromiseFulfill(Node* context, Node* promise, Node* result,
                       v8::Promise::PromiseState status);
 
