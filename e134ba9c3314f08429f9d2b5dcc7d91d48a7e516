@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8a5d8c5_6e026230",
+        "filename": "test/mjsunit/regress/regress-744292.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-17T21:33:08Z",
+      "side": 1,
+      "message": "Can you be more specific here? Presumably this is --harmony-dynamic-import?",
+      "revId": "e134ba9c3314f08429f9d2b5dcc7d91d48a7e516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1253a42_c1f7b15a",
+        "filename": "test/mjsunit/regress/regress-744292.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-17T21:33:08Z",
+      "side": 1,
+      "message": "Is this part actually necessary for repro?",
+      "revId": "e134ba9c3314f08429f9d2b5dcc7d91d48a7e516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
