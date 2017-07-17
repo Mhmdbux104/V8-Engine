@@ -2536,6 +2536,30 @@ void InstructionSelector::VisitS128Select(Node* node) {
 
 namespace {
 
+// Tries to match 8x16 byte shuffle to scalar dup. Returns index of scalar
+// if successful.
+template <int LANES>
+bool TryMatchDup(const uint8_t* shuffle, int* index) {
+  const int kBytesPerLane = kSimd128Size / LANES;
+  // Get the first lane's worth of bytes and check that indices start at a lane
+  // boundary and are consecutive.
+  uint8_t lane0[kBytesPerLane];
+  lane0[0] = shuffle[0];
+  if (lane0[0] % kBytesPerLane != 0) return false;
+  for (int i = 1; i < kBytesPerLane; ++i) {
+    lane0[i] = shuffle[i];
+    if (lane0[i] != lane0[0] + i) return false;
+  }
+  // Now check that the other lanes are identical to lane0.
+  for (int i = 1; i < LANES; ++i) {
+    for (int j = 0; j < kBytesPerLane; j++) {
+      if (lane0[j] != shuffle[i * kBytesPerLane + j]) return false;
+    }
+  }
+  *index = lane0[0] / kBytesPerLane;
+  return true;
+}
+
 // Tries to match 8x16 byte shuffle to equivalent 32x4 word shuffle.
 bool TryMatch32x4Shuffle(const uint8_t* shuffle, uint8_t* shuffle32x4) {
   static const int kLanes = 4;
@@ -2695,10 +2719,32 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
   uint8_t mask = CanonicalizeShuffle(this, node);
   uint8_t shuffle32x4[4];
   ArmOperandGenerator g(this);
+  int index = 0;
   if (TryMatch32x4Shuffle(shuffle, shuffle32x4)) {
-    Emit(kArmS32x4Shuffle, g.DefineAsRegister(node),
-         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
-         g.UseImmediate(Pack4Lanes(shuffle32x4, mask)));
+    if (TryMatchDup<4>(shuffle, &index)) {
+      InstructionOperand src = index < 4 ? g.UseRegister(node->InputAt(0))
+                                         : g.UseRegister(node->InputAt(1));
+      Emit(kArmS128Dup, g.DefineAsRegister(node), src, g.UseImmediate(Neon32),
+           g.UseImmediate(index % 4));
+    } else {
+      Emit(kArmS32x4Shuffle, g.DefineAsRegister(node),
+           g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)),
+           g.UseImmediate(Pack4Lanes(shuffle32x4, mask)));
+    }
+    return;
+  }
+  if (TryMatchDup<8>(shuffle, &index)) {
+    InstructionOperand src = index < 8 ? g.UseRegister(node->InputAt(0))
+                                       : g.UseRegister(node->InputAt(1));
+    Emit(kArmS128Dup, g.DefineAsRegister(node), src, g.UseImmediate(Neon16),
+         g.UseImmediate(index % 8));
+    return;
+  }
+  if (TryMatchDup<16>(shuffle, &index)) {
+    InstructionOperand src = index < 16 ? g.UseRegister(node->InputAt(0))
+                                        : g.UseRegister(node->InputAt(1));
+    Emit(kArmS128Dup, g.DefineAsRegister(node), src, g.UseImmediate(Neon8),
+         g.UseImmediate(index % 16));
     return;
   }
   ArchOpcode opcode;
