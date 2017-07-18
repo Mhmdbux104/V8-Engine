@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e0c5a7c2_0f520681",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-18T16:21:14Z",
+      "side": 1,
+      "message": "Didn\u0027t see that this was only considering a small subset of the entries. The switch makes this obvious now, thanks.",
+      "parentUuid": "1d829ca4_15e5d747",
+      "range": {
+        "startLine": 866,
+        "startChar": 42,
+        "endLine": 866,
+        "endChar": 53
+      },
+      "revId": "d035efe338205399bdff147924284e69b81348ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b391aeb6_5d7e9713",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 2
