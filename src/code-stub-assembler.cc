@@ -4101,52 +4101,27 @@ Node* ToDirectStringAssembler::TryToSequential(StringPointerKind ptr_kind,
   return var_result.value();
 }
 
-void CodeStubAssembler::BranchIfCanDerefIndirectString(Node* string,
-                                                       Node* instance_type,
-                                                       Label* can_deref,
-                                                       Label* cannot_deref) {
-  CSA_ASSERT(this, IsString(string));
+void CodeStubAssembler::MaybeDerefIndirectString(Variable* var_string,
+                                                 Node* instance_type,
+                                                 Variable* var_did_something) {
+  Label deref(this), done(this, var_did_something);
   Node* representation =
       Word32And(instance_type, Int32Constant(kStringRepresentationMask));
-  GotoIf(Word32Equal(representation, Int32Constant(kThinStringTag)), can_deref);
-  GotoIf(Word32NotEqual(representation, Int32Constant(kConsStringTag)),
-         cannot_deref);
+  GotoIf(Word32Equal(representation, Int32Constant(kThinStringTag)), &deref);
+  GotoIf(Word32NotEqual(representation, Int32Constant(kConsStringTag)), &done);
   // Cons string.
-  Node* rhs = LoadObjectField(string, ConsString::kSecondOffset);
-  GotoIf(IsEmptyString(rhs), can_deref);
-  Goto(cannot_deref);
-}
+  Node* rhs = LoadObjectField(var_string->value(), ConsString::kSecondOffset);
+  GotoIf(WordEqual(rhs, EmptyStringConstant()), &deref);
+  Goto(&done);
 
-void CodeStubAssembler::DerefIndirectString(Variable* var_string,
-                                            Node* instance_type) {
-#ifdef DEBUG
-  Label can_deref(this), cannot_deref(this);
-  BranchIfCanDerefIndirectString(var_string->value(), instance_type, &can_deref,
-                                 &cannot_deref);
-  BIND(&cannot_deref);
-  DebugBreak();  // Should be able to dereference string.
-  Goto(&can_deref);
-  BIND(&can_deref);
-#endif  // DEBUG
-
+  BIND(&deref);
   STATIC_ASSERT(ThinString::kActualOffset == ConsString::kFirstOffset);
   var_string->Bind(
       LoadObjectField(var_string->value(), ThinString::kActualOffset));
-}
+  var_did_something->Bind(IntPtrConstant(1));
+  Goto(&done);
 
-void CodeStubAssembler::MaybeDerefIndirectString(Variable* var_string,
-                                                 Node* instance_type,
-                                                 Label* did_deref,
-                                                 Label* cannot_deref) {
-  Label deref(this);
-  BranchIfCanDerefIndirectString(var_string->value(), instance_type, &deref,
-                                 cannot_deref);
-
-  BIND(&deref);
-  {
-    DerefIndirectString(var_string, instance_type);
-    Goto(did_deref);
-  }
+  BIND(&done);
 }
 
 void CodeStubAssembler::MaybeDerefIndirectStrings(Variable* var_left,
@@ -4154,24 +4129,13 @@ void CodeStubAssembler::MaybeDerefIndirectStrings(Variable* var_left,
                                                   Variable* var_right,
                                                   Node* right_instance_type,
                                                   Label* did_something) {
-  Label did_nothing_left(this), did_something_left(this),
-      didnt_do_anything(this);
-  MaybeDerefIndirectString(var_left, left_instance_type, &did_something_left,
-                           &did_nothing_left);
+  VARIABLE(var_did_something, MachineType::PointerRepresentation(),
+           IntPtrConstant(0));
+  MaybeDerefIndirectString(var_left, left_instance_type, &var_did_something);
+  MaybeDerefIndirectString(var_right, right_instance_type, &var_did_something);
 
-  BIND(&did_something_left);
-  {
-    MaybeDerefIndirectString(var_right, right_instance_type, did_something,
-                             did_something);
-  }
-
-  BIND(&did_nothing_left);
-  {
-    MaybeDerefIndirectString(var_right, right_instance_type, did_something,
-                             &didnt_do_anything);
-  }
-
-  BIND(&didnt_do_anything);
+  GotoIf(WordNotEqual(var_did_something.value(), IntPtrConstant(0)),
+         did_something);
   // Fall through if neither string was an indirect string.
 }
 
@@ -4198,10 +4162,6 @@ Node* CodeStubAssembler::StringAdd(Node* context, Node* left, Node* right,
     CSA_ASSERT(this, TaggedIsSmi(left_length));
     CSA_ASSERT(this, TaggedIsSmi(right_length));
     Node* new_length = SmiAdd(left_length, right_length);
-
-    // If new length is greater than String::kMaxLength, goto runtime to
-    // throw. Note: we also need to invalidate the string length protector, so
-    // can't just throw here directly.
     GotoIf(SmiAboveOrEqual(new_length, SmiConstant(String::kMaxLength)),
            &runtime);
 
@@ -4712,8 +4672,10 @@ Node* CodeStubAssembler::ToUint32(Node* context, Node* input) {
 
 Node* CodeStubAssembler::ToString(Node* context, Node* input) {
   Label is_number(this);
-  Label runtime(this, Label::kDeferred), done(this);
+  Label runtime(this, Label::kDeferred);
   VARIABLE(result, MachineRepresentation::kTagged);
+  Label done(this, &result);
+
   GotoIf(TaggedIsSmi(input), &is_number);
 
   Node* input_map = LoadMap(input);
@@ -9331,23 +9293,21 @@ Node* CodeStubAssembler::IsDetachedBuffer(Node* buffer) {
   return IsSetWord32<JSArrayBuffer::WasNeutered>(buffer_bit_field);
 }
 
-CodeStubArguments::CodeStubArguments(
-    CodeStubAssembler* assembler, Node* argc, Node* fp,
-    CodeStubAssembler::ParameterMode param_mode, ReceiverMode receiver_mode)
+CodeStubArguments::CodeStubArguments(CodeStubAssembler* assembler, Node* argc,
+                                     Node* fp,
+                                     CodeStubAssembler::ParameterMode mode)
     : assembler_(assembler),
-      argc_mode_(param_mode),
-      receiver_mode_(receiver_mode),
+      argc_mode_(mode),
       argc_(argc),
       arguments_(nullptr),
       fp_(fp != nullptr ? fp : assembler_->LoadFramePointer()) {
   Node* offset = assembler_->ElementOffsetFromIndex(
-      argc_, PACKED_ELEMENTS, param_mode,
+      argc_, PACKED_ELEMENTS, mode,
       (StandardFrameConstants::kFixedSlotCountAboveFp - 1) * kPointerSize);
   arguments_ = assembler_->IntPtrAdd(fp_, offset);
 }
 
 Node* CodeStubArguments::GetReceiver() const {
-  DCHECK_EQ(receiver_mode_, ReceiverMode::kHasReceiver);
   return assembler_->Load(MachineType::AnyTagged(), arguments_,
                           assembler_->IntPtrConstant(kPointerSize));
 }
@@ -9425,14 +9385,8 @@ void CodeStubArguments::ForEach(
 }
 
 void CodeStubArguments::PopAndReturn(Node* value) {
-  Node* pop_count;
-  if (receiver_mode_ == ReceiverMode::kHasReceiver) {
-    pop_count = assembler_->IntPtrOrSmiAdd(
-        argc_, assembler_->IntPtrOrSmiConstant(1, argc_mode_), argc_mode_);
-  } else {
-    pop_count = argc_;
-  }
-  assembler_->PopAndReturn(pop_count, value);
+  assembler_->PopAndReturn(
+      assembler_->IntPtrAdd(argc_, assembler_->IntPtrConstant(1)), value);
 }
 
 Node* CodeStubAssembler::IsFastElementsKind(Node* elements_kind) {
