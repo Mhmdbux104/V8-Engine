@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "098ad954_32231429",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Not sure I\u0027d put the link in here, especially as the description there is a bit misleading (e.g. it states that flags are switched on/off for the remaining pattern, not the remaining subexpression).",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "789abaa1_7e1414f6",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Nit: explicit is no longer needed.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9501a833_0107ae33",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Nit: const",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5120ce40_e269cb2c",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Are these also const? It\u0027d be great to mark flags (here and elsewhere) const if possible to get a grip on where they are mutable and where they are not.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1545cc0b_9bb2ed68",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "const for both of these.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "077e3c6f_738b113f",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Nit: Why not ParseOpenParenthesis(state CHECK_FAILED)?",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d6b7cce_370db943",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "What do you think about returning nullptr here just to clarify the return value is never used in the error case? Similar to the `return ReportError(...)` pattern. Likewise at other spots.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e8db5e_6d4a2634",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Do we need to store flags in both the builder and the state? Could we set the builder flags in the cloning RegExpParserState ctor?",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10fca739_0f06e9db",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "This comment might be better at the call site.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c979d62_644f72a0",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Suggestion: either pass in flags instead of the builder or make it a const pointer.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762f2acc_1f608082",
+        "filename": "src/regexp/regexp-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "const",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab5a247a_b76f919a",
+        "filename": "src/regexp/regexp-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Nit: flags is unused.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8191a5a9_c794aa59",
+        "filename": "test/mjsunit/regexp-modifiers-dotall.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Nit: Here and other files, we now have new license header:\n\n// Copyright 2017 the V8 project authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc52488f_ffd6659e",
+        "filename": "test/mjsunit/regexp-modifiers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T16:23:48Z",
+      "side": 1,
+      "message": "Please add a few tests for nested groups and nested modifier spans.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
