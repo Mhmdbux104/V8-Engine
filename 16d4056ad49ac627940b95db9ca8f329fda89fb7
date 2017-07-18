@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e6b2691_bd162ccb",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-18T07:48:47Z",
+      "side": 1,
+      "message": "Please add a comment to all platform specific code, this is not immediately obvious what\u0027s going on here.",
+      "revId": "16d4056ad49ac627940b95db9ca8f329fda89fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
