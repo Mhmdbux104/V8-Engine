@@ -34,6 +34,24 @@
       "revId": "d75147508b0a84046d310804ececfcc4e67272e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23d84483_fee2af95",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-07-18T18:25:21Z",
+      "side": 1,
+      "message": "Ok, sgtm.",
+      "parentUuid": "78d236ef_b3022f4b",
+      "revId": "d75147508b0a84046d310804ececfcc4e67272e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
