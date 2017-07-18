@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1488f76_91eab3e3",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T20:26:58Z",
+      "side": 1,
+      "message": "as mentioned on the CL this was pulled out from, this would be a bytecode neutral change with the use of a lambda function, or the implementation of 2 separate BuildSuspendPoint() primitives. The reason it was possible before was because BuildGeneratorSuspend() was coupled with an AST node, and could therefore gain information about operations it needed to perform. But that doesn\u0027t work very well with the spec change anyways.\n\nThat said, offline, I do have a patch when adds a few extra builtins to handle the implicit awaits, so it could be refactored back into something which does have access to an AST node. Still, a lambda doesn\u0027t seem that bad to keep this as small as possible.",
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
