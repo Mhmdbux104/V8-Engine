@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3bdb5d02_e2385edd",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2fdbbb5_79e68b6f",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11404245_3c8a9373",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 22
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-18T15:49:24Z",
       "side": 1,
       "message": "Yield is overloaded. How about BuildSuspendPoint",
+      "range": {
+        "startLine": 2633,
+        "startChar": 24,
+        "endLine": 2633,
+        "endChar": 39
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a526957_bb854736",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 1,
+      "message": "sgtm, done",
+      "parentUuid": "11404245_3c8a9373",
       "range": {
         "startLine": 2633,
         "startChar": 24,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1195458f_8bc44ac2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 1,
+      "message": "Ok, fair enough (though it does lead to more changes in the bytecode test diffs)",
+      "parentUuid": "4294bcc4_281f7426",
+      "range": {
+        "startLine": 2635,
+        "startChar": 2,
+        "endLine": 2635,
+        "endChar": 63
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a4f9490_b07e036d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 22
@@ -82,6 +154,24 @@
       "writtenOn": "2017-07-18T15:49:24Z",
       "side": 1,
       "message": "Please just inline this into VisitYield (it\u0027s not used elsewhere)",
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1375983c_3021f3ca",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a4f9490_b07e036d",
       "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "4e4aa47c_6e2ddc02",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2667,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8df06f_a6494c1c",
+      "range": {
+        "startLine": 2666,
+        "startChar": 2,
+        "endLine": 2667,
+        "endChar": 0
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f088b8e7_036649aa",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 22
@@ -122,6 +236,30 @@
       "writtenOn": "2017-07-18T15:49:24Z",
       "side": 1,
       "message": "Why the changes from expr-\u003eIsInitialYield() ?",
+      "range": {
+        "startLine": 2668,
+        "startChar": 3,
+        "endLine": 2668,
+        "endChar": 23
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef897a2_121093a5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 1,
+      "message": "changed it back (but originally it was due to no longer having access to the AST node in the BuildYield helper)",
+      "parentUuid": "f088b8e7_036649aa",
       "range": {
         "startLine": 2668,
         "startChar": 3,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "968e4a96_e2e7b499",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 1,
+      "message": "Done (I\u0027ve also removed a similar typo I had added in a7e5abff3424024f8938ec5c23467f481ec34bd3 --- the `b` and `7` keys on this keyboard have broken butterfly switches which frequently don\u0027t respond, or respond too much :(()",
+      "parentUuid": "6b1f8e17_6f4009ad",
+      "range": {
+        "startLine": 3044,
+        "startChar": 14,
+        "endLine": 3044,
+        "endChar": 20
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04d229ba_5a3c98dc",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 22
@@ -177,6 +339,30 @@
       "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b4302a_4d0c1ff1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d229ba_5a3c98dc",
+      "range": {
+        "startLine": 3041,
+        "startChar": 2,
+        "endLine": 3047,
+        "endChar": 55
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

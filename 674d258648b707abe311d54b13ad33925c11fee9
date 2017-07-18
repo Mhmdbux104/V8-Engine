@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c1d43812_733097d7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 0,
+      "message": "hmm --- I\u0027m not sure what having them split in two buys us. There is no point in ToT where `BuildGeneratorSuspend()` isn\u0027t immediately followed by the label binding and BuildGeneratorResume. Essentially, BuildGeneratorSuspend is just a special return which also adds the generator save/restore logic. It\u0027s simpler to conceptualize it as a single operation, even though that operation has a few parts. There\u0027s also no point where the save and restore registers are different.\n\nFrom other comments, it sounds like you may have come to the same conclusion, but I\u0027m not 100% sure. If you really want the explicit Suspend and Resume helpers, I will add them back. I just don\u0027t believe they are really needed. For now though, I\u0027ve left it alone and just fixed up the comments around BuildSuspendPoint.",
+      "parentUuid": "87137bb7_d1ffaea4",
+      "range": {
+        "startLine": 2669,
+        "startChar": 0,
+        "endLine": 2671,
+        "endChar": 47
+      },
+      "revId": "674d258648b707abe311d54b13ad33925c11fee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6db4d812_be44feba",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 22
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-18T15:49:24Z",
       "side": 0,
       "message": "It looks like kOnExceptionRethrow is no longer used (it is only set on Await, but BuildAwait doesn\u0027t read rethrow_on_exception()). Can we just remove it and OnAbruptResume entirely? If so, could you do that as a seperate CL?",
+      "range": {
+        "startLine": 2710,
+        "startChar": 8,
+        "endLine": 2710,
+        "endChar": 36
+      },
+      "revId": "674d258648b707abe311d54b13ad33925c11fee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81decf6_098b3671",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T19:31:12Z",
+      "side": 0,
+      "message": "it\u0027s left in this CL for yield* (kNoControl), which is still desugared in the AST here (that\u0027s changed in a followup).\n\nI\u0027m happy to remove the flag in a followup to those 2 CLs.",
+      "parentUuid": "6db4d812_be44feba",
       "range": {
         "startLine": 2710,
         "startChar": 8,
