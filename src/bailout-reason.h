@@ -130,6 +130,7 @@ namespace internal {
   V(kMissingBytecodeArray, "Missing bytecode array from function")             \
   V(kNativeFunctionLiteral, "Native function literal")                         \
   V(kNeedSmiLiteral, "Need a Smi literal here")                                \
+  V(kNoBuiltinFound, "Builtin not found")                                      \
   V(kNoCasesLeft, "No cases left")                                             \
   V(kNonInitializerAssignmentToConst, "Non-initializer assignment to const")   \
   V(kNonSmiIndex, "Non-smi index")                                             \
