@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8378dcde_53349151",
+        "filename": "src/inspector/PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-18T06:42:20Z",
+      "side": 1,
+      "message": "For api.cc and the include directory we also wanted some other tests to run, e.g. browser_tests (though the comment is misleading).\n\nIf you really just want layout tests you might be better off with:\nhttps://build.chromium.org/p/tryserver.blink/builders/linux_trusty_blink_rel\n\nThe bot will be on average faster and more reliable as it only runs the layout tests.",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 61
+      },
+      "revId": "e3008b14409ae0ce2124d0a207d406bc46a7771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
