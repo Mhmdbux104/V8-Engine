@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "21b7e126_1ae26f44",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "The usage below was wrong. Now fixed.\n\nSnapshots do not *need* to be rehashed. Some snapshots *cannot* be rehashed though, for example if they include more dictionary mode objects than the global object.\n\nWhether we actually rehash after deserialization depends on this predicate, and --rehash-snapshot.",
+      "parentUuid": "dfdec1d6_fca54f44",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2eb46c91_ed667e7a",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-17T15:32:15Z",
       "side": 1,
       "message": "Is this related or a drive-by fix?",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0540009f_fb9536c2",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "This is related. Otherwise |function| is a dictionary mode object that needs rehashing.",
+      "parentUuid": "2eb46c91_ed667e7a",
       "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "d3c0bab8_03e974aa",
+        "filename": "src/js/array.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "We would have to rehash the property dictionary of this object. It looked cleaner to me to simply turn this into fast properties and instead sort the descriptor array.",
+      "parentUuid": "b502e421_d781ba5d",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c07c9e9f_93978563",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 2
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "5c147ecb_246d91d5",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c07c9e9f_93978563",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96d71c5f_bd6ed6e8",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 2
@@ -98,6 +170,24 @@
       "writtenOn": "2017-07-17T15:24:54Z",
       "side": 1,
       "message": "if (map()-\u003einstance_descriptors()-\u003eIsEmpty()) continue;",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ff38c59_e38041a0",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "Actually I also want to skip the case where we have one entry. That\u0027s sorted by definition.",
+      "parentUuid": "96d71c5f_bd6ed6e8",
       "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "f34c800f_554c75ea",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "Done.\n\nIn practice, we only serialize native contexts. We do have tests though that makes sure we can serialize any heap object this way. Adding global proxy as attached reference only makes sense for native contexts though.",
+      "parentUuid": "1b94be40_5dcfc6c1",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f47571cc_6a2eeaaa",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 2
@@ -135,6 +243,24 @@
       "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f499ea70_4f1d9314",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f47571cc_6a2eeaaa",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "41a9b02b_6f3b55e4",
+        "filename": "src/snapshot/partial-serializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "A snapshot can be rehashed if we only see hash tables that we expect, which are either empty ones that do not need rehashing, or ones we explicitly rehash after deserialization.\n\nIf we see a hash table that doesn\u0027t fit this requirement in CheckRehashability, we set this flag to false, since we don\u0027t rehash that hash table. Rehashing after deserialization would not work in that case. The flag is stored in the snapshot and can then tell the deserializer whether we can perform rehashing.\n\nI added a comment.",
+      "parentUuid": "314cfbdd_78ae2c6f",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "661afc62_ce1f79f2",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 2
@@ -184,6 +328,24 @@
       "writtenOn": "2017-07-17T15:32:15Z",
       "side": 1,
       "message": "Shouldn\u0027t this be kRehashabilityOffset?",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2e898a6_23796cad",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "Nice catch. This just coincided with 1 in the tests. I changed a test to catch this.",
+      "parentUuid": "661afc62_ce1f79f2",
       "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -207,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "5529d95a_e78ae855",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "Added a comment. We can only rehash if we see no other hash tables than the four below.",
+      "parentUuid": "cf52d64b_2d749c6f",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf1d2d66_ba288eed",
         "filename": "src/transitions.cc",
         "patchSetId": 2
@@ -224,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "b4b7b769_d790457c",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "We need to call SetKey and SetTarget because of write barriers.",
+      "parentUuid": "bf1d2d66_ba288eed",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51421d7e_fda9b06e",
         "filename": "src/transitions.cc",
         "patchSetId": 2
@@ -235,6 +433,24 @@
       "writtenOn": "2017-07-17T15:32:15Z",
       "side": 1,
       "message": "Nit: The _t suffix is a bit confusing when not used as a type name.",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac04a000_7837786a",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T07:31:33Z",
+      "side": 1,
+      "message": "renamed.",
+      "parentUuid": "51421d7e_fda9b06e",
       "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
