@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "40c9fc87_aa2c455c",
+        "filename": "src/bailout-reason.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-18T14:25:01Z",
+      "side": 1,
+      "message": "Thanks, leftover from previous version of the check.",
+      "parentUuid": "2e0becd5_8e0e36c9",
+      "revId": "951448f539dc9a442eb800c555d190999328b622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f89a3ef_48d8af18",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-18T13:58:39Z",
       "side": 1,
       "message": "For future CLs, feel free to leave out the block for very short label bodies.",
+      "revId": "951448f539dc9a442eb800c555d190999328b622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ade00d_92acf53f",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-18T14:25:01Z",
+      "side": 1,
+      "message": "Okay, thanks for the point.",
+      "parentUuid": "1f89a3ef_48d8af18",
       "revId": "951448f539dc9a442eb800c555d190999328b622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1c4b806b_2b2ee03a",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-18T14:25:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a73bb703_7ab07ae6",
+      "revId": "951448f539dc9a442eb800c555d190999328b622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ad241cb_3d5124c7",
         "filename": "src/external-reference-table.h",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "951448f539dc9a442eb800c555d190999328b622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15886c5b_659606bb",
+        "filename": "src/external-reference-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-18T14:25:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad241cb_3d5124c7",
+      "revId": "951448f539dc9a442eb800c555d190999328b622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
