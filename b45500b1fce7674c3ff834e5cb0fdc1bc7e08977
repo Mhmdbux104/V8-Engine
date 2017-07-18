@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12fdf64c_88a44b26",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-07-18T19:47:39Z",
+      "side": 1,
+      "message": "Given that is_utc is ignored, are there any funny cases where times don\u0027t \"round-trip\" properly when the timezone offset straddles a local time offset change?",
+      "revId": "b45500b1fce7674c3ff834e5cb0fdc1bc7e08977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05611871_c481eebe",
+        "filename": "src/date.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-07-18T19:47:39Z",
+      "side": 1,
+      "message": "Eesh, I\u0027m a little worried about the performance loss from the lack of caching here... Did you run any benchmarks? I\u0027d suspect that the native versions perform worse than the ICU versions since they have to make a system (or stdlib) call through the sandbox.\n\nIt may be possible to extend the caching that\u0027s done for DST offsets to this variable as well. I believe the LocalTimeOffset follows the same rules that the DaylightSavingsOffset follows--maybe we could maintain the sum of these in offset_ms, rather than just storing the DST offset there. This would be based on the assumption (not sure if it\u0027s valid) that there was no period of less than 19 days when the DST offset + local offset changed twice.",
+      "revId": "b45500b1fce7674c3ff834e5cb0fdc1bc7e08977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea279cb4_02036857",
+        "filename": "src/intl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-07-18T19:47:39Z",
+      "side": 1,
+      "message": "The ICU API sounds like a good idea as you explain in the bug, but would it be so bad to keep two Calendar instances around in the cache? Is it OK land ICU APIs for use locally--I imagine this could complicate the roll if the icu-design process changes how the surface looks.",
+      "revId": "b45500b1fce7674c3ff834e5cb0fdc1bc7e08977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
