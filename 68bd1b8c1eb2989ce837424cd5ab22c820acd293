@@ -207,6 +207,30 @@
       "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "486c4fd7_ce692204",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T18:00:33Z",
+      "side": 1,
+      "message": "I suggested adding this comment because AFAIK the OSRHelper is only use to calculate the number of stack slots to drop in the prologue. If so, I think having to initialize a helper class just for this is a bit overkill (we could just pass that value directly). It\u0027s quite possible there are other uses of it I don\u0027t know about, and I don\u0027t feel super strongly so happy to drop this TODO if you think it\u0027s best?",
+      "parentUuid": "0df18c13_5e3f0d11",
+      "range": {
+        "startLine": 650,
+        "startChar": 2,
+        "endLine": 650,
+        "endChar": 76
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
