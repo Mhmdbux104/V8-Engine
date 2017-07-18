@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "a43e2e12_9e08a3d2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4104,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-18T13:33:13Z",
+      "side": 1,
+      "message": "does this need reverting?",
+      "range": {
+        "startLine": 4104,
+        "startChar": 24,
+        "endLine": 4104,
+        "endChar": 48
+      },
+      "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "620b5d29_f325c2af",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-18T13:33:13Z",
+      "side": 1,
+      "message": "does this need reverting?",
+      "range": {
+        "startLine": 4681,
+        "startChar": 2,
+        "endLine": 4681,
+        "endChar": 7
+      },
+      "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a3a022e_31c7af72",
         "filename": "test/mjsunit/compiler/native-context-specialization-string-concat.js",
         "patchSetId": 2

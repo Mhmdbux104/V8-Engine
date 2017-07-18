@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16f2918b_4f9059c8",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-18T13:33:13Z",
+      "side": 0,
+      "message": "This seems like a nice helper to keep?",
+      "range": {
+        "startLine": 691,
+        "startChar": 23,
+        "endLine": 691,
+        "endChar": 43
+      },
+      "revId": "4c50af9358bdcbfeffa863e1104bbf9ffb70da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1cf8a5_ea92ff73",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-18T13:33:13Z",
+      "side": 0,
+      "message": "does this need reverting?",
+      "range": {
+        "startLine": 1291,
+        "startChar": 2,
+        "endLine": 1291,
+        "endChar": 11
+      },
+      "revId": "4c50af9358bdcbfeffa863e1104bbf9ffb70da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3a11dd9_6c364e64",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-18T13:33:13Z",
+      "side": 0,
+      "message": "does this need reverting?",
+      "range": {
+        "startLine": 1262,
+        "startChar": 11,
+        "endLine": 1262,
+        "endChar": 15
+      },
+      "revId": "4c50af9358bdcbfeffa863e1104bbf9ffb70da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5902c0_4f15981c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-18T13:33:13Z",
+      "side": 0,
+      "message": "does this need reverting?",
+      "range": {
+        "startLine": 1324,
+        "startChar": 13,
+        "endLine": 1324,
+        "endChar": 16
+      },
+      "revId": "4c50af9358bdcbfeffa863e1104bbf9ffb70da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
