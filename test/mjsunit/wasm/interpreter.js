@@ -33,7 +33,7 @@ function checkStack(stack, expected_lines) {
   var instance = builder.instantiate({mod: {func: func}});
   // Test that this does not mess up internal state by executing it three times.
   for (var i = 0; i < 3; ++i) {
-    var interpreted_before = %WasmNumInterpretedCalls(instance);
+    var interpreted_before = % WasmNumInterpretedCalls(instance);
     instance.exports.main();
     assertEquals(interpreted_before + 1, %WasmNumInterpretedCalls(instance));
     checkStack(stripPath(stack), [

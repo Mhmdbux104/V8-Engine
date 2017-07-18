@@ -287,6 +287,27 @@ class SourceProcessor(SourceFileProcessor):
   RELEVANT_EXTENSIONS = ['.js', '.cc', '.h', '.py', '.c',
                          '.status', '.gyp', '.gypi']
 
+  def InitRuntimeFunctionCallMatcher(self, path):
+    runtime_h_path = path + '/src/runtime/runtime.h'
+    pattern = re.compile(r'\s+F\(([^,]*),.*\)')
+    runtime_functions = []
+    with open(runtime_h_path) as f:
+      for line in f.readlines():
+        m = pattern.match(line)
+        if m:
+          #print m.group(1)
+          runtime_functions.append(m.group(1))
+    if len(runtime_functions) < 500:
+      print ("Runtime functions list is suspiciously short. "
+             "Consider updating the presubmit script.")
+      sys.exit(1)
+    str = '\%\s+(' + '|'.join(runtime_functions) + ')[\s\(]'
+    self.RUNTIME_FUNCTION_CALL_PATTERN = re.compile(str)
+
+  def RunOnPath(self, path):
+    self.InitRuntimeFunctionCallMatcher(path)
+    return super(SourceProcessor, self).RunOnPath(path)
+
   # Overwriting the one in the parent class.
   def FindFilesIn(self, path):
     if os.path.exists(path+'/.git'):
@@ -420,6 +441,11 @@ class SourceProcessor(SourceFileProcessor):
           print "%s Flag --no-always-opt should be set if " \
                 "assertUnoptimized() is used" % name
           result = False
+
+      match = self.RUNTIME_FUNCTION_CALL_PATTERN.search(contents)
+      if match:
+        print "%s has unexpected spaces in a runtime call '%s'" % (name, match.group(0))
+        result = False
     return result
 
   def ProcessFiles(self, files):
