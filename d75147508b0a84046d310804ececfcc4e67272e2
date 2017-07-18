@@ -16,6 +16,24 @@
       "revId": "d75147508b0a84046d310804ececfcc4e67272e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d236ef_b3022f4b",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-18T18:21:34Z",
+      "side": 1,
+      "message": "I wanted to be consistent with the DISALLOW_COPY_AND_ASSIGN macro. For this one, it also does not matter where to put it, but we even have a presubmit check which checks that it\u0027s in the private section.\nAlso, any fields declared after WASM_MOVE_ONLY_STRUCT would end up being private, which would be confusing if the macro is used outside of a private section.\n\nPlease write back whether you agree, or want me to remove the private qualifier here.",
+      "parentUuid": "0de8fb5d_3ceb26a7",
+      "revId": "d75147508b0a84046d310804ececfcc4e67272e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
