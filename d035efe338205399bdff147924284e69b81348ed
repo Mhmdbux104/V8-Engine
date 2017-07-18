@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a4f050ea_ce2496a6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-18T15:12:18Z",
+      "side": 1,
+      "message": "If there were an emoticon for facepalm... :)",
+      "parentUuid": "6abd5110_9fda39cb",
+      "revId": "d035efe338205399bdff147924284e69b81348ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "716a4718_082d928e",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 2
@@ -65,6 +83,30 @@
       "writtenOn": "2017-07-18T07:02:14Z",
       "side": 1,
       "message": "I think we usually have a switch or cascaded if for dispatching onto different rmodes. Is the code below always safe? E.g. target_object() is not safe to be called when rmode is RUNTIME_ENTRY.\n\nhttps://cs.chromium.org/chromium/src/v8/src/x64/assembler-x64-inl.h?type\u003dcs\u0026l\u003d363",
+      "range": {
+        "startLine": 866,
+        "startChar": 42,
+        "endLine": 866,
+        "endChar": 53
+      },
+      "revId": "d035efe338205399bdff147924284e69b81348ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d829ca4_15e5d747",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-18T15:12:18Z",
+      "side": 1,
+      "message": "It won\u0027t be RUNTIME_ENTRY, that\u0027s larger than LAST_GCED_ENUM, but point taken - a switch would be more readable.",
+      "parentUuid": "716a4718_082d928e",
       "range": {
         "startLine": 866,
         "startChar": 42,
@@ -97,6 +139,30 @@
       "revId": "d035efe338205399bdff147924284e69b81348ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a085067f_d29c8d48",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-18T15:12:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b391aeb6_5d7e9713",
+      "range": {
+        "startLine": 870,
+        "startChar": 14,
+        "endLine": 870,
+        "endChar": 25
+      },
+      "revId": "d035efe338205399bdff147924284e69b81348ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
