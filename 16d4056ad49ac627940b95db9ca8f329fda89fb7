@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d646457c_799192ce",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-07-18T11:13:55Z",
+      "side": 1,
+      "message": "Refactored out the not-obvious code into a function TailCallBuiltin.",
+      "parentUuid": "8e6b2691_bd162ccb",
+      "revId": "16d4056ad49ac627940b95db9ca8f329fda89fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d4bc7f8_7acd22d0",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 2
