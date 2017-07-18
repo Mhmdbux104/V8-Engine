@@ -57,6 +57,24 @@
       "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c22b6683_e9091ece",
+        "filename": "src/objects/map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T16:13:47Z",
+      "side": 1,
+      "message": "Thanks, that makes sense.",
+      "parentUuid": "eb703657_b6cd4b6e",
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
