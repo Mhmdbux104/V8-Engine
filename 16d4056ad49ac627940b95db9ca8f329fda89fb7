@@ -16,6 +16,108 @@
       "revId": "16d4056ad49ac627940b95db9ca8f329fda89fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4bc7f8_7acd22d0",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T09:02:37Z",
+      "side": 1,
+      "message": "Nit: ThrowTypeError also has a const char* overload.",
+      "revId": "16d4056ad49ac627940b95db9ca8f329fda89fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f219edb4_37635fb4",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T09:02:37Z",
+      "side": 1,
+      "message": "Nit: I think we could now add a IsNullOrReceiver helper to ProxiesCodeStubAssembler.",
+      "revId": "16d4056ad49ac627940b95db9ca8f329fda89fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37b75f2_30ff8605",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T09:02:37Z",
+      "side": 1,
+      "message": "Likewise, perhaps now a CodeStubAssembler::GetMethod(Node* context, Node* object, Handle\u003eName\u003e name, Label* if_null_or_undefined) helper would be useful.",
+      "revId": "16d4056ad49ac627940b95db9ca8f329fda89fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b4fdb44_1c8e3772",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T09:02:37Z",
+      "side": 1,
+      "message": "Note to self: We should really add a CSA::Call() helper for this similar to GetProperty. Doesn\u0027t have to be in this CL though.",
+      "revId": "16d4056ad49ac627940b95db9ca8f329fda89fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d65d7b_8b6a1a58",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T09:02:37Z",
+      "side": 1,
+      "message": "Also here. This pattern is spreading and it\u0027d be nice to make it explicit (with named target, new_target and argc parameters). Something for a follow-up.",
+      "revId": "16d4056ad49ac627940b95db9ca8f329fda89fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe48917d_0d7cf689",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T09:02:37Z",
+      "side": 1,
+      "message": "Maybe nice to have: If we\u0027re adding helpers for these kinds of calls to builtins, we could also assert that the called builtin is in the BUILTIN_LIST_EXTERNAL_REFS list (perhaps something like an ExternalReferenceTable::HasBuiltin helper).",
+      "revId": "16d4056ad49ac627940b95db9ca8f329fda89fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
