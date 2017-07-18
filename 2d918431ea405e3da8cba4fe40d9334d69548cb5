@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a3a022e_31c7af72",
+        "filename": "test/mjsunit/compiler/native-context-specialization-string-concat.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-18T09:56:36Z",
+      "side": 1,
+      "message": "well, not anymore.",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e2bbed_d9df259b",
+        "filename": "test/mjsunit/compiler/string-concat-try-catch.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-18T09:56:36Z",
+      "side": 1,
+      "message": "do these tests want renaming?",
+      "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
