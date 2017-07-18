@@ -1755,9 +1755,11 @@ void Heap::Scavenge() {
     for (MemoryChunk* chunk : pages) {
       base::LockGuard<base::RecursiveMutex> guard(chunk->mutex());
       RememberedSet<OLD_TO_NEW>::Iterate(
-          chunk, [this, &scavenger](Address addr) {
+          chunk,
+          [this, &scavenger](Address addr) {
             return scavenger.CheckAndScavengeObject(this, addr);
-          });
+          },
+          SlotSet::KEEP_EMPTY_BUCKETS);
       RememberedSet<OLD_TO_NEW>::IterateTyped(
           chunk,
           [this, &scavenger](SlotType type, Address host_addr, Address addr) {
@@ -1805,6 +1807,10 @@ void Heap::Scavenge() {
   new_space_->set_age_mark(new_space_->top());
 
   ArrayBufferTracker::FreeDeadInNewSpace(this);
+
+  RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(this, [](MemoryChunk* chunk) {
+    RememberedSet<OLD_TO_NEW>::PreFreeEmptyBuckets(chunk);
+  });
 
   // Update how much has survived scavenge.
   DCHECK_GE(PromotedSpaceSizeOfObjects(), survived_watermark);
