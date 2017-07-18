@@ -139,14 +139,19 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildNewLocalWithContext(Scope* scope);
 
   void BuildGeneratorPrologue();
-  void BuildGeneratorSuspend(Suspend* expr, Register value,
-                             RegisterList registers_to_save);
-  void BuildGeneratorResume(Suspend* expr, RegisterList registers_to_restore);
-  void BuildAbruptResume(Suspend* expr);
+
+  void BuildSuspendPoint(
+      int suspend_id, Register result,
+      RegisterList registers = RegisterList(Register::invalid_value()));
+  void BuildAwait(
+      int suspend_id, int position, Register operand,
+      RegisterList registers = RegisterList(Register::invalid_value()));
+
   void BuildGetIterator(Expression* iterable, IteratorType hint,
                         FeedbackSlot load_slot, FeedbackSlot call_slot,
                         FeedbackSlot async_load_slot,
                         FeedbackSlot async_call_slot);
+  void BuildAsyncGeneratorResumeReturn(Suspend* expr, Register input);
 
   void VisitArgumentsObject(Variable* variable);
   void VisitRestArgumentsArray(Variable* rest);
@@ -268,6 +273,11 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   }
   inline void set_catch_prediction(HandlerTable::CatchPrediction value) {
     catch_prediction_ = value;
+  }
+
+  inline bool is_await_uncaught() const {
+    DCHECK(catch_prediction_ != HandlerTable::UNCAUGHT);
+    return catch_prediction_ == HandlerTable::ASYNC_AWAIT;
   }
 
   Zone* zone_;
