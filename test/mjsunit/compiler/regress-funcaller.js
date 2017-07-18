@@ -42,27 +42,6 @@ A.prototype.g = gee;
 
 var o = new A();
 
-for (var i=0; i<5; i++) {
-  o.g(i);
-}
-%OptimizeFunctionOnNextCall(o.g);
-assertEquals(gee, o.g(0));
-assertEquals(null, o.g(1));
-
-// Test when called from another function.
-function hej(x) {
-  if (x == 0) return o.g(x);
-  if (x == 1) return o.g(x);
-  return o.g(x);
-}
-
-for (var j=0; j<5; j++) {
-  hej(j);
-}
-%OptimizeFunctionOnNextCall(hej);
-assertEquals(gee, hej(0));
-assertEquals(hej, hej(1));
-
 // Test when called from eval.
 function from_eval(x) {
   if (x == 0) return eval("o.g(x);");
