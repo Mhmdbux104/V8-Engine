@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f1222221_852bcb3d",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-18T12:09:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0dc4c04b_a6d9bf66",
+      "revId": "bc916cfb71d3a2af826cd84008cb1e11e9050448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c40ffa6f_941e8749",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-17T14:39:56Z",
       "side": 1,
       "message": "Nit: If something in formatting throws, maybe we should just return a marker string that signals failure and lets us know where to debug. Accessing error.stack will just recursively call into this function, right?",
+      "revId": "bc916cfb71d3a2af826cd84008cb1e11e9050448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad96418b_a86d0a7d",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-18T12:09:02Z",
+      "side": 1,
+      "message": "grr now I committed too early... didn\u0027t see the nits.\n\nWhen called recursively we will not prepareStackTrace again, and thus get the default stack trace back (I used this several times to handle bugs during the development of prepareStackTrace)",
+      "parentUuid": "c40ffa6f_941e8749",
       "revId": "bc916cfb71d3a2af826cd84008cb1e11e9050448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
