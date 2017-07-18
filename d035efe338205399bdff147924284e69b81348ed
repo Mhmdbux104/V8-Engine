@@ -33,6 +33,70 @@
       "revId": "d035efe338205399bdff147924284e69b81348ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6abd5110_9fda39cb",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-18T07:02:14Z",
+      "side": 1,
+      "message": "+1 :)",
+      "parentUuid": "814e5bd1_469cc02d",
+      "revId": "d035efe338205399bdff147924284e69b81348ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716a4718_082d928e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-18T07:02:14Z",
+      "side": 1,
+      "message": "I think we usually have a switch or cascaded if for dispatching onto different rmodes. Is the code below always safe? E.g. target_object() is not safe to be called when rmode is RUNTIME_ENTRY.\n\nhttps://cs.chromium.org/chromium/src/v8/src/x64/assembler-x64-inl.h?type\u003dcs\u0026l\u003d363",
+      "range": {
+        "startLine": 866,
+        "startChar": 42,
+        "endLine": 866,
+        "endChar": 53
+      },
+      "revId": "d035efe338205399bdff147924284e69b81348ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b391aeb6_5d7e9713",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-18T07:02:14Z",
+      "side": 1,
+      "message": "Reverse the condition: It is only safe to HeapObject::cast(target) after we established that target is not a Smi.",
+      "range": {
+        "startLine": 870,
+        "startChar": 14,
+        "endLine": 870,
+        "endChar": 25
+      },
+      "revId": "d035efe338205399bdff147924284e69b81348ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
