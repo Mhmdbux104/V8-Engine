@@ -22,6 +22,23 @@
       "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9827f49f_7efa3f23",
+        "filename": "src/objects/map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-18T12:21:53Z",
+      "side": 1,
+      "message": "Is there a case where `kIsConstructor` would be set, but not `kHasPrototypeSlot`? Just wondering",
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
