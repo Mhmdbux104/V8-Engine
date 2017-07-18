@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e36eb1a6_06d947d3",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5614,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-18T06:59:40Z",
+      "side": 1,
+      "message": "yup, this seems to make the contract quite clear!",
+      "revId": "7a27703aefb293caa301f2c4055c69daa71ebf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
