@@ -194,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "e15a4678_33533f19",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-18T09:49:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ff38c59_e38041a0",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b94be40_5dcfc6c1",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 2
@@ -332,6 +350,24 @@
       "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e994f5d_6029b61e",
+        "filename": "src/snapshot/partial-serializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-18T09:49:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a9b02b_6f3b55e4",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
