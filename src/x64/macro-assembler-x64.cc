@@ -596,6 +596,12 @@ void MacroAssembler::TailCallStub(CodeStub* stub) {
   Jump(stub->GetCode(), RelocInfo::CODE_TARGET);
 }
 
+void MacroAssembler::TailCallBuiltin(Builtins::Name name) {
+  Load(rcx, ExternalReference(name, isolate()));
+  leap(rcx, FieldOperand(rcx, Code::kHeaderSize));
+  jmp(rcx);
+}
+
 bool TurboAssembler::AllowThisStubCall(CodeStub* stub) {
   return has_frame() || !stub->SometimesSetsUpAFrame();
 }

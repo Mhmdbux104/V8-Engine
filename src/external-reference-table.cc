@@ -373,7 +373,8 @@ void ExternalReferenceTable::AddBuiltins(Isolate* isolate) {
 #define BUILTIN_LIST_EXTERNAL_REFS(DEF) \
   BUILTIN_LIST_C(DEF)                   \
   BUILTIN_LIST_A(DEF)                   \
-  DEF(CallProxy)
+  DEF(CallProxy)                        \
+  DEF(ConstructProxy)
 #define DEF_ENTRY(Name, ...) {Builtins::k##Name, "Builtin_" #Name},
       BUILTIN_LIST_EXTERNAL_REFS(DEF_ENTRY)
 #undef DEF_ENTRY
