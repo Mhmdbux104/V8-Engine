@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68478310_d6006215",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-18T17:46:01Z",
+      "side": 1,
+      "message": "Let\u0027s use base::LockGuard here.",
+      "range": {
+        "startLine": 1745,
+        "startChar": 4,
+        "endLine": 1745,
+        "endChar": 27
+      },
+      "revId": "89c5376f0912cee184c1da5be75aebdd9bced910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
