@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2fab38e_d389b97b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-18T18:46:03Z",
+      "side": 1,
+      "message": "Should we abort here?",
+      "range": {
+        "startLine": 407,
+        "startChar": 7,
+        "endLine": 407,
+        "endChar": 32
+      },
+      "revId": "9fc3d5ce458a817fe393df342fdc8b97f415013f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8812f80_70fe7927",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-18T18:46:03Z",
+      "side": 1,
+      "message": "nit: newline and short description on what will happen after the object has been added, i.e., we will print the retaining path on full GCs.",
+      "range": {
+        "startLine": 1473,
+        "startChar": 7,
+        "endLine": 1473,
+        "endChar": 29
+      },
+      "revId": "9fc3d5ce458a817fe393df342fdc8b97f415013f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8cc5eba_e85223e6",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-18T18:46:03Z",
+      "side": 1,
+      "message": "nit: newline",
+      "range": {
+        "startLine": 2102,
+        "startChar": 9,
+        "endLine": 2102,
+        "endChar": 10
+      },
+      "revId": "9fc3d5ce458a817fe393df342fdc8b97f415013f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
