@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87137bb7_d1ffaea4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 0,
+      "message": "There was a reason these functions were split in two, it was to make it clear where the suspend logic is and where the resume logic sits, and what registers are used by each. Personally I would rather keep these split and add add a separate wrapper which does: \n      BuildGeneratorSuspend(expr, output, registers);\n      builder()-\u003eBind(generator_jump_table_,\n                      static_cast\u003cint\u003e(expr-\u003esuspend_id()));\n      // Upon resume, we continue here.\n      BuildGeneratorResume(expr, registers);",
+      "range": {
+        "startLine": 2669,
+        "startChar": 0,
+        "endLine": 2671,
+        "endChar": 47
+      },
+      "revId": "674d258648b707abe311d54b13ad33925c11fee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db4d812_be44feba",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 0,
+      "message": "It looks like kOnExceptionRethrow is no longer used (it is only set on Await, but BuildAwait doesn\u0027t read rethrow_on_exception()). Can we just remove it and OnAbruptResume entirely? If so, could you do that as a seperate CL?",
+      "range": {
+        "startLine": 2710,
+        "startChar": 8,
+        "endLine": 2710,
+        "endChar": 36
+      },
+      "revId": "674d258648b707abe311d54b13ad33925c11fee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

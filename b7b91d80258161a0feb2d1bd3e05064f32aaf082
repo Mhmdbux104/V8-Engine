@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2fdbbb5_79e68b6f",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 1,
+      "message": "Please don\u0027t increment the suspend count implicilty like this. Make it explicit in the AST node that the node has more than one suspend count and add getters for the suspend ids rather than implicitly using suspend_id and suspend_id+1 in bytecode generator.",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11404245_3c8a9373",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 1,
+      "message": "Yield is overloaded. How about BuildSuspendPoint",
+      "range": {
+        "startLine": 2633,
+        "startChar": 24,
+        "endLine": 2633,
+        "endChar": 39
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4294bcc4_281f7426",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 1,
+      "message": "I guess it\u0027s trying to remove the result register from the suspended registers, however it seems pretty hacky and I\u0027m not keen on it. At the very least, please make this a seperate CL since it\u0027s unrelated to this change (although I would still probably push against it).",
+      "range": {
+        "startLine": 2635,
+        "startChar": 2,
+        "endLine": 2635,
+        "endChar": 63
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4f9490_b07e036d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 1,
+      "message": "Please just inline this into VisitYield (it\u0027s not used elsewhere)",
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df8df06f_a6494c1c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2667,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 1,
+      "message": "Remove this (it\u0027s unused)",
+      "range": {
+        "startLine": 2666,
+        "startChar": 2,
+        "endLine": 2667,
+        "endChar": 0
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f088b8e7_036649aa",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 1,
+      "message": "Why the changes from expr-\u003eIsInitialYield() ?",
+      "range": {
+        "startLine": 2668,
+        "startChar": 3,
+        "endLine": 2668,
+        "endChar": 23
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b1f8e17_6f4009ad",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 1,
+      "message": "debug",
+      "range": {
+        "startLine": 3044,
+        "startChar": 14,
+        "endLine": 3044,
+        "endChar": 20
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d229ba_5a3c98dc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T15:49:24Z",
+      "side": 1,
+      "message": "This should live in BuildAwait shouldn\u0027t it? we rely on that invariant there for choosing the correct await_builtin_context_index even if visiting a yield in async generators",
+      "range": {
+        "startLine": 3041,
+        "startChar": 2,
+        "endLine": 3047,
+        "endChar": 55
+      },
+      "revId": "b7b91d80258161a0feb2d1bd3e05064f32aaf082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
