@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e129c010_56c95e09",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-18T17:06:08Z",
+      "side": 1,
+      "message": "Oh, Sure, sorry. It seems I was doing it, then interrupted for some reason, and did not finish though I thought it was. It\u0027s fixed in this patch :)",
+      "parentUuid": "7db1ce2a_42f7550b",
+      "range": {
+        "startLine": 529,
+        "startChar": 2,
+        "endLine": 529,
+        "endChar": 31
+      },
+      "revId": "31b77bae75f00d21fe4c98196bc0e4506f2329b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7801c3b_f1772322",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 26
