@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48700f2f_0d5f362d",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2707,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-07-18T09:21:31Z",
+      "side": 1,
+      "message": "This solution is good in the terms it simplifies the code. However, I don\u0027t like these macros since they rely that variable L and offset are defined. Please rewrite these macros as private inline functions with the same body.",
+      "revId": "8454ad6609867c23ab857ac3628964f7221510eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
