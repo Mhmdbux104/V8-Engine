@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c3b7a91_4dd0a2f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-07-18T06:36:48Z",
+      "side": 1,
+      "message": "Trailing space in description.",
+      "revId": "d035efe338205399bdff147924284e69b81348ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "814e5bd1_469cc02d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-07-18T06:36:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be called somewhere?",
+      "revId": "d035efe338205399bdff147924284e69b81348ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
