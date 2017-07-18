@@ -34,6 +34,24 @@
       "revId": "d1c7921d3868af5d97a2462aad9b05a918bc4ef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0245a7a_ce4c8020",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T05:47:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer strcmp(...) \u003d\u003d 0. And having brackets around if-body if it\u0027s not on the same line.\n\nOtherwise LGTM.",
+      "parentUuid": "190cdf0d_332cc639",
+      "revId": "d1c7921d3868af5d97a2462aad9b05a918bc4ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
