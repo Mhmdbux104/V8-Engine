@@ -39,6 +39,24 @@
       "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb703657_b6cd4b6e",
+        "filename": "src/objects/map.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-18T16:03:41Z",
+      "side": 1,
+      "message": "kIsConstructor does imply kHasPrototypeSlot but not the other way round.\nGenerator methods are not constructible but have writable prototype and we use the slot for storing initial map of the generator objects.",
+      "parentUuid": "9827f49f_7efa3f23",
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
