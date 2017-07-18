@@ -2630,48 +2630,25 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
   }
 }
 
-void BytecodeGenerator::BuildGeneratorSuspend(Suspend* expr, Register value,
-                                              RegisterList registers_to_save) {
-  RegisterAllocationScope register_scope(this);
+void BytecodeGenerator::BuildSuspendPoint(int suspend_id, Register result,
+                                          RegisterList registers) {
+  if (!registers.first_register().is_valid()) {
+    registers = RegisterList(0, register_allocator()->next_register_index());
+  }
 
   // Save context, registers, and state. Then return.
   builder()
-      ->LoadLiteral(Smi::FromInt(expr->suspend_id()))
-      .SuspendGenerator(generator_object_, registers_to_save);
+      ->LoadLiteral(Smi::FromInt(suspend_id))
+      .SuspendGenerator(generator_object_, registers)
+      .LoadAccumulatorWithRegister(result);
 
-  if (expr->IsInitialYield() || !expr->IsYield()) {
-    builder()->LoadAccumulatorWithRegister(value);
-  } else if (IsAsyncGeneratorFunction(function_kind())) {
-    // AsyncGenerator yields (with the exception of the initial yield)
-    // delegate to AsyncGeneratorResolve(), implemented via the runtime call
-    // below.
-    RegisterList args = register_allocator()->NewRegisterList(3);
-    builder()
-        ->MoveRegister(generator_object_, args[0])
-        .MoveRegister(value, args[1])
-        .LoadFalse()
-        .StoreAccumulatorInRegister(args[2])
-        .CallRuntime(Runtime::kInlineAsyncGeneratorResolve, args);
-  } else {
-    // Generator yields (with the exception of the initial yield) wrap the
-    // value into IteratorResult.
-    RegisterList args = register_allocator()->NewRegisterList(2);
-    builder()
-        ->MoveRegister(value, args[0])
-        .LoadFalse()
-        .StoreAccumulatorInRegister(args[1])
-        .CallRuntime(Runtime::kInlineCreateIterResultObject, args);
-  }
   builder()->SetReturnPosition(kNoSourcePosition, info()->literal());
   builder()->Return();  // Hard return (ignore any finally blocks).
-}
 
-void BytecodeGenerator::BuildGeneratorResume(
-    Suspend* expr, RegisterList registers_to_restore) {
-  RegisterAllocationScope register_scope(this);
+  builder()->Bind(generator_jump_table_, suspend_id);
 
   // Clobbers all registers.
-  builder()->RestoreGeneratorRegisters(generator_object_, registers_to_restore);
+  builder()->RestoreGeneratorRegisters(generator_object_, registers);
 
   // Update state to indicate that we have finished resuming. Loop headers
   // rely on this.
@@ -2685,14 +2662,52 @@ void BytecodeGenerator::BuildGeneratorResume(
                          generator_object_);
 }
 
-void BytecodeGenerator::BuildAbruptResume(Suspend* expr) {
-  RegisterAllocationScope register_scope(this);
+void BytecodeGenerator::VisitYield(Yield* expr) {
+  builder()->SetExpressionPosition(expr);
+  RegisterList registers(0, register_allocator()->next_register_index());
+  Register operand = VisitForRegisterValue(expr->expression());
 
-  Register input = register_allocator()->NewRegister();
-  builder()->StoreAccumulatorInRegister(input);
+  if (!expr->IsInitialYield()) {
+    RegisterAllocationScope register_scope(this);
+    if (IsAsyncGeneratorFunction(function_kind())) {
+      // AsyncGenerator yields (with the exception of the initial yield)
+      // delegate to AsyncGeneratorResolve(), implemented via the runtime call
+      // below.
+      RegisterList args = register_allocator()->NewRegisterList(3);
+      builder()
+          ->MoveRegister(generator_object_, args[0])
+          .MoveRegister(operand, args[1])
+          .LoadFalse()
+          .StoreAccumulatorInRegister(args[2])
+          .CallRuntime(Runtime::kInlineAsyncGeneratorResolve, args)
+          .StoreAccumulatorInRegister(operand);
+    } else {
+      // Generator yields (with the exception of the initial yield) wrap the
+      // value into IteratorResult.
+      RegisterList args = register_allocator()->NewRegisterList(2);
+      builder()
+          ->MoveRegister(operand, args[0])
+          .LoadFalse()
+          .StoreAccumulatorInRegister(args[1])
+          .CallRuntime(Runtime::kInlineCreateIterResultObject, args)
+          .StoreAccumulatorInRegister(operand);
+    }
+  }
 
-  builder()->CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
-                         generator_object_);
+  BuildSuspendPoint(expr->suspend_id(), operand, registers);
+
+  // TODO(caitp): remove once yield* desugaring for async generators is handled
+  // in BytecodeGenerator.
+  if (expr->on_abrupt_resume() == Yield::kNoControl) {
+    DCHECK(IsAsyncGeneratorFunction(function_kind()));
+    return;
+  }
+
+  // At this point, the generator has been resumed, with the sent value in the
+  // accumulator.
+  Register input = operand;
+  builder()->StoreAccumulatorInRegister(input).CallRuntime(
+      Runtime::kInlineGeneratorGetResumeMode, generator_object_);
 
   // Now dispatch on resume mode.
   STATIC_ASSERT(JSGeneratorObject::kNext + 1 == JSGeneratorObject::kReturn);
@@ -2707,11 +2722,7 @@ void BytecodeGenerator::BuildAbruptResume(Suspend* expr) {
     // JSGeneratorObject::kThrow.
     builder()->SetExpressionPosition(expr);
     builder()->LoadAccumulatorWithRegister(input);
-    if (expr->rethrow_on_exception()) {
-      builder()->ReThrow();
-    } else {
-      builder()->Throw();
-    }
+    builder()->Throw();
   }
 
   {
@@ -2731,22 +2742,6 @@ void BytecodeGenerator::BuildAbruptResume(Suspend* expr) {
     builder()->Bind(jump_table, JSGeneratorObject::kNext);
     builder()->LoadAccumulatorWithRegister(input);
   }
-}
-
-void BytecodeGenerator::VisitYield(Yield* expr) {
-  RegisterList registers(0, register_allocator()->next_register_index());
-
-  {
-    RegisterAllocationScope scope(this);
-    builder()->SetExpressionPosition(expr);
-    Register value = VisitForRegisterValue(expr->expression());
-
-    BuildGeneratorSuspend(expr, value, registers);
-  }
-  builder()->Bind(generator_jump_table_, static_cast<int>(expr->suspend_id()));
-  // Upon resume, we continue here.
-  BuildGeneratorResume(expr, registers);
-  if (expr->on_abrupt_resume() != Suspend::kNoControl) BuildAbruptResume(expr);
 }
 
 // Desugaring of (yield* iterable)
@@ -2948,12 +2943,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
       loop.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
 
       // Suspend the current generator.
-      RegisterList registers(0, register_allocator()->next_register_index());
-      BuildGeneratorSuspend(expr, output, registers);
-      builder()->Bind(generator_jump_table_,
-                      static_cast<int>(expr->suspend_id()));
-      // Upon resume, we continue here.
-      BuildGeneratorResume(expr, registers);
+      BuildSuspendPoint(expr->suspend_id(), output);
       builder()->StoreAccumulatorInRegister(input);
       builder()
           ->CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
@@ -2993,9 +2983,8 @@ void BytecodeGenerator::VisitAwait(Await* expr) {
   DCHECK(catch_prediction() != HandlerTable::UNCAUGHT);
 
   builder()->SetExpressionPosition(expr);
+  RegisterList registers(0, register_allocator()->next_register_index());
   Register operand = VisitForRegisterValue(expr->expression());
-  RegisterList registers(0, operand.index());
-
   {
     // Await(operand) and suspend.
     RegisterAllocationScope register_scope(this);
@@ -3032,14 +3021,9 @@ void BytecodeGenerator::VisitAwait(Await* expr) {
     builder()
         ->CallJSRuntime(await_builtin_context_index, args)
         .StoreAccumulatorInRegister(operand);
-
-    BuildGeneratorSuspend(expr, operand, registers);
   }
 
-  builder()->Bind(generator_jump_table_, static_cast<int>(expr->suspend_id()));
-
-  // Upon resume, we continue here, with received value in accumulator.
-  BuildGeneratorResume(expr, registers);
+  BuildSuspendPoint(expr->suspend_id(), operand, registers);
 
   Register input = register_allocator()->NewRegister();
   Register resume_mode = register_allocator()->NewRegister();
