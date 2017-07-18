@@ -229,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "5fedd715_d4599ca0",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T07:59:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f34c800f_554c75ea",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f47571cc_6a2eeaaa",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 2
@@ -416,6 +434,24 @@
       "side": 1,
       "message": "We need to call SetKey and SetTarget because of write barriers.",
       "parentUuid": "bf1d2d66_ba288eed",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a139cb03_6e48980f",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-18T07:59:33Z",
+      "side": 1,
+      "message": "Hmm, we could also qsort and then loop over the range creating one write barrier per key/target for n barriers instead of O(n^2). \n\nAnyway, I don\u0027t want to nitpick especially since I expect the arrays are fairly small in practice(?) I\u0027ll leave this up to you.",
+      "parentUuid": "b4b7b769_d790457c",
       "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
