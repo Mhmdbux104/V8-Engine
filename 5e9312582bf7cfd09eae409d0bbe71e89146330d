@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d35c7763_5d0c60ae",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-18T13:56:51Z",
+      "side": 1,
+      "message": "FYI: This comes from here:\nhttps://cs.chromium.org/chromium/src/tools/mb/mb_config.pyl?q\u003dmb_c\u0026sq\u003dpackage:chromium\u0026l\u003d1906\n\nI\u0027ll split up the two args as soon as I have too, i.e. when adding a clusterfuzz builder.",
+      "revId": "5e9312582bf7cfd09eae409d0bbe71e89146330d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
