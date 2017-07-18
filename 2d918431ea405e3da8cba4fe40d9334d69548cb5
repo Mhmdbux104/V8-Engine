@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "029f881a_00f0e9fa",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4104,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T14:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a43e2e12_9e08a3d2",
+      "range": {
+        "startLine": 4104,
+        "startChar": 24,
+        "endLine": 4104,
+        "endChar": 48
+      },
+      "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "620b5d29_f325c2af",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c9f4869_b413068a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T14:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620b5d29_f325c2af",
+      "range": {
+        "startLine": 4681,
+        "startChar": 2,
+        "endLine": 4681,
+        "endChar": 7
+      },
+      "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7a2d26bf_c7441cbb",
+        "filename": "test/mjsunit/compiler/native-context-specialization-string-concat.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T14:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3a022e_31c7af72",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4e2bbed_d9df259b",
         "filename": "test/mjsunit/compiler/string-concat-try-catch.js",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2017-07-18T09:56:36Z",
       "side": 1,
       "message": "do these tests want renaming?",
+      "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4aaaed3_060b0b38",
+        "filename": "test/mjsunit/compiler/string-concat-try-catch.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-18T14:54:00Z",
+      "side": 1,
+      "message": "I don\u0027t think so, they still deal with string concatination even if there isn\u0027t a bytecode / operator with this name.",
+      "parentUuid": "e4e2bbed_d9df259b",
       "revId": "2d918431ea405e3da8cba4fe40d9334d69548cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
