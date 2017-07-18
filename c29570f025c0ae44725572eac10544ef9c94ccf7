@@ -458,6 +458,24 @@
     },
     {
       "key": {
+        "uuid": "59b4ba61_864bf030",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-18T08:19:20Z",
+      "side": 1,
+      "message": "It\u0027s mostly small arrays, and having actually tried this, the resulting code is not a lot shorter, but is uglier in that we have to use direct offsets into the underlying FixedArray.",
+      "parentUuid": "a139cb03_6e48980f",
+      "revId": "c29570f025c0ae44725572eac10544ef9c94ccf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51421d7e_fda9b06e",
         "filename": "src/transitions.cc",
         "patchSetId": 2
