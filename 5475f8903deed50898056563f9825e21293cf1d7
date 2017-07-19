@@ -16,6 +16,24 @@
       "revId": "5475f8903deed50898056563f9825e21293cf1d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e7c7cb_89103667",
+        "filename": "src/compiler/instruction.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-19T21:44:37Z",
+      "side": 1,
+      "message": "No, I wanted it in, but we can separate it in its own CL. Makes debugging easier whenever you need to materialize an InstructionOperand in the debugger.",
+      "parentUuid": "63dbc804_b469f6d0",
+      "revId": "5475f8903deed50898056563f9825e21293cf1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
