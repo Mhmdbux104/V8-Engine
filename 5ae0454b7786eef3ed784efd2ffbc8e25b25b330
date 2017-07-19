@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "825dbdab_1fd56e73",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-19T02:45:36Z",
+      "side": 1,
+      "message": "nit: s/inital/initial/",
+      "range": {
+        "startLine": 715,
+        "startChar": 5,
+        "endLine": 715,
+        "endChar": 11
+      },
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2508e6e_24c7d21c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-19T02:45:36Z",
+      "side": 1,
+      "message": "naming nit: I\u0027d prefer to call this \"MapHasPrototypeSlot\".",
+      "range": {
+        "startLine": 3317,
+        "startChar": 25,
+        "endLine": 3317,
+        "endChar": 44
+      },
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12bd8d5b_92d0ab8c",
         "filename": "src/objects.cc",
         "patchSetId": 5
@@ -18,6 +64,76 @@
         "startChar": 47,
         "endLine": 1306,
         "endChar": 70
+      },
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f61af84_cd20fe16",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-19T02:45:36Z",
+      "side": 1,
+      "message": "Introducing another instance type for this seems rather heavyweight, so I\u0027m fine with the bool parameter. How about renaming it to \"function_has_prototye_slot\" to make it a bit clearer from the signature what it\u0027s for? You could also extend the comment in objects.h with something like:\n// The |function_has_prototype_slot| parameter is only needed for\n// JSFunction objects.",
+      "parentUuid": "12bd8d5b_92d0ab8c",
+      "range": {
+        "startLine": 1306,
+        "startChar": 47,
+        "endLine": 1306,
+        "endChar": 70
+      },
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b18426_312b40d2",
+        "filename": "src/objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5292,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-19T02:45:36Z",
+      "side": 1,
+      "message": "nit: s/has/have/",
+      "range": {
+        "startLine": 5292,
+        "startChar": 16,
+        "endLine": 5292,
+        "endChar": 19
+      },
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "575ee868_e6cba2fe",
+        "filename": "src/objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5293,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-19T02:45:36Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 5293,
+        "startChar": 0,
+        "endLine": 5293,
+        "endChar": 29
       },
       "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
