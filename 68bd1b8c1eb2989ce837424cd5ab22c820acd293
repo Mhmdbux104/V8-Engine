@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "46944500_0c643937",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-19T15:49:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37983bd2_b385e14d",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 20
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed51e2e0_19023fb1",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 31
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I think if I understood correctly that the OSREntryPoint is always a LoopHeader offset.\nBut I don\u0027t rely on this assumption. I need to peel the loops, which I do by generating code from OSREntryPoint until the jumpLoop of the loop containing the loop containing the OSREntryPoint. Then I rewind everything to the LoopHeader offset that the JumpLoop I have just mentioned pointed to. And since I kind of pretend I am generating code from this LoopHeader offset, I need to restore some iterators (including exception handlers index) as they were (\u003dwould have been) when visiting this offset normally.\n\nDid I understand your question well?\n\nIf some further details are needed here: https://docs.google.com/document/d/1aaz8zvGCPMbPwc0wDF76-e_pGfxmxCCxCmO3FYSYaT8/edit?ts\u003d596c9311# please let me know :)",
       "parentUuid": "ed51e2e0_19023fb1",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 657,
+        "endChar": 46
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f494d99f_fa774346",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-19T15:49:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c70a5731_ff302df3",
       "range": {
         "startLine": 657,
         "startChar": 0,
@@ -390,6 +438,30 @@
       "side": 1,
       "message": "If I remember well something like this was suggested by Ross, to get rid of the OSR Helper when we\u0027re optimising from Ignition (and not from the AST Graph Builder).\nLet\u0027s say I drop this TODO, and ask Ross if I should keep it, in which case I\u0027ll put it again.\n\nEdit: So I\u0027ll leave it, and if you think it is better to drop it, then I\u0027ll remove it.",
       "parentUuid": "0df18c13_5e3f0d11",
+      "range": {
+        "startLine": 650,
+        "startChar": 2,
+        "endLine": 650,
+        "endChar": 76
+      },
+      "revId": "68bd1b8c1eb2989ce837424cd5ab22c820acd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03ee561b_2aafbe45",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-19T15:49:56Z",
+      "side": 1,
+      "message": "I vote for dropping the TODO.",
+      "parentUuid": "d6cd94b5_46efc1b8",
       "range": {
         "startLine": 650,
         "startChar": 2,
