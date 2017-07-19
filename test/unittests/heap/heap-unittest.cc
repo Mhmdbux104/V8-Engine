@@ -64,7 +64,7 @@ TEST(Heap, MaxHeapGrowingFactor) {
 
 TEST(Heap, SemiSpaceSize) {
   uint64_t configurations[][2] = {
-      {0, i::Heap::kPointerMultiplier * (Page::kPageSize / KB)},
+      {0, 1 * i::Heap::kPointerMultiplier * (Page::kPageSize / KB)},
       {512 * i::MB, i::Heap::kPointerMultiplier * (Page::kPageSize / KB)},
       {1 * i::GB, i::Heap::kPointerMultiplier * (6 * Page::kPageSize / KB)},
       {2 * static_cast<uint64_t>(i::GB), i::Heap::kMaxSemiSpaceSizeInKB},
