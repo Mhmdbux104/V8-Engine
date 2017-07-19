@@ -1614,7 +1614,7 @@ class Heap {
 
   static const int kInitialFeedbackCapacity = 256;
 
-  static const int kMaxScavengerTasks = 1;
+  static const int kMaxScavengerTasks = 8;
 
   Heap();
 
