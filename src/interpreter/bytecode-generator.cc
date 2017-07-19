@@ -2126,6 +2126,18 @@ void BytecodeGenerator::VisitVariableProxy(VariableProxy* proxy) {
 void BytecodeGenerator::BuildVariableLoad(Variable* variable, FeedbackSlot slot,
                                           HoleCheckMode hole_check_mode,
                                           TypeofMode typeof_mode) {
+  if (IsResumableFunction(function_kind()) &&
+      variable == closure_scope()->generator_object_var()) {
+    // TODO(caitp): remove hack once references to the generator object
+    // variable have been removed from the Parser.
+    DCHECK(generator_object_.is_valid());
+    builder()->LoadAccumulatorWithRegister(generator_object_);
+    if (hole_check_mode == HoleCheckMode::kRequired) {
+      BuildThrowIfHole(variable);
+    }
+    return;
+  }
+
   switch (variable->location()) {
     case VariableLocation::LOCAL: {
       Register source(builder()->Local(variable->index()));
@@ -4045,8 +4057,6 @@ void BytecodeGenerator::BuildGeneratorObjectVariableInitialization() {
       .MoveRegister(builder()->Receiver(), args[1])
       .CallRuntime(Runtime::kInlineCreateJSGeneratorObject, args)
       .StoreAccumulatorInRegister(generator_object_);
-  BuildVariableAssignment(closure_scope()->generator_object_var(), Token::INIT,
-                          FeedbackSlot::Invalid(), HoleCheckMode::kElided);
 }
 
 void BytecodeGenerator::VisitFunctionClosureForContext() {
