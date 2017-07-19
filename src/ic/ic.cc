@@ -1434,7 +1434,7 @@ void KeyedLoadIC::LoadElementPolymorphicHandlers(
     if (receiver_map->is_stable()) {
       Map* tmap = receiver_map->FindElementsKindTransitionedMap(*receiver_maps);
       if (tmap != nullptr) {
-        receiver_map->NotifyLeafMapLayoutChange();
+        Map::RegisterElementsKindTransitionShortcut(receiver_map, handle(tmap));
       }
     }
     handlers->Add(LoadElementHandler(receiver_map));
@@ -2125,10 +2125,9 @@ void KeyedStoreIC::StoreElementPolymorphicHandlers(
         Map* tmap =
             receiver_map->FindElementsKindTransitionedMap(*receiver_maps);
         if (tmap != nullptr) {
-          if (receiver_map->is_stable()) {
-            receiver_map->NotifyLeafMapLayoutChange();
-          }
           transitioned_map = handle(tmap);
+          Map::RegisterElementsKindTransitionShortcut(receiver_map,
+                                                      transitioned_map);
         }
       }
 
