@@ -784,6 +784,11 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
     return GetRareVariable(RareVariable::kGeneratorObject);
   }
 
+  bool IsGeneratorObjectVariable(Variable* var) {
+    if (var == nullptr) return false;
+    return var == GetRareVariable(RareVariable::kGeneratorObject);
+  }
+
   Variable* promise_var() const {
     DCHECK(is_function_scope());
     DCHECK(IsAsyncFunction(function_kind_));
