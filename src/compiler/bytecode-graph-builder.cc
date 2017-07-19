@@ -2324,7 +2324,7 @@ void BytecodeGraphBuilder::VisitForInStep() {
 }
 
 void BytecodeGraphBuilder::VisitSuspendGenerator() {
-  Node* state = environment()->LookupAccumulator();
+  Node* state = jsgraph()->Constant(bytecode_iterator().GetImmediateOperand(3));
   Node* generator = environment()->LookupRegister(
       bytecode_iterator().GetRegisterOperand(0));
   interpreter::Register first_reg = bytecode_iterator().GetRegisterOperand(1);
