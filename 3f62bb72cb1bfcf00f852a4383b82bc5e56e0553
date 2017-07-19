@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3e63b87_6a8e9383",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-19T13:48:33Z",
+      "side": 1,
+      "message": "How about putting this in a separate ReduceJSCreateLiteralRegExp?\nThe {literal} variable name is always a bit confusing.\nWe probably could have a helper to get the allocation_site / feedback entry and share it.",
+      "revId": "3f62bb72cb1bfcf00f852a4383b82bc5e56e0553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
