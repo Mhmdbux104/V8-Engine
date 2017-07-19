@@ -107,6 +107,10 @@ void InstructionOperand::Print(const RegisterConfiguration* config) const {
 
 void InstructionOperand::Print() const { Print(GetRegConfig()); }
 
+InstructionOperand InstructionOperand::FromIntForDebugging(int value) {
+  return InstructionOperand(value);
+}
+
 std::ostream& operator<<(std::ostream& os,
                          const PrintableInstructionOperand& printable) {
   const InstructionOperand& op = printable.op_;

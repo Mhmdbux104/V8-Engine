@@ -125,8 +125,11 @@ class V8_EXPORT_PRIVATE InstructionOperand {
   void Print(const RegisterConfiguration* config) const;
   void Print() const;
 
+  static InstructionOperand FromIntForDebugging(int value);
+
  protected:
   explicit InstructionOperand(Kind kind) : value_(KindField::encode(kind)) {}
+  explicit InstructionOperand(int value) : value_(value) {}
 
   inline uint64_t GetCanonicalizedValue() const;
 
