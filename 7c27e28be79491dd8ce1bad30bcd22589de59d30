@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4844db67_7ef6572c",
+        "filename": "test/cctest/compiler/test-run-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-19T13:26:07Z",
+      "side": 1,
+      "message": "nit: Seems to be unused for now. What is the intended use for this? Could we drop it for now?",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "7c27e28be79491dd8ce1bad30bcd22589de59d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b4a321_3064776d",
+        "filename": "test/cctest/compiler/test-run-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-19T13:26:07Z",
+      "side": 1,
+      "message": "nit: Can we allocate this array in the zone instead? Something along the lines of \"zone_-\u003eNewArray\u003cNode*\u003e(node_count)\" or similar.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 64
+      },
+      "revId": "7c27e28be79491dd8ce1bad30bcd22589de59d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "036f95b3_09d45e87",
+        "filename": "test/cctest/compiler/test-run-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-19T13:26:07Z",
+      "side": 1,
+      "message": "nit: I assume this is intended to be the context, correct? Can we use {Linkage::GetJSCallContextParamIndex} to compute the correct index here? AFAICT this is referencing the receiver value currently.",
+      "range": {
+        "startLine": 63,
+        "startChar": 34,
+        "endLine": 63,
+        "endChar": 78
+      },
+      "revId": "7c27e28be79491dd8ce1bad30bcd22589de59d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
