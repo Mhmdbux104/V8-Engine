@@ -3216,7 +3216,7 @@ IGNITION_HANDLER(ExtraWide, InterpreterAssembler) {
 // An invalid bytecode aborting execution if dispatched.
 IGNITION_HANDLER(Illegal, InterpreterAssembler) { Abort(kInvalidBytecode); }
 
-// SuspendGenerator <generator> <first input register> <register count>
+// SuspendGenerator <generator> <first input register> <register count> <imm>
 //
 // Exports the register file and stores it into the generator.  Also stores the
 // current context, the state given in the accumulator, and the current bytecode
@@ -3239,7 +3239,7 @@ IGNITION_HANDLER(SuspendGenerator, InterpreterAssembler) {
   Node* array =
       LoadObjectField(generator, JSGeneratorObject::kRegisterFileOffset);
   Node* context = GetContext();
-  Node* state = GetAccumulator();
+  Node* state = BytecodeOperandImmSmi(3);
 
   // Bytecode operand 1 should be always 0 (we are always store registers
   // from the beginning).
