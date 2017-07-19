@@ -88,6 +88,8 @@ class V8_EXPORT_PRIVATE JSCreateLowering final
                                     Handle<JSObject> boilerplate,
                                     PretenureFlag pretenure,
                                     AllocationSiteUsageContext* site_context);
+  Node* AllocateRegExpLiteral(Node* effect, Node* control,
+                              Handle<JSRegExp> boilerplate);
 
   Reduction ReduceNewArrayToStubCall(Node* node, Handle<AllocationSite> site);
 

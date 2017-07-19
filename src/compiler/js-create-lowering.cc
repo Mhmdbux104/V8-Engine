@@ -220,6 +220,7 @@ Reduction JSCreateLowering::Reduce(Node* node) {
       return ReduceJSCreateKeyValueArray(node);
     case IrOpcode::kJSCreateLiteralArray:
     case IrOpcode::kJSCreateLiteralObject:
+    case IrOpcode::kJSCreateLiteralRegExp:
       return ReduceJSCreateLiteral(node);
     case IrOpcode::kJSCreateEmptyLiteralArray:
       return ReduceJSCreateEmptyLiteralArray(node);
@@ -894,7 +895,8 @@ Reduction JSCreateLowering::ReduceJSCreateKeyValueArray(Node* node) {
 
 Reduction JSCreateLowering::ReduceJSCreateLiteral(Node* node) {
   DCHECK(node->opcode() == IrOpcode::kJSCreateLiteralArray ||
-         node->opcode() == IrOpcode::kJSCreateLiteralObject);
+         node->opcode() == IrOpcode::kJSCreateLiteralObject ||
+         node->opcode() == IrOpcode::kJSCreateLiteralRegExp);
   CreateLiteralParameters const& p = CreateLiteralParametersOf(node->op());
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
@@ -904,6 +906,8 @@ Reduction JSCreateLowering::ReduceJSCreateLiteral(Node* node) {
     FeedbackSlot slot(FeedbackVector::ToSlot(p.index()));
     Handle<Object> literal(feedback_vector->Get(slot), isolate());
     if (literal->IsAllocationSite()) {
+      DCHECK(node->opcode() == IrOpcode::kJSCreateLiteralArray ||
+             node->opcode() == IrOpcode::kJSCreateLiteralObject);
       Handle<AllocationSite> site = Handle<AllocationSite>::cast(literal);
       Handle<JSObject> boilerplate(site->boilerplate(), isolate());
       int max_properties = kMaxFastLiteralProperties;
@@ -916,6 +920,14 @@ Reduction JSCreateLowering::ReduceJSCreateLiteral(Node* node) {
         ReplaceWithValue(node, value, effect, control);
         return Replace(value);
       }
+    } else if (literal->IsJSRegExp()) {
+      DCHECK(node->opcode() == IrOpcode::kJSCreateLiteralRegExp);
+      DisallowHeapAllocation no_allocation;
+      Handle<JSRegExp> boilerplate = Handle<JSRegExp>::cast(literal);
+      Node* value = effect =
+          AllocateRegExpLiteral(effect, control, boilerplate);
+      ReplaceWithValue(node, value, effect, control);
+      return Replace(value);
     }
   }
   return NoChange();
@@ -1411,6 +1423,44 @@ Node* JSCreateLowering::AllocateFastLiteralElements(
   for (int i = 0; i < elements_length; ++i) {
     builder.Store(access, jsgraph()->Constant(i), elements_values[i]);
   }
+  return builder.Finish();
+}
+
+Node* JSCreateLowering::AllocateRegExpLiteral(Node* effect, Node* control,
+                                              Handle<JSRegExp> boilerplate) {
+  Handle<Map> boilerplate_map(boilerplate->map(), isolate());
+
+  // Sanity check that JSRegExp object layout hasn't changed.
+  STATIC_ASSERT(JSRegExp::kDataOffset == JSObject::kHeaderSize);
+  STATIC_ASSERT(JSRegExp::kSourceOffset ==
+                JSRegExp::kDataOffset + kPointerSize);
+  STATIC_ASSERT(JSRegExp::kFlagsOffset ==
+                JSRegExp::kSourceOffset + kPointerSize);
+  STATIC_ASSERT(JSRegExp::kSize == JSRegExp::kFlagsOffset + kPointerSize);
+  STATIC_ASSERT(JSRegExp::kLastIndexOffset == JSRegExp::kSize);
+  STATIC_ASSERT(JSRegExp::kInObjectFieldCount == 1);  // LastIndex.
+
+  const PretenureFlag pretenure = NOT_TENURED;
+  const int size =
+      JSRegExp::kSize + JSRegExp::kInObjectFieldCount * kPointerSize;
+
+  AllocationBuilder builder(jsgraph(), effect, control);
+  builder.Allocate(size, pretenure, Type::For(boilerplate_map));
+  builder.Store(AccessBuilder::ForMap(), boilerplate_map);
+  builder.Store(AccessBuilder::ForJSObjectProperties(),
+                handle(boilerplate->raw_properties_or_hash(), isolate()));
+  builder.Store(AccessBuilder::ForJSObjectElements(),
+                handle(boilerplate->elements(), isolate()));
+
+  builder.Store(AccessBuilder::ForJSRegExpSource(),
+                handle(boilerplate->source(), isolate()));
+  builder.Store(AccessBuilder::ForJSRegExpFlags(),
+                handle(boilerplate->flags(), isolate()));
+  builder.Store(AccessBuilder::ForJSRegExpData(),
+                handle(boilerplate->data(), isolate()));
+  builder.Store(AccessBuilder::ForJSRegExpLastIndex(),
+                handle(boilerplate->last_index(), isolate()));
+
   return builder.Finish();
 }
 
