@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf6ab651_f1cdcfc3",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-19T17:20:35Z",
+      "side": 1,
+      "message": "Sorry, I got completely confused by what these workarounds were. If I understand correctly now, the workaround are the return nullptr line, and if I want to remove these workarounds (which I want to do), I have to remove these four lines. It is what I applied to this new patch, is that right?\n\nI also removed the other workarounds that I had not seen, I guess they no longer need existing. Can you confirm me that?\n\nSorry for the confusion, I hope now it\u0027s ok :)",
+      "parentUuid": "9e2c61d5_de6a4900",
+      "range": {
+        "startLine": 2925,
+        "startChar": 2,
+        "endLine": 2925,
+        "endChar": 62
+      },
+      "revId": "88beeb1a1894cd9a1185c57feb3e80bb9644378b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35f723e7_281c3cb2",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 33
@@ -45,6 +69,30 @@
       "revId": "88beeb1a1894cd9a1185c57feb3e80bb9644378b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49271439_208ab33e",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 2941,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-19T17:20:35Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "35f723e7_281c3cb2",
+      "range": {
+        "startLine": 2941,
+        "startChar": 2,
+        "endLine": 2941,
+        "endChar": 62
+      },
+      "revId": "88beeb1a1894cd9a1185c57feb3e80bb9644378b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
