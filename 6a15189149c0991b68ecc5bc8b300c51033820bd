@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "30529636_12fc1f44",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-19T17:15:01Z",
+      "side": 1,
+      "message": "No I don\u0027t mean that. I mean just have BuildSuspendPoint expect the operand in the accumulator (i.e., use VisitForAccumulatorValue here and remove the storeaccumulatorinregister calls in the below if/else) and then in BuildSuspendPoint initialize the register list, then allocate a register for operand and store the accumulator in it while you clobber the accumulator with the suspend id. \n\nIn BuildAsync you will need to load the accumulator with the operand before calling BuildSuspendPoint, however the bytecode register optimizer should optimize away any the extra register swaps (and it will go away anyway once the suspend id is passed as an operand).",
+      "parentUuid": "b6f962bd_a733e6bc",
+      "range": {
+        "startLine": 2668,
+        "startChar": 21,
+        "endLine": 2668,
+        "endChar": 42
+      },
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41fc4b12_7bf3822d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
