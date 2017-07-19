@@ -456,8 +456,11 @@ void RegisterAllocatorVerifier::ValidatePendingAssessment(
     }
   }
   // If everything checks out, we may make the assessment.
-  current_assessments->map()[op] =
-      new (zone()) FinalAssessment(virtual_register, assessment);
+  if (current_assessments->map()[op] == nullptr ||
+      current_assessments->map()[op]->kind() == Pending) {
+    current_assessments->map()[op] =
+        new (zone()) FinalAssessment(virtual_register, assessment);
+  }
 }
 
 void RegisterAllocatorVerifier::ValidateFinalAssessment(
