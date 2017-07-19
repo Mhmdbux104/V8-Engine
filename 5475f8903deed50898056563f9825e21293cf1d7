@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63dbc804_b469f6d0",
+        "filename": "src/compiler/instruction.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-07-19T21:39:01Z",
+      "side": 1,
+      "message": "Leftover from debugging?",
+      "revId": "5475f8903deed50898056563f9825e21293cf1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
