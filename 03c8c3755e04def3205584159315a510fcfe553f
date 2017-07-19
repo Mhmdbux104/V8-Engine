@@ -19,6 +19,108 @@
     },
     {
       "key": {
+        "uuid": "e0997124_cb80fe3e",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-19T08:37:07Z",
+      "side": 1,
+      "message": "In general I\u0027m a bit worried that it\u0027s becoming very intransparent where one should read flags from, seems like a bit of a potential bug farm to me.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a283d03_43c97d8f",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-19T08:37:07Z",
+      "side": 1,
+      "message": "Nit: Just DCHECK(IsGlobal(.))",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf6c149_9596549a",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-19T08:37:07Z",
+      "side": 1,
+      "message": "Is this still used anywhere?",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "656ad7c5_ecd3957d",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-19T08:37:07Z",
+      "side": 1,
+      "message": "Suggestion: WDYT about using the helpers IgnoreCase(atom()-\u003eflags()) everywhere (including regexp-{ast,parser}) and removing all ignore_case() \n \u0026 co accessors?",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6377711_5a966907",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-19T08:37:07Z",
+      "side": 1,
+      "message": "Nit: TextEmitPassType pass.",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f178bee_a58a0d14",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5327,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-19T08:37:07Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s keep this consistent to RationalizeConsecutiveAtoms above, where atom is currently mutable and overwritten below (but I also prefer the const version modulo identical names).",
+      "revId": "03c8c3755e04def3205584159315a510fcfe553f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "789abaa1_7e1414f6",
         "filename": "src/regexp/regexp-ast.h",
         "patchSetId": 1
