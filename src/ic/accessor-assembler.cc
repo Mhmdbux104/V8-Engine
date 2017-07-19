@@ -1482,10 +1482,7 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
          slow);
 
   // Check if the receiver has fast or slow properties.
-  Node* properties = LoadProperties(receiver);
-  Node* properties_map = LoadMap(properties);
-  GotoIf(WordEqual(properties_map, LoadRoot(Heap::kHashTableMapRootIndex)),
-         &if_property_dictionary);
+  GotoIf(IsDictionaryMap(receiver_map), &if_property_dictionary);
 
   // Try looking up the property on the receiver; if unsuccessful, look
   // for a handler in the stub cache.
@@ -1538,6 +1535,7 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
 
     VARIABLE(var_name_index, MachineType::PointerRepresentation());
     Label dictionary_found(this, &var_name_index);
+    Node* properties = LoadProperties(receiver);
     NameDictionaryLookup<NameDictionary>(properties, p->name, &dictionary_found,
                                          &var_name_index,
                                          &lookup_prototype_chain);
