@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d5b6544_bd9f501a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-19T20:23:56Z",
+      "side": 1,
+      "message": "The next instruction loads bitfield3, so let\u0027s pull up line 1489 and inline this helper to avoid duplication:\n\nNode* bitfield3 \u003d LoadMapBitField3(receiver_map);\nGotoIf(IsSetWord32\u003cMap::DictionaryMap\u003e(bitfield3), \u0026if_property_dictionary);",
+      "range": {
+        "startLine": 1485,
+        "startChar": 9,
+        "endLine": 1485,
+        "endChar": 38
+      },
+      "revId": "3fd1bbcd764cb2860b4224ddcc3e3cf8f3a43c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b721340_35326ea9",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-19T20:23:56Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 756,
+        "startChar": 9,
+        "endLine": 756,
+        "endChar": 38
+      },
+      "revId": "3fd1bbcd764cb2860b4224ddcc3e3cf8f3a43c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
