@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f625297e_16dbb4f4",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-19T11:43:47Z",
+      "side": 1,
+      "message": "nit: set to None as default\n\nnit: use lower case for members.",
+      "range": {
+        "startLine": 291,
+        "startChar": 41,
+        "endLine": 291,
+        "endChar": 46
+      },
+      "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619a132a_be9a17a2",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-19T11:43:47Z",
+      "side": 1,
+      "message": "How about calling this explicitly in __init__? Then you can use self.RUNTIME_FUNCTION_CALL_PATTERN below.",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 43
+      },
+      "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b729952e_6f1da163",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-19T11:43:47Z",
+      "side": 1,
+      "message": "Just for my understanding: All those runtime functions could be used with natives syntax from within js files?",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 35
+      },
+      "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8511ab0a_04e1eea9",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-19T11:43:47Z",
+      "side": 1,
+      "message": "maybe rather return None instead of exit. Otherwise all presubmit processing will stop.\n\nbelow where you do the matching you can just set result \u003d False in case the pattern is None.",
+      "range": {
+        "startLine": 307,
+        "startChar": 6,
+        "endLine": 307,
+        "endChar": 17
+      },
+      "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
