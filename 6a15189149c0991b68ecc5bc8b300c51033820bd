@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "b6f962bd_a733e6bc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-19T16:33:27Z",
+      "side": 1,
+      "message": "By the \"in addition...\" thing, do you mean making the suspend id an immediate?\n\nI think it\u0027s a good idea --- but I don\u0027t think the first part of the comment doesn\u0027t really work without that change. Without changing SuspendGenerator, you have to be able to juggle the operand between regs/accumulator. Unless I\u0027m misunderstanding something that makes this possible.\n\nEdit: I suppose you\u0027re saying, build the register list, and store the operand directly in the register list instead of in an intermediate register? I suppose I can do that.",
+      "parentUuid": "8717d8d8_e7a5e68e",
+      "range": {
+        "startLine": 2668,
+        "startChar": 21,
+        "endLine": 2668,
+        "endChar": 42
+      },
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41fc4b12_7bf3822d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -91,6 +115,30 @@
       "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6596fe4d_5021a771",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-19T16:33:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41fc4b12_7bf3822d",
+      "range": {
+        "startLine": 2671,
+        "startChar": 4,
+        "endLine": 2671,
+        "endChar": 27
+      },
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +171,24 @@
       "side": 1,
       "message": "I\u0027d rather not add a lamda, this only either adds a Ldar/Star pair or changes a Mov to a Ldar/Star pair, so is pretty minor, especially if you like the suggestions I make in bytecode-generator which I think would make this shuffling no longer necessary anyway.",
       "parentUuid": "c1488f76_91eab3e3",
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd071e7e_07482cdf",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-19T16:33:27Z",
+      "side": 1,
+      "message": "Yeah, I agree with this. Sounds good.",
+      "parentUuid": "0ee4cc0d_57f3f6f9",
       "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
