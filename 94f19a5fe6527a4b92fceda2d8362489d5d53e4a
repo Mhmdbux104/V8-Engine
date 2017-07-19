@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a11a401_b15c331b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-19T12:21:34Z",
+      "side": 1,
+      "message": "nit: This part of the description seems to no longer apply.",
+      "range": {
+        "startLine": 12,
+        "startChar": 55,
+        "endLine": 13,
+        "endChar": 63
+      },
+      "revId": "94f19a5fe6527a4b92fceda2d8362489d5d53e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63af59ec_43fda15e",
+        "filename": "src/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-19T12:21:34Z",
+      "side": 1,
+      "message": "Could we add an internal helper GetUnoptimizedCode(CompilationInfo*[, ConcurrencyMode]) to do exactly this dispatch? That way logic for distinguishing top-level vs. non-top-level code stays outside of these API entry functions. The reason why I ask is because we have been in a situation where exactly this distinction was in Compiler::CompileDebugCode before and the two paths started to slowly diverge.",
+      "range": {
+        "startLine": 1190,
+        "startChar": 6,
+        "endLine": 1190,
+        "endChar": 30
+      },
+      "revId": "94f19a5fe6527a4b92fceda2d8362489d5d53e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
