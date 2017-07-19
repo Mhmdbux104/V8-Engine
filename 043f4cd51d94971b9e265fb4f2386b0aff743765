@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e47bde0_1a58095d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-19T16:05:13Z",
+      "side": 0,
+      "message": "As discussed, it looks like Suspend::kOnExceptionRethrow is no longer used (since VisitAwait doesn\u0027t check the control field. I realize you can\u0027t get rid of kNoControl yet until Yield* is desugared, but can you get rid of  Suspend::kOnExceptionRethrow and expr-\u003erethrow_on_exception() ?",
+      "range": {
+        "startLine": 2710,
+        "startChar": 4,
+        "endLine": 2712,
+        "endChar": 12
+      },
+      "revId": "043f4cd51d94971b9e265fb4f2386b0aff743765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

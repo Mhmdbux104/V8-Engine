@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "1bed5c36_3a235971",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2638,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-19T16:05:13Z",
+      "side": 1,
+      "message": "Either make it required that registers is valid when passed to the function, or calculate the register list in BuildSuspendPoint and don\u0027t pass as an argument.",
+      "range": {
+        "startLine": 2635,
+        "startChar": 2,
+        "endLine": 2638,
+        "endChar": 0
+      },
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ad16e0_1797aa64",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-19T16:05:13Z",
+      "side": 1,
+      "message": "nit - add comment above \"// Upon resume, we continue here.\"",
+      "range": {
+        "startLine": 2648,
+        "startChar": 2,
+        "endLine": 2648,
+        "endChar": 9
+      },
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8717d8d8_e7a5e68e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-19T16:05:13Z",
+      "side": 1,
+      "message": "How about just having BuildSuspendPoint expect the operand to be in the accumulator, then you don\u0027t need to pass a register, and also can build the registers reglist in  BuildSuspendPoint before you allocate the register for the operand.\n\nIn addition, if (in a followup or preceeding CL) you change SuspendGenerator to take the suspend ID as a operand rather than in the accumulator, then you wouldn\u0027t even need to allocate a register for operand (since you wouldn\u0027t need to clobber the accumulator with the suspend ID)  WDYT? This would reduce bytecode size by avoiding the LdaSmi as well so seems like a win-win.",
+      "range": {
+        "startLine": 2668,
+        "startChar": 21,
+        "endLine": 2668,
+        "endChar": 42
+      },
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41fc4b12_7bf3822d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-19T16:05:13Z",
+      "side": 1,
+      "message": "nit - I would prefer this in each of the if branches just above the NewRegisterList calls",
+      "range": {
+        "startLine": 2671,
+        "startChar": 4,
+        "endLine": 2671,
+        "endChar": 27
+      },
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1488f76_91eab3e3",
         "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
         "patchSetId": 1
@@ -13,6 +105,24 @@
       "writtenOn": "2017-07-18T20:26:58Z",
       "side": 1,
       "message": "as mentioned on the CL this was pulled out from, this would be a bytecode neutral change with the use of a lambda function, or the implementation of 2 separate BuildSuspendPoint() primitives. The reason it was possible before was because BuildGeneratorSuspend() was coupled with an AST node, and could therefore gain information about operations it needed to perform. But that doesn\u0027t work very well with the spec change anyways.\n\nThat said, offline, I do have a patch when adds a few extra builtins to handle the implicit awaits, so it could be refactored back into something which does have access to an AST node. Still, a lambda doesn\u0027t seem that bad to keep this as small as possible.",
+      "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee4cc0d_57f3f6f9",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-19T16:05:13Z",
+      "side": 1,
+      "message": "I\u0027d rather not add a lamda, this only either adds a Ldar/Star pair or changes a Mov to a Ldar/Star pair, so is pretty minor, especially if you like the suggestions I make in bytecode-generator which I think would make this shuffling no longer necessary anyway.",
+      "parentUuid": "c1488f76_91eab3e3",
       "revId": "6a15189149c0991b68ecc5bc8b300c51033820bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
