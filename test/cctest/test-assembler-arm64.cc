@@ -107,6 +107,7 @@ static void InitializeVM() {
 }
 #endif
 
+#undef __
 #define __ masm.
 
 #define BUF_SIZE 8192

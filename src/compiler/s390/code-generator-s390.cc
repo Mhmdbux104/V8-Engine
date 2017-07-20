@@ -15,6 +15,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#undef __
 #define __ masm()->
 
 #define kScratchReg ip

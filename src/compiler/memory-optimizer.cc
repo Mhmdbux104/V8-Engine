@@ -104,6 +104,7 @@ void MemoryOptimizer::VisitNode(Node* node, AllocationState const* state) {
   DCHECK_EQ(0, node->op()->EffectOutputCount());
 }
 
+#undef __
 #define __ gasm()->
 
 void MemoryOptimizer::VisitAllocate(Node* node, AllocationState const* state) {

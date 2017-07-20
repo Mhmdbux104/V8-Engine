@@ -13,6 +13,7 @@
 namespace v8 {
 namespace internal {
 
+#undef __
 #define __ ACCESS_MASM(masm)
 
 void Builtins::Generate_Adaptor(MacroAssembler* masm, Address address,

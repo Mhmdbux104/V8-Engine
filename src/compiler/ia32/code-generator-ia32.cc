@@ -18,6 +18,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#undef __
 #define __ tasm()->
 
 #define kScratchDoubleReg xmm0
