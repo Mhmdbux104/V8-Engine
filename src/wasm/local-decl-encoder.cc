@@ -6,8 +6,13 @@
 
 #include "src/wasm/leb-helper.h"
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+
 using namespace v8::internal;
 using namespace v8::internal::wasm;
+
+#pragma clang diagnostic pop
 
 void LocalDeclEncoder::Prepend(Zone* zone, const byte** start,
                                const byte** end) const {

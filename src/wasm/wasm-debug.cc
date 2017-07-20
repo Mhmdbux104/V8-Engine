@@ -20,8 +20,13 @@
 #include "src/wasm/wasm-objects.h"
 #include "src/zone/accounting-allocator.h"
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+
 using namespace v8::internal;
 using namespace v8::internal::wasm;
+
+#pragma clang diagnostic pop
 
 namespace {
 

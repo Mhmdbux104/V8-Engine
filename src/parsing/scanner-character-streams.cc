@@ -17,10 +17,15 @@
 namespace v8 {
 namespace internal {
 
-namespace {
+#undef ANON
+#define ANON SCANNER_CHARACTER_STREAMS
+namespace ANON {
+
+using namespace v8::internal;
+
 constexpr unibrow::uchar kUtf8Bom = 0xfeff;
 constexpr uint8_t kUtf8BomBytes[] = {0xef, 0xbb, 0xbf};
-}  // namespace
+}  // namespace ANON
 
 // ----------------------------------------------------------------------------
 // BufferedUtf16CharacterStreams
@@ -188,7 +193,7 @@ size_t ExternalOneByteStringUtf16CharacterStream::FillBuffer(size_t from_pos) {
   return length;
 }
 
-namespace {
+namespace ANON {
 
 // A linked-list container for the chunk data.
 // Shared by ChunksView and Chunks (which may execute on different threads).
@@ -594,7 +599,20 @@ class Utf8ChunkSource : public ChunkSource {
   size_t char_pos_ = 0;
 };
 
-}  // anonymous namespace
+}  // namespace ANON
+
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+
+using ANON::Chunk;
+using ANON::Chunks;
+using ANON::ChunksView;
+using ANON::ChunkSource;
+using ANON::TwoByteChunkSource;
+using ANON::OneByteChunkSource;
+using ANON::Utf8ChunkSource;
+
+#pragma clang diagnostic pop
 
 // A stream of chunked data
 class ExternalStreamingStream : public BufferedUtf16CharacterStream {

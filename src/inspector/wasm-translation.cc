@@ -15,8 +15,13 @@
 #include "src/inspector/v8-debugger.h"
 #include "src/inspector/v8-inspector-impl.h"
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+
 using namespace v8_inspector;
 using namespace v8;
+
+#pragma clang diagnostic pop
 
 class WasmTranslation::TranslatorImpl {
  public:

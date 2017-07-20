@@ -26,6 +26,7 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+#undef TRACE
 #if DEBUG
 #define TRACE(...)                                        \
   do {                                                    \
@@ -173,7 +174,15 @@ namespace wasm {
   V(F32Sqrt, float)              \
   V(F64Sqrt, double)
 
-namespace {
+enum InternalOpcode {
+#define DECL_INTERNAL_ENUM(name, value) kInternal##name = value,
+  FOREACH_INTERNAL_OPCODE(DECL_INTERNAL_ENUM)
+#undef DECL_INTERNAL_ENUM
+};
+
+#undef ANON
+#define ANON WASM_INTERPRETER
+namespace ANON {
 
 inline int32_t ExecuteI32DivS(int32_t a, int32_t b, TrapReason* trap) {
   if (b == 0) {
@@ -611,12 +620,6 @@ inline int32_t ExecuteGrowMemory(uint32_t delta_pages,
   USE(old_pages);
   return ret;
 }
-
-enum InternalOpcode {
-#define DECL_INTERNAL_ENUM(name, value) kInternal##name = value,
-  FOREACH_INTERNAL_OPCODE(DECL_INTERNAL_ENUM)
-#undef DECL_INTERNAL_ENUM
-};
 
 const char* OpcodeName(uint32_t val) {
   switch (val) {
@@ -2344,7 +2347,21 @@ class HeapObjectsScopeImpl {
   bool needs_reset;
 };
 
-}  // namespace
+}  // namespace ANON
+
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+
+using ANON::CodeMap;
+using ANON::HeapObjectsScopeImpl;
+using ANON::InterpreterCode;
+using ANON::InterpretedFrameImpl;
+using ANON::SideTable;
+using ANON::ThreadImpl;
+using ANON::ToFrame;
+using ANON::ToImpl;
+
+#pragma clang diagnostic pop
 
 //============================================================================
 // Implementation of the pimpl idiom for WasmInterpreter::Thread.

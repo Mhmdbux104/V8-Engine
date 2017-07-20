@@ -14,9 +14,14 @@
 #include "src/wasm/wasm-opcodes.h"
 #include "src/zone/zone.h"
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+
 using namespace v8;
 using namespace v8::internal;
 using namespace v8::internal::wasm;
+
+#pragma clang diagnostic pop
 
 namespace {
 bool IsValidFunctionName(const Vector<const char> &name) {
