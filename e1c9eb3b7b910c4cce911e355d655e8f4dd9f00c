@@ -16,6 +16,24 @@
       "revId": "e1c9eb3b7b910c4cce911e355d655e8f4dd9f00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06a5f67_f0b3812e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-20T12:22:11Z",
+      "side": 1,
+      "message": "It will take more than that. The biggest blocker right now is with destructuring parameters and the initial yield. Since parameter destructuring needs to happen before the initial yield.\n\nThere is another option to reduce the duplicate opcodes, which is to not create a new `generator_object_` register if generator_object_var() is a allocated LOCAL. Then `generator_object_` could just be assigned to `builder()-\u003eLocal(generator_object_var()-\u003eindex())`. I\u0027m not clear on why it\u0027s context allocated in some cases, maybe that only affects modules?. Either way, I\u0027m happy to leave it as-is, it just seemed like an obvious place to shave off a few more bytes.",
+      "parentUuid": "1b97494d_792cb444",
+      "revId": "e1c9eb3b7b910c4cce911e355d655e8f4dd9f00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
