@@ -27,6 +27,7 @@ namespace compiler {
 
 typedef NodeId Alias;
 
+#undef TRACE
 #ifdef DEBUG
 #define TRACE(...)                                    \
   do {                                                \
