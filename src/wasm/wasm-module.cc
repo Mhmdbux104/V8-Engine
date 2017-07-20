@@ -28,6 +28,7 @@ using namespace v8::internal;
 using namespace v8::internal::wasm;
 namespace base = v8::base;
 
+#undef TRACE
 #define TRACE(...)                                      \
   do {                                                  \
     if (FLAG_trace_wasm_instances) PrintF(__VA_ARGS__); \
@@ -193,16 +194,6 @@ int AdvanceSourcePositionTableIterator(SourcePositionTableIterator& iterator,
     iterator.Advance();
   } while (!iterator.done() && iterator.code_offset() <= offset);
   return byte_pos;
-}
-
-int ExtractDirectCallIndex(wasm::Decoder& decoder, const byte* pc) {
-  DCHECK_EQ(static_cast<int>(kExprCallFunction), static_cast<int>(*pc));
-  // Read the leb128 encoded u32 value (up to 5 bytes starting at pc + 1).
-  decoder.Reset(pc + 1, pc + 6);
-  uint32_t call_idx = decoder.consume_u32v("call index");
-  DCHECK(decoder.ok());
-  DCHECK_GE(kMaxInt, call_idx);
-  return static_cast<int>(call_idx);
 }
 
 void RecordLazyCodeStats(Code* code, Counters* counters) {
