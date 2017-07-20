@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "029b3a84_5b8e6924",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-20T10:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f625297e_16dbb4f4",
+      "range": {
+        "startLine": 291,
+        "startChar": 41,
+        "endLine": 291,
+        "endChar": 46
+      },
+      "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "619a132a_be9a17a2",
         "filename": "tools/presubmit.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5712ae75_8ef76a91",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-20T10:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "619a132a_be9a17a2",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 43
+      },
+      "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "93299e54_9c578cca",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-20T10:20:31Z",
+      "side": 1,
+      "message": "All of them are allowed by the parser (with natives syntax) but it makes sense only for a portion of runtime functions.\nSo instead of maintaining a list of meaningful runtime functions that can be used in tests I just allow any of them.",
+      "parentUuid": "b729952e_6f1da163",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 35
+      },
+      "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8511ab0a_04e1eea9",
         "filename": "tools/presubmit.py",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2017-07-19T11:43:47Z",
       "side": 1,
       "message": "maybe rather return None instead of exit. Otherwise all presubmit processing will stop.\n\nbelow where you do the matching you can just set result \u003d False in case the pattern is None.",
+      "range": {
+        "startLine": 307,
+        "startChar": 6,
+        "endLine": 307,
+        "endChar": 17
+      },
+      "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408a50b4_8a5624ea",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-20T10:20:31Z",
+      "side": 1,
+      "message": "I think it makes sense to enforce updating the presubmit script because it may fail if\n1) we suddenly remove a bunch of runtime functions (which is unlikely) or 2) when the check stops working.",
+      "parentUuid": "8511ab0a_04e1eea9",
       "range": {
         "startLine": 307,
         "startChar": 6,
