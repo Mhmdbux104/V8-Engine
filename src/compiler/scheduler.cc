@@ -20,6 +20,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#undef TRACE
 #define TRACE(...)                                       \
   do {                                                   \
     if (FLAG_trace_turbo_scheduler) PrintF(__VA_ARGS__); \

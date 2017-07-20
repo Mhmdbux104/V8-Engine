@@ -28,6 +28,7 @@ using namespace v8::internal;
 using namespace v8::internal::wasm;
 namespace base = v8::base;
 
+#undef TRACE
 #define TRACE(...)                                      \
   do {                                                  \
     if (FLAG_trace_wasm_instances) PrintF(__VA_ARGS__); \
