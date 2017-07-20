@@ -16,6 +16,7 @@
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-text.h"
 
+#undef TRACE
 #define TRACE(...)                                      \
   do {                                                  \
     if (FLAG_trace_wasm_instances) PrintF(__VA_ARGS__); \

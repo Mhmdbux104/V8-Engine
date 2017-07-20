@@ -209,6 +209,7 @@ HEAP_TEST(TestNewSpaceRefsInCopiedCode) {
 
 static void CheckFindCodeObject(Isolate* isolate) {
   // Test FindCodeObject
+#undef __
 #define __ assm.
 
   Assembler assm(isolate, NULL, 0);

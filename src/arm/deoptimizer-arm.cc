@@ -86,7 +86,7 @@ void Deoptimizer::PatchCodeForDeoptimization(Isolate* isolate, Code* code) {
   }
 }
 
-
+#undef __
 #define __ masm()->
 
 // This code tries to be close to ia32 code so that any changes can be

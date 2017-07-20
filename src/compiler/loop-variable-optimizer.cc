@@ -17,6 +17,7 @@ namespace internal {
 namespace compiler {
 
 // Macro for outputting trace information from representation inference.
+#undef TRACE
 #define TRACE(...)                                  \
   do {                                              \
     if (FLAG_trace_turbo_loop) PrintF(__VA_ARGS__); \
