@@ -976,7 +976,7 @@
         'flag-definitions.h',
         'flags.cc',
         'flags.h',
-        'float.h',
+        'float-representation.h',
         'frames-inl.h',
         'frames.cc',
         'frames.h',

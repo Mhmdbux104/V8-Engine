@@ -33,7 +33,7 @@
 #include "src/disasm.h"
 #include "src/disassembler.h"
 #include "src/double.h"
-#include "src/float.h"
+#include "src/float-representation.h"
 #include "src/macro-assembler.h"
 #include "src/objects-inl.h"
 #include "src/v8.h"
