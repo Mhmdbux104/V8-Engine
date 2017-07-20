@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d904c4a3_9cebbc6c",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-20T16:47:51Z",
+      "side": 0,
+      "message": "AWESOME!",
+      "revId": "99bbf7b743ec7a10876c59c20b1dc0f7b4ed49ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44cbcf53_6a4e1157",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-20T16:47:51Z",
+      "side": 1,
+      "message": "I think we should prefer addp here to help the CPU.",
+      "revId": "23bb09ce747074b6010ec7e0a763206a9c6ab04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e68939b1_1f768ff3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-20T16:47:51Z",
+      "side": 1,
+      "message": "Beautiful!",
+      "revId": "23bb09ce747074b6010ec7e0a763206a9c6ab04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b655a5_e31adb6c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-20T16:47:51Z",
+      "side": 1,
+      "message": "Again addp please.",
+      "revId": "23bb09ce747074b6010ec7e0a763206a9c6ab04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6169ab6_03cfbe5f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-20T16:47:51Z",
+      "side": 1,
+      "message": "addp",
+      "revId": "23bb09ce747074b6010ec7e0a763206a9c6ab04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c4d2b5f_cd68cd5d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-20T16:47:51Z",
+      "side": 1,
+      "message": "addp",
+      "revId": "23bb09ce747074b6010ec7e0a763206a9c6ab04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa4ebc52_d92333f1",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-20T16:47:51Z",
+      "side": 1,
+      "message": "addp",
+      "revId": "23bb09ce747074b6010ec7e0a763206a9c6ab04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
