@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42f8aa74_b9c1c6e6",
+        "filename": "test/mjsunit/compiler/escape-analysis-phi-type-2.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-20T12:36:13Z",
+      "side": 1,
+      "message": "Can\u0027t you just assertEquals(\u003ccorrect answer\u003e, f(3)) here?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "0082b2ef8f6aeebceb5e0ed09fe80a3f8f2130c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
