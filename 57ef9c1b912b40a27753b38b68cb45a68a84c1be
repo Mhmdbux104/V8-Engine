@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e871df9_2b1bbaf5",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3243,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-20T15:24:33Z",
+      "side": 1,
+      "message": "Could you just add BytecodeOperandUImmSmi to interpreter-assembler please.",
+      "range": {
+        "startLine": 3243,
+        "startChar": 21,
+        "endLine": 3243,
+        "endChar": 55
+      },
+      "revId": "57ef9c1b912b40a27753b38b68cb45a68a84c1be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
