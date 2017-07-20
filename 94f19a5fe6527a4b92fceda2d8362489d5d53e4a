@@ -93,6 +93,30 @@
       "revId": "94f19a5fe6527a4b92fceda2d8362489d5d53e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf9d436_fa73d4cd",
+        "filename": "src/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-20T15:45:17Z",
+      "side": 1,
+      "message": "Ack. Fair enough. You are right. Somehow I didn\u0027t realize that this function would go away together with FCG when I thought it through. In this case please disregard my comment.",
+      "parentUuid": "23864377_9069a49e",
+      "range": {
+        "startLine": 1190,
+        "startChar": 6,
+        "endLine": 1190,
+        "endChar": 30
+      },
+      "revId": "94f19a5fe6527a4b92fceda2d8362489d5d53e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
