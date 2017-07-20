@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b97494d_792cb444",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-20T11:30:59Z",
+      "side": 1,
+      "message": "I take it this will go away once async generator are desugared? If so let\u0027s wait until then to make this change.",
+      "revId": "e1c9eb3b7b910c4cce911e355d655e8f4dd9f00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
