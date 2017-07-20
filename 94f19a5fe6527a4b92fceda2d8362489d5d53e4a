@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "170d8fee_0316ff7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-20T15:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a11a401_b15c331b",
+      "range": {
+        "startLine": 12,
+        "startChar": 55,
+        "endLine": 13,
+        "endChar": 63
+      },
+      "revId": "94f19a5fe6527a4b92fceda2d8362489d5d53e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63af59ec_43fda15e",
         "filename": "src/compiler.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-19T12:21:34Z",
       "side": 1,
       "message": "Could we add an internal helper GetUnoptimizedCode(CompilationInfo*[, ConcurrencyMode]) to do exactly this dispatch? That way logic for distinguishing top-level vs. non-top-level code stays outside of these API entry functions. The reason why I ask is because we have been in a situation where exactly this distinction was in Compiler::CompileDebugCode before and the two paths started to slowly diverge.",
+      "range": {
+        "startLine": 1190,
+        "startChar": 6,
+        "endLine": 1190,
+        "endChar": 30
+      },
+      "revId": "94f19a5fe6527a4b92fceda2d8362489d5d53e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23864377_9069a49e",
+        "filename": "src/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-20T15:39:34Z",
+      "side": 1,
+      "message": "We could, but my thinking was that this whole function will be able to be removed in a week or so once we remove FCG, and since it\u0027s the only place where we need to make this distinction (in all other situations we know we are either compiling top-level or function level code) I thought it best to keep it isolated here. WDYT?",
+      "parentUuid": "63af59ec_43fda15e",
       "range": {
         "startLine": 1190,
         "startChar": 6,
