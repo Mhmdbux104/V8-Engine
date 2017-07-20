@@ -46,6 +46,30 @@
       "revId": "a081e7427ddaafeb56b383f517957fba0f6e0668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "658f7a1c_d3dad5c2",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4700,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-20T08:57:53Z",
+      "side": 1,
+      "message": "After offline discussion with Ulan we decided to go with the normal \"WRITE_FIELD\" macro (similar to all other regular tagged fields). The concurrent marker already re-defines \"WRITE_FIELD\" to be a relaxed store in case it is enabled.",
+      "parentUuid": "a23778b5_691615fa",
+      "range": {
+        "startLine": 4700,
+        "startChar": 10,
+        "endLine": 4700,
+        "endChar": 21
+      },
+      "revId": "a081e7427ddaafeb56b383f517957fba0f6e0668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
