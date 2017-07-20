@@ -44,7 +44,7 @@ typedef int (*F0)();
 typedef int (*F1)(int x);
 typedef int (*F2)(int x, int y);
 
-
+#undef __
 #define __ assm.
 
 TEST(AssemblerIa320) {
