@@ -23,6 +23,7 @@ using namespace v8::base;
 using namespace v8::internal;
 using namespace v8::internal::compiler;
 
+#undef __
 #define __ masm.
 
 static int64_t DummyStaticFunction(Object* result) { return 1; }

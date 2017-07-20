@@ -45,6 +45,7 @@ using namespace v8::internal;
 typedef int STDCALL F0Type();
 typedef F0Type* F0;
 
+#undef __
 #define __ masm->
 
 

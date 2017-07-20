@@ -20,6 +20,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#undef __
 #define __ tasm()->
 
 // Adds X64 specific methods for decoding operands.

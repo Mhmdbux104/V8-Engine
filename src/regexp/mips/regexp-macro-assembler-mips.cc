@@ -87,6 +87,7 @@ namespace internal {
  * in mips/simulator-mips.h.
  */
 
+#undef __
 #define __ ACCESS_MASM(masm_)
 
 RegExpMacroAssemblerMIPS::RegExpMacroAssemblerMIPS(Isolate* isolate, Zone* zone,

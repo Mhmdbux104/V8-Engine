@@ -17,6 +17,7 @@
 namespace v8 {
 namespace internal {
 
+#undef __
 #define __ ACCESS_MASM(masm)
 
 // Load the built-in Array function from the current context.

@@ -15,7 +15,7 @@
 namespace v8 {
 namespace internal {
 
-
+#undef __
 #define __ masm.
 
 #if defined(V8_HOST_ARCH_MIPS)
@@ -603,6 +603,7 @@ void StubRuntimeCallHelper::AfterCall(MacroAssembler* masm) const {
 // -------------------------------------------------------------------------
 // Code generators
 
+#undef __
 #define __ ACCESS_MASM(masm)
 
 void StringCharLoadGenerator::Generate(MacroAssembler* masm,
