@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0950f320_22bbafef",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2441,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-20T13:11:32Z",
+      "side": 1,
+      "message": "can you use all the proper constants here? String::kSize and friends?\nIf not, you could probably add a STATIC_ASSERT on v8::internal::String?\n\nAlso, there is V8_TARGET_ARCH_64_BIT",
+      "revId": "c37ee33759c498df5b380179c5425d9c3c0e776d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
