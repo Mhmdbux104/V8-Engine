@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31525358_bca30970",
+        "filename": "tools/run-tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-20T07:16:57Z",
+      "side": 1,
+      "message": "FYI: This is from here:\nhttps://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html#stack-traces-and-report-symbolization",
+      "range": {
+        "startLine": 431,
+        "startChar": 6,
+        "endLine": 431,
+        "endChar": 27
+      },
+      "revId": "af416c2ac1a9169c16559d022cbbb29f186f672a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
