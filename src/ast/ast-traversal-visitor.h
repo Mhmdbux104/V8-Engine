@@ -72,7 +72,7 @@ class AstTraversalVisitor : public AstVisitor<Subclass> {
     if (!(this->impl()->VisitExpression(node))) return;         \
   } while (false)
 
-#define RECURSE(call)               \
+#define ASTRECURSE(call)            \
   do {                              \
     DCHECK(!HasStackOverflow());    \
     this->impl()->call;             \
@@ -106,7 +106,7 @@ template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitDeclarations(
     Declaration::List* decls) {
   for (Declaration* decl : *decls) {
-    RECURSE(Visit(decl));
+    ASTRECURSE(Visit(decl));
   }
 }
 
@@ -115,7 +115,7 @@ void AstTraversalVisitor<Subclass>::VisitStatements(
     ZoneList<Statement*>* stmts) {
   for (int i = 0; i < stmts->length(); ++i) {
     Statement* stmt = stmts->at(i);
-    RECURSE(Visit(stmt));
+    ASTRECURSE(Visit(stmt));
     if (stmt->IsJump()) break;
   }
 }
@@ -130,7 +130,7 @@ template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitFunctionDeclaration(
     FunctionDeclaration* decl) {
   PROCESS_NODE(decl);
-  RECURSE(Visit(decl->fun()));
+  ASTRECURSE(Visit(decl->fun()));
 }
 
 template <class Subclass>
@@ -139,14 +139,14 @@ void AstTraversalVisitor<Subclass>::VisitBlock(Block* stmt) {
   if (stmt->scope() != nullptr) {
     RECURSE_EXPRESSION(VisitDeclarations(stmt->scope()->declarations()));
   }
-  RECURSE(VisitStatements(stmt->statements()));
+  ASTRECURSE(VisitStatements(stmt->statements()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitExpressionStatement(
     ExpressionStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->expression()));
+  ASTRECURSE(Visit(stmt->expression()));
 }
 
 template <class Subclass>
@@ -156,15 +156,15 @@ template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitSloppyBlockFunctionStatement(
     SloppyBlockFunctionStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->statement()));
+  ASTRECURSE(Visit(stmt->statement()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitIfStatement(IfStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->condition()));
-  RECURSE(Visit(stmt->then_statement()));
-  RECURSE(Visit(stmt->else_statement()));
+  ASTRECURSE(Visit(stmt->condition()));
+  ASTRECURSE(Visit(stmt->then_statement()));
+  ASTRECURSE(Visit(stmt->else_statement()));
 }
 
 template <class Subclass>
@@ -182,31 +182,31 @@ template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitReturnStatement(
     ReturnStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->expression()));
+  ASTRECURSE(Visit(stmt->expression()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitWithStatement(WithStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->expression()));
-  RECURSE(Visit(stmt->statement()));
+  ASTRECURSE(Visit(stmt->expression()));
+  ASTRECURSE(Visit(stmt->statement()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitSwitchStatement(
     SwitchStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->tag()));
+  ASTRECURSE(Visit(stmt->tag()));
 
   ZoneList<CaseClause*>* clauses = stmt->cases();
   for (int i = 0; i < clauses->length(); ++i) {
     CaseClause* clause = clauses->at(i);
     if (!clause->is_default()) {
       Expression* label = clause->label();
-      RECURSE(Visit(label));
+      ASTRECURSE(Visit(label));
     }
     ZoneList<Statement*>* stmts = clause->statements();
-    RECURSE(VisitStatements(stmts));
+    ASTRECURSE(VisitStatements(stmts));
   }
 }
 
@@ -219,63 +219,63 @@ template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitDoWhileStatement(
     DoWhileStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->body()));
-  RECURSE(Visit(stmt->cond()));
+  ASTRECURSE(Visit(stmt->body()));
+  ASTRECURSE(Visit(stmt->cond()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitWhileStatement(WhileStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->cond()));
-  RECURSE(Visit(stmt->body()));
+  ASTRECURSE(Visit(stmt->cond()));
+  ASTRECURSE(Visit(stmt->body()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitForStatement(ForStatement* stmt) {
   PROCESS_NODE(stmt);
   if (stmt->init() != NULL) {
-    RECURSE(Visit(stmt->init()));
+    ASTRECURSE(Visit(stmt->init()));
   }
   if (stmt->cond() != NULL) {
-    RECURSE(Visit(stmt->cond()));
+    ASTRECURSE(Visit(stmt->cond()));
   }
   if (stmt->next() != NULL) {
-    RECURSE(Visit(stmt->next()));
+    ASTRECURSE(Visit(stmt->next()));
   }
-  RECURSE(Visit(stmt->body()));
+  ASTRECURSE(Visit(stmt->body()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitForInStatement(ForInStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->enumerable()));
-  RECURSE(Visit(stmt->body()));
+  ASTRECURSE(Visit(stmt->enumerable()));
+  ASTRECURSE(Visit(stmt->body()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitForOfStatement(ForOfStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->assign_iterator()));
-  RECURSE(Visit(stmt->next_result()));
-  RECURSE(Visit(stmt->result_done()));
-  RECURSE(Visit(stmt->assign_each()));
-  RECURSE(Visit(stmt->body()));
+  ASTRECURSE(Visit(stmt->assign_iterator()));
+  ASTRECURSE(Visit(stmt->next_result()));
+  ASTRECURSE(Visit(stmt->result_done()));
+  ASTRECURSE(Visit(stmt->assign_each()));
+  ASTRECURSE(Visit(stmt->body()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitTryCatchStatement(
     TryCatchStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->try_block()));
-  RECURSE(Visit(stmt->catch_block()));
+  ASTRECURSE(Visit(stmt->try_block()));
+  ASTRECURSE(Visit(stmt->catch_block()));
 }
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitTryFinallyStatement(
     TryFinallyStatement* stmt) {
   PROCESS_NODE(stmt);
-  RECURSE(Visit(stmt->try_block()));
-  RECURSE(Visit(stmt->finally_block()));
+  ASTRECURSE(Visit(stmt->try_block()));
+  ASTRECURSE(Visit(stmt->finally_block()));
 }
 
 template <class Subclass>
@@ -304,8 +304,8 @@ void AstTraversalVisitor<Subclass>::VisitNativeFunctionLiteral(
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitDoExpression(DoExpression* expr) {
   PROCESS_EXPRESSION(expr);
-  RECURSE(VisitBlock(expr->block()));
-  RECURSE(VisitVariableProxy(expr->result()));
+  ASTRECURSE(VisitBlock(expr->block()));
+  ASTRECURSE(VisitVariableProxy(expr->result()));
 }
 
 template <class Subclass>
@@ -518,13 +518,13 @@ template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitRewritableExpression(
     RewritableExpression* expr) {
   PROCESS_EXPRESSION(expr);
-  RECURSE(Visit(expr->expression()));
+  ASTRECURSE(Visit(expr->expression()));
 }
 
 #undef PROCESS_NODE
 #undef PROCESS_EXPRESSION
 #undef RECURSE_EXPRESSION
-#undef RECURSE
+#undef ASTRECURSE
 
 }  // namespace internal
 }  // namespace v8

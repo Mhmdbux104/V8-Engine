@@ -14,6 +14,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#undef __
 #define __ tasm()->
 
 // TODO(plind): Possibly avoid using these lithium names.

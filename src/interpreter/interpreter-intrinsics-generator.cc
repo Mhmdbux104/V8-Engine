@@ -64,6 +64,7 @@ Node* GenerateInvokeIntrinsic(InterpreterAssembler* assembler,
                                    arg_count);
 }
 
+#undef __
 #define __ assembler_->
 
 Node* IntrinsicsGenerator::InvokeIntrinsic(Node* function_id, Node* context,

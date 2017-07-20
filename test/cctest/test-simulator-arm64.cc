@@ -42,6 +42,7 @@
 using namespace v8::base;
 using namespace v8::internal;
 
+#undef __
 #define __ masm.
 
 struct MemoryAccess {

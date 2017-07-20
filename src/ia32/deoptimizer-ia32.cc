@@ -165,7 +165,7 @@ void Deoptimizer::PatchCodeForDeoptimization(Isolate* isolate, Code* code) {
   }
 }
 
-
+#undef __
 #define __ masm()->
 
 void Deoptimizer::TableEntryGenerator::Generate() {

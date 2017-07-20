@@ -10,6 +10,7 @@
 namespace v8 {
 namespace internal {
 
+#undef __
 #define __ assm->
 
 uint32_t float_sign(float val) {
