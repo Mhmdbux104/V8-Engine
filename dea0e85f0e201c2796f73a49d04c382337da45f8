@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "aa4c7e78_5f7d5414",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2583,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-20T11:19:01Z",
+      "side": 1,
+      "message": "Please add a brief header comment describing what this does and mentioning it expects the suspend point\u0027s output to be in the accumulator.",
+      "revId": "dea0e85f0e201c2796f73a49d04c382337da45f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "781a3fb6_fbabb16d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
