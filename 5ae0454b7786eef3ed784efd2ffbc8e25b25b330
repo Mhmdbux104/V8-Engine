@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "47f8fc9b_f1541610",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-20T15:54:53Z",
+      "side": 1,
+      "message": "How about IsFunctionWithPrototypeSlotMap?",
+      "parentUuid": "d2508e6e_24c7d21c",
+      "range": {
+        "startLine": 3317,
+        "startChar": 25,
+        "endLine": 3317,
+        "endChar": 44
+      },
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12bd8d5b_92d0ab8c",
         "filename": "src/objects.cc",
         "patchSetId": 5
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "39192150_5a56645e",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-20T15:54:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f61af84_cd20fe16",
+      "range": {
+        "startLine": 1306,
+        "startChar": 47,
+        "endLine": 1306,
+        "endChar": 70
+      },
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13b18426_312b40d2",
         "filename": "src/objects.h",
         "patchSetId": 5
@@ -115,6 +163,30 @@
       "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cad3466_aa391845",
+        "filename": "src/objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5292,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-20T15:54:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b18426_312b40d2",
+      "range": {
+        "startLine": 5292,
+        "startChar": 16,
+        "endLine": 5292,
+        "endChar": 19
+      },
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
