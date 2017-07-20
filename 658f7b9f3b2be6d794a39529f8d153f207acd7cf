@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "779c6db7_1455c150",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-20T17:51:11Z",
+      "side": 1,
+      "message": "++i (same for the other for loops in the changes in this file)",
+      "range": {
+        "startLine": 2789,
+        "startChar": 27,
+        "endLine": 2789,
+        "endChar": 28
+      },
+      "revId": "658f7b9f3b2be6d794a39529f8d153f207acd7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
