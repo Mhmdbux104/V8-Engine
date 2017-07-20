@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "174b60e0_b43c7da7",
+        "filename": "src/builtins/builtins-number.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-20T06:39:34Z",
+      "side": 0,
+      "message": "Suggestion: wdyt about adding a constant for both min and max values and using it here and in conversions.cc?",
+      "revId": "ee15703e6c7d3c9804b90b1f6a2d9cb52244092a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
