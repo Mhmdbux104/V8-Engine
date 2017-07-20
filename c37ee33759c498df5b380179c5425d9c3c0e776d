@@ -16,6 +16,24 @@
       "revId": "c37ee33759c498df5b380179c5425d9c3c0e776d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f505597_bfa1aa7e",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2441,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-07-20T13:22:48Z",
+      "side": 1,
+      "message": "At the moment I define the size here and refer to it in string.h - It is possible to do it the other way around I guess. There is already a static assert here: https://cs.chromium.org/chromium/src/v8/src/api.cc?l\u003d6853\u0026rcl\u003d3ef789543607918978c7b05c0300dd7ff86bb2ae\n\nWe can\u0027t use V8_TARGET_ARCH_64_BIT or similar here - they aren\u0027t available from the perspective of the embedder",
+      "parentUuid": "0950f320_22bbafef",
+      "revId": "c37ee33759c498df5b380179c5425d9c3c0e776d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
