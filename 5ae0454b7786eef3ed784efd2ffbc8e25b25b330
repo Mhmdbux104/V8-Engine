@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9b3418a2_eaa25782",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-20T16:43:47Z",
+      "side": 1,
+      "message": "OK, if you prefer... it\u0027s the CSA equivalent of Map::has_prototype_slot(), so MapHasPrototypeSlot would be consistent with that; but I can see the appeal of keeping it in sync with the other IsWhatever() helpers here too.",
+      "parentUuid": "47f8fc9b_f1541610",
+      "range": {
+        "startLine": 3317,
+        "startChar": 25,
+        "endLine": 3317,
+        "endChar": 44
+      },
+      "revId": "5ae0454b7786eef3ed784efd2ffbc8e25b25b330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12bd8d5b_92d0ab8c",
         "filename": "src/objects.cc",
         "patchSetId": 5

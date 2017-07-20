@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33e98bdd_38d80eaf",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-20T16:43:47Z",
+      "side": 1,
+      "message": "s/inital/initial/",
+      "range": {
+        "startLine": 715,
+        "startChar": 5,
+        "endLine": 715,
+        "endChar": 11
+      },
+      "revId": "299a50144fae5591a712b5de0a18c01fd4d8c9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
