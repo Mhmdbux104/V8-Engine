@@ -187,6 +187,30 @@
       "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf45c0b8_9e921dc8",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-20T10:33:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "408a50b4_8a5624ea",
+      "range": {
+        "startLine": 307,
+        "startChar": 6,
+        "endLine": 307,
+        "endChar": 17
+      },
+      "revId": "c2a029a44c1349f976ff7a9e1e3a1dfb74119745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
