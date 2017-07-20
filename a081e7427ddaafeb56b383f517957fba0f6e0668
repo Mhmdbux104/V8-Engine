@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19adc936_c9fd29f1",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4700,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-20T08:18:34Z",
+      "side": 1,
+      "message": "The relaxed writes here and below are required for the concurrent marker.\n\nThe case is where the marker runs when we optimize a JSFunction and swap its code. The marker on a background thread reads the code field while the main thread sets the new code.",
+      "range": {
+        "startLine": 4700,
+        "startChar": 10,
+        "endLine": 4700,
+        "endChar": 21
+      },
+      "revId": "a081e7427ddaafeb56b383f517957fba0f6e0668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
