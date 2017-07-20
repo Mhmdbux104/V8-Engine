@@ -41,6 +41,7 @@
 
 using namespace v8::internal;
 
+#undef __
 #define __ masm.
 
 ConvertDToIFunc MakeConvertDToIFuncTrampoline(Isolate* isolate,

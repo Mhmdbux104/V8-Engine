@@ -100,6 +100,7 @@ namespace internal {
  * in arm64/simulator-arm64.h.
  */
 
+#undef __
 #define __ ACCESS_MASM(masm_)
 
 RegExpMacroAssemblerARM64::RegExpMacroAssemblerARM64(Isolate* isolate,

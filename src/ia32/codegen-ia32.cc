@@ -30,7 +30,7 @@ void StubRuntimeCallHelper::AfterCall(MacroAssembler* masm) const {
   masm->set_has_frame(false);
 }
 
-
+#undef __
 #define __ masm.
 
 
@@ -483,6 +483,7 @@ MemMoveFunction CreateMemMoveFunction(Isolate* isolate) {
 // -------------------------------------------------------------------------
 // Code generators
 
+#undef __
 #define __ ACCESS_MASM(masm)
 
 void StringCharLoadGenerator::Generate(MacroAssembler* masm,
