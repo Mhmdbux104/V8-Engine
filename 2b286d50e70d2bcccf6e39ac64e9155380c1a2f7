@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3be77cfd_9e8d8f22",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-20T15:22:45Z",
+      "side": 1,
+      "message": "While you are here, could you please turn them to enum definition?",
+      "revId": "2b286d50e70d2bcccf6e39ac64e9155380c1a2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46f3d1c2_503e56b4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-20T15:22:45Z",
+      "side": 1,
+      "message": "How about calling GetHostFunction() here if host_function is nullptr and avoid unconditional calls of GetHostFunction() on the OnFeedbackChanged()\u0027s callers\u0027 side?\nOtherwise ICs will keep walking the stack for no reason if the flag is off.\n\nYou can also DCHECK_EQ(vector, host_function-\u003efeedback_vector());",
+      "range": {
+        "startLine": 424,
+        "startChar": 6,
+        "endLine": 424,
+        "endChar": 19
+      },
+      "revId": "2b286d50e70d2bcccf6e39ac64e9155380c1a2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
