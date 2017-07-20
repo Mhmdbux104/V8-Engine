@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b00dfa0_9f141e02",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-20T11:27:55Z",
+      "side": 1,
+      "message": "suspend_id (and nit, could you move below lookup of generator object).",
+      "range": {
+        "startLine": 2327,
+        "startChar": 8,
+        "endLine": 2327,
+        "endChar": 13
+      },
+      "revId": "4693a3c607e6306b766c0880f6f1da55f9953665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a59b45e1_521595e2",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-20T11:27:55Z",
+      "side": 1,
+      "message": "kUImm since suspend id is unsigned",
+      "range": {
+        "startLine": 314,
+        "startChar": 64,
+        "endLine": 314,
+        "endChar": 68
+      },
+      "revId": "4693a3c607e6306b766c0880f6f1da55f9953665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c60cc01_dc586d30",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-20T11:27:55Z",
+      "side": 1,
+      "message": "\u003csuspend id\u003e",
+      "range": {
+        "startLine": 3219,
+        "startChar": 73,
+        "endLine": 3219,
+        "endChar": 76
+      },
+      "revId": "4693a3c607e6306b766c0880f6f1da55f9953665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c17e41a_8da83123",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3242,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-20T11:27:55Z",
+      "side": 1,
+      "message": "suspend_id",
+      "range": {
+        "startLine": 3242,
+        "startChar": 8,
+        "endLine": 3242,
+        "endChar": 13
+      },
+      "revId": "4693a3c607e6306b766c0880f6f1da55f9953665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
