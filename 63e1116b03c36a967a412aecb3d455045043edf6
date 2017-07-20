@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64745835_0fa093a3",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-20T13:29:26Z",
+      "side": 1,
+      "message": "Maybe simplify by doing early exit of failure?\nif (old !\u003d map) {\n   // Other thread migrated the object;\n   return false;\n}\n\n...\n\nreturn true;",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "63e1116b03c36a967a412aecb3d455045043edf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52bd379e_238dc072",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-20T13:29:26Z",
+      "side": 1,
+      "message": "let\u0027s call it object_and_size or something similar.",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 20
+      },
+      "revId": "63e1116b03c36a967a412aecb3d455045043edf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
