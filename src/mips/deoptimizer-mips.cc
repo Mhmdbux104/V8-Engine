@@ -76,7 +76,7 @@ void Deoptimizer::PatchCodeForDeoptimization(Isolate* isolate, Code* code) {
   }
 }
 
-
+#undef __
 #define __ masm()->
 
 

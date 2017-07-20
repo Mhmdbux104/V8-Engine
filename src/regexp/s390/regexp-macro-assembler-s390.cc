@@ -91,6 +91,7 @@ namespace internal {
  * in s390/simulator-s390.h.
  */
 
+#undef __
 #define __ ACCESS_MASM(masm_)
 
 RegExpMacroAssemblerS390::RegExpMacroAssemblerS390(Isolate* isolate, Zone* zone,

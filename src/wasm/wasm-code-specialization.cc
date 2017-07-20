@@ -14,7 +14,9 @@
 using namespace v8::internal;
 using namespace v8::internal::wasm;
 
-namespace {
+namespace v8 {
+namespace internal {
+namespace wasm {
 
 int ExtractDirectCallIndex(wasm::Decoder& decoder, const byte* pc) {
   DCHECK_EQ(static_cast<int>(kExprCallFunction), static_cast<int>(*pc));
@@ -24,6 +26,12 @@ int ExtractDirectCallIndex(wasm::Decoder& decoder, const byte* pc) {
   DCHECK_GE(kMaxInt, call_idx);
   return static_cast<int>(call_idx);
 }
+
+}  // namespace wasm
+}  // namespace internal
+}  // namespace v8
+
+namespace {
 
 int AdvanceSourcePositionTableIterator(SourcePositionTableIterator& iterator,
                                        size_t offset_l) {

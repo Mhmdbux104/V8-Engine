@@ -851,6 +851,7 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
   return true;
 }
 
+#undef __
 #define __ gasm()->
 
 Node* EffectControlLinearizer::LowerChangeFloat64ToTagged(Node* node) {
