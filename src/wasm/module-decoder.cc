@@ -21,6 +21,7 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+#undef TRACE
 #if DEBUG
 #define TRACE(...)                                    \
   do {                                                \
