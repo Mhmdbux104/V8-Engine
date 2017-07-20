@@ -15,6 +15,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#undef TRACE
 #define TRACE(fmt, ...)                                         \
   do {                                                          \
     if (FLAG_trace_store_elimination) {                         \

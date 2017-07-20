@@ -5,6 +5,7 @@
 #include "src/compiler/control-equivalence.h"
 #include "src/compiler/node-properties.h"
 
+#undef TRACE
 #define TRACE(...)                                 \
   do {                                             \
     if (FLAG_trace_turbo_ceq) PrintF(__VA_ARGS__); \
