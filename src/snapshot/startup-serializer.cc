@@ -194,5 +194,41 @@ void StartupSerializer::CheckRehashability(HeapObject* table) {
   can_be_rehashed_ = false;
 }
 
+class FindNonWorldAlignedObjectsVisitor final : public ObjectVisitor {
+ public:
+  void VisitPointers(HeapObject* host, Object** start, Object** end) override {
+    for (Object** p = start; p < end; p++) {
+      if ((*p)->IsHeapObject()) {
+        HeapObject* object = HeapObject::cast(*p);
+        if (object->RequiredAlignment() != kWordAligned)
+          refers_to_non_world_aligned_objects_ = true;
+      }
+    }
+  }
+
+  bool refers_to_non_world_aligned_objects() const {
+    return refers_to_non_world_aligned_objects_;
+  }
+
+ private:
+  bool refers_to_non_world_aligned_objects_ = false;
+};
+
+bool StartupSerializer::MustBeDeferred(HeapObject* object) {
+  if (root_has_been_serialized_.test(Heap::kFreeSpaceMapRootIndex) &&
+      root_has_been_serialized_.test(Heap::kOnePointerFillerMapRootIndex) &&
+      root_has_been_serialized_.test(Heap::kTwoPointerFillerMapRootIndex)) {
+    // All required root objects are serialized, so any aligned objects can
+    // be saved without problems.
+    return false;
+  }
+  FindNonWorldAlignedObjectsVisitor visitor;
+  object->Iterate(&visitor);
+  // Some of roots, required for allocating aligned object, are not serialized
+  // yet. We must defer this object if it refers to some objects, requiring
+  // non-world alignment. In other case we may get crashes during restore.
+  return visitor.refers_to_non_world_aligned_objects();
+}
+
 }  // namespace internal
 }  // namespace v8
