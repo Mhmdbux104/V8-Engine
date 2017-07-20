@@ -206,7 +206,8 @@ class WasmExportedFunction : public JSFunction {
     kFieldCount
   };
 
-  static const int kSize = JSFunction::kSize + kFieldCount * kPointerSize;
+  static const int kSize =
+      JSFunction::kSizeWithoutPrototype + kFieldCount * kPointerSize;
   DEF_OFFSET(Instance)
   DEF_OFFSET(FunctionIndex)
 

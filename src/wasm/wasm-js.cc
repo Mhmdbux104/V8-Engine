@@ -872,15 +872,16 @@ void WasmJs::Install(Isolate* isolate) {
   Handle<Map> prev_map = Handle<Map>(context->sloppy_function_map(), isolate);
 
   InstanceType instance_type = prev_map->instance_type();
+  bool has_prototype_slot = prev_map->has_prototype_slot();
   int embedder_fields = JSObject::GetEmbedderFieldCount(*prev_map);
   CHECK_EQ(0, embedder_fields);
   int pre_allocated =
       prev_map->GetInObjectProperties() - prev_map->unused_property_fields();
   int instance_size = 0;
   int in_object_properties = WasmExportedFunction::kFieldCount;
-  JSFunction::CalculateInstanceSizeHelper(instance_type, embedder_fields,
-                                          in_object_properties, &instance_size,
-                                          &in_object_properties);
+  JSFunction::CalculateInstanceSizeHelper(
+      instance_type, has_prototype_slot, embedder_fields, in_object_properties,
+      &instance_size, &in_object_properties);
 
   int unused_property_fields = in_object_properties - pre_allocated;
   Handle<Map> map = Map::CopyInitialMap(
