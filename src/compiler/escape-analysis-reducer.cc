@@ -14,6 +14,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#undef TRACE
 #ifdef DEBUG
 #define TRACE(...)                                    \
   do {                                                \

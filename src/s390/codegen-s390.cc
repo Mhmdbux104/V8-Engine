@@ -15,6 +15,7 @@
 namespace v8 {
 namespace internal {
 
+#undef __
 #define __ masm.
 
 UnaryMathFunctionWithIsolate CreateSqrtFunction(Isolate* isolate) {
@@ -65,6 +66,7 @@ void StubRuntimeCallHelper::AfterCall(MacroAssembler* masm) const {
 // -------------------------------------------------------------------------
 // Code generators
 
+#undef __
 #define __ ACCESS_MASM(masm)
 
 // assume ip can be used as a scratch register below

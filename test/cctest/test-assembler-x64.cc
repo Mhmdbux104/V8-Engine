@@ -66,6 +66,7 @@ static const Register arg1 = rdi;
 static const Register arg2 = rsi;
 #endif
 
+#undef __
 #define __ assm.
 
 

@@ -25,6 +25,7 @@
 namespace v8 {
 namespace internal {
 
+#undef __
 #define __ ACCESS_MASM(masm())
 
 class FullCodegenCompilationJob final : public CompilationJob {

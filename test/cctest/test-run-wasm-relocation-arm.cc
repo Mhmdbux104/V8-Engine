@@ -19,6 +19,7 @@ using namespace v8::base;
 using namespace v8::internal;
 using namespace v8::internal::compiler;
 
+#undef __
 #define __ assm.
 
 static int32_t DummyStaticFunction(Object* result) { return 1; }
