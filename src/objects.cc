@@ -268,7 +268,23 @@ MaybeHandle<String> Object::ConvertToString(Isolate* isolate,
   }
 }
 
-namespace {
+}  // namespace internal
+}  // namespace v8
+
+#undef ANON
+#define ANON OBJECTS
+namespace ANON {
+
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+#endif
+
+using namespace v8::internal;
+
+#if __clang__
+#pragma clang diagnostic pop
+#endif
 
 bool IsErrorObject(Isolate* isolate, Handle<Object> object) {
   if (!object->IsJSReceiver()) return false;
@@ -305,7 +321,23 @@ Handle<String> NoSideEffectsErrorToString(Isolate* isolate,
   return builder.Finish().ToHandleChecked();
 }
 
-}  // namespace
+}  // namespace ANON
+
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+#endif
+
+using ANON::AsStringOrEmpty;
+using ANON::IsErrorObject;
+using ANON::NoSideEffectsErrorToString;
+
+#if __clang__
+#pragma clang diagnostic pop
+#endif
+
+namespace v8 {
+namespace internal {
 
 // static
 Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
@@ -19609,7 +19641,7 @@ MaybeHandle<Object> JSModuleNamespace::GetExport(Handle<String> name) {
   return value;
 }
 
-namespace {
+namespace ANON {
 
 struct ModuleHandleHash {
   V8_INLINE size_t operator()(Handle<Module> module) const {
@@ -19673,7 +19705,22 @@ class UnorderedStringMap
                 zone)) {}
 };
 
-}  // anonymous namespace
+}  // namespace ANON
+
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+#endif
+
+using ANON::ModuleHandleHash;
+using ANON::ModuleHandleEqual;
+using ANON::UnorderedStringMap;
+using ANON::UnorderedStringSet;
+using ANON::UnorderedModuleSet;
+
+#if __clang__
+#pragma clang diagnostic pop
+#endif
 
 class Module::ResolveSet
     : public std::unordered_map<
