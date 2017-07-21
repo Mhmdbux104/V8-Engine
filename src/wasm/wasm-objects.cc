@@ -16,6 +16,7 @@
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-text.h"
 
+#undef TRACE
 #define TRACE(...)                                      \
   do {                                                  \
     if (FLAG_trace_wasm_instances) PrintF(__VA_ARGS__); \
@@ -26,8 +27,17 @@
     instance->PrintInstancesChain(); \
   } while (false)
 
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+#endif
+
 using namespace v8::internal;
 using namespace v8::internal::wasm;
+
+#if __clang__
+#pragma clang diagnostic pop
+#endif
 
 namespace {
 
