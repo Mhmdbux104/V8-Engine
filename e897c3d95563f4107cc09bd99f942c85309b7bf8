@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e97dec0e_512a51f9",
+        "filename": "src/ppc/assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1159449
+      },
+      "writtenOn": "2017-07-21T18:49:04Z",
+      "side": 1,
+      "message": "I did try to do the patching with constant pool but wasn\u0027t sure how to access the constant pool entry inside AllocateAndInstallHeapObjectRequests, I\u0027ve made a note of this and will get back to it once I\u0027ve done the remaining ports for ppc/s390. Thanks.",
+      "parentUuid": "12d099da_0bf34343",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcbfb5ef_246a376c",
         "filename": "src/ppc/assembler-ppc.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dc56b1a_12452e85",
+        "filename": "src/ppc/assembler-ppc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1159449
+      },
+      "writtenOn": "2017-07-21T18:49:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcbfb5ef_246a376c",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5a242336_9d2b20ab",
+        "filename": "src/ppc/code-stubs-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1159449
+      },
+      "writtenOn": "2017-07-21T18:49:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbdcbb7_79898c85",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a03e86a9_8df335b9",
         "filename": "src/s390/assembler-s390.h",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "eb7c9709_621181fb",
+        "filename": "src/s390/assembler-s390.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1159449
+      },
+      "writtenOn": "2017-07-21T18:49:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a03e86a9_8df335b9",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a31cd70_4e836f79",
         "filename": "src/s390/code-stubs-s390.cc",
         "patchSetId": 1
@@ -84,6 +156,24 @@
       "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4376b5e_0f665e7c",
+        "filename": "src/s390/code-stubs-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1159449
+      },
+      "writtenOn": "2017-07-21T18:49:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a31cd70_4e836f79",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
