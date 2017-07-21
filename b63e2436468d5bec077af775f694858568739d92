@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c88329a_ee7419e3",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-21T15:55:48Z",
+      "side": 1,
+      "message": "It\u0027s not too complicated to get rid of the await for .return() --- I have a branch locally which does this, but it does require the AsyncGeneratorResumeNext stub to be able to go through the handler table and figure out which catch prediction to use, instead of having it statically. I don\u0027t think that\u0027s too bad in practice, though.",
+      "revId": "b63e2436468d5bec077af775f694858568739d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
