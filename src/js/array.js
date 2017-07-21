@@ -912,57 +912,57 @@ function InnerArraySort(array, length, comparefn) {
     // Copy defined elements from the end to fill in all holes and undefineds
     // in the beginning of the array.  Write undefineds and holes at the end
     // after loop is finished.
-    var first_undefined = 0;
+    var next_undefined = 0;
     var last_defined = length - 1;
     var num_holes = 0;
-    while (first_undefined < last_defined) {
+    while (next_undefined < last_defined) {
       // Find first undefined element.
-      while (first_undefined < last_defined &&
-             !IS_UNDEFINED(obj[first_undefined])) {
-        first_undefined++;
+      while (next_undefined < last_defined &&
+             !IS_UNDEFINED(obj[next_undefined])) {
+        next_undefined++;
       }
       // Maintain the invariant num_holes = the number of holes in the original
-      // array with indices <= first_undefined or > last_defined.
-      if (!HAS_OWN_PROPERTY(obj, first_undefined)) {
+      // array with indices <= next_undefined or > last_defined.
+      if (!HAS_OWN_PROPERTY(obj, next_undefined)) {
         num_holes++;
       }
 
       // Find last defined element.
-      while (first_undefined < last_defined &&
+      while (next_undefined < last_defined &&
              IS_UNDEFINED(obj[last_defined])) {
         if (!HAS_OWN_PROPERTY(obj, last_defined)) {
           num_holes++;
         }
         last_defined--;
       }
-      if (first_undefined < last_defined) {
+      if (next_undefined < last_defined) {
         // Fill in hole or undefined.
-        obj[first_undefined] = obj[last_defined];
+        obj[next_undefined] = obj[last_defined];
         obj[last_defined] = UNDEFINED;
       }
     }
-    // If there were any undefineds in the entire array, first_undefined
+    // If there were any undefineds in the entire array, next_undefined
     // points to one past the last defined element.  Make this true if
-    // there were no undefineds, as well, so that first_undefined == number
+    // there were no undefineds, as well, so that next_undefined == number
     // of defined elements.
-    if (!IS_UNDEFINED(obj[first_undefined])) first_undefined++;
+    if (!IS_UNDEFINED(obj[next_undefined])) next_undefined++;
     // Fill in the undefineds and the holes.  There may be a hole where
     // an undefined should be and vice versa.
     var i;
-    for (i = first_undefined; i < length - num_holes; i++) {
+    for (i = next_undefined; i < length - num_holes; i++) {
       obj[i] = UNDEFINED;
     }
     for (i = length - num_holes; i < length; i++) {
       // For compatability with Webkit, do not expose elements in the prototype.
-      if (i in %object_get_prototype_of(obj)) {
-        obj[i] = UNDEFINED;
-      } else {
+      // if (i in %object_get_prototype_of(obj)) {
+      //   obj[i] = UNDEFINED;
+      // } else {
+      // }
         delete obj[i];
-      }
     }
 
     // Return the number of defined elements.
-    return first_undefined;
+    return next_undefined;
   };
 
   if (length < 2) return array;
@@ -990,6 +990,8 @@ function InnerArraySort(array, length, comparefn) {
     // that is safe in the presence of accessors.
     num_non_undefined = SafeRemoveArrayHoles(array);
   }
+
+  %DebugPrint(num_non_undefined);
 
   QuickSort(array, 0, num_non_undefined);
 
