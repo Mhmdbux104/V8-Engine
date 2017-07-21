@@ -233,9 +233,7 @@ void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
     int line_num = Script::GetLineNumber(script, shared->start_position()) + 1;
     int column_num =
         Script::GetColumnNumber(script, shared->start_position()) + 1;
-    String* script_name = script->name()->IsString()
-                              ? String::cast(script->name())
-                              : info->isolate()->heap()->empty_string();
+    String* script_name = String::cast(script->name());
     CodeEventListener::LogEventsAndTags log_tag =
         Logger::ToNativeByScript(tag, *script);
     PROFILE(info->isolate(),
@@ -1309,11 +1307,26 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     if (isolate->NeedsSourcePositionsForProfiling()) {
       Script::InitLineEnds(script);
     }
-    if (!script_name.is_null()) {
-      script->set_name(*script_name);
-      script->set_line_offset(line_offset);
-      script->set_column_offset(column_offset);
+
+    if (script_name.is_null()) {
+      Handle<Script> outer_script(Script::cast(outer_info->script()));
+
+      if (!outer_script->name()->IsUndefined(isolate)) {
+        script_name = handle(String::cast(outer_script->name()), isolate);
+      } else {
+        JavaScriptFrameIterator it(isolate);
+        JavaScriptFrame* raw_frame = it.frame();
+        Handle<SharedFunctionInfo> top_frame_shared(
+            raw_frame->function()->shared());
+        Handle<Script> top_frame_script(
+            Script::cast(top_frame_shared->script()));
+        script_name = handle(String::cast(top_frame_script->name()), isolate);
+      }
     }
+
+    script->set_name(*script_name);
+    script->set_line_offset(line_offset);
+    script->set_column_offset(column_offset);
     script->set_origin_options(options);
     script->set_compilation_type(Script::COMPILATION_TYPE_EVAL);
     Script::SetEvalOrigin(script, outer_info, eval_position);
