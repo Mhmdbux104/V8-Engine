@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2cdce81_2b8ef997",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4486,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-21T10:03:45Z",
+      "side": 1,
+      "message": "We have a scope for that. Should be easy if you really want to do that.",
+      "range": {
+        "startLine": 4486,
+        "startChar": 10,
+        "endLine": 4486,
+        "endChar": 14
+      },
+      "revId": "2463e26033728a7451ad2bfbb172f9f3f05ee698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d252f5bd_6e8a62af",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4518,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-21T10:03:45Z",
+      "side": 1,
+      "message": "nit: \"Map\" space",
+      "range": {
+        "startLine": 4518,
+        "startChar": 5,
+        "endLine": 4518,
+        "endChar": 10
+      },
+      "revId": "2463e26033728a7451ad2bfbb172f9f3f05ee698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
