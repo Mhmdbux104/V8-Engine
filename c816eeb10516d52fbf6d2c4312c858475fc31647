@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "798b78ee_b1aa5fac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-21T08:27:10Z",
+      "side": 1,
+      "message": "Please try to respect the 80 columns limit.",
+      "revId": "c816eeb10516d52fbf6d2c4312c858475fc31647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130344ee_0b2870a5",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-21T08:27:10Z",
+      "side": 1,
+      "message": "We should not define this in the wasm-result.h header. This makes it too easy for someone to use it internally without understanding what he is doing.\nWhat about introducing a \"src/wasm/api.h\"? Do you think there might be more things we can move there?",
+      "revId": "c816eeb10516d52fbf6d2c4312c858475fc31647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
