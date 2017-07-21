@@ -22,6 +22,7 @@
 namespace v8 {
 namespace internal {
 
+#undef __
 #define __ ACCESS_MASM(masm())
 
 // A patch site is a location in the code which it is possible to patch. This

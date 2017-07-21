@@ -53,7 +53,7 @@ Handle<Code> PropertyHandlerCompiler::GetCode(Code::Kind kind,
   return code;
 }
 
-
+#undef __
 #define __ ACCESS_MASM(masm())
 
 Register NamedLoadHandlerCompiler::FrontendHeader(Register object_reg,

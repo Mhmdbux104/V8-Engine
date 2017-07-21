@@ -15,6 +15,7 @@ namespace compiler {
 #define TRACE_UNIMPL() \
   PrintF("UNIMPLEMENTED instr_sel: %s at line %d\n", __FUNCTION__, __LINE__)
 
+#undef TRACE
 #define TRACE() PrintF("instr_sel: %s at line %d\n", __FUNCTION__, __LINE__)
 
 

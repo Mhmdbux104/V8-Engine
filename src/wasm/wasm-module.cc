@@ -24,10 +24,20 @@
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"
 
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+#endif
+
 using namespace v8::internal;
 using namespace v8::internal::wasm;
 namespace base = v8::base;
 
+#if __clang__
+#pragma clang diagnostic pop
+#endif
+
+#undef TRACE
 #define TRACE(...)                                      \
   do {                                                  \
     if (FLAG_trace_wasm_instances) PrintF(__VA_ARGS__); \
@@ -43,8 +53,9 @@ namespace base = v8::base;
     if (FLAG_trace_wasm_compiler) PrintF(__VA_ARGS__); \
   } while (false)
 
-namespace {
-
+#undef ANON
+#define ANON WASM_MODULE
+namespace ANON {
 
 void* TryAllocateBackingStore(Isolate* isolate, size_t size,
                               bool enable_guard_regions, void*& allocation_base,
@@ -195,23 +206,27 @@ int AdvanceSourcePositionTableIterator(SourcePositionTableIterator& iterator,
   return byte_pos;
 }
 
-int ExtractDirectCallIndex(wasm::Decoder& decoder, const byte* pc) {
-  DCHECK_EQ(static_cast<int>(kExprCallFunction), static_cast<int>(*pc));
-  // Read the leb128 encoded u32 value (up to 5 bytes starting at pc + 1).
-  decoder.Reset(pc + 1, pc + 6);
-  uint32_t call_idx = decoder.consume_u32v("call index");
-  DCHECK(decoder.ok());
-  DCHECK_GE(kMaxInt, call_idx);
-  return static_cast<int>(call_idx);
-}
-
 void RecordLazyCodeStats(Code* code, Counters* counters) {
   counters->wasm_lazily_compiled_functions()->Increment();
   counters->wasm_generated_code_size()->Increment(code->body_size());
   counters->wasm_reloc_size()->Increment(code->relocation_info()->length());
 }
 
-}  // namespace
+}  // namespace ANON
+
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+#endif
+
+using ANON::TryAllocateBackingStore;
+using ANON::InstanceFinalizer;
+using ANON::AdvanceSourcePositionTableIterator;
+using ANON::RecordLazyCodeStats;
+
+#if __clang__
+#pragma clang diagnostic pop
+#endif
 
 // static
 const WasmExceptionSig wasm::WasmException::empty_sig_(0, 0, nullptr);
@@ -809,7 +824,7 @@ MaybeHandle<WasmInstanceObject> wasm::SyncCompileAndInstantiate(
                                Handle<JSArrayBuffer>::null());
 }
 
-namespace {
+namespace ANON {
 
 void RejectPromise(Isolate* isolate, Handle<Context> context,
                    ErrorThrower& thrower, Handle<JSPromise> promise) {
@@ -829,7 +844,19 @@ void ResolvePromise(Isolate* isolate, Handle<Context> context,
   CHECK_IMPLIES(!maybe.FromMaybe(false), isolate->has_scheduled_exception());
 }
 
-}  // namespace
+}  // namespace ANON
+
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+#endif
+
+using ANON::RejectPromise;
+using ANON::ResolvePromise;
+
+#if __clang__
+#pragma clang diagnostic pop
+#endif
 
 void wasm::AsyncInstantiate(Isolate* isolate, Handle<JSPromise> promise,
                             Handle<WasmModuleObject> module_object,

@@ -75,6 +75,7 @@ namespace internal {
  *              Isolate* isolate);
  */
 
+#undef __
 #define __ ACCESS_MASM(masm_)
 
 RegExpMacroAssemblerIA32::RegExpMacroAssemblerIA32(Isolate* isolate, Zone* zone,

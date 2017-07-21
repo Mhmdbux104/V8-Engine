@@ -112,6 +112,7 @@ using i::times_pointer_size;
 
 typedef int (*F0)();
 
+#undef __
 #define __ masm->
 
 
