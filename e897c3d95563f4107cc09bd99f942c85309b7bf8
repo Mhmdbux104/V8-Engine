@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12d099da_0bf34343",
+        "filename": "src/ppc/assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-21T18:19:12Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we take the same path here that we take for a Handle\u003cObject\u003e operand? If that means we\u0027ll use the constant pool, then we will create a dummy constant pool entry and later patch it in AllocateAndInstallHeapObjectRequests.",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbfb5ef_246a376c",
+        "filename": "src/ppc/assembler-ppc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-21T18:19:12Z",
+      "side": 1,
+      "message": "This line looks like it\u0027s here by accident.",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bbdcbb7_79898c85",
+        "filename": "src/ppc/code-stubs-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-21T18:19:12Z",
+      "side": 1,
+      "message": "Delete this line please.",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03e86a9_8df335b9",
+        "filename": "src/s390/assembler-s390.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-21T18:19:12Z",
+      "side": 1,
+      "message": "Like for ppc.",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a31cd70_4e836f79",
+        "filename": "src/s390/code-stubs-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-21T18:19:12Z",
+      "side": 1,
+      "message": "Please delete.",
+      "revId": "e897c3d95563f4107cc09bd99f942c85309b7bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
