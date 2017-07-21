@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6661fe8_691ff339",
+        "filename": "test/mjsunit/harmony/regress/regress-6100.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-21T20:25:38Z",
+      "side": 0,
+      "message": "Please leave this flag in until the flag is removed; that makes it easy to unflip the flag without breaking tests.",
+      "revId": "d77e98e8dfb3555e7d0553621d88e800f3581af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cacfa954_de9129ff",
+        "filename": "test/mjsunit/harmony/template-escapes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-21T20:25:38Z",
+      "side": 0,
+      "message": "Ditto.",
+      "revId": "d77e98e8dfb3555e7d0553621d88e800f3581af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e2397e1_2b539d09",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-21T20:25:38Z",
+      "side": 0,
+      "message": "And here too.",
+      "revId": "d77e98e8dfb3555e7d0553621d88e800f3581af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
