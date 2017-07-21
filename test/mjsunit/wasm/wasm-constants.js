@@ -144,6 +144,9 @@ function makeSig_r_xx(r, x) {
   return makeSig([x, x], [r]);
 }
 
+// Prefixes
+let kAtomicPrefix = 0xfe;
+
 // Opcodes
 let kExprUnreachable = 0x00;
 let kExprNop = 0x01;
@@ -320,7 +323,8 @@ let kExprI32ReinterpretF32 = 0xbc;
 let kExprI64ReinterpretF64 = 0xbd;
 let kExprF32ReinterpretI32 = 0xbe;
 let kExprF64ReinterpretI64 = 0xbf;
-let kExprS128LoadMem = 0xc0;
+let kExprS128LoadMem = 0xfd80;
+let kExprI32AtomicAdd = 0xfe1e;
 
 let kTrapUnreachable          = 0;
 let kTrapMemOutOfBounds       = 1;

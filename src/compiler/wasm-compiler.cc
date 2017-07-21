@@ -3748,6 +3748,23 @@ Node* WasmGraphBuilder::Simd8x16ShuffleOp(const uint8_t shuffle[16],
                           inputs[0], inputs[1]);
 }
 
+Node* WasmGraphBuilder::AtomicsOp(wasm::WasmOpcode opcode,
+                                  const NodeVector& inputs,
+                                  wasm::WasmCodePosition position) {
+  BoundsCheckMem(MachineType::Int32(), inputs[0], 0, position);
+  switch (opcode) {
+    case wasm::kExprI32AtomicAdd: {
+      Node* add = graph()->NewNode(
+          jsgraph()->machine()->AtomicAdd(MachineType::Int32()), MemBuffer(0),
+          inputs[0], inputs[1], *effect_, *control_);
+      *effect_ = add;
+      return add;
+    }
+    default:
+      FATAL_UNSUPPORTED_OPCODE(opcode);
+  }
+}
+
 static void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
                                       Isolate* isolate, Handle<Code> code,
                                       const char* message, uint32_t index,

@@ -519,6 +519,8 @@ class WasmDecoder : public Decoder {
             return 2;
         }
       }
+      case kAtomicPrefix:
+        return 2;
       default:
         return 1;
     }
@@ -1322,18 +1324,13 @@ class WasmFullDecoder : public WasmDecoder {
             break;
           }
           case kAtomicPrefix: {
-            if (module_ == nullptr || !module_->is_asm_js()) {
-              error("Atomics are allowed only in AsmJs modules");
-              break;
-            }
             CHECK_PROTOTYPE_OPCODE(threads);
-            len = 2;
-            byte atomic_opcode = read_u8<true>(pc_ + 1, "atomic index");
-            opcode = static_cast<WasmOpcode>(opcode << 8 | atomic_opcode);
-            sig = WasmOpcodes::AtomicSignature(opcode);
-            if (sig) {
-              BuildAtomicOperator(opcode);
-            }
+            len++;
+            byte atomics_index = read_u8<true>(pc_ + 1, "atomic index");
+            opcode = static_cast<WasmOpcode>(opcode << 8 | atomics_index);
+            TRACE("  @%-4d #%-20s|", startrel(pc_),
+                  WasmOpcodes::OpcodeName(opcode));
+            len += DecodeAtomicsOpcode(opcode);
             break;
           }
           default: {
@@ -1645,7 +1642,22 @@ class WasmFullDecoder : public WasmDecoder {
     return len;
   }
 
-  void BuildAtomicOperator(WasmOpcode opcode) { UNIMPLEMENTED(); }
+  unsigned DecodeAtomicsOpcode(WasmOpcode opcode) {
+    unsigned len = 0;
+    FunctionSig* sig = WasmOpcodes::AtomicSignature(opcode);
+    if (sig != nullptr) {
+      compiler::NodeVector inputs(sig->parameter_count(), zone_);
+      for (size_t i = sig->parameter_count(); i > 0; i--) {
+        Value val = Pop(static_cast<int>(i - 1), sig->GetParam(i - 1));
+        inputs[i - 1] = val.node;
+      }
+      TFNode* node = BUILD(AtomicsOp, opcode, inputs, position());
+      Push(GetReturnType(sig), node);
+    } else {
+      error("invalid atomic opcode");
+    }
+    return len;
+  }
 
   void DoReturn() {
     int count = static_cast<int>(sig_->return_count());
