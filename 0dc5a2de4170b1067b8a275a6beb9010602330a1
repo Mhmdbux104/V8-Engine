@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b97ad6d6_8d545d97",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3606,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-21T21:47:34Z",
+      "side": 1,
+      "message": "don\u0027t we need to set representation \u003d Representation::Tagged() too? What if a Smi is stored later?",
+      "range": {
+        "startLine": 3606,
+        "startChar": 11,
+        "endLine": 3606,
+        "endChar": 40
+      },
+      "revId": "0dc5a2de4170b1067b8a275a6beb9010602330a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
