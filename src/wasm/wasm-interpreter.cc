@@ -173,7 +173,11 @@ namespace wasm {
   V(F32Sqrt, float)              \
   V(F64Sqrt, double)
 
-namespace {
+enum InternalOpcode {
+#define DECL_INTERNAL_ENUM(name, value) kInternal##name = value,
+  FOREACH_INTERNAL_OPCODE(DECL_INTERNAL_ENUM)
+#undef DECL_INTERNAL_ENUM
+};
 
 inline int32_t ExecuteI32DivS(int32_t a, int32_t b, TrapReason* trap) {
   if (b == 0) {
@@ -611,12 +615,6 @@ inline int32_t ExecuteGrowMemory(uint32_t delta_pages,
   USE(old_pages);
   return ret;
 }
-
-enum InternalOpcode {
-#define DECL_INTERNAL_ENUM(name, value) kInternal##name = value,
-  FOREACH_INTERNAL_OPCODE(DECL_INTERNAL_ENUM)
-#undef DECL_INTERNAL_ENUM
-};
 
 const char* OpcodeName(uint32_t val) {
   switch (val) {
@@ -2344,8 +2342,6 @@ class HeapObjectsScopeImpl {
   bool needs_reset;
 };
 
-}  // namespace
-
 //============================================================================
 // Implementation of the pimpl idiom for WasmInterpreter::Thread.
 // Instead of placing a pointer to the ThreadImpl inside of the Thread object,
@@ -2570,6 +2566,8 @@ WasmInterpreter::HeapObjectsScope::HeapObjectsScope(
 WasmInterpreter::HeapObjectsScope::~HeapObjectsScope() {
   reinterpret_cast<HeapObjectsScopeImpl*>(data)->~HeapObjectsScopeImpl();
 }
+
+#undef TRACE
 
 }  // namespace wasm
 }  // namespace internal
