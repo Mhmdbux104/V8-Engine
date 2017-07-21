@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4743e93a_172f7922",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-21T01:59:54Z",
+      "side": 1,
+      "message": "Yang, I need your help. This CL is not ready for general review but I\u0027ve strange problem with DebugEvaluate::local.\n\nWithout this CL we do following:\n{\n  v8::TryCatch try_catch;\n  .. call to DebugEvaluate::Local through debugger-script.js ..\n  .. wrap result by calling wrapObject in injected-script-source.js ..\n}\nEverything works.\n\nWith CL we do the same but don\u0027t go through debugger-script.js and call DebugEvaluate::Local directly. Later during wrapObject call DCHECK is fired:\n  src/execution.cc:157\n  DCHECK(has_exception \u003d\u003d isolate-\u003ehas_pending_exception());\nhas_exception is false but isolate-\u003ehas_pending_exception() is true.\n\nI think that on exit from debugger-script.js we cleanup some exception state and don\u0027t do it when calling DebugEvaluate::Local directly.\n\nMy goal is get exception in native v8::TryCatch block and be able to call wrapObject. What I need to do? What is pattern I need to follow to cleanup exception state properly?",
+      "revId": "fe7fe1d33aea6a4abb5dc5f27b09de72949ed249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
