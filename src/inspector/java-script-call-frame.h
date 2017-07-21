@@ -49,14 +49,8 @@ class JavaScriptCallFrame {
   }
   ~JavaScriptCallFrame();
 
-  int contextId() const;
-
-  bool isAtReturn() const;
   v8::MaybeLocal<v8::Object> details() const;
 
-  v8::MaybeLocal<v8::Value> evaluate(v8::Local<v8::Value> expression,
-                                     bool throwOnSideEffect);
-  v8::MaybeLocal<v8::Value> restart();
   v8::MaybeLocal<v8::Value> setVariableValue(int scopeNumber,
                                              v8::Local<v8::Value> variableName,
                                              v8::Local<v8::Value> newValue);
@@ -64,8 +58,6 @@ class JavaScriptCallFrame {
  private:
   JavaScriptCallFrame(v8::Local<v8::Context> debuggerContext,
                       v8::Local<v8::Object> callFrame);
-
-  int callV8FunctionReturnInt(const char* name) const;
 
   v8::Isolate* m_isolate;
   v8::Global<v8::Context> m_debuggerContext;
