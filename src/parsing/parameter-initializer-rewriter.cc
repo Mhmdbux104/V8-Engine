@@ -9,13 +9,13 @@
 #include "src/ast/scopes.h"
 #include "src/objects-inl.h"
 
-namespace v8 {
-namespace internal {
+#undef ANON
+#define ANON PARAMETER_INITIALIZER_REWRITER
+namespace ANON {
 
-namespace {
+using namespace v8::internal;
 
-
-class Rewriter final : public AstTraversalVisitor<Rewriter> {
+class Rewriter final : public v8::internal::AstTraversalVisitor<Rewriter> {
  public:
   Rewriter(uintptr_t stack_limit, Expression* initializer, Scope* param_scope)
       : AstTraversalVisitor(stack_limit, initializer),
@@ -93,8 +93,10 @@ void Rewriter::VisitWithStatement(WithStatement* stmt) {
   stmt->scope()->ReplaceOuterScope(param_scope_);
 }
 
+}  // namespace ANON
 
-}  // anonymous namespace
+namespace v8 {
+namespace internal {
 
 void ReparentParameterExpressionScope(uintptr_t stack_limit, Expression* expr,
                                       Scope* param_scope) {
@@ -105,7 +107,7 @@ void ReparentParameterExpressionScope(uintptr_t stack_limit, Expression* expr,
   DCHECK(param_scope->calls_sloppy_eval());
   DCHECK(param_scope->outer_scope()->is_function_scope());
 
-  Rewriter rewriter(stack_limit, expr, param_scope);
+  ANON::Rewriter rewriter(stack_limit, expr, param_scope);
   rewriter.Run();
 }
 

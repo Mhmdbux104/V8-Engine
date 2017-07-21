@@ -42,6 +42,7 @@ OsrHelper::OsrHelper(CompilationInfo* info)
 #define TRACE_COND false
 #endif
 
+#undef TRACE
 #define TRACE(...)                       \
   do {                                   \
     if (TRACE_COND) PrintF(__VA_ARGS__); \

@@ -4241,6 +4241,7 @@ MemOperand NativeContextMemOperand() {
   return ContextMemOperand(cp, Context::NATIVE_CONTEXT_INDEX);
 }
 
+#undef __
 #define __ masm->
 
 

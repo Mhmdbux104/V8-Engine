@@ -39,7 +39,7 @@
 
 using namespace v8::internal;
 
-
+#undef __
 #define __ assm.
 
 

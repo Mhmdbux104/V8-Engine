@@ -91,6 +91,7 @@ namespace internal {
  *              Isolate* isolate);
  */
 
+#undef __
 #define __ ACCESS_MASM((&masm_))
 
 RegExpMacroAssemblerX64::RegExpMacroAssemblerX64(Isolate* isolate, Zone* zone,

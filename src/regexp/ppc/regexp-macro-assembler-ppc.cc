@@ -89,6 +89,7 @@ namespace internal {
  * in ppc/simulator-ppc.h.
  */
 
+#undef __
 #define __ ACCESS_MASM(masm_)
 
 RegExpMacroAssemblerPPC::RegExpMacroAssemblerPPC(Isolate* isolate, Zone* zone,

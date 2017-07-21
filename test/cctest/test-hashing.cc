@@ -45,6 +45,7 @@ using namespace v8::internal;
 
 typedef uint32_t (*HASH_FUNCTION)();
 
+#undef __
 #define __ masm->
 
 
