@@ -75,6 +75,10 @@ class ScopeIterator {
   // Populate the set with collected non-local variable names.
   Handle<StringSet> GetNonLocals();
 
+  Handle<JSFunction> GetClosure();
+  int start_position();
+  int end_position();
+
 #ifdef DEBUG
   // Debug print of the content of the current scope.
   void DebugPrint();
