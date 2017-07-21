@@ -2667,6 +2667,7 @@ namespace {
 void PrintBuiltinSizes(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
   for (int i = 0; i < Builtins::builtin_count; i++) {
+    if (Builtins::IsCpp(i) || Builtins::IsApi(i)) continue;
     const char* name = builtins->name(i);
     Code* code = builtins->builtin(static_cast<Builtins::Name>(i));
     PrintF(stdout, "%s: %d\n", name, code->instruction_size());
