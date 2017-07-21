@@ -16,13 +16,7 @@ class JSInliningHeuristic final : public AdvancedReducer {
   enum Mode { kGeneralInlining, kRestrictedInlining, kStressInlining };
   JSInliningHeuristic(Editor* editor, Mode mode, Zone* local_zone,
                       CompilationInfo* info, JSGraph* jsgraph,
-                      SourcePositionTable* source_positions)
-      : AdvancedReducer(editor),
-        mode_(mode),
-        inliner_(editor, local_zone, info, jsgraph, source_positions),
-        candidates_(local_zone),
-        seen_(local_zone),
-        jsgraph_(jsgraph) {}
+                      SourcePositionTable* source_positions);
 
   const char* reducer_name() const override { return "JSInliningHeuristic"; }
 
@@ -74,7 +68,10 @@ class JSInliningHeuristic final : public AdvancedReducer {
   Candidates candidates_;
   ZoneSet<NodeId> seen_;
   JSGraph* const jsgraph_;
+  CompilationInfo* info_;
   int cumulative_count_ = 0;
+  int original_size_ = 0;
+  int small_function_count_ = 0;
 };
 
 }  // namespace compiler

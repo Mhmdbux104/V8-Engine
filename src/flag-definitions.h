@@ -344,11 +344,13 @@ DEFINE_BOOL(use_write_barrier_elimination, true,
 DEFINE_INT(max_inlining_levels, 5, "maximum number of inlining levels")
 DEFINE_INT(max_inlined_bytecode_size, 500,
            "maximum size of bytecode for a single inlining")
-DEFINE_INT(max_inlined_bytecode_size_absolute, 4000,
+DEFINE_INT(max_inlined_bytecode_size_absolute, 8000,
            "maximum absolute size of bytecode considered for inlining "
            "(incl. small functions)")
-DEFINE_INT(max_inlined_bytecode_size_cumulative, 1000,
+DEFINE_INT(max_inlined_bytecode_size_cumulative, 800,
            "maximum cumulative size of bytecode considered for inlining")
+DEFINE_FLOAT(inline_scale_factor, 1.5,
+             "maximum cumulative size of bytecode considered for inlining")
 DEFINE_INT(max_inlined_bytecode_size_small, 30,
            "maximum size of bytecode considered for small function inlining")
 DEFINE_FLOAT(min_inlining_frequency, 0.15, "minimum frequency for inlining")
