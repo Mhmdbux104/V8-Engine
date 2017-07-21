@@ -43,42 +43,6 @@ JavaScriptCallFrame::JavaScriptCallFrame(v8::Local<v8::Context> debuggerContext,
 
 JavaScriptCallFrame::~JavaScriptCallFrame() {}
 
-int JavaScriptCallFrame::callV8FunctionReturnInt(const char* name) const {
-  v8::HandleScope handleScope(m_isolate);
-  v8::MicrotasksScope microtasks(m_isolate,
-                                 v8::MicrotasksScope::kDoNotRunMicrotasks);
-  v8::Local<v8::Context> context =
-      v8::Local<v8::Context>::New(m_isolate, m_debuggerContext);
-  v8::Local<v8::Object> callFrame =
-      v8::Local<v8::Object>::New(m_isolate, m_callFrame);
-  v8::Local<v8::Function> func = v8::Local<v8::Function>::Cast(
-      callFrame->Get(context, toV8StringInternalized(m_isolate, name))
-          .ToLocalChecked());
-  v8::Local<v8::Value> result;
-  if (!func->Call(context, callFrame, 0, nullptr).ToLocal(&result) ||
-      !result->IsInt32())
-    return 0;
-  return result.As<v8::Int32>()->Value();
-}
-
-int JavaScriptCallFrame::contextId() const {
-  return callV8FunctionReturnInt("contextId");
-}
-
-bool JavaScriptCallFrame::isAtReturn() const {
-  v8::HandleScope handleScope(m_isolate);
-  v8::Local<v8::Context> context =
-      v8::Local<v8::Context>::New(m_isolate, m_debuggerContext);
-  v8::Local<v8::Object> callFrame =
-      v8::Local<v8::Object>::New(m_isolate, m_callFrame);
-  v8::Local<v8::Value> result;
-  if (!callFrame->Get(context, toV8StringInternalized(m_isolate, "isAtReturn"))
-           .ToLocal(&result) ||
-      !result->IsBoolean())
-    return false;
-  return result.As<v8::Boolean>()->BooleanValue(context).FromMaybe(false);
-}
-
 v8::MaybeLocal<v8::Object> JavaScriptCallFrame::details() const {
   v8::MicrotasksScope microtasks(m_isolate,
                                  v8::MicrotasksScope::kDoNotRunMicrotasks);
@@ -95,40 +59,6 @@ v8::MaybeLocal<v8::Object> JavaScriptCallFrame::details() const {
     return v8::Local<v8::Object>::Cast(details);
   }
   return v8::MaybeLocal<v8::Object>();
-}
-
-v8::MaybeLocal<v8::Value> JavaScriptCallFrame::evaluate(
-    v8::Local<v8::Value> expression, bool throwOnSideEffect) {
-  v8::MicrotasksScope microtasks(m_isolate,
-                                 v8::MicrotasksScope::kRunMicrotasks);
-  v8::Local<v8::Context> context =
-      v8::Local<v8::Context>::New(m_isolate, m_debuggerContext);
-  v8::Local<v8::Object> callFrame =
-      v8::Local<v8::Object>::New(m_isolate, m_callFrame);
-  v8::Local<v8::Function> evalFunction = v8::Local<v8::Function>::Cast(
-      callFrame->Get(context, toV8StringInternalized(m_isolate, "evaluate"))
-          .ToLocalChecked());
-  v8::Local<v8::Value> argv[] = {
-      expression, v8::Boolean::New(m_isolate, throwOnSideEffect)};
-  return evalFunction->Call(context, callFrame, arraysize(argv), argv);
-}
-
-v8::MaybeLocal<v8::Value> JavaScriptCallFrame::restart() {
-  v8::MicrotasksScope microtasks(m_isolate,
-                                 v8::MicrotasksScope::kDoNotRunMicrotasks);
-  v8::Local<v8::Context> context =
-      v8::Local<v8::Context>::New(m_isolate, m_debuggerContext);
-  v8::Local<v8::Object> callFrame =
-      v8::Local<v8::Object>::New(m_isolate, m_callFrame);
-  v8::Local<v8::Function> restartFunction = v8::Local<v8::Function>::Cast(
-      callFrame->Get(context, toV8StringInternalized(m_isolate, "restart"))
-          .ToLocalChecked());
-  v8::TryCatch try_catch(m_isolate);
-  v8::debug::SetLiveEditEnabled(m_isolate, true);
-  v8::MaybeLocal<v8::Value> result = restartFunction->Call(
-      m_debuggerContext.Get(m_isolate), callFrame, 0, nullptr);
-  v8::debug::SetLiveEditEnabled(m_isolate, false);
-  return result;
 }
 
 v8::MaybeLocal<v8::Value> JavaScriptCallFrame::setVariableValue(

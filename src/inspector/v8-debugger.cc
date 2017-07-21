@@ -477,8 +477,7 @@ void V8Debugger::clearContinueToLocation() {
 Response V8Debugger::setScriptSource(
     const String16& sourceID, v8::Local<v8::String> newSource, bool dryRun,
     Maybe<protocol::Runtime::ExceptionDetails>* exceptionDetails,
-    JavaScriptCallFrames* newCallFrames, Maybe<bool>* stackChanged,
-    bool* compileError) {
+    Maybe<bool>* stackChanged, bool* compileError) {
   class EnableLiveEditScope {
    public:
     explicit EnableLiveEditScope(v8::Isolate* isolate) : m_isolate(isolate) {
@@ -536,12 +535,6 @@ Response V8Debugger::setScriptSource(
                           .ToLocalChecked()
                           ->BooleanValue(context)
                           .FromJust();
-      // Call stack may have changed after if the edited function was on the
-      // stack.
-      if (!dryRun && isPaused()) {
-        JavaScriptCallFrames frames = currentCallFrames();
-        newCallFrames->swap(frames);
-      }
       return Response::OK();
     }
     // Compile error.
@@ -569,30 +562,6 @@ Response V8Debugger::setScriptSource(
     }
   }
   return Response::InternalError();
-}
-
-JavaScriptCallFrames V8Debugger::currentCallFrames(int limit) {
-  if (!isPaused()) return JavaScriptCallFrames();
-  v8::Local<v8::Value> currentCallFramesV8;
-  v8::Local<v8::Value> argv[] = {m_executionState,
-                                 v8::Integer::New(m_isolate, limit)};
-  if (!callDebuggerMethod("currentCallFrames", arraysize(argv), argv, true)
-           .ToLocal(&currentCallFramesV8)) {
-    return JavaScriptCallFrames();
-  }
-  if (!currentCallFramesV8->IsArray()) return JavaScriptCallFrames();
-  v8::Local<v8::Array> callFramesArray = currentCallFramesV8.As<v8::Array>();
-  JavaScriptCallFrames callFrames;
-  for (uint32_t i = 0; i < callFramesArray->Length(); ++i) {
-    v8::Local<v8::Value> callFrameValue;
-    if (!callFramesArray->Get(debuggerContext(), i).ToLocal(&callFrameValue))
-      return JavaScriptCallFrames();
-    if (!callFrameValue->IsObject()) return JavaScriptCallFrames();
-    v8::Local<v8::Object> callFrameObject = callFrameValue.As<v8::Object>();
-    callFrames.push_back(JavaScriptCallFrame::create(
-        debuggerContext(), v8::Local<v8::Object>::Cast(callFrameObject)));
-  }
-  return callFrames;
 }
 
 void V8Debugger::handleProgramBreak(v8::Local<v8::Context> pausedContext,

@@ -918,6 +918,8 @@
         'debug/debug-frames.h',
         'debug/debug-scopes.cc',
         'debug/debug-scopes.h',
+        'debug/debug-stack-trace-frame-iterator.cc',
+        'debug/debug-stack-trace-frame-iterator.h',
         'debug/debug.cc',
         'debug/debug.h',
         'debug/interface-types.h',
