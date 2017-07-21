@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edcb0891_5cf188d1",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-21T05:58:48Z",
+      "side": 1,
+      "message": "These three maps are the first ones in the root list, and are the first ones to be serialized/deserialized. Do you have an example or test case where we would run into this issue?",
+      "range": {
+        "startLine": 220,
+        "startChar": 43,
+        "endLine": 220,
+        "endChar": 72
+      },
+      "revId": "415bbea3c5f9895f579eac29310b2af0ead04e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
