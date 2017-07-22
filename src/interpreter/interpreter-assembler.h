@@ -166,7 +166,9 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
                                       compiler::Node* context,
                                       compiler::Node* new_target,
                                       compiler::Node* first_arg,
-                                      compiler::Node* arg_count);
+                                      compiler::Node* arg_count,
+                                      compiler::Node* slot_id,
+                                      compiler::Node* feedback_vector);
 
   // Call runtime function with |arg_count| arguments and the first argument
   // located at |first_arg|.
