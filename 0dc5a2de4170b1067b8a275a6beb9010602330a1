@@ -22,6 +22,30 @@
       "revId": "0dc5a2de4170b1067b8a275a6beb9010602330a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d18aa1c_8a8ac183",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3606,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-22T04:55:32Z",
+      "side": 1,
+      "message": "Then a more general map (with tagged representation) will be created and this map will be deprecated. However, indeed maybe it doesn\u0027t make much of a sense to track the knowledge that this field can\u0027t be a smi.",
+      "parentUuid": "b97ad6d6_8d545d97",
+      "range": {
+        "startLine": 3606,
+        "startChar": 11,
+        "endLine": 3606,
+        "endChar": 40
+      },
+      "revId": "0dc5a2de4170b1067b8a275a6beb9010602330a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
