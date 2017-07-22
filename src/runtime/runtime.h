@@ -644,7 +644,8 @@ namespace internal {
   F(WasmStackGuard, 0, 1)              \
   F(SetThreadInWasm, 0, 1)             \
   F(ClearThreadInWasm, 0, 1)           \
-  F(WasmCompileLazy, 0, 1)
+  F(WasmCompileLazy, 0, 1)             \
+  F(WasmGetCodeForIndirectFunction, 3, 1)
 
 #define FOR_EACH_INTRINSIC_RETURN_PAIR(F) \
   F(LoadLookupSlotForCall, 1, 2)

@@ -111,6 +111,11 @@ class V8_EXPORT_PRIVATE JSGraph : public NON_EXPORTED_BASE(ZoneObject) {
                              : Int64Constant(static_cast<int64_t>(value));
   }
 
+  Node* UintPtrConstant(intptr_t value) {
+    return machine()->Is32() ? Uint32Constant(static_cast<uint32_t>(value))
+                             : Uint64Constant(static_cast<uint64_t>(value));
+  }
+
   Node* RelocatableInt32Constant(int32_t value, RelocInfo::Mode rmode);
   Node* RelocatableInt64Constant(int64_t value, RelocInfo::Mode rmode);
   Node* RelocatableIntPtrConstant(intptr_t value, RelocInfo::Mode rmode);

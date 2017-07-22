@@ -308,6 +308,9 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Uint64LessThan();
   const Operator* Uint64LessThanOrEqual();
   const Operator* Uint64Mod();
+  const Operator* UintPtrLessThan() {
+    return Is32() ? Uint32LessThan() : Uint64LessThan();
+  }
 
   // This operator reinterprets the bits of a tagged pointer as word.
   const Operator* BitcastTaggedToWord();

@@ -961,11 +961,9 @@ void LazyCompilationOrchestrator::CompileFunction(
   std::vector<Handle<FixedArray>> fun_tables(num_function_tables);
   std::vector<Handle<FixedArray>> sig_tables(num_function_tables);
   for (size_t i = 0; i < num_function_tables; ++i) {
-    Object* fun_table =
-        compiled_module->function_tables()->get(static_cast<int>(i));
+    Object* fun_table = instance->function_tables()->get(static_cast<int>(i));
     fun_tables[i] = handle(FixedArray::cast(fun_table), isolate);
-    Object* sig_table =
-        compiled_module->signature_tables()->get(static_cast<int>(i));
+    Object* sig_table = instance->signature_tables()->get(static_cast<int>(i));
     sig_tables[i] = handle(FixedArray::cast(sig_table), isolate);
   }
   wasm::ModuleEnv module_env(compiled_module->module(), &fun_tables,

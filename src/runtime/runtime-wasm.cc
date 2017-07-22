@@ -177,6 +177,46 @@ RUNTIME_FUNCTION(Runtime_ClearThreadInWasm) {
   return isolate->heap()->undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_WasmGetCodeForIndirectFunction) {
+  DisallowHeapAllocation no_gc;
+  DCHECK_EQ(3, args.length());
+  HandleScope scope(isolate);
+  uint32_t table = static_cast<uint32_t>(reinterpret_cast<size_t>(args[0]));
+  uint32_t index = static_cast<uint32_t>(reinterpret_cast<size_t>(args[1]));
+  int sig = static_cast<int>(reinterpret_cast<size_t>(args[2]));
+
+  static Code* kInvalidIndex =
+      reinterpret_cast<Code*>(std::numeric_limits<size_t>::max());
+  static Code* kSignatureMismatch = nullptr;
+  WasmInstanceObject* instance = GetWasmInstanceOnStackTop(isolate);
+  DCHECK(instance->has_function_tables() == instance->has_signature_tables());
+  if (!instance->has_signature_tables()) {
+    return kInvalidIndex;
+  }
+
+  FixedArray* signatures = instance->signature_tables();
+  FixedArray* functions = instance->function_tables();
+
+  DCHECK_EQ(signatures->length(), functions->length());
+  if (table >= static_cast<uint32_t>(signatures->length())) {
+    return kInvalidIndex;
+  }
+  FixedArray* signature_table = FixedArray::cast(signatures->get(table));
+  FixedArray* function_table = FixedArray::cast(functions->get(table));
+
+  DCHECK(signature_table->IsFixedArray());
+  DCHECK(function_table->IsFixedArray());
+
+  DCHECK_EQ(signature_table->length(), function_table->length());
+  if (index >= static_cast<uint32_t>(signature_table->length())) {
+    return kInvalidIndex;
+  }
+  if (Smi::cast(signature_table->get(index))->value() != sig) {
+    return kSignatureMismatch;
+  }
+  return Code::cast(function_table->get(index));
+}
+
 RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
   DCHECK_EQ(3, args.length());
   HandleScope scope(isolate);

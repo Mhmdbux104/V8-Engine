@@ -155,6 +155,8 @@ class WasmInstanceObject : public JSObject {
   DECL_OPTIONAL_ACCESSORS(debug_info, WasmDebugInfo)
   // FixedArray of all instances whose code was imported
   DECL_OPTIONAL_ACCESSORS(directly_called_instances, FixedArray)
+  DECL_OPTIONAL_ACCESSORS(signature_tables, FixedArray)
+  DECL_OPTIONAL_ACCESSORS(function_tables, FixedArray)
 
   enum {  // --
     kCompiledModuleIndex,
@@ -163,6 +165,8 @@ class WasmInstanceObject : public JSObject {
     kGlobalsBufferIndex,
     kDebugInfoIndex,
     kDirectlyCalledInstancesIndex,
+    kSignatureTablesIndex,
+    kFunctionTablesIndex,
     kFieldCount
   };
 
@@ -173,6 +177,8 @@ class WasmInstanceObject : public JSObject {
   DEF_OFFSET(GlobalsBuffer)
   DEF_OFFSET(DebugInfo)
   DEF_OFFSET(DirectlyCalledInstances)
+  DEF_OFFSET(SignatureTables)
+  DEF_OFFSET(FunctionTables)
 
   WasmModuleObject* module_object();
   V8_EXPORT_PRIVATE wasm::WasmModule* module();
@@ -385,8 +391,6 @@ class WasmCompiledModule : public FixedArray {
   MACRO(SMALL_CONST_NUMBER, uint32_t, num_imported_functions) \
   MACRO(CONST_OBJECT, FixedArray, code_table)                 \
   MACRO(OBJECT, FixedArray, weak_exported_functions)          \
-  MACRO(OBJECT, FixedArray, function_tables)                  \
-  MACRO(OBJECT, FixedArray, signature_tables)                 \
   MACRO(CONST_OBJECT, FixedArray, empty_function_tables)      \
   MACRO(LARGE_NUMBER, size_t, embedded_mem_start)             \
   MACRO(LARGE_NUMBER, size_t, globals_start)                  \
@@ -688,6 +692,10 @@ ACCESSORS(WasmInstanceObject, globals_buffer, JSArrayBuffer,
 ACCESSORS(WasmInstanceObject, debug_info, WasmDebugInfo, kDebugInfoOffset)
 ACCESSORS(WasmInstanceObject, directly_called_instances, FixedArray,
           kDirectlyCalledInstancesOffset)
+ACCESSORS(WasmInstanceObject, signature_tables, FixedArray,
+          kSignatureTablesOffset)
+ACCESSORS(WasmInstanceObject, function_tables, FixedArray,
+          kFunctionTablesOffset)
 
 // WasmSharedModuleData
 ACCESSORS(WasmSharedModuleData, module_bytes, SeqOneByteString,
@@ -706,6 +714,8 @@ ACCESSORS(WasmSharedModuleData, breakpoint_infos, FixedArray,
 OPTIONAL_ACCESSOR(WasmInstanceObject, debug_info, kDebugInfoOffset)
 OPTIONAL_ACCESSOR(WasmInstanceObject, memory_buffer, kMemoryBufferOffset)
 OPTIONAL_ACCESSOR(WasmInstanceObject, memory_object, kMemoryObjectOffset)
+OPTIONAL_ACCESSOR(WasmInstanceObject, signature_tables, kSignatureTablesOffset)
+OPTIONAL_ACCESSOR(WasmInstanceObject, function_tables, kFunctionTablesOffset)
 
 OPTIONAL_ACCESSOR(WasmMemoryObject, instances, kInstancesOffset)
 

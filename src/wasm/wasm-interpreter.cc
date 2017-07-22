@@ -2156,7 +2156,7 @@ class ThreadImpl {
                                           uint32_t entry_index,
                                           uint32_t sig_index) {
     if (!codemap()->has_instance() ||
-        !codemap()->instance()->compiled_module()->has_function_tables()) {
+        !codemap()->instance()->has_function_tables()) {
       // No instance. Rely on the information stored in the WasmModule.
       // TODO(wasm): This is only needed for testing. Refactor testing to use
       // the same paths as production.
@@ -2196,7 +2196,7 @@ class ThreadImpl {
       uint32_t canonical_sig_index = table->map.Find(sig);
 
       // Check signature.
-      FixedArray* sig_tables = compiled_module->ptr_to_signature_tables();
+      FixedArray* sig_tables = codemap()->instance()->signature_tables();
       if (table_index >= static_cast<uint32_t>(sig_tables->length())) {
         return {ExternalCallResult::INVALID_FUNC};
       }
@@ -2211,7 +2211,7 @@ class ThreadImpl {
       }
 
       // Get code object.
-      FixedArray* fun_tables = compiled_module->ptr_to_function_tables();
+      FixedArray* fun_tables = codemap()->instance()->function_tables();
       DCHECK_EQ(sig_tables->length(), fun_tables->length());
       FixedArray* fun_table =
           FixedArray::cast(fun_tables->get(static_cast<int>(table_index)));

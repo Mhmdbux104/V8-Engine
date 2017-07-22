@@ -2296,49 +2296,24 @@ Node* WasmGraphBuilder::CallIndirect(uint32_t sig_index, Node** args,
   wasm::FunctionSig* sig = module_->GetSignature(sig_index);
 
   DCHECK(module_->IsValidTable(table_index));
+  auto& map =
+      const_cast<wasm::SignatureMap&>(module_->module->function_tables[0].map);
 
-  EnsureFunctionTableNodes();
+  Node* params[3] = {
+      jsgraph()->Uint32Constant(table_index), args[0],
+      jsgraph()->Uint32Constant(static_cast<int>(map.FindOrInsert(sig)))};
+  Node* code =
+      BuildCallToRuntime(Runtime::kWasmGetCodeForIndirectFunction, params, 3);
+
   MachineOperatorBuilder* machine = jsgraph()->machine();
-  Node* key = args[0];
-
-  // Bounds check against the table size.
-  Node* size = function_table_sizes_[table_index];
-  Node* in_bounds = graph()->NewNode(machine->Uint32LessThan(), key, size);
+  Node* in_bounds = graph()->NewNode(
+      machine->UintPtrLessThan(), code,
+      jsgraph()->UintPtrConstant(std::numeric_limits<size_t>::max()));
   TrapIfFalse(wasm::kTrapFuncInvalid, in_bounds, position);
-  Node* table = function_tables_[table_index];
-  Node* signatures = signature_tables_[table_index];
-
-  // Load signature from the table and check.
-  // The table is a FixedArray; signatures are encoded as SMIs.
-  // [sig1, sig2, sig3, ...., code1, code2, code3 ...]
-  ElementAccess access = AccessBuilder::ForFixedArrayElement();
-  const int fixed_offset = access.header_size - access.tag();
-  {
-    Node* load_sig = graph()->NewNode(
-        machine->Load(MachineType::AnyTagged()), signatures,
-        graph()->NewNode(machine->Int32Add(),
-                         graph()->NewNode(machine->Word32Shl(), key,
-                                          Int32Constant(kPointerSizeLog2)),
-                         Int32Constant(fixed_offset)),
-        *effect_, *control_);
-    auto& map = const_cast<wasm::SignatureMap&>(
-        module_->module->function_tables[0].map);
-    Node* sig_match = graph()->NewNode(
-        machine->WordEqual(), load_sig,
-        jsgraph()->SmiConstant(static_cast<int>(map.FindOrInsert(sig))));
-    TrapIfFalse(wasm::kTrapFuncSigMismatch, sig_match, position);
-  }
-
-  // Load code object from the table.
-  Node* load_code = graph()->NewNode(
-      machine->Load(MachineType::AnyTagged()), table,
-      graph()->NewNode(machine->Int32Add(),
-                       graph()->NewNode(machine->Word32Shl(), key,
-                                        Int32Constant(kPointerSizeLog2)),
-                       Uint32Constant(fixed_offset)),
-      *effect_, *control_);
-
-  args[0] = load_code;
+  Node* good_sig = graph()->NewNode(machine->UintPtrLessThan(),
+                                    jsgraph()->UintPtrConstant(0), code);
+  TrapIfFalse(wasm::kTrapFuncSigMismatch, good_sig, position);
+  args[0] = code;
   return BuildWasmCall(sig, args, rets, position);
 }
 
