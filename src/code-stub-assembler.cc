@@ -2365,7 +2365,8 @@ void CodeStubAssembler::InitializePropertyArrayLength(Node* property_array,
 }
 
 Node* CodeStubAssembler::LoadPropertyArrayLength(Node* property_array) {
-  CSA_SLOW_ASSERT(this, IsPropertyArray(property_array));
+  CSA_SLOW_ASSERT(this, Word32Or(IsEmptyFixedArray(property_array),
+                                 IsPropertyArray(property_array)));
   Node* const value =
       LoadObjectField(property_array, PropertyArray::kLengthOffset,
                       MachineType::TaggedSigned());
