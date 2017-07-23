@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6788fa2d_01e514c9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-23T17:25:39Z",
+      "side": 1,
+      "message": "Why don\u0027t we normalize all numbers here?",
+      "revId": "317ce4f969965f41eaf3c4f925967fce90f747fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
