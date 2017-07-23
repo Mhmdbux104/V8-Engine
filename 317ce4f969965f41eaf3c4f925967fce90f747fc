@@ -16,6 +16,24 @@
       "revId": "317ce4f969965f41eaf3c4f925967fce90f747fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f2b1704_b9562a7d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-23T20:25:59Z",
+      "side": 1,
+      "message": "No really good reason. This is simpler and faster. Normalizing all numbers would lead to slightly faster lookups.\n\nDo you think it is worth normalizing here?\n\nSimilarly, we might consider internalizing string keys...",
+      "parentUuid": "6788fa2d_01e514c9",
+      "revId": "317ce4f969965f41eaf3c4f925967fce90f747fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
