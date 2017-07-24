@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7bbb36d_ecc34caf",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-24T08:19:47Z",
+      "side": 0,
+      "message": "nit: Lets preserve these comments next to the fields in the new {AsmJsCompilationJob} class.",
+      "range": {
+        "startLine": 181,
+        "startChar": 26,
+        "endLine": 181,
+        "endChar": 75
+      },
+      "revId": "86a049a089a486373d7929b8e1d2f8d809976e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

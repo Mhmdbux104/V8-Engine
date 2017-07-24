@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4b86296_8ed2908a",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-24T08:19:47Z",
+      "side": 1,
+      "message": "nit: We don\u0027t have any \"TODO(asmjs)\" so far, lets make this one a \"TODO(mstarzinger)\" instead.",
+      "range": {
+        "startLine": 195,
+        "startChar": 10,
+        "endLine": 195,
+        "endChar": 15
+      },
+      "revId": "be4e13fff8101f0e446ba0c08143634b5258a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b735169f_2c965703",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-24T08:19:47Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 215,
+        "startChar": 10,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "be4e13fff8101f0e446ba0c08143634b5258a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b0bd67_7b7e3402",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-24T08:19:47Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 252,
+        "startChar": 10,
+        "endLine": 252,
+        "endChar": 15
+      },
+      "revId": "be4e13fff8101f0e446ba0c08143634b5258a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0aa879e_528c6145",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-24T08:19:47Z",
+      "side": 1,
+      "message": "nit: s/AsmJS/asm.js/, or \"The asm.js validation [...]\" if you don\u0027t want to start a sentence with a lowercase letter.",
+      "range": {
+        "startLine": 459,
+        "startChar": 7,
+        "endLine": 459,
+        "endChar": 12
+      },
+      "revId": "be4e13fff8101f0e446ba0c08143634b5258a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
