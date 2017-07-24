@@ -1131,10 +1131,6 @@ TEST(CodeSerializerLargeCodeObjectWithIncrementalMarking) {
   FLAG_stress_incremental_marking = false;
   FLAG_serialize_toplevel = true;
   FLAG_always_opt = false;
-  // This test relies on (full-codegen) code objects going to large object
-  // space. Once FCG goes away, it must either be redesigned (to put some
-  // other large deserialized object into LO space), or it can be deleted.
-  FLAG_stress_fullcodegen = true;
   const char* filter_flag = "--turbo-filter=NOTHING";
   FlagList::SetFlagsFromString(filter_flag, StrLength(filter_flag));
   FLAG_black_allocation = true;
@@ -1150,7 +1146,7 @@ TEST(CodeSerializerLargeCodeObjectWithIncrementalMarking) {
   Vector<const uint8_t> source = ConstructSource(
       STATIC_CHAR_VECTOR("var j=1; if (j == 0) {"),
       STATIC_CHAR_VECTOR("for (var i = 0; i < Object.prototype; i++);"),
-      STATIC_CHAR_VECTOR("} j=7; var s = 'happy_hippo'; j"), 2200);
+      STATIC_CHAR_VECTOR("} j=7; var s = 'happy_hippo'; j"), 10000);
   Handle<String> source_str =
       isolate->factory()->NewStringFromOneByte(source).ToHandleChecked();
 
