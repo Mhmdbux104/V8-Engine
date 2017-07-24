@@ -16,6 +16,24 @@
       "revId": "dfd1db24ac2a7ea158a5665f617594e125c169e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f1270c3_48ffe4b6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-24T14:02:57Z",
+      "side": 1,
+      "message": "Yes I agree, makes sense. Done as GetOrCreateAstValueFactory, so that we can avoid all this logic and just call that in the super constructor argument list above. PTAL.",
+      "parentUuid": "29082983_1a692676",
+      "revId": "dfd1db24ac2a7ea158a5665f617594e125c169e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
