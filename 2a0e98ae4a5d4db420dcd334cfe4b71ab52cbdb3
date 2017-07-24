@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95a963dd_30a6f005",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-24T21:22:24Z",
+      "side": 1,
+      "message": "Is there a better way to deprecate the optional parameter and make it required?",
+      "range": {
+        "startLine": 1195,
+        "startChar": 30,
+        "endLine": 1195,
+        "endChar": 61
+      },
+      "revId": "2a0e98ae4a5d4db420dcd334cfe4b71ab52cbdb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
