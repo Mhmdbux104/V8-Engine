@@ -93,6 +93,30 @@
       "revId": "b3387e7ae0ba26e127176d961b7f619e32f336d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e191ccac_3803ef8d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2960,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-24T13:28:54Z",
+      "side": 1,
+      "message": "+yangguo: Do you know why / whether this is necessary for the debugger / inspector",
+      "parentUuid": "53d217ee_36f53a33",
+      "range": {
+        "startLine": 2960,
+        "startChar": 13,
+        "endLine": 2960,
+        "endChar": 34
+      },
+      "revId": "b3387e7ae0ba26e127176d961b7f619e32f336d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
