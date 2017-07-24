@@ -5,8 +5,10 @@
 #ifndef V8_ALLOCATION_H_
 #define V8_ALLOCATION_H_
 
+#include "include/v8-platform.h"
 #include "src/base/compiler-specific.h"
 #include "src/globals.h"
+#include "src/v8.h"
 
 namespace v8 {
 namespace internal {
@@ -26,28 +28,16 @@ class V8_EXPORT_PRIVATE Malloced {
   static void Delete(void* p);
 };
 
-// DEPRECATED
-// TODO(leszeks): Delete this during a quiet period
-#define BASE_EMBEDDED
-
-
-// Superclass for classes only using static method functions.
-// The subclass of AllStatic cannot be instantiated at all.
-class AllStatic {
-#ifdef DEBUG
- public:
-  AllStatic() = delete;
-#endif
-};
-
-
 template <typename T>
 T* NewArray(size_t size) {
   T* result = new T[size];
-  if (result == NULL) FatalProcessOutOfMemory("NewArray");
+  if (result == nullptr) {
+    V8::GetCurrentPlatform()->OutOfMemory();
+    result = new T[size];
+    if (result == nullptr) FatalProcessOutOfMemory("NewArray");
+  }
   return result;
 }
-
 
 template <typename T>
 void DeleteArray(T* array) {
