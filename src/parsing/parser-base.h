@@ -2923,6 +2923,10 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseYieldExpression(
   // TODO(verwaest): Come up with a better solution.
   ExpressionT yield =
       factory()->NewYield(expression, pos, Suspend::kOnExceptionThrow);
+  int continuation_pos = (peek() == Token::SEMICOLON)
+                             ? scanner_->peek_location().end_pos
+                             : scanner_->location().end_pos;
+  impl()->RecordSuspendSourceRange(yield, continuation_pos);
   return yield;
 }
 
@@ -3098,7 +3102,12 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseUnaryExpression(
 
     ExpressionT value = ParseUnaryExpression(CHECK_OK);
 
-    return factory()->NewAwait(value, await_pos);
+    ExpressionT expr = factory()->NewAwait(value, await_pos);
+    int continuation_pos = (peek() == Token::SEMICOLON)
+                               ? scanner_->peek_location().end_pos
+                               : scanner_->location().end_pos;
+    impl()->RecordSuspendSourceRange(expr, continuation_pos);
+    return expr;
   } else {
     return ParsePostfixExpression(ok);
   }
