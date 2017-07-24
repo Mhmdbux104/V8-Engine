@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c64f325f_3eda4f04",
+        "filename": "src/heap/worklist.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-24T08:18:38Z",
+      "side": 1,
+      "message": "Should we take a lock here to be consistent with other methods?",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "89f96ca4202a34a292306470d9aa3eeb9ae30b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5729af3f_a44108a5",
+        "filename": "src/heap/worklist.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-24T08:18:38Z",
+      "side": 1,
+      "message": "Should we take a lock here to be consistent with other methods?",
+      "range": {
+        "startLine": 274,
+        "startChar": 6,
+        "endLine": 274,
+        "endChar": 13
+      },
+      "revId": "89f96ca4202a34a292306470d9aa3eeb9ae30b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
