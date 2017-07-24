@@ -124,6 +124,24 @@
       "revId": "b63e2436468d5bec077af775f694858568739d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca689b8b_305db271",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-24T14:31:26Z",
+      "side": 1,
+      "message": "\u003e It looks like those two CLs eliminate many of the changes in this CL (e.g., the extra await introduced in parser and the await on return in bytecode-generator, although they don\u0027t back out all the changes made here like splitting VisitYield into a separate BuildAwait). Could we just land the result of applying those CLs rather than going through this intermediate step?\n\nOh, the other thing is that those other CLs arguably implement a portion of the spec change, but are in fact cleanups --- so given that, having the intermediate step land first will probably make more sense when reading history / blame lines.",
+      "parentUuid": "a04eac9e_b25d67a6",
+      "revId": "b63e2436468d5bec077af775f694858568739d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
