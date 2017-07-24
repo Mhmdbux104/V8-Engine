@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax --no-always-opt --ignition --block-coverage --harmony-async-iteration
-// Flags: --no-stress-fullcodegen
+// Flags: --allow-natives-syntax --no-always-opt --ignition --block-coverage
+// Flags: --no-stress-fullcodegen --harmony-async-iteration
 
 // Test precise code coverage.
 
@@ -28,6 +28,11 @@ function TestCoverage(name, source, expectation) {
 }
 
 function nop() {}
+function* gen() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
 
 %DebugToggleBlockCoverage(true);
 
@@ -536,6 +541,58 @@ var FALSE = false;                        // 0050
  {"start":617,"end":680,"count":0},
  {"start":710,"end":715,"count":0},
  {"start":775,"end":780,"count":0}]
+);
+
+TestCoverage(
+"yield expressions",
+`
+const it = function*() {                  // 0000
+  yield nop();                            // 0050
+  yield nop() ? nop() : nop()             // 0100
+  return nop();                           // 0150
+}();                                      // 0200
+it.next(); it.next();                     // 0250
+`,
+[{"start":0,"end":299,"count":1},
+ {"start":11,"end":201,"count":3},
+ {"start":64,"end":116,"count":1},
+ {"start":116,"end":121,"count":0},
+ {"start":124,"end":129,"count":1},
+ {"start":129,"end":201,"count":0}]
+);
+
+TestCoverage(
+"yield* expressions",
+`
+const it = function*() {                  // 0000
+  yield* gen();                           // 0050
+  yield* nop() ? gen() : gen()            // 0100
+  return gen();                           // 0150
+}();                                      // 0200
+it.next(); it.next(); it.next();          // 0250
+it.next(); it.next(); it.next();          // 0300
+`,
+[{"start":0,"end":349,"count":1},
+ {"start":11,"end":201,"count":7},
+ {"start":65,"end":117,"count":1},
+ {"start":117,"end":122,"count":0},
+ {"start":125,"end":130,"count":1},
+ {"start":130,"end":201,"count":0}]
+);
+
+TestCoverage(
+"await expressions",
+`
+async function f() {                      // 0000
+  await 42;                               // 0050
+  await 42;                               // 0100
+};                                        // 0150
+f();                                      // 0200
+%RunMicrotasks();                         // 0250
+`,
+[{"start":0,"end":299,"count":1},
+ {"start":0,"end":151,"count":3},
+ {"start":61,"end":151,"count":1}]
 );
 
 %DebugToggleBlockCoverage(false);
