@@ -106,6 +106,24 @@
       "revId": "b63e2436468d5bec077af775f694858568739d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a04eac9e_b25d67a6",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-24T13:53:42Z",
+      "side": 1,
+      "message": "I haven\u0027t measured --- I would estimate between 5kb-10kb per Await stub (of which there are 2 new ones), and a much smaller amount for each closure.",
+      "parentUuid": "b14f09b3_df1f41ec",
+      "revId": "b63e2436468d5bec077af775f694858568739d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
