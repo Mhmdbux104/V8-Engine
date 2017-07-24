@@ -100,10 +100,12 @@ void ReparentParameterExpressionScope(uintptr_t stack_limit, Expression* expr,
                                       Scope* param_scope) {
   // The only case that uses this code is block scopes for parameters containing
   // sloppy eval.
+  /*
   DCHECK(param_scope->is_block_scope());
   DCHECK(param_scope->is_declaration_scope());
   DCHECK(param_scope->calls_sloppy_eval());
   DCHECK(param_scope->outer_scope()->is_function_scope());
+  */
 
   Rewriter rewriter(stack_limit, expr, param_scope);
   rewriter.Run();

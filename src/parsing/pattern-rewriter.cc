@@ -311,7 +311,9 @@ bool Parser::PatternRewriter::DeclaresParameterContainingSloppyEval() const {
 // needs to be in that new inner scope which was added after initial
 // parsing.
 void Parser::PatternRewriter::RewriteParameterScopes(Expression* expr) {
-  if (DeclaresParameterContainingSloppyEval()) {
+  if (DeclaresParameterContainingSloppyEval() ||
+      (IsBindingContext() && descriptor_->declaration_kind ==
+                                 DeclarationDescriptor::LEXICAL_FOR_EACH)) {
     ReparentParameterExpressionScope(parser_->stack_limit(), expr, scope());
   }
 }
