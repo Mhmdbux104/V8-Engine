@@ -52,6 +52,24 @@
       "revId": "b63e2436468d5bec077af775f694858568739d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ec9168_64bc9254",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-24T13:36:39Z",
+      "side": 1,
+      "message": "It looks like those two CLs eliminate many of the changes in this CL (e.g., the extra await introduced in parser and the await on return in bytecode-generator, although they don\u0027t back out all the changes made here like splitting VisitYield into a separate BuildAwait). Could we just land the result of applying those CLs rather than going through this intermediate step?",
+      "parentUuid": "4872773e_97b3de02",
+      "revId": "b63e2436468d5bec077af775f694858568739d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
