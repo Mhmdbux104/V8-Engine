@@ -34,6 +34,24 @@
       "revId": "317ce4f969965f41eaf3c4f925967fce90f747fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57c1824_11cadb86",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-24T03:54:34Z",
+      "side": 1,
+      "message": "Most of the numbers are normalized already anyways (via TurboFan or the runtime). I think it\u0027d make sense to generally normalize all remaining numbers here (and eventually turn it into a CSA_ASSERT once all numbers in V8 are always normalized).\n\nFor internalizing Strings: I don\u0027t know. The object dictionaries do internalize the keys. Maybe we should do the same here to provide similar performance (especially fast lookups).",
+      "parentUuid": "3f2b1704_b9562a7d",
+      "revId": "317ce4f969965f41eaf3c4f925967fce90f747fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
