@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "898dac01_aa63c7c8",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-24T08:50:58Z",
+      "side": 1,
+      "message": "s/CreateEmptyArrayLiteralDescriptor/Descriptor/ here and below. TF_BUILTIN macro declares respective typedef.",
+      "revId": "95fbeebfd9da4738b39ce6118fcda57f8df58a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a32bb416_00f4ba68",
+        "filename": "src/builtins/builtins-constructor-gen.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-24T08:50:58Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "95fbeebfd9da4738b39ce6118fcda57f8df58a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c419cd_d41b52ff",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-24T08:50:58Z",
+      "side": 1,
+      "message": "BitField class calls such an operation \"update\". How about naming it UpdateWord as well?",
+      "revId": "95fbeebfd9da4738b39ce6118fcda57f8df58a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
