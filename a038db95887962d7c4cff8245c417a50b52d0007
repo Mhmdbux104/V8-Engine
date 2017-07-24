@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e047fc3_266027af",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-24T13:59:58Z",
+      "side": 1,
+      "message": "While you are here, please add a comment about why does the DCHECK below still valid even if this call allocates.",
+      "revId": "a038db95887962d7c4cff8245c417a50b52d0007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1735de_108920b1",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-24T13:59:58Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "a038db95887962d7c4cff8245c417a50b52d0007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
