@@ -2672,6 +2672,8 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
   }
   builder()->Bind(generator_jump_table_, static_cast<int>(expr->suspend_id()));
   // Upon resume, we continue here.
+  BuildIncrementBlockCoverageCounterIfEnabled(expr,
+                                              SourceRangeKind::kContinuation);
   BuildGeneratorResume(expr, registers);
   if (expr->on_abrupt_resume() != Suspend::kNoControl) BuildAbruptResume(expr);
 }
@@ -2753,7 +2755,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
         .StoreAccumulatorInRegister(resume_mode);
 
     {
-      LoopBuilder loop(builder(), block_coverage_builder_, expr);
+      LoopBuilder loop(builder(), nullptr, nullptr);
       VisitIterationHeader(expr->suspend_id(), 1, &loop);
 
       {
@@ -2892,6 +2894,9 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
     }
   }
 
+  int continuation_slot =
+      AllocateBlockCoverageSlotIfEnabled(expr, SourceRangeKind::kContinuation);
+
   // Decide if we trigger a return or if the yield* expression should just
   // produce a value.
   BytecodeLabel completion_is_output_value;
@@ -2907,6 +2912,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
   execution_control()->ReturnAccumulator();
 
   builder()->Bind(&completion_is_output_value);
+  BuildIncrementBlockCoverageCounterIfEnabled(continuation_slot);
   builder()->LoadAccumulatorWithRegister(output_value);
 }
 
@@ -2914,7 +2920,7 @@ void BytecodeGenerator::VisitAwait(Await* expr) {
   // Rather than HandlerTable::UNCAUGHT, async functions use
   // HandlerTable::ASYNC_AWAIT to communicate that top-level exceptions are
   // transformed into promise rejections. This is necessary to prevent emitting
-  // multiple debbug events for the same uncaught exception. There is no point
+  // multiple debug events for the same uncaught exception. There is no point
   // in the body of an async function where catch prediction is
   // HandlerTable::UNCAUGHT.
   DCHECK(catch_prediction() != HandlerTable::UNCAUGHT);
@@ -2922,6 +2928,9 @@ void BytecodeGenerator::VisitAwait(Await* expr) {
   builder()->SetExpressionPosition(expr);
   Register operand = VisitForRegisterValue(expr->expression());
   RegisterList registers(0, operand.index());
+
+  int continuation_slot =
+      AllocateBlockCoverageSlotIfEnabled(expr, SourceRangeKind::kContinuation);
 
   {
     // Await(operand) and suspend.
@@ -2989,6 +2998,7 @@ void BytecodeGenerator::VisitAwait(Await* expr) {
 
   // Resume with next.
   builder()->Bind(&resume_next);
+  BuildIncrementBlockCoverageCounterIfEnabled(continuation_slot);
   builder()->LoadAccumulatorWithRegister(input);
 }
 
