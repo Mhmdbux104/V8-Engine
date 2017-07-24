@@ -200,9 +200,8 @@ void RelocInfo::unchecked_update_wasm_size(Isolate* isolate, uint32_t size,
 // See assembler-ppc-inl.h for inlined constructors
 
 Operand::Operand(Handle<HeapObject> handle) {
-  AllowHandleDereference using_location;
   rm_ = no_reg;
-  value_.immediate = reinterpret_cast<intptr_t>(handle.location());
+  value_.immediate = reinterpret_cast<intptr_t>(handle.address());
   rmode_ = RelocInfo::EMBEDDED_OBJECT;
 }
 
@@ -251,7 +250,7 @@ void Assembler::AllocateAndInstallRequestedHeapObjects(Isolate* isolate) {
     Address pc = buffer_ + request.offset();
     Address constant_pool = NULL;
     set_target_address_at(nullptr, pc, constant_pool,
-                          reinterpret_cast<Address>(object.location()),
+                          reinterpret_cast<Address>(object.address()),
                           SKIP_ICACHE_FLUSH);
   }
 }
