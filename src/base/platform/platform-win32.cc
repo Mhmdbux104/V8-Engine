@@ -19,6 +19,7 @@
 
 #include "src/base/win32-headers.h"
 
+#include "include/v8-platform.h"
 #include "src/base/bits.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
@@ -739,7 +740,7 @@ void* OS::GetRandomMmapAddr() {
 
 static void* RandomizedVirtualAlloc(size_t size, int action, int protection,
                                     void* hint) {
-  LPVOID base = NULL;
+  LPVOID base = nullptr;
   static BOOL use_aslr = -1;
 #ifdef V8_HOST_ARCH_32_BIT
   // Don't bother randomizing on 32-bit hosts, because they lack the room and
@@ -752,12 +753,21 @@ static void* RandomizedVirtualAlloc(size_t size, int action, int protection,
 
   if (use_aslr &&
       (protection == PAGE_EXECUTE_READWRITE || protection == PAGE_NOACCESS)) {
-    // For executable pages try and randomize the allocation address
+    // For executable pages try and randomize the allocation address.
     base = VirtualAlloc(hint, size, action, protection);
   }
 
-  // After three attempts give up and let the OS find an address to use.
-  if (base == NULL) base = VirtualAlloc(NULL, size, action, protection);
+  // After a randomized attempt, give up and let the OS find an address to use.
+  if (base == nullptr) base = VirtualAlloc(nullptr, size, action, protection);
+
+#ifdef V8_HOST_ARCH_32_BIT
+  // On 32-bit systems, embedders may reserve memory which can be freed.
+  if (base == nullptr) {
+    // Allow the embedder to free some memory before making a final attempt.
+    V8::GetCurrentPlatform()->OutOfMemory();
+    base = base = VirtualAlloc(nullptr, size, action, protection);
+  }
+#endif
 
   return base;
 }
