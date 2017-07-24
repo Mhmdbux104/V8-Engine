@@ -538,6 +538,7 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
       isolate->factory()->NewSharedFunctionInfo(name, export_wrapper, false);
   shared->set_length(arity);
   shared->set_internal_formal_parameter_count(arity);
+  // TODO(ishell): Use sloppy_function_without_prototype_map() instead.
   Handle<JSFunction> js_function = isolate->factory()->NewFunction(
       isolate->sloppy_function_map(), name, export_wrapper);
 
