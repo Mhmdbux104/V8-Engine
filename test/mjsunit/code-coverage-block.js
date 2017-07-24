@@ -538,4 +538,18 @@ var FALSE = false;                        // 0050
  {"start":775,"end":780,"count":0}]
 );
 
+TestCoverage(
+"optimized and inlined functions",
+`
+function g() { if (true) nop(); }         // 0000
+function f() { g(); g(); }                // 0050
+f(); f(); %OptimizeFunctionOnNextCall(f); // 0100
+f(); f(); f(); f(); f(); f();             // 0150
+`,
+[{"start":0,"end":199,"count":1},
+ {"start":0,"end":33,"count":4},   // TODO(jgruber): Invocation count is off.
+ {"start":25,"end":33,"count":16},
+ {"start":50,"end":76,"count":2}]  // TODO(jgruber): Invocation count is off.
+);
+
 %DebugToggleBlockCoverage(false);
