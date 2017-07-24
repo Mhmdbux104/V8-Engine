@@ -315,7 +315,6 @@ DEFINE_BOOL(stress_fullcodegen, false,
             "use fullcodegen compiler for all functions it can support")
 
 // Flags for Ignition.
-DEFINE_BOOL(ignition_osr, true, "enable support for OSR from ignition code")
 DEFINE_BOOL(ignition_elide_noneffectful_bytecodes, true,
             "elide bytecodes which won't have any external effect")
 DEFINE_BOOL(ignition_reo, true, "use ignition register equivalence optimizer")
