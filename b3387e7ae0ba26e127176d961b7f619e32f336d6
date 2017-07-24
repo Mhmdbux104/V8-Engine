@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66143494_cce0ec84",
+        "filename": "src/ast/ast-numbering.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-24T13:10:34Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "a1bfd440_d9c45a3f",
+      "range": {
+        "startLine": 226,
+        "startChar": 6,
+        "endLine": 226,
+        "endChar": 30
+      },
+      "revId": "b3387e7ae0ba26e127176d961b7f619e32f336d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cac55415_0b5bf671",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 28
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-24T13:03:29Z",
       "side": 1,
       "message": "Why do we need the same expression position emitted twice (once here and once in VisitAwait)? I don\u0027t think we emit the same source position multiple times in other situations.",
+      "range": {
+        "startLine": 2960,
+        "startChar": 13,
+        "endLine": 2960,
+        "endChar": 34
+      },
+      "revId": "b3387e7ae0ba26e127176d961b7f619e32f336d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d217ee_36f53a33",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2960,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-24T13:10:34Z",
+      "side": 1,
+      "message": "We\u0027ve always emitted the source position again for the .throw completion, so I think it has some effect on the inspector/debugger.",
+      "parentUuid": "cac55415_0b5bf671",
       "range": {
         "startLine": 2960,
         "startChar": 13,
