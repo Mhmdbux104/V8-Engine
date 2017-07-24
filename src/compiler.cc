@@ -23,7 +23,6 @@
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
 #include "src/frames-inl.h"
-#include "src/full-codegen/full-codegen.h"
 #include "src/globals.h"
 #include "src/heap/heap.h"
 #include "src/interpreter/interpreter.h"
@@ -253,22 +252,6 @@ void EnsureFeedbackMetadata(CompilationInfo* info) {
       info->literal()->feedback_vector_spec()));
 }
 
-bool ShouldUseFullCodegen(FunctionLiteral* literal) {
-  // Code which can't be supported by the old pipeline should use Ignition.
-  if (literal->must_use_ignition()) return false;
-
-  // Resumable functions are not supported by {FullCodeGenerator}, suspended
-  // activations stored as {JSGeneratorObject} on the heap always assume the
-  // underlying code to be based on the bytecode array.
-  DCHECK(!IsResumableFunction(literal->kind()));
-
-  // Use full-codegen for asm.js functions.
-  if (literal->scope()->asm_function()) return true;
-
-  // If stressing full-codegen then use it for all functions it can support.
-  return FLAG_stress_fullcodegen;
-}
-
 bool UseAsmWasm(DeclarationScope* scope, Handle<SharedFunctionInfo> shared_info,
                 bool is_debug) {
   // Check whether asm.js validation is enabled.
@@ -296,19 +279,6 @@ bool UseCompilerDispatcher(ConcurrencyMode inner_function_mode,
   return inner_function_mode == ConcurrencyMode::kConcurrent &&
          dispatcher->IsEnabled() && !is_debug && !will_serialize &&
          !UseAsmWasm(scope, shared_info, is_debug);
-}
-
-CompilationJob* GetUnoptimizedCompilationJob(CompilationInfo* info) {
-  // Function should have been parsed and analyzed before creating a compilation
-  // job.
-  DCHECK_NOT_NULL(info->literal());
-  DCHECK_NOT_NULL(info->scope());
-
-  if (ShouldUseFullCodegen(info->literal())) {
-    return FullCodeGenerator::NewCompilationJob(info);
-  } else {
-    return interpreter::Interpreter::NewCompilationJob(info);
-  }
 }
 
 void InstallUnoptimizedCode(CompilationInfo* info) {
@@ -446,12 +416,15 @@ bool RunUnoptimizedCompilationJob(CompilationJob* job) {
 }
 
 bool GenerateUnoptimizedCode(CompilationInfo* info) {
+  DCHECK_NOT_NULL(info->literal());
+  DCHECK_NOT_NULL(info->scope());
   if (UseAsmWasm(info->scope(), info->shared_info(), info->is_debug())) {
     std::unique_ptr<CompilationJob> job(AsmJs::NewCompilationJob(info));
     if (RunUnoptimizedCompilationJob(job.get())) return true;
     // asm.js validation failed, fall through to standard unoptimized compile.
   }
-  std::unique_ptr<CompilationJob> job(GetUnoptimizedCompilationJob(info));
+  std::unique_ptr<CompilationJob> job(
+      interpreter::Interpreter::NewCompilationJob(info));
   return RunUnoptimizedCompilationJob(job.get());
 }
 
@@ -508,15 +481,6 @@ bool CompileUnoptimizedInnerFunctions(
   return true;
 }
 
-bool InnerFunctionShouldUseFullCodegen(
-    ThreadedList<ThreadedListZoneEntry<FunctionLiteral*>>* literals) {
-  for (auto it : *literals) {
-    FunctionLiteral* literal = it->value();
-    if (ShouldUseFullCodegen(literal)) return true;
-  }
-  return false;
-}
-
 bool CompileUnoptimizedCode(CompilationInfo* info,
                             ConcurrencyMode inner_function_mode) {
   Isolate* isolate = info->isolate();
@@ -531,25 +495,6 @@ bool CompileUnoptimizedCode(CompilationInfo* info,
     if (!Compiler::Analyze(info, &inner_literals)) {
       if (!isolate->has_pending_exception()) isolate->StackOverflow();
       return false;
-    }
-  }
-
-  if (ShouldUseFullCodegen(info->literal()) ||
-      InnerFunctionShouldUseFullCodegen(&inner_literals)) {
-    inner_function_mode = ConcurrencyMode::kNotConcurrent;
-
-    // If we might compile with full-codegen internalize now, otherwise
-    // we internalize when finalizing compilation.
-    info->parse_info()->ast_value_factory()->Internalize(info->isolate());
-
-    // Full-codegen needs to access ScopeInfos when compiling, so allocate now.
-    DeclarationScope::AllocateScopeInfos(info->parse_info(), isolate,
-                                         AnalyzeMode::kRegular);
-
-    if (info->parse_info()->is_toplevel()) {
-      // Full-codegen needs to access SFI when compiling, so allocate the array
-      // now.
-      EnsureSharedFunctionInfosArrayOnScript(info);
     }
   }
 
@@ -658,16 +603,6 @@ void InsertCodeIntoOptimizedCodeCache(CompilationInfo* info) {
 bool GetOptimizedCodeNow(CompilationJob* job) {
   CompilationInfo* info = job->info();
   Isolate* isolate = info->isolate();
-
-  // Parsing is not required when optimizing from existing bytecode.
-  if (!info->is_optimizing_from_bytecode()) {
-    if (!Compiler::ParseAndAnalyze(info)) return false;
-    info->parse_info()->ast_value_factory()->Internalize(isolate);
-    DeclarationScope::AllocateScopeInfos(info->parse_info(), isolate,
-                                         AnalyzeMode::kRegular);
-    EnsureFeedbackMetadata(info);
-  }
-
   JSFunction::EnsureLiterals(info->closure());
 
   TimerEventScope<TimerEventRecompileSynchronous> timer(isolate);
@@ -717,15 +652,6 @@ bool GetOptimizedCodeLater(CompilationJob* job) {
     return false;
   }
 
-  // Parsing is not required when optimizing from existing bytecode.
-  if (!info->is_optimizing_from_bytecode()) {
-    if (!Compiler::ParseAndAnalyze(info)) return false;
-    info->parse_info()->ast_value_factory()->Internalize(isolate);
-    DeclarationScope::AllocateScopeInfos(info->parse_info(), isolate,
-                                         AnalyzeMode::kRegular);
-    EnsureFeedbackMetadata(info);
-  }
-
   JSFunction::EnsureLiterals(info->closure());
 
   TimerEventScope<TimerEventRecompileSynchronous> timer(info->isolate());
@@ -751,11 +677,6 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
                                    JavaScriptFrame* osr_frame = nullptr) {
   Isolate* isolate = function->GetIsolate();
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
-
-  bool ignition_osr = osr_frame && osr_frame->is_interpreted();
-  USE(ignition_osr);
-  DCHECK_IMPLIES(ignition_osr, !osr_ast_id.IsNone());
-  DCHECK_IMPLIES(ignition_osr, FLAG_ignition_osr);
 
   // Make sure we clear the optimization marker on the function so that we
   // don't try to re-optimize.
@@ -827,20 +748,8 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   RuntimeCallTimerScope runtimeTimer(isolate, &RuntimeCallStats::OptimizeCode);
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.OptimizeCode");
 
-  // TurboFan can optimize directly from existing bytecode.
-  if (shared->HasBytecodeArray()) {
-    info->MarkAsOptimizeFromBytecode();
-  }
-
-  // Verify that OSR compilations are delegated to the correct graph builder.
-  // Depending on the underlying frame the semantics of the {BailoutId} differ
-  // and the various graph builders hard-code a certain semantic:
-  //  - Interpreter : The BailoutId represents a bytecode offset.
-  //  - FullCodegen : The BailoutId represents the id of an AST node.
-  DCHECK_IMPLIES(info->is_osr() && ignition_osr,
-                 info->is_optimizing_from_bytecode());
-  DCHECK_IMPLIES(info->is_osr() && !ignition_osr,
-                 !info->is_optimizing_from_bytecode());
+  // TODO(rmcilroy): Remove OptimizeFromBytecode flag.
+  info->MarkAsOptimizeFromBytecode();
 
   // In case of concurrent recompilation, all handles below this point will be
   // allocated in a deferred handle scope that is detached and handed off to
@@ -1674,7 +1583,10 @@ MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,
 CompilationJob* Compiler::PrepareUnoptimizedCompilationJob(
     CompilationInfo* info) {
   VMState<COMPILER> state(info->isolate());
-  std::unique_ptr<CompilationJob> job(GetUnoptimizedCompilationJob(info));
+  DCHECK_NOT_NULL(info->literal());
+  DCHECK_NOT_NULL(info->scope());
+  std::unique_ptr<CompilationJob> job(
+      interpreter::Interpreter::NewCompilationJob(info));
   if (job->PrepareJob() != CompilationJob::SUCCEEDED) {
     return nullptr;
   }
