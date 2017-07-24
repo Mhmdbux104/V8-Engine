@@ -88,6 +88,24 @@
       "revId": "b63e2436468d5bec077af775f694858568739d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14f09b3_df1f41ec",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-24T13:47:54Z",
+      "side": 1,
+      "message": "How much does it grow the snapshot?",
+      "parentUuid": "24bd938e_c313340f",
+      "revId": "b63e2436468d5bec077af775f694858568739d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
