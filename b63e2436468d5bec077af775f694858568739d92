@@ -70,6 +70,24 @@
       "revId": "b63e2436468d5bec077af775f694858568739d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24bd938e_c313340f",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-24T13:40:24Z",
+      "side": 1,
+      "message": "That\u0027s fine with me if it seems worthwhile to add more builtins / grow the snapshot a bit to reduce the number of bytecodes generated. I was unclear that that was a good trade to make in this case.",
+      "parentUuid": "d9ec9168_64bc9254",
+      "revId": "b63e2436468d5bec077af775f694858568739d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
