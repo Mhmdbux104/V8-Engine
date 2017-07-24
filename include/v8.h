@@ -1189,9 +1189,10 @@ class V8_EXPORT Script {
       "Use maybe version",
       Local<Script> Compile(Local<String> source,
                             ScriptOrigin* origin = nullptr));
-  static V8_WARN_UNUSED_RESULT MaybeLocal<Script> Compile(
-      Local<Context> context, Local<String> source,
-      ScriptOrigin* origin = nullptr);
+  static V8_DEPRECATE_SOON("Always pass ScriptOrigin",
+                           V8_WARN_UNUSED_RESULT MaybeLocal<Script> Compile(
+                               Local<Context> context, Local<String> source,
+                               ScriptOrigin* origin = nullptr));
 
   static Local<Script> V8_DEPRECATE_SOON("Use maybe version",
                                          Compile(Local<String> source,
@@ -1263,8 +1264,9 @@ class V8_EXPORT ScriptCompiler {
     // Source takes ownership of CachedData.
     V8_INLINE Source(Local<String> source_string, const ScriptOrigin& origin,
            CachedData* cached_data = NULL);
-    V8_INLINE Source(Local<String> source_string,
-                     CachedData* cached_data = NULL);
+    V8_INLINE V8_DEPRECATE_SOON("Use version with ScriptOrigin",
+                                Source(Local<String> source_string,
+                                       CachedData* cached_data = NULL));
     V8_INLINE ~Source();
 
     // Ownership of the CachedData or its buffers is *not* transferred to the
