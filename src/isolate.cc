@@ -2675,8 +2675,82 @@ void PrintBuiltinSizes(Isolate* isolate) {
 }
 }  // namespace
 
+namespace {
+
+template <typename T,
+          typename = typename std::enable_if<std::is_integral<T>::value>::type>
+typename std::make_unsigned<T>::type AbsA(T a) {
+  return a < 0 ? -a : a;
+}
+
+template <typename T,
+          typename = typename std::enable_if<std::is_integral<T>::value>::type>
+typename std::make_unsigned<T>::type AbsB(T a) {
+  if (a == std::numeric_limits<T>::min()) {
+    return static_cast<typename std::make_unsigned<T>::type>(
+               std::numeric_limits<T>::max()) +
+           1;
+  } else {
+    return a < 0 ? -a : a;
+  }
+}
+
+template <typename T,
+          typename = typename std::enable_if<std::is_integral<T>::value>::type>
+typename std::make_unsigned<T>::type AbsC(T a) {
+  typedef typename std::make_unsigned<T>::type unsignedT;
+  unsignedT x = static_cast<unsignedT>(a);
+  unsignedT y = static_cast<unsignedT>(a >> 31);
+  return (x ^ y) - y;
+}
+
+}  // namespace
+
+extern "C" {
+uint32_t DisasmAbsA(int32_t x) { return AbsA(x); }
+uint32_t DisasmAbsB(int32_t x) { return AbsB(x); }
+uint32_t DisasmAbsC(int32_t x) { return AbsC(x); }
+}
+
 bool Isolate::Init(Deserializer* des) {
   TRACE_ISOLATE(init);
+
+  int32_t min = std::numeric_limits<int32_t>::min();
+  int32_t max = std::numeric_limits<int32_t>::max();
+  // int32_t min = -10000000;
+  // int32_t max = 10000000;
+  {
+    uint32_t sum = 0;
+    base::ElapsedTimer t;
+    t.Start();
+    for (int32_t i = min; i < max; ++i) {
+      sum += AbsA(i);
+    }
+    int64_t time = t.Elapsed().InMicroseconds();
+    printf("Impl-A: res=%u, time=%" PRId64 "us\n", sum, time);
+  }
+
+  {
+    uint32_t sum = 0;
+    base::ElapsedTimer t;
+    t.Start();
+    for (int32_t i = min; i < max; ++i) {
+      sum += AbsB(i);
+    }
+    int64_t time = t.Elapsed().InMicroseconds();
+    printf("Impl-B: res=%u, time=%" PRId64 "us\n", sum, time);
+  }
+
+  {
+    uint32_t sum = 0;
+    base::ElapsedTimer t;
+    t.Start();
+    for (int32_t i = min; i < max; ++i) {
+      sum += AbsC(i);
+    }
+    int64_t time = t.Elapsed().InMicroseconds();
+    printf("Impl-C: res=%u, time=%" PRId64 "us\n", sum, time);
+  }
 
   stress_deopt_count_ = FLAG_deopt_every_n_times;
 
