@@ -432,14 +432,6 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   // Determine the call target.
   if (!DetermineCallTarget(node, shared_info)) return NoChange();
 
-  // Inlining is only supported in the bytecode pipeline.
-  if (!info_->is_optimizing_from_bytecode()) {
-    TRACE("Not inlining %s into %s due to use of the deprecated pipeline\n",
-          shared_info->DebugName()->ToCString().get(),
-          info_->shared_info()->DebugName()->ToCString().get());
-    return NoChange();
-  }
-
   // Function must be inlineable.
   if (!shared_info->IsInlineable()) {
     TRACE("Not inlining %s into %s because callee is not inlineable\n",
@@ -510,8 +502,6 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   CompilationInfo info(parse_info.zone(), &parse_info,
                        shared_info->GetIsolate(), shared_info,
                        Handle<JSFunction>::null());
-  if (info_->is_deoptimization_enabled()) info.MarkAsDeoptimizationEnabled();
-  info.MarkAsOptimizeFromBytecode();
 
   if (!Compiler::EnsureBytecode(&info)) {
     TRACE("Not inlining %s into %s because bytecode generation failed\n",
