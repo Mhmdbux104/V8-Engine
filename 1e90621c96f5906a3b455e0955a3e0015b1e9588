@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "593d1d9a_92589868",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-25T19:34:14Z",
+      "side": 1,
+      "message": "Is this going to also account scavenger time in ReduceMemory bucket if the current flag happen to be kReduceMemoryFootprintMask?",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "1e90621c96f5906a3b455e0955a3e0015b1e9588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
