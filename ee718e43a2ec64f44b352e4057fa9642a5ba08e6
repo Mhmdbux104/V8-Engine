@@ -1,0 +1,1217 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c5afeaf_03e5dab1",
+        "filename": "src/ppc/assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This one doesn\u0027t need to change since it will always be happening on the main thread in the proper handle access scope. If you prefer to change it nevertheless please remove the cast to Address.\n(Same for s390.)",
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b59010_7dd044d7",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "I think this can stay in MacroAssembler.",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9cc13f8_ac9a7c64",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "I think this can stay in MacroAssembler.",
+      "range": {
+        "startLine": 79,
+        "startChar": 21,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa8f8f2d_8fea7d64",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "I think this can stay in MacroAssembler.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 66
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a0065e0_eb8d285d",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This one must stay in MacroAssembler (it\u0027s not thread-safe).",
+      "range": {
+        "startLine": 167,
+        "startChar": 21,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49fa32ff_c88fbdf0",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler. In fact it\u0027s unused and I will remove it from all architectures.",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 30
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72318ce9_28ecbbc7",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 921,
+        "startChar": 21,
+        "endLine": 921,
+        "endChar": 73
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdae4e64_c8e40ed2",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This must stay in MacroAssembler.",
+      "range": {
+        "startLine": 1952,
+        "startChar": 21,
+        "endLine": 1952,
+        "endChar": 29
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d9e7f15_2ee3ff1d",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler. In fact it is unused and I will remove it in a separate CL.",
+      "range": {
+        "startLine": 2025,
+        "startChar": 21,
+        "endLine": 2025,
+        "endChar": 47
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec73f3b4_48b660b4",
+        "filename": "src/ppc/macro-assembler-ppc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This should move to TurboAssembler even though it\u0027s currently unused.",
+      "range": {
+        "startLine": 1113,
+        "startChar": 7,
+        "endLine": 1113,
+        "endChar": 25
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec65d544_15c5e508",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "No need to add this if it\u0027s not used.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "211dd4db_86ef62fa",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6306eba9_ff893278",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7877abd8_5701e905",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 94,
+        "startChar": 20,
+        "endLine": 94,
+        "endChar": 50
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e99620ab_d0c8c3e6",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This must stay in MacroAssembler.",
+      "range": {
+        "startLine": 175,
+        "startChar": 21,
+        "endLine": 175,
+        "endChar": 31
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d940bf_8820a0de",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 256,
+        "startChar": 21,
+        "endLine": 256,
+        "endChar": 30
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef3a8d6_5f52941d",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "I think all this stuff can stay in MacroAssembler.",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 56
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00466758_144087d8",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 997,
+        "startChar": 21,
+        "endLine": 997,
+        "endChar": 43
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad3441b7_ca457211",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1033,
+        "startChar": 21,
+        "endLine": 1033,
+        "endChar": 38
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23ad7778_bb4aaaa0",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 21,
+        "endLine": 1041,
+        "endChar": 38
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5123d13_2b91ff31",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1071,
+        "startChar": 21,
+        "endLine": 1071,
+        "endChar": 35
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1627875_fbd6da7b",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1147,
+        "startChar": 21,
+        "endLine": 1147,
+        "endChar": 35
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076ee4f4_ee97df88",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1260,
+        "startChar": 21,
+        "endLine": 1260,
+        "endChar": 35
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a89ff382_501fbfe8",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1325,
+        "startChar": 21,
+        "endLine": 1325,
+        "endChar": 35
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f96b654_30f67304",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1367,
+        "startChar": 21,
+        "endLine": 1367,
+        "endChar": 39
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67326011_d444820e",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1407,
+        "startChar": 21,
+        "endLine": 1407,
+        "endChar": 35
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b21dac2_157cf311",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1428,
+        "startChar": 21,
+        "endLine": 1428,
+        "endChar": 35
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cef6fc6_a396775c",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1444,
+        "startChar": 21,
+        "endLine": 1444,
+        "endChar": 35
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97afbcbb_ac51b607",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler. It is unused and I will remove it.",
+      "range": {
+        "startLine": 1452,
+        "startChar": 21,
+        "endLine": 1452,
+        "endChar": 41
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51dd00bb_30aa8b8c",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1463,
+        "startChar": 21,
+        "endLine": 1463,
+        "endChar": 36
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ebfae88_2932ad29",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1474,
+        "startChar": 21,
+        "endLine": 1474,
+        "endChar": 37
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7697c431_ff1f5f15",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1493,
+        "startChar": 21,
+        "endLine": 1493,
+        "endChar": 36
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425344c8_648360e0",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler. It is unused and I will remove it.",
+      "range": {
+        "startLine": 1508,
+        "startChar": 21,
+        "endLine": 1508,
+        "endChar": 34
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8192ad8d_017f9314",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1546,
+        "startChar": 21,
+        "endLine": 1546,
+        "endChar": 29
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b17a75c4_96e843b8",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1635,
+        "startChar": 21,
+        "endLine": 1635,
+        "endChar": 29
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9821b453_d0864436",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "These can all stay in MacroAssembler.",
+      "range": {
+        "startLine": 1730,
+        "startChar": 0,
+        "endLine": 1812,
+        "endChar": 1
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "888b2e41_eb49b4af",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This must stay in MacroAssembler.",
+      "range": {
+        "startLine": 1814,
+        "startChar": 21,
+        "endLine": 1814,
+        "endChar": 29
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6981faf_b29b6f86",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This must stay in MacroAssembler.",
+      "range": {
+        "startLine": 1824,
+        "startChar": 21,
+        "endLine": 1824,
+        "endChar": 33
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa2009e_c67a3f26",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "These can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1832,
+        "startChar": 0,
+        "endLine": 1859,
+        "endChar": 1
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186cd7cf_2933ba62",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler. It is undeclared and I will remove it.",
+      "range": {
+        "startLine": 1861,
+        "startChar": 21,
+        "endLine": 1861,
+        "endChar": 47
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e32f76_73884239",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "These can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1871,
+        "startChar": 0,
+        "endLine": 1886,
+        "endChar": 1
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecbf3f2d_91e3600e",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "What happened to the V8_TARGET_ARCH_S390X macro-if?",
+      "range": {
+        "startLine": 1893,
+        "startChar": 49,
+        "endLine": 1893,
+        "endChar": 50
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e9aebb_49df2d7a",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This must stay in MacroAssembler.",
+      "range": {
+        "startLine": 1896,
+        "startChar": 21,
+        "endLine": 1896,
+        "endChar": 32
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e7419d2_5b7c99b8",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This must stay in MacroAssembler.",
+      "range": {
+        "startLine": 1921,
+        "startChar": 21,
+        "endLine": 1921,
+        "endChar": 42
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be9ebe9_2452558b",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This must stay in MacroAssembler.",
+      "range": {
+        "startLine": 1930,
+        "startChar": 21,
+        "endLine": 1930,
+        "endChar": 36
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ecbbef7_7afa5928",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This must stay in MacroAssembler.",
+      "range": {
+        "startLine": 1939,
+        "startChar": 21,
+        "endLine": 1939,
+        "endChar": 44
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809545e0_8cb6a053",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "These can stay in MacroAssembler.",
+      "range": {
+        "startLine": 1947,
+        "startChar": 0,
+        "endLine": 1978,
+        "endChar": 1
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26df8b4_a4a4ca14",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "These can all stay in MacroAssembler.",
+      "range": {
+        "startLine": 2023,
+        "startChar": 0,
+        "endLine": 2368,
+        "endChar": 1
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d41ee17_89794374",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 2386,
+        "startChar": 21,
+        "endLine": 2386,
+        "endChar": 46
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06e7981_6eae2ce9",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2597,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 2597,
+        "startChar": 21,
+        "endLine": 2597,
+        "endChar": 32
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90e0245_0061b28e",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2722,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "These can all stay in MacroAssembler.",
+      "range": {
+        "startLine": 2637,
+        "startChar": 0,
+        "endLine": 2722,
+        "endChar": 58
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab913118_3327353e",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "These can stay in MacroAssembler.",
+      "range": {
+        "startLine": 2769,
+        "startChar": 0,
+        "endLine": 2800,
+        "endChar": 0
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd462e2_cbf405bd",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5134,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T09:49:26Z",
+      "side": 1,
+      "message": "This can stay in MacroAssembler.",
+      "range": {
+        "startLine": 5134,
+        "startChar": 21,
+        "endLine": 5134,
+        "endChar": 34
+      },
+      "revId": "ee718e43a2ec64f44b352e4057fa9642a5ba08e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
