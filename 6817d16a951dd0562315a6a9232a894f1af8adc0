@@ -16,6 +16,24 @@
       "revId": "6817d16a951dd0562315a6a9232a894f1af8adc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c212960f_d78beb1f",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4172,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-25T15:12:28Z",
+      "side": 1,
+      "message": "There are two reasons for the abort, from what I can tell from the blink side: network interruptions and explicit cancel. We may want to communicate that in the message, even if the exception is always type error.\n\nWe could pass just the message, noting, though, that the blink side already knows TypeError needs to be thrown in certain cases - for example, when the MIME is invalid (this is before we attempt talking to v8): https://cs.chromium.org/chromium/src/third_party/WebKit/Source/bindings/modules/v8/wasm/WasmResponseExtensions.cpp?q\u003dwasmrespo\u0026sq\u003dpackage:chromium\u0026l\u003d172",
+      "parentUuid": "e53d8a3f_31506111",
+      "revId": "6817d16a951dd0562315a6a9232a894f1af8adc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
