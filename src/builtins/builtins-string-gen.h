@@ -53,10 +53,14 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                           Node* right,
                                           RelationalComparisonMode mode);
 
-  Node* ToSmiBetweenZeroAnd(Node* context, Node* value, Node* limit);
+  TNode<Smi> ToSmiBetweenZeroAnd(SloppyTNode<Context> context,
+                                 SloppyTNode<Object> value,
+                                 SloppyTNode<Smi> limit);
 
-  Node* LoadSurrogatePairAt(Node* string, Node* length, Node* index,
-                            UnicodeEncoding encoding);
+  TNode<UInt32T> LoadSurrogatePairAt(SloppyTNode<String> string,
+                                     SloppyTNode<Smi> length,
+                                     SloppyTNode<Smi> index,
+                                     UnicodeEncoding encoding);
 
   Node* ConcatenateSequentialStrings(Node* context, Node* first_arg_ptr,
                                      Node* arg_count, Node* total_length,
