@@ -32,9 +32,15 @@ GCTracer::Scope::Scope(GCTracer* tracer, ScopeId scope)
   start_time_ = tracer_->heap_->MonotonicallyIncreasingTimeInMs();
   // TODO(cbruni): remove once we fully moved to a trace-based system.
   if (V8_UNLIKELY(FLAG_runtime_stats)) {
-    RuntimeCallStats::Enter(
-        tracer_->heap_->isolate()->counters()->runtime_call_stats(), &timer_,
-        &RuntimeCallStats::GC);
+    if (tracer_->heap_->ShouldReduceMemory()) {
+      RuntimeCallStats::Enter(
+          tracer_->heap_->isolate()->counters()->runtime_call_stats(), &timer_,
+          &RuntimeCallStats::GC_ReduceMemory);
+    } else {
+      RuntimeCallStats::Enter(
+          tracer_->heap_->isolate()->counters()->runtime_call_stats(), &timer_,
+          &RuntimeCallStats::GC);
+    }
   }
 }
 

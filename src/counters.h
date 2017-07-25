@@ -781,6 +781,7 @@ class RuntimeCallTimer final {
   V(GC_AllAvailableGarbage)                         \
   V(GC_IncrementalMarkingJob)                       \
   V(GC_IncrementalMarkingObserver)                  \
+  V(GC_ReduceMemory)                                \
   V(GC_SlowAllocateRaw)                             \
   V(GCEpilogueCallback)                             \
   V(GCPrologueCallback)                             \
