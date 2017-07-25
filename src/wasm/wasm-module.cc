@@ -66,7 +66,18 @@ void* TryAllocateBackingStore(Isolate* isolate, size_t size,
     allocation_base =
         isolate->array_buffer_allocator()->Reserve(allocation_length);
     if (allocation_base == nullptr) {
-      return nullptr;
+      // Wasm backing stores reserve a large amount of address space, which can
+      // cause exhaustion issues. In case their are stale backing stores around,
+      // we collect garbage and try one more time.
+      isolate->heap()->CollectAllAvailableGarbage(
+          GarbageCollectionReason::kAllocationFailure);
+
+      allocation_base =
+          isolate->array_buffer_allocator()->Reserve(allocation_length);
+
+      if (allocation_base == nullptr) {
+        return nullptr;
+      }
     }
 
     void* memory = allocation_base;
