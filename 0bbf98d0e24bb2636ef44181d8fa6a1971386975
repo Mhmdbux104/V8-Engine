@@ -62,6 +62,24 @@
       "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa13a20c_14f453a3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-25T12:53:20Z",
+      "side": 1,
+      "message": "Do we not want to have this possibility in non-debug checks?",
+      "parentUuid": "5dc33311_d31d9a8d",
+      "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
