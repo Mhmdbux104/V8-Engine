@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f03c78aa_091b8ae8",
+        "filename": "src/parsing/parameter-initializer-rewriter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-25T17:59:37Z",
+      "side": 1,
+      "message": "Yes, fixed.",
+      "parentUuid": "3f66197c_43c2aa54",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "658688a6_8c430193",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "0d850138d01225e2b639d9db9379d67becca9349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52fd1808_95076eb2",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-25T17:59:37Z",
+      "side": 1,
+      "message": "Done. Also updated to use an initializer in the declaration, which is more accurate.",
+      "parentUuid": "658688a6_8c430193",
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "f3d169ff_ffd843aa",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-25T17:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa78579_5f34938a",
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63e83566_23b4f7dd",
         "filename": "test/mjsunit/regress/regress-crbug-740591.js",
         "patchSetId": 4
@@ -70,6 +130,24 @@
       "writtenOn": "2017-07-25T10:56:10Z",
       "side": 1,
       "message": "Could you please add the other examples from the bug as well as a few C-style for-loops (just to be sure).",
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83f0011f_243e45d6",
+        "filename": "test/mjsunit/regress/regress-crbug-740591.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-25T17:59:37Z",
+      "side": 1,
+      "message": "Added one example from the bug (mstarzinger\u0027s initial reduction). Were there other interesting cases you wanted? I don\u0027t think putting C-style loops in here makes sense, they\u0027re a totally different code path.",
+      "parentUuid": "63e83566_23b4f7dd",
       "revId": "0d850138d01225e2b639d9db9379d67becca9349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
