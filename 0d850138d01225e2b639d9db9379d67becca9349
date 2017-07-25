@@ -151,6 +151,24 @@
       "revId": "0d850138d01225e2b639d9db9379d67becca9349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063559e0_dab64683",
+        "filename": "test/mjsunit/regress/regress-crbug-740591.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T18:13:19Z",
+      "side": 1,
+      "message": "I was thinking of the one I sent you by email but looking at it again I\u0027m not sure how to turn it into a test.",
+      "parentUuid": "83f0011f_243e45d6",
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
