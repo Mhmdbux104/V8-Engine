@@ -72,6 +72,13 @@ class AstNumberingVisitor final : public AstVisitor<AstNumberingVisitor> {
                               &slot_cache_);
   }
 
+  template <typename Node>
+  void ReserveSuspendPoints(Node* node) {
+    SuspendPointSpec spec(suspend_count_);
+    node->AssignSuspendPoints(function_kind_, &spec);
+    DCHECK_GE(spec.suspend_count(), 1);
+  }
+
   class LanguageModeScope {
    public:
     LanguageModeScope(AstNumberingVisitor* visitor, LanguageMode language_mode)
@@ -95,6 +102,7 @@ class AstNumberingVisitor final : public AstVisitor<AstNumberingVisitor> {
   int suspend_count_;
   AstProperties properties_;
   LanguageMode language_mode_;
+  FunctionKind function_kind_;
   // The slot cache allows us to reuse certain feedback slots.
   FeedbackSlotCache slot_cache_;
   BailoutReason disable_fullcodegen_reason_;
@@ -213,12 +221,14 @@ void AstNumberingVisitor::VisitReturnStatement(ReturnStatement* node) {
 }
 
 void AstNumberingVisitor::VisitSuspend(Suspend* node) {
-  node->set_suspend_id(suspend_count_);
-  suspend_count_++;
+  ReserveSuspendPoints(node);
   Visit(node->expression());
 }
 
-void AstNumberingVisitor::VisitYield(Yield* node) { VisitSuspend(node); }
+void AstNumberingVisitor::VisitYield(Yield* node) {
+  ReserveSuspendPoints(node);
+  Visit(node->expression());
+}
 
 void AstNumberingVisitor::VisitYieldStar(YieldStar* node) {
   VisitSuspend(node);
@@ -581,6 +591,7 @@ bool AstNumberingVisitor::Renumber(FunctionLiteral* node) {
     DisableFullCodegen(kClassConstructorFunction);
   }
 
+  function_kind_ = node->kind();
   LanguageModeScope language_mode_scope(this, node->language_mode());
 
   if (collect_type_profile_) {
