@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7312f55a_5253ac3d",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-25T09:46:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4b86296_8ed2908a",
+      "range": {
+        "startLine": 195,
+        "startChar": 10,
+        "endLine": 195,
+        "endChar": 15
+      },
+      "revId": "be4e13fff8101f0e446ba0c08143634b5258a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b735169f_2c965703",
         "filename": "src/asmjs/asm-js.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "be4e13fff8101f0e446ba0c08143634b5258a7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca5ac91_223cc8eb",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-25T09:46:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b735169f_2c965703",
+      "range": {
+        "startLine": 215,
+        "startChar": 10,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "be4e13fff8101f0e446ba0c08143634b5258a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "afb9d25a_6308f735",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-25T09:46:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b0bd67_7b7e3402",
+      "range": {
+        "startLine": 252,
+        "startChar": 10,
+        "endLine": 252,
+        "endChar": 15
+      },
+      "revId": "be4e13fff8101f0e446ba0c08143634b5258a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0aa879e_528c6145",
         "filename": "src/compiler.cc",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-07-24T08:19:47Z",
       "side": 1,
       "message": "nit: s/AsmJS/asm.js/, or \"The asm.js validation [...]\" if you don\u0027t want to start a sentence with a lowercase letter.",
+      "range": {
+        "startLine": 459,
+        "startChar": 7,
+        "endLine": 459,
+        "endChar": 12
+      },
+      "revId": "be4e13fff8101f0e446ba0c08143634b5258a7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e5a9ef_38457c69",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-25T09:46:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d0aa879e_528c6145",
       "range": {
         "startLine": 459,
         "startChar": 7,
