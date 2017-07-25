@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f66197c_43c2aa54",
+        "filename": "src/parsing/parameter-initializer-rewriter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T10:56:10Z",
+      "side": 1,
+      "message": "You mean the for-each case here?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658688a6_8c430193",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T10:56:10Z",
+      "side": 1,
+      "message": "Could we update the pseudo code above to use the \".for\" or \"temp\" name?",
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa78579_5f34938a",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T10:56:10Z",
+      "side": 1,
+      "message": "There\u0027s another callsite of this function other than the one below. Could you add DCHECK(IsBindingContext())?",
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e83566_23b4f7dd",
+        "filename": "test/mjsunit/regress/regress-crbug-740591.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-25T10:56:10Z",
+      "side": 1,
+      "message": "Could you please add the other examples from the bug as well as a few C-style for-loops (just to be sure).",
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
