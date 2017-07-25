@@ -42,16 +42,14 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
     kAccessorInliningEnabled = 1 << 4,
     kSerializing = 1 << 5,
     kFunctionContextSpecializing = 1 << 6,
-    kFrameSpecializing = 1 << 7,
-    kInliningEnabled = 1 << 8,
-    kDisableFutureOptimization = 1 << 9,
-    kSplittingEnabled = 1 << 10,
-    kDeoptimizationEnabled = 1 << 11,
-    kSourcePositionsEnabled = 1 << 12,
-    kBailoutOnUninitialized = 1 << 13,
-    kOptimizeFromBytecode = 1 << 14,
-    kLoopPeelingEnabled = 1 << 15,
-    kBlockCoverageEnabled = 1 << 16,
+    kInliningEnabled = 1 << 7,
+    kDisableFutureOptimization = 1 << 8,
+    kSplittingEnabled = 1 << 9,
+    kDeoptimizationEnabled = 1 << 10,
+    kSourcePositionsEnabled = 1 << 11,
+    kBailoutOnUninitialized = 1 << 12,
+    kLoopPeelingEnabled = 1 << 13,
+    kBlockCoverageEnabled = 1 << 14,
   };
 
   CompilationInfo(Zone* zone, ParseInfo* parse_info, Isolate* isolate,
@@ -139,16 +137,6 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
     return GetFlag(kFunctionContextSpecializing);
   }
 
-  void MarkAsFrameSpecializing() { SetFlag(kFrameSpecializing); }
-
-  bool is_frame_specializing() const { return GetFlag(kFrameSpecializing); }
-
-  void MarkAsDeoptimizationEnabled() { SetFlag(kDeoptimizationEnabled); }
-
-  bool is_deoptimization_enabled() const {
-    return GetFlag(kDeoptimizationEnabled);
-  }
-
   void MarkAsAccessorInliningEnabled() { SetFlag(kAccessorInliningEnabled); }
 
   bool is_accessor_inlining_enabled() const {
@@ -173,12 +161,6 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
 
   bool is_bailout_on_uninitialized() const {
     return GetFlag(kBailoutOnUninitialized);
-  }
-
-  void MarkAsOptimizeFromBytecode() { SetFlag(kOptimizeFromBytecode); }
-
-  bool is_optimizing_from_bytecode() const {
-    return GetFlag(kOptimizeFromBytecode);
   }
 
   void MarkAsLoopPeelingEnabled() { SetFlag(kLoopPeelingEnabled); }
