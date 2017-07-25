@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85844b99_d3d7e482",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-25T12:50:34Z",
+      "side": 1,
+      "message": "NewStringFromAsciiChecked(..., TENURED)",
+      "range": {
+        "startLine": 69,
+        "startChar": 42,
+        "endLine": 69,
+        "endChar": 63
+      },
+      "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94891382_c78478eb",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-25T12:50:34Z",
+      "side": 1,
+      "message": "Ouch! Please also fix this: NewStringFromAsciiChecked(..., TENURED)",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 61
+      },
+      "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dc33311_d31d9a8d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-25T12:50:34Z",
+      "side": 1,
+      "message": "Maybe put these calls into \"#ifdef DEBUG\" block in order to ensure that we will not pollute generated code in release mode if someone tries to call Check() with extra arguments directly.",
+      "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
