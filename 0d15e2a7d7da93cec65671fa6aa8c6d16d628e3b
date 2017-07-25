@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "6395e097_01e1db87",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2793,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-25T14:31:38Z",
+      "side": 1,
+      "message": "Actually, we should remove this comment.\n\nGC may happen, and it\u0027s fine. target_address, the FixedArray*, is tagged. This is what was missing previously.",
+      "parentUuid": "f471e90b_276407c7",
+      "range": {
+        "startLine": 2793,
+        "startChar": 18,
+        "endLine": 2793,
+        "endChar": 46
+      },
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd0897b4_0bca54ad",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -70,6 +94,30 @@
       "writtenOn": "2017-07-25T11:01:45Z",
       "side": 1,
       "message": "We should change this somehow to make clear that the Handle location is actually being stored internally, or at least hint at the fact that this Handle is very special.\nMaybe by just passing a FixedArray** (i.e., directly the location)?",
+      "range": {
+        "startLine": 115,
+        "startChar": 36,
+        "endLine": 115,
+        "endChar": 71
+      },
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4463f76_c38de011",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-25T14:31:38Z",
+      "side": 1,
+      "message": "How about passing it as a const Address - it also indicates we don\u0027t want to dereference the value here.\n\nIn addition, the double pointer is very similar to what you\u0027d pass when you want to mutate a FixedArray* in a caller.",
+      "parentUuid": "9da1598a_3a683548",
       "range": {
         "startLine": 115,
         "startChar": 36,
