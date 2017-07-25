@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ddc66ff_77041d32",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Nit: DISALLOW_COPY_AND_ASSIGN here and below if possible.",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc0f910_bebe06a1",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Suggestion: Now that we have a nice new helper, why not just js_function \u003d GetClosure()?",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f1aeb47_35d2a028",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Wdyt about a private HasNestedScopeChain() helper instead of n_s_c.is_empty() everywhere? Just a suggestion.",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9e0737_fbfe11c1",
+        "filename": "src/debug/debug-stack-trace-iterator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Nit: We could make these classes final. Please add a whitespace line between opening an closing the internal namespace and class definitions.",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59664b24_33cc4cae",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Q: With the using directive above, is the full namespace needed or is it just for clarity? And could we avoid duplication of this function?",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a867f8a_74094e18",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Nit: UNREACHABLE()",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c73fcf_05e7ff8b",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Nit: for(; !Done(); Advance())",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d7735c5_22c4b202",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Would it be safe to DCHECK_EQ(0, scopeNumber) here?",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333893ff_1dd787aa",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Nit: for (; !Done; Advance(), frameOrdinal++) might be a bit clearer.",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cae62f8_59c7a35d",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Nit: DCHECK_NOT_NULL. Also, this DCHECK is failing on https://chromium-swarm.appspot.com/task?id\u003d379024409518cf10\u0026refresh\u003d10\u0026show_raw\u003d1.",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7283dc_fd52c91b",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Q: Can this ever differ from script-\u003eId() above? We could DCHECK_EQ just to be sure.",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f46911_31150f40",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Nit: UNREACHABLE()",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75e54497_ae1fd64c",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T14:49:06Z",
+      "side": 1,
+      "message": "Nit: for (; !Done(); Advance())",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
