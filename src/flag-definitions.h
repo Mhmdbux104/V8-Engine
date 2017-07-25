@@ -268,7 +268,7 @@ DEFINE_BOOL(future, FUTURE_BOOL,
             "not-too-far future")
 
 // Flags for experimental implementation features.
-DEFINE_BOOL(allocation_site_pretenuring, true,
+DEFINE_BOOL(allocation_site_pretenuring, false,
             "pretenure with allocation sites")
 DEFINE_BOOL(page_promotion, true, "promote pages based on utilization")
 DEFINE_INT(page_promotion_threshold, 70,
@@ -616,7 +616,7 @@ DEFINE_BOOL(age_code, true, "track un-executed functions to age code")
 DEFINE_BOOL(incremental_marking, true, "use incremental marking")
 DEFINE_BOOL(incremental_marking_wrappers, true,
             "use incremental marking for marking wrappers")
-DEFINE_BOOL(parallel_scavenge, false, "parallel scavenge")
+DEFINE_BOOL(parallel_scavenge, true, "parallel scavenge")
 DEFINE_BOOL(trace_parallel_scavenge, false, "trace parallel scavenge")
 #ifdef V8_CONCURRENT_MARKING
 #define V8_CONCURRENT_MARKING_BOOL true
@@ -696,7 +696,7 @@ DEFINE_BOOL(stress_incremental_marking, false,
 DEFINE_BOOL(manual_evacuation_candidates_selection, false,
             "Test mode only flag. It allows an unit test to select evacuation "
             "candidates pages (requires --stress_compaction).")
-DEFINE_BOOL(fast_promotion_new_space, false,
+DEFINE_BOOL(fast_promotion_new_space, true,
             "fast promote new space on high survival rates")
 
 // assembler-ia32.cc / assembler-arm.cc / assembler-x64.cc
