@@ -2,32 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax --no-always-opt --ignition --block-coverage --harmony-async-iteration
-// Flags: --no-stress-fullcodegen
-
-// Test precise code coverage.
-
-function GetCoverage(source) {
-  for (var script of %DebugCollectCoverage()) {
-    if (script.script.source == source) return script;
-  }
-  return undefined;
-}
-
-function TestCoverage(name, source, expectation) {
-  source = source.trim();
-  eval(source);
-  %CollectGarbage("collect dead objects");
-  var covfefe = GetCoverage(source);
-  var stringified_result = JSON.stringify(covfefe);
-  var stringified_expectation = JSON.stringify(expectation);
-  if (stringified_result != stringified_expectation) {
-    print(stringified_result.replace(/[}],[{]/g, "},\n {"));
-  }
-  assertEquals(stringified_expectation, stringified_result, name + " failed");
-}
-
-function nop() {}
+// Flags: --allow-natives-syntax --no-always-opt --block-coverage
+// Flags: --no-stress-fullcodegen --harmony-async-iteration
+// Files: test/mjsunit/code-coverage-utils.js
 
 %DebugToggleBlockCoverage(true);
 
@@ -536,6 +513,20 @@ var FALSE = false;                        // 0050
  {"start":617,"end":680,"count":0},
  {"start":710,"end":715,"count":0},
  {"start":775,"end":780,"count":0}]
+);
+
+TestCoverage(
+"optimized and inlined functions",
+`
+function g() { if (true) nop(); }         // 0000
+function f() { g(); g(); }                // 0050
+f(); f(); %OptimizeFunctionOnNextCall(f); // 0100
+f(); f(); f(); f(); f(); f();             // 0150
+`,
+[{"start":0,"end":199,"count":1},
+ {"start":0,"end":33,"count":4},   // TODO(jgruber): Invocation count is off.
+ {"start":25,"end":33,"count":16},
+ {"start":50,"end":76,"count":2}]  // TODO(jgruber): Invocation count is off.
 );
 
 %DebugToggleBlockCoverage(false);
