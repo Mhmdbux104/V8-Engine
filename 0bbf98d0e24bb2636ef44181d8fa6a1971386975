@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "96883a9d_588c59e4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-25T14:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e81c69c_d09c07f6",
+      "range": {
+        "startLine": 69,
+        "startChar": 42,
+        "endLine": 69,
+        "endChar": 63
+      },
+      "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94891382_c78478eb",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce7e242_1d3eaf2a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-25T14:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f03a39_3f1eb91f",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 61
+      },
+      "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -146,6 +194,24 @@
       "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa333ab0_0182b61b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-25T14:51:15Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "22a8e681_08c5746c",
+      "revId": "0bbf98d0e24bb2636ef44181d8fa6a1971386975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
