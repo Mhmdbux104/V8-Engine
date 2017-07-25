@@ -2269,7 +2269,6 @@ TEST(ResetSharedFunctionInfoCountersDuringIncrementalMarking) {
   CHECK_EQ(0, f->feedback_vector()->profiler_ticks());
 }
 
-
 TEST(ResetSharedFunctionInfoCountersDuringMarkSweep) {
   FLAG_stress_compaction = false;
   FLAG_stress_incremental_marking = false;
