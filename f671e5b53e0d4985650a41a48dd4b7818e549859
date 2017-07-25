@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9483d0c7_2f2fac69",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T13:38:43Z",
+      "side": 1,
+      "message": "I wonder how we could make sure that we don\u0027t forget to check any member here.\nMaybe clear each bit that we checked, and in the end check that the bit set is empty?",
+      "revId": "f671e5b53e0d4985650a41a48dd4b7818e549859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
