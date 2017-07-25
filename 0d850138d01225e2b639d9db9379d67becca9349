@@ -169,6 +169,24 @@
       "revId": "0d850138d01225e2b639d9db9379d67becca9349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e74fb8ce_0ff8a99e",
+        "filename": "test/mjsunit/regress/regress-crbug-740591.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-25T18:15:16Z",
+      "side": 1,
+      "message": "My added tests were based on yours, and cover the same stuff (they cover the fact that \"b\" gets the right value, at least).",
+      "parentUuid": "063559e0_dab64683",
+      "revId": "0d850138d01225e2b639d9db9379d67becca9349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
