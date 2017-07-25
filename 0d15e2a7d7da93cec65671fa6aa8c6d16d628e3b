@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "20ebded2_9a88284f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2793,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T16:22:47Z",
+      "side": 1,
+      "message": "Oh, right. Thanks for noting!",
+      "parentUuid": "6395e097_01e1db87",
+      "range": {
+        "startLine": 2793,
+        "startChar": 18,
+        "endLine": 2793,
+        "endChar": 46
+      },
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd0897b4_0bca54ad",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -118,6 +142,30 @@
       "side": 1,
       "message": "How about passing it as a const Address - it also indicates we don\u0027t want to dereference the value here.\n\nIn addition, the double pointer is very similar to what you\u0027d pass when you want to mutate a FixedArray* in a caller.",
       "parentUuid": "9da1598a_3a683548",
+      "range": {
+        "startLine": 115,
+        "startChar": 36,
+        "endLine": 115,
+        "endChar": 71
+      },
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02387a9e_7315977d",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T16:22:47Z",
+      "side": 1,
+      "message": "With const Address we would lose static type safety. What about putting a \"const\" at the right place, probably \"FixedArray* const*\"? This makes clear that this is not an additional return of the function.",
+      "parentUuid": "f4463f76_c38de011",
       "range": {
         "startLine": 115,
         "startChar": 36,
