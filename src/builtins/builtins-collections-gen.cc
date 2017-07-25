@@ -662,8 +662,8 @@ TF_BUILTIN(OrderedHashTableHealIndex, CollectionsBuiltinsAssembler) {
     Node* removed_index = LoadFixedArrayElement(
         table, i, OrderedHashTableBase::kRemovedHolesIndex * kPointerSize);
     GotoIf(SmiGreaterThanOrEqual(removed_index, index), &return_index);
-    Decrement(var_index, 1, SMI_PARAMETERS);
-    Increment(var_i);
+    Decrement(&var_index, 1, SMI_PARAMETERS);
+    Increment(&var_i);
     Goto(&loop);
   }
 
@@ -755,7 +755,7 @@ std::tuple<Node*, Node*, Node*> CollectionsBuiltinsAssembler::NextSkipHoles(
     entry_key =
         LoadFixedArrayElement(table, entry_start_position,
                               TableType::kHashTableStartIndex * kPointerSize);
-    Increment(var_index);
+    Increment(&var_index);
     Branch(IsTheHole(entry_key), &loop, &done_loop);
   }
 
@@ -1261,7 +1261,7 @@ TF_BUILTIN(WeakMapLookupHashIndex, CollectionsBuiltinsAssembler) {
     GotoIf(WordEqual(current, key), &if_found);
 
     // See HashTable::NextProbe().
-    Increment(var_count);
+    Increment(&var_count);
     entry = WordAnd(IntPtrAdd(entry, var_count.value()), mask);
 
     var_entry.Bind(entry);
@@ -1272,7 +1272,7 @@ TF_BUILTIN(WeakMapLookupHashIndex, CollectionsBuiltinsAssembler) {
   Return(SmiConstant(-1));
 
   BIND(&if_found);
-  Return(SmiTag(IntPtrAdd(index, IntPtrConstant(1))));
+  Return(SmiTag(Signed(IntPtrAdd(index, IntPtrConstant(1)))));
 }
 
 TF_BUILTIN(WeakMapGet, CollectionsBuiltinsAssembler) {
