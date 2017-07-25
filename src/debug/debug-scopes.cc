@@ -184,36 +184,54 @@ MUST_USE_RESULT MaybeHandle<JSObject> ScopeIterator::MaterializeScopeDetails() {
   Handle<JSObject> scope_object;
   ASSIGN_RETURN_ON_EXCEPTION(isolate_, scope_object, ScopeObject(), JSObject);
   details->set(kScopeDetailsObjectIndex, *scope_object);
-  Handle<JSFunction> js_function = HasContext()
-                                       ? handle(CurrentContext()->closure())
-                                       : Handle<JSFunction>::null();
   if (Type() == ScopeTypeGlobal || Type() == ScopeTypeScript) {
     return isolate_->factory()->NewJSArrayWithElements(details);
   }
 
-  int start_position = 0;
-  int end_position = 0;
+  Handle<JSFunction> js_function;
   if (!nested_scope_chain_.is_empty()) {
     js_function = GetFunction();
-    start_position = nested_scope_chain_.last().start_position;
-    end_position = nested_scope_chain_.last().end_position;
-  } else if (!js_function.is_null()) {
-    start_position = js_function->shared()->start_position();
-    end_position = js_function->shared()->end_position();
+  } else if (HasContext()) {
+    js_function = handle(CurrentContext()->closure());
   }
-
   if (!js_function.is_null()) {
     Handle<String> closure_name = JSFunction::GetDebugName(js_function);
     if (!closure_name.is_null() && closure_name->length() != 0) {
       details->set(kScopeDetailsNameIndex, *closure_name);
     }
-    details->set(kScopeDetailsStartPositionIndex, Smi::FromInt(start_position));
-    details->set(kScopeDetailsEndPositionIndex, Smi::FromInt(end_position));
+    details->set(kScopeDetailsStartPositionIndex,
+                 Smi::FromInt(start_position()));
+    details->set(kScopeDetailsEndPositionIndex, Smi::FromInt(end_position()));
     details->set(kScopeDetailsFunctionIndex, *js_function);
   }
   return isolate_->factory()->NewJSArrayWithElements(details);
 }
 
+Handle<JSFunction> ScopeIterator::GetClosure() {
+  if (Type() == ScopeTypeGlobal || Type() == ScopeTypeScript)
+    return Handle<JSFunction>::null();
+  if (!nested_scope_chain_.is_empty()) return GetFunction();
+  return HasContext() ? handle(CurrentContext()->closure())
+                      : Handle<JSFunction>::null();
+}
+
+int ScopeIterator::start_position() {
+  if (!nested_scope_chain_.is_empty()) {
+    return nested_scope_chain_.last().start_position;
+  }
+  if (!HasContext()) return 0;
+  Handle<JSFunction> js_function = handle(CurrentContext()->closure());
+  return !js_function.is_null() ? js_function->shared()->start_position() : 0;
+}
+
+int ScopeIterator::end_position() {
+  if (!nested_scope_chain_.is_empty()) {
+    return nested_scope_chain_.last().end_position;
+  }
+  if (!HasContext()) return 0;
+  Handle<JSFunction> js_function = handle(CurrentContext()->closure());
+  return !js_function.is_null() ? js_function->shared()->end_position() : 0;
+}
 
 void ScopeIterator::Next() {
   DCHECK(!Done());
