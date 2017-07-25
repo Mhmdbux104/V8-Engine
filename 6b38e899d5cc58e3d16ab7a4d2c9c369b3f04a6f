@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56f450cb_6b27561a",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T11:23:11Z",
+      "side": 1,
+      "message": "Nit: Please add a link to the relevant spec section.",
+      "revId": "6b38e899d5cc58e3d16ab7a4d2c9c369b3f04a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f66e36d_16052209",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T11:23:11Z",
+      "side": 1,
+      "message": "The comment says *true* but this passes false. I assume `false` is correct since that\u0027s what the bytecode-generator used to do, but it\u0027s a bit confusing in combination with the comment above.",
+      "revId": "6b38e899d5cc58e3d16ab7a4d2c9c369b3f04a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f869e067_e9444671",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T11:23:11Z",
+      "side": 1,
+      "message": "Nit: Please add a ReduceAsyncGeneratorYield function for consistency.",
+      "revId": "6b38e899d5cc58e3d16ab7a4d2c9c369b3f04a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7d009f_4a04e47f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2593,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T11:23:11Z",
+      "side": 1,
+      "message": "Nit: Comment needs to be updated.",
+      "revId": "6b38e899d5cc58e3d16ab7a4d2c9c369b3f04a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e1df7a_7145d443",
+        "filename": "test/cctest/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-25T11:23:11Z",
+      "side": 1,
+      "message": "Nice! Is all of the removed code just due to the removed Await in parser-base?",
+      "revId": "6b38e899d5cc58e3d16ab7a4d2c9c369b3f04a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
