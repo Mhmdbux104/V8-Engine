@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77084199_3f6b2103",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-25T09:46:13Z",
+      "side": 1,
+      "message": "Should probably check megamorphic first, as that\u0027s likely case (I guess).",
+      "revId": "320f4c2f018713dafc6ceb390a5d649c3b428002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9711d7f_41f10274",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-25T09:46:13Z",
+      "side": 1,
+      "message": "How about using GetPropertyStub instead for the LoadIC_Generic? I think we shouldn\u0027t miss at all once we go GENERIC.",
+      "revId": "320f4c2f018713dafc6ceb390a5d649c3b428002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663411d9_cbddcc9a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2187,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-25T09:46:13Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "320f4c2f018713dafc6ceb390a5d649c3b428002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37e14525_d4c1aafb",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2215,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-25T09:46:13Z",
+      "side": 1,
+      "message": "THis looks like dead code (hopefully)?!",
+      "revId": "320f4c2f018713dafc6ceb390a5d649c3b428002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
