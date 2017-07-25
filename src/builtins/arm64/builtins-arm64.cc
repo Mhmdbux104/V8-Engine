@@ -10,7 +10,6 @@
 #include "src/counters.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer.h"
-#include "src/full-codegen/full-codegen.h"
 #include "src/objects-inl.h"
 #include "src/runtime/runtime.h"
 
