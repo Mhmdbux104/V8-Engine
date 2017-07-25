@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b7dc15c_c123ca0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T11:01:45Z",
+      "side": 1,
+      "message": "Can you please add some description here, especially on why this change is needed? (I don\u0027t question that it\u0027s needed, I just want to have this documented in the commit history)",
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f471e90b_276407c7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2793,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T11:01:45Z",
+      "side": 1,
+      "message": "You should add a rationale here, like \"because they are directly connected via the effect chain\".",
+      "range": {
+        "startLine": 2793,
+        "startChar": 18,
+        "endLine": 2793,
+        "endChar": 46
+      },
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0897b4_0bca54ad",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3897,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T11:01:45Z",
+      "side": 1,
+      "message": "nit: I would prefer to just pass the index to BuildWasmToJSWrapper, and doing the offset computation inside of that method. It feels like this low-level detail does not belong here.",
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da1598a_3a683548",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T11:01:45Z",
+      "side": 1,
+      "message": "We should change this somehow to make clear that the Handle location is actually being stored internally, or at least hint at the fact that this Handle is very special.\nMaybe by just passing a FixedArray** (i.e., directly the location)?",
+      "range": {
+        "startLine": 115,
+        "startChar": 36,
+        "endLine": 115,
+        "endChar": 71
+      },
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a65c9ea_3cc3f78d",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T11:01:45Z",
+      "side": 1,
+      "message": "I would also prefer to pass a FixedArray** here, which documents better which type is expected. Also, as noted below, I would prefer to pass the index instead of the offset, because the offset is just an implementation detail.",
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97578af9_9c6a3080",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T11:01:45Z",
+      "side": 1,
+      "message": "This bit_cast looks very unsafe, and from the interface of HeapNumber it is unclear why it should work.\nYou should cast {deopt_data-\u003eget(0)} to HeapNumber and use {HeapNumber::value_as_bits()} to extract the bits. This would be analogous to the way you created this HeapNumber.",
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553047ed_12ebab1d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T11:01:45Z",
+      "side": 1,
+      "message": "You can remove this, just always CHECK.",
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2d8478_863a9c32",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-25T11:01:45Z",
+      "side": 1,
+      "message": "This comment does not make sense any more now.\nJust explain that for not-from-wasm-callable objects, the table contains undefined. You can even DCHECK here that it\u0027s really undefined.",
+      "revId": "0d15e2a7d7da93cec65671fa6aa8c6d16d628e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
