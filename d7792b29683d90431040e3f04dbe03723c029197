@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "892862b5_c369047d",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ddc66ff_77041d32",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fc0f910_bebe06a1",
         "filename": "src/debug/debug-scopes.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "d7792b29683d90431040e3f04dbe03723c029197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac585663_621f0a35",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc0f910_bebe06a1",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0c81249a_2ad49527",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1aeb47_35d2a028",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb9e0737_fbfe11c1",
         "filename": "src/debug/debug-stack-trace-iterator.h",
         "patchSetId": 13
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "1fd4af98_ce539cc3",
+        "filename": "src/debug/debug-stack-trace-iterator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb9e0737_fbfe11c1",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59664b24_33cc4cae",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
@@ -81,6 +153,24 @@
       "writtenOn": "2017-07-25T14:49:06Z",
       "side": 1,
       "message": "Q: With the using directive above, is the full namespace needed or is it just for clarity? And could we avoid duplication of this function?",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b9b24e_b7ea2f3b",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Nice catch. No, it isn\u0027t needed. I prefer to have two copies then expose this function on V8Debugger.",
+      "parentUuid": "59664b24_33cc4cae",
       "revId": "d7792b29683d90431040e3f04dbe03723c029197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "a8a0028a_2a013978",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a867f8a_74094e18",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68c73fcf_05e7ff8b",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "0c79b6b8_1a7c76ab",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c73fcf_05e7ff8b",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d7735c5_22c4b202",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
@@ -132,6 +258,24 @@
       "writtenOn": "2017-07-25T14:49:06Z",
       "side": 1,
       "message": "Would it be safe to DCHECK_EQ(0, scopeNumber) here?",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ea480d_5d2806b8",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "I think we should return error here since it means that user pass incorrect value to the method.",
+      "parentUuid": "4d7735c5_22c4b202",
       "revId": "d7792b29683d90431040e3f04dbe03723c029197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "5a58dffd_0e575430",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "333893ff_1dd787aa",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cae62f8_59c7a35d",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
@@ -166,6 +328,24 @@
       "writtenOn": "2017-07-25T14:49:06Z",
       "side": 1,
       "message": "Nit: DCHECK_NOT_NULL. Also, this DCHECK is failing on https://chromium-swarm.appspot.com/task?id\u003d379024409518cf10\u0026refresh\u003d10\u0026show_raw\u003d1.",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d779f07e_ffa818b0",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "8cae62f8_59c7a35d",
       "revId": "d7792b29683d90431040e3f04dbe03723c029197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "f0ca9889_36dff4b7",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Yes it can, when we call function defined in one script from another.",
+      "parentUuid": "4e7283dc_fd52c91b",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05f46911_31150f40",
         "filename": "src/inspector/v8-debugger.cc",
         "patchSetId": 13
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "ff68d9e4_6af56f20",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05f46911_31150f40",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75e54497_ae1fd64c",
         "filename": "src/inspector/v8-debugger.cc",
         "patchSetId": 13
@@ -220,6 +436,24 @@
       "revId": "d7792b29683d90431040e3f04dbe03723c029197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a19d6df_e194f203",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e54497_ae1fd64c",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

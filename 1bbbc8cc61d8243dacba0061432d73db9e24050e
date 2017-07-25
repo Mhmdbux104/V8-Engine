@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a70c7f8_914cc725",
+        "filename": "src/api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 9647,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 0,
+      "message": "GetPositionInfo do the right thing for wasm.",
+      "parentUuid": "affb0ca7_3b7991f0",
+      "revId": "1bbbc8cc61d8243dacba0061432d73db9e24050e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b9a0893_653ca020",
         "filename": "src/api.cc",
         "patchSetId": 13
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-25T14:49:06Z",
       "side": 0,
       "message": "Ditto, why are these removed?",
+      "revId": "1bbbc8cc61d8243dacba0061432d73db9e24050e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86cf63a9_ae2b8bc8",
+        "filename": "src/api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 9710,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-25T17:10:13Z",
+      "side": 0,
+      "message": "We have a test which generates stacks with negative offsets. I added this test to check that my fix for blackboxing actually works. I think the better option here is just to remove a test since otherwise it fixes negative lines and columns in reported stack.",
+      "parentUuid": "3b9a0893_653ca020",
       "revId": "1bbbc8cc61d8243dacba0061432d73db9e24050e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
