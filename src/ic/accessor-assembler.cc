@@ -1826,7 +1826,9 @@ void AccessorAssembler::LoadIC_Noninlined(const LoadICParameters* p,
                                           Variable* var_handler,
                                           Label* if_handler, Label* miss,
                                           ExitPoint* exit_point) {
+  Label try_megamorphic(this, Label::kDeferred);
   Label try_uninitialized(this, Label::kDeferred);
+  Label generic_load(this, Label::kDeferred);
 
   // Neither deprecated map nor monomorphic. These cases are handled in the
   // bytecode handler.
@@ -1837,10 +1839,17 @@ void AccessorAssembler::LoadIC_Noninlined(const LoadICParameters* p,
   DCHECK_EQ(MachineRepresentation::kTagged, var_handler->rep());
 
   {
+    // Check generic case.
+    GotoIf(WordEqual(feedback, LoadRoot(Heap::kgeneric_symbolRootIndex)),
+           &generic_load);
+    Goto(&try_megamorphic);
+  }
+
+  BIND(&try_megamorphic);
+  {
     // Check megamorphic case.
     GotoIfNot(WordEqual(feedback, LoadRoot(Heap::kmegamorphic_symbolRootIndex)),
               &try_uninitialized);
-
     TryProbeStubCache(isolate()->load_stub_cache(), p->receiver, p->name,
                       if_handler, var_handler, miss);
   }
@@ -1855,19 +1864,29 @@ void AccessorAssembler::LoadIC_Noninlined(const LoadICParameters* p,
         Builtins::CallableFor(isolate(), Builtins::kLoadIC_Uninitialized),
         p->context, p->receiver, p->name, p->slot, p->vector);
   }
+
+  BIND(&generic_load);
+  {
+    exit_point->ReturnCallStub(
+        Builtins::CallableFor(isolate(), Builtins::kLoadIC_Generic), p->context,
+        p->receiver, p->name, p->slot, p->vector);
+  }
 }
 
-void AccessorAssembler::LoadIC_Uninitialized(const LoadICParameters* p) {
+void AccessorAssembler::LoadIC_Generic(const LoadICParameters* p,
+                                       GenericMode mode) {
   Label miss(this);
   Node* receiver = p->receiver;
   GotoIf(TaggedIsSmi(receiver), &miss);
   Node* receiver_map = LoadMap(receiver);
   Node* instance_type = LoadMapInstanceType(receiver_map);
 
-  // Optimistically write the state transition to the vector.
-  StoreFixedArrayElement(p->vector, p->slot,
-                         LoadRoot(Heap::kpremonomorphic_symbolRootIndex),
-                         SKIP_WRITE_BARRIER, 0, SMI_PARAMETERS);
+  if (mode == GenericMode::kUninitialized) {
+    // Optimistically write the state transition to the vector.
+    StoreFixedArrayElement(p->vector, p->slot,
+                           LoadRoot(Heap::kpremonomorphic_symbolRootIndex),
+                           SKIP_WRITE_BARRIER, 0, SMI_PARAMETERS);
+  }
 
   {
     // Special case for Function.prototype load, because it's very common
@@ -1888,11 +1907,13 @@ void AccessorAssembler::LoadIC_Uninitialized(const LoadICParameters* p) {
 
   BIND(&miss);
   {
-    // Undo the optimistic state transition.
-    StoreFixedArrayElement(p->vector, p->slot,
-                           LoadRoot(Heap::kuninitialized_symbolRootIndex),
-                           SKIP_WRITE_BARRIER, 0, SMI_PARAMETERS);
-
+    if (mode == GenericMode::kUninitialized) {
+      // Undo the optimistic state transition if we get here from non GENERIC
+      // state.
+      StoreFixedArrayElement(p->vector, p->slot,
+                             LoadRoot(Heap::kuninitialized_symbolRootIndex),
+                             SKIP_WRITE_BARRIER, 0, SMI_PARAMETERS);
+    }
     TailCallRuntime(Runtime::kLoadIC_Miss, p->context, p->receiver, p->name,
                     p->slot, p->vector);
   }
@@ -2134,8 +2155,10 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p,
                                 LanguageMode language_mode) {
   VARIABLE(var_handler, MachineRepresentation::kTagged);
   Label if_handler(this, &var_handler), try_polymorphic(this, Label::kDeferred),
+      try_generic(this, Label::kDeferred),
       try_megamorphic(this, Label::kDeferred),
-      try_uninitialized(this, Label::kDeferred), miss(this, Label::kDeferred);
+      try_uninitialized(this, Label::kDeferred), miss(this, Label::kDeferred),
+      generic_store(this, Label::kDeferred);
 
   Node* receiver_map = LoadReceiverMap(p->receiver);
   GotoIf(IsDeprecatedMap(receiver_map), &miss);
@@ -2156,9 +2179,17 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p,
     Comment("StoreIC_try_polymorphic");
     GotoIfNot(
         WordEqual(LoadMap(feedback), LoadRoot(Heap::kFixedArrayMapRootIndex)),
-        &try_megamorphic);
+        &try_generic);
     HandlePolymorphicCase(receiver_map, feedback, &if_handler, &var_handler,
                           &miss, 2);
+  }
+
+  BIND(&try_generic);
+  {
+    // Check generic case.
+    GotoIf(WordEqual(feedback, LoadRoot(Heap::kgeneric_symbolRootIndex)),
+           &generic_store);
+    Goto(&try_megamorphic);
   }
 
   BIND(&try_megamorphic);
@@ -2176,6 +2207,11 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p,
     GotoIfNot(
         WordEqual(feedback, LoadRoot(Heap::kuninitialized_symbolRootIndex)),
         &miss);
+    Goto(&generic_store);
+  }
+
+  BIND(&generic_store);
+  {
     TailCallStub(CodeFactory::StoreIC_Uninitialized(isolate(), language_mode),
                  p->context, p->receiver, p->name, p->value, p->slot,
                  p->vector);
@@ -2308,7 +2344,20 @@ void AccessorAssembler::GenerateLoadIC_Uninitialized() {
   Node* context = Parameter(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
-  LoadIC_Uninitialized(&p);
+  LoadIC_Generic(&p, GenericMode::kUninitialized);
+}
+
+void AccessorAssembler::GenerateLoadIC_Generic() {
+  typedef LoadWithVectorDescriptor Descriptor;
+
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* name = Parameter(Descriptor::kName);
+  Node* slot = Parameter(Descriptor::kSlot);
+  Node* vector = Parameter(Descriptor::kVector);
+  Node* context = Parameter(Descriptor::kContext);
+
+  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadIC_Generic(&p, GenericMode::kGeneric);
 }
 
 void AccessorAssembler::GenerateLoadICTrampoline() {

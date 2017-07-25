@@ -395,11 +395,14 @@ class FeedbackVector : public FixedArray {
   // The object that indicates an uninitialized cache.
   static inline Handle<Symbol> UninitializedSentinel(Isolate* isolate);
 
+  // The object that indicates a premonomorphic state.
+  static inline Handle<Symbol> PremonomorphicSentinel(Isolate* isolate);
+
   // The object that indicates a megamorphic state.
   static inline Handle<Symbol> MegamorphicSentinel(Isolate* isolate);
 
-  // The object that indicates a premonomorphic state.
-  static inline Handle<Symbol> PremonomorphicSentinel(Isolate* isolate);
+  // The object that indicates a generic state.
+  static inline Handle<Symbol> GenericSentinel(Isolate* isolate);
 
   // A raw version of the uninitialized sentinel that's safe to read during
   // garbage collection (e.g., for patching the cache).
@@ -504,6 +507,11 @@ class FeedbackNexus {
                             int length = -1) const;
   virtual Name* FindFirstName() const { return NULL; }
 
+  inline Object* GetFeedback() const;
+  inline Object* GetFeedbackExtra() const;
+
+  inline Isolate* GetIsolate() const;
+
   bool IsCleared() {
     InlineCacheState state = StateFromFeedback();
     return !FLAG_use_ic || state == UNINITIALIZED || state == PREMONOMORPHIC;
@@ -512,18 +520,27 @@ class FeedbackNexus {
   virtual void Clear() { ConfigureUninitialized(); }
   virtual void ConfigureUninitialized();
   void ConfigurePremonomorphic();
-  void ConfigureMegamorphic(IcCheckType property_type);
-
-  inline Object* GetFeedback() const;
-  inline Object* GetFeedbackExtra() const;
-
-  inline Isolate* GetIsolate() const;
 
   void ConfigureMonomorphic(Handle<Name> name, Handle<Map> receiver_map,
                             Handle<Object> handler);
 
   void ConfigurePolymorphic(Handle<Name> name, MapHandles const& maps,
                             List<Handle<Object>>* handlers);
+
+  void ConfigureMegamorphic(IcCheckType property_type);
+  void ConfigureGeneric(IcCheckType property_type);
+
+  // Feedback extra slot of a MEGAMORPHIC IC contains a smi with the following
+  // bit fields.
+  class MegamorphicIcCheckTypeField : public BitField<IcCheckType, 0, 1> {};
+  class MegamorphicMissCountField : public BitField<unsigned, 1, 5> {};
+
+  IcCheckType GetMegamorphicIcCheckType() const;
+  int GetMegamorphicMissCount() const;
+  // Increases megamorphic miss count and returns MEGAMORPHIC or GENERIC
+  // depending on whether the counter reached IC::kMaxMegamorphicMissCount or
+  // not.
+  InlineCacheState IncMegamorphicMissCount();
 
  protected:
   inline void SetFeedback(Object* feedback,

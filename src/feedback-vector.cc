@@ -28,7 +28,8 @@ static bool IsPropertyNameFeedback(Object* feedback) {
   Heap* heap = symbol->GetHeap();
   return symbol != heap->uninitialized_symbol() &&
          symbol != heap->premonomorphic_symbol() &&
-         symbol != heap->megamorphic_symbol();
+         symbol != heap->megamorphic_symbol() &&
+         symbol != heap->generic_symbol();
 }
 
 std::ostream& operator<<(std::ostream& os, FeedbackSlotKind kind) {
@@ -498,8 +499,42 @@ void FeedbackNexus::ConfigureMegamorphic(IcCheckType property_type) {
   Isolate* isolate = GetIsolate();
   SetFeedback(*FeedbackVector::MegamorphicSentinel(isolate),
               SKIP_WRITE_BARRIER);
-  SetFeedbackExtra(Smi::FromInt(static_cast<int>(property_type)),
-                   SKIP_WRITE_BARRIER);
+
+  // MegamorphicMissCountField value is set to zero.
+  int extra = MegamorphicIcCheckTypeField::encode(property_type);
+  SetFeedbackExtra(Smi::FromInt(extra), SKIP_WRITE_BARRIER);
+}
+
+void FeedbackNexus::ConfigureGeneric(IcCheckType property_type) {
+  Isolate* isolate = GetIsolate();
+  SetFeedback(*FeedbackVector::GenericSentinel(isolate), SKIP_WRITE_BARRIER);
+
+  SetFeedbackExtra(Smi::kZero, SKIP_WRITE_BARRIER);
+}
+
+IcCheckType FeedbackNexus::GetMegamorphicIcCheckType() const {
+  DCHECK_EQ(GetFeedback(), *FeedbackVector::MegamorphicSentinel(GetIsolate()));
+  Object* extra = GetFeedbackExtra();
+  return MegamorphicIcCheckTypeField::decode(Smi::ToInt(extra));
+}
+
+int FeedbackNexus::GetMegamorphicMissCount() const {
+  DCHECK_EQ(GetFeedback(), *FeedbackVector::MegamorphicSentinel(GetIsolate()));
+  Object* extra = GetFeedbackExtra();
+  return MegamorphicMissCountField::decode(Smi::ToInt(extra));
+}
+
+InlineCacheState FeedbackNexus::IncMegamorphicMissCount() {
+  DCHECK_EQ(GetFeedback(), *FeedbackVector::MegamorphicSentinel(GetIsolate()));
+  int extra = Smi::cast(GetFeedbackExtra())->value();
+  int count = MegamorphicMissCountField::decode(extra);
+  if (count < IC::kMaxMegamorphicMissCount) {
+    extra = MegamorphicMissCountField::update(extra, count + 1);
+    SetFeedbackExtra(Smi::FromInt(extra), SKIP_WRITE_BARRIER);
+    return MEGAMORPHIC;
+  } else {
+    return GENERIC;
+  }
 }
 
 InlineCacheState LoadICNexus::StateFromFeedback() const {
@@ -510,6 +545,8 @@ InlineCacheState LoadICNexus::StateFromFeedback() const {
     return UNINITIALIZED;
   } else if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
     return MEGAMORPHIC;
+  } else if (feedback == *FeedbackVector::GenericSentinel(isolate)) {
+    return GENERIC;
   } else if (feedback == *FeedbackVector::PremonomorphicSentinel(isolate)) {
     return PREMONOMORPHIC;
   } else if (feedback->IsFixedArray()) {
@@ -546,6 +583,8 @@ InlineCacheState KeyedLoadICNexus::StateFromFeedback() const {
     return PREMONOMORPHIC;
   } else if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
     return MEGAMORPHIC;
+  } else if (feedback == *FeedbackVector::GenericSentinel(isolate)) {
+    return GENERIC;
   } else if (feedback->IsFixedArray()) {
     // Determine state purely by our structure, don't check if the maps are
     // cleared.
@@ -570,6 +609,8 @@ InlineCacheState StoreICNexus::StateFromFeedback() const {
     return UNINITIALIZED;
   } else if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
     return MEGAMORPHIC;
+  } else if (feedback == *FeedbackVector::GenericSentinel(isolate)) {
+    return GENERIC;
   } else if (feedback == *FeedbackVector::PremonomorphicSentinel(isolate)) {
     return PREMONOMORPHIC;
   } else if (feedback->IsFixedArray()) {
@@ -594,6 +635,8 @@ InlineCacheState KeyedStoreICNexus::StateFromFeedback() const {
     return PREMONOMORPHIC;
   } else if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
     return MEGAMORPHIC;
+  } else if (feedback == *FeedbackVector::GenericSentinel(isolate)) {
+    return GENERIC;
   } else if (feedback->IsFixedArray()) {
     // Determine state purely by our structure, don't check if the maps are
     // cleared.
@@ -871,17 +914,25 @@ KeyedAccessStoreMode KeyedStoreICNexus::GetKeyedAccessStoreMode() const {
 }
 
 IcCheckType KeyedLoadICNexus::GetKeyType() const {
+  Isolate* isolate = GetIsolate();
   Object* feedback = GetFeedback();
-  if (feedback == *FeedbackVector::MegamorphicSentinel(GetIsolate())) {
-    return static_cast<IcCheckType>(Smi::ToInt(GetFeedbackExtra()));
+  if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
+    return GetMegamorphicIcCheckType();
+  } else if (feedback == *FeedbackVector::GenericSentinel(isolate)) {
+    // TODO(ishell): ??.
+    return PROPERTY;
   }
   return IsPropertyNameFeedback(feedback) ? PROPERTY : ELEMENT;
 }
 
 IcCheckType KeyedStoreICNexus::GetKeyType() const {
+  Isolate* isolate = GetIsolate();
   Object* feedback = GetFeedback();
-  if (feedback == *FeedbackVector::MegamorphicSentinel(GetIsolate())) {
-    return static_cast<IcCheckType>(Smi::ToInt(GetFeedbackExtra()));
+  if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
+    return GetMegamorphicIcCheckType();
+  } else if (feedback == *FeedbackVector::GenericSentinel(isolate)) {
+    // TODO(ishell): ??.
+    return PROPERTY;
   }
   return IsPropertyNameFeedback(feedback) ? PROPERTY : ELEMENT;
 }

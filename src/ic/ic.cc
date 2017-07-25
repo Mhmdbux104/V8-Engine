@@ -506,6 +506,8 @@ void IC::ConfigureVectorState(IC::State new_state, Handle<Object> key) {
   } else if (new_state == MEGAMORPHIC) {
     DCHECK_IMPLIES(!is_keyed(), key->IsName());
     nexus()->ConfigureMegamorphic(key->IsName() ? PROPERTY : ELEMENT);
+  } else if (new_state == GENERIC) {
+    nexus()->ConfigureGeneric(PROPERTY);
   } else {
     UNREACHABLE();
   }
@@ -544,7 +546,8 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
   // If the object is undefined or null it's illegal to try to get any
   // of its properties; throw a TypeError in that case.
   if (object->IsNullOrUndefined(isolate())) {
-    if (FLAG_use_ic && state() != UNINITIALIZED && state() != PREMONOMORPHIC) {
+    if (FLAG_use_ic && state() != UNINITIALIZED && state() != PREMONOMORPHIC &&
+        state() != GENERIC) {
       // Ensure the IC state progresses.
       TRACE_HANDLER_STATS(isolate(), LoadIC_NonReceiver);
       update_receiver_map(object);
@@ -570,7 +573,7 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
 
   if (it.IsFound() || !ShouldThrowReferenceError()) {
     // Update inline cache and stub cache.
-    if (use_ic) UpdateCaches(&it);
+    if (use_ic && state() != GENERIC) UpdateCaches(&it);
 
     // Get the property.
     Handle<Object> result;
@@ -750,11 +753,18 @@ void IC::PatchCache(Handle<Name> name, Handle<Object> handler) {
       ConfigureVectorState(MEGAMORPHIC, name);
     // Fall through.
     case MEGAMORPHIC:
+      if (state() == MEGAMORPHIC) {
+        if (nexus()->IncMegamorphicMissCount() == GENERIC) {
+          ConfigureVectorState(GENERIC, name);
+          break;
+        }
+      }
       UpdateMegamorphicCache(*receiver_map(), *name, *handler);
       // Indicate that we've handled this case.
       vector_set_ = true;
       break;
     case GENERIC:
+      // We should even try to create a handler when an IC is in final state.
       UNREACHABLE();
       break;
   }
@@ -1634,7 +1644,7 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
     JSObject::MakePrototypesFast(object, kStartAtPrototype, isolate());
   }
   LookupIterator it(object, name);
-  if (FLAG_use_ic) UpdateCaches(&it, value, store_mode);
+  if (FLAG_use_ic && state() != GENERIC) UpdateCaches(&it, value, store_mode);
 
   MAYBE_RETURN_NULL(
       Object::SetProperty(&it, value, language_mode(), store_mode));

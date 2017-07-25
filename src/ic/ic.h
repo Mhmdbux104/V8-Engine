@@ -31,6 +31,9 @@ class IC {
   // to megamorphic state.
   static constexpr int kMaxPolymorphicMapCount = 4;
 
+  // Number of megamorphic IC misses before transitioning to generic state.
+  static constexpr int kMaxMegamorphicMissCount = 10;
+
   // Construct the IC structure with the given number of extra
   // JavaScript frames on the stack.
   IC(FrameDepth depth, Isolate* isolate, FeedbackNexus* nexus = NULL);

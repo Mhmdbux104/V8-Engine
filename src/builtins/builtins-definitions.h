@@ -244,6 +244,7 @@ namespace internal {
   ASM(LoadIC_Getter_ForDeopt)                                                  \
   TFH(LoadIC_Miss, BUILTIN, kNoExtraICState, LoadWithVector)                   \
   TFH(LoadIC_Slow, HANDLER, Code::LOAD_IC, LoadWithVector)                     \
+  TFH(LoadIC_Generic, BUILTIN, kNoExtraICState, LoadWithVector)                \
   TFH(LoadIC_Uninitialized, BUILTIN, kNoExtraICState, LoadWithVector)          \
   TFH(StoreIC_Miss, BUILTIN, kNoExtraICState, StoreWithVector)                 \
   ASM(StoreIC_Setter_ForDeopt)                                                 \
