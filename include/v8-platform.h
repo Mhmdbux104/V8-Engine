@@ -133,6 +133,13 @@ class Platform {
   virtual ~Platform() = default;
 
   /**
+   * Enables the embedder to respond when V8 can't allocate more memory.
+   * V8 will retry the failed allocation once after calling this method.
+   * Warning: An embedder override must not call back into V8.
+   */
+  virtual void OutOfMemory() {}
+
+  /**
    * Gets the number of threads that are used to execute background tasks. Is
    * used to estimate the number of tasks a work package should be split into.
    * A return value of 0 means that there are no background threads available.
