@@ -6570,6 +6570,8 @@ class JSPromise : public JSObject {
       kFulfillReactionsOffset + kPointerSize;
   static const int kFlagsOffset = kRejectReactionsOffset + kPointerSize;
   static const int kSize = kFlagsOffset + kPointerSize;
+  static const int kSizeWithEmbedderFields =
+      kSize + v8::Promise::kEmbedderFieldCount * kPointerSize;
 
   // Flags layout.
   static const int kHasHandlerBit = 0;
@@ -8659,8 +8661,8 @@ class JSTypedArray: public JSArrayBufferView {
                                                    const char* method_name);
   // ES7 section 22.2.4.6 Create ( constructor, argumentList )
   static MaybeHandle<JSTypedArray> Create(Isolate* isolate,
-                                          Handle<JSFunction> default_ctor,
-                                          int argc, Handle<Object>* argv,
+                                          Handle<Object> default_ctor, int argc,
+                                          Handle<Object>* argv,
                                           const char* method_name);
   // ES7 section 22.2.4.7 TypedArraySpeciesCreate ( exemplar, argumentList )
   static MaybeHandle<JSTypedArray> SpeciesCreate(Isolate* isolate,

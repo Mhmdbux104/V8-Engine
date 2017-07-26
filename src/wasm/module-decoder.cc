@@ -656,11 +656,11 @@ class ModuleDecoder : public Decoder {
       std::vector<uint32_t> vector;
       module_->table_inits.push_back({table_index, offset, vector});
       WasmTableInit* init = &module_->table_inits.back();
-      for (uint32_t j = 0; ok() && j < num_elem; j++) {
+      for (uint32_t j = 0; j < num_elem; j++) {
         WasmFunction* func = nullptr;
         uint32_t index = consume_func_index(module_.get(), &func);
-        DCHECK_EQ(func != nullptr, ok());
-        if (!func) break;
+        DCHECK_IMPLIES(ok(), func != nullptr);
+        if (!ok()) break;
         DCHECK_EQ(index, func->func_index);
         init->entries.push_back(index);
         // Canonicalize signature indices during decoding.
@@ -680,8 +680,11 @@ class ModuleDecoder : public Decoder {
       WasmFunction* function =
           &module_->functions[i + module_->num_imported_functions];
       uint32_t size = consume_u32v("body size");
-      function->code_start_offset = pc_offset();
-      function->code_end_offset = pc_offset() + size;
+      uint32_t offset = pc_offset();
+      consume_bytes(size, "function body");
+      if (failed()) break;
+      function->code_start_offset = offset;
+      function->code_end_offset = offset + size;
       if (verify_functions) {
         ModuleBytesEnv module_env(module_.get(), nullptr,
                                   ModuleWireBytes(start_, end_));
@@ -689,7 +692,6 @@ class ModuleDecoder : public Decoder {
                            i + module_->num_imported_functions, &module_env,
                            function);
       }
-      consume_bytes(size, "function body");
     }
   }
 
