@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "419d522a_a2655683",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-26T22:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ce9ff7_d2f90a59",
+      "revId": "9adae232ae1a658752901fea8e923227acbbd50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4b76f27_e98cc30c",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-07-26T21:40:41Z",
       "side": 1,
       "message": "DCHECK_NULL(counters_) to catch reassignment.",
+      "range": {
+        "startLine": 866,
+        "startChar": 41,
+        "endLine": 866,
+        "endChar": 50
+      },
+      "revId": "9adae232ae1a658752901fea8e923227acbbd50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50d663b9_f2221bd8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-07-26T22:17:52Z",
+      "side": 1,
+      "message": "Good point. Fixing.",
+      "parentUuid": "b4b76f27_e98cc30c",
       "range": {
         "startLine": 866,
         "startChar": 41,
