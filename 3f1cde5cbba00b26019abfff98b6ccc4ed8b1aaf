@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2fd14588_add6c6a4",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T15:34:11Z",
+      "side": 1,
+      "message": "It looks/feels similar to type feedback slot allocation, but the implementation is simpler in practice.\n\nExposing setters is weird since they should only be used in AstNumbering. This way, only the class itself is able to assign its suspend ids. I think this style is a bit more free-form and simple from the callee\u0027s PoV, but still fairly rigid from the caller\u0027s PoV, which is how it should be.\n\nIf that style is really preferred, I\u0027ll do it, but at that point it seems better to just not have a helper",
+      "parentUuid": "d32f9ba6_e3c7e16a",
+      "range": {
+        "startLine": 2234,
+        "startChar": 6,
+        "endLine": 2234,
+        "endChar": 22
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07a33569_bb81bed5",
         "filename": "src/ast/ast.h",
         "patchSetId": 30
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-26T13:37:32Z",
       "side": 1,
       "message": "Don\u0027t use non-const references: https://google.github.io/styleguide/cppguide.html#Reference_Arguments",
+      "range": {
+        "startLine": 2236,
+        "startChar": 35,
+        "endLine": 2236,
+        "endChar": 39
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "797622e0_d0202431",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T15:34:11Z",
+      "side": 1,
+      "message": "I don\u0027t mind making it consistent with the styleguide, but plenty of examples within v8 of non-const references being passed as parameters to functions, and even a few cases where they\u0027re used as class members (jsregexp.cc, src/heap/, src/wasm/, src/compiler/).\n\nBut alright, 1 `int*` coming up.",
+      "parentUuid": "07a33569_bb81bed5",
       "range": {
         "startLine": 2236,
         "startChar": 35,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "71b2e53c_e1649f82",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T15:34:11Z",
+      "side": 1,
+      "message": "this is sort of done in ast-numbering.cc. Following the AssignFeedbackSlots() call, a DCHECK asserts that at least 1 suspend was reserved --- though I suppose I could add it here instead (it\u0027s just weird to do it possibly before the work is done)",
+      "parentUuid": "2074bdb7_f873ed8e",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "657d998e_26e1edc6",
         "filename": "src/ast/ast.h",
         "patchSetId": 30
@@ -76,6 +142,24 @@
       "writtenOn": "2017-07-26T12:54:32Z",
       "side": 1,
       "message": "Please add DCHECK that suspend_id_ is \u003e\u003d 0.\n\n(Assuming this isn\u0027t called by --print-ast before ast numbering or something like that.)",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730e757e_f40d949f",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2273,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T15:34:11Z",
+      "side": 1,
+      "message": "It is :(",
+      "parentUuid": "657d998e_26e1edc6",
       "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "18e38f25_363ce966",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T15:34:11Z",
+      "side": 1,
+      "message": "done, but then undone (keeping initialization of both in the constructor)",
+      "parentUuid": "b7732f40_bc601792",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d154949_113efceb",
         "filename": "src/ast/ast.h",
         "patchSetId": 30
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "7b2e6a88_e80b06a0",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T15:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d154949_113efceb",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb4ee1dd_42a200f5",
         "filename": "src/ast/ast.h",
         "patchSetId": 30
@@ -130,6 +250,24 @@
       "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45b53d38_6307d3d6",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T15:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4ee1dd_42a200f5",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -153,6 +291,30 @@
       "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b8f4d5_bca8062a",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2318,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T15:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7fa6bdc_0c42711d",
+      "range": {
+        "startLine": 2318,
+        "startChar": 39,
+        "endLine": 2318,
+        "endChar": 42
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -215,6 +377,30 @@
       "side": 1,
       "message": "Discussed with Yang offline - since this just does ReThrow here the exception doesn\u0027t pick up the expression position at this point, it just reuses the position in the original exception. I think this is an artifact of when this was part of the Suspend node, where it might throw or rethrow depending on whether it was a Yield or an Await.  As such I don\u0027t think we need this - could you remove (and the associated changes to SetExpressionPosition bytecode-array-builder)",
       "parentUuid": "8a84fa9c_31cfce98",
+      "range": {
+        "startLine": 2966,
+        "startChar": 2,
+        "endLine": 2966,
+        "endChar": 45
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a66e49_ac87af6e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T15:34:11Z",
+      "side": 1,
+      "message": "ok, removed",
+      "parentUuid": "9e4b3755_088f9a0f",
       "range": {
         "startLine": 2966,
         "startChar": 2,
