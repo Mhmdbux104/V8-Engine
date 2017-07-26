@@ -287,6 +287,24 @@
     },
     {
       "key": {
+        "uuid": "fd300e8c_df343c2c",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T12:45:51Z",
+      "side": 1,
+      "message": "Yang pointed out that there\u0027s plenty of unique_ptrs in the rest of V8 as well, withdrawing this comment.",
+      "parentUuid": "5360c7af_a2023dd1",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f50e51b2_7125b59e",
         "filename": "src/debug/debug-stack-trace-iterator.h",
         "patchSetId": 16
