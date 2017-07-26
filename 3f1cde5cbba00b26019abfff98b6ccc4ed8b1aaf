@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "d32f9ba6_e3c7e16a",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T13:37:32Z",
+      "side": 1,
+      "message": "This feels overkill to me. Why can\u0027t Yield just have a function:\n  \n  // ... Returns the next suspend id after those reserved for this yield.\n  int AssignSuspendIds(FunctionKind kind, int current_suspend_id) {\n    set_suspend_id(current_suspend_id++);\n    if (IsAsyncGeneratorFunction(kind)) {\n       set_await_return_value_suspend_id(current_suspend_id++);\n    }\n    return current_suspend_id;\n  }",
+      "range": {
+        "startLine": 2234,
+        "startChar": 6,
+        "endLine": 2234,
+        "endChar": 22
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a33569_bb81bed5",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T13:37:32Z",
+      "side": 1,
+      "message": "Don\u0027t use non-const references: https://google.github.io/styleguide/cppguide.html#Reference_Arguments",
+      "range": {
+        "startLine": 2236,
+        "startChar": 35,
+        "endLine": 2236,
+        "endChar": 39
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2074bdb7_f873ed8e",
         "filename": "src/ast/ast.h",
         "patchSetId": 30
@@ -64,6 +110,69 @@
       "writtenOn": "2017-07-26T12:54:32Z",
       "side": 1,
       "message": "Please add DCHECK that await_return_value_suspend_id_ is \u003e\u003d 0.",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb4ee1dd_42a200f5",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T13:37:32Z",
+      "side": 1,
+      "message": "DCHECK !\u003d -1",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7fa6bdc_0c42711d",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2318,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T13:37:32Z",
+      "side": 1,
+      "message": "Set to -1 in constructor please",
+      "range": {
+        "startLine": 2318,
+        "startChar": 39,
+        "endLine": 2318,
+        "endChar": 42
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1030deac_8d8ce850",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T13:37:32Z",
+      "side": 1,
+      "message": "Yang: Any idea why we need the same expression position here as well as at the start of the await (see VisitAwait below)?",
+      "range": {
+        "startLine": 2966,
+        "startChar": 2,
+        "endLine": 2966,
+        "endChar": 45
+      },
       "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
