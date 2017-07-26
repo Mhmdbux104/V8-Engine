@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df58e004_9f92f3c3",
+        "filename": "test/mjsunit/compiler/osr-try-catch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-26T12:31:05Z",
+      "side": 1,
+      "message": "Done. This nice name would have been landed if not for the bug that was present :(",
+      "parentUuid": "dbdf7025_b8189bd5",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "3bbc1866bda424379f27f31f9a766a750be7e0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2cb86d9_30f5952f",
         "filename": "test/mjsunit/compiler/osr-try-catch.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "3bbc1866bda424379f27f31f9a766a750be7e0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39607fb8_d95443e9",
+        "filename": "test/mjsunit/compiler/osr-try-catch.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-26T12:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2cb86d9_30f5952f",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "3bbc1866bda424379f27f31f9a766a750be7e0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

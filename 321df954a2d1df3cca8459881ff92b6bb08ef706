@@ -22,6 +22,30 @@
       "revId": "321df954a2d1df3cca8459881ff92b6bb08ef706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01e62149_878cf61b",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-07-26T12:31:05Z",
+      "side": 1,
+      "message": "Not possible. Because the reason why my previous CL had a bug is precisely that when I called EnterAndExitblabla(offset_of_loop_just_before_osr), then it did not exit the handlers it had added on the stack. So this check will fail in the call of ExitThenEnterblabla in the ProcessOsrPrelude function. I have just tested, and it confirms what I have just written here.",
+      "parentUuid": "7d3b0721_df1b647f",
+      "range": {
+        "startLine": 791,
+        "startChar": 2,
+        "endLine": 791,
+        "endChar": 11
+      },
+      "revId": "321df954a2d1df3cca8459881ff92b6bb08ef706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
