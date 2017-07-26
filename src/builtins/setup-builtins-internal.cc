@@ -37,6 +37,21 @@ void PostBuildProfileAndTracing(Isolate* isolate, Code* code,
 typedef void (*MacroAssemblerGenerator)(MacroAssembler*);
 typedef void (*CodeAssemblerGenerator)(compiler::CodeAssemblerState*);
 
+Handle<Code> BuildDummy(Isolate* isolate) {
+  HandleScope scope(isolate);
+  const size_t buffer_size = 1 * KB;
+  byte buffer[buffer_size];  // NOLINT(runtime/arrays)
+  MacroAssembler masm(isolate, buffer, buffer_size, CodeObjectRequired::kYes);
+  DCHECK(!masm.has_frame());
+  masm.Ret();
+  CodeDesc desc;
+  masm.GetCode(isolate, &desc);
+  const Code::Flags kBuiltinFlags = Code::ComputeFlags(Code::BUILTIN);
+  Handle<Code> code =
+      isolate->factory()->NewCode(desc, kBuiltinFlags, masm.CodeObject());
+  return scope.CloseAndEscape(code);
+}
+
 Code* BuildWithMacroAssembler(Isolate* isolate,
                               MacroAssemblerGenerator generator,
                               Code::Flags flags, const char* s_name) {
@@ -131,6 +146,17 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
   DCHECK(!builtins->initialized_);
 
+  {
+    // Fill the builtins list with dummy builtins. References to these dummy
+    // builtins are eventually replaced by the actual builtins. This is to
+    // support circular references between builtins.
+    HandleScope scope(isolate);
+    Handle<Code> dummy = BuildDummy(isolate);
+    for (int i = 0; i < Builtins::builtin_count; i++) {
+      AddBuiltin(builtins, i, *isolate->factory()->CopyCode(dummy));
+    }
+  }
+
   // Create a scope for the handles in the builtins.
   HandleScope scope(isolate);
 
@@ -186,6 +212,24 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 #undef BUILD_ASM
   CHECK_EQ(Builtins::builtin_count, index);
 
+  {
+    // Iterate referenced code in builtins and replace dummy builtins with
+    // actual builtins now that all have been created.
+    DisallowHeapAllocation no_gc;
+    for (int i = 0; i < Builtins::builtin_count; i++) {
+      Code* code = Code::cast(builtins->builtins_[i]);
+      for (RelocIterator it(code, RelocInfo::kCodeTargetMask); !it.done();
+           it.next()) {
+        RelocInfo* rinfo = it.rinfo();
+        Code* target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+        if (target->kind() != Code::BUILTIN) continue;
+        Code* new_target =
+            Code::cast(builtins->builtins_[target->builtin_index()]);
+        rinfo->set_target_address(isolate, new_target->instruction_start());
+      }
+    }
+  }
+
 #define SET_PROMISE_REJECTION_PREDICTION(Name)       \
   Code::cast(builtins->builtins_[Builtins::k##Name]) \
       ->set_is_promise_rejection(true);
@@ -207,7 +251,7 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   BUILTINS_WITH_UNTAGGED_PARAMS(SET_CODE_NON_TAGGED_PARAMS)
 #undef SET_CODE_NON_TAGGED_PARAMS
 
-  isolate->builtins()->MarkInitialized();
+  builtins->MarkInitialized();
 }
 
 }  // namespace internal
