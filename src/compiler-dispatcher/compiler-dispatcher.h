@@ -29,8 +29,9 @@ namespace internal {
 
 class AstValueFactory;
 class CancelableTaskManager;
-class CompileJobFinishCallback;
 class CompilerDispatcherJob;
+class UnoptimizedCompileJob;
+class UnoptimizedCompileJobFinishCallback;
 class CompilerDispatcherTracer;
 class DeferredHandles;
 class FunctionLiteral;
@@ -88,7 +89,8 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
   bool Enqueue(Handle<String> source, int start_pos, int end_position,
                LanguageMode language_mode, int function_literal_id, bool native,
                bool module, bool is_named_expression, int compiler_hints,
-               CompileJobFinishCallback* finish_callback, JobId* job_id);
+               UnoptimizedCompileJobFinishCallback* finish_callback,
+               JobId* job_id);
 
   // Like Enqueue, but also advances the job so that it can potentially
   // continue running on a background thread (if at all possible). Returns
@@ -155,6 +157,8 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
   void AbortInactiveJobs();
   bool CanEnqueue();
   bool CanEnqueue(Handle<SharedFunctionInfo> function);
+  bool MaybeSaveSharedMapping(CompilerDispatcherJob* job, JobId id);
+  void MaybeRemoveSharedMapping(CompilerDispatcherJob* job);
   JobMap::const_iterator GetJobFor(Handle<SharedFunctionInfo> shared) const;
   void ConsiderJobForBackgroundProcessing(CompilerDispatcherJob* job);
   void ScheduleMoreBackgroundTasksIfNeeded();
