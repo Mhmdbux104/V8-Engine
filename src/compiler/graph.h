@@ -90,6 +90,8 @@ class V8_EXPORT_PRIVATE Graph final : public NON_EXPORTED_BASE(ZoneObject) {
   // Very simple print API usable in a debugger.
   void Print() const;
 
+  void increment_mark_max(int add) { mark_max_ += add; }
+
  private:
   friend class NodeMarkerBase;
 

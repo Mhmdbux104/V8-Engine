@@ -139,7 +139,13 @@ class V8_EXPORT_PRIVATE GraphReducer
   // Reduce the whole graph.
   void ReduceGraph();
 
+  bool revisit_all_nodes() const { return revisit_all_nodes_; }
+  void set_revisit_all_nodes(bool revisit_all_nodes) {
+    revisit_all_nodes_ = revisit_all_nodes;
+  }
+
  private:
+  bool revisit_all_nodes_;
   enum class State : uint8_t;
   struct NodeState {
     Node* node;
