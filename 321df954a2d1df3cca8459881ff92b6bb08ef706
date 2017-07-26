@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d3b0721_df1b647f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-26T10:55:42Z",
+      "side": 1,
+      "message": "nit: It might make sense to move this DCHECK into the {ExitThenEnterExceptionHandlers} method. I would put it at the end of said method as a post-condition. WDYT?",
+      "range": {
+        "startLine": 791,
+        "startChar": 2,
+        "endLine": 791,
+        "endChar": 11
+      },
+      "revId": "321df954a2d1df3cca8459881ff92b6bb08ef706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
