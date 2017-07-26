@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "66cb8fde_b6d5d538",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-07-26T14:48:48Z",
+      "side": 1,
+      "message": "Well, it still needs the address of the stack check guard from the isolate and all that to be set up. That has nothing to do with WASM code gen correctness, so the fewer moving parts in tests, the better.\n\nStack checks are tested elsewhere. They don\u0027t need to be done in every test.",
+      "parentUuid": "ee314f1e_c58c6988",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c326a6c_e58ebb49",
         "filename": "test/cctest/wasm/wasm-run-utils.h",
         "patchSetId": 1
