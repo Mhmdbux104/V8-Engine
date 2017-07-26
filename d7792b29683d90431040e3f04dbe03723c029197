@@ -282,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "e4c98840_514b7ffa",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T08:54:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41ea480d_5d2806b8",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "333893ff_1dd787aa",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
@@ -352,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "263fe91b_0ab30080",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T08:54:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d779f07e_ffa818b0",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e7283dc_fd52c91b",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
@@ -384,6 +420,24 @@
       "revId": "d7792b29683d90431040e3f04dbe03723c029197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "595ebce6_2ae85f9a",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T08:54:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0ca9889_36dff4b7",
+      "revId": "d7792b29683d90431040e3f04dbe03723c029197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
