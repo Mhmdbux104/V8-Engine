@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8cf90cf_f4a8aca6",
+        "filename": "test/debugger/debug/debug-stepin-accessor.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T17:40:44Z",
+      "side": 1,
+      "message": "note for another CL, it would be more future proof to put the test functions in a specific container rather than the global object, as is done in some other tests.\n\n```\nvar tests \u003d {\n  __proto__: null,\n\n  testFoo() {\n  },\n\n  testBar() {\n  },\n\n  // ...\n};\n\nfor (let testName in tests) {\n  // No filtering needed\n  tests[testName]();\n}\n```",
+      "revId": "9abbeecb9a1059aacf5a72c956f901a2363a14be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
