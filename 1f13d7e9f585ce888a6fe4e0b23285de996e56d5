@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d87de0cc_a2f48fb1",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-26T10:40:25Z",
+      "side": 1,
+      "message": "It would be easier to understand if you just list the retaining path:\n\n- FreeSpaceMap\n- Oddball (what do you actually mean by this?)\n- Internalized one byte string\n- WeakCell\n- TheHoleValue\n- HeapNumber",
+      "range": {
+        "startLine": 195,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 74
+      },
+      "revId": "1f13d7e9f585ce888a6fe4e0b23285de996e56d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
