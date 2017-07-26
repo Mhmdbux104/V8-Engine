@@ -274,6 +274,11 @@ class WasmGraphBuilder {
 
   wasm::ModuleEnv* module_env() const { return module_; }
 
+  void SetStackChecksAndTrapsForTesting(bool stack_checks, bool traps) {
+    generate_stack_checks_ = stack_checks;
+    generate_traps_ = traps;
+  }
+
  private:
   static const int kDefaultBufferSize = 16;
 
@@ -293,6 +298,8 @@ class WasmGraphBuilder {
   Node* def_buffer_[kDefaultBufferSize];
   bool has_simd_ = false;
   bool needs_stack_check_ = false;
+  bool generate_stack_checks_ = true;
+  bool generate_traps_ = true;
 
   wasm::FunctionSig* sig_;
   SetOncePointer<const Operator> allocate_heap_number_operator_;
