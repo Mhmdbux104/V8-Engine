@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "93d7d24e_d3c1d4ee",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-07-26T14:42:46Z",
+      "side": 1,
+      "message": "IIRC it was because they used to require the context.",
+      "parentUuid": "d320b1a5_cbbe374b",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c326a6c_e58ebb49",
         "filename": "test/cctest/wasm/wasm-run-utils.h",
         "patchSetId": 1
