@@ -143,13 +143,9 @@ void FullCodeGenerator::Generate() {
     Comment cmnt(masm_, "[ Increment invocation count");
     __ lw(a0, FieldMemOperand(a1, JSFunction::kFeedbackVectorOffset));
     __ lw(a0, FieldMemOperand(a0, Cell::kValueOffset));
-    __ lw(t0, FieldMemOperand(
-                  a0, FeedbackVector::kInvocationCountIndex * kPointerSize +
-                          FeedbackVector::kHeaderSize));
-    __ Addu(t0, t0, Operand(Smi::FromInt(1)));
-    __ sw(t0, FieldMemOperand(
-                  a0, FeedbackVector::kInvocationCountIndex * kPointerSize +
-                          FeedbackVector::kHeaderSize));
+    __ lw(t0, FieldMemOperand(a0, FeedbackVector::kInvocationCountOffset));
+    __ Addu(t0, t0, Operand(1));
+    __ sw(t0, FieldMemOperand(a0, FeedbackVector::kInvocationCountOffset));
   }
 
   { Comment cmnt(masm_, "[ Allocate locals");
