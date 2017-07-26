@@ -200,6 +200,30 @@
       "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e4b3755_088f9a0f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T14:34:37Z",
+      "side": 1,
+      "message": "Discussed with Yang offline - since this just does ReThrow here the exception doesn\u0027t pick up the expression position at this point, it just reuses the position in the original exception. I think this is an artifact of when this was part of the Suspend node, where it might throw or rethrow depending on whether it was a Yield or an Await.  As such I don\u0027t think we need this - could you remove (and the associated changes to SetExpressionPosition bytecode-array-builder)",
+      "parentUuid": "8a84fa9c_31cfce98",
+      "range": {
+        "startLine": 2966,
+        "startChar": 2,
+        "endLine": 2966,
+        "endChar": 45
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
