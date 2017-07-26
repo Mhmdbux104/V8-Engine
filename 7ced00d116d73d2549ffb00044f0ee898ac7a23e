@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cd26786_5376cc81",
+        "filename": "test/mjsunit/compiler/deopt-many-lazy.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-26T11:43:29Z",
+      "side": 1,
+      "message": "Nit: comments should be sentences - start with a capital letter, end with a dot.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 61
+      },
+      "revId": "7ced00d116d73d2549ffb00044f0ee898ac7a23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
