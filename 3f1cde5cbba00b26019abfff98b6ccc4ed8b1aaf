@@ -176,6 +176,30 @@
       "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a84fa9c_31cfce98",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-26T14:26:42Z",
+      "side": 1,
+      "message": "Presumably so that, if evaluating the expression that is put into the accumulator throws, we get the same position in the stack trace, as here. Though it seems to me that we can\u0027t actually throw here.\n\nRemove the position and see if any tests breaks, I guess?",
+      "parentUuid": "1030deac_8d8ce850",
+      "range": {
+        "startLine": 2966,
+        "startChar": 2,
+        "endLine": 2966,
+        "endChar": 45
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
