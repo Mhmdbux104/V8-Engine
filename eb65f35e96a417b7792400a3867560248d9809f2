@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bbf52d3_064da043",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3933,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-26T09:08:04Z",
+      "side": 1,
+      "message": "Oh damn, I missed that. This is not correct. We need this whenever the debugger becomes active, which might also be the case because of a breakpoint being set, not just because of this flag. Will fix this in another CL.",
+      "revId": "eb65f35e96a417b7792400a3867560248d9809f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b11e705_1b0c9bf1",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-26T09:08:04Z",
+      "side": 1,
+      "message": "I don\u0027t know what \"this is not from wasm\" is supposed to mean. I would have written something like \"then this is a JS import will illegal signature\" or something like this.\nWill probably also just fix this in the new CL.",
+      "revId": "eb65f35e96a417b7792400a3867560248d9809f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
