@@ -652,11 +652,11 @@ void KeyedStoreGenericAssembler::CheckFieldType(Node* descriptors,
     GotoIf(WordEqual(field_type, IntPtrConstant(kNoneType)), bailout);
     // FieldType::Any can hold any value.
     GotoIf(WordEqual(field_type, IntPtrConstant(kAnyType)), &all_fine);
-    CSA_ASSERT(this, IsWeakCell(field_type));
+    CSA_ASSERT(this, IsWeakCell(field_type), field_type);
     // Cleared WeakCells count as FieldType::None, which can't hold any value.
     field_type = LoadWeakCellValue(field_type, bailout);
     // FieldType::Class(...) performs a map check.
-    CSA_ASSERT(this, IsMap(field_type));
+    CSA_ASSERT(this, IsMap(field_type), field_type);
     Branch(WordEqual(LoadMap(value), field_type), &all_fine, bailout);
   }
 

@@ -86,7 +86,7 @@ class AsyncGeneratorBuiltinsAssembler : public AsyncBuiltinsAssembler {
   }
 
   inline Node* IsFastJSIterResult(Node* const value, Node* const context) {
-    CSA_ASSERT(this, TaggedIsNotSmi(value));
+    CSA_ASSERT(this, TaggedIsNotSmi(value), value);
     Node* const native_context = LoadNativeContext(context);
     return WordEqual(
         LoadMap(value),
@@ -229,7 +229,7 @@ void AsyncGeneratorBuiltinsAssembler::AsyncGeneratorAwaitResumeClosure(
 
   ClearAwaitedPromise(generator);
 
-  CSA_SLOW_ASSERT(this, IsGeneratorSuspended(generator));
+  CSA_SLOW_ASSERT(this, IsGeneratorSuspended(generator), generator);
 
   CallStub(CodeFactory::ResumeGenerator(isolate()), context, value, generator,
            SmiConstant(resume_mode));
@@ -264,7 +264,7 @@ void AsyncGeneratorBuiltinsAssembler::AsyncGeneratorAwait(bool is_catchable) {
       Await(context, generator, value, outer_promise, AwaitContext::kLength,
             init_closure_context, resolve_index, reject_index, is_catchable);
 
-  CSA_SLOW_ASSERT(this, IsGeneratorNotSuspendedForAwait(generator));
+  CSA_SLOW_ASSERT(this, IsGeneratorNotSuspendedForAwait(generator), generator);
   StoreObjectField(generator, JSAsyncGeneratorObject::kAwaitedPromiseOffset,
                    promise);
   Return(UndefinedConstant());
@@ -423,7 +423,7 @@ TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
   Goto(&start);
   BIND(&start);
 
-  CSA_ASSERT(this, IsGeneratorNotExecuting(generator));
+  CSA_ASSERT(this, IsGeneratorNotExecuting(generator), generator);
 
   // Stop resuming if suspended for Await.
   ReturnIf(IsGeneratorSuspendedForAwait(generator), UndefinedConstant());
@@ -493,7 +493,7 @@ TF_BUILTIN(AsyncGeneratorResolve, AsyncGeneratorBuiltinsAssembler) {
 
   CSA_SLOW_ASSERT(this,
                   HasInstanceType(generator, JS_ASYNC_GENERATOR_OBJECT_TYPE));
-  CSA_ASSERT(this, IsGeneratorNotSuspendedForAwait(generator));
+  CSA_ASSERT(this, IsGeneratorNotSuspendedForAwait(generator), generator);
 
   Node* const next = TakeFirstAsyncGeneratorRequestFromQueue(generator);
   Node* const promise = LoadPromiseFromAsyncGeneratorRequest(next);

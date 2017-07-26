@@ -70,8 +70,8 @@ Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     Node* const context, Node* const regexp, Node* const match_info,
     Node* const string) {
   CSA_ASSERT(this, IsFixedArrayMap(LoadMap(match_info)));
-  CSA_ASSERT(this, IsJSRegExp(regexp));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsJSRegExp(regexp), regexp);
+  CSA_ASSERT(this, IsString(string), string);
 
   Label named_captures(this), out(this);
 
@@ -137,7 +137,7 @@ Node* RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     // We reach this point only if captures exist, implying that this is an
     // IRREGEXP JSRegExp.
 
-    CSA_ASSERT(this, IsJSRegExp(regexp));
+    CSA_ASSERT(this, IsJSRegExp(regexp), regexp);
     CSA_ASSERT(this, SmiGreaterThan(num_results, SmiConstant(1)));
 
     // Preparations for named capture properties. Exit early if the result does
@@ -243,13 +243,13 @@ Node* RegExpBuiltinsAssembler::RegExpExecInternal(Node* const context,
   return CallRuntime(Runtime::kRegExpExec, context, regexp, string, last_index,
                      match_info);
 #else   // V8_INTERPRETED_REGEXP
-  CSA_ASSERT(this, TaggedIsNotSmi(regexp));
-  CSA_ASSERT(this, IsJSRegExp(regexp));
+  CSA_ASSERT(this, TaggedIsNotSmi(regexp), regexp);
+  CSA_ASSERT(this, IsJSRegExp(regexp), regexp);
 
-  CSA_ASSERT(this, TaggedIsNotSmi(string));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, TaggedIsNotSmi(string), string);
+  CSA_ASSERT(this, IsString(string), string);
 
-  CSA_ASSERT(this, IsNumber(last_index));
+  CSA_ASSERT(this, IsNumber(last_index), last_index);
   CSA_ASSERT(this, IsFixedArrayMap(LoadReceiverMap(match_info)));
 
   Node* const int_zero = IntPtrConstant(0);
@@ -277,8 +277,8 @@ Node* RegExpBuiltinsAssembler::RegExpExecInternal(Node* const context,
   Label if_failure(this);
   Node* const smi_string_length = LoadStringLength(string);
   {
-    CSA_ASSERT(this, IsNumberNormalized(last_index));
-    CSA_ASSERT(this, IsNumberPositive(last_index));
+    CSA_ASSERT(this, IsNumberNormalized(last_index), last_index);
+    CSA_ASSERT(this, IsNumberPositive(last_index), last_index);
     Node* const last_index_is_not_smi = TaggedIsNotSmi(last_index);
     Node* const last_index_is_oob =
         SmiGreaterThan(last_index, smi_string_length);
@@ -288,7 +288,7 @@ Node* RegExpBuiltinsAssembler::RegExpExecInternal(Node* const context,
   Node* const data = LoadObjectField(regexp, JSRegExp::kDataOffset);
   {
     // Check that the RegExp has been compiled (data contains a fixed array).
-    CSA_ASSERT(this, TaggedIsNotSmi(data));
+    CSA_ASSERT(this, TaggedIsNotSmi(data), data);
     CSA_ASSERT(this, HasInstanceType(data, FIXED_ARRAY_TYPE));
 
     // Dispatch on the type of the RegExp.
@@ -315,7 +315,7 @@ Node* RegExpBuiltinsAssembler::RegExpExecInternal(Node* const context,
     // Or              number_of_captures <= offsets vector size / 2 - 1
     Node* const capture_count =
         LoadFixedArrayElement(data, JSRegExp::kIrregexpCaptureCountIndex);
-    CSA_ASSERT(this, TaggedIsSmi(capture_count));
+    CSA_ASSERT(this, TaggedIsSmi(capture_count), capture_count);
 
     STATIC_ASSERT(Isolate::kJSRegexpStaticOffsetsVectorSize >= 2);
     GotoIf(SmiAbove(
@@ -596,8 +596,8 @@ Node* RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
                            "RegExp.prototype.exec");
   }
 
-  CSA_ASSERT(this, IsString(string));
-  CSA_ASSERT(this, IsJSRegExp(regexp));
+  CSA_ASSERT(this, IsString(string), string);
+  CSA_ASSERT(this, IsJSRegExp(regexp), regexp);
 
   VARIABLE(var_result, MachineRepresentation::kTagged);
   Label out(this);
@@ -610,7 +610,7 @@ Node* RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
 
     if (is_fastpath) {
       // ToLength on a positive smi is a nop and can be skipped.
-      CSA_ASSERT(this, TaggedIsPositiveSmi(regexp_lastindex));
+      CSA_ASSERT(this, TaggedIsPositiveSmi(regexp_lastindex), regexp_lastindex);
     } else {
       // Omit ToLength if lastindex is a non-negative smi.
       Label call_tolength(this, Label::kDeferred), next(this);
@@ -793,7 +793,7 @@ Node* RegExpBuiltinsAssembler::IsFastRegExpNoPrototype(Node* const context,
 
 Node* RegExpBuiltinsAssembler::IsFastRegExpNoPrototype(Node* const context,
                                                        Node* const object) {
-  CSA_ASSERT(this, TaggedIsNotSmi(object));
+  CSA_ASSERT(this, TaggedIsNotSmi(object), object);
   return IsFastRegExpNoPrototype(context, object, LoadMap(object));
 }
 
@@ -838,7 +838,7 @@ void RegExpBuiltinsAssembler::BranchIfFastRegExp(Node* const context,
                                                  Node* const object,
                                                  Label* const if_isunmodified,
                                                  Label* const if_ismodified) {
-  CSA_ASSERT(this, TaggedIsNotSmi(object));
+  CSA_ASSERT(this, TaggedIsNotSmi(object), object);
   BranchIfFastRegExp(context, object, LoadMap(object), if_isunmodified,
                      if_ismodified);
 }
@@ -896,13 +896,13 @@ TF_BUILTIN(RegExpExecAtom, RegExpBuiltinsAssembler) {
   Node* const match_info = Parameter(Descriptor::kMatchInfo);
   Node* const context = Parameter(Descriptor::kContext);
 
-  CSA_ASSERT(this, IsJSRegExp(regexp));
-  CSA_ASSERT(this, IsString(subject_string));
-  CSA_ASSERT(this, TaggedIsPositiveSmi(last_index));
-  CSA_ASSERT(this, IsFixedArray(match_info));
+  CSA_ASSERT(this, IsJSRegExp(regexp), regexp);
+  CSA_ASSERT(this, IsString(subject_string), subject_string);
+  CSA_ASSERT(this, TaggedIsPositiveSmi(last_index), last_index);
+  CSA_ASSERT(this, IsFixedArray(match_info), match_info);
 
   Node* const data = LoadObjectField(regexp, JSRegExp::kDataOffset);
-  CSA_ASSERT(this, IsFixedArray(data));
+  CSA_ASSERT(this, IsFixedArray(data), data);
   CSA_ASSERT(this, SmiEqual(LoadFixedArrayElement(data, JSRegExp::kTagIndex),
                             SmiConstant(JSRegExp::ATOM)));
 
@@ -912,19 +912,19 @@ TF_BUILTIN(RegExpExecAtom, RegExpBuiltinsAssembler) {
 
   Node* const needle_string =
       LoadFixedArrayElement(data, JSRegExp::kAtomPatternIndex);
-  CSA_ASSERT(this, IsString(needle_string));
+  CSA_ASSERT(this, IsString(needle_string), needle_string);
 
   Node* const match_from =
       CallBuiltin(Builtins::kStringIndexOf, context, subject_string,
                   needle_string, last_index);
-  CSA_ASSERT(this, TaggedIsSmi(match_from));
+  CSA_ASSERT(this, TaggedIsSmi(match_from), match_from);
 
   Label if_failure(this), if_success(this);
   Branch(SmiEqual(match_from, SmiConstant(-1)), &if_failure, &if_success);
 
   BIND(&if_success);
   {
-    CSA_ASSERT(this, TaggedIsPositiveSmi(match_from));
+    CSA_ASSERT(this, TaggedIsPositiveSmi(match_from), match_from);
     CSA_ASSERT(this, SmiLessThan(match_from, LoadStringLength(subject_string)));
 
     const int kNumRegisters = 2;
@@ -1001,7 +1001,7 @@ Node* RegExpBuiltinsAssembler::FlagsGetter(Node* const context,
 
   if (is_fastpath) {
     // Refer to JSRegExp's flag property on the fast-path.
-    CSA_ASSERT(this, IsJSRegExp(regexp));
+    CSA_ASSERT(this, IsJSRegExp(regexp), regexp);
     Node* const flags_smi = LoadObjectField(regexp, JSRegExp::kFlagsOffset);
     Node* const flags_intptr = SmiUntag(flags_smi);
     var_flags.Bind(flags_intptr);
@@ -1144,7 +1144,7 @@ Node* RegExpBuiltinsAssembler::RegExpInitialize(Node* const context,
                                                 Node* const regexp,
                                                 Node* const maybe_pattern,
                                                 Node* const maybe_flags) {
-  CSA_ASSERT(this, IsJSRegExp(regexp));
+  CSA_ASSERT(this, IsJSRegExp(regexp), regexp);
 
   // Normalize pattern.
   Node* const pattern =
@@ -1707,9 +1707,9 @@ Node* RegExpBuiltinsAssembler::AdvanceStringIndex(Node* const string,
                                                   Node* const index,
                                                   Node* const is_unicode,
                                                   bool is_fastpath) {
-  CSA_ASSERT(this, IsString(string));
-  CSA_ASSERT(this, IsNumberNormalized(index));
-  if (is_fastpath) CSA_ASSERT(this, TaggedIsPositiveSmi(index));
+  CSA_ASSERT(this, IsString(string), string);
+  CSA_ASSERT(this, IsNumberNormalized(index), index);
+  if (is_fastpath) CSA_ASSERT(this, TaggedIsPositiveSmi(index), index);
 
   // Default to last_index + 1.
   Node* const index_plus_one = NumberInc(index);
@@ -1728,7 +1728,7 @@ Node* RegExpBuiltinsAssembler::AdvanceStringIndex(Node* const string,
     // Must be in Smi range on the fast path. We control the value of {index}
     // on all call-sites and can never exceed the length of the string.
     STATIC_ASSERT(String::kMaxLength + 2 < Smi::kMaxValue);
-    CSA_ASSERT(this, TaggedIsPositiveSmi(index_plus_one));
+    CSA_ASSERT(this, TaggedIsPositiveSmi(index_plus_one), index_plus_one);
   }
 
   Label if_isunicode(this), out(this);
@@ -1919,7 +1919,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
                                                        Node* const regexp,
                                                        Node* const string,
                                                        const bool is_fastpath) {
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsString(string), string);
   if (is_fastpath) CSA_ASSERT(this, IsFastRegExp(context, regexp));
 
   Node* const null = NullConstant();
@@ -2035,7 +2035,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
 
         Node* last_index = LoadLastIndex(context, regexp, is_fastpath);
         if (is_fastpath) {
-          CSA_ASSERT(this, TaggedIsPositiveSmi(last_index));
+          CSA_ASSERT(this, TaggedIsPositiveSmi(last_index), last_index);
         } else {
           last_index = ToLength_Inline(context, last_index);
         }
@@ -2048,7 +2048,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
           // incremented to overflow the Smi range since the maximal string
           // length is less than the maximal Smi value.
           STATIC_ASSERT(String::kMaxLength < Smi::kMaxValue);
-          CSA_ASSERT(this, TaggedIsPositiveSmi(new_last_index));
+          CSA_ASSERT(this, TaggedIsPositiveSmi(new_last_index), new_last_index);
         }
 
         StoreLastIndex(context, regexp, new_last_index, is_fastpath);
@@ -2096,7 +2096,7 @@ TF_BUILTIN(RegExpPrototypeMatch, RegExpBuiltinsAssembler) {
 void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodyFast(
     Node* const context, Node* const regexp, Node* const string) {
   CSA_ASSERT(this, IsFastRegExp(context, regexp));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsString(string), string);
 
   // Grab the initial value of last index.
   Node* const previous_last_index = FastLoadLastIndex(regexp);
@@ -2130,8 +2130,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodyFast(
 
 void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodySlow(
     Node* const context, Node* const regexp, Node* const string) {
-  CSA_ASSERT(this, IsJSReceiver(regexp));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsJSReceiver(regexp), regexp);
+  CSA_ASSERT(this, IsString(string), string);
 
   Isolate* const isolate = this->isolate();
 
@@ -2227,8 +2227,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
                                                        Node* const string,
                                                        Node* const limit) {
   CSA_ASSERT(this, IsFastRegExp(context, regexp));
-  CSA_ASSERT(this, TaggedIsSmi(limit));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, TaggedIsSmi(limit), limit);
+  CSA_ASSERT(this, IsString(string), string);
 
   Node* const null = NullConstant();
   Node* const smi_zero = SmiConstant(0);
@@ -2310,8 +2310,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
     Node* const next_search_from = var_next_search_from.value();
     Node* const last_matched_until = var_last_matched_until.value();
 
-    CSA_ASSERT(this, TaggedIsSmi(next_search_from));
-    CSA_ASSERT(this, TaggedIsSmi(last_matched_until));
+    CSA_ASSERT(this, TaggedIsSmi(next_search_from), next_search_from);
+    CSA_ASSERT(this, TaggedIsSmi(last_matched_until), last_matched_until);
 
     // We're done if we've reached the end of the string.
     {
@@ -2477,7 +2477,7 @@ TF_BUILTIN(RegExpSplit, RegExpBuiltinsAssembler) {
   Node* const context = Parameter(Descriptor::kContext);
 
   CSA_ASSERT(this, IsFastRegExp(context, regexp));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsString(string), string);
 
   // TODO(jgruber): Even if map checks send us to the fast path, we still need
   // to verify the constructor property and jump to the slow path if it has
@@ -2525,7 +2525,7 @@ TF_BUILTIN(RegExpSplit, RegExpBuiltinsAssembler) {
   {
     // The runtime call passes in limit to ensure the second ToUint32(limit)
     // call is not observable.
-    CSA_ASSERT(this, IsNumber(limit));
+    CSA_ASSERT(this, IsNumber(limit), limit);
     Return(CallRuntime(Runtime::kRegExpSplit, context, regexp, string, limit));
   }
 }
@@ -2572,8 +2572,8 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
   // JSRegExp instance and {replace_callable} is callable.
 
   CSA_ASSERT(this, IsFastRegExp(context, regexp));
-  CSA_ASSERT(this, IsCallable(replace_callable));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsCallable(replace_callable), replace_callable);
+  CSA_ASSERT(this, IsString(string), string);
 
   Isolate* const isolate = this->isolate();
 
@@ -2695,7 +2695,7 @@ Node* RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
 
       BIND(&if_isstring);
       {
-        CSA_ASSERT(this, IsString(elem));
+        CSA_ASSERT(this, IsString(elem), elem);
 
         Callable call_callable = CodeFactory::Call(isolate);
         Node* const replacement_obj =
@@ -2790,8 +2790,8 @@ Node* RegExpBuiltinsAssembler::ReplaceSimpleStringFastPath(
   Node* const smi_zero = SmiConstant(0);
 
   CSA_ASSERT(this, IsFastRegExp(context, regexp));
-  CSA_ASSERT(this, IsString(replace_string));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsString(replace_string), replace_string);
+  CSA_ASSERT(this, IsString(string), string);
 
   Label out(this);
   VARIABLE(var_result, MachineRepresentation::kTagged);
@@ -2890,7 +2890,7 @@ TF_BUILTIN(RegExpReplace, RegExpBuiltinsAssembler) {
   Node* const context = Parameter(Descriptor::kContext);
 
   CSA_ASSERT(this, IsFastRegExp(context, regexp));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsString(string), string);
 
   Label checkreplacestring(this), if_iscallable(this),
       runtime(this, Label::kDeferred);
@@ -3014,8 +3014,8 @@ TF_BUILTIN(RegExpInternalMatch, RegExpBuiltinsAssembler) {
   Node* const null = NullConstant();
   Node* const smi_zero = SmiConstant(0);
 
-  CSA_ASSERT(this, IsJSRegExp(regexp));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsJSRegExp(regexp), regexp);
+  CSA_ASSERT(this, IsString(string), string);
 
   Node* const native_context = LoadNativeContext(context);
   Node* const internal_match_info = LoadContextElement(

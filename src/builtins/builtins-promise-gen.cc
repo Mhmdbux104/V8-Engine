@@ -59,7 +59,7 @@ Node* PromiseBuiltinsAssembler::AllocateAndInitJSPromise(Node* context,
 Node* PromiseBuiltinsAssembler::AllocateAndSetJSPromise(Node* context,
                                                         Node* status,
                                                         Node* result) {
-  CSA_ASSERT(this, TaggedIsSmi(status));
+  CSA_ASSERT(this, TaggedIsSmi(status), status);
 
   Node* const instance = AllocateJSPromise(context);
 
@@ -624,7 +624,7 @@ void PromiseBuiltinsAssembler::BranchIfFastPath(Node* native_context,
                                                 Node* promise,
                                                 Label* if_isunmodified,
                                                 Label* if_ismodified) {
-  CSA_ASSERT(this, IsNativeContext(native_context));
+  CSA_ASSERT(this, IsNativeContext(native_context), native_context);
   CSA_ASSERT(this,
              WordEqual(promise_fun,
                        LoadContextElement(native_context,
@@ -1782,7 +1782,7 @@ TF_BUILTIN(RejectNativePromise, PromiseBuiltinsAssembler) {
   Node* const context = Parameter(Descriptor::kContext);
 
   CSA_ASSERT(this, HasInstanceType(promise, JS_PROMISE_TYPE));
-  CSA_ASSERT(this, IsBoolean(debug_event));
+  CSA_ASSERT(this, IsBoolean(debug_event), debug_event);
   InternalPromiseReject(context, promise, value, debug_event);
   Return(UndefinedConstant());
 }
@@ -1963,7 +1963,7 @@ Node* PromiseBuiltinsAssembler::IncrementSmiCell(Node* cell,
                                                  Label* if_overflow) {
   CSA_SLOW_ASSERT(this, HasInstanceType(cell, CELL_TYPE));
   Node* value = LoadCellValue(cell);
-  CSA_SLOW_ASSERT(this, TaggedIsSmi(value));
+  CSA_SLOW_ASSERT(this, TaggedIsSmi(value), value);
 
   if (if_overflow != nullptr) {
     GotoIf(SmiEqual(value, SmiConstant(Smi::kMaxValue)), if_overflow);
@@ -1977,7 +1977,7 @@ Node* PromiseBuiltinsAssembler::IncrementSmiCell(Node* cell,
 Node* PromiseBuiltinsAssembler::DecrementSmiCell(Node* cell) {
   CSA_SLOW_ASSERT(this, HasInstanceType(cell, CELL_TYPE));
   Node* value = LoadCellValue(cell);
-  CSA_SLOW_ASSERT(this, TaggedIsSmi(value));
+  CSA_SLOW_ASSERT(this, TaggedIsSmi(value), value);
 
   Node* result = SmiSub(value, SmiConstant(1));
   StoreCellValue(cell, result, SKIP_WRITE_BARRIER);
