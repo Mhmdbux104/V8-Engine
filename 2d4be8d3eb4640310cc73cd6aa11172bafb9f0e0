@@ -53,6 +53,52 @@
     },
     {
       "key": {
+        "uuid": "f5a7506d_5de19ad3",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-26T11:56:54Z",
+      "side": 1,
+      "message": "Nit: a bit easier to read if you don\u0027t negate and instead swap the second and third part of the ternary.",
+      "range": {
+        "startLine": 221,
+        "startChar": 22,
+        "endLine": 221,
+        "endChar": 29
+      },
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07ea016e_129c21d9",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-26T11:56:54Z",
+      "side": 1,
+      "message": "You could also wrap this into a helper function, if you want :)",
+      "range": {
+        "startLine": 256,
+        "startChar": 10,
+        "endLine": 256,
+        "endChar": 36
+      },
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9df92266_b2e6828a",
         "filename": "src/debug/debug-stack-trace-iterator.cc",
         "patchSetId": 16
