@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "152fc758_f9052436",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Maybe: ScopeIterator() \u003d default;",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc3fda6_20d50a72",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Does it still make sense to pass variable information around as a JS object? Now that we\u0027re in C++, wouldn\u0027t a std::vector of {name, value} tuples be more appropriate?",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191460c4_5bce127a",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "I find the distinction between this and GetFunction a bit confusing, especially since one is static and the other changes. Please add a comment in debug-scopes.h.",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df92266_b2e6828a",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Please add a brief comment explaining why these scopes are ignored.",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626f566c_4192ec34",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "What did you have in mind? Once mirror usage is history, maybe we should just rip out ScopeObject completely and replace it with a normal C++ container.",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186a82bb_723155b4",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Please add this DCHECK to all other relevant functions. I assume it\u0027s also a valid assumption in GetFunction etc?",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7948d35_e25402bc",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "debugger-script.js ignores empty names and names starting with \u0027.\u0027. Is that preserved here?",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd47c61_103eabc5",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Clemens, would you mind reviewing this? I\u0027m not too familiar with wasm debugging.",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72396f4_9919b9ce",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Nit: for (; !Done() \u0026\u0026 index \u003e\u003d 0; index--) Advance();\n\nIn general I\u0027d prefer to keep nullptr and 0 checks in conditions explicit:  if (ptr !\u003d nullptr) instead of if (ptr).",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d89228_e65f2973",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s extract the Isolate pointer at the beginning of this function and just do (value.is_null() || value-\u003eIsSmi() || !value-\u003eIsTheHole(isolate)) here.",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b44e33_a2cba57b",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Nit: We could simplify to\n\n if (!optimized \u0026\u0026 top_frame \u0026\u0026 IsBreakAtReturn) return ToLocal(value);\n return Local();",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5360c7af_a2023dd1",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "My impression is that we\u0027d like to avoid the use of unique_ptr in V8 if possible. I know it\u0027s a standard pattern in inspector code, but IMHO it\u0027s pretty bad for readability.\n\nIn this case, would it be an option to just copy or move-construct the iterators? I\u0027d be curious what others\u0027 opinions are on this.",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f50e51b2_7125b59e",
+        "filename": "src/debug/debug-stack-trace-iterator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Please either rename the file or move the two ScopeIterators to a new file.",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d29ceb5_0e3cc20a",
+        "filename": "src/debug/debug-stack-trace-iterator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-26T11:02:56Z",
+      "side": 1,
+      "message": "Are these empty dtors needed?",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
