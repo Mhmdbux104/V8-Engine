@@ -16,6 +16,24 @@
       "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129e4a29_ddeb0bdc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-26T06:15:01Z",
+      "side": 1,
+      "message": "We could do {generate_traps_for_test_}. It has the opposite logical value, but at least it\u0027s clear.\n\nNoted re. {in_cctest}. May be cleaner to move the anonymous namespace function as a member of WasmGraphBuilder and pick the corresponding field then, rather than passing it.",
+      "parentUuid": "7a239ff3_cc30544b",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
