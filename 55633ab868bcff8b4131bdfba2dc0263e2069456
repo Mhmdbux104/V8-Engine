@@ -34,6 +34,24 @@
       "revId": "55633ab868bcff8b4131bdfba2dc0263e2069456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea23d44f_1cf5e734",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5061,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-26T15:31:45Z",
+      "side": 1,
+      "message": "I\u0027d rather have slightly more macro clutter than slightly larger binaries, I think (though maybe an empty function takes no binary size?).",
+      "parentUuid": "458b9442_e7289503",
+      "revId": "55633ab868bcff8b4131bdfba2dc0263e2069456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
