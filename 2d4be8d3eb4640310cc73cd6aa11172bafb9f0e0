@@ -138,6 +138,41 @@
     },
     {
       "key": {
+        "uuid": "7800df79_e83a080f",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-26T11:33:24Z",
+      "side": 1,
+      "message": "Just looked at this single class, and \"src/wasm\" changes.",
+      "parentUuid": "9fd47c61_103eabc5",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e416cb8_0067afec",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-26T11:33:24Z",
+      "side": 1,
+      "message": "Can you add a comment here to note that we use this as marker for \"done\"?",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a72396f4_9919b9ce",
         "filename": "src/debug/debug-stack-trace-iterator.cc",
         "patchSetId": 16
@@ -234,6 +269,23 @@
       "writtenOn": "2017-07-26T11:02:56Z",
       "side": 1,
       "message": "Are these empty dtors needed?",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14807464_6e51bc0d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-26T11:33:24Z",
+      "side": 1,
+      "message": "As you already have the {frame} here, you should pass it (as raw pointer) to {GetGlobalScopeObject} and {GetLocalScopeObject} instead of {frame_pointer} and {frame_index}.\nFrom {WasmDebugInfo::GetGlobalScopeObject} and {WasmDebugInfo::GetLocalScopeObject} you would then have to also first get it using {GetInterpretedFrame}.",
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
