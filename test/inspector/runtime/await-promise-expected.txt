@@ -107,7 +107,7 @@ Running test: testRejectedPromiseWithError
             columnNumber : 0
             exception : {
                 className : Error
-                description : Error: MyError     at rejectPromiseWithAnError (test.js:25:20)     at <anonymous>:1:1
+                description : Error: MyError     at rejectPromiseWithAnError (test.js:25:20)     at eval (eval at <anonymous> (unknown source), <anonymous>:1:1)
                 objectId : <objectId>
                 subtype : error
                 type : object
@@ -141,7 +141,7 @@ Running test: testRejectedPromiseWithError
         }
         result : {
             className : Error
-            description : Error: MyError     at rejectPromiseWithAnError (test.js:25:20)     at <anonymous>:1:1
+            description : Error: MyError     at rejectPromiseWithAnError (test.js:25:20)     at eval (eval at <anonymous> (unknown source), <anonymous>:1:1)
             objectId : <objectId>
             subtype : error
             type : object

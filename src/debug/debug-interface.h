@@ -382,6 +382,9 @@ class StackTraceIterator {
   DISALLOW_COPY_AND_ASSIGN(StackTraceIterator);
 };
 
+MaybeLocal<v8::Value> Evaluate(v8::Isolate* isolate,
+                               v8::Local<v8::String> source);
+
 }  // namespace debug
 }  // namespace v8
 

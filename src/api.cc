@@ -34,6 +34,7 @@
 #include "src/conversions-inl.h"
 #include "src/counters.h"
 #include "src/debug/debug-coverage.h"
+#include "src/debug/debug-evaluate.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer.h"
 #include "src/execution.h"
@@ -9944,6 +9945,18 @@ v8::Local<debug::GeneratorObject> debug::GeneratorObject::Cast(
     v8::Local<v8::Value> value) {
   CHECK(value->IsGeneratorObject());
   return ToApiHandle<debug::GeneratorObject>(Utils::OpenHandle(*value));
+}
+
+v8::MaybeLocal<v8::Value> debug::Evaluate(v8::Isolate* v8_isolate,
+                                          v8::Local<v8::String> source) {
+  i::Handle<i::Object> value;
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  if (!i::DebugEvaluate::Global(isolate, Utils::OpenHandle(*source))
+           .ToHandle(&value)) {
+    isolate->OptionalRescheduleException(false);
+    return v8::MaybeLocal<v8::Value>();
+  }
+  return Utils::ToLocal(value);
 }
 
 Local<String> CpuProfileNode::GetFunctionName() const {
