@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "910b0854_abf42fa5",
+        "filename": "src/feedback-vector-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-26T10:58:13Z",
+      "side": 1,
+      "message": "This is probably just an oversight.\n\nThe macro WRITE_FIELD will expand to a relaxed write when concurrent marking is enabled. So it should be fine to use regular READ_/WRITE_ here.",
+      "parentUuid": "d65e557c_7aebf492",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 21
+      },
+      "revId": "604833b7f22a62d26bc2c96a9acb7f67c85fdb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "288f957e_f771c4f8",
         "filename": "src/feedback-vector.cc",
         "patchSetId": 5
