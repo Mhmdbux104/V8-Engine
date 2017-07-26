@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "258d76f5_9e9ea4a2",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-26T09:56:10Z",
+      "side": 1,
+      "message": "Nit: CHECK_EQ",
+      "range": {
+        "startLine": 1739,
+        "startChar": 4,
+        "endLine": 1739,
+        "endChar": 9
+      },
+      "revId": "3df1b00dcff53077aac86078f68b2a18643c8d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "860d863e_64b2f840",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-26T09:56:10Z",
+      "side": 1,
+      "message": "Do you by chance know the motivation for adding a fake user reference here?\nIf yes, could you please add a comment?\n\nI am puzzled why the strong references we added at lines 2073, 2082 are not enough.\n\nMy guess would that this is compensating for the penalty that GC roots get in the frontend during BFS for distance computation.",
+      "range": {
+        "startLine": 2098,
+        "startChar": 2,
+        "endLine": 2098,
+        "endChar": 24
+      },
+      "revId": "3df1b00dcff53077aac86078f68b2a18643c8d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
