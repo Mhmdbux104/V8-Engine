@@ -33,6 +33,8 @@ void RuntimeCallTimer::Pause(base::TimeTicks now) {
   start_ticks_ = base::TimeTicks();
 }
 
+base::TimeDelta RuntimeCallTimer::Elapsed() { return Now() - start_ticks_; }
+
 void RuntimeCallTimer::Resume(base::TimeTicks now) {
   DCHECK(!IsStarted());
   start_ticks_ = now;

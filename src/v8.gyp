@@ -1008,6 +1008,7 @@
         'heap/gc-idle-time-handler.h',
         'heap/gc-tracer.cc',
         'heap/gc-tracer.h',
+        'heap/gc-tracer-scopes.h',
         'heap/heap-inl.h',
         'heap/heap.cc',
         'heap/heap.h',

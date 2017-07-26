@@ -1560,6 +1560,7 @@ v8_source_set("v8_base") {
     "src/heap/embedder-tracing.h",
     "src/heap/gc-idle-time-handler.cc",
     "src/heap/gc-idle-time-handler.h",
+    "src/heap/gc-tracer-scopes.h",
     "src/heap/gc-tracer.cc",
     "src/heap/gc-tracer.h",
     "src/heap/heap-inl.h",
