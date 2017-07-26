@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ace6a54e_04dd5d6b",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1210724
+      },
+      "writtenOn": "2017-07-26T07:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d60a622_29aa9b19",
+      "revId": "8454ad6609867c23ab857ac3628964f7221510eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48700f2f_0d5f362d",
         "filename": "src/mips/macro-assembler-mips.cc",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "e6f45576_3c5eedd9",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2707,
+      "author": {
+        "id": 1210724
+      },
+      "writtenOn": "2017-07-26T07:51:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0534268c_acfebe84",
+      "revId": "8454ad6609867c23ab857ac3628964f7221510eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48c8a020_ec3de09d",
         "filename": "src/mips/macro-assembler-mips.cc",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2017-07-18T09:52:57Z",
       "side": 1,
       "message": "Rename to CALCULATE_OFFSET_USING_BASE(base_reg, offset_size)",
+      "revId": "8454ad6609867c23ab857ac3628964f7221510eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88cde0a_ea4c7d31",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1210724
+      },
+      "writtenOn": "2017-07-26T07:51:02Z",
+      "side": 1,
+      "message": "Two prototypes of function CalculateOffset() will be introduced.",
+      "parentUuid": "48c8a020_ec3de09d",
       "revId": "8454ad6609867c23ab857ac3628964f7221510eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
