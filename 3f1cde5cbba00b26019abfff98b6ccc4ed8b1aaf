@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2074bdb7_f873ed8e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-26T12:54:32Z",
+      "side": 1,
+      "message": "Please add a DCHECK that suspend_count_ \u003e\u003d base_count_.",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657d998e_26e1edc6",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2273,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-26T12:54:32Z",
+      "side": 1,
+      "message": "Please add DCHECK that suspend_id_ is \u003e\u003d 0.\n\n(Assuming this isn\u0027t called by --print-ast before ast numbering or something like that.)",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7732f40_bc601792",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-26T12:54:32Z",
+      "side": 1,
+      "message": "Please initialize with -1.",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d154949_113efceb",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-26T12:54:32Z",
+      "side": 1,
+      "message": "Please add DCHECK that await_return_value_suspend_id_ is \u003e\u003d 0.",
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
