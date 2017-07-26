@@ -22,6 +22,30 @@
       "revId": "7ced00d116d73d2549ffb00044f0ee898ac7a23e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c02775_0a86ffd1",
+        "filename": "test/mjsunit/compiler/deopt-many-lazy.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1228275
+      },
+      "writtenOn": "2017-07-26T14:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd26786_5376cc81",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 61
+      },
+      "revId": "7ced00d116d73d2549ffb00044f0ee898ac7a23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
