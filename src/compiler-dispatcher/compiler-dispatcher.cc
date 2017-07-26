@@ -11,6 +11,7 @@
 #include "src/compilation-info.h"
 #include "src/compiler-dispatcher/compiler-dispatcher-job.h"
 #include "src/compiler-dispatcher/compiler-dispatcher-tracer.h"
+#include "src/compiler-dispatcher/unoptimized-compile-job.h"
 #include "src/flags.h"
 #include "src/objects-inl.h"
 
@@ -26,15 +27,6 @@ bool DoNextStepOnMainThread(Isolate* isolate, CompilerDispatcherJob* job,
   DCHECK(ThreadId::Current().Equals(isolate->thread_id()));
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherForgroundStep");
-
-  // Ensure we are in the correct context for the job.
-  SaveContext save(isolate);
-  if (job->has_context()) {
-    isolate->set_context(job->context());
-  } else {
-    DCHECK(job->CanStepNextOnAnyThread());
-  }
-
   job->StepNextOnMainThread();
 
   DCHECK_EQ(job->IsFailed(), isolate->has_pending_exception());
@@ -227,9 +219,8 @@ CompilerDispatcher::JobId CompilerDispatcher::Enqueue(
   std::tie(it, added) =
       jobs_.insert(std::make_pair(next_job_id_++, std::move(job)));
   DCHECK(added);
-  if (!it->second->shared().is_null()) {
-    shared_to_job_id_.Set(it->second->shared(), it->first);
-  }
+  JobId id = it->first;
+  MaybeSaveSharedMapping(it->second.get(), id);
   ConsiderJobForBackgroundProcessing(it->second.get());
   ScheduleIdleTaskIfNeeded();
   return it->first;
@@ -243,10 +234,8 @@ CompilerDispatcher::JobId CompilerDispatcher::EnqueueAndStep(
   std::tie(it, added) =
       jobs_.insert(std::make_pair(next_job_id_++, std::move(job)));
   DCHECK(added);
-  if (!it->second->shared().is_null()) {
-    shared_to_job_id_.Set(it->second->shared(), it->first);
-  }
   JobId id = it->first;
+  MaybeSaveSharedMapping(it->second.get(), id);
   if (trace_compiler_dispatcher_) {
     PrintF("CompilerDispatcher: stepping ");
     it->second->ShortPrint();
@@ -272,19 +261,17 @@ bool CompilerDispatcher::Enqueue(Handle<SharedFunctionInfo> function) {
     PrintF(" for parse and compile\n");
   }
 
-  std::unique_ptr<CompilerDispatcherJob> job(new CompilerDispatcherJob(
+  std::unique_ptr<CompilerDispatcherJob> job(new UnoptimizedCompileJob(
       isolate_, tracer_.get(), function, max_stack_size_));
   Enqueue(std::move(job));
   return true;
 }
 
-bool CompilerDispatcher::Enqueue(Handle<String> source, int start_position,
-                                 int end_position, LanguageMode language_mode,
-                                 int function_literal_id, bool native,
-                                 bool module, bool is_named_expression,
-                                 int compiler_hints,
-                                 CompileJobFinishCallback* finish_callback,
-                                 JobId* job_id) {
+bool CompilerDispatcher::Enqueue(
+    Handle<String> source, int start_position, int end_position,
+    LanguageMode language_mode, int function_literal_id, bool native,
+    bool module, bool is_named_expression, int compiler_hints,
+    UnoptimizedCompileJobFinishCallback* finish_callback, JobId* job_id) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherEnqueue");
   if (!CanEnqueue()) return false;
@@ -294,7 +281,7 @@ bool CompilerDispatcher::Enqueue(Handle<String> source, int start_position,
            start_position);
   }
 
-  std::unique_ptr<CompilerDispatcherJob> job(new CompilerDispatcherJob(
+  std::unique_ptr<CompilerDispatcherJob> job(new UnoptimizedCompileJob(
       tracer_.get(), max_stack_size_, source, start_position, end_position,
       language_mode, function_literal_id, native, module, is_named_expression,
       isolate_->heap()->HashSeed(), isolate_->allocator(), compiler_hints,
@@ -318,7 +305,7 @@ bool CompilerDispatcher::EnqueueAndStep(Handle<SharedFunctionInfo> function) {
     PrintF(" for parse and compile\n");
   }
 
-  std::unique_ptr<CompilerDispatcherJob> job(new CompilerDispatcherJob(
+  std::unique_ptr<CompilerDispatcherJob> job(new UnoptimizedCompileJob(
       isolate_, tracer_.get(), function, max_stack_size_));
   EnqueueAndStep(std::move(job));
   return true;
@@ -340,7 +327,7 @@ bool CompilerDispatcher::Enqueue(
     PrintF(" for compile\n");
   }
 
-  std::unique_ptr<CompilerDispatcherJob> job(new CompilerDispatcherJob(
+  std::unique_ptr<CompilerDispatcherJob> job(new UnoptimizedCompileJob(
       isolate_, tracer_.get(), script, function, literal, parse_zone,
       parse_handles, compile_handles, max_stack_size_));
   Enqueue(std::move(job));
@@ -363,7 +350,7 @@ bool CompilerDispatcher::EnqueueAndStep(
     PrintF(" for compile\n");
   }
 
-  std::unique_ptr<CompilerDispatcherJob> job(new CompilerDispatcherJob(
+  std::unique_ptr<CompilerDispatcherJob> job(new UnoptimizedCompileJob(
       isolate_, tracer_.get(), script, function, literal, parse_zone,
       parse_handles, compile_handles, max_stack_size_));
   EnqueueAndStep(std::move(job));
@@ -546,13 +533,34 @@ void CompilerDispatcher::MemoryPressureNotification(
   }
 }
 
+bool CompilerDispatcher::MaybeSaveSharedMapping(CompilerDispatcherJob* job,
+                                                JobId id) {
+  if (job->type() != CompilerDispatcherJob::kUnoptimizedCompile) return false;
+
+  Handle<SharedFunctionInfo> shared = job->AsUnoptimizedCompileJob()->shared();
+  if (shared.is_null()) return false;
+
+  shared_to_job_id_.Set(shared, id);
+  return true;
+}
+
+void CompilerDispatcher::MaybeRemoveSharedMapping(CompilerDispatcherJob* job) {
+  if (job->type() != CompilerDispatcherJob::kUnoptimizedCompile) return;
+
+  Handle<SharedFunctionInfo> shared = job->AsUnoptimizedCompileJob()->shared();
+  if (shared.is_null()) return;
+
+  shared_to_job_id_.Delete(shared);
+}
+
 CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::GetJobFor(
     Handle<SharedFunctionInfo> shared) const {
   JobId* job_id_ptr = shared_to_job_id_.Find(shared);
   JobMap::const_iterator job = jobs_.end();
   if (job_id_ptr) {
     job = jobs_.find(*job_id_ptr);
-    DCHECK(job == jobs_.end() || job->second->IsAssociatedWith(shared));
+    DCHECK(job == jobs_.end() ||
+           job->second->AsUnoptimizedCompileJob()->IsAssociatedWith(shared));
   }
   return job;
 }
@@ -756,9 +764,7 @@ CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::RemoveIfFinished(
 CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::RemoveJob(
     CompilerDispatcher::JobMap::const_iterator job) {
   job->second->ResetOnMainThread();
-  if (!job->second->shared().is_null()) {
-    shared_to_job_id_.Delete(job->second->shared());
-  }
+  MaybeRemoveSharedMapping(job->second.get());
   job = jobs_.erase(job);
   if (jobs_.empty()) {
     base::LockGuard<base::Mutex> lock(&mutex_);
