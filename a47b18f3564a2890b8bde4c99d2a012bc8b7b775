@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1d272f74_fa29f4f4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-26T20:18:09Z",
+      "side": 1,
+      "message": "Done. \n\nRe. the module_ part, I added a TODO. I was planning to do that anyway sooner or later.",
+      "parentUuid": "b815e053_b358db5e",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a239ff3_cc30544b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I like {generate_traps_for_tests_}.",
       "parentUuid": "129e4a29_ddeb0bdc",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15da8df0_e94dc0d4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-26T20:18:09Z",
+      "side": 1,
+      "message": "Done (more like n/a)",
+      "parentUuid": "695541f5_8651c48f",
       "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -229,6 +265,24 @@
       "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5940ff2b_9e3cd680",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-26T20:18:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c326a6c_e58ebb49",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
