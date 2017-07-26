@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50ce9ff7_d2f90a59",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-26T21:40:41Z",
+      "side": 1,
+      "message": "Maybe give Brad another TODO here?\n// TODO(bradnelson): Improve histogram handling of size_t.",
+      "revId": "9adae232ae1a658752901fea8e923227acbbd50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4b76f27_e98cc30c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-26T21:40:41Z",
+      "side": 1,
+      "message": "DCHECK_NULL(counters_) to catch reassignment.",
+      "range": {
+        "startLine": 866,
+        "startChar": 41,
+        "endLine": 866,
+        "endChar": 50
+      },
+      "revId": "9adae232ae1a658752901fea8e923227acbbd50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
