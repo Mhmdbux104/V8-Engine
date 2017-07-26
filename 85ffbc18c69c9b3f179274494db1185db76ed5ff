@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39c7c084_63bb87fe",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-26T01:30:43Z",
+      "side": 1,
+      "message": "I think this is not correct, as JSArray lengths can be HeapNumbers. Most CSA code only deals with \"fast\" arrays, and for those the length is always a Smi, but in CodeStubAssembler::CallGetterIfAccessor I\u0027m quite sure that the LoadJSArrayLength call can return a HeapNumber.\n\nMaybe we want two versions of this helper?\nTNode\u003cSmi\u003e LoadFastJSArrayLength(...);  // For non-dictionary elements.\nTNode\u003cObject\u003e LoadJSArrayLength(...);  // Returns Smi or HeapNumber.",
+      "range": {
+        "startLine": 1118,
+        "startChar": 6,
+        "endLine": 1118,
+        "endChar": 9
+      },
+      "revId": "85ffbc18c69c9b3f179274494db1185db76ed5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84dc27a8_4bcbfb22",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-26T01:30:43Z",
+      "side": 1,
+      "message": "s/.value()// ?",
+      "range": {
+        "startLine": 1225,
+        "startChar": 29,
+        "endLine": 1225,
+        "endChar": 37
+      },
+      "revId": "85ffbc18c69c9b3f179274494db1185db76ed5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f4fef9f_57182095",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-26T01:30:43Z",
+      "side": 1,
+      "message": "s/.value()// ?",
+      "range": {
+        "startLine": 1229,
+        "startChar": 40,
+        "endLine": 1229,
+        "endChar": 48
+      },
+      "revId": "85ffbc18c69c9b3f179274494db1185db76ed5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd4fc96_f5527844",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-26T01:30:43Z",
+      "side": 1,
+      "message": "This is only used in Debug code, right? Can it (or at least its body) go into an #ifdef DEBUG scope to make sure it doesn\u0027t increase binary size in Release builds?",
+      "range": {
+        "startLine": 1108,
+        "startChar": 5,
+        "endLine": 1108,
+        "endChar": 20
+      },
+      "revId": "85ffbc18c69c9b3f179274494db1185db76ed5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "984b155d_b76dd7ec",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-26T01:30:43Z",
+      "side": 1,
+      "message": "nit: s/ ::/::/",
+      "range": {
+        "startLine": 39,
+        "startChar": 49,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "85ffbc18c69c9b3f179274494db1185db76ed5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba60c3b7_1ec75386",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-26T01:30:43Z",
+      "side": 1,
+      "message": "again",
+      "range": {
+        "startLine": 52,
+        "startChar": 27,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "85ffbc18c69c9b3f179274494db1185db76ed5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d2cb93_6679f7d6",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-26T01:30:43Z",
+      "side": 1,
+      "message": "wat dis?",
+      "range": {
+        "startLine": 422,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 19
+      },
+      "revId": "85ffbc18c69c9b3f179274494db1185db76ed5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d95b3fc_286caaec",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-07-26T01:30:43Z",
+      "side": 1,
+      "message": "why is this needed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "85ffbc18c69c9b3f179274494db1185db76ed5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
