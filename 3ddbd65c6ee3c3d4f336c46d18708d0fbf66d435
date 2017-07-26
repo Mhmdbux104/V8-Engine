@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91074ca1_c461b501",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T22:31:02Z",
+      "side": 1,
+      "message": "+ Sathya to review the fixes and bonus features for this framework. The things on lines 289 and 752 are quick bugfixes",
+      "revId": "3ddbd65c6ee3c3d4f336c46d18708d0fbf66d435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29c8f07_64b9ce1c",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T22:31:02Z",
+      "side": 1,
+      "message": "The pattern of passing `assert.unreachable` as a rejection handler doesn\u0027t exactly work, because when called, `this` would be invalid --- so it would not print any useful information about the test.\n\nThis helper works around that without being too hard to read",
+      "revId": "3ddbd65c6ee3c3d4f336c46d18708d0fbf66d435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf04773_09072981",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 34
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-26T22:31:02Z",
+      "side": 1,
+      "message": "This was sort of needed to do assertions about the deterministic order of promise resolution (when an operand is awaited vs not awaited, another unrelated Promise could resolve before it or after it, depending on the microtask order).\n\nIt\u0027s kind of hackish, but I couldn\u0027t find a better way to do something like web-platform-test\u0027s Test.step() API.",
+      "revId": "3ddbd65c6ee3c3d4f336c46d18708d0fbf66d435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
