@@ -2225,6 +2225,24 @@ class RewritableExpression final : public Expression {
       : public BitField<bool, Expression::kNextBitFieldIndex, 1> {};
 };
 
+// A helper (used in ast-numbering.cc) for assigning suspend id's to subclasses
+// of the Suspend node.
+//
+// AST nodes with associated Awaits should implement a method
+// `bool AssignSuspendPoints(FunctionKind, SuspendPointSpec*)`, and invoke
+// ReserveSuspendPoints(node); in ast-numbering.cc.
+class SuspendPointSpec {
+ public:
+  inline explicit SuspendPointSpec(int* count)
+      : suspend_count_(count), base_count_(*count) {}
+  inline int suspend_count() const { return *suspend_count_ - base_count_; }
+  inline int Reserve() { return (*suspend_count_)++; }
+
+ private:
+  int* suspend_count_;
+  int base_count_;
+};
+
 // There are several types of Suspend node:
 //
 // Yield
@@ -2248,10 +2266,13 @@ class Suspend : public Expression {
     return OnAbruptResumeField::decode(bit_field_);
   }
 
+  inline void AssignSuspendPoints(FunctionKind kind, SuspendPointSpec* spec) {
+    suspend_id_ = spec->Reserve();
+  }
+
   int suspend_id() const { return suspend_id_; }
 
   void set_expression(Expression* e) { expression_ = e; }
-  void set_suspend_id(int id) { suspend_id_ = id; }
 
   inline bool IsInitialYield() const { return suspend_id_ == 0 && IsYield(); }
 
@@ -2275,10 +2296,28 @@ class Suspend : public Expression {
 };
 
 class Yield final : public Suspend {
+ public:
+  inline int await_return_value_suspend_id() const {
+    DCHECK_NE(await_return_value_suspend_id_, -1);
+    return await_return_value_suspend_id_;
+  }
+
+  inline void AssignSuspendPoints(FunctionKind kind, SuspendPointSpec* spec) {
+    Suspend::AssignSuspendPoints(kind, spec);
+    if (IsAsyncGeneratorFunction(kind)) {
+      await_return_value_suspend_id_ = spec->Reserve();
+    }
+  }
+
  private:
   friend class AstNodeFactory;
   Yield(Expression* expression, int pos, OnAbruptResume on_abrupt_resume)
-      : Suspend(kYield, expression, pos, on_abrupt_resume) {}
+      : Suspend(kYield, expression, pos, on_abrupt_resume),
+        await_return_value_suspend_id_(-1) {}
+
+  // TODO(caitp): remove from class once `await` handled by AsyncGeneratorReturn
+  // stub.
+  int await_return_value_suspend_id_;
 };
 
 class YieldStar final : public Suspend {
