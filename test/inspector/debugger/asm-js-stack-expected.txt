@@ -14,5 +14,5 @@ Error: getting stack trace
     at callDebugger (<anonymous>:6:7)
     at redirectFun (<anonymous>:9:7)
     at testFunction (<anonymous>:19:3)
-    at <anonymous>:1:1
+    at eval (eval at <anonymous> (unknown source), <anonymous>:1:1)
 Finished!

@@ -15,5 +15,5 @@ Error: this is your stack trace:
     at call_func (wasm-function[1]:1)
     at main (wasm-function[2]:3)
     at testFunction (<anonymous>:15:20)
-    at <anonymous>:1:1
+    at eval (eval at <anonymous> (unknown source), <anonymous>:1:1)
 Finished!

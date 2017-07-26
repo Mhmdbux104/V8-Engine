@@ -726,6 +726,23 @@ Running test: testPreciseBinaryCoverage
                 scriptId : <scriptId>
                 url : 
             }
+            [3] : {
+                functions : [
+                    [0] : {
+                        functionName : 
+                        isBlockCoverage : false
+                        ranges : [
+                            [0] : {
+                                count : 1
+                                endOffset : 17
+                                startOffset : 0
+                            }
+                        ]
+                    }
+                ]
+                scriptId : <scriptId>
+                url : 
+            }
         ]
     }
 }
