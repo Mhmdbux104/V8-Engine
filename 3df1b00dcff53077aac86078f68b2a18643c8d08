@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "73050368_b67210eb",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-07-26T19:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "258d76f5_9e9ea4a2",
+      "range": {
+        "startLine": 1739,
+        "startChar": 4,
+        "endLine": 1739,
+        "endChar": 9
+      },
+      "revId": "3df1b00dcff53077aac86078f68b2a18643c8d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "860d863e_64b2f840",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "3df1b00dcff53077aac86078f68b2a18643c8d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39af423e_92bdeee6",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-07-26T19:09:09Z",
+      "side": 1,
+      "message": "Yes, these are used for user-friendly distance calculation. Also they appear in the Containment view on the root level, so the user can quickly find the global object for heap graph navigation. Otherwise it\u0027s not clear how to find them in the global handles list which contains thousands of objects.",
+      "parentUuid": "860d863e_64b2f840",
+      "range": {
+        "startLine": 2098,
+        "startChar": 2,
+        "endLine": 2098,
+        "endChar": 24
+      },
+      "revId": "3df1b00dcff53077aac86078f68b2a18643c8d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
