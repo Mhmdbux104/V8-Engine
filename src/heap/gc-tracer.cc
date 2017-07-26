@@ -23,6 +23,11 @@ static size_t CountTotalHolesSize(Heap* heap) {
   return holes_size;
 }
 
+constexpr RuntimeCallStats::CounterId GCTracer::RCSCounterFromScope(
+    Scope::ScopeId id) {
+  return RuntimeCallStats::counters[RuntimeCallStats::first_gc_counter +
+                                    static_cast<int>(id)];
+}
 
 GCTracer::Scope::Scope(GCTracer* tracer, ScopeId scope)
     : tracer_(tracer), scope_(scope) {
@@ -34,7 +39,7 @@ GCTracer::Scope::Scope(GCTracer* tracer, ScopeId scope)
   if (V8_UNLIKELY(FLAG_runtime_stats)) {
     RuntimeCallStats::Enter(
         tracer_->heap_->isolate()->counters()->runtime_call_stats(), &timer_,
-        &RuntimeCallStats::GC);
+        GCTracer::RCSCounterFromScope(scope));
   }
 }
 
