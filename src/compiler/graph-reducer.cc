@@ -74,9 +74,19 @@ void GraphReducer::ReduceNode(Node* node) {
   DCHECK(stack_.empty());
 }
 
-
-void GraphReducer::ReduceGraph() { ReduceNode(graph()->end()); }
-
+void GraphReducer::ReduceGraph() {
+  set_need_revisit_all_nodes(true);
+  while (need_revisit_all_nodes()) {
+    set_need_revisit_all_nodes(false);
+    ReduceNode(graph()->end());
+    if (need_revisit_all_nodes()) {
+      // Reset the states of all nodes for the next pass, to be able to visit
+      // them again.
+      graph_->increment_mark_max(4);
+      state_.increment(4);
+    }
+  }
+}
 
 Reduction GraphReducer::Reduce(Node* const node) {
   auto skip = reducers_.end();
@@ -156,6 +166,7 @@ void GraphReducer::ReduceTop() {
 
   // Check if the reduction is an in-place update of the {node}.
   Node* const replacement = reduction.replacement();
+
   if (replacement == node) {
     // In-place update of {node}, may need to recurse on an input.
     Node::Inputs node_inputs = node->inputs();
@@ -174,7 +185,9 @@ void GraphReducer::ReduceTop() {
   // Check if we have a new replacement.
   if (replacement != node) {
     Replace(node, replacement, max_id);
-  } else {
+  } else if (!need_revisit_all_nodes()) {  // Always goes here if the
+                                           // turbo_revisit_whole_graph is not
+                                           // set.
     // Revisit all uses of the node.
     for (Node* const user : node->uses()) {
       // Don't revisit this node if it refers to itself.
@@ -284,8 +297,12 @@ bool GraphReducer::Recurse(Node* node) {
 
 void GraphReducer::Revisit(Node* node) {
   if (state_.Get(node) == State::kVisited) {
-    state_.Set(node, State::kRevisit);
-    revisit_.push(node);
+    if (FLAG_turbo_revisit_whole_graph) {
+      need_revisit_all_nodes_ = true;
+    } else {
+      state_.Set(node, State::kRevisit);
+      revisit_.push(node);
+    }
   }
 }
 
