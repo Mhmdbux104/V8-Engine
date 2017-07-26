@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec541ee8_5926505b",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:24:17Z",
+      "side": 1,
+      "message": "I think this would be cleaner as a while(true) with a break when !need_revisit_all_nodes()",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 7
+      },
+      "revId": "76715a43efd676fcce43fa43a805b768bfe0e514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc1f5c26_69f25fcb",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:24:17Z",
+      "side": 1,
+      "message": "not always, only if it\u0027s an in-place replacement",
+      "range": {
+        "startLine": 188,
+        "startChar": 46,
+        "endLine": 188,
+        "endChar": 52
+      },
+      "revId": "76715a43efd676fcce43fa43a805b768bfe0e514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee5333e7_4d052c40",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:24:17Z",
+      "side": 1,
+      "message": "nit: use setter",
+      "range": {
+        "startLine": 301,
+        "startChar": 6,
+        "endLine": 301,
+        "endChar": 29
+      },
+      "revId": "76715a43efd676fcce43fa43a805b768bfe0e514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eadb31c7_42f96100",
+        "filename": "src/compiler/graph-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:24:17Z",
+      "side": 1,
+      "message": "nit: rename to just \u0027revisit_all_nodes\u0027",
+      "revId": "76715a43efd676fcce43fa43a805b768bfe0e514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a484249a_768faab3",
+        "filename": "src/compiler/node-marker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:24:17Z",
+      "side": 1,
+      "message": "could you calculate \"add\" from mark_max_-mark_min_, and rename this to reset (throughout)?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "76715a43efd676fcce43fa43a805b768bfe0e514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
