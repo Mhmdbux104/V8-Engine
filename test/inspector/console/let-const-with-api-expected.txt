@@ -1,9 +1,7 @@
 Tests how let and const interact with command line api
 first "let a = 1;" result: wasThrown = false
-second "let a = 1;" result: wasThrown = true
-exception message: Uncaught SyntaxError: Identifier 'a' has already been declared
-    at <anonymous>:1:1
-{"result":{"type":"number","value":42,"description":"42"}}
+second "let a = 1;" result: wasThrown = false
+{"result":{"type":"object","subtype":"error","className":"ReferenceError","description":"ReferenceError: a is not defined\n    at eval (eval at <anonymous> (unknown source), <anonymous>:1:1)","objectId":"{\"injectedScriptId\":1,\"id\":1}"},"exceptionDetails":{"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":0,"scriptId":"19","exception":{"type":"object","subtype":"error","className":"ReferenceError","description":"ReferenceError: a is not defined\n    at eval (eval at <anonymous> (unknown source), <anonymous>:1:1)","objectId":"{\"injectedScriptId\":1,\"id\":2}"}}}
 function dir(value) { [Command Line API] }
 function dirxml(value) { [Command Line API] }
 function keys(object) { [Command Line API] }

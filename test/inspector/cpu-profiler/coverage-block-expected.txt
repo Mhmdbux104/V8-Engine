@@ -326,7 +326,7 @@ Running test: testPreciseCountCoverageIncremental
                         isBlockCoverage : true
                         ranges : [
                             [0] : {
-                                count : 2
+                                count : 1
                                 endOffset : 17
                                 startOffset : 0
                             }
@@ -345,6 +345,23 @@ Running test: testPreciseCountCoverageIncremental
                             [0] : {
                                 count : 1
                                 endOffset : 7
+                                startOffset : 0
+                            }
+                        ]
+                    }
+                ]
+                scriptId : <scriptId>
+                url : 
+            }
+            [3] : {
+                functions : [
+                    [0] : {
+                        functionName : 
+                        isBlockCoverage : true
+                        ranges : [
+                            [0] : {
+                                count : 1
+                                endOffset : 17
                                 startOffset : 0
                             }
                         ]
@@ -974,6 +991,23 @@ Running test: testPreciseBinaryCoverage
                             [0] : {
                                 count : 1
                                 endOffset : 7
+                                startOffset : 0
+                            }
+                        ]
+                    }
+                ]
+                scriptId : <scriptId>
+                url : 
+            }
+            [3] : {
+                functions : [
+                    [0] : {
+                        functionName : 
+                        isBlockCoverage : true
+                        ranges : [
+                            [0] : {
+                                count : 1
+                                endOffset : 17
                                 startOffset : 0
                             }
                         ]
