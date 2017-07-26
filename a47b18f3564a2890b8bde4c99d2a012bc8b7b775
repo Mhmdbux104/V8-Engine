@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "156f983a_5bc53acb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-26T06:41:25Z",
+      "side": 1,
+      "message": "Why is !module_ a reason not to do stack check? I think this should be \nif (FLAG_wasm_no_stack_checks || !generate_stack_checks_) return;\n\nI think a user of the WasmGraphBuilder should guaranteee that\nDCHECK_IMPLIES(!module_, generate_stack_checks_) never fails.",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a239ff3_cc30544b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -31,6 +48,58 @@
       "side": 1,
       "message": "We could do {generate_traps_for_test_}. It has the opposite logical value, but at least it\u0027s clear.\n\nNoted re. {in_cctest}. May be cleaner to move the anonymous namespace function as a member of WasmGraphBuilder and pick the corresponding field then, rather than passing it.",
       "parentUuid": "7a239ff3_cc30544b",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "695541f5_8651c48f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-26T06:41:25Z",
+      "side": 1,
+      "message": "I like {generate_traps_for_tests_}.",
+      "parentUuid": "129e4a29_ddeb0bdc",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66654a41_a5654eb6",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-26T06:41:25Z",
+      "side": 1,
+      "message": "Why do you add one function to set both variables, when you could add one function for each variable?",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c326a6c_e58ebb49",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-26T06:41:25Z",
+      "side": 1,
+      "message": "Same here. It is nice to have just one extra parameter here instead of two, but isn\u0027t this an unnecessary optimization?",
       "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
