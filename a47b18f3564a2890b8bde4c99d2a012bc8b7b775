@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a239ff3_cc30544b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-26T05:47:32Z",
+      "side": 1,
+      "message": "The name {generate_traps_} is not quite precise here. If it is false, we still generate a trap, but using a special mechanism for testing (which is needed whenever we don\u0027t call through JS). I fail to come up with a much better name, maybe just {generate_real_traps_}? \n\nAlso, the parameter in {GetBuiltinIdForTrap} is still called {in cctest}, we should also rename that.",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
