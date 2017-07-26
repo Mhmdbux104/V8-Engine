@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d8f38c4_7e6ab5c6",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:33:45Z",
+      "side": 1,
+      "message": "Aw, but macro magic...\nDone though.",
+      "parentUuid": "0af16820_dd2eda34",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 66
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9753b14d_aed06373",
         "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e443bd6_7551bdb1",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9753b14d_aed06373",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5058d174_74eb3729",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02734406_a8abd09d",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb9890d1_72dc9270",
         "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2017-07-06T15:21:45Z",
       "side": 1,
       "message": "Could these be somehow non-virtual (either an extra field in the base class or have the status_ field be here with known constants for failed and finished)?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eeb82c3_c435435f",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:33:45Z",
+      "side": 1,
+      "message": "Done, moving status_ to the base class, though I\u0027m not 100% sure it\u0027s cleaner. WDYT?",
+      "parentUuid": "fb9890d1_72dc9270",
       "range": {
         "startLine": 47,
         "startChar": 2,
@@ -114,6 +210,30 @@
       "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a597026_9c5458f8",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T13:33:45Z",
+      "side": 1,
+      "message": "Yeah, removed.",
+      "parentUuid": "47b3f2e5_6ac0b491",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "053f0abb2965d3410618fec62e49b3d8eff103a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
