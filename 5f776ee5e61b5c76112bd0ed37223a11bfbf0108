@@ -68,6 +68,30 @@
       "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb87fca_40a0c12f",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-26T14:08:47Z",
+      "side": 1,
+      "message": "+1 for removing.",
+      "parentUuid": "b57c7d2c_3f4f2a75",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
