@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "223b8e6e_b99151c0",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5061,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-26T15:27:19Z",
+      "side": 1,
+      "message": "I know C++ doesn\u0027t mind, but I think it\u0027d make sense to #ifdef guard this to make it clear from the header that it\u0027s only available in debug mode.",
+      "revId": "55633ab868bcff8b4131bdfba2dc0263e2069456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
