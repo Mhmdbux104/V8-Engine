@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b815e053_b358db5e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-26T14:41:45Z",
+      "side": 1,
+      "message": "Indeed, why would module_ (should be module_env, but different CL) ever be null - this is remnant from before. I meant to switch it to DCHECK in ctor and see what breaks.",
+      "parentUuid": "156f983a_5bc53acb",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a239ff3_cc30544b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -83,6 +101,24 @@
       "writtenOn": "2017-07-26T06:41:25Z",
       "side": 1,
       "message": "Why do you add one function to set both variables, when you could add one function for each variable?",
+      "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d320b1a5_cbbe374b",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-07-26T14:41:45Z",
+      "side": 1,
+      "message": "To this and the comment further below - we could just have 1 field, indeed; I had trouble finding a good name for it. \"in test/cctest\" isn\u0027t really right, because some cctests flip it on.\n\nDoes anyone remember why we don\u0027t generate stack checks in most cctests?",
+      "parentUuid": "66654a41_a5654eb6",
       "revId": "a47b18f3564a2890b8bde4c99d2a012bc8b7b775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
