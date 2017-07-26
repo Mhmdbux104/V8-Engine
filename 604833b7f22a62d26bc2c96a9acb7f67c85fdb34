@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2f671bf_d835c5c6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T10:54:35Z",
+      "side": 1,
+      "message": "offset ?",
+      "range": {
+        "startLine": 1376,
+        "startChar": 10,
+        "endLine": 1376,
+        "endChar": 21
+      },
+      "revId": "604833b7f22a62d26bc2c96a9acb7f67c85fdb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd794f66_f7bd7652",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T10:54:35Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1625,
+        "startChar": 6,
+        "endLine": 1625,
+        "endChar": 17
+      },
+      "revId": "604833b7f22a62d26bc2c96a9acb7f67c85fdb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f10dbe8_9a562c93",
+        "filename": "src/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T10:54:35Z",
+      "side": 1,
+      "message": "Feedback vectors are always tenured - lets just drop the flag and tenure implicitly",
+      "revId": "604833b7f22a62d26bc2c96a9acb7f67c85fdb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65e557c_7aebf492",
+        "filename": "src/feedback-vector-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T10:54:35Z",
+      "side": 1,
+      "message": "I see this is the same for FixedArray -  do you know why we want RELAXED_READ/WRITE here, is it for off-thread GC access?",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 21
+      },
+      "revId": "604833b7f22a62d26bc2c96a9acb7f67c85fdb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288f957e_f771c4f8",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T10:54:35Z",
+      "side": 1,
+      "message": "How about splitting this of into a seperate InitializeSlots function which can be called by Heap::AllocateFeedbackVector to initialize the slots (rather than initializing to undefined first and overwriting here? WDYT? If you do this, make sure to add a NoAllocationScope to ensure we don\u0027t do GC in the middle of initialzing the vector.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 267,
+        "endChar": 20
+      },
+      "revId": "604833b7f22a62d26bc2c96a9acb7f67c85fdb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f3c10c_42b48a9b",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T10:54:35Z",
+      "side": 1,
+      "message": "Drop this part of the comment now?",
+      "range": {
+        "startLine": 391,
+        "startChar": 24,
+        "endLine": 392,
+        "endChar": 25
+      },
+      "revId": "604833b7f22a62d26bc2c96a9acb7f67c85fdb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2c1101_dab47a77",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T10:54:35Z",
+      "side": 1,
+      "message": "I think this is still meant to be FixedArray (talking about the entry in the feedback vector, not the feedback vector itself).",
+      "range": {
+        "startLine": 2243,
+        "startChar": 61,
+        "endLine": 2244,
+        "endChar": 13
+      },
+      "revId": "604833b7f22a62d26bc2c96a9acb7f67c85fdb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd1ec505_6d6cb462",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-26T10:54:35Z",
+      "side": 1,
+      "message": "Should we remove these and replace with INT32 in a followup CL?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "604833b7f22a62d26bc2c96a9acb7f67c85fdb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
