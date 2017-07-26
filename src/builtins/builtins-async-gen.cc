@@ -186,7 +186,7 @@ void AsyncBuiltinsAssembler::InitializeNativeClosure(Node* context,
                        Heap::kTheHoleValueRootIndex);
 
   Node* shared_info = LoadContextElement(native_context, context_index);
-  CSA_ASSERT(this, IsSharedFunctionInfo(shared_info));
+  CSA_ASSERT(this, IsSharedFunctionInfo(shared_info), shared_info);
   StoreObjectFieldNoWriteBarrier(
       function, JSFunction::kSharedFunctionInfoOffset, shared_info);
   StoreObjectFieldNoWriteBarrier(function, JSFunction::kContextOffset, context);
@@ -214,8 +214,8 @@ Node* AsyncBuiltinsAssembler::CreateUnwrapClosure(Node* native_context,
 
 Node* AsyncBuiltinsAssembler::AllocateAsyncIteratorValueUnwrapContext(
     Node* native_context, Node* done) {
-  CSA_ASSERT(this, IsNativeContext(native_context));
-  CSA_ASSERT(this, IsBoolean(done));
+  CSA_ASSERT(this, IsNativeContext(native_context), native_context);
+  CSA_ASSERT(this, IsBoolean(done), done);
 
   Node* const context =
       CreatePromiseContext(native_context, ValueUnwrapContext::kLength);
@@ -229,7 +229,7 @@ TF_BUILTIN(AsyncIteratorValueUnwrap, AsyncBuiltinsAssembler) {
   Node* const context = Parameter(Descriptor::kContext);
 
   Node* const done = LoadContextElement(context, ValueUnwrapContext::kDoneSlot);
-  CSA_ASSERT(this, IsBoolean(done));
+  CSA_ASSERT(this, IsBoolean(done), done);
 
   Node* const unwrapped_value =
       CallBuiltin(Builtins::kCreateIterResultObject, context, value, done);

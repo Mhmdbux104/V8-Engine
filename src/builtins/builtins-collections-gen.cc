@@ -506,7 +506,7 @@ void CollectionsBuiltinsAssembler::FindOrderedHashTableEntryForHeapNumberKey(
     Node* context, Node* table, Node* key_heap_number, Variable* result,
     Label* entry_found, Label* not_found) {
   Node* tagged_hash = CallGetHashRaw(key_heap_number);
-  CSA_ASSERT(this, TaggedIsSmi(tagged_hash));
+  CSA_ASSERT(this, TaggedIsSmi(tagged_hash), tagged_hash);
   Node* hash = SmiUntag(tagged_hash);
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(hash, IntPtrConstant(0)));
   result->Bind(hash);
@@ -524,7 +524,7 @@ void CollectionsBuiltinsAssembler::FindOrderedHashTableEntryForOtherKey(
     Node* context, Node* table, Node* key, Variable* result, Label* entry_found,
     Label* not_found) {
   Node* tagged_hash = CallGetHashRaw(key);
-  CSA_ASSERT(this, TaggedIsSmi(tagged_hash));
+  CSA_ASSERT(this, TaggedIsSmi(tagged_hash), tagged_hash);
   Node* hash = SmiUntag(tagged_hash);
   result->Bind(hash);
   FindOrderedHashTableEntry<CollectionType>(
@@ -547,7 +547,7 @@ Node* CollectionsBuiltinsAssembler::ComputeIntegerHashForString(
 
   BIND(&hash_not_computed);
   Node* tagged_hash = CallGetHashRaw(string_key);
-  CSA_ASSERT(this, TaggedIsSmi(tagged_hash));
+  CSA_ASSERT(this, TaggedIsSmi(tagged_hash), tagged_hash);
   var_result.Bind(SmiUntag(tagged_hash));
   Goto(&done);
 
@@ -674,8 +674,8 @@ void CollectionsBuiltinsAssembler::FindOrderedHashTableEntry(
 TF_BUILTIN(OrderedHashTableHealIndex, CollectionsBuiltinsAssembler) {
   Node* table = Parameter(Descriptor::kTable);
   Node* index = Parameter(Descriptor::kIndex);
-  CSA_ASSERT(this, TaggedIsNotSmi(table));
-  CSA_ASSERT(this, TaggedIsSmi(index));
+  CSA_ASSERT(this, TaggedIsNotSmi(table), table);
+  CSA_ASSERT(this, TaggedIsSmi(index), index);
   Label return_index(this), return_zero(this);
 
   // Check if we need to update the {index}.

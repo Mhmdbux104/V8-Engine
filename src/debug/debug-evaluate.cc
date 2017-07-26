@@ -317,6 +317,7 @@ bool IntrinsicHasNoSideEffect(Runtime::FunctionId id) {
   V(SymbolDescriptiveString)         \
   V(GenerateRandomNumbers)           \
   V(GlobalPrint)                     \
+  V(PrintWithNameForAssert)          \
   V(AllocateInNewSpace)              \
   V(AllocateSeqOneByteString)        \
   V(AllocateSeqTwoByteString)        \

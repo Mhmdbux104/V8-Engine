@@ -37,7 +37,7 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
 };
 
 compiler::Node* TypedArrayBuiltinsAssembler::LoadMapForType(Node* array) {
-  CSA_ASSERT(this, IsJSTypedArray(array));
+  CSA_ASSERT(this, IsJSTypedArray(array), array);
 
   Label unreachable(this), done(this);
   Label uint8_elements(this), uint8_clamped_elements(this), int8_elements(this),
@@ -102,10 +102,10 @@ compiler::Node* TypedArrayBuiltinsAssembler::CalculateExternalPointer(
 void TypedArrayBuiltinsAssembler::SetupTypedArray(Node* holder, Node* length,
                                                   Node* byte_offset,
                                                   Node* byte_length) {
-  CSA_ASSERT(this, IsJSTypedArray(holder));
-  CSA_ASSERT(this, TaggedIsSmi(length));
-  CSA_ASSERT(this, IsNumber(byte_offset));
-  CSA_ASSERT(this, IsNumber(byte_length));
+  CSA_ASSERT(this, IsJSTypedArray(holder), holder);
+  CSA_ASSERT(this, TaggedIsSmi(length), length);
+  CSA_ASSERT(this, IsNumber(byte_offset), byte_offset);
+  CSA_ASSERT(this, IsNumber(byte_length), byte_length);
 
   StoreObjectField(holder, JSTypedArray::kLengthOffset, length);
   StoreObjectField(holder, JSArrayBufferView::kByteOffsetOffset, byte_offset);
@@ -120,11 +120,11 @@ void TypedArrayBuiltinsAssembler::SetupTypedArray(Node* holder, Node* length,
 void TypedArrayBuiltinsAssembler::AttachBuffer(Node* holder, Node* buffer,
                                                Node* map, Node* length,
                                                Node* byte_offset) {
-  CSA_ASSERT(this, IsJSTypedArray(holder));
-  CSA_ASSERT(this, IsJSArrayBuffer(buffer));
-  CSA_ASSERT(this, IsMap(map));
-  CSA_ASSERT(this, TaggedIsSmi(length));
-  CSA_ASSERT(this, IsNumber(byte_offset));
+  CSA_ASSERT(this, IsJSTypedArray(holder), holder);
+  CSA_ASSERT(this, IsJSArrayBuffer(buffer), buffer);
+  CSA_ASSERT(this, IsMap(map), map);
+  CSA_ASSERT(this, TaggedIsSmi(length), length);
+  CSA_ASSERT(this, IsNumber(byte_offset), byte_offset);
 
   StoreObjectField(holder, JSArrayBufferView::kBufferOffset, buffer);
 
@@ -152,17 +152,17 @@ TF_BUILTIN(TypedArrayInitializeWithBuffer, TypedArrayBuiltinsAssembler) {
   Node* element_size = Parameter(Descriptor::kElementSize);
   Node* byte_offset = Parameter(Descriptor::kByteOffset);
 
-  CSA_ASSERT(this, IsJSTypedArray(holder));
-  CSA_ASSERT(this, TaggedIsSmi(length));
-  CSA_ASSERT(this, IsJSArrayBuffer(buffer));
-  CSA_ASSERT(this, TaggedIsSmi(element_size));
-  CSA_ASSERT(this, IsNumber(byte_offset));
+  CSA_ASSERT(this, IsJSTypedArray(holder), holder);
+  CSA_ASSERT(this, TaggedIsSmi(length), length);
+  CSA_ASSERT(this, IsJSArrayBuffer(buffer), buffer);
+  CSA_ASSERT(this, TaggedIsSmi(element_size), element_size);
+  CSA_ASSERT(this, IsNumber(byte_offset), byte_offset);
 
   Node* fixed_typed_map = LoadMapForType(holder);
 
   // SmiMul returns a heap number in case of Smi overflow.
   Node* byte_length = SmiMul(length, element_size);
-  CSA_ASSERT(this, IsNumber(byte_length));
+  CSA_ASSERT(this, IsNumber(byte_length), byte_length);
 
   SetupTypedArray(holder, length, byte_offset, byte_length);
   AttachBuffer(holder, buffer, fixed_typed_map, length, byte_offset);
@@ -176,10 +176,10 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
   Node* initialize = Parameter(Descriptor::kInitialize);
   Node* context = Parameter(Descriptor::kContext);
 
-  CSA_ASSERT(this, IsJSTypedArray(holder));
-  CSA_ASSERT(this, TaggedIsPositiveSmi(length));
-  CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
-  CSA_ASSERT(this, IsBoolean(initialize));
+  CSA_ASSERT(this, IsJSTypedArray(holder), holder);
+  CSA_ASSERT(this, TaggedIsPositiveSmi(length), length);
+  CSA_ASSERT(this, TaggedIsPositiveSmi(element_size), element_size);
+  CSA_ASSERT(this, IsBoolean(initialize), initialize);
 
   Node* byte_offset = SmiConstant(0);
 
@@ -193,7 +193,7 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
 
   // SmiMul returns a heap number in case of Smi overflow.
   Node* byte_length = SmiMul(length, element_size);
-  CSA_ASSERT(this, IsNumber(byte_length));
+  CSA_ASSERT(this, IsNumber(byte_length), byte_length);
 
   SetupTypedArray(holder, length, byte_offset, byte_length);
 
@@ -206,7 +206,7 @@ TF_BUILTIN(TypedArrayInitialize, TypedArrayBuiltinsAssembler) {
 
   BIND(&allocate_on_heap);
   {
-    CSA_ASSERT(this, TaggedIsPositiveSmi(byte_length));
+    CSA_ASSERT(this, TaggedIsPositiveSmi(byte_length), byte_length);
     // Allocate a new ArrayBuffer and initialize it with empty properties and
     // elements.
     Node* native_context = LoadNativeContext(context);
@@ -348,8 +348,8 @@ TF_BUILTIN(TypedArrayConstructByLength, TypedArrayBuiltinsAssembler) {
   Node* element_size = Parameter(Descriptor::kElementSize);
   Node* context = Parameter(Descriptor::kContext);
 
-  CSA_ASSERT(this, IsJSTypedArray(holder));
-  CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
+  CSA_ASSERT(this, IsJSTypedArray(holder), holder);
+  CSA_ASSERT(this, TaggedIsPositiveSmi(element_size), element_size);
 
   Node* initialize = BooleanConstant(true);
 
@@ -383,9 +383,9 @@ TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
   Node* element_size = Parameter(Descriptor::kElementSize);
   Node* context = Parameter(Descriptor::kContext);
 
-  CSA_ASSERT(this, IsJSTypedArray(holder));
-  CSA_ASSERT(this, IsJSArrayBuffer(buffer));
-  CSA_ASSERT(this, TaggedIsPositiveSmi(element_size));
+  CSA_ASSERT(this, IsJSTypedArray(holder), holder);
+  CSA_ASSERT(this, IsJSArrayBuffer(buffer), buffer);
+  CSA_ASSERT(this, TaggedIsPositiveSmi(element_size), element_size);
 
   VARIABLE(new_byte_length, MachineRepresentation::kTagged, SmiConstant(0));
   VARIABLE(offset, MachineRepresentation::kTagged, SmiConstant(0));
@@ -514,9 +514,9 @@ TF_BUILTIN(TypedArrayConstructByArrayBuffer, TypedArrayBuiltinsAssembler) {
 }
 
 compiler::Node* TypedArrayBuiltinsAssembler::LoadDataPtr(Node* typed_array) {
-  CSA_ASSERT(this, IsJSTypedArray(typed_array));
+  CSA_ASSERT(this, IsJSTypedArray(typed_array), typed_array);
   Node* elements = LoadElements(typed_array);
-  CSA_ASSERT(this, IsFixedTypedArray(elements));
+  CSA_ASSERT(this, IsFixedTypedArray(elements), elements);
   Node* base_pointer = BitcastTaggedToWord(
       LoadObjectField(elements, FixedTypedArrayBase::kBasePointerOffset));
   Node* external_pointer = BitcastTaggedToWord(
@@ -530,7 +530,7 @@ compiler::Node* TypedArrayBuiltinsAssembler::ByteLengthIsValid(
   VARIABLE(is_valid, MachineRepresentation::kWord32);
   GotoIf(TaggedIsSmi(byte_length), &smi);
 
-  CSA_ASSERT(this, IsHeapNumber(byte_length));
+  CSA_ASSERT(this, IsHeapNumber(byte_length), byte_length);
   Node* float_value = LoadHeapNumberValue(byte_length);
   Node* max_byte_length_double =
       Float64Constant(FixedTypedArrayBase::kMaxByteLength);
@@ -551,7 +551,7 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
   Node* array_like = Parameter(Descriptor::kArrayLike);
   Node* initial_length = Parameter(Descriptor::kLength);
   Node* element_size = Parameter(Descriptor::kElementSize);
-  CSA_ASSERT(this, TaggedIsSmi(element_size));
+  CSA_ASSERT(this, TaggedIsSmi(element_size), element_size);
   Node* context = Parameter(Descriptor::kContext);
 
   Node* initialize = BooleanConstant(false);
@@ -589,7 +589,7 @@ TF_BUILTIN(TypedArrayConstructByArrayLike, TypedArrayBuiltinsAssembler) {
                                  Int32Constant(0)));
 
     Node* byte_length = SmiMul(length, element_size);
-    CSA_ASSERT(this, ByteLengthIsValid(byte_length));
+    CSA_ASSERT(this, ByteLengthIsValid(byte_length), byte_length);
     Node* byte_length_intptr = ChangeNumberToIntPtr(byte_length);
     CSA_ASSERT(this, UintPtrLessThanOrEqual(
                          byte_length_intptr,

@@ -139,7 +139,7 @@ TF_BUILTIN(ObjectKeys, ObjectBuiltinsAssembler) {
       &if_slow);
 
   // Ensure that the {object} doesn't have any elements.
-  CSA_ASSERT(this, IsJSObjectMap(object_map));
+  CSA_ASSERT(this, IsJSObjectMap(object_map), object_map);
   Node* object_elements = LoadObjectField(object, JSObject::kElementsOffset);
   GotoIfNot(IsEmptyFixedArray(object_elements), &if_slow);
   Branch(WordEqual(object_enum_length, IntPtrConstant(0)), &if_empty, &if_fast);

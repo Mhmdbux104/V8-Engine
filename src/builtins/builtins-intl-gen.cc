@@ -22,7 +22,7 @@ TF_BUILTIN(StringToLowerCaseIntl, IntlBuiltinsAssembler) {
   Node* const string = Parameter(Descriptor::kString);
   Node* const context = Parameter(Descriptor::kContext);
 
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT(this, IsString(string), string);
 
   Label call_c(this), return_string(this), runtime(this, Label::kDeferred);
 
