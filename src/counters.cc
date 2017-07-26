@@ -450,10 +450,15 @@ RuntimeCallStats::RuntimeCallStats() : in_use_(false) {
 #define CALL_BUILTIN_COUNTER(name) #name,
       FOR_EACH_HANDLER_COUNTER(CALL_BUILTIN_COUNTER)
 #undef CALL_BUILTIN_COUNTER
+#define CALL_BUILTIN_COUNTER(name) "GC_" #name,
+          FOR_EACH_GC_COUNTER(CALL_BUILTIN_COUNTER)
+#undef CALL_BUILTIN_COUNTER
   };
   for (int i = 0; i < counters_count; i++) {
     this->*(counters[i]) = RuntimeCallCounter(kNames[i]);
   }
+  CHECK_EQ(&RuntimeCallStats::GC_MC_INCREMENTAL,
+           counters[RuntimeCallStats::first_gc_counter]);
 }
 
 // static
@@ -474,11 +479,17 @@ const RuntimeCallStats::CounterId RuntimeCallStats::counters[] = {
 #define CALL_BUILTIN_COUNTER(name) &RuntimeCallStats::Handler_##name,
     FOR_EACH_HANDLER_COUNTER(CALL_BUILTIN_COUNTER)
 #undef CALL_BUILTIN_COUNTER
+#define CALL_BUILTIN_COUNTER(name) &RuntimeCallStats::GC_##name,
+        FOR_EACH_GC_COUNTER(CALL_BUILTIN_COUNTER)
+#undef CALL_BUILTIN_COUNTER
 };
 
 // static
 const int RuntimeCallStats::counters_count =
     arraysize(RuntimeCallStats::counters);
+
+// static
+const int RuntimeCallStats::first_gc_counter = 1053;
 
 // static
 void RuntimeCallStats::Enter(RuntimeCallStats* stats, RuntimeCallTimer* timer,
