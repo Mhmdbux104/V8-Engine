@@ -42,11 +42,10 @@ void Rewriter::VisitFunctionLiteral(FunctionLiteral* function_literal) {
 
 
 void Rewriter::VisitClassLiteral(ClassLiteral* class_literal) {
+  class_literal->scope()->ReplaceOuterScope(scope_);
   if (class_literal->extends() != nullptr) {
     Visit(class_literal->extends());
   }
-  // No need to visit the constructor since it will have the class
-  // scope on its scope chain.
   ZoneList<ClassLiteralProperty*>* props = class_literal->properties();
   for (int i = 0; i < props->length(); ++i) {
     ClassLiteralProperty* prop = props->at(i);

@@ -35,3 +35,9 @@
     assertEquals(a, b);
   }
 })();
+
+(function testClassLiteral() {
+  for (let { a, b = class c { static f() { return a, b } } } of [{}]) {
+    assertSame(b, (function() { return b.f() })());
+  }
+})();
