@@ -46,6 +46,30 @@
       "revId": "321df954a2d1df3cca8459881ff92b6bb08ef706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e601f43_47a716a0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-26T12:35:20Z",
+      "side": 1,
+      "message": "I would add that we could modify ExitThenEnterExceptionHandlers to always satisfy this postcondition (by checking both the start and end offset of exception handlers rather than just the start), but this would add the end check for every exception handler push, which I agree with Alexandre feels like unnecessary additional cycles for this edge case.",
+      "parentUuid": "01e62149_878cf61b",
+      "range": {
+        "startLine": 791,
+        "startChar": 2,
+        "endLine": 791,
+        "endChar": 11
+      },
+      "revId": "321df954a2d1df3cca8459881ff92b6bb08ef706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
