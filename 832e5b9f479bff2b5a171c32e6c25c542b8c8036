@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "303875cc_2c773404",
+        "filename": "src/allocation.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-27T03:13:30Z",
+      "side": 0,
+      "message": "Moved these to globals.h since they seem unrelated, and cause a weird #include in src/v8.h.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "832e5b9f479bff2b5a171c32e6c25c542b8c8036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

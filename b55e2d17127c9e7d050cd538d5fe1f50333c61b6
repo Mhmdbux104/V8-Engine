@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03d3eec6_e41d8e97",
+        "filename": "src/allocation.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-27T03:13:30Z",
+      "side": 1,
+      "message": "I saw some bad_alloc exceptions while debugging, so made these avoid that.",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "b55e2d17127c9e7d050cd538d5fe1f50333c61b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
