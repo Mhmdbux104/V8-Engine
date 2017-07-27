@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b43f1b8a_6292b09c",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-27T21:33:12Z",
+      "side": 1,
+      "message": "I updated the comment to reflect the fact that we don\u0027t catch all OOM\u0027s. I renamed the callback \u0027OnCriticalMemoryPressure\u0027 as it is an event handler.",
+      "parentUuid": "c8ed208c_78eaae41",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "305b43d6_6551fd05",
         "filename": "src/allocation.h",
         "patchSetId": 17
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-27T12:02:49Z",
       "side": 1,
       "message": "I just learned how to do a nothrow new :) \n\nDidn\u0027t know that it used the placement syntax.",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "515a52fb_777643ec",
+        "filename": "src/allocation.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-27T21:33:12Z",
+      "side": 1,
+      "message": "I had to google that!",
+      "parentUuid": "305b43d6_6551fd05",
       "range": {
         "startLine": 37,
         "startChar": 24,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a946412d_d1392e09",
+        "filename": "test/cctest/test-allocation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-27T21:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a4f213_2f0411cc",
+      "range": {
+        "startLine": 28,
+        "startChar": 48,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acb970b_6762436e",
         "filename": "test/cctest/test-allocation.cc",
         "patchSetId": 17
@@ -105,6 +177,30 @@
       "writtenOn": "2017-07-27T14:12:29Z",
       "side": 1,
       "message": "nit: You could add a TemporaryPlatformScope that swaps the MockAllocationPlatform in and out. It\u0027s fine the way it is though.",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 30
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4f48418_9944b63d",
+        "filename": "test/cctest/test-allocation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-27T21:33:12Z",
+      "side": 1,
+      "message": "I\u0027ll add a TODO for that. I don\u0027t see such a scoping object in V8, but do see many places where it could simplify the code.",
+      "parentUuid": "6acb970b_6762436e",
       "range": {
         "startLine": 131,
         "startChar": 9,
