@@ -11,6 +11,7 @@
 #include "src/base/platform/elapsed-timer.h"
 #include "src/base/platform/time.h"
 #include "src/globals.h"
+#include "src/heap-symbols.h"
 #include "src/objects.h"
 #include "src/runtime/runtime.h"
 #include "src/tracing/trace-event.h"
@@ -748,6 +749,8 @@ class RuntimeCallTimer final {
   V(ValueDeserializer_ReadValue)                           \
   V(ValueSerializer_WriteValue)
 
+#define FOR_EACH_GC_COUNTER(V) TRACER_SCOPES(V)
+
 #define FOR_EACH_MANUAL_COUNTER(V)                  \
   V(AccessorGetterCallback)                         \
   V(AccessorNameGetterCallback)                     \
@@ -777,7 +780,6 @@ class RuntimeCallTimer final {
   V(CompileWaitForDispatcher)                       \
   V(DeoptimizeCode)                                 \
   V(FunctionCallback)                               \
-  V(GC)                                             \
   V(GC_AllAvailableGarbage)                         \
   V(GC_IncrementalMarkingJob)                       \
   V(GC_IncrementalMarkingObserver)                  \
@@ -901,6 +903,9 @@ class RuntimeCallStats final : public ZoneObject {
 #define CALL_BUILTIN_COUNTER(name) RuntimeCallCounter Handler_##name;
   FOR_EACH_HANDLER_COUNTER(CALL_BUILTIN_COUNTER)
 #undef CALL_BUILTIN_COUNTER
+#define CALL_RUNTIME_COUNTER(name) RuntimeCallCounter GC_##name;
+  FOR_EACH_GC_COUNTER(CALL_RUNTIME_COUNTER)
+#undef CALL_RUNTIME_COUNTER
 
   static const CounterId counters[];
   static const int counters_count;
