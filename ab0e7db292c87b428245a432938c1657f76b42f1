@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8ed208c_78eaae41",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T12:02:49Z",
+      "side": 1,
+      "message": "We should probably be careful with this name here. We\u0027ve had OOM callbacks before and embedders might rely on the fact that V8 calls this before going OOM. \n\nSince there is no guarantee that V8 calls this before going OOM this should be reflected in the name. I would suggest choosing something that indicates MemoryPressure or CriticalXXX. \n\nAlso, remove \"Warning:\" as this is not a side note but rather a critical invariant.",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305b43d6_6551fd05",
+        "filename": "src/allocation.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T12:02:49Z",
+      "side": 1,
+      "message": "I just learned how to do a nothrow new :) \n\nDidn\u0027t know that it used the placement syntax.",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "832e5b9f479bff2b5a171c32e6c25c542b8c8036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "851e8a07_db81b6db",
+        "filename": "src/allocation.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T12:02:49Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "303875cc_2c773404",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "832e5b9f479bff2b5a171c32e6c25c542b8c8036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
