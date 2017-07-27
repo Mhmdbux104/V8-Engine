@@ -6,6 +6,7 @@
 
 #include <limits>
 
+#include "src/callable.h"
 #include "src/compilation-info.h"
 #include "src/compiler/code-generator-impl.h"
 #include "src/compiler/gap-resolver.h"
@@ -254,9 +255,31 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
     SaveFPRegsMode const save_fp_mode =
         frame()->DidAllocateDoubleRegisters() ? kSaveFPRegs : kDontSaveFPRegs;
     __ leap(scratch1_, operand_);
+
+#ifdef V8_CSA_WRITE_BARRIER
+    (void)remembered_set_action;
+    __ PushCallerSaved(save_fp_mode);
+    Callable const callable =
+        Builtins::CallableFor(__ isolate(), Builtins::kRecordWrite);
+    Register reg_1(callable.descriptor().GetRegisterParameter(0));
+    Register reg_2(callable.descriptor().GetRegisterParameter(1));
+    Register reg_3(callable.descriptor().GetRegisterParameter(2));
+
+    __ pushq(object_);
+    __ pushq(scratch1_);
+
+    __ popq(reg_2);
+    __ popq(reg_1);
+
+    __ LoadAddress(reg_3, ExternalReference::isolate_address(__ isolate()));
+    __ Call(callable.code(), RelocInfo::CODE_TARGET);
+
+    __ PopCallerSaved(save_fp_mode);
+#else
     __ CallStubDelayed(
         new (zone_) RecordWriteStub(nullptr, object_, scratch0_, scratch1_,
                                     remembered_set_action, save_fp_mode));
+#endif
   }
 
  private:

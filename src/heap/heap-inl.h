@@ -433,6 +433,13 @@ void Heap::RecordWrite(Object* object, int offset, Object* o) {
   store_buffer()->InsertEntry(HeapObject::cast(object)->address() + offset);
 }
 
+void Heap::RecordWrite(Object* object, Object** slot, Object* o) {
+  if (!InNewSpace(o) || !object->IsHeapObject() || InNewSpace(object)) {
+    return;
+  }
+  store_buffer()->InsertEntry(reinterpret_cast<Address>(slot));
+}
+
 void Heap::RecordWriteIntoCode(Code* host, RelocInfo* rinfo, Object* value) {
   if (InNewSpace(value)) {
     RecordWriteIntoCodeSlow(host, rinfo, value);

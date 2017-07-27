@@ -1160,6 +1160,17 @@ ExternalReference ExternalReference::store_buffer_top(Isolate* isolate) {
   return ExternalReference(isolate->heap()->store_buffer_top_address());
 }
 
+ExternalReference ExternalReference::incremental_marking_state_address(
+    Isolate* isolate) {
+  return ExternalReference(
+      isolate->heap()->incremental_marking()->StateAddress());
+}
+
+ExternalReference ExternalReference::incremental_marking_is_compacting_address(
+    Isolate* isolate) {
+  return ExternalReference(
+      isolate->heap()->incremental_marking()->IsCompactingAddress());
+}
 
 ExternalReference ExternalReference::new_space_allocation_top_address(
     Isolate* isolate) {
