@@ -640,6 +640,9 @@ class ModuleDecoder : public Decoder {
   }
 
   void DecodeElementSection() {
+    if (module_->function_tables.size() == 0) {
+      error(pc_) << "The element section requires a table";
+    }
     uint32_t element_count =
         consume_count("element count", FLAG_wasm_max_table_size);
     for (uint32_t i = 0; ok() && i < element_count; ++i) {
