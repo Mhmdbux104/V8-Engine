@@ -163,6 +163,216 @@ TF_BUILTIN(ReturnReceiver, CodeStubAssembler) {
   Return(Parameter(Descriptor::kReceiver));
 }
 
+class RecordWriteHelper {
+ public:
+  typedef compiler::Node Node;
+
+  RecordWriteHelper(CodeStubAssembler& _casm, Isolate* _iso)
+      : casm(_casm), iso(_iso) {}
+
+  Node* is_marking() {
+    Node* state_addr = casm.ExternalConstant(
+        ExternalReference::incremental_marking_state_address(iso));
+    Node* state = casm.Load(MachineType::Int32(), state_addr);
+    return casm.Int32GreaterThanOrEqual(
+        state, casm.Int32Constant(IncrementalMarking::MARKING));
+  }
+
+  Node* is_compacting() {
+    Node* is_compacting_addr = casm.ExternalConstant(
+        ExternalReference::incremental_marking_is_compacting_address(iso));
+    // apparently, Bool() fires unreachable code assertion
+    return casm.Load(MachineType::Int8(), is_compacting_addr);
+  }
+
+  Node* has_mask(Node* object, int mask) {
+    Node* page =
+        casm.WordAnd(object, casm.IntPtrConstant(~Page::kPageAlignmentMask));
+    Node* flags = casm.Load(MachineType::Pointer(), page,
+                            casm.IntPtrConstant(MemoryChunk::kFlagsOffset));
+    return casm.WordNotEqual(casm.WordAnd(flags, casm.IntPtrConstant(mask)),
+                             casm.IntPtrConstant(0));
+  }
+
+  Node* is_black(Node* object) {
+    Node* bitmap;
+    Node* mask;
+    get_mark_bits(object, &bitmap, &mask);
+    return casm.WordEqual(
+        casm.WordAnd(casm.Load(MachineType::Pointer(), bitmap,
+                               casm.IntPtrConstant(MemoryChunk::kHeaderSize)),
+                     mask),
+        mask);
+  }
+
+  Node* is_white(Node* object) {
+    Node* bitmap;
+    Node* mask;
+    get_mark_bits(object, &bitmap, &mask);
+    return casm.WordEqual(
+        casm.WordAnd(casm.Load(MachineType::Pointer(), bitmap,
+                               casm.IntPtrConstant(MemoryChunk::kHeaderSize)),
+                     mask),
+        casm.IntPtrConstant(0));
+  }
+
+  void get_mark_bits(Node* object, Node** bitmap, Node** mask) {
+    Node* r0;
+    r0 = casm.WordAnd(object, casm.IntPtrConstant(~Page::kPageAlignmentMask));
+
+    int shift =
+        Bitmap::kBitsPerCellLog2 + kPointerSizeLog2 - Bitmap::kBytesPerCellLog2;
+    Node* r1;
+    r1 = casm.WordShr(object, casm.IntPtrConstant(shift));
+    r1 = casm.WordAnd(r1,
+                      casm.IntPtrConstant((Page::kPageAlignmentMask >> shift) &
+                                          ~(Bitmap::kBytesPerCell - 1)));
+    *bitmap = casm.IntPtrAdd(r0, r1);
+    r1 = casm.WordShr(object, casm.IntPtrConstant(kPointerSizeLog2));
+    r1 = casm.WordAnd(r1,
+                      casm.IntPtrConstant((1 << Bitmap::kBitsPerCellLog2) - 1));
+    // it seems that cl is automatically used, so no manual masking is needed
+    // casm.WordAnd(r1, casm.IntPtrConstant((1 << kBitsPerByte) - 1)));
+    *mask = casm.WordShl(casm.IntPtrConstant(3), r1);
+  }
+
+ private:
+  CodeStubAssembler& casm;
+  Isolate* iso;
+};
+
+TF_BUILTIN(RecordWrite, CodeStubAssembler) {
+  Node* object = BitcastTaggedToWord(Parameter(Descriptor::kObject));
+  Node* slot = BitcastTaggedToWord(Parameter(Descriptor::kSlot));
+  Node* iso = BitcastTaggedToWord(Parameter(Descriptor::kIso));
+  Node* function;
+  // for some reason, the compiler isnt happy with None as void type
+  MachineType voidType = MachineType::Int32();
+  RecordWriteHelper rw(*this, isolate());
+
+  Label test_cross_gen(this);
+  Label store_buffer_exit(this), store_buffer_incremental_wb(this);
+  Label incremental_wb(this);
+  Label exit(this);
+
+  Branch(rw.is_marking(), &test_cross_gen, &store_buffer_exit);
+
+  BIND(&test_cross_gen);
+  {
+    Node* value = Load(MachineType::Pointer(), slot);
+    Node* value_in_new_space =
+        rw.has_mask(value, MemoryChunk::kIsInNewSpaceMask);
+    GotoIfNot(value_in_new_space, &incremental_wb);
+
+    Node* object_in_new_space =
+        rw.has_mask(object, MemoryChunk::kIsInNewSpaceMask);
+    GotoIf(object_in_new_space, &incremental_wb);
+
+    Goto(&store_buffer_incremental_wb);
+  }
+
+  BIND(&store_buffer_exit);
+  {
+    Node* store_buffer_top_addr =
+        ExternalConstant(ExternalReference::store_buffer_top(isolate()));
+    Node* store_buffer_top =
+        Load(MachineType::Pointer(), store_buffer_top_addr);
+    StoreNoWriteBarrier(MachineType::PointerRepresentation(), store_buffer_top,
+                        slot);
+    Node* new_store_buffer_top =
+        IntPtrAdd(store_buffer_top, IntPtrConstant(kPointerSize));
+    StoreNoWriteBarrier(MachineType::PointerRepresentation(),
+                        store_buffer_top_addr, new_store_buffer_top);
+
+    Node* test = WordAnd(new_store_buffer_top,
+                         IntPtrConstant(StoreBuffer::kStoreBufferMask));
+
+    Label store_buffer_exit_overflow(this);
+    Branch(WordEqual(test, IntPtrConstant(0)), &store_buffer_exit_overflow,
+           &exit);
+
+    BIND(&store_buffer_exit_overflow);
+    {
+      function = ExternalConstant(
+          ExternalReference::store_buffer_overflow_function(isolate()));
+      CallCFunction1(voidType, MachineType::Pointer(), function, iso);
+      Goto(&exit);
+    }
+  }
+
+  BIND(&store_buffer_incremental_wb);
+  {
+    Node* store_buffer_top_addr =
+        ExternalConstant(ExternalReference::store_buffer_top(isolate()));
+    Node* store_buffer_top =
+        Load(MachineType::Pointer(), store_buffer_top_addr);
+    StoreNoWriteBarrier(MachineType::PointerRepresentation(), store_buffer_top,
+                        slot);
+    Node* new_store_buffer_top =
+        IntPtrAdd(store_buffer_top, IntPtrConstant(kPointerSize));
+    StoreNoWriteBarrier(MachineType::PointerRepresentation(),
+                        store_buffer_top_addr, new_store_buffer_top);
+
+    Node* test = WordAnd(new_store_buffer_top,
+                         IntPtrConstant(StoreBuffer::kStoreBufferMask));
+
+    Label store_buffer_incremental_wb_overflow(this);
+    Branch(WordEqual(test, IntPtrConstant(0)),
+           &store_buffer_incremental_wb_overflow, &incremental_wb);
+
+    BIND(&store_buffer_incremental_wb_overflow);
+    {
+      function = ExternalConstant(
+          ExternalReference::store_buffer_overflow_function(isolate()));
+      CallCFunction1(voidType, MachineType::Pointer(), function, iso);
+      Goto(&incremental_wb);
+    }
+  }
+
+  BIND(&incremental_wb);
+  {
+    Label call_incremental_wb(this);
+
+#ifndef V8_CONCURRENT_MARKING
+    GotoIfNot(rw.is_black(object), &exit);
+#endif
+
+    Label condition_1(this);
+    Label condition_2(this);
+
+    // There are two cases we need to call incremental_wb
+    Node* value = Load(MachineType::Pointer(), slot);
+
+    // 1) value_is_white
+    GotoIf(rw.is_white(value), &call_incremental_wb);
+
+    // 2) is_compacting && value_in_EC && obj_isnt_skip
+    GotoIfNot(rw.is_compacting(), &exit);
+    GotoIfNot(rw.has_mask(value, MemoryChunk::kEvacuationCandidateMask), &exit);
+    GotoIf(rw.has_mask(object, MemoryChunk::kSkipEvacuationSlotsRecordingMask),
+           &exit);
+
+    Goto(&call_incremental_wb);
+
+    BIND(&call_incremental_wb);
+    {
+      function = ExternalConstant(
+          ExternalReference::incremental_marking_record_write_function(
+              isolate()));
+      CallCFunction3(voidType, MachineType::Pointer(), MachineType::Pointer(),
+                     MachineType::Pointer(), function, object, slot, iso);
+      Goto(&exit);
+    }
+  }
+
+  (void)function;
+  (void)iso;
+  (void)object;
+  (void)voidType;
+  BIND(&exit);
+  Return(TrueConstant());
+}
+
 class DeletePropertyBaseAssembler : public CodeStubAssembler {
  public:
   explicit DeletePropertyBaseAssembler(compiler::CodeAssemblerState* state)

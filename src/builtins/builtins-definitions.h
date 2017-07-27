@@ -51,6 +51,7 @@ namespace internal {
   CODE_AGE_LIST_WITH_ARG(DECLARE_CODE_AGE_BUILTIN, ASM)                        \
                                                                                \
   /* Declared first for dependency reasons */                                  \
+  TFS(RecordWrite, kObject, kSlot, kIso)                                       \
   ASM(CompileLazy)                                                             \
   TFC(ToObject, TypeConversion, 1)                                             \
   TFC(FastNewObject, FastNewObject, 1)                                         \
