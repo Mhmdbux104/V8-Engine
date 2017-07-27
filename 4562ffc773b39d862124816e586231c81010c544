@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb9bde8c_7218415f",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-27T16:29:04Z",
+      "side": 1,
+      "message": "Could you make all of these consistent and use main_thread_id_ please (and optionally check that the isolate\u0027s thread equals the main thread id)",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 59
+      },
+      "revId": "4562ffc773b39d862124816e586231c81010c544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef0b7b51_0a2777ad",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-27T16:29:04Z",
+      "side": 1,
+      "message": "Could we just make this two different functions (ShortPrintOnMainThread and ShortPrintOnBackgroundThread) and drop the isolate argument from both (use main_thread_id_ for the DCHECK below).",
+      "range": {
+        "startLine": 573,
+        "startChar": 5,
+        "endLine": 573,
+        "endChar": 56
+      },
+      "revId": "4562ffc773b39d862124816e586231c81010c544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
