@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "4be38a71_eaa5aad5",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-27T11:33:43Z",
+      "side": 1,
+      "message": "Will it fix the indentation of FOR_EACH_GC_COUNTER if you add  \"//\" here?",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce8209e_e1a6c863",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-27T11:33:43Z",
+      "side": 1,
+      "message": "and maybe here as well for future additions.",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118fcaee_1688a4d7",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-27T11:33:43Z",
+      "side": 1,
+      "message": "Maybe GCTracer is a better place for both the constant definition and the check.\nThere you can also do\n  STATIC_ASSERT(0 \u003d\u003d Scope::GC_MC_INCREMENTAL);\nto ensure that nothing was added before.",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56758990_02fd8217",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-27T11:33:43Z",
+      "side": 1,
+      "message": "Same here: //",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1298cabd_c5238d1c",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-27T11:33:43Z",
+      "side": 1,
+      "message": "And here: //",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6573d2ca_984eb632",
         "filename": "src/counters.cc",
         "patchSetId": 5
@@ -13,6 +98,30 @@
       "writtenOn": "2017-07-26T14:07:14Z",
       "side": 1,
       "message": "Igor: Any idea whether we can do better here without an enum? \n\nI guess there is a reason we didn\u0027t use an enum initially.",
+      "range": {
+        "startLine": 492,
+        "startChar": 28,
+        "endLine": 492,
+        "endChar": 44
+      },
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257957c5_401b1f74",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-07-27T11:33:43Z",
+      "side": 1,
+      "message": "I think you can move definition of this constant to the header.\n\nNow I already agree that we should have not used pointers to class members as ids. Maybe we will change that as some point.",
+      "parentUuid": "6573d2ca_984eb632",
       "range": {
         "startLine": 492,
         "startChar": 28,
