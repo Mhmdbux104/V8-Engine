@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fd0b7fe_fa7d2a03",
+        "filename": "src/parsing/parameter-initializer-rewriter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-27T07:30:37Z",
+      "side": 1,
+      "message": "This means we can add the following here, right?\nDCHECK_EQ(prop-\u003evalue()-\u003eAsFunctionLiteral()-\u003escope(),\n          class_literal-\u003escope());",
+      "revId": "be340db9e9aeef9cee84acc9b1ffeeba18e1390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
