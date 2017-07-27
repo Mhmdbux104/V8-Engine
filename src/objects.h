@@ -1957,10 +1957,13 @@ class JSReceiver: public HeapObject {
 
   inline void SetProperties(HeapObject* properties);
 
+  inline void SetHash(int hash);
+  inline int Hash() const;
+
   // There are four possible value for the properties offset.
   // 1) EmptyFixedArray -- This is the standard placeholder.
   //
-  // 2) TODO(gsathya): Smi -- This is the hash code of the object.
+  // 2) Smi -- This is the hash code of the object.
   //
   // 3) PropertyArray - This is similar to a FixedArray but stores
   // the hash code of the object in its length field. This is a fast
@@ -3047,6 +3050,9 @@ class PropertyArray : public HeapObject {
   // doesn't have an existing hash.
   inline void initialize_length(int length);
 
+  inline void SetHash(int hash);
+  inline int Hash() const;
+
   inline Object* get(int index) const;
 
   // Setter that doesn't need write barrier.
@@ -3078,6 +3084,7 @@ class PropertyArray : public HeapObject {
   static const int kLengthMask = 1023;
   static const int kMaxLength = kLengthMask;
   STATIC_ASSERT(kMaxLength > kMaxNumberOfDescriptors);
+  static const int kNoHashSentinel = 0;
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(PropertyArray);
