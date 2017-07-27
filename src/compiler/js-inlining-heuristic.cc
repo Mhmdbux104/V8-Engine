@@ -29,10 +29,12 @@ JSInliningHeuristic::JSInliningHeuristic(Editor* editor, Mode mode,
       inliner_(editor, local_zone, info, jsgraph, source_positions),
       candidates_(local_zone),
       seen_(local_zone),
-      jsgraph_(jsgraph) {
+      jsgraph_(jsgraph),
+      info_(info) {
   // Initialize cumulative_count_ with the size of the current function.
   if (info->shared_info()->HasBytecodeArray()) {
-    cumulative_count_ = info->shared_info()->bytecode_array()->length();
+    original_size_ = cumulative_count_ =
+        info->shared_info()->bytecode_array()->length();
   }
 }
 
@@ -65,7 +67,7 @@ int CollectFunctions(Node* node, Handle<JSFunction>* functions,
   return 0;
 }
 
-bool CanInlineFunction(Handle<SharedFunctionInfo> shared) {
+bool CanInlineFunction(Handle<SharedFunctionInfo> shared, int original_size) {
   // Built-in functions are handled by the JSBuiltinReducer.
   if (shared->HasBuiltinFunctionId()) return false;
 
@@ -81,19 +83,22 @@ bool CanInlineFunction(Handle<SharedFunctionInfo> shared) {
   if (shared->bytecode_array()->length() > FLAG_max_inlined_bytecode_size) {
     return false;
   }
+  USE(original_size);
 
   // Avoid inlining across the boundary of asm.js code.
   if (shared->asm_function()) return false;
   return true;
 }
 
-bool IsSmallInlineFunction(Handle<SharedFunctionInfo> shared) {
+bool IsSmallInlineFunction(Handle<SharedFunctionInfo> shared,
+                           int original_size) {
   // Forcibly inline small functions.
   // Don't forcibly inline functions that weren't compiled yet.
   if (shared->HasBytecodeArray() && shared->bytecode_array()->length() <=
                                         FLAG_max_inlined_bytecode_size_small) {
     return true;
   }
+  USE(original_size);
   return false;
 }
 
@@ -132,11 +137,12 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     if (!shared->force_inline()) {
       force_inline = false;
     }
-    candidate.can_inline_function[i] = CanInlineFunction(shared);
+    candidate.can_inline_function[i] =
+        CanInlineFunction(shared, original_size_);
     if (candidate.can_inline_function[i]) {
       can_inline = true;
     }
-    if (!IsSmallInlineFunction(shared)) {
+    if (!IsSmallInlineFunction(shared, original_size_)) {
       small_inline = false;
     }
   }
@@ -192,8 +198,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
 
   // Forcibly inline small functions here. In the case of polymorphic inlining
   // small_inline is set only when all functions are small.
-  if (small_inline &&
-      cumulative_count_ <= FLAG_max_inlined_bytecode_size_absolute) {
+  if (small_inline) {
     TRACE("Inlining small function(s) at call site #%d:%s\n", node->id(),
           node->op()->mnemonic());
     return InlineCandidate(candidate, true);
@@ -213,7 +218,21 @@ void JSInliningHeuristic::Finalize() {
   // on things that aren't called very often.
   // TODO(bmeurer): Use std::priority_queue instead of std::set here.
   while (!candidates_.empty()) {
-    if (cumulative_count_ > FLAG_max_inlined_bytecode_size_cumulative) return;
+    int limit = original_size_ * FLAG_inline_scale_factor >
+                        FLAG_max_inlined_bytecode_size_absolute
+                    ? FLAG_max_inlined_bytecode_size_absolute
+                    : original_size_ * FLAG_inline_scale_factor;
+    limit = limit < FLAG_max_inlined_bytecode_size_cumulative
+                ? FLAG_max_inlined_bytecode_size_cumulative
+                : limit;
+    if (cumulative_count_ > limit) {
+      USE(info_);
+      // printf("Limit reached: %s %d %d %d\n",
+      //       info_->shared_info()->DebugName()->ToCString().get(),
+      //       original_size_, small_function_count_, cumulative_count_);
+      // PrintCandidates();
+      return;
+    }
     auto i = candidates_.begin();
     Candidate candidate = *i;
     candidates_.erase(i);
@@ -237,6 +256,8 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
     Reduction const reduction = inliner_.ReduceJSCall(node);
     if (reduction.Changed()) {
       cumulative_count_ += shared->bytecode_array()->length();
+      if (force_inline)
+        small_function_count_ += shared->bytecode_array()->length();
     }
     return reduction;
   }
@@ -327,6 +348,9 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
         // make sure we do not resurrect the node.
         node->Kill();
         cumulative_count_ += function->shared()->bytecode_array()->length();
+        if (force_inline)
+          small_function_count_ +=
+              function->shared()->bytecode_array()->length();
       }
     }
   }
