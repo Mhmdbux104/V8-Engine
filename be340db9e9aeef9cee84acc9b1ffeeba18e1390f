@@ -16,6 +16,24 @@
       "revId": "be340db9e9aeef9cee84acc9b1ffeeba18e1390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce79867c_a955e5a8",
+        "filename": "src/parsing/parameter-initializer-rewriter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-07-27T17:14:36Z",
+      "side": 1,
+      "message": "I think that\u0027d be AsFunctionLiteral()-\u003escope()-\u003eouter_scope(), right?",
+      "parentUuid": "6fd0b7fe_fa7d2a03",
+      "revId": "be340db9e9aeef9cee84acc9b1ffeeba18e1390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
