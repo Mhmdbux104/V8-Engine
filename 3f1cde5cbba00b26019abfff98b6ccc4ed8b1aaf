@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "98cef5de_b30da1bf",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-27T10:08:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this is similar to type feedback slot allocation. \n\nFor one thing, the FeedbackVectorSpec object is not only used to set the slots in the ast nodes, but is also used to build the actual FeedbackVectorMetadata object which later constructs the feedback vector. This isn\u0027t required of suspend ids.\n\nSecondly, the FeedbackVectorSpec is an opaque object to the AstNumbering class which it knows nothing about the internals, and only one is used throughout numbering. This SuspendPointSpec is created each time we reserve a suspend id and uses and modifies the suspend_count field held by ast numbering. The suspend_count field is independently used in ast numbering  for setting the suspend ranges on loop nodes.\n\nI don\u0027t see a problem with exposing setters to be used by ast numbering, this happens elsewhere  (e.g., set_osr_id, set_dont_optimize_reason, etc.) and setting additional metadata on ast nodes is exactly the purpose of the ast numbering phase.\n\nRegarding not having a helper, I\u0027m fine with this assuming it is still explicit that multiple suspend ids have been assigned to the node (i.e., doing the code in the comment above in AstNumbering itself - the issue I had with the initial patchset was that it was completely implicit that the node took two ids and that implicit assumption was spread over two files (ast numbering and bytecode generator) with no associated metadata in the ast node itself.",
+      "parentUuid": "2fd14588_add6c6a4",
+      "range": {
+        "startLine": 2234,
+        "startChar": 6,
+        "endLine": 2234,
+        "endChar": 22
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07a33569_bb81bed5",
         "filename": "src/ast/ast.h",
         "patchSetId": 30
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I don\u0027t mind making it consistent with the styleguide, but plenty of examples within v8 of non-const references being passed as parameters to functions, and even a few cases where they\u0027re used as class members (jsregexp.cc, src/heap/, src/wasm/, src/compiler/).\n\nBut alright, 1 `int*` coming up.",
       "parentUuid": "07a33569_bb81bed5",
+      "range": {
+        "startLine": 2236,
+        "startChar": 35,
+        "endLine": 2236,
+        "endChar": 39
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8caffbc2_9aae3ef8",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-27T10:08:46Z",
+      "side": 1,
+      "message": "The only exception I\u0027m aware of is ostream\u0026 to allow it\u0027s \u003c\u003c operator to work correctly without having to deref a pointer. Any other cases are style violations and should be fixed",
+      "parentUuid": "797622e0_d0202431",
       "range": {
         "startLine": 2236,
         "startChar": 35,
