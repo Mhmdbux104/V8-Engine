@@ -2,16 +2,16 @@
 # V8 correctness failure
 # V8 correctness configs: x64,ignition:x64,ignition_turbo
 # V8 correctness sources: f60
-# V8 correctness suppression: 
+# V8 correctness suppression:
 #
 # CHECK
 #
 # Compared x64,ignition with x64,ignition_turbo
 #
 # Flags of x64,ignition:
---abort_on_stack_overflow --expose-gc --allow-natives-syntax --invoke-weak-callbacks --omit-quit --es-staging --random-seed 12345 --turbo-filter=~ --noopt
+--abort_on_stack_or_string_length_overflow --expose-gc --allow-natives-syntax --invoke-weak-callbacks --omit-quit --es-staging --random-seed 12345 --turbo-filter=~ --noopt
 # Flags of x64,ignition_turbo:
---abort_on_stack_overflow --expose-gc --allow-natives-syntax --invoke-weak-callbacks --omit-quit --es-staging --random-seed 12345
+--abort_on_stack_or_string_length_overflow --expose-gc --allow-natives-syntax --invoke-weak-callbacks --omit-quit --es-staging --random-seed 12345
 #
 # Difference:
 - unknown
