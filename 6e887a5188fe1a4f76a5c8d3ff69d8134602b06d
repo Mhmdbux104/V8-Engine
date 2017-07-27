@@ -229,6 +229,30 @@
       "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5aa8c2_9bddf254",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-07-27T14:56:05Z",
+      "side": 1,
+      "message": "Could you elaborate? I am not really following. Currently, they are called in `src/assembler.cc` via `isolate-\u003eheap()-\u003eincremental_marking()-\u003e...`.",
+      "parentUuid": "9673bea9_7e29194b",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
