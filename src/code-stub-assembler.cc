@@ -906,7 +906,7 @@ Node* CodeStubAssembler::AllocateRawDoubleAligned(Node* size_in_bytes,
 Node* CodeStubAssembler::AllocateInNewSpace(Node* size_in_bytes,
                                             AllocationFlags flags) {
   DCHECK(flags == kNone || flags == kDoubleAlignment);
-  CSA_ASSERT(this, IsRegularHeapObjectSize(size_in_bytes));
+  CSA_ASSERT_WORD_PRED(this, IsRegularHeapObjectSize, size_in_bytes);
   return Allocate(size_in_bytes, flags);
 }
 
@@ -1137,7 +1137,7 @@ Node* CodeStubAssembler::LoadElements(Node* object) {
 }
 
 Node* CodeStubAssembler::LoadJSArrayLength(Node* array) {
-  CSA_ASSERT(this, IsJSArray(array));
+  CSA_ASSERT_PRED(this, IsJSArray, array);
   return LoadObjectField(array, JSArray::kLengthOffset);
 }
 
@@ -1186,7 +1186,7 @@ Node* CodeStubAssembler::LoadMapPrototype(Node* map) {
 
 Node* CodeStubAssembler::LoadMapPrototypeInfo(Node* map,
                                               Label* if_no_proto_info) {
-  CSA_ASSERT(this, IsMap(map));
+  CSA_ASSERT_PRED(this, IsMap, map);
   Node* prototype_info =
       LoadObjectField(map, Map::kTransitionsOrPrototypeInfoOffset);
   GotoIf(TaggedIsSmi(prototype_info), if_no_proto_info);
@@ -1247,7 +1247,7 @@ Node* CodeStubAssembler::LoadMapConstructor(Node* map) {
 }
 
 Node* CodeStubAssembler::LoadNameHashField(Node* name) {
-  CSA_ASSERT(this, IsName(name));
+  CSA_ASSERT_PRED(this, IsName, name);
   return LoadObjectField(name, Name::kHashFieldOffset, MachineType::Uint32());
 }
 
@@ -1261,12 +1261,12 @@ Node* CodeStubAssembler::LoadNameHash(Node* name, Label* if_hash_not_computed) {
 }
 
 Node* CodeStubAssembler::LoadStringLength(Node* object) {
-  CSA_ASSERT(this, IsString(object));
+  CSA_ASSERT_PRED(this, IsString, object);
   return LoadObjectField(object, String::kLengthOffset);
 }
 
 Node* CodeStubAssembler::PointerToSeqStringData(Node* seq_string) {
-  CSA_ASSERT(this, IsString(seq_string));
+  CSA_ASSERT_PRED(this, IsString, seq_string);
   CSA_ASSERT(this,
              IsSequentialStringInstanceType(LoadInstanceType(seq_string)));
   STATIC_ASSERT(SeqOneByteString::kHeaderSize == SeqTwoByteString::kHeaderSize);
@@ -1276,7 +1276,7 @@ Node* CodeStubAssembler::PointerToSeqStringData(Node* seq_string) {
 }
 
 Node* CodeStubAssembler::LoadJSValueValue(Node* object) {
-  CSA_ASSERT(this, IsJSValue(object));
+  CSA_ASSERT_PRED(this, IsJSValue, object);
   return LoadObjectField(object, JSValue::kValueOffset);
 }
 
@@ -1286,7 +1286,7 @@ Node* CodeStubAssembler::LoadWeakCellValueUnchecked(Node* weak_cell) {
 }
 
 Node* CodeStubAssembler::LoadWeakCellValue(Node* weak_cell, Label* if_cleared) {
-  CSA_ASSERT(this, IsWeakCell(weak_cell));
+  CSA_ASSERT_PRED(this, IsWeakCell, weak_cell);
   Node* value = LoadWeakCellValueUnchecked(weak_cell);
   if (if_cleared != nullptr) {
     GotoIf(WordEqual(value, IntPtrConstant(0)), if_cleared);
@@ -1406,7 +1406,7 @@ Node* CodeStubAssembler::LoadFixedDoubleArrayElement(
     int additional_offset, ParameterMode parameter_mode, Label* if_hole) {
   CSA_SLOW_ASSERT(this, IsFixedDoubleArray(object));
   CSA_SLOW_ASSERT(this, MatchesParameterMode(index_node, parameter_mode));
-  CSA_ASSERT(this, IsFixedDoubleArray(object));
+  CSA_ASSERT_PRED(this, IsFixedDoubleArray, object);
   int32_t header_size =
       FixedDoubleArray::kHeaderSize + additional_offset - kHeapObjectTag;
   Node* offset = ElementOffsetFromIndex(index_node, HOLEY_DOUBLE_ELEMENTS,
@@ -1479,8 +1479,8 @@ Node* CodeStubAssembler::LoadNativeContext(Node* context) {
 
 Node* CodeStubAssembler::LoadJSArrayElementsMap(Node* kind,
                                                 Node* native_context) {
-  CSA_ASSERT(this, IsFastElementsKind(kind));
-  CSA_ASSERT(this, IsNativeContext(native_context));
+  CSA_ASSERT_WORD32_PRED(this, IsFastElementsKind, kind);
+  CSA_ASSERT_PRED(this, IsNativeContext, native_context);
   Node* offset = IntPtrAdd(IntPtrConstant(Context::FIRST_JS_ARRAY_MAP_SLOT),
                            ChangeInt32ToIntPtr(kind));
   return LoadContextElement(native_context, offset);
@@ -1488,14 +1488,14 @@ Node* CodeStubAssembler::LoadJSArrayElementsMap(Node* kind,
 
 Node* CodeStubAssembler::LoadJSArrayElementsMap(ElementsKind kind,
                                                 Node* native_context) {
-  CSA_ASSERT(this, IsNativeContext(native_context));
+  CSA_ASSERT_PRED(this, IsNativeContext, native_context);
   return LoadContextElement(native_context, Context::ArrayMapIndex(kind));
 }
 
 Node* CodeStubAssembler::LoadJSFunctionPrototype(Node* function,
                                                  Label* if_bailout) {
-  CSA_ASSERT(this, TaggedIsNotSmi(function));
-  CSA_ASSERT(this, IsJSFunction(function));
+  CSA_ASSERT_PRED(this, TaggedIsNotSmi, function);
+  CSA_ASSERT_PRED(this, IsJSFunction, function);
   CSA_ASSERT(this, IsClearWord32(LoadMapBitField(LoadMap(function)),
                                  1 << Map::kHasNonInstancePrototype));
   Node* proto_or_map =
@@ -1603,7 +1603,7 @@ Node* CodeStubAssembler::StoreFixedArrayElement(Node* object, Node* index_node,
 
 Node* CodeStubAssembler::StoreFixedDoubleArrayElement(
     Node* object, Node* index_node, Node* value, ParameterMode parameter_mode) {
-  CSA_ASSERT(this, IsFixedDoubleArray(object));
+  CSA_ASSERT_PRED(this, IsFixedDoubleArray, object);
   CSA_SLOW_ASSERT(this, MatchesParameterMode(index_node, parameter_mode));
   Node* offset =
       ElementOffsetFromIndex(index_node, PACKED_DOUBLE_ELEMENTS, parameter_mode,
@@ -1987,9 +1987,9 @@ Node* CodeStubAssembler::AllocateSeqTwoByteString(Node* context, Node* length,
 Node* CodeStubAssembler::AllocateSlicedString(
     Heap::RootListIndex map_root_index, Node* length, Node* parent,
     Node* offset) {
-  CSA_ASSERT(this, IsString(parent));
-  CSA_ASSERT(this, TaggedIsSmi(length));
-  CSA_ASSERT(this, TaggedIsSmi(offset));
+  CSA_ASSERT_PRED(this, IsString, parent);
+  CSA_ASSERT_PRED(this, TaggedIsSmi, length);
+  CSA_ASSERT_PRED(this, TaggedIsSmi, offset);
   Node* result = Allocate(SlicedString::kSize);
   DCHECK(Heap::RootIsImmortalImmovable(map_root_index));
   StoreMapNoWriteBarrier(result, map_root_index);
@@ -2022,9 +2022,9 @@ Node* CodeStubAssembler::AllocateConsString(Heap::RootListIndex map_root_index,
                                             Node* length, Node* first,
                                             Node* second,
                                             AllocationFlags flags) {
-  CSA_ASSERT(this, IsString(first));
-  CSA_ASSERT(this, IsString(second));
-  CSA_ASSERT(this, TaggedIsSmi(length));
+  CSA_ASSERT_PRED(this, IsString, first);
+  CSA_ASSERT_PRED(this, IsString, second);
+  CSA_ASSERT_PRED(this, TaggedIsSmi, length);
   Node* result = Allocate(ConsString::kSize, flags);
   DCHECK(Heap::RootIsImmortalImmovable(map_root_index));
   StoreMapNoWriteBarrier(result, map_root_index);
@@ -2063,10 +2063,10 @@ Node* CodeStubAssembler::AllocateTwoByteConsString(Node* length, Node* first,
 
 Node* CodeStubAssembler::NewConsString(Node* context, Node* length, Node* left,
                                        Node* right, AllocationFlags flags) {
-  CSA_ASSERT(this, IsFixedArray(context));
-  CSA_ASSERT(this, IsString(left));
-  CSA_ASSERT(this, IsString(right));
-  CSA_ASSERT(this, TaggedIsSmi(length));
+  CSA_ASSERT_PRED(this, IsFixedArray, context);
+  CSA_ASSERT_PRED(this, IsString, left);
+  CSA_ASSERT_PRED(this, IsString, right);
+  CSA_ASSERT_PRED(this, TaggedIsSmi, length);
   // Added string can be a cons string.
   Comment("Allocating ConsString");
   Node* left_instance_type = LoadInstanceType(left);
@@ -2119,10 +2119,10 @@ Node* CodeStubAssembler::NewConsString(Node* context, Node* length, Node* left,
 
 Node* CodeStubAssembler::AllocateRegExpResult(Node* context, Node* length,
                                               Node* index, Node* input) {
-  CSA_ASSERT(this, IsFixedArray(context));
-  CSA_ASSERT(this, TaggedIsSmi(index));
-  CSA_ASSERT(this, TaggedIsSmi(length));
-  CSA_ASSERT(this, IsString(input));
+  CSA_ASSERT_PRED(this, IsFixedArray, context);
+  CSA_ASSERT_PRED(this, TaggedIsSmi, index);
+  CSA_ASSERT_PRED(this, TaggedIsSmi, length);
+  CSA_ASSERT_PRED(this, IsString, input);
 
 #ifdef DEBUG
   Node* const max_length = SmiConstant(JSArray::kInitialMaxFastElementArray);
@@ -2178,7 +2178,7 @@ Node* CodeStubAssembler::AllocateNameDictionary(Node* at_least_space_for) {
 }
 
 Node* CodeStubAssembler::AllocateNameDictionaryWithCapacity(Node* capacity) {
-  CSA_ASSERT(this, WordIsPowerOfTwo(capacity));
+  CSA_ASSERT_WORD_PRED(this, WordIsPowerOfTwo, capacity);
   Node* length = EntryToIndex<NameDictionary>(capacity);
   Node* store_size = IntPtrAdd(TimesPointerSize(length),
                                IntPtrConstant(NameDictionary::kHeaderSize));
@@ -2218,7 +2218,7 @@ Node* CodeStubAssembler::AllocateNameDictionaryWithCapacity(Node* capacity) {
 
 Node* CodeStubAssembler::CopyNameDictionary(Node* dictionary,
                                             Label* large_object_fallback) {
-  CSA_ASSERT(this, IsHashTable(dictionary));
+  CSA_ASSERT_PRED(this, IsHashTable, dictionary);
   Comment("Copy boilerplate property dict");
   Node* capacity = SmiUntag(GetCapacity<NameDictionary>(dictionary));
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(capacity, IntPtrConstant(0)));
@@ -2235,7 +2235,7 @@ Node* CodeStubAssembler::CopyNameDictionary(Node* dictionary,
 Node* CodeStubAssembler::AllocateJSObjectFromMap(Node* map, Node* properties,
                                                  Node* elements,
                                                  AllocationFlags flags) {
-  CSA_ASSERT(this, IsMap(map));
+  CSA_ASSERT_PRED(this, IsMap, map);
   Node* size = TimesPointerSize(LoadMapInstanceSize(map));
   Node* object = AllocateInNewSpace(size, flags);
   StoreMapNoWriteBarrier(object, map);
@@ -2264,7 +2264,7 @@ void CodeStubAssembler::InitializeJSObjectFromMap(Node* object, Node* map,
     StoreObjectFieldRoot(object, JSObject::kElementsOffset,
                          Heap::kEmptyFixedArrayRootIndex);
   } else {
-    CSA_ASSERT(this, IsFixedArray(elements));
+    CSA_ASSERT_PRED(this, IsFixedArray, elements);
     StoreObjectFieldNoWriteBarrier(object, JSObject::kElementsOffset, elements);
   }
   InitializeJSObjectBody(object, map, size, JSObject::kHeaderSize);
@@ -2289,8 +2289,8 @@ void CodeStubAssembler::StoreFieldsNoWriteBarrier(Node* start_address,
                                                   Node* end_address,
                                                   Node* value) {
   Comment("StoreFieldsNoWriteBarrier");
-  CSA_ASSERT(this, WordIsWordAligned(start_address));
-  CSA_ASSERT(this, WordIsWordAligned(end_address));
+  CSA_ASSERT_WORD_PRED(this, WordIsWordAligned, start_address);
+  CSA_ASSERT_WORD_PRED(this, WordIsWordAligned, end_address);
   BuildFastLoop(start_address, end_address,
                 [this, value](Node* current) {
                   StoreNoWriteBarrier(MachineRepresentation::kTagged, current,
@@ -3209,7 +3209,7 @@ Node* CodeStubAssembler::ChangeNumberToIntPtr(Node* value) {
   Label smi(this), done(this, &result);
   GotoIf(TaggedIsSmi(value), &smi);
 
-  CSA_ASSERT(this, IsHeapNumber(value));
+  CSA_ASSERT_PRED(this, IsHeapNumber, value);
   result.Bind(ChangeFloat64ToUintPtr(LoadHeapNumberValue(value)));
   Goto(&done);
 
@@ -3391,17 +3391,17 @@ Node* CodeStubAssembler::IsDictionaryMap(Node* map) {
 }
 
 Node* CodeStubAssembler::IsCallableMap(Node* map) {
-  CSA_ASSERT(this, IsMap(map));
+  CSA_ASSERT_PRED(this, IsMap, map);
   return IsSetWord32(LoadMapBitField(map), 1 << Map::kIsCallable);
 }
 
 Node* CodeStubAssembler::IsDeprecatedMap(Node* map) {
-  CSA_ASSERT(this, IsMap(map));
+  CSA_ASSERT_PRED(this, IsMap, map);
   return IsSetWord32<Map::Deprecated>(LoadMapBitField3(map));
 }
 
 Node* CodeStubAssembler::IsUndetectableMap(Node* map) {
-  CSA_ASSERT(this, IsMap(map));
+  CSA_ASSERT_PRED(this, IsMap, map);
   return IsSetWord32(LoadMapBitField(map), 1 << Map::kIsUndetectable);
 }
 
@@ -3410,7 +3410,7 @@ Node* CodeStubAssembler::IsCallable(Node* object) {
 }
 
 Node* CodeStubAssembler::IsConstructorMap(Node* map) {
-  CSA_ASSERT(this, IsMap(map));
+  CSA_ASSERT_PRED(this, IsMap, map);
   return IsSetWord32(LoadMapBitField(map), 1 << Map::kIsConstructor);
 }
 
@@ -3430,35 +3430,35 @@ Node* CodeStubAssembler::IsStringInstanceType(Node* instance_type) {
 }
 
 Node* CodeStubAssembler::IsOneByteStringInstanceType(Node* instance_type) {
-  CSA_ASSERT(this, IsStringInstanceType(instance_type));
+  CSA_ASSERT_WORD32_PRED(this, IsStringInstanceType, instance_type);
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringEncodingMask)),
       Int32Constant(kOneByteStringTag));
 }
 
 Node* CodeStubAssembler::IsSequentialStringInstanceType(Node* instance_type) {
-  CSA_ASSERT(this, IsStringInstanceType(instance_type));
+  CSA_ASSERT_WORD32_PRED(this, IsStringInstanceType, instance_type);
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
       Int32Constant(kSeqStringTag));
 }
 
 Node* CodeStubAssembler::IsConsStringInstanceType(Node* instance_type) {
-  CSA_ASSERT(this, IsStringInstanceType(instance_type));
+  CSA_ASSERT_WORD32_PRED(this, IsStringInstanceType, instance_type);
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
       Int32Constant(kConsStringTag));
 }
 
 Node* CodeStubAssembler::IsIndirectStringInstanceType(Node* instance_type) {
-  CSA_ASSERT(this, IsStringInstanceType(instance_type));
+  CSA_ASSERT_WORD32_PRED(this, IsStringInstanceType, instance_type);
   STATIC_ASSERT(kIsIndirectStringMask == 0x1);
   STATIC_ASSERT(kIsIndirectStringTag == 0x1);
   return Word32And(instance_type, Int32Constant(kIsIndirectStringMask));
 }
 
 Node* CodeStubAssembler::IsExternalStringInstanceType(Node* instance_type) {
-  CSA_ASSERT(this, IsStringInstanceType(instance_type));
+  CSA_ASSERT_WORD32_PRED(this, IsStringInstanceType, instance_type);
   return Word32Equal(
       Word32And(instance_type, Int32Constant(kStringRepresentationMask)),
       Int32Constant(kExternalStringTag));
@@ -3466,7 +3466,7 @@ Node* CodeStubAssembler::IsExternalStringInstanceType(Node* instance_type) {
 
 Node* CodeStubAssembler::IsShortExternalStringInstanceType(
     Node* instance_type) {
-  CSA_ASSERT(this, IsStringInstanceType(instance_type));
+  CSA_ASSERT_WORD32_PRED(this, IsStringInstanceType, instance_type);
   STATIC_ASSERT(kShortExternalStringTag != 0);
   return IsSetWord32(instance_type, kShortExternalStringMask);
 }
@@ -3491,7 +3491,7 @@ Node* CodeStubAssembler::IsNullOrJSReceiver(Node* object) {
 
 Node* CodeStubAssembler::IsJSObjectMap(Node* map) {
   STATIC_ASSERT(LAST_JS_OBJECT_TYPE == LAST_TYPE);
-  CSA_ASSERT(this, IsMap(map));
+  CSA_ASSERT_PRED(this, IsMap, map);
   return Int32GreaterThanOrEqual(LoadMapInstanceType(map),
                                  Int32Constant(FIRST_JS_OBJECT_TYPE));
 }
@@ -3712,7 +3712,7 @@ Node* CodeStubAssembler::IsNumber(Node* object) {
 }
 
 Node* CodeStubAssembler::IsNumberNormalized(Node* number) {
-  CSA_ASSERT(this, IsNumber(number));
+  CSA_ASSERT_PRED(this, IsNumber, number);
 
   VARIABLE(var_result, MachineRepresentation::kWord32, Int32Constant(1));
   Label out(this);
@@ -3735,7 +3735,7 @@ Node* CodeStubAssembler::IsNumberNormalized(Node* number) {
 }
 
 Node* CodeStubAssembler::IsNumberPositive(Node* number) {
-  CSA_ASSERT(this, IsNumber(number));
+  CSA_ASSERT_PRED(this, IsNumber, number);
   Node* const float_zero = Float64Constant(0.);
   return Select(TaggedIsSmi(number),
                 [=] { return TaggedIsPositiveSmi(number); },
@@ -3749,7 +3749,7 @@ Node* CodeStubAssembler::IsNumberPositive(Node* number) {
 Node* CodeStubAssembler::StringCharCodeAt(Node* string, Node* index,
                                           ParameterMode parameter_mode) {
   CSA_ASSERT(this, MatchesParameterMode(index, parameter_mode));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT_PRED(this, IsString, string);
 
   // Translate the {index} into a Word.
   index = ParameterToWord(index, parameter_mode);
@@ -3913,8 +3913,8 @@ Node* CodeStubAssembler::SubString(Node* context, Node* string, Node* from,
   Label end(this), runtime(this);
 
   // Make sure first argument is a string.
-  CSA_ASSERT(this, TaggedIsNotSmi(string));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT_PRED(this, TaggedIsNotSmi, string);
+  CSA_ASSERT_PRED(this, IsString, string);
 
   // Make sure that both from and to are non-negative smis.
 
@@ -3922,8 +3922,8 @@ Node* CodeStubAssembler::SubString(Node* context, Node* string, Node* from,
     GotoIfNot(TaggedIsPositiveSmi(from), &runtime);
     GotoIfNot(TaggedIsPositiveSmi(to), &runtime);
   } else {
-    CSA_ASSERT(this, TaggedIsPositiveSmi(from));
-    CSA_ASSERT(this, TaggedIsPositiveSmi(to));
+    CSA_ASSERT_PRED(this, TaggedIsPositiveSmi, from);
+    CSA_ASSERT_PRED(this, TaggedIsPositiveSmi, to);
   }
 
   Node* const substr_length = SmiSub(to, from);
@@ -4065,8 +4065,8 @@ ToDirectStringAssembler::ToDirectStringAssembler(
       var_offset_(this, MachineType::PointerRepresentation()),
       var_is_external_(this, MachineRepresentation::kWord32),
       flags_(flags) {
-  CSA_ASSERT(this, TaggedIsNotSmi(string));
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT_PRED(this, TaggedIsNotSmi, string);
+  CSA_ASSERT_PRED(this, IsString, string);
 
   var_string_.Bind(string);
   var_offset_.Bind(IntPtrConstant(0));
@@ -4205,7 +4205,7 @@ void CodeStubAssembler::BranchIfCanDerefIndirectString(Node* string,
                                                        Node* instance_type,
                                                        Label* can_deref,
                                                        Label* cannot_deref) {
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT_PRED(this, IsString, string);
   Node* representation =
       Word32And(instance_type, Int32Constant(kStringRepresentationMask));
   GotoIf(Word32Equal(representation, Int32Constant(kThinStringTag)), can_deref);
@@ -4295,8 +4295,8 @@ Node* CodeStubAssembler::StringAdd(Node* context, Node* left, Node* right,
 
   BIND(&cons);
   {
-    CSA_ASSERT(this, TaggedIsSmi(left_length));
-    CSA_ASSERT(this, TaggedIsSmi(right_length));
+    CSA_ASSERT_PRED(this, TaggedIsSmi, left_length);
+    CSA_ASSERT_PRED(this, TaggedIsSmi, right_length);
     Node* new_length = SmiAdd(left_length, right_length);
 
     // If new length is greater than String::kMaxLength, goto runtime to
@@ -5200,8 +5200,8 @@ Node* CodeStubAssembler::LoadName<NameDictionary>(Node* key) {
 
 template <>
 Node* CodeStubAssembler::LoadName<GlobalDictionary>(Node* key) {
-  CSA_ASSERT(this, IsPropertyCell(key));
-  CSA_ASSERT(this, IsNotTheHole(key));
+  CSA_ASSERT_PRED(this, IsPropertyCell, key);
+  CSA_ASSERT_PRED(this, IsNotTheHole, key);
   return LoadObjectField(key, PropertyCell::kNameOffset);
 }
 
@@ -5212,7 +5212,7 @@ void CodeStubAssembler::NameDictionaryLookup(Node* dictionary,
                                              Label* if_not_found,
                                              int inlined_probes,
                                              LookupMode mode) {
-  CSA_ASSERT(this, IsDictionary(dictionary));
+  CSA_ASSERT_PRED(this, IsDictionary, dictionary);
   DCHECK_EQ(MachineType::PointerRepresentation(), var_name_index->rep());
   DCHECK_IMPLIES(mode == kFindInsertionIndex,
                  inlined_probes == 0 && if_found == nullptr);
@@ -5308,7 +5308,7 @@ void CodeStubAssembler::NumberDictionaryLookup(Node* dictionary,
                                                Label* if_found,
                                                Variable* var_entry,
                                                Label* if_not_found) {
-  CSA_ASSERT(this, IsDictionary(dictionary));
+  CSA_ASSERT_PRED(this, IsDictionary, dictionary);
   DCHECK_EQ(MachineType::PointerRepresentation(), var_entry->rep());
   Comment("NumberDictionaryLookup");
 
@@ -5827,7 +5827,7 @@ void CodeStubAssembler::LoadPropertyFromNameDictionary(Node* dictionary,
                                                        Variable* var_details,
                                                        Variable* var_value) {
   Comment("LoadPropertyFromNameDictionary");
-  CSA_ASSERT(this, IsDictionary(dictionary));
+  CSA_ASSERT_PRED(this, IsDictionary, dictionary);
 
   var_details->Bind(
       LoadDetailsByKeyIndex<NameDictionary>(dictionary, name_index));
@@ -5842,10 +5842,10 @@ void CodeStubAssembler::LoadPropertyFromGlobalDictionary(Node* dictionary,
                                                          Variable* var_value,
                                                          Label* if_deleted) {
   Comment("[ LoadPropertyFromGlobalDictionary");
-  CSA_ASSERT(this, IsDictionary(dictionary));
+  CSA_ASSERT_PRED(this, IsDictionary, dictionary);
 
   Node* property_cell = LoadFixedArrayElement(dictionary, name_index);
-  CSA_ASSERT(this, IsPropertyCell(property_cell));
+  CSA_ASSERT_PRED(this, IsPropertyCell, property_cell);
 
   Node* value = LoadObjectField(property_cell, PropertyCell::kValueOffset);
   GotoIf(WordEqual(value, TheHoleConstant()), if_deleted);
@@ -5900,8 +5900,8 @@ Node* CodeStubAssembler::CallGetterIfAccessor(Node* value, Node* details,
   BIND(&if_accessor_info);
   {
     Node* accessor_info = value;
-    CSA_ASSERT(this, IsAccessorInfo(value));
-    CSA_ASSERT(this, TaggedIsNotSmi(receiver));
+    CSA_ASSERT_PRED(this, IsAccessorInfo, value);
+    CSA_ASSERT_PRED(this, TaggedIsNotSmi, receiver);
     Label if_array(this), if_function(this), if_value(this);
 
     // Dispatch based on {receiver} instance type.
@@ -6258,7 +6258,7 @@ void CodeStubAssembler::TryPrototypeChainLookup(
 
 Node* CodeStubAssembler::HasInPrototypeChain(Node* context, Node* object,
                                              Node* prototype) {
-  CSA_ASSERT(this, TaggedIsNotSmi(object));
+  CSA_ASSERT_PRED(this, TaggedIsNotSmi, object);
   VARIABLE(var_result, MachineRepresentation::kTagged);
   Label return_false(this), return_true(this),
       return_runtime(this, Label::kDeferred), return_result(this);
@@ -6295,7 +6295,7 @@ Node* CodeStubAssembler::HasInPrototypeChain(Node* context, Node* object,
     GotoIf(WordEqual(object_prototype, prototype), &return_true);
 
     // Continue with the prototype.
-    CSA_ASSERT(this, TaggedIsNotSmi(object_prototype));
+    CSA_ASSERT_PRED(this, TaggedIsNotSmi, object_prototype);
     var_object_map.Bind(LoadMap(object_prototype));
     Goto(&loop);
   }
@@ -6559,7 +6559,7 @@ Node* CodeStubAssembler::EmitKeyedSloppyArguments(Node* receiver, Node* key,
 
   BIND(&if_mapped);
   {
-    CSA_ASSERT(this, TaggedIsSmi(mapped_index));
+    CSA_ASSERT_PRED(this, TaggedIsSmi, mapped_index);
     mapped_index = SmiUntag(mapped_index);
     Node* the_context = LoadFixedArrayElement(elements, 0);
     // Assert that we can use LoadFixedArrayElement/StoreFixedArrayElement
@@ -7329,7 +7329,7 @@ void CodeStubAssembler::BranchIfNumericRelationalComparison(
 
     BIND(&if_rhsisnotsmi);
     {
-      CSA_ASSERT(this, IsHeapNumber(rhs));
+      CSA_ASSERT_PRED(this, IsHeapNumber, rhs);
       // Convert the {lhs} and {rhs} to floating point values, and
       // perform a floating point comparison.
       var_fcmp_lhs.Bind(SmiToFloat64(lhs));
@@ -7340,7 +7340,7 @@ void CodeStubAssembler::BranchIfNumericRelationalComparison(
 
   BIND(&if_lhsisnotsmi);
   {
-    CSA_ASSERT(this, IsHeapNumber(lhs));
+    CSA_ASSERT_PRED(this, IsHeapNumber, lhs);
 
     // Check if {rhs} is a Smi or a HeapObject.
     Label if_rhsissmi(this), if_rhsisnotsmi(this);
@@ -7357,7 +7357,7 @@ void CodeStubAssembler::BranchIfNumericRelationalComparison(
 
     BIND(&if_rhsisnotsmi);
     {
-      CSA_ASSERT(this, IsHeapNumber(rhs));
+      CSA_ASSERT_PRED(this, IsHeapNumber, rhs);
 
       // Convert the {lhs} and {rhs} to floating point values, and
       // perform a floating point comparison.
@@ -8956,7 +8956,7 @@ Node* CodeStubAssembler::Typeof(Node* value) {
 
 Node* CodeStubAssembler::GetSuperConstructor(Node* active_function,
                                              Node* context) {
-  CSA_ASSERT(this, IsJSFunction(active_function));
+  CSA_ASSERT_PRED(this, IsJSFunction, active_function);
 
   Label is_not_constructor(this, Label::kDeferred), out(this);
   VARIABLE(result, MachineRepresentation::kTagged);
@@ -9095,7 +9095,7 @@ Node* CodeStubAssembler::NumberInc(Node* value) {
 
   BIND(&if_isnotsmi);
   {
-    CSA_ASSERT(this, IsHeapNumber(value));
+    CSA_ASSERT_PRED(this, IsHeapNumber, value);
 
     // Load the HeapNumber value.
     var_finc_value.Bind(LoadHeapNumberValue(value));
@@ -9146,7 +9146,7 @@ Node* CodeStubAssembler::NumberDec(Node* value) {
 
   BIND(&if_isnotsmi);
   {
-    CSA_ASSERT(this, IsHeapNumber(value));
+    CSA_ASSERT_PRED(this, IsHeapNumber, value);
 
     // Load the HeapNumber value.
     var_fdec_value.Bind(LoadHeapNumberValue(value));
@@ -9213,7 +9213,7 @@ Node* CodeStubAssembler::CreateArrayIterator(Node* array, Node* array_map,
                  Context::UINT8_ARRAY_KEY_VALUE_ITERATOR_MAP_INDEX));
 
   // Assert: Type(array) is Object
-  CSA_ASSERT(this, IsJSReceiverInstanceType(array_type));
+  CSA_ASSERT_WORD32_PRED(this, IsJSReceiverInstanceType, array_type);
 
   VARIABLE(var_result, MachineRepresentation::kTagged);
   VARIABLE(var_map_index, MachineType::PointerRepresentation());
@@ -9385,7 +9385,7 @@ Node* CodeStubAssembler::AllocateJSArrayIterator(Node* array, Node* array_map,
 
 Node* CodeStubAssembler::AllocateJSIteratorResult(Node* context, Node* value,
                                                   Node* done) {
-  CSA_ASSERT(this, IsBoolean(done));
+  CSA_ASSERT_PRED(this, IsBoolean, done);
   Node* native_context = LoadNativeContext(context);
   Node* map =
       LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX);
@@ -9562,7 +9562,7 @@ Node* CodeStubAssembler::IsFastElementsKind(Node* elements_kind) {
 }
 
 Node* CodeStubAssembler::IsHoleyFastElementsKind(Node* elements_kind) {
-  CSA_ASSERT(this, IsFastElementsKind(elements_kind));
+  CSA_ASSERT_WORD32_PRED(this, IsFastElementsKind, elements_kind);
 
   STATIC_ASSERT(HOLEY_SMI_ELEMENTS == (PACKED_SMI_ELEMENTS | 1));
   STATIC_ASSERT(HOLEY_ELEMENTS == (PACKED_ELEMENTS | 1));
