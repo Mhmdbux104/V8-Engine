@@ -946,7 +946,7 @@
     var old_source = script.source;
     var diff = CompareStrings(old_source, new_source);
     return ApplyPatchMultiChunk(script, diff, new_source, preview_only,
-        change_log);
+        change_log || []);
   }
 
   function CompareStrings(s1, s2) {
@@ -1047,6 +1047,11 @@
     CompareStrings: CompareStrings,
     ApplySingleChunkPatch: ApplySingleChunkPatch
   };
+
+  // Functions needed by the debugger runtime.
+  utils.InstallConstants(utils, [
+    "SetScriptSource", LiveEdit.SetScriptSource,
+  ]);
 
   global.Debug.LiveEdit = LiveEdit;
 
