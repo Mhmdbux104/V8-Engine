@@ -25,6 +25,10 @@
 namespace v8 {
 namespace internal {
 
+int Assembler::optimization_stage_ = kDisabled;
+int Assembler::next_id_ = 0;
+std::vector<std::vector<uint32_t>> Assembler::all_instance_farjmp_bitmaps_;
+
 // -----------------------------------------------------------------------------
 // Implementation of CpuFeatures
 
@@ -326,7 +330,21 @@ Assembler::Assembler(IsolateData isolate_data, void* buffer, int buffer_size)
   }
 #endif
 
+  if (optimization_stage_ != kDisabled) {
+    farjmp_num_ = 0;
+    id_ = next_id_++;
+    if (optimization_stage_ == kCollection) {
+      all_instance_farjmp_bitmaps_.push_back(std::vector<uint32_t>());
+    }
+  }
+
   reloc_info_writer.Reposition(buffer_ + buffer_size_, pc_);
+}
+
+void Assembler::set_snapshot_optimization(OptimizationStage stage) {
+  CHECK(stage == kDisabled || stage == kCollection || stage == kOptimization);
+  optimization_stage_ = stage;
+  next_id_ = 0;
 }
 
 void Assembler::GetCode(Isolate* isolate, CodeDesc* desc) {
@@ -347,12 +365,30 @@ void Assembler::GetCode(Isolate* isolate, CodeDesc* desc) {
   desc->constant_pool_size = 0;
   desc->unwinding_info_size = 0;
   desc->unwinding_info = nullptr;
+
+  if (optimization_stage_ == kCollection) {
+    auto& bitmap = all_instance_farjmp_bitmaps_[id_];
+    int num = static_cast<int>(farjmp_positions_.size());
+    if (num && bitmap.empty()) {
+      bitmap.resize((num + 31) / 32, 0);
+
+      for (int i = 0; i < num; i++) {
+        if (is_optimizable_farjmp(i)) {
+          bitmap[i / 32] |= 1 << (i & 31);
+        }
+      }
+    }
+  }
 }
 
 
 void Assembler::Align(int m) {
   DCHECK(base::bits::IsPowerOfTwo(m));
   int delta = (m - (pc_offset() & (m - 1))) & (m - 1);
+  if (optimization_stage_ == kCollection) {
+    CHECK(m <= 16);
+    align_tags_.push_back((pc_offset() << 10) | (m << 5) | delta);
+  }
   Nop(delta);
 }
 
@@ -417,6 +453,18 @@ void Assembler::bind_to(Label* L, int pos) {
       L->UnuseNear();
     }
   }
+  if (optimization_stage_ == kOptimization) {
+    auto it = label_farjmp_maps_.find(L);
+    if (it != label_farjmp_maps_.end()) {
+      auto& pos_vector = it->second;
+      for (auto fixup_pos : pos_vector) {
+        int disp = pos - (fixup_pos + sizeof(int8_t));
+        CHECK(is_int8(disp));
+        set_byte_at(fixup_pos, disp);
+      }
+      label_farjmp_maps_.erase(it);
+    }
+  }
   L->bind_to(pos);
 }
 
@@ -425,6 +473,40 @@ void Assembler::bind(Label* L) {
   bind_to(L, pc_offset());
 }
 
+void Assembler::record_farjmp_position(Label* L, int pos) {
+  auto& pos_vector = label_farjmp_maps_[L];
+  pos_vector.push_back(pos);
+}
+
+bool Assembler::is_optimizable_farjmp(int idx) {
+  if (optimization_stage_ == kCollection) {
+    int disp_pos = farjmp_positions_[idx];
+    int disp = long_at(disp_pos);
+    if (disp > 127) return false;
+    int reduced = byte_at(disp_pos - 1) == 0xEB ? 3 /*jmp*/ : 4 /*jcc*/;
+    int next_pc = disp_pos + sizeof(int32_t);
+    for (auto tag : align_tags_) {
+      int align_pos = tag >> 10;
+      if (align_pos < next_pc) continue;
+      if (align_pos >= next_pc + disp) break;
+
+      // Check align that between the jump instruction and target
+      int m = (tag >> 5) & 0x1f;
+      int delta = tag & 0x1f;
+      int new_delta = (m - ((align_pos - reduced) & (m - 1))) & (m - 1);
+      while (new_delta >= m) new_delta -= m;
+      disp += new_delta - delta;
+    }
+    return disp <= 127;
+  } else {
+    CHECK(optimization_stage_ == kOptimization);
+    if (predictable_code_size()) return false;
+
+    auto& bitmap = all_instance_farjmp_bitmaps_[id_];
+    CHECK(idx < static_cast<int>(bitmap.size() * 32));
+    return !!(bitmap[idx / 32] & (1 << (idx & 31)));
+  }
+}
 
 void Assembler::GrowBuffer() {
   DCHECK(buffer_overflow());
@@ -1284,19 +1366,32 @@ void Assembler::j(Condition cc, Label* L, Label::Distance distance) {
     }
     L->link_to(pc_offset(), Label::kNear);
     emit(disp);
-  } else if (L->is_linked()) {
-    // 0000 1111 1000 tttn #32-bit disp.
-    emit(0x0F);
-    emit(0x80 | cc);
-    emitl(L->pos());
-    L->link_to(pc_offset() - sizeof(int32_t));
   } else {
-    DCHECK(L->is_unused());
-    emit(0x0F);
-    emit(0x80 | cc);
-    int32_t current = pc_offset();
-    emitl(current);
-    L->link_to(current);
+    if (optimization_stage_ == kOptimization &&
+        is_optimizable_farjmp(farjmp_num_++)) {
+      // 0111 tttn #8-bit disp
+      emit(0x70 | cc);
+      record_farjmp_position(L, pc_offset());
+      emit(0);
+      return;
+    }
+    if (optimization_stage_ == kCollection) {
+      farjmp_positions_.push_back(pc_offset() + 2);
+    }
+    if (L->is_linked()) {
+      // 0000 1111 1000 tttn #32-bit disp.
+      emit(0x0F);
+      emit(0x80 | cc);
+      emitl(L->pos());
+      L->link_to(pc_offset() - sizeof(int32_t));
+    } else {
+      DCHECK(L->is_unused());
+      emit(0x0F);
+      emit(0x80 | cc);
+      int32_t current = pc_offset();
+      emitl(current);
+      L->link_to(current);
+    }
   }
 }
 
@@ -1349,18 +1444,30 @@ void Assembler::jmp(Label* L, Label::Distance distance) {
     }
     L->link_to(pc_offset(), Label::kNear);
     emit(disp);
-  } else if (L->is_linked()) {
-    // 1110 1001 #32-bit disp.
-    emit(0xE9);
-    emitl(L->pos());
-    L->link_to(pc_offset() - long_size);
   } else {
-    // 1110 1001 #32-bit disp.
-    DCHECK(L->is_unused());
-    emit(0xE9);
-    int32_t current = pc_offset();
-    emitl(current);
-    L->link_to(current);
+    if (optimization_stage_ == kOptimization &&
+        is_optimizable_farjmp(farjmp_num_++)) {
+      emit(0xEB);
+      record_farjmp_position(L, pc_offset());
+      emit(0);
+      return;
+    }
+    if (optimization_stage_ == kCollection) {
+      farjmp_positions_.push_back(pc_offset() + 1);
+    }
+    if (L->is_linked()) {
+      // 1110 1001 #32-bit disp.
+      emit(0xE9);
+      emitl(L->pos());
+      L->link_to(pc_offset() - long_size);
+    } else {
+      // 1110 1001 #32-bit disp.
+      DCHECK(L->is_unused());
+      emit(0xE9);
+      int32_t current = pc_offset();
+      emitl(current);
+      L->link_to(current);
+    }
   }
 }
 
