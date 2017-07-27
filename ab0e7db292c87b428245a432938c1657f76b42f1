@@ -45,6 +45,75 @@
       "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3dda74_c65ff3c6",
+        "filename": "test/cctest/test-allocation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T14:12:29Z",
+      "side": 1,
+      "message": "Awesome tests! I can see how that was quite a challenge to get right :)",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16a4f213_2f0411cc",
+        "filename": "test/cctest/test-allocation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T14:12:29Z",
+      "side": 1,
+      "message": "nit: unused parameter",
+      "range": {
+        "startLine": 28,
+        "startChar": 48,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6acb970b_6762436e",
+        "filename": "test/cctest/test-allocation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T14:12:29Z",
+      "side": 1,
+      "message": "nit: You could add a TemporaryPlatformScope that swaps the MockAllocationPlatform in and out. It\u0027s fine the way it is though.",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 30
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
