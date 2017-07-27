@@ -1836,6 +1836,18 @@ Node* WasmGraphBuilder::Throw(Node* input) {
                             arraysize(parameters));
 }
 
+Node* WasmGraphBuilder::Rethrow() {
+  SetNeedsStackCheck();
+#if 1
+  fprintf(stderr, "->rethrow()\n");
+#endif
+  Node* result = BuildCallToRuntime(Runtime::kWasmRethrow, nullptr, 0);
+#if 1
+  fprintf(stderr, "<-rethrow\n");
+#endif
+  return result;
+}
+
 Node* WasmGraphBuilder::Catch(Node* input, wasm::WasmCodePosition position) {
   SetNeedsStackCheck();
   CommonOperatorBuilder* common = jsgraph()->common();

@@ -97,6 +97,10 @@ void wasm::PrintWasmText(const WasmModule *module,
         "                                                                ";
     os.write(padding, indentation);
 
+#if 1
+    os << "(" << unsigned(opcode) << ") ";
+#endif
+
     switch (opcode) {
       case kExprLoop:
       case kExprIf:
@@ -144,11 +148,20 @@ void wasm::PrintWasmText(const WasmModule *module,
       case kExprGetLocal:
       case kExprSetLocal:
       case kExprTeeLocal:
+#if 0
       case kExprCatch: {
         LocalIndexOperand<false> operand(&i, i.pc());
         os << WasmOpcodes::OpcodeName(opcode) << ' ' << operand.index;
         break;
       }
+#else
+      case kExprThrow:
+      case kExprCatch: {
+        ExceptionIndexOperand<false> operand(&i, i.pc());
+        os << WasmOpcodes::OpcodeName(opcode) << ' ' << operand.index;
+        break;
+      }
+#endif
       case kExprGetGlobal:
       case kExprSetGlobal: {
         GlobalIndexOperand<false> operand(&i, i.pc());
@@ -183,7 +196,9 @@ void wasm::PrintWasmText(const WasmModule *module,
       case kExprGrowMemory:
       case kExprDrop:
       case kExprSelect:
+#if 0
       case kExprThrow:
+#endif
         os << WasmOpcodes::OpcodeName(opcode);
         break;
 
