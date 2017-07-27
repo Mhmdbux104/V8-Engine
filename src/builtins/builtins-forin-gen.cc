@@ -21,7 +21,7 @@ typedef compiler::Node Node;
 
 Node* ForInBuiltinsAssembler::ForInFilter(Node* key, Node* object,
                                           Node* context) {
-  CSA_ASSERT(this, IsName(key));
+  CSA_ASSERT_PRED(this, IsName, key);
 
   VARIABLE(var_result, MachineRepresentation::kTagged, key);
 
@@ -42,7 +42,7 @@ std::tuple<Node*, Node*, Node*> ForInBuiltinsAssembler::EmitForInPrepare(
     Node* object, Node* context, Label* call_runtime,
     Label* nothing_to_iterate) {
   Label use_cache(this);
-  CSA_ASSERT(this, IsJSReceiver(object));
+  CSA_ASSERT_PRED(this, IsJSReceiver, object);
 
   CheckEnumCache(object, &use_cache, nothing_to_iterate, call_runtime);
 
@@ -60,7 +60,7 @@ std::tuple<Node*, Node*, Node*> ForInBuiltinsAssembler::EmitForInPrepare(
 }
 
 Node* ForInBuiltinsAssembler::EnumLength(Node* map) {
-  CSA_ASSERT(this, IsMap(map));
+  CSA_ASSERT_PRED(this, IsMap, map);
   Node* bitfield_3 = LoadMapBitField3(map);
   Node* enum_length = DecodeWordFromWord32<Map::EnumLengthBits>(bitfield_3);
   return SmiTag(enum_length);

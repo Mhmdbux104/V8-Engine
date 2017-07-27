@@ -222,8 +222,8 @@ void StringBuiltinsAssembler::StringEqual_Core(
     Node* context, Node* lhs, Node* lhs_instance_type, Node* lhs_length,
     Node* rhs, Node* rhs_instance_type, Label* if_equal, Label* if_not_equal,
     Label* if_notbothdirectonebyte) {
-  CSA_ASSERT(this, IsString(lhs));
-  CSA_ASSERT(this, IsString(rhs));
+  CSA_ASSERT_PRED(this, IsString, lhs);
+  CSA_ASSERT_PRED(this, IsString, rhs);
   CSA_ASSERT(this, WordEqual(LoadStringLength(lhs), lhs_length));
   CSA_ASSERT(this, WordEqual(LoadStringLength(rhs), lhs_length));
   // Fast check to see if {lhs} and {rhs} refer to the same String object.
@@ -766,9 +766,9 @@ void StringBuiltinsAssembler::StringIndexOf(
     Node* const subject_string, Node* const subject_instance_type,
     Node* const search_string, Node* const search_instance_type,
     Node* const position, std::function<void(Node*)> f_return) {
-  CSA_ASSERT(this, IsString(subject_string));
-  CSA_ASSERT(this, IsString(search_string));
-  CSA_ASSERT(this, TaggedIsSmi(position));
+  CSA_ASSERT_PRED(this, IsString, subject_string);
+  CSA_ASSERT_PRED(this, IsString, search_string);
+  CSA_ASSERT_PRED(this, TaggedIsSmi, position);
 
   Node* const int_zero = IntPtrConstant(0);
 
@@ -1111,24 +1111,24 @@ void StringBuiltinsAssembler::MaybeCallFunctionAtSymbol(
 
 compiler::Node* StringBuiltinsAssembler::IndexOfDollarChar(Node* const context,
                                                            Node* const string) {
-  CSA_ASSERT(this, IsString(string));
+  CSA_ASSERT_PRED(this, IsString, string);
 
   Node* const dollar_string = HeapConstant(
       isolate()->factory()->LookupSingleCharacterStringFromCode('$'));
   Node* const dollar_ix = CallBuiltin(Builtins::kStringIndexOf, context, string,
                                       dollar_string, SmiConstant(0));
 
-  CSA_ASSERT(this, TaggedIsSmi(dollar_ix));
+  CSA_ASSERT_PRED(this, TaggedIsSmi, dollar_ix);
   return dollar_ix;
 }
 
 compiler::Node* StringBuiltinsAssembler::GetSubstitution(
     Node* context, Node* subject_string, Node* match_start_index,
     Node* match_end_index, Node* replace_string) {
-  CSA_ASSERT(this, IsString(subject_string));
-  CSA_ASSERT(this, IsString(replace_string));
-  CSA_ASSERT(this, TaggedIsPositiveSmi(match_start_index));
-  CSA_ASSERT(this, TaggedIsPositiveSmi(match_end_index));
+  CSA_ASSERT_PRED(this, IsString, subject_string);
+  CSA_ASSERT_PRED(this, IsString, replace_string);
+  CSA_ASSERT_PRED(this, TaggedIsPositiveSmi, match_start_index);
+  CSA_ASSERT_PRED(this, TaggedIsPositiveSmi, match_end_index);
 
   VARIABLE(var_result, MachineRepresentation::kTagged, replace_string);
   Label runtime(this), out(this);
@@ -1146,7 +1146,7 @@ compiler::Node* StringBuiltinsAssembler::GetSubstitution(
 
   BIND(&runtime);
   {
-    CSA_ASSERT(this, TaggedIsPositiveSmi(dollar_index));
+    CSA_ASSERT_PRED(this, TaggedIsPositiveSmi, dollar_index);
 
     Callable substring_callable = CodeFactory::SubString(isolate());
     Node* const matched = CallStub(substring_callable, context, subject_string,
@@ -1232,7 +1232,7 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
   Node* const match_start_index =
       CallBuiltin(Builtins::kStringIndexOf, context, subject_string,
                   search_string, smi_zero);
-  CSA_ASSERT(this, TaggedIsSmi(match_start_index));
+  CSA_ASSERT_PRED(this, TaggedIsSmi, match_start_index);
 
   // Early exit if no match found.
   {
@@ -1632,7 +1632,7 @@ compiler::Node* StringBuiltinsAssembler::ToSmiBetweenZeroAnd(Node* context,
   BIND(&if_isnotsmi);
   {
     // {value} is a heap number - in this case, it is definitely out of bounds.
-    CSA_ASSERT(this, IsHeapNumber(value_int));
+    CSA_ASSERT_PRED(this, IsHeapNumber, value_int);
 
     Node* const float_zero = Float64Constant(0.);
     Node* const smi_zero = SmiConstant(0);

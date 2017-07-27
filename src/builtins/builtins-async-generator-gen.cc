@@ -86,7 +86,7 @@ class AsyncGeneratorBuiltinsAssembler : public AsyncBuiltinsAssembler {
   }
 
   inline Node* IsFastJSIterResult(Node* const value, Node* const context) {
-    CSA_ASSERT(this, TaggedIsNotSmi(value));
+    CSA_ASSERT_PRED(this, TaggedIsNotSmi, value);
     Node* const native_context = LoadNativeContext(context);
     return WordEqual(
         LoadMap(value),
@@ -423,7 +423,7 @@ TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
   Goto(&start);
   BIND(&start);
 
-  CSA_ASSERT(this, IsGeneratorNotExecuting(generator));
+  CSA_ASSERT_PRED(this, IsGeneratorNotExecuting, generator);
 
   // Stop resuming if suspended for Await.
   ReturnIf(IsGeneratorSuspendedForAwait(generator), UndefinedConstant());
@@ -493,7 +493,7 @@ TF_BUILTIN(AsyncGeneratorResolve, AsyncGeneratorBuiltinsAssembler) {
 
   CSA_SLOW_ASSERT(this,
                   HasInstanceType(generator, JS_ASYNC_GENERATOR_OBJECT_TYPE));
-  CSA_ASSERT(this, IsGeneratorNotSuspendedForAwait(generator));
+  CSA_ASSERT_PRED(this, IsGeneratorNotSuspendedForAwait, generator);
 
   Node* const next = TakeFirstAsyncGeneratorRequestFromQueue(generator);
   Node* const promise = LoadPromiseFromAsyncGeneratorRequest(next);

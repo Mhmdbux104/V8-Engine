@@ -27,7 +27,7 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
   Node* IsProxyRevoked(Node* proxy) {
-    CSA_ASSERT(this, IsJSProxy(proxy));
+    CSA_ASSERT_PRED(this, IsJSProxy, proxy);
 
     Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
     CSA_ASSERT(this, Word32Or(IsJSReceiver(handler), IsNull(handler)));
@@ -154,8 +154,8 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
   Node* proxy = Parameter(Descriptor::kFunction);
   Node* context = Parameter(Descriptor::kContext);
 
-  CSA_ASSERT(this, IsJSProxy(proxy));
-  CSA_ASSERT(this, IsCallable(proxy));
+  CSA_ASSERT_PRED(this, IsJSProxy, proxy);
+  CSA_ASSERT_PRED(this, IsCallable, proxy);
 
   Label throw_proxy_handler_revoked(this, Label::kDeferred),
       trap_undefined(this);
@@ -164,11 +164,11 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
   Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
 
   // 2. If handler is null, throw a TypeError exception.
-  CSA_ASSERT(this, IsNullOrJSReceiver(handler));
+  CSA_ASSERT_PRED(this, IsNullOrJSReceiver, handler);
   GotoIf(IsNull(handler), &throw_proxy_handler_revoked);
 
   // 3. Assert: Type(handler) is Object.
-  CSA_ASSERT(this, IsJSReceiver(handler));
+  CSA_ASSERT_PRED(this, IsJSReceiver, handler);
 
   // 4. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
@@ -207,8 +207,8 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
   Node* new_target = Parameter(Descriptor::kNewTarget);
   Node* context = Parameter(Descriptor::kContext);
 
-  CSA_ASSERT(this, IsJSProxy(proxy));
-  CSA_ASSERT(this, IsCallable(proxy));
+  CSA_ASSERT_PRED(this, IsJSProxy, proxy);
+  CSA_ASSERT_PRED(this, IsCallable, proxy);
 
   Label throw_proxy_handler_revoked(this, Label::kDeferred),
       trap_undefined(this), not_an_object(this, Label::kDeferred);
@@ -217,11 +217,11 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
   Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
 
   // 2. If handler is null, throw a TypeError exception.
-  CSA_ASSERT(this, IsNullOrJSReceiver(handler));
+  CSA_ASSERT_PRED(this, IsNullOrJSReceiver, handler);
   GotoIf(IsNull(handler), &throw_proxy_handler_revoked);
 
   // 3. Assert: Type(handler) is Object.
-  CSA_ASSERT(this, IsJSReceiver(handler));
+  CSA_ASSERT_PRED(this, IsJSReceiver, handler);
 
   // 4. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
@@ -256,7 +256,7 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
   BIND(&trap_undefined);
   {
     // 6.a. Assert: target has a [[Construct]] internal method.
-    CSA_ASSERT(this, IsConstructor(target));
+    CSA_ASSERT_PRED(this, IsConstructor, target);
 
     // 6.b. Return ? Construct(target, argumentsList, newTarget).
     TailCallStub(CodeFactory::Construct(isolate()), context, target, new_target,

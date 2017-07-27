@@ -135,8 +135,7 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewClosure(Node* shared_info,
 
     GotoIf(IsNoClosuresCellMap(cell_map), &no_closures);
     GotoIf(IsOneClosureCellMap(cell_map), &one_closure);
-    CSA_ASSERT(this, IsManyClosuresCellMap(cell_map), cell_map, literals_cell,
-               feedback_vector, slot);
+    CSA_ASSERT_PRED(this, IsManyClosuresCellMap, cell_map);
     Goto(&cell_done);
 
     BIND(&no_closures);
@@ -198,7 +197,7 @@ Node* ConstructorBuiltinsAssembler::NotHasBoilerplate(Node* literal_site) {
 }
 
 Node* ConstructorBuiltinsAssembler::LoadAllocationSiteBoilerplate(Node* site) {
-  CSA_ASSERT(this, IsAllocationSite(site));
+  CSA_ASSERT_PRED(this, IsAllocationSite, site);
   return LoadObjectField(site,
                          AllocationSite::kTransitionInfoOrBoilerplateOffset);
 }
@@ -248,7 +247,7 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewObject(Node* context,
                                                       Node* new_target,
                                                       Label* call_runtime) {
   CSA_ASSERT(this, HasInstanceType(target, JS_FUNCTION_TYPE));
-  CSA_ASSERT(this, IsJSReceiver(new_target));
+  CSA_ASSERT_PRED(this, IsJSReceiver, new_target);
 
   // Verify that the new target is a JSFunction.
   Label fast(this), end(this);
@@ -376,7 +375,7 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneRegExp(Node* closure,
   GotoIf(NotHasBoilerplate(literal_site), &call_runtime);
   {
     Node* boilerplate = literal_site;
-    CSA_ASSERT(this, IsJSRegExp(boilerplate));
+    CSA_ASSERT_PRED(this, IsJSRegExp, boilerplate);
     int size = JSRegExp::kSize + JSRegExp::kInObjectFieldCount * kPointerSize;
     Node* copy = Allocate(size);
     for (int offset = 0; offset < size; offset += kPointerSize) {
@@ -454,7 +453,7 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowArray(
 
   Node* boilerplate = LoadAllocationSiteBoilerplate(allocation_site);
   Node* boilerplate_map = LoadMap(boilerplate);
-  CSA_ASSERT(this, IsJSArrayMap(boilerplate_map));
+  CSA_ASSERT_PRED(this, IsJSArrayMap, boilerplate_map);
   Node* boilerplate_elements = LoadElements(boilerplate);
   Node* capacity = LoadFixedArrayBaseLength(boilerplate_elements);
   allocation_site =
@@ -580,11 +579,11 @@ Node* ConstructorBuiltinsAssembler::EmitCreateEmptyArrayLiteral(
   }
 
   BIND(&create_empty_array);
-  CSA_ASSERT(this, IsAllocationSite(allocation_site.value()));
+  CSA_ASSERT_PRED(this, IsAllocationSite, allocation_site.value());
   Node* kind = SmiToWord32(
       LoadObjectField(allocation_site.value(),
                       AllocationSite::kTransitionInfoOrBoilerplateOffset));
-  CSA_ASSERT(this, IsFastElementsKind(kind));
+  CSA_ASSERT_WORD32_PRED(this, IsFastElementsKind, kind);
   Node* native_context = LoadNativeContext(context);
   Comment("LoadJSArrayElementsMap");
   Node* array_map = LoadJSArrayElementsMap(kind, native_context);
@@ -617,7 +616,7 @@ Node* ConstructorBuiltinsAssembler::EmitFastCloneShallowObject(
 
   Node* boilerplate = LoadAllocationSiteBoilerplate(allocation_site);
   Node* boilerplate_map = LoadMap(boilerplate);
-  CSA_ASSERT(this, IsJSObjectMap(boilerplate_map));
+  CSA_ASSERT_PRED(this, IsJSObjectMap, boilerplate_map);
 
   VARIABLE(var_properties, MachineRepresentation::kTagged);
   {

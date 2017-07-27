@@ -167,9 +167,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     Node* a = TypedArraySpeciesCreateByLength(context(), o(), len_);
     // In the Spec and our current implementation, the length check is already
     // performed in TypedArraySpeciesCreate.
-    CSA_ASSERT(this,
-               SmiLessThanOrEqual(
-                   len_, LoadObjectField(a, JSTypedArray::kLengthOffset)));
+    CSA_ASSERT_PRED(this, SmiLessThanOrEqual, len_,
+                    LoadObjectField(a, JSTypedArray::kLengthOffset));
     fast_typed_array_target_ = Word32Equal(LoadInstanceType(LoadElements(o_)),
                                            LoadInstanceType(LoadElements(a)));
     a_.Bind(a);
@@ -211,7 +210,7 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
     BIND(&transition_pre);
     {
       // array is smi. Value is either tagged or a heap number.
-      CSA_ASSERT(this, TaggedIsNotSmi(mapped_value));
+      CSA_ASSERT_PRED(this, TaggedIsNotSmi, mapped_value);
       GotoIf(IsHeapNumberMap(LoadMap(mapped_value)), &transition_smi_double);
       Goto(&transition_smi_fast);
     }
@@ -828,8 +827,8 @@ TF_BUILTIN(FastArrayPop, CodeStubAssembler) {
 
   BIND(&fast);
   {
-    CSA_ASSERT(this, TaggedIsPositiveSmi(
-                         LoadObjectField(receiver, JSArray::kLengthOffset)));
+    CSA_ASSERT_PRED(this, TaggedIsPositiveSmi,
+                    LoadObjectField(receiver, JSArray::kLengthOffset));
     Node* length = LoadAndUntagObjectField(receiver, JSArray::kLengthOffset);
     Label return_undefined(this), fast_elements(this);
     GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &return_undefined);
@@ -1060,8 +1059,8 @@ TF_BUILTIN(FastArrayShift, CodeStubAssembler) {
 
   BIND(&fast);
   {
-    CSA_ASSERT(this, TaggedIsPositiveSmi(
-                         LoadObjectField(receiver, JSArray::kLengthOffset)));
+    CSA_ASSERT_PRED(this, TaggedIsPositiveSmi,
+                    LoadObjectField(receiver, JSArray::kLengthOffset));
     Node* length = LoadAndUntagObjectField(receiver, JSArray::kLengthOffset);
     Label return_undefined(this), fast_elements_tagged(this),
         fast_elements_untagged(this);
@@ -1729,7 +1728,7 @@ void ArrayIncludesIndexofAssembler::Generate(SearchVariant variant) {
   VARIABLE(index_var, MachineType::PointerRepresentation(), intptr_zero);
 
   // JSArray length is always a positive Smi for fast arrays.
-  CSA_ASSERT(this, TaggedIsPositiveSmi(LoadJSArrayLength(array)));
+  CSA_ASSERT_PRED(this, TaggedIsPositiveSmi, LoadJSArrayLength(array));
   Node* array_length = SmiUntag(LoadJSArrayLength(array));
 
   {
@@ -1883,7 +1882,7 @@ void ArrayIncludesIndexofAssembler::Generate(SearchVariant variant) {
 
     BIND(&string_loop);
     {
-      CSA_ASSERT(this, IsString(search_element));
+      CSA_ASSERT_PRED(this, IsString, search_element);
       Label continue_loop(this), next_iteration(this, &index_var),
           slow_compare(this), runtime(this, Label::kDeferred);
       Node* search_length = LoadStringLength(search_element);
@@ -2173,8 +2172,8 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
 
     Node* length = LoadObjectField(array, JSArray::kLengthOffset);
 
-    CSA_ASSERT(this, TaggedIsSmi(length));
-    CSA_ASSERT(this, TaggedIsSmi(index));
+    CSA_ASSERT_PRED(this, TaggedIsSmi, length);
+    CSA_ASSERT_PRED(this, TaggedIsSmi, index);
 
     GotoIfNot(SmiBelow(index, length), &set_done);
 
@@ -2347,8 +2346,8 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
 
       Node* length = LoadObjectField(array, JSTypedArray::kLengthOffset);
 
-      CSA_ASSERT(this, TaggedIsSmi(length));
-      CSA_ASSERT(this, TaggedIsSmi(index));
+      CSA_ASSERT_PRED(this, TaggedIsSmi, length);
+      CSA_ASSERT_PRED(this, TaggedIsSmi, index);
 
       GotoIfNot(SmiBelow(index, length), &set_done);
 
