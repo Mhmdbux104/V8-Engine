@@ -70,7 +70,7 @@ Node* IteratorBuiltinsAssembler::IteratorStep(Node* context, Node* iterator,
     // IteratorComplete
     // 2. Return ToBoolean(? Get(iterResult, "done")).
     Node* done = LoadObjectField(result, JSIteratorResult::kDoneOffset);
-    CSA_ASSERT(this, IsBoolean(done));
+    CSA_ASSERT_PRED(this, IsBoolean, done);
     var_done.Bind(done);
     Goto(&return_result);
 
@@ -111,7 +111,7 @@ Node* IteratorBuiltinsAssembler::IteratorValue(Node* context, Node* result,
                                                Node* fast_iterator_result_map,
                                                Label* if_exception,
                                                Variable* exception) {
-  CSA_ASSERT(this, IsJSReceiver(result));
+  CSA_ASSERT_PRED(this, IsJSReceiver, result);
 
   Label exit(this);
   VARIABLE(var_value, MachineRepresentation::kTagged);
@@ -148,7 +148,7 @@ void IteratorBuiltinsAssembler::IteratorCloseOnException(Node* context,
   DCHECK_NOT_NULL(if_exception);
   DCHECK_NOT_NULL(exception);
   CSA_ASSERT(this, IsNotTheHole(exception->value()));
-  CSA_ASSERT(this, IsJSReceiver(iterator));
+  CSA_ASSERT_PRED(this, IsJSReceiver, iterator);
 
   // Let return be ? GetMethod(iterator, "return").
   Node* method = GetProperty(context, iterator, factory()->return_string());
