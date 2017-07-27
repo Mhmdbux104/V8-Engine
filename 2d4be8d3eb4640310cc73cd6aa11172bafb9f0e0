@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f153127_63674364",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152fc758_f9052436",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cc3fda6_20d50a72",
         "filename": "src/debug/debug-interface.h",
         "patchSetId": 16
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-26T11:02:56Z",
       "side": 1,
       "message": "Does it still make sense to pass variable information around as a JS object? Now that we\u0027re in C++, wouldn\u0027t a std::vector of {name, value} tuples be more appropriate?",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28dc0082_affab9ff",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "We currently report variables as object via protocol. We can improve it later by introducing special handling for remote object ids related to object which represents scope variables.",
+      "parentUuid": "2cc3fda6_20d50a72",
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17eca28a_9f6bcef3",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "191460c4_5bce127a",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "608f6ad7_d3dbb024",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a7506d_5de19ad3",
+      "range": {
+        "startLine": 221,
+        "startChar": 22,
+        "endLine": 221,
+        "endChar": 29
+      },
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07ea016e_129c21d9",
         "filename": "src/debug/debug-scopes.cc",
         "patchSetId": 16
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "79f4a945_61ad3263",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07ea016e_129c21d9",
+      "range": {
+        "startLine": 256,
+        "startChar": 10,
+        "endLine": 256,
+        "endChar": 36
+      },
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9df92266_b2e6828a",
         "filename": "src/debug/debug-stack-trace-iterator.cc",
         "patchSetId": 16
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "0c0bc169_d844f063",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "I copied comment from debugger-script.js.",
+      "parentUuid": "9df92266_b2e6828a",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "626f566c_4192ec34",
         "filename": "src/debug/debug-stack-trace-iterator.cc",
         "patchSetId": 16
@@ -127,6 +247,24 @@
       "writtenOn": "2017-07-26T11:02:56Z",
       "side": 1,
       "message": "What did you have in mind? Once mirror usage is history, maybe we should just rip out ScopeObject completely and replace it with a normal C++ container.",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a999f534_0cca8bf6",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "I\u0027d like to do it separately and at least stop to materialize each scope at least twice, as we do now.\nCurrently we report scopes as objects via protocol and use regular remote-object-id approach for them. We can introduce special remote objects which has own implementation on inspector side.",
+      "parentUuid": "626f566c_4192ec34",
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "d1e2153d_7891fd1e",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "186a82bb_723155b4",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7948d35_e25402bc",
         "filename": "src/debug/debug-stack-trace-iterator.cc",
         "patchSetId": 16
@@ -164,6 +320,24 @@
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a84ecbd_b50f3cd5",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "we don\u0027t report variables with these names for a long time, there is if in debug-scopes.cc:\n    if (ScopeInfo::VariableIsSynthetic(*name)) continue;\nso we can just remove this logic.",
+      "parentUuid": "d7948d35_e25402bc",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -219,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "a5c041ed_f1f677d1",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e416cb8_0067afec",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a72396f4_9919b9ce",
         "filename": "src/debug/debug-stack-trace-iterator.cc",
         "patchSetId": 16
@@ -233,6 +425,24 @@
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a18b7a_82527ed5",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72396f4_9919b9ce",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -253,6 +463,24 @@
     },
     {
       "key": {
+        "uuid": "ad94d9ea_4bb1c8ba",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07d89228_e65f2973",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43b44e33_a2cba57b",
         "filename": "src/debug/debug-stack-trace-iterator.cc",
         "patchSetId": 16
@@ -267,6 +495,24 @@
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75a722d8_0bc4b63d",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b44e33_a2cba57b",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -322,6 +568,24 @@
     },
     {
       "key": {
+        "uuid": "2bb407e6_09583fc4",
+        "filename": "src/debug/debug-stack-trace-iterator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50e51b2_7125b59e",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d29ceb5_0e3cc20a",
         "filename": "src/debug/debug-stack-trace-iterator.h",
         "patchSetId": 16
@@ -333,6 +597,24 @@
       "writtenOn": "2017-07-26T11:02:56Z",
       "side": 1,
       "message": "Are these empty dtors needed?",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58a39bb8_a94b4347",
+        "filename": "src/debug/debug-stack-trace-iterator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "ScopeIterator ones are not needed, removed!",
+      "parentUuid": "2d29ceb5_0e3cc20a",
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -353,6 +635,24 @@
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f9cf6d4_ec82f48a",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-27T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14807464_6e51bc0d",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
