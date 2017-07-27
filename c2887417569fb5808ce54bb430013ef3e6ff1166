@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd475a6c_a2b385fb",
+        "filename": "src/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-27T13:52:07Z",
+      "side": 1,
+      "message": "Nit: It seems cleaner to rename the flag if we\u0027re changing its meaning.",
+      "revId": "c2887417569fb5808ce54bb430013ef3e6ff1166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd735089_6ac136fb",
+        "filename": "src/js/string.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-27T13:52:07Z",
+      "side": 1,
+      "message": "MaxSmi reduced to a constant in js-intrinsic-lowering, replacing it with a runtime call will be a massive slowdown.",
+      "revId": "c2887417569fb5808ce54bb430013ef3e6ff1166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
