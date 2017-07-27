@@ -206,6 +206,29 @@
       "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9673bea9_7e29194b",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T13:53:02Z",
+      "side": 1,
+      "message": "Can we thread both those functions through |Heap|? We usually do not allow including e.g. incremental-marking.h in the assemblers. \n\n(The only reason the declarations are available is through -inl.h files.)",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
