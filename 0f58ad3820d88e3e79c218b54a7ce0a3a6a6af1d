@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92aaa3d5_6c093a56",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-27T14:20:51Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s pass the isolate in to any function which needs it explicitly and remove it as a field.",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 35
+      },
+      "revId": "0f58ad3820d88e3e79c218b54a7ce0a3a6a6af1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
