@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "47baa2e1_7a74a45f",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-27T14:18:33Z",
+      "side": 1,
+      "message": "fair enough --- I do like the readability of this style, and the way it makes it unnecessary for visited nodes to manage suspend_count_ themselves.",
+      "parentUuid": "98cef5de_b30da1bf",
+      "range": {
+        "startLine": 2234,
+        "startChar": 6,
+        "endLine": 2234,
+        "endChar": 22
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07a33569_bb81bed5",
         "filename": "src/ast/ast.h",
         "patchSetId": 30
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "The only exception I\u0027m aware of is ostream\u0026 to allow it\u0027s \u003c\u003c operator to work correctly without having to deref a pointer. Any other cases are style violations and should be fixed",
       "parentUuid": "797622e0_d0202431",
+      "range": {
+        "startLine": 2236,
+        "startChar": 35,
+        "endLine": 2236,
+        "endChar": 39
+      },
+      "revId": "3f1cde5cbba00b26019abfff98b6ccc4ed8b1aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a2e369_11836e9f",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-07-27T14:18:33Z",
+      "side": 1,
+      "message": "$ grep \u0027\\S\u0026\\s\\+\\S\\+;\u0027 -r src -n | grep \u0027_;\u0027 | grep -v \u0027const\u0027 | grep -v \u0027\u0026\u0026\u0027 | grep -v \u0027ostream\u0027\nsrc/arm64/simulator-arm64.h:673:  SimVRegister\u0026 register_;\nsrc/base/adapters.h:29:  T\u0026 t_;\nsrc/heap/heap.cc:78:  Heap\u0026 heap_;\nsrc/heap/incremental-marking.h:277:    IncrementalMarking\u0026 incremental_marking_;\nsrc/wasm/module-decoder.cc:173:  Decoder\u0026 decoder_;\n\n---\n\nA few examples, if anyone is interested in \"fixing\" them, but I don\u0027t think they\u0027re really bad. `return foo++;` is easier to read than `return (*foo)++;`.",
+      "parentUuid": "8caffbc2_9aae3ef8",
       "range": {
         "startLine": 2236,
         "startChar": 35,
