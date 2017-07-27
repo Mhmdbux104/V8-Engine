@@ -353,7 +353,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
                UintPtrLessThan(descriptor,
                                LoadAndUntagFixedArrayBaseLength(descriptors)));
     Node* accessor_pair = LoadFixedArrayElement(descriptors, value_index);
-    CSA_ASSERT(this, IsAccessorPair(accessor_pair));
+    CSA_ASSERT_PRED(this, IsAccessorPair, accessor_pair);
     Node* getter = LoadObjectField(accessor_pair, AccessorPair::kGetterOffset);
     CSA_ASSERT(this, Word32BinaryNot(IsTheHole(getter)));
 
@@ -363,7 +363,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
 
   BIND(&global);
   {
-    CSA_ASSERT(this, IsPropertyCell(holder));
+    CSA_ASSERT_PRED(this, IsPropertyCell, holder);
     // Ensure the property cell doesn't contain the hole.
     Node* value = LoadObjectField(holder, PropertyCell::kValueOffset);
     Node* details =
@@ -413,7 +413,7 @@ void AccessorAssembler::HandleLoadICProtoHandlerCase(
 
   BIND(&validity_cell_check_done);
   Node* smi_handler = LoadObjectField(handler, LoadHandler::kSmiHandlerOffset);
-  CSA_ASSERT(this, TaggedIsSmi(smi_handler));
+  CSA_ASSERT_PRED(this, TaggedIsSmi, smi_handler);
   Node* handler_flags = SmiUntag(smi_handler);
 
   Label check_prototypes(this);
@@ -496,7 +496,7 @@ Node* AccessorAssembler::EmitLoadICProtoArrayCheck(const LoadICParameters* p,
         FixedArray::OffsetOfElementAt(LoadHandler::kFirstPrototypeIndex);
     Node* expected_native_context =
         LoadWeakCellValue(LoadObjectField(handler, offset), miss);
-    CSA_ASSERT(this, IsNativeContext(expected_native_context));
+    CSA_ASSERT_PRED(this, IsNativeContext, expected_native_context);
 
     Node* native_context = LoadNativeContext(p->context);
     GotoIf(WordEqual(expected_native_context, native_context), &can_access);
@@ -647,7 +647,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   BIND(&store_global);
   {
     Node* cell = LoadWeakCellValue(handler, miss);
-    CSA_ASSERT(this, IsPropertyCell(cell));
+    CSA_ASSERT_PRED(this, IsPropertyCell, cell);
 
     // Load the payload of the global parameter cell. A hole indicates that
     // the cell has been invalidated and that the store must be handled by the
@@ -801,7 +801,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
     }
 
     Node* smi_handler = smi_or_code;
-    CSA_ASSERT(this, TaggedIsSmi(smi_handler));
+    CSA_ASSERT_PRED(this, TaggedIsSmi, smi_handler);
     Node* handler_word = SmiUntag(smi_handler);
 
     Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
@@ -1936,7 +1936,7 @@ void AccessorAssembler::LoadGlobalIC_TryPropertyCellCase(
 
   // Load value or try handler case if the {weak_cell} is cleared.
   Node* property_cell = LoadWeakCellValue(weak_cell, try_handler);
-  CSA_ASSERT(this, IsPropertyCell(property_cell));
+  CSA_ASSERT_PRED(this, IsPropertyCell, property_cell);
 
   Node* value = LoadObjectField(property_cell, PropertyCell::kValueOffset);
   GotoIf(WordEqual(value, TheHoleConstant()), miss);
