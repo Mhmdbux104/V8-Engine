@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "7d4e5506_9c9968b8",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-27T07:10:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28dc0082_affab9ff",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "191460c4_5bce127a",
         "filename": "src/debug/debug-scopes.cc",
         "patchSetId": 16
@@ -268,6 +286,24 @@
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2ccfab_208a0461",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-27T07:10:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a999f534_0cca8bf6",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -618,6 +654,24 @@
       "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe0a3f83_af02e3f7",
+        "filename": "src/debug/debug-stack-trace-iterator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-27T07:10:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58a39bb8_a94b4347",
+      "revId": "2d4be8d3eb4640310cc73cd6aa11172bafb9f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
