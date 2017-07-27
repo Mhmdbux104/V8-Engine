@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae0900c8_fe1927ed",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-27T10:38:33Z",
+      "side": 1,
+      "message": "Done, though I kept the rename from UnoptimizedCompileJobStatus -\u003e UnoptimizedCompileJob::Status.",
+      "parentUuid": "8c0331c4_ddf5872b",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1126ccd7_78e9e623",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2777ddc_b989135d",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-27T10:38:33Z",
+      "side": 1,
+      "message": "I like, done.",
+      "parentUuid": "1126ccd7_78e9e623",
+      "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "5116223e_db74791e",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-27T10:38:33Z",
+      "side": 1,
+      "message": "Not done because of the InsertJob refactor.",
+      "parentUuid": "cd07b267_34ab6371",
+      "range": {
+        "startLine": 226,
+        "startChar": 9,
+        "endLine": 226,
+        "endChar": 18
+      },
+      "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a8c597e_13efe763",
         "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
         "patchSetId": 6
@@ -85,6 +151,30 @@
       "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff068f5b_15189e82",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-27T10:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a8c597e_13efe763",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 19
+      },
+      "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "2f719155_849b0f72",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-27T10:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd55cf13_7c4180c8",
+      "range": {
+        "startLine": 547,
+        "startChar": 25,
+        "endLine": 547,
+        "endChar": 48
+      },
+      "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "771d5916_b5a73373",
         "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
         "patchSetId": 6
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "ec8ea796_730cacf8",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-27T10:38:33Z",
+      "side": 1,
+      "message": "Done, perhaps with that exact phrasing.",
+      "parentUuid": "771d5916_b5a73373",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 10
+      },
+      "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73b0b0b3_f286907e",
         "filename": "src/compiler-dispatcher/unoptimized-compile-job.h",
         "patchSetId": 6
@@ -154,6 +292,30 @@
       "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf12016_c604e2fa",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-27T10:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b0b0b3_f286907e",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "af7f19af037f2c4bd288ad45f9fdf38b4e17c2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
