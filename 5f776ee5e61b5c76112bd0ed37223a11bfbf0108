@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "72355e37_5f22abe1",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T11:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4be38a71_eaa5aad5",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ce8209e_e1a6c863",
         "filename": "src/counters.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f6877633_de4f997a",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T11:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce8209e_e1a6c863",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "118fcaee_1688a4d7",
         "filename": "src/counters.cc",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2017-07-27T11:33:43Z",
       "side": 1,
       "message": "Maybe GCTracer is a better place for both the constant definition and the check.\nThere you can also do\n  STATIC_ASSERT(0 \u003d\u003d Scope::GC_MC_INCREMENTAL);\nto ensure that nothing was added before.",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d127cba4_5a91d9ee",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T11:50:03Z",
+      "side": 1,
+      "message": "Done. Moved this constant and the checks to GCTracer.",
+      "parentUuid": "118fcaee_1688a4d7",
       "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "3cf24293_04f692fc",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T11:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56758990_02fd8217",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1298cabd_c5238d1c",
         "filename": "src/counters.cc",
         "patchSetId": 5
@@ -84,6 +156,24 @@
       "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9529fce_244e4021",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T11:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1298cabd_c5238d1c",
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +212,30 @@
       "side": 1,
       "message": "I think you can move definition of this constant to the header.\n\nNow I already agree that we should have not used pointers to class members as ids. Maybe we will change that as some point.",
       "parentUuid": "6573d2ca_984eb632",
+      "range": {
+        "startLine": 492,
+        "startChar": 28,
+        "endLine": 492,
+        "endChar": 44
+      },
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255920cb_f57abd8e",
+        "filename": "src/counters.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T11:50:03Z",
+      "side": 1,
+      "message": "Well, on the plus side it is nice to see something new from time to time :)",
+      "parentUuid": "257957c5_401b1f74",
       "range": {
         "startLine": 492,
         "startChar": 28,
@@ -201,6 +315,30 @@
       "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2eebcb8_a8e24d03",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-27T11:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eb87fca_40a0c12f",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "5f776ee5e61b5c76112bd0ed37223a11bfbf0108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
