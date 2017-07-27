@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ea42acd_79557b87",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-27T13:50:54Z",
+      "side": 1,
+      "message": "Nit: let\u0027s spell out the name kIsolate.",
+      "range": {
+        "startLine": 54,
+        "startChar": 35,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e417914e_09a8a7d1",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-27T13:50:54Z",
+      "side": 1,
+      "message": "Nit: using Node \u003d compiler::Node;",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 30
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621d678a_d30ac690",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-27T13:50:54Z",
+      "side": 1,
+      "message": "Nit: let\u0027s use full name isolate, here and below.",
+      "range": {
+        "startLine": 171,
+        "startChar": 21,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac65df85_2641143a",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-27T13:50:54Z",
+      "side": 1,
+      "message": "Our coding style is to use camel cased names for most of the functions (except for trivial getters).",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 18
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8e13f0_9236a264",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-27T13:50:54Z",
+      "side": 1,
+      "message": "Currently we have is_compacting \u003d true whenever marking is in progress. This is likely stay the same in future. \n\nI wonder if we should just assume is_compacting \u003d true instead of checking the flag.",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 21
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62d5294_55e8f6a3",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-27T13:50:54Z",
+      "side": 1,
+      "message": "Let\u0027s use more descriptive names here. Something like:\nRegister object_parameter(callable.descriptor().GetRegisterParameter(Descriptor::kObject);",
+      "range": {
+        "startLine": 264,
+        "startChar": 13,
+        "endLine": 264,
+        "endChar": 18
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e1d334_88e7f70c",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-27T13:50:54Z",
+      "side": 1,
+      "message": "This is ok for now. In future we will have to use moves between the registers to minimize memory operations.",
+      "range": {
+        "startLine": 268,
+        "startChar": 7,
+        "endLine": 268,
+        "endChar": 12
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d3236b_45230fa7",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-27T13:50:54Z",
+      "side": 1,
+      "message": "Let\u0027s name this paramter \u0027value\u0027 for clarity.",
+      "range": {
+        "startLine": 1150,
+        "startChar": 65,
+        "endLine": 1150,
+        "endChar": 66
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e30b7b6d_53d31921",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-07-27T13:50:54Z",
+      "side": 1,
+      "message": "Can we change the callsite of this function to use the Object** slot version?\nAnd remove this function.",
+      "range": {
+        "startLine": 1151,
+        "startChar": 14,
+        "endLine": 1151,
+        "endChar": 25
+      },
+      "revId": "6e887a5188fe1a4f76a5c8d3ff69d8134602b06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
