@@ -27,7 +27,7 @@ bool DoNextStepOnMainThread(Isolate* isolate, CompilerDispatcherJob* job,
   DCHECK(ThreadId::Current().Equals(isolate->thread_id()));
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherForgroundStep");
-  job->StepNextOnMainThread();
+  job->StepNextOnMainThread(isolate);
 
   DCHECK_EQ(job->IsFailed(), isolate->has_pending_exception());
   if (job->IsFailed() && exception_handling == ExceptionHandling::kSwallow) {
@@ -226,7 +226,7 @@ CompilerDispatcher::JobId CompilerDispatcher::EnqueueAndStep(
   JobMap::const_iterator it = InsertJob(std::move(job));
   if (trace_compiler_dispatcher_) {
     PrintF("CompilerDispatcher: stepping ");
-    it->second->ShortPrint();
+    it->second->ShortPrint(isolate_);
     PrintF("\n");
   }
   DoNextStepOnMainThread(isolate_, it->second.get(),
@@ -270,10 +270,11 @@ bool CompilerDispatcher::Enqueue(
   }
 
   std::unique_ptr<CompilerDispatcherJob> job(new UnoptimizedCompileJob(
-      tracer_.get(), max_stack_size_, source, start_position, end_position,
-      language_mode, function_literal_id, native, module, is_named_expression,
-      isolate_->heap()->HashSeed(), isolate_->allocator(), compiler_hints,
-      isolate_->ast_string_constants(), finish_callback));
+      isolate_->thread_id().ToInteger(), tracer_.get(), max_stack_size_, source,
+      start_position, end_position, language_mode, function_literal_id, native,
+      module, is_named_expression, isolate_->heap()->HashSeed(),
+      isolate_->allocator(), compiler_hints, isolate_->ast_string_constants(),
+      finish_callback));
   JobId id = Enqueue(std::move(job));
   if (job_id != nullptr) {
     *job_id = id;
@@ -374,7 +375,7 @@ void CompilerDispatcher::WaitForJobIfRunningOnBackground(
 bool CompilerDispatcher::FinishNow(CompilerDispatcherJob* job) {
   if (trace_compiler_dispatcher_) {
     PrintF("CompilerDispatcher: finishing ");
-    job->ShortPrint();
+    job->ShortPrint(isolate_);
     PrintF(" now\n");
   }
   WaitForJobIfRunningOnBackground(job);
@@ -429,10 +430,10 @@ void CompilerDispatcher::AbortAll(BlockingBehavior blocking) {
       WaitForJobIfRunningOnBackground(it.second.get());
       if (trace_compiler_dispatcher_) {
         PrintF("CompilerDispatcher: aborted ");
-        it.second->ShortPrint();
+        it.second->ShortPrint(isolate_);
         PrintF("\n");
       }
-      it.second->ResetOnMainThread();
+      it.second->ResetOnMainThread(isolate_);
     }
     jobs_.clear();
     shared_to_unoptimized_job_id_.Clear();
@@ -477,7 +478,7 @@ void CompilerDispatcher::AbortInactiveJobs() {
     }
     if (trace_compiler_dispatcher_) {
       PrintF("CompilerDispatcher: aborted ");
-      job->second->ShortPrint();
+      job->second->ShortPrint(isolate_);
       PrintF("\n");
     }
     it = RemoveJob(job);
@@ -719,7 +720,7 @@ CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::RemoveIfFinished(
   if (trace_compiler_dispatcher_) {
     bool result = !job->second->IsFailed();
     PrintF("CompilerDispatcher: finished working on ");
-    job->second->ShortPrint();
+    job->second->ShortPrint(isolate_);
     PrintF(": %s\n", result ? "success" : "failure");
     tracer_->DumpStatistics();
   }
@@ -753,7 +754,7 @@ CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::InsertJob(
 CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::RemoveJob(
     CompilerDispatcher::JobMap::const_iterator it) {
   CompilerDispatcherJob* job = it->second.get();
-  job->ResetOnMainThread();
+  job->ResetOnMainThread(isolate_);
 
   // Unmaps unoptimized jobs' SFIs to their job id.
   if (job->type() == CompilerDispatcherJob::kUnoptimizedCompile) {
