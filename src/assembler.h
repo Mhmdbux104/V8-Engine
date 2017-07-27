@@ -923,6 +923,9 @@ class ExternalReference BASE_EMBEDDED {
 
   // Write barrier.
   static ExternalReference store_buffer_top(Isolate* isolate);
+  static ExternalReference incremental_marking_state_address(Isolate* isolate);
+  static ExternalReference incremental_marking_is_compacting_address(
+      Isolate* isolate);
 
   // Used for fast allocation in generated code.
   static ExternalReference new_space_allocation_top_address(Isolate* isolate);

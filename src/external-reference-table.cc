@@ -158,6 +158,11 @@ void ExternalReferenceTable::AddReferences(Isolate* isolate) {
       "base::ieee754::tanh");
   Add(ExternalReference::store_buffer_top(isolate).address(),
       "store_buffer_top");
+  Add(ExternalReference::incremental_marking_state_address(isolate).address(),
+      "incremental_marking_state_address");
+  Add(ExternalReference::incremental_marking_is_compacting_address(isolate)
+          .address(),
+      "incremental_marking_is_compacting_address");
   Add(ExternalReference::address_of_the_hole_nan().address(), "the_hole_nan");
   Add(ExternalReference::get_date_field_function(isolate).address(),
       "JSDate::GetField");

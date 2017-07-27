@@ -105,6 +105,12 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
     finalize_marking_completed_ = val;
   }
 
+  // Used for query incremental marking status in generated code.
+  Address* StateAddress() { return reinterpret_cast<Address*>(&state_); }
+  Address* IsCompactingAddress() {
+    return reinterpret_cast<Address*>(&is_compacting_);
+  }
+
   inline bool IsStopped() { return state() == STOPPED; }
 
   inline bool IsSweeping() { return state() == SWEEPING; }
