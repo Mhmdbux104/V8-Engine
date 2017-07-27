@@ -59,7 +59,7 @@ Node* PromiseBuiltinsAssembler::AllocateAndInitJSPromise(Node* context,
 Node* PromiseBuiltinsAssembler::AllocateAndSetJSPromise(Node* context,
                                                         Node* status,
                                                         Node* result) {
-  CSA_ASSERT(this, TaggedIsSmi(status));
+  CSA_ASSERT_PRED(this, TaggedIsSmi, status);
 
   Node* const instance = AllocateJSPromise(context);
 
@@ -624,7 +624,7 @@ void PromiseBuiltinsAssembler::BranchIfFastPath(Node* native_context,
                                                 Node* promise,
                                                 Label* if_isunmodified,
                                                 Label* if_ismodified) {
-  CSA_ASSERT(this, IsNativeContext(native_context));
+  CSA_ASSERT_PRED(this, IsNativeContext, native_context);
   CSA_ASSERT(this,
              WordEqual(promise_fun,
                        LoadContextElement(native_context,
@@ -1782,7 +1782,7 @@ TF_BUILTIN(RejectNativePromise, PromiseBuiltinsAssembler) {
   Node* const context = Parameter(Descriptor::kContext);
 
   CSA_ASSERT(this, HasInstanceType(promise, JS_PROMISE_TYPE));
-  CSA_ASSERT(this, IsBoolean(debug_event));
+  CSA_ASSERT_PRED(this, IsBoolean, debug_event);
   InternalPromiseReject(context, promise, value, debug_event);
   Return(UndefinedConstant());
 }

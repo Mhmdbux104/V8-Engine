@@ -1770,6 +1770,23 @@ class ToDirectStringAssembler : public CodeStubAssembler {
                 EXPAND(CSA_ASSERT_GET_CONDITION_STR(__VA_ARGS__)), __FILE__,   \
                 __LINE__, CSA_ASSERT_STRINGIFY_EXTRA_VALUES(__VA_ARGS__))
 
+// Assert that a predicate is true, printing its parameters if not.
+#define CSA_ASSERT_PRED(csa, predicate, ...) \
+  EXPAND(CSA_ASSERT(csa, predicate(__VA_ARGS__), __VA_ARGS__))
+
+// Assert that a word-valued predicate is true, tagging and printing its
+// parameter if not.
+#define CSA_ASSERT_WORD_PRED(csa, predicate, arg)                        \
+  (csa)->Assert([&] { return predicate(arg); }, #predicate "(" #arg ")", \
+                __FILE__, __LINE__, (csa)->SmiTag(arg), #arg " (Word)")
+
+// Assert that a word32-valued predicate is true, tagging and printing its
+// parameter if not.
+#define CSA_ASSERT_WORD32_PRED(csa, predicate, arg)                      \
+  (csa)->Assert([&] { return predicate(arg); }, #predicate "(" #arg ")", \
+                __FILE__, __LINE__, (csa)->SmiFromWord32(arg),           \
+                #arg " (Word32)")
+
 #define CSA_ASSERT_JS_ARGC_OP(csa, Op, op, expected)                      \
   (csa)->Assert(                                                          \
       [&] {                                                               \
@@ -1792,6 +1809,9 @@ class ToDirectStringAssembler : public CodeStubAssembler {
 
 #else  // DEBUG
 #define CSA_ASSERT(csa, ...) ((void)0)
+#define CSA_ASSERT_PRED(csa, ...) ((void)0)
+#define CSA_ASSERT_WORD_PRED(csa, ...) ((void)0)
+#define CSA_ASSERT_WORD32_PRED(csa, ...) ((void)0)
 #define CSA_ASSERT_JS_ARGC_EQ(csa, expected) ((void)0)
 #define CSA_DEBUG_INFO(name)
 #define BIND(label) Bind(label);
