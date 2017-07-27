@@ -48,7 +48,9 @@ IncrementalMarking::IncrementalMarking(Heap* heap)
       trace_wrappers_toggle_(false),
       request_type_(NONE),
       new_generation_observer_(*this, kAllocatedThreshold),
-      old_generation_observer_(*this, kAllocatedThreshold) {}
+      old_generation_observer_(*this, kAllocatedThreshold) {
+  heap->SetIsMarkingFlag(false);
+}
 
 bool IncrementalMarking::BaseRecordWrite(HeapObject* obj, Object* value) {
   HeapObject* value_heap_obj = HeapObject::cast(value);
@@ -500,6 +502,7 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
           "[IncrementalMarking] Start sweeping.\n");
     }
     state_ = SWEEPING;
+    heap()->SetIsMarkingFlag(false);
   }
 
   SpaceIterator it(heap_);
@@ -536,6 +539,7 @@ void IncrementalMarking::StartMarking() {
       !FLAG_never_compact && heap_->mark_compact_collector()->StartCompaction();
 
   state_ = MARKING;
+  heap()->SetIsMarkingFlag(true);
 
   {
     TRACE_GC(heap()->tracer(),
@@ -903,6 +907,7 @@ void IncrementalMarking::Hurry() {
     // was stopped.
     ProcessMarkingWorklist(0, FORCE_COMPLETION);
     state_ = COMPLETE;
+    heap()->SetIsMarkingFlag(true);
     if (FLAG_trace_incremental_marking) {
       double end = heap_->MonotonicallyIncreasingTimeInMs();
       double delta = end - start;
@@ -963,6 +968,7 @@ void IncrementalMarking::Stop() {
   }
   heap_->isolate()->stack_guard()->ClearGC();
   state_ = STOPPED;
+  heap()->SetIsMarkingFlag(false);
   is_compacting_ = false;
   FinishBlackAllocation();
 }
@@ -990,6 +996,7 @@ void IncrementalMarking::FinalizeMarking(CompletionAction action) {
 
 void IncrementalMarking::MarkingComplete(CompletionAction action) {
   state_ = COMPLETE;
+  heap()->SetIsMarkingFlag(true);
   // We will set the stack guard to request a GC now.  This will mean the rest
   // of the GC gets performed as soon as possible (we can't do a GC here in a
   // record-write context).  If a few things get allocated between now and then
