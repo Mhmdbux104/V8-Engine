@@ -16,6 +16,24 @@
       "revId": "e2970b793491882f76c085f8523df78d47b45896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbfed429_ba4fea8a",
+        "filename": "test/mjsunit/wasm/jsapi-harness.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-07-28T17:10:24Z",
+      "side": 1,
+      "message": "I\u0027ve added implementations of assertStrictEquals, assertStrictNotEquals in this CL in mjsunit.js, that I think map to the ones described in the test harness - https://github.com/WebAssembly/spec/blob/master/test/harness/testharness.js#L879, i.e. fail if types are not equal, or if they are not the same value. Would you prefer these are renamed to wasm specific asserts?\n\nhttps://chromium-review.googlesource.com/c/557355/8/test/mjsunit/mjsunit.js#386.",
+      "parentUuid": "fbf028da_d0456483",
+      "revId": "e2970b793491882f76c085f8523df78d47b45896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
