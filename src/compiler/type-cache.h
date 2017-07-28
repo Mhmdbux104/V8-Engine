@@ -85,8 +85,7 @@ class TypeCache final {
 
   // The PropertyArray::length property always containts a smi in the range
   // [0, PropertyArray::kMaxLength].
-  Type* const kPropertyArrayLengthType =
-      CreateRange(0.0, PropertyArray::kMaxLength);
+  Type* const kPropertyArrayLengthType = CreateRange(0.0, kMaxSafeInteger);
 
   // The FixedDoubleArray::length property always containts a smi in the range
   // [0, FixedDoubleArray::kMaxLength].

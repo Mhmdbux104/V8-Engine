@@ -2234,6 +2234,15 @@ Node* JSNativeContextSpecialization::BuildExtendPropertiesBackingStore(
         properties, effect, control);
     values.push_back(value);
   }
+  Node* hash = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForPropertyArrayLength()),
+      properties, effect, control);
+  Node* masked_hash =
+      graph()->NewNode(jsgraph()->machine()->Word32And(), hash,
+                       jsgraph()->SmiConstant(PropertyArray::kHashMask));
+  Node* new_length_and_hash =
+      graph()->NewNode(jsgraph()->machine()->Word32Or(), masked_hash,
+                       jsgraph()->SmiConstant(new_length));
   // Initialize the new fields to undefined.
   for (int i = 0; i < JSObject::kFieldsAdded; ++i) {
     values.push_back(jsgraph()->UndefinedConstant());
@@ -2249,13 +2258,12 @@ Node* JSNativeContextSpecialization::BuildExtendPropertiesBackingStore(
       jsgraph()->PropertyArrayMapConstant(), effect, control);
   effect = graph()->NewNode(
       simplified()->StoreField(AccessBuilder::ForPropertyArrayLength()),
-      new_properties, jsgraph()->Constant(new_length), effect, control);
+      new_properties, new_length_and_hash, effect, control);
   for (int i = 0; i < new_length; ++i) {
     effect = graph()->NewNode(
         simplified()->StoreField(AccessBuilder::ForFixedArraySlot(i)),
         new_properties, values[i], effect, control);
   }
-  // TODO(gsathya): Update hash code here.
   return graph()->NewNode(common()->FinishRegion(), new_properties, effect);
 }
 
