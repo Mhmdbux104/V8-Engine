@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "891f2196_ea86344f",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "nit: std::vector\u003cint\u003e slots(n_slots), then index in loop.",
+      "range": {
+        "startLine": 97,
+        "startChar": 23,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c0de9d_3455debc",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "nit: supported_reps_(slots_layout.size()) in the initializer list, then index into it here.",
+      "range": {
+        "startLine": 106,
+        "startChar": 22,
+        "endLine": 106,
+        "endChar": 31
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5141ac6_cf661db8",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "This might be clearer if you create a new method to add an entry to constants_ (basically the code inside the inner \u0027for\u0027 loop), and replace the \u0027for\u0027 loop with the switch statement in ConstantTypeToMachineRepr (and eliminate that method.)",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5750f4_50d6cd0b",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "nit: at random",
+      "range": {
+        "startLine": 144,
+        "startChar": 29,
+        "endLine": 144,
+        "endChar": 32
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270f1160_b831ed7b",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "I think the GapResolver behaves incorrectly if there are multiple moves into the same destination.",
+      "range": {
+        "startLine": 145,
+        "startChar": 54,
+        "endLine": 145,
+        "endChar": 58
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546d0cc6_242d3d80",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "This comment could be clearer. How about this?\n// Pick an allocatable register that is not the return register.",
+      "range": {
+        "startLine": 227,
+        "startChar": 48,
+        "endLine": 227,
+        "endChar": 54
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a46c5a_82227698",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "nit: separately here and below.",
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b23ed4d9_61c86203",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "It seems useful to be able to test mixtures of moves and swaps too. Could you rework these helper functions to take a ParallelMove input, and just add moves/swaps to it?",
+      "range": {
+        "startLine": 364,
+        "startChar": 28,
+        "endLine": 364,
+        "endChar": 47
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

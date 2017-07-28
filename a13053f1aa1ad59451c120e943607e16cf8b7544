@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39d6cf5b_2157b483",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "nit: separately",
+      "range": {
+        "startLine": 336,
+        "startChar": 38,
+        "endLine": 336,
+        "endChar": 44
+      },
+      "revId": "a13053f1aa1ad59451c120e943607e16cf8b7544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c74e7def_7b838deb",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-07-28T23:14:53Z",
+      "side": 1,
+      "message": "Fix is up: https://chromium-review.googlesource.com/c/583627/",
+      "range": {
+        "startLine": 368,
+        "startChar": 43,
+        "endLine": 368,
+        "endChar": 46
+      },
+      "revId": "a13053f1aa1ad59451c120e943607e16cf8b7544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
