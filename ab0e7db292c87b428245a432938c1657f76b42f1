@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8e021431_186b68b3",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-28T08:13:22Z",
+      "side": 1,
+      "message": "Thanks a lot!",
+      "parentUuid": "b43f1b8a_6292b09c",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "ab0e7db292c87b428245a432938c1657f76b42f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "305b43d6_6551fd05",
         "filename": "src/allocation.h",
         "patchSetId": 17
