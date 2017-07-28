@@ -1050,8 +1050,17 @@ void AccessorAssembler::ExtendPropertiesBackingStore(Node* object,
 
   ParameterMode mode = OptimalParameterMode();
 
+  // Properties is either EmptyFixedArray, Smi, or a PropertyArray.
   Node* properties = LoadProperties(object);
-  Node* length = TaggedToParameter(LoadPropertyArrayLength(properties), mode);
+  Node* const length_and_hash = SelectConstant(
+      TaggedIsSmi(properties), IntPtrOrSmiConstant(0, mode),
+      TaggedToParameter(
+          LoadObjectField(properties, PropertyArray::kLengthOffset,
+                          MachineType::TaggedSigned()),
+          mode),
+      ParameterRepresentation(mode));
+  Node* const length = WordAnd(
+      length_and_hash, IntPtrOrSmiConstant(PropertyArray::kLengthMask, mode));
 
   // Previous property deletion could have left behind unused backing store
   // capacity even for a map that think it doesn't have any unused fields.
@@ -1085,7 +1094,12 @@ void AccessorAssembler::ExtendPropertiesBackingStore(Node* object,
   CopyPropertyArrayValues(properties, new_properties, length,
                           SKIP_WRITE_BARRIER, mode);
 
-  // TODO(gsathya): Update hash code here.
+  Node* const masked_hash = WordAnd(
+      length_and_hash, IntPtrOrSmiConstant(PropertyArray::kHashMask, mode));
+  Node* const new_length_and_hash =
+      ParameterToTagged(WordOr(masked_hash, new_capacity), mode);
+  StoreObjectField(new_properties, PropertyArray::kLengthOffset,
+                   new_length_and_hash);
   StoreObjectField(object, JSObject::kPropertiesOrHashOffset, new_properties);
   Comment("] Extend storage");
   Goto(&done);
