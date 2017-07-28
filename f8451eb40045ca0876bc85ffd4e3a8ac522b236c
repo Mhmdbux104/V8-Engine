@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82c490cc_dd99c445",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2979,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-07-28T09:29:20Z",
+      "side": 1,
+      "message": "I think this should move into VisitAwait (and remove the parent argument) otherwise this will double count the code coverage continuation for Yields in async generators. It should be fine to do after the accumulator is loaded with \"input\".",
+      "range": {
+        "startLine": 2978,
+        "startChar": 2,
+        "endLine": 2979,
+        "endChar": 78
+      },
+      "revId": "f8451eb40045ca0876bc85ffd4e3a8ac522b236c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
