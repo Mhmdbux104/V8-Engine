@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbf028da_d0456483",
+        "filename": "test/mjsunit/wasm/jsapi-harness.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-28T07:53:56Z",
+      "side": 1,
+      "message": "I think you should use the same definition of assert_equals as in the test harness in the spec tests (https://github.com/WebAssembly/spec/blob/master/test/harness/testharness.js#L867-L877). Are you convinced that your implementation and the one in the spec test harness are exactly the same?",
+      "revId": "e2970b793491882f76c085f8523df78d47b45896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
