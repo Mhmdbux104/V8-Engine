@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b71fd9a_ef02c36a",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-28T10:10:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb9bde8c_7218415f",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 59
+      },
+      "revId": "4562ffc773b39d862124816e586231c81010c544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef0b7b51_0a2777ad",
         "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "4562ffc773b39d862124816e586231c81010c544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6846ae0f_9caa7ec8",
+        "filename": "src/compiler-dispatcher/unoptimized-compile-job.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-28T10:10:55Z",
+      "side": 1,
+      "message": "Not really because we still need to be able to print with no SFI, though I\u0027ll remove the isolate check and will replace it with a shared_ check.",
+      "parentUuid": "ef0b7b51_0a2777ad",
+      "range": {
+        "startLine": 573,
+        "startChar": 5,
+        "endLine": 573,
+        "endChar": 56
+      },
+      "revId": "4562ffc773b39d862124816e586231c81010c544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
