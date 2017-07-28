@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ee1bfb9_60d4003d",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-28T08:29:12Z",
+      "side": 1,
+      "message": "nit: Comments should start with upper case letter and end with a dot.\n\nAlso, check back with others on why Bool() cannot be used, and leave a TODO once clarified what is actually going on here.\n\nAlso, should we change the type of the marking_flag to be int8_t, to be absolutely sure that the sizes match?",
+      "range": {
+        "startLine": 176,
+        "startChar": 7,
+        "endLine": 176,
+        "endChar": 17
+      },
+      "revId": "a5c6a929580cc7d855f97a4ea40d56fb2c506d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8587fad_6242f239",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-28T08:29:12Z",
+      "side": 1,
+      "message": "Leave a short comment what r0/r1 should hold, e.g., page address and markbit index.",
+      "range": {
+        "startLine": 212,
+        "startChar": 10,
+        "endLine": 212,
+        "endChar": 12
+      },
+      "revId": "a5c6a929580cc7d855f97a4ea40d56fb2c506d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c3e876_a38c5566",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-28T08:29:12Z",
+      "side": 1,
+      "message": "Left over?",
+      "range": {
+        "startLine": 226,
+        "startChar": 10,
+        "endLine": 226,
+        "endChar": 15
+      },
+      "revId": "a5c6a929580cc7d855f97a4ea40d56fb2c506d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad4ec99_e2191725",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-28T08:29:12Z",
+      "side": 1,
+      "message": "I see other uses of CSA usually subclass it, e.g., InterpreterAssembler. Can you check whether this is how it is supposed to be used.",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 19
+      },
+      "revId": "a5c6a929580cc7d855f97a4ea40d56fb2c506d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93813031_51810f63",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-28T08:29:12Z",
+      "side": 1,
+      "message": "nit: Comment style.\n\nAlso, check with experts on what the reason here is and make sure that we are not doing anything wrong here.",
+      "range": {
+        "startLine": 241,
+        "startChar": 5,
+        "endLine": 241,
+        "endChar": 8
+      },
+      "revId": "a5c6a929580cc7d855f97a4ea40d56fb2c506d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91424873_91858097",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-28T08:29:12Z",
+      "side": 1,
+      "message": "Would creating something like IncrementalMarking::SetState() help to keep the flags in sync? It looks like we should set the heap flag to true on MARKING and COMPLETE and false on anything else.",
+      "revId": "a5c6a929580cc7d855f97a4ea40d56fb2c506d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb276aa_d5a128b5",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-07-28T08:29:12Z",
+      "side": 1,
+      "message": "Awesome!",
+      "range": {
+        "startLine": 176,
+        "startChar": 42,
+        "endLine": 176,
+        "endChar": 50
+      },
+      "revId": "a5c6a929580cc7d855f97a4ea40d56fb2c506d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
