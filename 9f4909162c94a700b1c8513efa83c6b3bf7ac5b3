@@ -16,6 +16,24 @@
       "revId": "9f4909162c94a700b1c8513efa83c6b3bf7ac5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c3a9d2_54a55022",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-07-28T12:10:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b042521_626f1914",
+      "revId": "9f4909162c94a700b1c8513efa83c6b3bf7ac5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
