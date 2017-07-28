@@ -16,6 +16,14 @@ const known_failures = {
     'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
   "'WebAssembly.Instance.prototype.exports' accessor property":
     'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
+  "'WebAssembly.Module.prototype' object":
+    'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
+  "'WebAssembly.Instance.prototype' object":
+    'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
+  "'WebAssembly.Memory.prototype' object":
+    'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
+  "'WebAssembly.Table.prototype' object":
+    'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
   "'WebAssembly.Memory.prototype.grow' method":
     'https://bugs.chromium.org/p/v8/issues/detail?id=6546'
 };
@@ -62,8 +70,13 @@ function promise_test(func, description) {
   });
 }
 
-let assert_equals = assertEquals;
-let assert_not_equals = assertNotEquals;
+let assert_equals = assertSame;
+let assert_not_equals = function assert_not_equals(expected, found, name_opt) {
+  if (sameValue(found, expected)) {
+    fail("not equals to " + PrettyPrint(expected), found, name_opt);
+  }
+};
+
 let assert_true = assertEquals.bind(null, true);
 let assert_false = assertEquals.bind(null, false);
 

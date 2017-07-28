@@ -346,17 +346,22 @@ var failWithMessage;
     return deepObjectEquals(a, b);
   }
 
+  function sameValue(a, b) {
+    if (a === b) {
+      if (a !== 0 || (1 / a) === (1 / b)) return true;
+    } else if ((a !== a) && (b !== b)) {
+      return true;
+    }
+    return false;
+  }
+
   assertSame = function assertSame(expected, found, name_opt) {
     // TODO(mstarzinger): We should think about using Harmony's egal operator
     // or the function equivalent Object.is() here.
-    if (found === expected) {
-      if (expected !== 0 || (1 / expected) === (1 / found)) return;
-    } else if ((expected !== expected) && (found !== found)) {
-      return;
+    if (!sameValue(found, expected)) {
+      fail(PrettyPrint(expected), found, name_opt);
     }
-    fail(PrettyPrint(expected), found, name_opt);
   };
-
 
   assertEquals = function assertEquals(expected, found, name_opt) {
     if (!deepEquals(found, expected)) {
