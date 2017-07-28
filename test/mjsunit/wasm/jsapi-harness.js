@@ -16,8 +16,14 @@ const known_failures = {
     'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
   "'WebAssembly.Instance.prototype.exports' accessor property":
     'https://bugs.chromium.org/p/v8/issues/detail?id=5507',
-  "'WebAssembly.Memory.prototype.grow' method":
-    'https://bugs.chromium.org/p/v8/issues/detail?id=6546'
+  "'WebAssembly.Module.prototype' object":
+    'https://bugs.chromium.org/p/v8/issues/detail?id=6647',
+  "'WebAssembly.Instance.prototype' object":
+    'https://bugs.chromium.org/p/v8/issues/detail?id=6647',
+  "'WebAssembly.Memory.prototype' object":
+    'https://bugs.chromium.org/p/v8/issues/detail?id=6647',
+  "'WebAssembly.Table.prototype' object":
+    'https://bugs.chromium.org/p/v8/issues/detail?id=6647'
 };
 
 let failures = [];
@@ -62,8 +68,18 @@ function promise_test(func, description) {
   });
 }
 
-let assert_equals = assertEquals;
-let assert_not_equals = assertNotEquals;
+function sameValue(a, b) {
+  if (a === b) {
+    if (a !== 0 || (1 / a) === (1 / b)) return true;
+  } else if ((a !== a) && (b !== b)) {
+    return true;
+  }
+  return false;
+}
+
+let assert_equals = assertStrictEquals;
+let assert_not_equals = assertStrictNotEquals;
+
 let assert_true = assertEquals.bind(null, true);
 let assert_false = assertEquals.bind(null, false);
 
