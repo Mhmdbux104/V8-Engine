@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8869b9cf_47855b8f",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-07-28T05:02:46Z",
+      "side": 1,
+      "message": "TAB?",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 1
+      },
+      "revId": "11cb418e35bd60c2e547d751607d8ee7e8796034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
