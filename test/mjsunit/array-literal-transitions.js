@@ -190,6 +190,6 @@ assertEquals(foo, array[2]);
 (function literals_after_osr() {
   var color = [0];
   // Trigger OSR.
-  while (%GetOptimizationCount(literals_after_osr) == 0) {}
+  while (!isOnStackReplaced(literals_after_osr)) {}
   return [color[0]];
 })();

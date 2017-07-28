@@ -31,12 +31,14 @@ function f() {
   do {
     do {
       for (var i = 0; i < 10; i++) %OptimizeOsr();
+      var opt_status = %GetOptimizationStatus(f);
+      assertTrue(
+        (opt_status & V8OptimizationStatus.kOnStackReplaced) !== 0);
     } while (false);
   } while (false);
 }
 
 f();
-assertTrue(%GetOptimizationCount(f) > 0);
 
 function g() {
   for (var i = 0; i < 1; i++) { }
@@ -56,6 +58,9 @@ function g() {
               do {
                 do {
                   for (var i = 0; i < 10; i++) %OptimizeOsr();
+                  var opt_status = %GetOptimizationStatus(g);
+                  assertTrue((opt_status
+                    & V8OptimizationStatus.kOnStackReplaced) !== 0);
                 } while (false);
               } while (false);
             } while (false);
@@ -67,4 +72,3 @@ function g() {
 }
 
 g();
-assertTrue(%GetOptimizationCount(g) > 0);
