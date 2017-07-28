@@ -15,6 +15,7 @@ bool DebugInfo::HasBreakInfo() const { return (flags() & kHasBreakInfo) != 0; }
 bool DebugInfo::ClearBreakInfo() {
   Isolate* isolate = GetIsolate();
 
+  shared()->set_prepared_for_breakpoints(false);
   set_debug_bytecode_array(isolate->heap()->undefined_value());
   set_break_points(isolate->heap()->empty_fixed_array());
 

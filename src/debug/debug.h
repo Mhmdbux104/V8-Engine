@@ -512,6 +512,9 @@ class Debug {
                      DebugInfoListNode** curr);
   void FreeDebugInfoListNode(DebugInfoListNode* prev, DebugInfoListNode* node);
 
+  Handle<DebugInfo> GetOrCreateDebugInfoForPossibleBreakpoints(
+      Handle<SharedFunctionInfo> shared);
+
   // Global handles.
   Handle<Context> debug_context_;
 
