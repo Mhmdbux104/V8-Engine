@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccd815ea_8790c46d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3933,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-07-29T11:53:18Z",
+      "side": 0,
+      "message": "{debugging} is not the right flag here. At compile time it is unknown whether debugging will be enabled later. Which means that we always need to attach that information. \nLet me write a regression test on Monday, and then fix it.",
+      "revId": "927322652d2ba04d07d5aa90add3a14b7fd9280c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
