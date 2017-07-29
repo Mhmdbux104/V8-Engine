@@ -31,14 +31,7 @@ class SourcePositionTable;
 }  // namespace compiler
 
 namespace wasm {
-// Forward declarations for some wasm data structures.
-struct ModuleBytesEnv;
-struct ModuleEnv;
-struct WasmFunction;
-struct WasmModule;
-class ErrorThrower;
 struct DecodeStruct;
-
 // Expose {Node} and {Graph} opaquely as {wasm::TFNode} and {wasm::TFGraph}.
 typedef compiler::Node TFNode;
 typedef compiler::JSGraph TFGraph;
@@ -278,7 +271,9 @@ class WasmGraphBuilder {
 
   bool has_simd() const { return has_simd_; }
 
-  wasm::ModuleEnv* module_env() const { return module_; }
+  const wasm::ModuleEnv* specialization_params() const {
+    return specialization_params_;
+  }
 
   void SetRuntimeExceptionSupport(bool value) {
     has_runtime_exception_support_ = value;
@@ -290,7 +285,7 @@ class WasmGraphBuilder {
   Zone* zone_;
   JSGraph* jsgraph_;
   Node* centry_stub_node_;
-  wasm::ModuleEnv* module_ = nullptr;
+  const wasm::ModuleEnv* specialization_params_ = nullptr;
   Node* mem_buffer_ = nullptr;
   Node* mem_size_ = nullptr;
   NodeVector signature_tables_;
@@ -332,7 +327,7 @@ class WasmGraphBuilder {
   Node* MaskShiftCount64(Node* node);
 
   Node* BuildCCall(MachineSignature* sig, Node** args);
-  Node* BuildWasmCall(wasm::FunctionSig* sig, Node** args, Node*** rets,
+  Node* BuildWasmCall(const wasm::FunctionSig* sig, Node** args, Node*** rets,
                       wasm::WasmCodePosition position);
 
   Node* BuildF32CopySign(Node* left, Node* right);
@@ -451,8 +446,8 @@ class WasmGraphBuilder {
   Builtins::Name GetBuiltinIdForTrap(wasm::TrapReason reason);
 };
 
-V8_EXPORT_PRIVATE CallDescriptor* GetWasmCallDescriptor(Zone* zone,
-                                                        wasm::FunctionSig* sig);
+V8_EXPORT_PRIVATE CallDescriptor* GetWasmCallDescriptor(
+    Zone* zone, const wasm::FunctionSig* sig);
 V8_EXPORT_PRIVATE CallDescriptor* GetI32WasmCallDescriptor(
     Zone* zone, CallDescriptor* descriptor);
 V8_EXPORT_PRIVATE CallDescriptor* GetI32WasmCallDescriptorForSimd(
