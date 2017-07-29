@@ -1009,15 +1009,13 @@ TEST_F(WasmSignatureDecodeTest, Fail_invalid_param_type2) {
 
 class WasmFunctionVerifyTest : public TestWithIsolateAndZone {
  public:
-  WasmFunctionVerifyTest()
-      : instance(&module), env(&module, &instance, bytes) {}
+  WasmFunctionVerifyTest() : env(&module, bytes) {}
   virtual ~WasmFunctionVerifyTest() {}
 
   ModuleBytesEnv* get_env() { return &env; }
 
  private:
   WasmModule module;
-  WasmInstance instance;
   Vector<const byte> bytes;
   ModuleBytesEnv env;
   DISALLOW_COPY_AND_ASSIGN(WasmFunctionVerifyTest);
