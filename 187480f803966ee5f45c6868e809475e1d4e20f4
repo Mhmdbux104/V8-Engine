@@ -46,6 +46,30 @@
       "revId": "187480f803966ee5f45c6868e809475e1d4e20f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdf73454_75bc5a2e",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-31T11:36:39Z",
+      "side": 1,
+      "message": "Alternatively, we could even completely avoid the topic of \"OSR\" in this regard and simply call the newly bit \"kTopmostActivationIsTurboFanned\". For a hypothetical baseline compiler we would then have a \"kTopmostActivationIsBaselined\" (or also s/Activation/Frame/ in case that is easier to read). Either of these flag names are fine with me. \n\nAlso with respect to \"currently executing\", for recursive functions both optimized and interpreted code can be \"currently executing\" at the same time. Thinking about it, this somehow also hints at making \"topmost frame\" part of the semantics of the new bit I feel.\n\nI just feel that we should not change the semantics of the existing bits because they make the most sense when applied to given function.",
+      "parentUuid": "6897050c_3b7d3bae",
+      "range": {
+        "startLine": 399,
+        "startChar": 33,
+        "endLine": 399,
+        "endChar": 65
+      },
+      "revId": "187480f803966ee5f45c6868e809475e1d4e20f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
