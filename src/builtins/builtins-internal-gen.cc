@@ -163,6 +163,205 @@ TF_BUILTIN(ReturnReceiver, CodeStubAssembler) {
   Return(Parameter(Descriptor::kReceiver));
 }
 
+class RecordWriteCodeStubAssembler : public CodeStubAssembler {
+ public:
+  explicit RecordWriteCodeStubAssembler(compiler::CodeAssemblerState* state)
+      : CodeStubAssembler(state) {}
+
+  Node* IsMarking() {
+    Node* is_marking_addr = ExternalConstant(
+        ExternalReference::heap_is_marking_flag_address(this->isolate()));
+    return Load(MachineType::Uint8(), is_marking_addr);
+  }
+
+  Node* IsPageFlagSet(Node* object, int mask) {
+    Node* page = WordAnd(object, IntPtrConstant(~Page::kPageAlignmentMask));
+    Node* flags = Load(MachineType::Pointer(), page,
+                       IntPtrConstant(MemoryChunk::kFlagsOffset));
+    return WordNotEqual(WordAnd(flags, IntPtrConstant(mask)),
+                        IntPtrConstant(0));
+  }
+
+  void GotoIfNotBlack(Node* object, Label* no) {
+    Label exit(this);
+    Label* yes = &exit;
+
+    DCHECK(strcmp(Marking::kBlackBitPattern, "11") == 0);
+
+    Node* cell;
+    Node* mask;
+
+    GetMarkBit(object, &cell, &mask);
+    mask = TruncateWordToWord32(mask);
+
+    Node* bit_0 = Word32And(Load(MachineType::Int32(), cell), mask);
+
+    GotoIf(Word32Equal(bit_0, Int32Constant(0)), no);
+
+    mask = Word32Shl(mask, Int32Constant(1));
+
+    Label word_boundary(this), in_word(this);
+
+    Branch(Word32Equal(mask, Int32Constant(0)), &word_boundary, &in_word);
+
+    BIND(&word_boundary);
+    {
+      Node* bit_1 = Word32And(
+          Load(MachineType::Int32(), IntPtrAdd(cell, IntPtrConstant(4))),
+          Int32Constant(1));
+      Branch(Word32NotEqual(bit_1, Int32Constant(0)), yes, no);
+    }
+
+    BIND(&in_word);
+    {
+      Branch(Word32NotEqual(Word32And(Load(MachineType::Int32(), cell), mask),
+                            Int32Constant(1)),
+             yes, no);
+    }
+
+    BIND(&exit);
+  }
+
+  Node* IsWhite(Node* object) {
+    DCHECK(strcmp(Marking::kWhiteBitPattern, "00") == 0);
+    Node* cell;
+    Node* mask;
+    GetMarkBit(object, &cell, &mask);
+    return WordEqual(WordAnd(Load(MachineType::Pointer(), cell), mask),
+                     IntPtrConstant(0));
+  }
+
+  void GetMarkBit(Node* object, Node** cell, Node** mask) {
+    Node* page = WordAnd(object, IntPtrConstant(~Page::kPageAlignmentMask));
+
+    {
+      // Temp variable to calculate cell offset in bitmap.
+      Node* r0;
+      int shift = Bitmap::kBitsPerCellLog2 + kPointerSizeLog2 -
+                  Bitmap::kBytesPerCellLog2;
+      r0 = WordShr(object, IntPtrConstant(shift));
+      r0 = WordAnd(r0, IntPtrConstant((Page::kPageAlignmentMask >> shift) &
+                                      ~(Bitmap::kBytesPerCell - 1)));
+      *cell = IntPtrAdd(IntPtrAdd(page, r0),
+                        IntPtrConstant(MemoryChunk::kHeaderSize));
+    }
+    {
+      // Temp variable to calculate bit offset in cell.
+      Node* r1;
+      r1 = WordShr(object, IntPtrConstant(kPointerSizeLog2));
+      r1 = WordAnd(r1, IntPtrConstant((1 << Bitmap::kBitsPerCellLog2) - 1));
+      // It seems that LSB(e.g. cl) is automatically used, so no manual masking
+      // is needed. Uncomment the following line otherwise.
+      // WordAnd(r1, IntPtrConstant((1 << kBitsPerByte) - 1)));
+      *mask = WordShl(IntPtrConstant(1), r1);
+    }
+  }
+
+  void BindStoreBufferAndNext(Node* isolate, Node* slot, Label* current,
+                              Label* next) {
+    BIND(current);
+    {
+      Node* store_buffer_top_addr = ExternalConstant(
+          ExternalReference::store_buffer_top(this->isolate()));
+      Node* store_buffer_top =
+          Load(MachineType::Pointer(), store_buffer_top_addr);
+      StoreNoWriteBarrier(MachineType::PointerRepresentation(),
+                          store_buffer_top, slot);
+      Node* new_store_buffer_top =
+          IntPtrAdd(store_buffer_top, IntPtrConstant(kPointerSize));
+      StoreNoWriteBarrier(MachineType::PointerRepresentation(),
+                          store_buffer_top_addr, new_store_buffer_top);
+
+      Node* test = WordAnd(new_store_buffer_top,
+                           IntPtrConstant(StoreBuffer::kStoreBufferMask));
+
+      Label overflow(this);
+      Branch(WordEqual(test, IntPtrConstant(0)), &overflow, next);
+
+      BIND(&overflow);
+      {
+        Node* function = ExternalConstant(
+            ExternalReference::store_buffer_overflow_function(this->isolate()));
+        CallCFunction1(MachineType::Int32(), MachineType::Pointer(), function,
+                       isolate);
+        Goto(next);
+      }
+    }
+  }
+};
+
+TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
+  Node* object = BitcastTaggedToWord(Parameter(Descriptor::kObject));
+  Node* slot = BitcastTaggedToWord(Parameter(Descriptor::kSlot));
+  Node* isolate = BitcastTaggedToWord(Parameter(Descriptor::kIsolate));
+  Node* function;
+
+  Label test_cross_gen(this);
+  Label store_buffer_exit(this), store_buffer_incremental_wb(this);
+  Label incremental_wb(this);
+  Label exit(this);
+
+  Branch(IsMarking(), &test_cross_gen, &store_buffer_exit);
+
+  BIND(&test_cross_gen);
+  {
+    Node* value = Load(MachineType::Pointer(), slot);
+    Node* value_in_new_space =
+        IsPageFlagSet(value, MemoryChunk::kIsInNewSpaceMask);
+    GotoIfNot(value_in_new_space, &incremental_wb);
+
+    Node* object_in_new_space =
+        IsPageFlagSet(object, MemoryChunk::kIsInNewSpaceMask);
+    GotoIf(object_in_new_space, &incremental_wb);
+
+    Goto(&store_buffer_incremental_wb);
+  }
+
+  BindStoreBufferAndNext(isolate, slot, &store_buffer_exit, &exit);
+
+  BindStoreBufferAndNext(isolate, slot, &store_buffer_incremental_wb,
+                         &incremental_wb);
+
+  BIND(&incremental_wb);
+  {
+    Label call_incremental_wb(this);
+
+#ifndef V8_CONCURRENT_MARKING
+    GotoIfNotBlack(object, &exit);
+#endif
+
+    // There are two cases we need to call incremental write barrier.
+    Node* value = Load(MachineType::Pointer(), slot);
+
+    // 1) value_is_white
+    GotoIf(IsWhite(value), &call_incremental_wb);
+
+    // 2) is_compacting && value_in_EC && obj_isnt_skip
+    // is_compacting = true when is_markinng = true
+    GotoIfNot(IsPageFlagSet(value, MemoryChunk::kEvacuationCandidateMask),
+              &exit);
+    GotoIf(
+        IsPageFlagSet(object, MemoryChunk::kSkipEvacuationSlotsRecordingMask),
+        &exit);
+
+    Goto(&call_incremental_wb);
+
+    BIND(&call_incremental_wb);
+    {
+      function = ExternalConstant(
+          ExternalReference::incremental_marking_record_write_function(
+              this->isolate()));
+      CallCFunction3(MachineType::Int32(), MachineType::Pointer(),
+                     MachineType::Pointer(), MachineType::Pointer(), function,
+                     object, slot, isolate);
+      Goto(&exit);
+    }
+  }
+
+  BIND(&exit);
+  Return(TrueConstant());
+}
+
 class DeletePropertyBaseAssembler : public CodeStubAssembler {
  public:
   explicit DeletePropertyBaseAssembler(compiler::CodeAssemblerState* state)
