@@ -18,6 +18,10 @@ function stepping() {
   var a = 1;
   var b = 1;
 }
+function bazAndDebugger() {
+  baz();
+  debugger;
+}
 //# sourceURL=test.js`, 9, 25);
 
 contextGroup.addScript(`
@@ -161,6 +165,16 @@ function bar() {
   await session2.Protocol.Debugger.setBreakpointsActive({active: false});
   InspectorTest.log('Evaluating common breakpoint in 1');
   await session1.Protocol.Runtime.evaluate({expression: 'foo();'});
+
+  InspectorTest.log('Activating breakpoints in 1');
+  await session1.Protocol.Debugger.setBreakpointsActive({active: true});
+  InspectorTest.log('Activating breakpoints in 2');
+  await session2.Protocol.Debugger.setBreakpointsActive({active: true});
+  InspectorTest.log('Disabling debugger agent in 1');
+  await session1.Protocol.Debugger.disable();
+  InspectorTest.log('Evaluating breakpoint in 2');
+  session2.Protocol.Runtime.evaluate({expression: 'bazAndDebugger()'});
+  await waitForPaused(session2, 2);
 
   InspectorTest.completeTest();
 
