@@ -22,6 +22,30 @@
       "revId": "5075f5b393aaca29a31646d6745527b4b4e5bc51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8094f261_0762fe66",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-07-31T06:56:00Z",
+      "side": 1,
+      "message": "IMO it makes more sense to keep them identical to the way they\u0027re named everywhere else (e.g. everything that uses BUILTIN_LIST_BASE). I can add a comment that points to the documentation of different kinds in builtins-definitions.h.\n\nWDYT?",
+      "parentUuid": "540991e3_cc51bf03",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "5075f5b393aaca29a31646d6745527b4b4e5bc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
