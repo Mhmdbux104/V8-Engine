@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca953a34_eceefa8c",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-31T11:15:50Z",
+      "side": 1,
+      "message": "nit: This makes it appear as if the _function_ has been optimized, when it in fact only means that the top-most activation was OSRed. Would it make sense to instead return the {kOnStackReplaced} and {kInterpreted} bits but removed the {kOptimized} and {kTurboFanned} bits. That way we would not muck with the semantics of the existing bits and merely add one additional bit (i.e. {kOnStackReplaced}). WDYT?",
+      "range": {
+        "startLine": 399,
+        "startChar": 33,
+        "endLine": 399,
+        "endChar": 65
+      },
+      "revId": "187480f803966ee5f45c6868e809475e1d4e20f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
