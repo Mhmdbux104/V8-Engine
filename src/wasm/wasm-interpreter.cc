@@ -647,8 +647,8 @@ Handle<HeapObject> UnwrapWasmToJSWrapper(Isolate* isolate,
   if (obj->IsCallable()) {
     return Handle<HeapObject>::cast(obj);
   } else {
-    // If we did not find a callable object, this is not from wasm and obj must
-    // be undefined.
+    // If we did not find a callable object, this is an illegal JS import and
+    // obj must be undefined.
     DCHECK(obj->IsUndefined(isolate));
     return Handle<HeapObject>::null();
   }

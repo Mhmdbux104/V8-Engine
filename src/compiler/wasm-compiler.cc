@@ -3924,18 +3924,15 @@ Handle<Code> CompileWasmToJSWrapper(
     CompilationInfo info(func_name, isolate, &zone, flags);
     code = Pipeline::GenerateCodeForTesting(&info, incoming, &graph, nullptr,
                                             source_position_table);
-    if (FLAG_wasm_interpret_all) {
-      Handle<FixedArray> deopt_data =
-          isolate->factory()->NewFixedArray(2, TENURED);
-      intptr_t loc =
-          reinterpret_cast<intptr_t>(global_js_imports_table.location());
-      Handle<Object> loc_handle =
-          isolate->factory()->NewHeapNumberFromBits(loc);
-      deopt_data->set(0, *loc_handle);
-      Handle<Object> index_handle = isolate->factory()->NewNumberFromInt(index);
-      deopt_data->set(1, *index_handle);
-      code->set_deoptimization_data(*deopt_data);
-    }
+    Handle<FixedArray> deopt_data =
+        isolate->factory()->NewFixedArray(2, TENURED);
+    intptr_t loc =
+        reinterpret_cast<intptr_t>(global_js_imports_table.location());
+    Handle<Object> loc_handle = isolate->factory()->NewHeapNumberFromBits(loc);
+    deopt_data->set(0, *loc_handle);
+    Handle<Object> index_handle = isolate->factory()->NewNumberFromInt(index);
+    deopt_data->set(1, *index_handle);
+    code->set_deoptimization_data(*deopt_data);
 #ifdef ENABLE_DISASSEMBLER
     if (FLAG_print_opt_code && !code.is_null()) {
       OFStream os(stdout);
