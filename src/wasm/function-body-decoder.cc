@@ -45,7 +45,7 @@ namespace wasm {
   }
 
 #define PROTOTYPE_NOT_FUNCTIONAL(opcode)            \
-  errorf(pc_, "Prototype still not functional: %s", \
+  errorf(pc_, "Prototype still not functional: {}", \
          WasmOpcodes::OpcodeName(opcode));
 
 // An SsaEnv environment carries the current local variable renaming
@@ -279,7 +279,7 @@ class WasmDecoder : public Decoder {
       }
       return true;
     }
-    errorf(pc + 1, "invalid local index: %u", operand.index);
+    errorf(pc + 1, "invalid local index: {}", operand.index);
     return false;
   }
 
@@ -289,7 +289,7 @@ class WasmDecoder : public Decoder {
       operand.type = operand.global->type;
       return true;
     }
-    errorf(pc + 1, "invalid global index: %u", operand.index);
+    errorf(pc + 1, "invalid global index: {}", operand.index);
     return false;
   }
 
@@ -305,7 +305,7 @@ class WasmDecoder : public Decoder {
     if (Complete(pc, operand)) {
       return true;
     }
-    errorf(pc + 1, "invalid function index: %u", operand.index);
+    errorf(pc + 1, "invalid function index: {}", operand.index);
     return false;
   }
 
@@ -325,7 +325,7 @@ class WasmDecoder : public Decoder {
     if (Complete(pc, operand)) {
       return true;
     }
-    errorf(pc + 1, "invalid signature index: #%u", operand.index);
+    errorf(pc + 1, "invalid signature index: #{}", operand.index);
     return false;
   }
 
@@ -335,14 +335,14 @@ class WasmDecoder : public Decoder {
       operand.target = &control[control.size() - operand.depth - 1];
       return true;
     }
-    errorf(pc + 1, "invalid break depth: %u", operand.depth);
+    errorf(pc + 1, "invalid break depth: {}", operand.depth);
     return false;
   }
 
   bool Validate(const byte* pc, BranchTableOperand<true>& operand,
                 size_t block_depth) {
     if (operand.table_count >= kV8MaxWasmFunctionSize) {
-      errorf(pc + 1, "invalid table count (> max function size): %u",
+      errorf(pc + 1, "invalid table count (> max function size): {}",
              operand.table_count);
       return false;
     }
@@ -1075,15 +1075,15 @@ class WasmFullDecoder : public WasmDecoder {
                     merge = current;
                   } else if (merge->arity != current->arity) {
                     errorf(pos,
-                           "inconsistent arity in br_table target %d"
-                           " (previous was %u, this one %u)",
+                           "inconsistent arity in br_table target {}"
+                           " (previous was {}, this one {})",
                            i, merge->arity, current->arity);
                   } else if (control_.back().unreachable) {
                     for (uint32_t j = 0; ok() && j < merge->arity; ++j) {
                       if ((*merge)[j].type != (*current)[j].type) {
                         errorf(pos,
-                               "type error in br_table target %d operand %d"
-                               " (previous expected %s, this one %s)",
+                               "type error in br_table target {} operand {}"
+                               " (previous expected {}, this one {})",
                                i, j, WasmOpcodes::TypeName((*merge)[j].type),
                                WasmOpcodes::TypeName((*current)[j].type));
                       }
@@ -1191,7 +1191,7 @@ class WasmFullDecoder : public WasmDecoder {
                 Value val = Pop(0, operand.type);
                 BUILD(SetGlobal, operand.index, val.node);
               } else {
-                errorf(pc_, "immutable global #%u cannot be assigned",
+                errorf(pc_, "immutable global #{} cannot be assigned",
                        operand.index);
               }
             }
@@ -1696,7 +1696,7 @@ class WasmFullDecoder : public WasmDecoder {
   Value Pop(int index, ValueType expected) {
     Value val = Pop();
     if (val.type != expected && val.type != kWasmVar && expected != kWasmVar) {
-      errorf(val.pc, "%s[%d] expected type %s, found %s of type %s",
+      errorf(val.pc, "{}[{}] expected type {}, found {} of type {}",
              SafeOpcodeNameAt(pc_), index, WasmOpcodes::TypeName(expected),
              SafeOpcodeNameAt(val.pc), WasmOpcodes::TypeName(val.type));
     }
@@ -1709,7 +1709,7 @@ class WasmFullDecoder : public WasmDecoder {
       // Popping past the current control start in reachable code.
       Value val = {pc_, nullptr, kWasmVar};
       if (!control_.back().unreachable) {
-        errorf(pc_, "%s found empty stack", SafeOpcodeNameAt(pc_));
+        errorf(pc_, "{} found empty stack", SafeOpcodeNameAt(pc_));
       }
       return val;
     }
@@ -1731,9 +1731,8 @@ class WasmFullDecoder : public WasmDecoder {
       if (stack_.size() < expected && !control_.back().unreachable) {
         errorf(
             pc_,
-            "expected at least %u values on the stack for br to @%d, found %d",
-            c->merge.arity, startrel(c->pc),
-            static_cast<int>(stack_.size() - c->stack_depth));
+            "expected at least {} values on the stack for br to @{}, found {}",
+            c->merge.arity, startrel(c->pc), stack_.size() - c->stack_depth);
         return;
       }
       MergeValuesInto(c);
@@ -1750,7 +1749,7 @@ class WasmFullDecoder : public WasmDecoder {
       c->unreachable = false;
       return;
     }
-    errorf(pc_, "expected %u elements on the stack for fallthru to @%d",
+    errorf(pc_, "expected {} elements on the stack for fallthru to @{}",
            c->merge.arity, startrel(c->pc));
   }
 
@@ -1764,7 +1763,7 @@ class WasmFullDecoder : public WasmDecoder {
     int arity = static_cast<int>(c->merge.arity);
     if (c->stack_depth + arity < stack_.size() ||
         (c->stack_depth + arity != stack_.size() && !c->unreachable)) {
-      errorf(pc_, "expected %d elements on the stack for fallthru to @%d",
+      errorf(pc_, "expected {} elements on the stack for fallthru to @{}",
              arity, startrel(c->pc));
       return;
     }
@@ -1775,7 +1774,7 @@ class WasmFullDecoder : public WasmDecoder {
       Value& val = GetMergeValueFromStack(c, i);
       Value& old = c->merge[i];
       if (val.type != old.type) {
-        errorf(pc_, "type error in merge[%zu] (expected %s, got %s)", i,
+        errorf(pc_, "type error in merge[{}] (expected {}, got {})", i,
                WasmOpcodes::TypeName(old.type),
                WasmOpcodes::TypeName(val.type));
         return;
@@ -1795,7 +1794,7 @@ class WasmFullDecoder : public WasmDecoder {
       Value& val = GetMergeValueFromStack(c, i);
       Value& old = c->merge[i];
       if (val.type != old.type && val.type != kWasmVar) {
-        errorf(pc_, "type error in merge[%zu] (expected %s, got %s)", i,
+        errorf(pc_, "type error in merge[{}] (expected {}, got {})", i,
                WasmOpcodes::TypeName(old.type),
                WasmOpcodes::TypeName(val.type));
         return;

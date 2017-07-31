@@ -125,13 +125,13 @@ class Decoder {
   }
 
   // Reads a LEB128 variable-length unsigned 32-bit integer and advances {pc_}.
-  uint32_t consume_u32v(const char* name = nullptr) {
+  uint32_t consume_u32v(const char* name = "u32v") {
     uint32_t length = 0;
     return read_leb<uint32_t, true, true, true>(pc_, &length, name);
   }
 
   // Reads a LEB128 variable-length signed 32-bit integer and advances {pc_}.
-  int32_t consume_i32v(const char* name = nullptr) {
+  int32_t consume_i32v(const char* name = "i32v") {
     uint32_t length = 0;
     return read_leb<int32_t, true, true, true>(pc_, &length, name);
   }
@@ -151,40 +151,29 @@ class Decoder {
   bool checkAvailable(int size) {
     intptr_t pc_overflow_value = std::numeric_limits<intptr_t>::max() - size;
     if (size < 0 || (intptr_t)pc_ > pc_overflow_value) {
-      errorf(pc_, "reading %d bytes would underflow/overflow", size);
+      errorf(pc_, "reading {} bytes would underflow/overflow", size);
       return false;
     } else if (pc_ < start_ || end_ < (pc_ + size)) {
-      errorf(pc_, "expected %d bytes, fell off end", size);
+      errorf(pc_, "expected {} bytes, fell off end", size);
       return false;
     } else {
       return true;
     }
   }
 
-  void error(const char* msg) { errorf(pc_, "%s", msg); }
+  void error(const char* msg) { errorf(pc_, "{}", msg); }
 
-  void error(const byte* pc, const char* msg) { errorf(pc, "%s", msg); }
+  void error(const byte* pc, const char* msg) { errorf(pc, "{}", msg); }
 
   // Sets internal error state.
-  void PRINTF_FORMAT(3, 4) errorf(const byte* pc, const char* format, ...) {
-    // Only report the first error.
-    if (!ok()) return;
-#if DEBUG
-    if (FLAG_wasm_break_on_decoder_error) {
-      base::OS::DebugBreak();
-    }
-#endif
-    constexpr int kMaxErrorMsg = 256;
-    EmbeddedVector<char, kMaxErrorMsg> buffer;
-    va_list arguments;
-    va_start(arguments, format);
-    int len = VSNPrintF(buffer, format, arguments);
-    CHECK_LT(0, len);
-    va_end(arguments);
-    error_msg_.assign(buffer.start(), len);
-    DCHECK_GE(pc, start_);
-    error_offset_ = static_cast<uint32_t>(pc - start_) + buffer_offset_;
-    onFirstError();
+  template <typename... Args>
+  void errorf(const byte* pc, const char* format, Args&&... args) {
+    // Call an internal non-inlined function, normalizing some types. This
+    // reduces the number of template specializations, and always passes scalar
+    // values by value (avoiding the need to stack-allocate them).
+    ErrorFormatter::SetError<
+        typename base::pass_value_or_ref<Args, true>::type...>(
+        this, pc, format, std::forward<Args>(args)...);
   }
 
   // Behavior triggered on first error, overridden in subclasses.
@@ -233,9 +222,11 @@ class Decoder {
 
   const byte* start() const { return start_; }
   const byte* pc() const { return pc_; }
-  uint32_t pc_offset() const {
-    return static_cast<uint32_t>(pc_ - start_) + buffer_offset_;
+  uint32_t pc_offset(const byte* pc) const {
+    DCHECK_GE(pc, start_);
+    return static_cast<uint32_t>(pc - start_) + buffer_offset_;
   }
+  uint32_t pc_offset() const { return pc_offset(pc_); }
   uint32_t buffer_offset() const { return buffer_offset_; }
   // Takes an offset relative to the module start and returns an offset relative
   // to the current buffer of the decoder.
@@ -255,6 +246,56 @@ class Decoder {
   std::string error_msg_;
 
  private:
+  class ErrorFormatter {
+   public:
+    V8_NOINLINE ErrorFormatter(Decoder* decoder) : decoder_(decoder) {}
+    V8_NOINLINE ~ErrorFormatter() = default;
+
+    template <typename... Args>
+    V8_NOINLINE static void SetError(
+        Decoder* decoder, const byte* pc, const char* format,
+        typename base::pass_value_or_ref<Args, true>::type... args) {
+      // Split the work into template-specific and independent stuff, to save
+      // some code space.
+      ErrorFormatter formatter(decoder);
+      formatter.GenerateMessage(format, std::forward<Args>(args)...);
+      formatter.SetGeneratedError(pc);
+    }
+
+   private:
+    template <typename First, typename... Rest>
+    void GenerateMessage(const char* format, First&& first, Rest&&... rest) {
+      const char* arg_pos = strstr(format, "{}");
+      DCHECK_NOT_NULL(arg_pos);
+      message_.write(format, arg_pos - format);
+      message_ << first;
+      GenerateMessage(arg_pos + 2, std::forward<Rest>(rest)...);
+    }
+
+    void GenerateMessage(const char* format) {
+      DCHECK_NULL(strstr(format, "{}"));
+      message_ << format;
+    }
+
+    V8_NOINLINE void SetGeneratedError(const byte* pc) {
+      // Only report the first error.
+      if (!decoder_->ok()) return;
+#if DEBUG
+      if (FLAG_wasm_break_on_decoder_error) {
+        base::OS::DebugBreak();
+      }
+#endif
+
+      decoder_->error_msg_ = message_.str();
+      DCHECK_GE(pc, start_);
+      decoder_->error_offset_ = decoder_->pc_offset(pc);
+      decoder_->onFirstError();
+    }
+
+    std::ostringstream message_;
+    Decoder* decoder_;
+  };
+
   template <typename IntType, bool checked>
   inline IntType read_little_endian(const byte* pc, const char* msg) {
     if (!checked) {
@@ -318,7 +359,7 @@ class Decoder {
     *length = byte_index + (at_end ? 0 : 1);
     if (checked && (at_end || (b & 0x80))) {
       TRACE_IF(trace, at_end ? "<end> " : "<length overflow> ");
-      errorf(pc, "expected %s", name);
+      errorf(pc, "expected {}", name);
       result = 0;
     }
     if (is_last_byte) {

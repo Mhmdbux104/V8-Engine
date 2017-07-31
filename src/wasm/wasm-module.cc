@@ -320,6 +320,12 @@ std::ostream& wasm::operator<<(std::ostream& os, const WasmFunctionName& name) {
   return os;
 }
 
+std::ostream& wasm::operator<<(std::ostream& os,
+                               const TruncatedWasmName& name) {
+  if (name.len < name.max_printed_len) return os.write(name.start, name.len);
+  return os.write(name.start, name.max_printed_len - 3).write("...", 3);
+}
+
 WasmInstanceObject* wasm::GetOwningWasmInstance(Code* code) {
   DisallowHeapAllocation no_gc;
   DCHECK(code->kind() == Code::WASM_FUNCTION ||

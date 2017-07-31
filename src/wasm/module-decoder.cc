@@ -112,7 +112,7 @@ WireBytesRef consume_string(Decoder& decoder, bool validate_utf8,
     decoder.consume_bytes(length, name);
     if (decoder.ok() && validate_utf8 &&
         !unibrow::Utf8::ValidateEncoding(string_start, length)) {
-      decoder.errorf(string_start, "%s: no valid UTF-8 string", name);
+      decoder.errorf(string_start, "{}: no valid UTF-8 string", name);
     }
   }
   return {offset, decoder.failed() ? 0 : length};
@@ -162,10 +162,9 @@ class WasmSectionIterator {
     if (decoder_.pc() != section_end_) {
       const char* msg = decoder_.pc() < section_end_ ? "shorter" : "longer";
       decoder_.errorf(decoder_.pc(),
-                      "section was %s than expected size "
-                      "(%u bytes expected, %zu decoded)",
-                      msg, section_length(),
-                      static_cast<size_t>(decoder_.pc() - section_start_));
+                      "section was {} than expected size "
+                      "({} bytes expected, {} decoded)",
+                      msg, section_length(), decoder_.pc() - section_start_);
     }
     next();
   }
@@ -225,8 +224,8 @@ class WasmSectionIterator {
         section_code = kExceptionSectionCode;
       }
     } else if (!IsValidSectionCode(section_code)) {
-      decoder_.errorf(decoder_.pc(), "unknown section code #0x%02x",
-                      section_code);
+      decoder_.errorf(decoder_.pc(), "unknown section code #0x{}",
+                      AsHex(section_code, 2));
       section_code = kUnknownSectionCode;
     }
     section_code_ = decoder_.failed() ? kUnknownSectionCode
@@ -302,22 +301,17 @@ class ModuleDecoder : public Decoder {
 
     const byte* pos = pc_;
     uint32_t magic_word = consume_u32("wasm magic");
-#define BYTES(x) (x & 0xff), (x >> 8) & 0xff, (x >> 16) & 0xff, (x >> 24) & 0xff
     if (magic_word != kWasmMagic) {
-      errorf(pos,
-             "expected magic word %02x %02x %02x %02x, "
-             "found %02x %02x %02x %02x",
-             BYTES(kWasmMagic), BYTES(magic_word));
+      errorf(pos, "expected magic word {}, found {}", AsHexBytes(kWasmMagic, 4),
+             AsHexBytes(magic_word, 4));
     }
 
     pos = pc_;
     {
       uint32_t magic_version = consume_u32("wasm version");
       if (magic_version != kWasmVersion) {
-        errorf(pos,
-               "expected version %02x %02x %02x %02x, "
-               "found %02x %02x %02x %02x",
-               BYTES(kWasmVersion), BYTES(magic_version));
+        errorf(pos, "expected version {}, found {}",
+               AsHexBytes(kWasmVersion, 4), AsHexBytes(magic_version, 4));
       }
     }
   }
@@ -329,7 +323,7 @@ class ModuleDecoder : public Decoder {
 
     // Check if the section is out-of-order.
     if (section_code < next_section_) {
-      errorf(pc(), "unexpected section: %s", SectionName(section_code));
+      errorf(pc(), "unexpected section: {}", SectionName(section_code));
       return;
     }
     if (section_code != kUnknownSectionCode) {
@@ -380,16 +374,16 @@ class ModuleDecoder : public Decoder {
         DecodeExceptionSection();
         break;
       default:
-        errorf(pc(), "unexpected section: %s", SectionName(section_code));
+        errorf(pc(), "unexpected section: {}", SectionName(section_code));
         return;
     }
 
     if (pc() != bytes.end()) {
       const char* msg = pc() < bytes.end() ? "shorter" : "longer";
       errorf(pc(),
-             "section was %s than expected size "
-             "(%zu bytes expected, %zu decoded)",
-             msg, bytes.size(), static_cast<size_t>(pc() - bytes.begin()));
+             "section was {} than expected size "
+             "({} bytes expected, {} decoded)",
+             msg, bytes.size(), pc() - bytes.begin());
     }
   }
 
@@ -478,7 +472,7 @@ class ModuleDecoder : public Decoder {
           break;
         }
         default:
-          errorf(pos, "unknown import kind 0x%02x", import->kind);
+          errorf(pos, "unknown import kind 0x{}", AsHex(import->kind, 2));
           break;
       }
     }
@@ -599,7 +593,7 @@ class ModuleDecoder : public Decoder {
           break;
         }
         default:
-          errorf(pos, "invalid export kind 0x%02x", exp->kind);
+          errorf(pos, "invalid export kind 0x{}", AsHex(exp->kind, 2));
           break;
       }
     }
@@ -624,9 +618,10 @@ class ModuleDecoder : public Decoder {
         DCHECK(!cmp_less(*it, *last));  // Vector must be sorted.
         if (!cmp_less(*last, *it)) {
           const byte* pc = start() + GetBufferRelativeOffset(it->name.offset());
-          errorf(pc, "Duplicate export name '%.*s' for %s %d and %s %d",
-                 it->name.length(), pc, ExternalKindName(last->kind),
-                 last->index, ExternalKindName(it->kind), it->index);
+          errorf(pc, "Duplicate export name '{}' for {} {} and {} {}",
+                 TruncatedWasmName(pc, it->name.length()),
+                 ExternalKindName(last->kind), last->index,
+                 ExternalKindName(it->kind), it->index);
           break;
         }
       }
@@ -650,11 +645,11 @@ class ModuleDecoder : public Decoder {
       const byte* pos = pc();
       uint32_t table_index = consume_u32v("table index");
       if (table_index != 0) {
-        errorf(pos, "illegal table index %u != 0", table_index);
+        errorf(pos, "illegal table index {} != 0", table_index);
       }
       WasmIndirectFunctionTable* table = nullptr;
       if (table_index >= module_->function_tables.size()) {
-        errorf(pos, "out of bounds table index %u", table_index);
+        errorf(pos, "out of bounds table index {}", table_index);
         break;
       }
       table = &module_->function_tables[table_index];
@@ -680,7 +675,7 @@ class ModuleDecoder : public Decoder {
     const byte* pos = pc_;
     uint32_t functions_count = consume_u32v("functions count");
     if (functions_count != module_->num_declared_functions) {
-      errorf(pos, "function body count %u mismatch (%u expected)",
+      errorf(pos, "function body count {} mismatch ({} expected)",
              functions_count, module_->num_declared_functions);
     }
     for (uint32_t i = 0; i < functions_count; ++i) {
@@ -921,12 +916,12 @@ class ModuleDecoder : public Decoder {
         if (other_index >= index) {
           errorf(pos,
                  "invalid global index in init expression, "
-                 "index %u, other_index %u",
+                 "index {}, other_index {}",
                  index, other_index);
         } else if (module->globals[other_index].type != global->type) {
           errorf(pos,
                  "type mismatch in global initialization "
-                 "(from global #%u), expected %s, got %s",
+                 "(from global #{}), expected {}, got {}",
                  other_index, WasmOpcodes::TypeName(global->type),
                  WasmOpcodes::TypeName(module->globals[other_index].type));
         }
@@ -935,7 +930,7 @@ class ModuleDecoder : public Decoder {
       default:
         if (global->type != TypeOf(module, global->init)) {
           errorf(pos,
-                 "type error in global initialization, expected %s, got %s",
+                 "type error in global initialization, expected {}, got {}",
                  WasmOpcodes::TypeName(global->type),
                  WasmOpcodes::TypeName(TypeOf(module, global->init)));
         }
@@ -1031,8 +1026,8 @@ class ModuleDecoder : public Decoder {
     const byte* pos = pc_;
     uint32_t sig_index = consume_u32v("signature index");
     if (sig_index >= module->signatures.size()) {
-      errorf(pos, "signature index %u out of bounds (%d signatures)", sig_index,
-             static_cast<int>(module->signatures.size()));
+      errorf(pos, "signature index {} out of bounds ({} signatures)", sig_index,
+             module->signatures.size());
       *sig = nullptr;
       return 0;
     }
@@ -1044,7 +1039,7 @@ class ModuleDecoder : public Decoder {
     const byte* p = pc_;
     uint32_t count = consume_u32v(name);
     if (count > maximum) {
-      errorf(p, "%s of %u exceeds internal limit of %zu", name, count, maximum);
+      errorf(p, "{} of {} exceeds internal limit of {}", name, count, maximum);
       return static_cast<uint32_t>(maximum);
     }
     return count;
@@ -1068,7 +1063,7 @@ class ModuleDecoder : public Decoder {
     const byte* pos = pc_;
     uint32_t index = consume_u32v(name);
     if (index >= vector.size()) {
-      errorf(pos, "%s %u out of bounds (%d entr%s)", name, index,
+      errorf(pos, "{} {} out of bounds ({} entr{})", name, index,
              static_cast<int>(vector.size()), vector.size() == 1 ? "y" : "ies");
       *ptr = nullptr;
       return 0;
@@ -1087,7 +1082,7 @@ class ModuleDecoder : public Decoder {
     *has_max = false;
     if (*initial > max_initial) {
       errorf(pos,
-             "initial %s size (%u %s) is larger than implementation limit (%u)",
+             "initial {} size ({} {}) is larger than implementation limit ({})",
              name, *initial, units, max_initial);
     }
     if (flags & 1) {
@@ -1097,11 +1092,11 @@ class ModuleDecoder : public Decoder {
       if (*maximum > max_maximum) {
         errorf(
             pos,
-            "maximum %s size (%u %s) is larger than implementation limit (%u)",
+            "maximum {} size ({} {}) is larger than implementation limit ({})",
             name, *maximum, units, max_maximum);
       }
       if (*maximum < *initial) {
-        errorf(pos, "maximum %s size (%u %s) is less than initial (%u %s)",
+        errorf(pos, "maximum {} size ({} {}) is less than initial ({} {})",
                name, *maximum, units, *initial, units);
       }
     } else {
@@ -1114,7 +1109,8 @@ class ModuleDecoder : public Decoder {
     const byte* pos = pc();
     uint8_t value = consume_u8(name);
     if (value != expected) {
-      errorf(pos, "expected %s 0x%02x, got 0x%02x", name, expected, value);
+      errorf(pos, "expected {} 0x{}, got 0x{}", name, AsHex(expected, 2),
+             AsHex(value, 2));
       return false;
     }
     return true;
@@ -1187,7 +1183,7 @@ class ModuleDecoder : public Decoder {
       expr.kind = WasmInitExpr::kNone;
     }
     if (expected != kWasmStmt && TypeOf(module, expr) != kWasmI32) {
-      errorf(pos, "type error in init expression, expected %s, got %s",
+      errorf(pos, "type error in init expression, expected {}, got {}",
              WasmOpcodes::TypeName(expected),
              WasmOpcodes::TypeName(TypeOf(module, expr)));
     }

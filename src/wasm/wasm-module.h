@@ -405,6 +405,25 @@ struct WasmFunctionName {
 
 std::ostream& operator<<(std::ostream& os, const WasmFunctionName& name);
 
+// A helper for printing wasm names, truncating them if they are too long.
+// Precisely, if {len} > {max_printed_len}, only the first {max_printed_len}-3
+// characters are printed, followed by "...".
+struct TruncatedWasmName {
+  TruncatedWasmName(const char* start, size_t len, size_t max_printed_len = 50)
+      : start(start), len(len), max_printed_len(max_printed_len) {
+    DCHECK_LT(3, max_printed_len);
+  }
+  TruncatedWasmName(const byte* start, size_t len, size_t max_printed_len = 50)
+      : TruncatedWasmName(reinterpret_cast<const char*>(start), len,
+                          max_printed_len) {}
+
+  const char* start;
+  size_t len;
+  size_t max_printed_len;
+};
+
+std::ostream& operator<<(std::ostream& os, const TruncatedWasmName& name);
+
 // Get the debug info associated with the given wasm object.
 // If no debug info exists yet, it is created automatically.
 Handle<WasmDebugInfo> GetDebugInfo(Handle<JSObject> wasm);
