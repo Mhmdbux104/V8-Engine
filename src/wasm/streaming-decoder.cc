@@ -237,7 +237,7 @@ StreamingDecoder::DecodeVarInt32::Next(StreamingDecoder* streaming) {
     return nullptr;
   }
   if (value() > max_value_) {
-    streaming->decoder()->errorf(buffer(), "size > maximum function size: %zu",
+    streaming->decoder()->errorf(buffer(), "size > maximum function size: {}",
                                  value());
     return nullptr;
   }
@@ -245,27 +245,21 @@ StreamingDecoder::DecodeVarInt32::Next(StreamingDecoder* streaming) {
   return NextWithValue(streaming);
 }
 
-#define BYTES(x) (x & 0xff), (x >> 8) & 0xff, (x >> 16) & 0xff, (x >> 24) & 0xff
 // Decode the module header. The error state of the decoder stores the result.
 void StreamingDecoder::DecodeModuleHeader::CheckHeader(Decoder* decoder) {
   // TODO(ahaas): Share code with the module-decoder.
   decoder->Reset(buffer(), buffer() + size());
   uint32_t magic_word = decoder->consume_u32("wasm magic");
   if (magic_word != kWasmMagic) {
-    decoder->errorf(buffer(),
-                    "expected magic word %02x %02x %02x %02x, "
-                    "found %02x %02x %02x %02x",
-                    BYTES(kWasmMagic), BYTES(magic_word));
+    decoder->errorf(buffer(), "expected magic word {}, found {}",
+                    AsHexBytes(kWasmMagic, 4), AsHexBytes(magic_word, 4));
   }
   uint32_t magic_version = decoder->consume_u32("wasm version");
   if (magic_version != kWasmVersion) {
-    decoder->errorf(buffer(),
-                    "expected version %02x %02x %02x %02x, "
-                    "found %02x %02x %02x %02x",
-                    BYTES(kWasmVersion), BYTES(magic_version));
+    decoder->errorf(buffer(), "expected version {}, found {}",
+                    AsHexBytes(kWasmVersion, 4), AsHexBytes(magic_version, 4));
   }
 }
-#undef BYTES
 
 std::unique_ptr<StreamingDecoder::DecodingState>
 StreamingDecoder::DecodeModuleHeader::Next(StreamingDecoder* streaming) {
@@ -336,11 +330,11 @@ StreamingDecoder::DecodeFunctionLength::NextWithValue(
 
   // {value} is the length of the function.
   if (value() == 0) {
-    streaming->decoder()->errorf(buffer(), "Invalid function length (0)");
+    streaming->decoder()->error(buffer(), "Invalid function length (0)");
     return nullptr;
   } else if (buffer_offset() + bytes_needed() + value() >
              section_buffer()->length()) {
-    streaming->decoder()->errorf(buffer(), "not enough code section bytes");
+    streaming->decoder()->error(buffer(), "not enough code section bytes");
     return nullptr;
   }
 
@@ -360,7 +354,7 @@ StreamingDecoder::DecodeFunctionBody::Next(StreamingDecoder* streaming) {
       streaming->decoder()->Reset(
           section_buffer()->bytes(),
           section_buffer()->bytes() + section_buffer()->length());
-      streaming->decoder()->errorf(
+      streaming->decoder()->error(
           section_buffer()->bytes() + buffer_offset() + size(),
           "not all code section bytes were used");
       return nullptr;
