@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02763508_acaec835",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-07-31T10:47:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790c2d8d_1fb47e8e",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 15
+      },
+      "revId": "b09fbdeb7ab7b5140d0ad2ce2ab38fd566067ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39d88d48_ef9ff91d",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-28T11:37:39Z",
       "side": 1,
       "message": "If marking is off, we still need to check new space flags.",
+      "range": {
+        "startLine": 242,
+        "startChar": 40,
+        "endLine": 242,
+        "endChar": 57
+      },
+      "revId": "b09fbdeb7ab7b5140d0ad2ce2ab38fd566067ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca434d5_b79ec7a6",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-07-31T10:47:53Z",
+      "side": 1,
+      "message": "There are checks for `kPointersFromHereAreInterestingMask` and `kPointersToHereAreInterestingMask` in `src/compiler/\u003carch\u003e/code-generator-\u003carch\u003e.cc` before calling this stub, which serves as the cross generation checking.",
+      "parentUuid": "39d88d48_ef9ff91d",
       "range": {
         "startLine": 242,
         "startChar": 40,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d12664fc_43eedef5",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-07-31T10:47:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c2c25c_37da008a",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 8
+      },
+      "revId": "b09fbdeb7ab7b5140d0ad2ce2ab38fd566067ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5238bced_8960dfb4",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "93309224_971a8345",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-07-31T10:47:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5238bced_8960dfb4",
+      "range": {
+        "startLine": 326,
+        "startChar": 10,
+        "endLine": 326,
+        "endChar": 21
+      },
+      "revId": "b09fbdeb7ab7b5140d0ad2ce2ab38fd566067ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad660d33_1fe10571",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 7
@@ -105,6 +201,30 @@
       "writtenOn": "2017-07-28T11:37:39Z",
       "side": 1,
       "message": "This goto is redundant.",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 8
+      },
+      "revId": "b09fbdeb7ab7b5140d0ad2ce2ab38fd566067ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b48d52_c4780c5d",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-07-31T10:47:53Z",
+      "side": 1,
+      "message": "\"Binding label without closing previous block\" is reported on removing it.",
+      "parentUuid": "ad660d33_1fe10571",
       "range": {
         "startLine": 339,
         "startChar": 4,
