@@ -22,6 +22,30 @@
       "revId": "e4bbf92be323c70edb9e37097e141fd37c95c91e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbec3c82_10b3748f",
+        "filename": "tools/foozzie/testdata/failure_output.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-07-31T12:57:22Z",
+      "side": 0,
+      "message": "Ah thanks, I think my editor zapped it for some reason.",
+      "parentUuid": "0b1cf748_f2729c5b",
+      "range": {
+        "startLine": 5,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 1
+      },
+      "revId": "e4bbf92be323c70edb9e37097e141fd37c95c91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
