@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a434d34_383124a9",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-07-31T22:38:17Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d mjsunit/regress/regress-708247 \u003d\u003d\u003d                    \n#\n# Fatal error in ../../src/compiler/verifier.cc, line 85\n# TypeError: node #65:NumberBitwiseAnd(input @0 \u003d LoadField:LoadField) type Range(0, 9007199254740991) is not Signed32\n#",
+      "revId": "eb2745a1da822f845092695c3b22295a13937354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
