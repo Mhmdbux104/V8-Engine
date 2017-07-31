@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "616f58d9_c24e9696",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-31T11:02:44Z",
+      "side": 1,
+      "message": "nit: space in the end?",
+      "range": {
+        "startLine": 959,
+        "startChar": 79,
+        "endLine": 959,
+        "endChar": 1
+      },
+      "revId": "d8328cebdbd05ff717d8fad6464e64204759cd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

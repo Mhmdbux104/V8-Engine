@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b1cf748_f2729c5b",
+        "filename": "tools/foozzie/testdata/failure_output.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-07-31T11:02:44Z",
+      "side": 0,
+      "message": "I think the generated file has a space here and the test might fail if you change the test fixture...",
+      "range": {
+        "startLine": 5,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 1
+      },
+      "revId": "e4bbf92be323c70edb9e37097e141fd37c95c91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
