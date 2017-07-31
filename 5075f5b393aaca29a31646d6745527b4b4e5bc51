@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540991e3_cc51bf03",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-07-31T06:47:02Z",
+      "side": 1,
+      "message": "Could these by any chance be expanded to words (and prefixed by k)?",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "5075f5b393aaca29a31646d6745527b4b4e5bc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
