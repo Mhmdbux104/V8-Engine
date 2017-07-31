@@ -2322,7 +2322,7 @@ Object* Object::GetHash() {
   DCHECK(IsJSReceiver());
   JSReceiver* receiver = JSReceiver::cast(this);
   Isolate* isolate = receiver->GetIsolate();
-  return JSReceiver::GetIdentityHash(isolate, handle(receiver, isolate));
+  return JSReceiver::GetIdentityHash(isolate, receiver);
 }
 
 Smi* Object::GetOrCreateHash(Isolate* isolate, Handle<Object> object) {
@@ -6276,18 +6276,21 @@ static Smi* GetOrCreateIdentityHashHelper(Isolate* isolate,
   Object* maybe_hash = proxy->hash();
   if (maybe_hash->IsSmi()) return Smi::cast(maybe_hash);
 
-  Smi* hash = Smi::FromInt(isolate->GenerateIdentityHash(Smi::kMaxValue));
+  Smi* hash =
+      Smi::FromInt(isolate->GenerateIdentityHash(PropertyArray::kHashMask));
   proxy->set_hash(hash);
   return hash;
 }
 
 // static
-Object* JSObject::GetIdentityHash(Isolate* isolate, Handle<JSObject> object) {
+Object* JSObject::GetIdentityHash(Isolate* isolate, JSObject* object) {
   if (object->IsJSGlobalProxy()) {
-    return JSGlobalProxy::cast(*object)->hash();
+    return JSGlobalProxy::cast(object)->hash();
   }
-  Handle<Name> hash_code_symbol = isolate->factory()->hash_code_symbol();
-  return *JSReceiver::GetDataProperty(object, hash_code_symbol);
+  if (object->Hash() == PropertyArray::kNoHashSentinel) {
+    return isolate->heap()->undefined_value();
+  }
+  return Smi::FromInt(object->Hash());
 }
 
 // static
@@ -6298,25 +6301,21 @@ Smi* JSObject::GetOrCreateIdentityHash(Isolate* isolate,
                                          Handle<JSGlobalProxy>::cast(object));
   }
 
-  Handle<Name> hash_code_symbol = isolate->factory()->hash_code_symbol();
-  LookupIterator it(object, hash_code_symbol, object, LookupIterator::OWN);
-  if (it.IsFound()) {
-    DCHECK_EQ(LookupIterator::DATA, it.state());
-    Object* maybe_hash = *it.GetDataValue();
-    if (maybe_hash->IsSmi()) return Smi::cast(maybe_hash);
+  int hash = object->Hash();
+  if (hash != PropertyArray::kNoHashSentinel) {
+    return Smi::FromInt(hash);
   }
 
-  Smi* hash = Smi::FromInt(isolate->GenerateIdentityHash(Smi::kMaxValue));
-  CHECK(AddDataProperty(&it, handle(hash, isolate), NONE, THROW_ON_ERROR,
-                        CERTAINLY_NOT_STORE_FROM_KEYED)
-            .IsJust());
-  return hash;
+  while (hash == PropertyArray::kNoHashSentinel) {
+    hash = isolate->GenerateIdentityHash(PropertyArray::kHashMask);
+  }
+
+  object->SetHash(hash);
+  return Smi::FromInt(hash);
 }
 
 // static
-Object* JSProxy::GetIdentityHash(Handle<JSProxy> proxy) {
-  return proxy->hash();
-}
+Object* JSProxy::GetIdentityHash(JSProxy* proxy) { return proxy->hash(); }
 
 Smi* JSProxy::GetOrCreateIdentityHash(Isolate* isolate, Handle<JSProxy> proxy) {
   return GetOrCreateIdentityHashHelper(isolate, proxy);
@@ -17672,6 +17671,7 @@ Handle<Derived> BaseNameDictionary<Derived, Shape>::New(
   DCHECK_LE(0, at_least_space_for);
   Handle<Derived> dict = Dictionary<Derived, Shape>::New(
       isolate, at_least_space_for, pretenure, capacity_option);
+  dict->SetHash(PropertyArray::kNoHashSentinel);
   dict->SetNextEnumerationIndex(PropertyDetails::kInitialIndex);
   return dict;
 }

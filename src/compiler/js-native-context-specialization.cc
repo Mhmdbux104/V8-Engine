@@ -2241,6 +2241,15 @@ Node* JSNativeContextSpecialization::BuildExtendPropertiesBackingStore(
   // Allocate and initialize the new properties.
   effect = graph()->NewNode(
       common()->BeginRegion(RegionObservability::kNotObservable), effect);
+  Node* hash = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForPropertyArrayLength()),
+      properties, effect, control);
+  Node* masked_hash = effect = graph()->NewNode(
+      jsgraph()->javascript()->BitwiseOr(), hash,
+      jsgraph()->Constant(PropertyArray::kHashMask), effect, control);
+  Node* new_length_and_hash = effect =
+      graph()->NewNode(jsgraph()->javascript()->BitwiseAnd(), masked_hash,
+                       jsgraph()->Constant(new_length), effect, control);
   Node* new_properties = effect = graph()->NewNode(
       simplified()->Allocate(Type::OtherInternal(), NOT_TENURED),
       jsgraph()->Constant(PropertyArray::SizeFor(new_length)), effect, control);
@@ -2249,13 +2258,12 @@ Node* JSNativeContextSpecialization::BuildExtendPropertiesBackingStore(
       jsgraph()->PropertyArrayMapConstant(), effect, control);
   effect = graph()->NewNode(
       simplified()->StoreField(AccessBuilder::ForPropertyArrayLength()),
-      new_properties, jsgraph()->Constant(new_length), effect, control);
+      new_properties, new_length_and_hash, effect, control);
   for (int i = 0; i < new_length; ++i) {
     effect = graph()->NewNode(
         simplified()->StoreField(AccessBuilder::ForFixedArraySlot(i)),
         new_properties, values[i], effect, control);
   }
-  // TODO(gsathya): Update hash code here.
   return graph()->NewNode(common()->FinishRegion(), new_properties, effect);
 }
 
