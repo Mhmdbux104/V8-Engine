@@ -152,6 +152,7 @@
 //       - Script
 //       - DebugInfo
 //       - BreakPointInfo
+//       - BreakPoint
 //       - StackFrameInfo
 //       - SourcePositionTableWithFrameCache
 //       - CodeCache
@@ -1005,6 +1006,7 @@ template <class C> inline bool Is(Object* obj);
   V(BoilerplateDescription)            \
   V(Boolean)                           \
   V(BreakPointInfo)                    \
+  V(BreakPoint)                        \
   V(ByteArray)                         \
   V(BytecodeArray)                     \
   V(Callable)                          \

@@ -229,6 +229,13 @@ class ActualScript : public V8DebuggerScript {
     return m_script.Get(m_isolate)->GetSourceLocation(offset);
   }
 
+  bool setBreakpoint(const String16& condition, v8::debug::Location* loc,
+                     int* id) const override {
+    v8::HandleScope scope(m_isolate);
+    return m_script.Get(m_isolate)->SetBreakpoint(
+        toV8String(m_isolate, condition), loc, id);
+  }
+
  private:
   String16 GetNameOrSourceUrl(v8::Local<v8::debug::Script> script) {
     v8::Local<v8::String> name;
@@ -311,6 +318,13 @@ class WasmVirtualScript : public V8DebuggerScript {
 
   v8::debug::Location location(int offset) const override {
     return v8::debug::Location();
+  }
+
+  bool setBreakpoint(const String16& condition, v8::debug::Location* loc,
+                     int* id) const override {
+    v8::HandleScope scope(m_isolate);
+    return m_script.Get(m_isolate)->SetBreakpoint(
+        toV8String(m_isolate, condition), loc, id);
   }
 
  private:
