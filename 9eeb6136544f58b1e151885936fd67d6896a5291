@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7865ae35_941ada75",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-07-31T10:38:51Z",
+      "side": 1,
+      "message": "Is a DCHECK too permissive here? If so maybe put the CHECK inside the if (V8_UNLIKELY(... branch below (realllllly important)",
+      "revId": "9eeb6136544f58b1e151885936fd67d6896a5291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
