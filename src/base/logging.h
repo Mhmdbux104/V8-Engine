@@ -12,6 +12,7 @@
 #include "src/base/base-export.h"
 #include "src/base/build_config.h"
 #include "src/base/compiler-specific.h"
+#include "src/base/template-utils.h"
 
 [[noreturn]] PRINTF_FORMAT(3, 4) V8_BASE_EXPORT
     void V8_Fatal(const char* file, int line, const char* format, ...);
@@ -100,15 +101,6 @@ V8_BASE_EXPORT void SetPrintStackTrace(void (*print_stack_trace_)());
 
 #endif
 
-// Helper to determine how to pass values: Pass scalars and arrays by value,
-// others by const reference. std::decay<T> provides the type which should be
-// used to pass T by value, e.g. converts array to pointer and removes const,
-// volatile and reference.
-template <typename T>
-struct PassType : public std::conditional<
-                      std::is_scalar<typename std::decay<T>::type>::value,
-                      typename std::decay<T>::type, T const&> {};
-
 template <typename Op>
 void PrintCheckOperand(std::ostream& os, Op op) {
   os << op;
@@ -135,8 +127,8 @@ DEFINE_PRINT_CHECK_OPERAND_CHAR(unsigned char)
 // be out of line, while the "Impl" code should be inline. Caller
 // takes ownership of the returned string.
 template <typename Lhs, typename Rhs>
-std::string* MakeCheckOpString(typename PassType<Lhs>::type lhs,
-                               typename PassType<Rhs>::type rhs,
+std::string* MakeCheckOpString(typename pass_value_or_ref<Lhs>::type lhs,
+                               typename pass_value_or_ref<Rhs>::type rhs,
                                char const* msg) {
   std::ostringstream ss;
   ss << msg << " (";
@@ -236,14 +228,14 @@ DEFINE_SIGNED_MISMATCH_COMP(is_unsigned_vs_signed, GE, CmpLEImpl(rhs, lhs))
       typename std::enable_if<!is_signed_vs_unsigned<Lhs, Rhs>::value &&       \
                                   !is_unsigned_vs_signed<Lhs, Rhs>::value,     \
                               bool>::type                                      \
-          Cmp##NAME##Impl(typename PassType<Lhs>::type lhs,                    \
-                          typename PassType<Rhs>::type rhs) {                  \
+          Cmp##NAME##Impl(typename pass_value_or_ref<Lhs>::type lhs,           \
+                          typename pass_value_or_ref<Rhs>::type rhs) {         \
     return lhs op rhs;                                                         \
   }                                                                            \
   template <typename Lhs, typename Rhs>                                        \
-  V8_INLINE std::string* Check##NAME##Impl(typename PassType<Lhs>::type lhs,   \
-                                           typename PassType<Rhs>::type rhs,   \
-                                           char const* msg) {                  \
+  V8_INLINE std::string* Check##NAME##Impl(                                    \
+      typename pass_value_or_ref<Lhs>::type lhs,                               \
+      typename pass_value_or_ref<Rhs>::type rhs, char const* msg) {            \
     bool cmp = Cmp##NAME##Impl<Lhs, Rhs>(lhs, rhs);                            \
     return V8_LIKELY(cmp) ? nullptr                                            \
                           : MakeCheckOpString<Lhs, Rhs>(lhs, rhs, msg);        \
