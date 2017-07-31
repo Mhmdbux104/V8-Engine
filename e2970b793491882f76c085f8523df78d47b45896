@@ -34,6 +34,24 @@
       "revId": "e2970b793491882f76c085f8523df78d47b45896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1605050_79393281",
+        "filename": "test/mjsunit/wasm/jsapi-harness.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-31T11:30:43Z",
+      "side": 1,
+      "message": "I was surprised to see that the implementation of assertStrictEquals in mjsunit.js is not exactly the same as one in https://github.com/WebAssembly/spec/blob/master/test/harness/testharness.js#L867-L877.\n\nIt is hard for me to tell if there is value in having these implementations in mjsunit.js. Personally I tend to prefer to just have the implementation of the test test harness copied directly into jsapi-harness.js, just to make sure that it does the right thing, and because it is not clear to me that adding the assertions to mjsunit.js gives us any value.",
+      "parentUuid": "dbfed429_ba4fea8a",
+      "revId": "e2970b793491882f76c085f8523df78d47b45896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
