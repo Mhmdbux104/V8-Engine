@@ -1956,12 +1956,13 @@ class JSReceiver: public HeapObject {
   // Gets slow properties for non-global objects.
   inline NameDictionary* property_dictionary() const;
 
-  inline void SetProperties(HeapObject* properties);
+  void SetProperties(HeapObject* properties);
 
   // There are four possible value for the properties offset.
-  // 1) EmptyFixedArray -- This is the standard placeholder.
+  // 1) EmptyFixedArray/EmptyPropertyDictionary -- This is the standard
+  // placeholder.
   //
-  // 2) TODO(gsathya): Smi -- This is the hash code of the object.
+  // 2) Smi -- This is the hash code of the object.
   //
   // 3) PropertyArray - This is similar to a FixedArray but stores
   // the hash code of the object in its length field. This is a fast
@@ -2135,13 +2136,14 @@ class JSReceiver: public HeapObject {
 
   // Retrieves a permanent object identity hash code. The undefined value might
   // be returned in case no hash was created yet.
-  static inline Object* GetIdentityHash(Isolate* isolate,
-                                        Handle<JSReceiver> object);
+  static inline Object* GetIdentityHash(Isolate* isolate, JSReceiver* object);
 
   // Retrieves a permanent object identity hash code. May create and store a
   // hash code if needed and none exists.
   inline static Smi* GetOrCreateIdentityHash(Isolate* isolate,
                                              Handle<JSReceiver> object);
+
+  inline void SetIdentityHash(int hash);
 
   // ES6 [[OwnPropertyKeys]] (modulo return type)
   MUST_USE_RESULT static inline MaybeHandle<FixedArray> OwnPropertyKeys(
@@ -2658,7 +2660,7 @@ class JSObject: public JSReceiver {
                                     ElementsKind kind,
                                     Object* object);
 
-  static Object* GetIdentityHash(Isolate* isolate, Handle<JSObject> object);
+  static Object* GetIdentityHash(Isolate* isolate, JSObject* object);
 
   static Smi* GetOrCreateIdentityHash(Isolate* isolate,
                                       Handle<JSObject> object);
@@ -3048,6 +3050,9 @@ class PropertyArray : public HeapObject {
   // doesn't have an existing hash.
   inline void initialize_length(int length);
 
+  inline void SetHash(int hash);
+  inline int Hash() const;
+
   inline Object* get(int index) const;
 
   // Setter that doesn't need write barrier.
@@ -3068,6 +3073,7 @@ class PropertyArray : public HeapObject {
   DECL_VERIFIER(PropertyArray)
 
   // Layout description.
+  // TODO(gsathya): Rename kLengthOffset to kLengthAndHashOffset.
   static const int kLengthOffset = HeapObject::kHeaderSize;
   static const int kHeaderSize = kLengthOffset + kPointerSize;
 
@@ -3077,8 +3083,12 @@ class PropertyArray : public HeapObject {
   typedef BodyDescriptor BodyDescriptorWeak;
 
   static const int kLengthMask = 1023;
+  static const int kHashMask = 1073741312;
+
   static const int kMaxLength = kLengthMask;
   STATIC_ASSERT(kMaxLength > kMaxNumberOfDescriptors);
+
+  static const int kNoHashSentinel = 0;
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(PropertyArray);
@@ -6321,7 +6331,7 @@ class JSProxy: public JSReceiver {
   // No weak fields.
   typedef BodyDescriptor BodyDescriptorWeak;
 
-  static Object* GetIdentityHash(Handle<JSProxy> receiver);
+  static Object* GetIdentityHash(JSProxy* receiver);
 
   static Smi* GetOrCreateIdentityHash(Isolate* isolate, Handle<JSProxy> proxy);
 
