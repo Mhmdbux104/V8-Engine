@@ -3764,6 +3764,39 @@ Node* WasmGraphBuilder::Simd8x16ShuffleOp(const uint8_t shuffle[16],
                           inputs[0], inputs[1]);
 }
 
+Node* WasmGraphBuilder::AtomicsOp(wasm::WasmOpcode opcode,
+                                  const NodeVector& inputs,
+                                  wasm::WasmCodePosition position) {
+  switch (opcode) {
+    case wasm::kExprI32AtomicAdd: {
+      BoundsCheckMem(MachineType::Uint32(), inputs[0], 0, position);
+      Node* add = graph()->NewNode(
+          jsgraph()->machine()->AtomicAdd(MachineType::Uint32()), MemBuffer(0),
+          inputs[0], inputs[1], *effect_, *control_);
+      *effect_ = add;
+      return add;
+    }
+    case wasm::kExprI32AtomicAdd16U: {
+      BoundsCheckMem(MachineType::Uint16(), inputs[0], 0, position);
+      Node* add = graph()->NewNode(
+          jsgraph()->machine()->AtomicAdd(MachineType::Uint16()), MemBuffer(0),
+          inputs[0], inputs[1], *effect_, *control_);
+      *effect_ = add;
+      return add;
+    }
+    case wasm::kExprI32AtomicAdd8U: {
+      BoundsCheckMem(MachineType::Uint8(), inputs[0], 0, position);
+      Node* add = graph()->NewNode(
+          jsgraph()->machine()->AtomicAdd(MachineType::Uint8()), MemBuffer(0),
+          inputs[0], inputs[1], *effect_, *control_);
+      *effect_ = add;
+      return add;
+    }
+    default:
+      FATAL_UNSUPPORTED_OPCODE(opcode);
+  }
+}
+
 static void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
                                       Isolate* isolate, Handle<Code> code,
                                       const char* message, uint32_t index,
