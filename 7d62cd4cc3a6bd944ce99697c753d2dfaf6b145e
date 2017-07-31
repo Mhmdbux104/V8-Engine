@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f625663_54fe7d61",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-31T18:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcaff5fb_6ac59c57",
+      "range": {
+        "startLine": 1260,
+        "startChar": 42,
+        "endLine": 1260,
+        "endChar": 48
+      },
+      "revId": "7d62cd4cc3a6bd944ce99697c753d2dfaf6b145e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45ee4929_9a00df2f",
         "filename": "src/objects/debug-objects.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-31T07:33:14Z",
       "side": 1,
       "message": "Do we really need a new flag here? I had the impression that HasDebugInfo and GetDebugInfo()-\u003eHasBreakInfo() would be sufficient to tell whether a function is prepared for breakpoints.",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "7d62cd4cc3a6bd944ce99697c753d2dfaf6b145e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37921d0d_8b48bcad",
+        "filename": "src/objects/debug-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-07-31T18:08:50Z",
+      "side": 1,
+      "message": "I moved this flag to DebugInfo. We currently use BreakInfo to store debug_bytecode_array and use this array to calculate possible breakpoints, so we need to have BreakInfo but function can be not prepared for breakpoints at that moment.",
+      "parentUuid": "45ee4929_9a00df2f",
       "range": {
         "startLine": 18,
         "startChar": 12,
