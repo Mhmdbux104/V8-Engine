@@ -20,14 +20,12 @@ namespace v8 {
 namespace internal {
 
 static inline bool IsDebugContext(Isolate* isolate, Context* context) {
+  if (!isolate->debug()->is_active()) return false;
   return context->native_context() == *isolate->debug()->debug_context();
 }
 
 MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
                                           Handle<String> source) {
-  // Handle the processing of break.
-  DisableBreak disable_break_scope(isolate->debug());
-
   // Enter the top context from before the debugger was invoked.
   SaveContext save(isolate);
   SaveContext* top = &save;
@@ -93,9 +91,9 @@ MaybeHandle<Object> DebugEvaluate::Evaluate(
       isolate, eval_fun,
       Compiler::GetFunctionFromEval(source, outer_info, context, SLOPPY,
                                     NO_PARSE_RESTRICTION, kNoSourcePosition,
-                                    kNoSourcePosition, kNoSourcePosition),
+                                    kNoSourcePosition, kNoSourcePosition, 0, 0,
+                                    isolate->factory()->empty_string()),
       Object);
-
   Handle<Object> result;
   {
     NoSideEffectScope no_side_effect(isolate, throw_on_side_effect);
