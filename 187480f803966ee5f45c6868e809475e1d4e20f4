@@ -70,6 +70,30 @@
       "revId": "187480f803966ee5f45c6868e809475e1d4e20f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4eaa3cf_4fc873af",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-31T12:51:33Z",
+      "side": 1,
+      "message": "I like that, thanks. Done.",
+      "parentUuid": "cdf73454_75bc5a2e",
+      "range": {
+        "startLine": 399,
+        "startChar": 33,
+        "endLine": 399,
+        "endChar": 65
+      },
+      "revId": "187480f803966ee5f45c6868e809475e1d4e20f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
