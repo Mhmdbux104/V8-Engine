@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "985719f1_6e3aefff",
+        "filename": "src/feedback-vector-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-31T14:57:15Z",
+      "side": 1,
+      "message": "nit: How would you feel about still just saturating it at std::numeric_limits\u003cint32_t\u003e::max() instead of this comment. Doing that would serve the same purpose of documenting the intent as this comment IMHO. And I really don\u0027t think the amount of cycles here matters. WDYT?",
+      "range": {
+        "startLine": 114,
+        "startChar": 14,
+        "endLine": 114,
+        "endChar": 36
+      },
+      "revId": "02af9a6548869053866108c79222cf13a83b101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36fd8dd4_4182437d",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-31T14:57:15Z",
+      "side": 1,
+      "message": "nit: s/deopted/deoptimized/",
+      "range": {
+        "startLine": 151,
+        "startChar": 58,
+        "endLine": 151,
+        "endChar": 65
+      },
+      "revId": "02af9a6548869053866108c79222cf13a83b101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b294bc1_3bbfcc60",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-07-31T14:57:15Z",
+      "side": 1,
+      "message": "nit: s/deopted/deoptimized/",
+      "range": {
+        "startLine": 420,
+        "startChar": 52,
+        "endLine": 420,
+        "endChar": 59
+      },
+      "revId": "02af9a6548869053866108c79222cf13a83b101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
