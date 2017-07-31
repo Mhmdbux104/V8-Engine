@@ -22,6 +22,30 @@
       "revId": "187480f803966ee5f45c6868e809475e1d4e20f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6897050c_3b7d3bae",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-07-31T11:22:11Z",
+      "side": 1,
+      "message": "Yeah, I was wondering about this -- technically, the code that is currently executing is TF generated, not interpreted, but the function itself is interpreted, not TF optimized, so both are kind of true (and also kind of false). If we e.g. added a baseline compiler that can OSR, we\u0027d probably want to distinguish between baseline and TF OSR? Though I guess we can add to this bitfield if that ever happens. WDYT?",
+      "parentUuid": "ca953a34_eceefa8c",
+      "range": {
+        "startLine": 399,
+        "startChar": 33,
+        "endLine": 399,
+        "endChar": 65
+      },
+      "revId": "187480f803966ee5f45c6868e809475e1d4e20f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
