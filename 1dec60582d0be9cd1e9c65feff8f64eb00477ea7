@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6919829b_07fb84df",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-31T09:57:08Z",
+      "side": 1,
+      "message": "Could this DCHECK be in specialization_params() directly?",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d9e143_f15445ce",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3805,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-31T09:57:08Z",
+      "side": 1,
+      "message": "This variable should have the same name as the field above.",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a538ed_186e511c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4075,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-31T09:57:08Z",
+      "side": 1,
+      "message": "Same with this module_env_",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a97ae882_ec64196d",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-31T09:57:08Z",
+      "side": 1,
+      "message": "I think as long as we do not rename ModuleEnv as well, this field/function should also not be renamed.",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8be65928_0d6c97ee",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-31T09:57:08Z",
+      "side": 1,
+      "message": "Could this initialization be done in the ModuleEnv?",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c554f887_3b9fc289",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-31T09:57:08Z",
+      "side": 1,
+      "message": "Could there be a single Relocate function which takes a compiled_module and a module_env as a parameter and then does all the patching?",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc7c566_eba60406",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-31T09:57:08Z",
+      "side": 1,
+      "message": "I think this default value is never used, so I think it would be better not to provide a default value here.",
+      "range": {
+        "startLine": 293,
+        "startChar": 46,
+        "endLine": 293,
+        "endChar": 69
+      },
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca58f562_f75be0d3",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-07-31T09:57:08Z",
+      "side": 1,
+      "message": "Same here for this default parameter.",
+      "range": {
+        "startLine": 418,
+        "startChar": 52,
+        "endLine": 418,
+        "endChar": 74
+      },
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
