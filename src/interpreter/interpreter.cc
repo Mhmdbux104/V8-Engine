@@ -150,7 +150,6 @@ InterpreterCompilationJob::InterpreterCompilationJob(CompilationInfo* info)
       background_execute_counter_("CompileBackgroundIgnition") {}
 
 InterpreterCompilationJob::Status InterpreterCompilationJob::PrepareJobImpl() {
-  CodeGenerator::MakeCodePrologue(info(), "interpreter");
   return SUCCEEDED;
 }
 
@@ -176,6 +175,9 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::FinalizeJobImpl() {
     runtime_call_stats_->CompileBackgroundIgnition.Add(
         &background_execute_counter_);
   }
+
+  // TODO(5203): Move code out of codegen.cc once FCG goes away.
+  CodeGenerator::MakeCodePrologue(info(), "interpreter");
 
   RuntimeCallTimerScope runtimeTimer(
       runtime_call_stats_, &RuntimeCallStats::CompileIgnitionFinalization);
