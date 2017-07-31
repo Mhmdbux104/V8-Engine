@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbe4b94e_9c5a450e",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-07-31T06:55:22Z",
+      "side": 1,
+      "message": "This seems like a weird place to initialize the id and a new bitmap.",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 333,
+        "endChar": 41
+      },
+      "revId": "3a26b0fefe527477de0bfa0bd4999d3792a5792b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
