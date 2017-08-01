@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "247d5007_a0dbd898",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-01T17:24:35Z",
+      "side": 1,
+      "message": "Or introduce an index variable, j. But that makes my suggestion less attractive. If you prefer, leave this as it is.",
+      "parentUuid": "a579636b_177c7393",
+      "range": {
+        "startLine": 106,
+        "startChar": 22,
+        "endLine": 106,
+        "endChar": 31
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5141ac6_cf661db8",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 6
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Yep, I thought we shouldn\u0027t worry about this for now, as these tests are for the code generator.",
       "parentUuid": "270f1160_b831ed7b",
+      "range": {
+        "startLine": 145,
+        "startChar": 54,
+        "endLine": 145,
+        "endChar": 58
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d2ef9b_6cb56286",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-01T17:24:35Z",
+      "side": 1,
+      "message": "OK, I see these tests never invoke the GapResolver or MoveOptimizer.",
+      "parentUuid": "0145d9a8_b3099b86",
       "range": {
         "startLine": 145,
         "startChar": 54,
