@@ -22,6 +22,30 @@
       "revId": "1e6412a97c84f814f8436a76462fd3095450e744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7712df41_795ec4e9",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-01T09:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d1c7d5_dd61ec06",
+      "range": {
+        "startLine": 541,
+        "startChar": 40,
+        "endLine": 541,
+        "endChar": 41
+      },
+      "revId": "1e6412a97c84f814f8436a76462fd3095450e744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
