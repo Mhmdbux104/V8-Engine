@@ -2671,7 +2671,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
     if (function_type == FunctionLiteral::kDeclaration) {
       compiler_hints |= SharedFunctionInfo::IsDeclarationBit::encode(true);
     }
-    should_use_parse_task = compiler_dispatcher_->Enqueue(
+    should_use_parse_task = compiler_dispatcher_->EnqueueParse(
         source_, start_pos, source_->length(), language_mode,
         function_literal_id, allow_natives(), parsing_module_,
         function_type == FunctionLiteral::kNamedExpression, compiler_hints,

@@ -30,8 +30,7 @@ namespace internal {
 class AstValueFactory;
 class CancelableTaskManager;
 class CompilerDispatcherJob;
-class UnoptimizedCompileJob;
-class UnoptimizedCompileJobFinishCallback;
+class ParseJobFinishCallback;
 class CompilerDispatcherTracer;
 class DeferredHandles;
 class FunctionLiteral;
@@ -86,11 +85,11 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
   bool Enqueue(Handle<SharedFunctionInfo> function);
 
   // Enqueue a job for initial parse. Returns true if a job was enqueued.
-  bool Enqueue(Handle<String> source, int start_pos, int end_position,
-               LanguageMode language_mode, int function_literal_id, bool native,
-               bool module, bool is_named_expression, int compiler_hints,
-               UnoptimizedCompileJobFinishCallback* finish_callback,
-               JobId* job_id);
+  bool EnqueueParse(Handle<String> source, int start_pos, int end_position,
+                    LanguageMode language_mode, int function_literal_id,
+                    bool native, bool module, bool is_named_expression,
+                    int compiler_hints, ParseJobFinishCallback* finish_callback,
+                    JobId* job_id);
 
   // Like Enqueue, but also advances the job so that it can potentially
   // continue running on a background thread (if at all possible). Returns

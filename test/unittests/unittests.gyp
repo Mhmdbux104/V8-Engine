@@ -95,6 +95,7 @@
       'compiler-dispatcher/compiler-dispatcher-tracer-unittest.cc',
       'compiler-dispatcher/compiler-dispatcher-unittest.cc',
       'compiler-dispatcher/optimizing-compile-dispatcher-unittest.cc',
+      'compiler-dispatcher/parse-job-unittest.cc',
       'compiler-dispatcher/unoptimized-compile-job-unittest.cc',
       'counters-unittest.cc',
       'eh-frame-iterator-unittest.cc',

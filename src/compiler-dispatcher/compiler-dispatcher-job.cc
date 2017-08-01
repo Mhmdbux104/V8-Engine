@@ -4,6 +4,7 @@
 
 #include "src/compiler-dispatcher/compiler-dispatcher-job.h"
 
+#include "src/compiler-dispatcher/parse-job.h"
 #include "src/compiler-dispatcher/unoptimized-compile-job.h"
 
 namespace v8 {
@@ -13,6 +14,11 @@ const UnoptimizedCompileJob* CompilerDispatcherJob::AsUnoptimizedCompileJob()
     const {
   DCHECK_EQ(type(), kUnoptimizedCompile);
   return static_cast<const UnoptimizedCompileJob*>(this);
+}
+
+const ParseJob* CompilerDispatcherJob::AsParseJob() const {
+  DCHECK_EQ(type(), kParse);
+  return static_cast<const ParseJob*>(this);
 }
 
 }  // namespace internal
