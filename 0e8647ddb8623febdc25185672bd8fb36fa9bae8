@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "acdd450a_a422add9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T08:55:28Z",
+      "side": 1,
+      "message": "IMO it\u0027s much better to not use the getter inside a class, since it is clearer to the reader that this is simply a (private) field access. Getters really only exist to allow outside classes access to private fields.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aed67f99_0ad73927",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 6
@@ -13,6 +30,91 @@
       "writtenOn": "2017-08-01T08:38:31Z",
       "side": 1,
       "message": "Please do not add const to FunctionSig*. FunctionSig is already immutable.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f66571_eff8c8ef",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T08:55:28Z",
+      "side": 1,
+      "message": "There is too much logic in this class now. The problem stems from the fact that was once a simple data structure with some encapsulation has now absorbed logic from how it\u0027s used. This is not the direction we should go: see below comments.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad474c9_874961fd",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T08:55:28Z",
+      "side": 1,
+      "message": "This functionality is not essential to what this data structure does. This is logic on how the data structure is used--in exactly one place. That logic should remain in the CC file.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43c062b_ebe5f88b",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T08:55:28Z",
+      "side": 1,
+      "message": "Similar. This is testing functionality. Why is this now in the data structure, when it is not inherent to its function?",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a95688e0_11a088e5",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T08:55:28Z",
+      "side": 1,
+      "message": "Similar.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a043f18d_40f36083",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T08:55:28Z",
+      "side": 1,
+      "message": "It\u0027s not really necessary to introduce inheritance here. It\u0027s probably better to just have ModuleEnv have an optional ModuleWireBytes.",
       "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
