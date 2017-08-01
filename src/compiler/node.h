@@ -593,7 +593,14 @@ class Node::Uses::const_iterator final {
   typedef Node** pointer;
   typedef Node*& reference;
 
-  const_iterator(const const_iterator& other) : current_(other.current_) {}
+  const_iterator(const const_iterator& other)
+      : current_(other.current_)
+#if DEBUG
+        ,
+        next_(other.next_)
+#endif
+  {
+  }
 
   Node* operator*() const { return current_->from(); }
   bool operator==(const const_iterator& other) const {
@@ -604,7 +611,13 @@ class Node::Uses::const_iterator final {
   }
   const_iterator& operator++() {
     DCHECK_NOT_NULL(current_);
+    // Checking no use gets mutated while iterating through them, a potential
+    // very tricky cause of bug.
     current_ = current_->next;
+#if DEBUG
+    DCHECK_EQ(current_, next_);
+    next_ = current_ ? current_->next : nullptr;
+#endif
     return *this;
   }
   const_iterator operator++(int);
@@ -613,9 +626,19 @@ class Node::Uses::const_iterator final {
   friend class Node::Uses;
 
   const_iterator() : current_(nullptr) {}
-  explicit const_iterator(Node* node) : current_(node->first_use_) {}
+  explicit const_iterator(Node* node)
+      : current_(node->first_use_)
+#if DEBUG
+        ,
+        next_(current_ ? current_->next : nullptr)
+#endif
+  {
+  }
 
   Node::Use* current_;
+#if DEBUG
+  Node::Use* next_;
+#endif
 };
 
 
