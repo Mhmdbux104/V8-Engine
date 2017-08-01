@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91f46f9a_66e8e4bf",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-01T12:58:31Z",
+      "side": 1,
+      "message": "nit: \"}  // namespace\" here without the semicolon.",
+      "range": {
+        "startLine": 1947,
+        "startChar": 0,
+        "endLine": 1947,
+        "endChar": 2
+      },
+      "revId": "2c71986ac67ad682a5c6b623daddc3305bafb61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4145a84f_db4ccfc5",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-01T12:58:31Z",
+      "side": 1,
+      "message": "nit: These declarations are hiding in between the forward declarations. Lets move them down a few lines (e.g. maybe after CodeObjectRequired). I assume these will also move into the \"register specification\" files in the second step, correct?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "2c71986ac67ad682a5c6b623daddc3305bafb61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62771f5f_497075a4",
+        "filename": "src/reglist.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-01T12:58:31Z",
+      "side": 1,
+      "message": "nit: #endif  // V8_REGLIST_H_",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "2c71986ac67ad682a5c6b623daddc3305bafb61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
