@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fce527e_d01dab94",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-01T22:17:25Z",
+      "side": 1,
+      "message": "Maybe MaybeHandle would be a better choice here for |cached_handler|.",
+      "revId": "f2b3e550a21dcf54787fdd61456feef868683e5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a917ef6d_8ea61bea",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-01T22:17:25Z",
+      "side": 1,
+      "message": "These checks may be a map checks instead. This way we don\u0027t have to touch maybe_handler\u0027s maps memory.",
+      "revId": "f2b3e550a21dcf54787fdd61456feef868683e5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca097d63_14fbc23a",
+        "filename": "src/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-01T22:17:25Z",
+      "side": 1,
+      "message": "MaybeHandle",
+      "range": {
+        "startLine": 50,
+        "startChar": 26,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "f2b3e550a21dcf54787fdd61456feef868683e5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
