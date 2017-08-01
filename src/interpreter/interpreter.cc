@@ -24,7 +24,7 @@ namespace interpreter {
 
 class InterpreterCompilationJob final : public CompilationJob {
  public:
-  explicit InterpreterCompilationJob(CompilationInfo* info);
+  InterpreterCompilationJob(ParseInfo* pare_info, CompilationInfo* info);
 
  protected:
   Status PrepareJobImpl() final;
@@ -143,8 +143,9 @@ bool ShouldPrintBytecode(Handle<SharedFunctionInfo> shared) {
 
 }  // namespace
 
-InterpreterCompilationJob::InterpreterCompilationJob(CompilationInfo* info)
-    : CompilationJob(info->isolate(), info, "Ignition"),
+InterpreterCompilationJob::InterpreterCompilationJob(ParseInfo* parse_info,
+                                                     CompilationInfo* info)
+    : CompilationJob(info->isolate(), parse_info, info, "Ignition"),
       generator_(info),
       runtime_call_stats_(info->isolate()->counters()->runtime_call_stats()),
       background_execute_counter_("CompileBackgroundIgnition") {}
@@ -199,8 +200,9 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::FinalizeJobImpl() {
   return SUCCEEDED;
 }
 
-CompilationJob* Interpreter::NewCompilationJob(CompilationInfo* info) {
-  return new InterpreterCompilationJob(info);
+CompilationJob* Interpreter::NewCompilationJob(ParseInfo* parse_info,
+                                               CompilationInfo* compile_info) {
+  return new InterpreterCompilationJob(parse_info, compile_info);
 }
 
 bool Interpreter::IsDispatchTableInitialized() {

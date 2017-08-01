@@ -29,8 +29,9 @@ namespace internal {
 
 class FullCodegenCompilationJob final : public CompilationJob {
  public:
-  explicit FullCodegenCompilationJob(CompilationInfo* info)
-      : CompilationJob(info->isolate(), info, "Full-Codegen") {}
+  explicit FullCodegenCompilationJob(ParseInfo* parse_info,
+                                     CompilationInfo* info)
+      : CompilationJob(info->isolate(), parse_info, info, "Full-Codegen") {}
 
   bool can_execute_on_background_thread() const override { return false; }
 
@@ -70,8 +71,9 @@ FullCodeGenerator::FullCodeGenerator(MacroAssembler* masm,
 }
 
 // static
-CompilationJob* FullCodeGenerator::NewCompilationJob(CompilationInfo* info) {
-  return new FullCodegenCompilationJob(info);
+CompilationJob* FullCodeGenerator::NewCompilationJob(
+    ParseInfo* parse_info, CompilationInfo* compile_info) {
+  return new FullCodegenCompilationJob(parse_info, compile_info);
 }
 
 // static
