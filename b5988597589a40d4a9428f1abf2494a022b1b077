@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "25ed7983_37b32d11",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-08-01T15:27:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "891f2196_ea86344f",
+      "range": {
+        "startLine": 97,
+        "startChar": 23,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09c0de9d_3455debc",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-28T23:14:53Z",
       "side": 1,
       "message": "nit: supported_reps_(slots_layout.size()) in the initializer list, then index into it here.",
+      "range": {
+        "startLine": 106,
+        "startChar": 22,
+        "endLine": 106,
+        "endChar": 31
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a579636b_177c7393",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-08-01T15:27:30Z",
+      "side": 1,
+      "message": "This seems a little awkward to do, since the `slots_layout` map is indexed by `MachineRepresentation`. Unless I misunderstand, we\u0027d have to do something like this no?\n\n~~~\nfor (auto it \u003d slots_layout.cbegin(); it !\u003d slots_layout.cend(); ++it) {\n  MachineRepresentation rep \u003d it-\u003efirst;\n  // (snip)\n  supported_reps_[std::distance(slots_layout.cbegin(), it)] \u003d rep;\n}\n~~~\n\nUsing `push_back` seems cleaner, WDYT?",
+      "parentUuid": "09c0de9d_3455debc",
       "range": {
         "startLine": 106,
         "startChar": 22,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3349f96d_20c02d01",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-08-01T15:27:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5141ac6_cf661db8",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e5750f4_50d6cd0b",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f772ba31_abf284c7",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-08-01T15:27:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e5750f4_50d6cd0b",
+      "range": {
+        "startLine": 144,
+        "startChar": 29,
+        "endLine": 144,
+        "endChar": 32
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "270f1160_b831ed7b",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2017-07-28T23:14:53Z",
       "side": 1,
       "message": "I think the GapResolver behaves incorrectly if there are multiple moves into the same destination.",
+      "range": {
+        "startLine": 145,
+        "startChar": 54,
+        "endLine": 145,
+        "endChar": 58
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0145d9a8_b3099b86",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-08-01T15:27:30Z",
+      "side": 1,
+      "message": "Yep, I thought we shouldn\u0027t worry about this for now, as these tests are for the code generator.",
+      "parentUuid": "270f1160_b831ed7b",
       "range": {
         "startLine": 145,
         "startChar": 54,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "50f96eda_d445eb20",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-08-01T15:27:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "546d0cc6_242d3d80",
+      "range": {
+        "startLine": 227,
+        "startChar": 48,
+        "endLine": 227,
+        "endChar": 54
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1a46c5a_82227698",
         "filename": "test/cctest/compiler/test-code-generator.cc",
         "patchSetId": 6
@@ -154,6 +298,24 @@
       "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84519f2_04456f1b",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-08-01T15:27:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1a46c5a_82227698",
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -177,6 +339,30 @@
       "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1829ed15_b3592b39",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2017-08-01T15:27:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b23ed4d9_61c86203",
+      "range": {
+        "startLine": 364,
+        "startChar": 28,
+        "endLine": 364,
+        "endChar": 47
+      },
+      "revId": "b5988597589a40d4a9428f1abf2494a022b1b077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
