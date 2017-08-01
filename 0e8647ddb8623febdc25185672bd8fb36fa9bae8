@@ -36,6 +36,91 @@
     },
     {
       "key": {
+        "uuid": "362cc3e3_f56f9651",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "This will always be the {init_builtin} here. Inlining it would reduce complexity both for humans and for the compiler.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2193f550_def38d7b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2056,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "There is now some redundancy here. This comment appears twice, and the {Illegal} builtin in used twice.\nAccording to the design you had in mind, the second access should be refactored. But as I mentioned earlier, I would actually prefer to keep using the illegal builtin explicitly here (and elsewhere).",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89401b9_3b68a617",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "{old_pages} and {new_pages} are only used in the DCHECKs. It would be nicer IMO to wrap them in \"#ifdef DEBUG\" instead of computing them (which might not be optimized away from the compiler in release builds) and then USEing them.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2155353_89f75cf1",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "Use DCHECK_EQ for better error messages.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f70dacd9_021fd836",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "No need to static_cast (in fact the check is stronger without a cast).",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3f66571_eff8c8ef",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
@@ -64,6 +149,57 @@
       "writtenOn": "2017-08-01T08:55:28Z",
       "side": 1,
       "message": "This functionality is not essential to what this data structure does. This is logic on how the data structure is used--in exactly one place. That logic should remain in the CC file.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deff3356_faa0d1f5",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "I don\u0027t like this construct at all. We should try to reduce the amount of testing-specific code, and this goes in the opposite direction. In production, this always returns the same Handle, but via an indirect function call, which means overhead that the compiler cannot get rid of.\nWe should instead remove the need for this virtual method by making the testing paths use the same mechanisms as production code, i.e. first embed the illegal builtin as call target, then patch the real call targets.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20172fd_5217c86a",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "You should use the \"\u003d default\" syntax here (except if you change this to take parameters).",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3e3d218_34997e65",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "It looks like this is only called directly after creating the {ModuleEnv}. Shouldn\u0027t we take the {WasmModule*} as constructor argument then (potentially defaulted to {nullptr})?\nA similar argument could be made for the other fields, but IMO the module is the central field here, so it makes sense to initialize this always in the constructor.",
       "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +240,23 @@
     },
     {
       "key": {
+        "uuid": "c4d62033_6185d8d2",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "Nit: Can you change the formatting to have the comment before the field declaration, in order to have the field declaration in one line?",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a043f18d_40f36083",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
@@ -115,6 +268,23 @@
       "writtenOn": "2017-08-01T08:55:28Z",
       "side": 1,
       "message": "It\u0027s not really necessary to introduce inheritance here. It\u0027s probably better to just have ModuleEnv have an optional ModuleWireBytes.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c50e1a6_fac4a645",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T13:35:07Z",
+      "side": 1,
+      "message": "Why is this done here, instead of immediately when creating the WasmCompiledModule (in {InitInstanceObject})?",
       "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
