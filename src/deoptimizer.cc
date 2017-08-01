@@ -349,6 +349,8 @@ void Deoptimizer::DeoptimizeMarkedCodeForContext(Context* context) {
                        safe_to_deopt_topmost_optimized_code);
         // Replace the current pc on the stack with the trampoline.
         it.frame()->set_pc(code->instruction_start() + trampoline_pc);
+
+        code->InvalidateEmbeddedObjects();
       }
     }
   }
