@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d817ba4_57904c7a",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-01T00:09:26Z",
+      "side": 1,
+      "message": "Please add \"else { ... }\" enclosing the other two if statements. Otherwise we fall off the end of the if and test these two again (which works fine, but reads oddly).",
+      "revId": "26e4162896a1954756e3d7ae9194ecfb152bca63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf402435_86d6eda6",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-01T00:09:26Z",
+      "side": 1,
+      "message": "Please add a couple tests that use \u0027new\u0027 to cover this code.",
+      "revId": "26e4162896a1954756e3d7ae9194ecfb152bca63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2a4f9a_6397a073",
+        "filename": "src/ast/prettyprinter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-01T00:09:26Z",
+      "side": 1,
+      "message": "Is this value used anywhere?",
+      "revId": "26e4162896a1954756e3d7ae9194ecfb152bca63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0417f4e9_98f4f9f6",
+        "filename": "src/messages.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-01T00:09:26Z",
+      "side": 1,
+      "message": "I\u0027d prefer \"return value\" to \"result\" (same below)",
+      "range": {
+        "startLine": 349,
+        "startChar": 33,
+        "endLine": 349,
+        "endChar": 39
+      },
+      "revId": "26e4162896a1954756e3d7ae9194ecfb152bca63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc9a4b4_985c1853",
+        "filename": "src/messages.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-01T00:09:26Z",
+      "side": 1,
+      "message": "Grammar: s/it\u0027s/its/\n\nSame below",
+      "range": {
+        "startLine": 349,
+        "startChar": 28,
+        "endLine": 349,
+        "endChar": 32
+      },
+      "revId": "26e4162896a1954756e3d7ae9194ecfb152bca63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
