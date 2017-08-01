@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a32bbb96_6a7a0044",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-01T06:33:43Z",
+      "side": 1,
+      "message": "Doesn\u0027t matter. The dummies/placeholders we generate have the BUILTIN code kind. Those are the ones we are interested in.\n\nI changed that slightly to use the extra IC state to distinguish placeholders.",
+      "parentUuid": "a746b215_57088677",
+      "revId": "632e376483bd7920d969bec08d3bff710bbae898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65a7c656_2da421f9",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "632e376483bd7920d969bec08d3bff710bbae898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de14e8a_475158c4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-01T06:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a7c656_2da421f9",
+      "revId": "632e376483bd7920d969bec08d3bff710bbae898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
