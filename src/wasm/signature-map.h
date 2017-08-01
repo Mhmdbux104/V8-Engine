@@ -26,20 +26,20 @@ class V8_EXPORT_PRIVATE SignatureMap {
   SignatureMap(SignatureMap&&) = default;
 
   // Gets the index for a signature, assigning a new index if necessary.
-  uint32_t FindOrInsert(FunctionSig* sig);
+  uint32_t FindOrInsert(const FunctionSig* sig);
 
   // Gets the index for a signature, returning {-1} if not found.
-  int32_t Find(FunctionSig* sig) const;
+  int32_t Find(const FunctionSig* sig) const;
 
  private:
   // TODO(wasm): use a hashmap instead of an ordered map?
   struct CompareFunctionSigs {
-    bool operator()(FunctionSig* a, FunctionSig* b) const;
+    bool operator()(const FunctionSig* a, const FunctionSig* b) const;
   };
   uint32_t next_ = 0;
   // TODO(wasm): performance-critical, replace with a reader-writer lock
   std::unique_ptr<base::Mutex> mutex_;
-  std::map<FunctionSig*, uint32_t, CompareFunctionSigs> map_;
+  std::map<const FunctionSig*, uint32_t, CompareFunctionSigs> map_;
 
   DISALLOW_COPY_AND_ASSIGN(SignatureMap);
 };

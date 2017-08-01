@@ -122,8 +122,8 @@ class FunctionBodyDecoderTest : public TestWithZone {
 
     // Verify the code.
     DecodeResult result = VerifyWasmCode(
-        zone()->allocator(), module == nullptr ? nullptr : module->module, sig,
-        start, end);
+        zone()->allocator(), module == nullptr ? nullptr : module->module(),
+        sig, start, end);
 
     uint32_t pc = result.error_offset();
     std::ostringstream str;
@@ -190,8 +190,8 @@ namespace {
 // globals, or memories.
 class TestModuleEnv : public ModuleEnv {
  public:
-  explicit TestModuleEnv(ModuleOrigin origin = kWasmOrigin)
-      : ModuleEnv(&mod, nullptr) {
+  explicit TestModuleEnv(ModuleOrigin origin = kWasmOrigin) : ModuleEnv() {
+    set_module(&mod);
     mod.set_origin(origin);
   }
   byte AddGlobal(ValueType type, bool mutability = true) {

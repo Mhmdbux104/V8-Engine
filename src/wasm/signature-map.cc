@@ -10,7 +10,7 @@ namespace wasm {
 
 SignatureMap::SignatureMap() : mutex_(new base::Mutex()) {}
 
-uint32_t SignatureMap::FindOrInsert(FunctionSig* sig) {
+uint32_t SignatureMap::FindOrInsert(const FunctionSig* sig) {
   base::LockGuard<base::Mutex> guard(mutex_.get());
   auto pos = map_.find(sig);
   if (pos != map_.end()) {
@@ -22,7 +22,7 @@ uint32_t SignatureMap::FindOrInsert(FunctionSig* sig) {
   }
 }
 
-int32_t SignatureMap::Find(FunctionSig* sig) const {
+int32_t SignatureMap::Find(const FunctionSig* sig) const {
   base::LockGuard<base::Mutex> guard(mutex_.get());
   auto pos = map_.find(sig);
   if (pos != map_.end()) {
@@ -32,8 +32,8 @@ int32_t SignatureMap::Find(FunctionSig* sig) const {
   }
 }
 
-bool SignatureMap::CompareFunctionSigs::operator()(FunctionSig* a,
-                                                   FunctionSig* b) const {
+bool SignatureMap::CompareFunctionSigs::operator()(const FunctionSig* a,
+                                                   const FunctionSig* b) const {
   if (a == b) return false;
   if (a->return_count() < b->return_count()) return true;
   if (a->return_count() > b->return_count()) return false;
