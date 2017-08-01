@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "42d4c125_5958dbf2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-01T01:35:11Z",
+      "side": 1,
+      "message": "Probably, but better yet: the only cases when {module_env|specialization_parameters}() may be nullptr is when we compile js to wasm or wasm to js wrappers. So I plan to refactor those out, and then the DCHECK will move at construction time (for the wasm functions builder).\n\nI\u0027ll leave the DCHECK here for now, it\u0027s \"like we had it\", and take care of them all when refactoring. WDYT?",
+      "parentUuid": "6919829b_07fb84df",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42d9e143_f15445ce",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a828e034_af48a9cc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3805,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-01T01:35:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42d9e143_f15445ce",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "48d3a92b_ba9ec364",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4075,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-01T01:35:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45a538ed_186e511c",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a97ae882_ec64196d",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2017-07-31T09:57:08Z",
       "side": 1,
       "message": "I think as long as we do not rename ModuleEnv as well, this field/function should also not be renamed.",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb1f872_13949a09",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-01T01:35:11Z",
+      "side": 1,
+      "message": "I agree. But then the field should be module_env_.",
+      "parentUuid": "a97ae882_ec64196d",
       "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4989e7c2_3567648f",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-01T01:35:11Z",
+      "side": 1,
+      "message": "Yes, in fact, we only do 2 things today: set the tables to default; and move the data from the runtime structure to module_env, for lazy compilation.\n\nCaptured all that in 2 specialized functions.",
+      "parentUuid": "8be65928_0d6c97ee",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c554f887_3b9fc289",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 5
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "540dad3c_7a04dc50",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-01T01:35:11Z",
+      "side": 1,
+      "message": "Yes, I wanted to take a look at CodeSpecialization, but I\u0027d prefer (to keep complexity of change low) to do that separately.",
+      "parentUuid": "c554f887_3b9fc289",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fc7c566_eba60406",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 5
@@ -115,6 +223,30 @@
       "writtenOn": "2017-07-31T09:57:08Z",
       "side": 1,
       "message": "I think this default value is never used, so I think it would be better not to provide a default value here.",
+      "range": {
+        "startLine": 293,
+        "startChar": 46,
+        "endLine": 293,
+        "endChar": 69
+      },
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b92f52_3713171d",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-01T01:35:11Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "1fc7c566_eba60406",
       "range": {
         "startLine": 293,
         "startChar": 46,
@@ -147,6 +279,30 @@
       "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90db5f41_73f4dcb2",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-01T01:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca58f562_f75be0d3",
+      "range": {
+        "startLine": 418,
+        "startChar": 52,
+        "endLine": 418,
+        "endChar": 74
+      },
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
