@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aa1c38c_02b8b784",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3797,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-08-01T17:35:38Z",
+      "side": 1,
+      "message": "nit: maybe these should be \"node\" instead, just so you can copy/paste w/out changing the variable name.",
+      "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f58334b7_b8a4ccab",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-08-01T17:35:38Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this have the FOR_UINT32_INPUTS part like the two above?",
+      "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b9e67e_8163d78b",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-08-01T17:35:38Z",
+      "side": 1,
+      "message": "Might be nice to refactor the trapping tests out, since they will be identical for all atomic ops.",
+      "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
