@@ -330,6 +330,11 @@ enum RoundingMode {
   kRoundToZero = 0x3
 };
 
+enum OptimizationStage { kDisabled, kCollection, kOptimization };
+
+// This sets the optimization stage of snapshot, invoked by
+// V8::CreateSnapshotDataBlob
+void set_snapshot_optimization(OptimizationStage stage);
 
 // -----------------------------------------------------------------------------
 // Machine instruction Immediates
@@ -2491,6 +2496,14 @@ class Assembler : public AssemblerBase {
   void bmi2l(SIMDPrefix pp, byte op, Register reg, Register vreg,
              const Operand& rm);
 
+  // Enable snapshot optimization for this instance of assembler
+  void enable_snapshot_optimization();
+
+  // Snapshot optimization stage 2 - record the position of jmp/jcc instruction
+  void record_farjmp_position(Label* L, int pos);
+
+  bool is_optimizable_farjmp(int idx);
+
   friend class CodePatcher;
   friend class EnsureSpace;
   friend class RegExpMacroAssemblerX64;
@@ -2517,6 +2530,13 @@ class Assembler : public AssemblerBase {
   void AllocateAndInstallRequestedHeapObjects(Isolate* isolate);
 
   std::forward_list<HeapObjectRequest> heap_object_requests_;
+
+  // Variables for this instance of assembler
+  int id_ = -1;
+  int farjmp_num_ = 0;
+  std::deque<int> farjmp_positions_;
+  std::deque<uint32_t> align_tags_;
+  std::map<Label*, std::vector<int>> label_farjmp_maps_;
 };
 
 
