@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fb231349_a55127b5",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4075,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "nit: I haven\u0027t seen this comment style (space between between letters) before. Maybe doesn\u0027t matter, but if not necessary, I\u0027d not do that.",
+      "range": {
+        "startLine": 4075,
+        "startChar": 8,
+        "endLine": 4075,
+        "endChar": 38
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "240b6321_a81d7a43",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 8
@@ -31,6 +54,236 @@
       "side": 1,
       "message": "Yes. src/js/intl.js needs to install the code for the function and define methods for the class.",
       "parentUuid": "240b6321_a81d7a43",
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2a618b_f87d2458",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "optional: I know you\u0027re just moving the old comment. It\u0027d be nice if you could you file a feature request bug on this at https://ssl.icu-project.org/trac . I looked for related bugs, but came up empty. \nBTW, the assumption here appears to hold true (I took a brief look at the ICU code).",
+      "range": {
+        "startLine": 439,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 48
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13473e5b_22cad087",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "optional: Would you be explicit here by adding \u0027UNUM_DECIMAL\u0027 as the 2nd arg?",
+      "range": {
+        "startLine": 678,
+        "startChar": 40,
+        "endLine": 678,
+        "endChar": 58
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4519e351_15ad2433",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "Let\u0027s be consistent. U_FAILURE(status) instead of !U_SUCCESS(status).",
+      "range": {
+        "startLine": 713,
+        "startChar": 6,
+        "endLine": 713,
+        "endChar": 23
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ac0ee0_50788ce9",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 716,
+        "startChar": 6,
+        "endLine": 716,
+        "endChar": 25
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634898d0_e40bbcf7",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "do you need \u0027count\u0027? Can you just use a while-loop with snext() ? When there\u0027s no more, snext() will return NULL.",
+      "range": {
+        "startLine": 718,
+        "startChar": 2,
+        "endLine": 718,
+        "endChar": 39
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe64986_4bba0aba",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 720,
+        "startChar": 8,
+        "endLine": 720,
+        "endChar": 26
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d7aa22_41fee01b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "As mentioned in another CL, this reinterpret_cast is not safe in presence of aliasing because getBuffer() returns chart16_t*.  Unfortunately, toUCharPtr() can\u0027t be used directly because UChar* is WChar* on Windows. You can port toUcharPtr() here to always return uint16_t*. \n\nHowever, in this particular case, you don\u0027t need to use a 2-byte string because categories are all ASCII. So, convert to UTF-8 (ASCII) and store the result in OneByte string.",
+      "range": {
+        "startLine": 725,
+        "startChar": 16,
+        "endLine": 725,
+        "endChar": 50
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9a5805_244ff305",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "locale_name ?",
+      "range": {
+        "startLine": 950,
+        "startChar": 6,
+        "endLine": 950,
+        "endChar": 17
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de6a16f_216e47f3",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "I think you can forward declare icu::PluralRules instead of including the header. See lines 16 ~ 21 for examples.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3926c92_4ba08973",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-01T17:46:03Z",
+      "side": 1,
+      "message": "hmm... this time this unsafe casting cannot be avoided unless we convert to UTF-8 and then back to UTF-16. \n\nOne possibility is to use toUCharPtr() and then cast to |uint16_t*| assuming that |reinterpret_cast\u003cconst uint16_t*\u003e(icu::toUCharPtr(result.getBuffer()))| is safe on Windows. (toUCharPtr() will return |const WChar*| on Windows). \n\nIf we need to worry about ICU version earlier than 59 (v8 as used in Chrome does not), this has to be enclosed with ICU version check macro. See https://cs.chromium.org/chromium/src/base/i18n/unicodestring.h for an example. \n\nIt appears that we need to add a helper (because converting icu::UnicodeString\u0027s buffer to uint16_t is pretty common). You don\u0027t have to add a helper to this CL.",
+      "range": {
+        "startLine": 709,
+        "startChar": 18,
+        "endLine": 709,
+        "endChar": 51
+      },
       "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
