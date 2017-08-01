@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81b226c3_a7667aa6",
+        "filename": "src/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-01T07:39:05Z",
+      "side": 1,
+      "message": "nit: I think the Isolate::PromoteScheduledException already covers this check (i.e. inside ReThrow).",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 10
+      },
+      "revId": "d684ca47e5ab8cefd0c8c80492f74cb86d01c873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7669c4ca_dfd2d7f4",
+        "filename": "src/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-01T07:39:05Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "d684ca47e5ab8cefd0c8c80492f74cb86d01c873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
