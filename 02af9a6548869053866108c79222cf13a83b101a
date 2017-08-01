@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01556155_ce34263d",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-01T11:47:52Z",
+      "side": 0,
+      "message": "FYI: This whole thing can no go as it is covered by the basic visitors. Ulan will do that in a followup bundle with some other related changes. \\o/",
+      "range": {
+        "startLine": 286,
+        "startChar": 37,
+        "endLine": 286,
+        "endChar": 60
+      },
+      "revId": "02af9a6548869053866108c79222cf13a83b101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
