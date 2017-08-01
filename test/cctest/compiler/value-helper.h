@@ -306,10 +306,27 @@ class ValueHelper {
     return std::vector<int16_t>(&kValues[0], &kValues[arraysize(kValues)]);
   }
 
+  static const std::vector<uint16_t> uint16_vector() {
+    static const uint16_t kValues[] = {
+        0x0000, 0x0001, 0xffff, 0x788b, 0xfce8, 0xe5bf, 0x0002, 0x0003, 0x0004,
+        0x0005, 0x0008, 0x0009, 0x003f, 0x001f, 0x00ff, 0x007f, 0x03ff, 0x01ff,
+        0x273a, 0x1879, 0xeceu, 0x5495, 0x0b66, 0x1234, 0x009e, 0x0043, 0xaf73,
+        0x116b, 0x658e, 0x3b4c, 0x8765, 0x7000, 0x0720, 0x7fff, 0x5612, 0x7ff0,
+        0x8000, 0x8888, 0xa000, 0xdddd, 0xe000, 0xeeee};
+    return std::vector<uint16_t>(&kValues[0], &kValues[arraysize(kValues)]);
+  }
+
   static const std::vector<int8_t> int8_vector() {
     static const int8_t kValues[] = {
         0, 1, 2, INT8_MAX - 1, INT8_MAX, INT8_MIN, INT8_MIN + 1, -2, -1};
     return std::vector<int8_t>(&kValues[0], &kValues[arraysize(kValues)]);
+  }
+
+  static const std::vector<uint8_t> uint8_vector() {
+    static const uint8_t kValues[] = {
+        0x00, 0x01, 0x02, 0x03, 0x04, 0x0a, 0x0c, 0x0f, 0x1f, 0x35, 0x4a, 0x51,
+        0x68, 0x7e, 0x80, 0xa1, 0xb0, 0xc3, 0xd2, 0xed, 0x44, 0x12, 0x99, 0xff};
+    return std::vector<uint8_t>(&kValues[0], &kValues[arraysize(kValues)]);
   }
 
   static const std::vector<uint32_t> ror_vector() {
@@ -330,7 +347,9 @@ class ValueHelper {
 #define FOR_INT32_INPUTS(var) FOR_INPUTS(int32_t, int32, var)
 #define FOR_UINT32_INPUTS(var) FOR_INPUTS(uint32_t, uint32, var)
 #define FOR_INT16_INPUTS(var) FOR_INPUTS(int16_t, int16, var)
+#define FOR_UINT16_INPUTS(var) FOR_INPUTS(uint16_t, uint16, var)
 #define FOR_INT8_INPUTS(var) FOR_INPUTS(int8_t, int8, var)
+#define FOR_UINT8_INPUTS(var) FOR_INPUTS(uint8_t, uint8, var)
 #define FOR_INT64_INPUTS(var) FOR_INPUTS(int64_t, int64, var)
 #define FOR_UINT64_INPUTS(var) FOR_INPUTS(uint64_t, uint64, var)
 #define FOR_FLOAT32_INPUTS(var) FOR_INPUTS(float, float32, var)
