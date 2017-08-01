@@ -16,6 +16,24 @@
       "revId": "fcaa2c2e57113b68e1469a09e519828c0bda0ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c595d092_abfeb485",
+        "filename": "test/mjsunit/wasm/embenchen/copy.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182849
+      },
+      "writtenOn": "2017-08-01T16:38:34Z",
+      "side": 0,
+      "message": "Makes sense indeed, I\u0027ve restored test/mjsunit/wasm/embenchen tests in patch set 6",
+      "parentUuid": "194b9231_da24ad12",
+      "revId": "fcaa2c2e57113b68e1469a09e519828c0bda0ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
