@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3a7af1b_4b3dcd0a",
+        "filename": "src/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T07:43:36Z",
+      "side": 1,
+      "message": "Yes, but in the case that we hit, we *only* had a pending exception, hence {PromoteScheduledException} was not being called.",
+      "parentUuid": "81b226c3_a7667aa6",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 10
+      },
+      "revId": "d684ca47e5ab8cefd0c8c80492f74cb86d01c873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7669c4ca_dfd2d7f4",
         "filename": "src/isolate.h",
         "patchSetId": 1
