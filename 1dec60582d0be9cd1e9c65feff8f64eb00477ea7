@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "b5a497c6_0bdd0437",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T09:01:43Z",
+      "side": 1,
+      "message": "Generally speaking, it is a better idea to understand first, then refactor, rather than the other way around. Otherwise we keep ending up with duplications, indirections, copies, tangles of pointers, etc.",
+      "parentUuid": "540dad3c_7a04dc50",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fc7c566_eba60406",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 5
