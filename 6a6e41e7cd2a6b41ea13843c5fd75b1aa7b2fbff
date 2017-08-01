@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "52003826_cae14869",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3774,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-01T17:43:54Z",
+      "side": 1,
+      "message": "It seems strange that these aren\u0027t MachineType::Int32 (and Int16, Int8 below.)",
+      "range": {
+        "startLine": 3774,
+        "startChar": 55,
+        "endLine": 3774,
+        "endChar": 61
+      },
+      "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "199f044f_c77f2a8f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-01T17:43:54Z",
+      "side": 1,
+      "message": "Would it be possible to move the \u0027*effect_ \u003d add;\u0027 and \u0027return add\u0027 to the bottom of this function to reduce duplication? (And rename \u0027add\u0027 to \u0027node\u0027 or something else more generic, declare it at the top and set it to nullptr.)",
+      "range": {
+        "startLine": 3776,
+        "startChar": 17,
+        "endLine": 3776,
+        "endChar": 20
+      },
+      "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2aa1c38c_02b8b784",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -13,6 +59,29 @@
       "writtenOn": "2017-08-01T17:35:38Z",
       "side": 1,
       "message": "nit: maybe these should be \"node\" instead, just so you can copy/paste w/out changing the variable name.",
+      "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84dbb32_d7892c5a",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-01T17:43:54Z",
+      "side": 1,
+      "message": "nit: Indexing from sig-\u003eparameter_count() - 1 would be more conventional.",
+      "range": {
+        "startLine": 1648,
+        "startChar": 50,
+        "endLine": 1648,
+        "endChar": 51
+      },
       "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
