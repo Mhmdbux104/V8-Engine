@@ -45,6 +45,7 @@
 #include "src/label.h"
 #include "src/log.h"
 #include "src/register-configuration.h"
+#include "src/reglist.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {
@@ -53,6 +54,11 @@ namespace v8 {
 class ApiFunction;
 
 namespace internal {
+
+void SetUpJSCallerSavedCodeData();
+
+// Return the code of the n-th saved register available to JavaScript.
+int JSCallerSavedCode(int n);
 
 // Forward declarations.
 class Isolate;
