@@ -325,6 +325,8 @@ class SharedFunctionInfo : public HeapObject {
   // this shared function info.
   DECL_INT_ACCESSORS(function_map_index)
 
+  inline void clear_padding();
+
   // Recalculates the |map_index| value after modifications of this shared info.
   inline void UpdateFunctionMapIndex();
 

@@ -496,6 +496,8 @@ class SeqOneByteString : public SeqString {
 
   inline uint8_t* GetChars();
 
+  void ClearPadding();
+
   DECL_CAST(SeqOneByteString)
 
   // Garbage collection support.  This method is called by the
@@ -534,6 +536,8 @@ class SeqTwoByteString : public SeqString {
   inline Address GetCharsAddress();
 
   inline uc16* GetChars();
+
+  void ClearPadding();
 
   // For regexp code.
   const uint16_t* SeqTwoByteStringGetData(unsigned start);
