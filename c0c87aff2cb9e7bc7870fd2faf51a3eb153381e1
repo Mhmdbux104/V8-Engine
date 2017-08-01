@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "435bac47_3db9b1e7",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4084,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-01T17:25:20Z",
+      "side": 1,
+      "message": "Yes. src/js/intl.js needs to install the code for the function and define methods for the class.",
+      "parentUuid": "240b6321_a81d7a43",
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb96173f_7c83638d",
         "filename": "test/mjsunit/harmony/intl-pluralrules-select.js",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-01T12:58:11Z",
       "side": 1,
       "message": "Nice tests in this file.\n\nNit: If you want to be super-modern, you could do `${n}${suffixes[pr.select(n)]}`. Or, you can also omit the \"\" + at the beginning, since Number + String -\u003e String.",
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c656ef9_a316130b",
+        "filename": "test/mjsunit/harmony/intl-pluralrules-select.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-01T17:25:20Z",
+      "side": 1,
+      "message": "We discussed this offline, and we think the code is fine as is.",
+      "parentUuid": "cb96173f_7c83638d",
       "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
