@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b894e3b_14af3d77",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6202,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-01T17:31:48Z",
+      "side": 1,
+      "message": "\"If the promise creation itself fails (e.g. due to stack overflow), the embedder must propagate that exception by returning an empty MaybeLocal.\"",
+      "revId": "a43bb17d2485400c8a355ac40e9895de4e42eb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
