@@ -9,10 +9,18 @@
 #include "src/ast/scopes.h"
 #include "src/objects-inl.h"
 
-namespace v8 {
-namespace internal {
+#if __clang__
+// TODO(mostynb@opera.com): remove the using statements and these pragmas.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wheader-hygiene"
+#endif
 
-namespace {
+using namespace v8::internal;
+
+#if __clang__
+// TODO(mostynb@opera.com): remove the using statements and these pragmas.
+#pragma clang diagnostic pop
+#endif
 
 class Rewriter final : public AstTraversalVisitor<Rewriter> {
  public:
@@ -89,7 +97,8 @@ void Rewriter::VisitWithStatement(WithStatement* stmt) {
   stmt->scope()->ReplaceOuterScope(scope_);
 }
 
-}  // anonymous namespace
+namespace v8 {
+namespace internal {
 
 void ReparentExpressionScope(uintptr_t stack_limit, Expression* expr,
                              Scope* scope) {
