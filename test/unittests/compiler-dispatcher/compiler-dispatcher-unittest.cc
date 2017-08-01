@@ -12,6 +12,8 @@
 #include "src/base/platform/semaphore.h"
 #include "src/compiler-dispatcher/compiler-dispatcher-job.h"
 #include "src/compiler-dispatcher/compiler-dispatcher-tracer.h"
+#include "src/compiler-dispatcher/parse-job.h"
+#include "src/compiler-dispatcher/unoptimized-compile-job.h"
 #include "src/compiler.h"
 #include "src/flags.h"
 #include "src/handles.h"
@@ -86,6 +88,16 @@ class CompilerDispatcherTest : public TestWithContext {
   static UnoptimizedCompileJob::Status GetUnoptimizedJobStatus(
       const std::unique_ptr<CompilerDispatcherJob>& job) {
     return GetUnoptimizedJobStatus(job.get());
+  }
+
+  static ParseJob::Status GetParseJobStatus(const CompilerDispatcherJob* job) {
+    CHECK_EQ(CompilerDispatcherJob::kParse, job->type());
+    return job->AsParseJob()->status();
+  }
+
+  static ParseJob::Status GetParseJobStatus(
+      const std::unique_ptr<CompilerDispatcherJob>& job) {
+    return GetParseJobStatus(job.get());
   }
 
  private:
@@ -912,13 +924,13 @@ TEST_F(CompilerDispatcherTest, EnqueueWithoutSFI) {
   std::unique_ptr<test::ScriptResource> resource(
       new test::ScriptResource(test_script, strlen(test_script)));
   ASSERT_TRUE(callback->result() == nullptr);
-  ASSERT_TRUE(dispatcher.Enqueue(CreateSource(i_isolate(), resource.get()), 0,
-                                 static_cast<int>(resource->length()), SLOPPY,
-                                 1, false, false, false, 0, callback.get(),
-                                 nullptr));
+  ASSERT_TRUE(dispatcher.EnqueueParse(CreateSource(i_isolate(), resource.get()),
+                                      0, static_cast<int>(resource->length()),
+                                      SLOPPY, 1, false, false, false, 0,
+                                      callback.get(), nullptr));
   ASSERT_TRUE(!dispatcher.jobs_.empty());
-  ASSERT_EQ(UnoptimizedCompileJob::Status::kReadyToParse,
-            GetUnoptimizedJobStatus(dispatcher.jobs_.begin()->second));
+  ASSERT_EQ(ParseJob::Status::kReadyToParse,
+            GetParseJobStatus(dispatcher.jobs_.begin()->second));
   ASSERT_TRUE(dispatcher.shared_to_unoptimized_job_id_.empty());
   ASSERT_TRUE(callback->result() == nullptr);
 

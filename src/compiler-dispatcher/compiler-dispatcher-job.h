@@ -14,10 +14,11 @@ namespace internal {
 class SharedFunctionInfo;
 
 class UnoptimizedCompileJob;
+class ParseJob;
 
 class V8_EXPORT_PRIVATE CompilerDispatcherJob {
  public:
-  enum Type { kUnoptimizedCompile };
+  enum Type { kUnoptimizedCompile, kParse };
 
   virtual ~CompilerDispatcherJob() {}
 
@@ -41,7 +42,7 @@ class V8_EXPORT_PRIVATE CompilerDispatcherJob {
   // Step the job forward by one state on a background thread.
   virtual void StepNextOnBackgroundThread() = 0;
 
-  // Transition from any state to kInitial and free all resources.
+  // Free all resources.
   virtual void ResetOnMainThread(Isolate* isolate) = 0;
 
   // Estimate how long the next step will take using the tracer.
@@ -53,6 +54,7 @@ class V8_EXPORT_PRIVATE CompilerDispatcherJob {
 
   // Casts to implementations.
   const UnoptimizedCompileJob* AsUnoptimizedCompileJob() const;
+  const ParseJob* AsParseJob() const;
 };
 
 }  // namespace internal
