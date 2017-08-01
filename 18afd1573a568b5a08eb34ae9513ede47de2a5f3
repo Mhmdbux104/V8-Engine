@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17a8eeb5_1b7443e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-01T14:15:50Z",
+      "side": 1,
+      "message": "nit: single line between commit subject and body",
+      "revId": "18afd1573a568b5a08eb34ae9513ede47de2a5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c47a91e_53a3ff54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-01T14:15:50Z",
+      "side": 1,
+      "message": "well, not so much behave like it, since you don\u0027t actually allow mutating the current use.",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "18afd1573a568b5a08eb34ae9513ede47de2a5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbd16be_fd8291d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-01T14:15:50Z",
+      "side": 1,
+      "message": "Probably let\u0027s avoid anecdotes in a commit message, it won\u0027t be relevant to someone looking at this in N years time. You could say instead \"This helps detect code which invalidates the use-list iterator, which would otherwise cause hard-to-debug errors.\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 65,
+        "endLine": 13,
+        "endChar": 70
+      },
+      "revId": "18afd1573a568b5a08eb34ae9513ede47de2a5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d572d0fc_515cf533",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-01T14:15:50Z",
+      "side": 1,
+      "message": "nit: ifdef",
+      "range": {
+        "startLine": 598,
+        "startChar": 1,
+        "endLine": 598,
+        "endChar": 3
+      },
+      "revId": "18afd1573a568b5a08eb34ae9513ede47de2a5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
