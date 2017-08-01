@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6f3a54a_555b8d99",
+        "filename": "src/inspector/debugger-script.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 0,
+      "message": "So good!",
+      "revId": "e564f1f97bcf2ad37cc73a77717f9ec6d717ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

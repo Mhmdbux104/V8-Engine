@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8db1fa76_670204ef",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Nit: Would this fit in with SetBreakPointsActive above? It\u0027d be nice to keep related methods next to each other if possible.",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27fd0de2_af641de2",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Please document the contents of break_points_it vs. inspector_break_points_hit. Are the two distinct?",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe8f8c6_a6a52a2f",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Please add a TODO to replace this by DCHECK(IsBreakPoint) once the JS debug API has been removed.",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08fa642e_4912d44a",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "If we want to trigger the breakpoint on truish values, this should be result-\u003eBooleanValue() instead.",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702a834c_7791ef41",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Suggestion: a variable for b_p_h-\u003eget(i).",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c07da9_ca1a25f4",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Maybe helpful: a short comment to clarify that after this loop, break_points_hit will contain all non-inspector breakpoint objects.\n\nTERMINAL_FAST_ELEMENTS_KIND is just a marker to specify the last FAST_ELEMENTS_KIND. I suppose you want PACKED_ELEMENTS instead.\n\nPlease also shrink the break_points_hit array to length `break_points_hit-\u003elength() - offset`. Maybe also rename `offset` to `inspector_break_points_count` or similar.",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63977c44_60846e9a",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Nit: Brief comment.",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ab874c6_44d3b727",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Nit: Maybe a tad easier to read with a named variable for it-\u003esecond (also below).",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298341e7_038354b4",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Perhaps a helper function to get the InspectedContext from a contextId would be useful.",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b503a99a_38f1f3ca",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Would ToChecked() be valid here?",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51dc6802_ae628e3d",
+        "filename": "src/inspector/v8-debugger-script.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Would it make sense to make this non-virtual? Both derived classes have the same implementation, don\u0027t they?",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dec452a_2ed095df",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Suggestion: Maybe a named kNoBreakpointId constant?",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74b8c5a_058a2566",
+        "filename": "src/inspector/v8-value-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "#ifdef guards need to be updated.",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f03b0c95_468f8dc1",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Nit: Please keep BreakPoint before BreakPointInfo (which is how sort(1) behaves). Same in the previous file.",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8123840f_07418249",
+        "filename": "src/objects/debug-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Please add a TODO to remove non-BreakPoint logic once mirrors/the JS debug API have been removed - I assume they\u0027re the reason we still need to support that?",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be405334_92d1ab0f",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "A short comment would be nice here to explain the context (and that it\u0027s currently used by inspector but not the JS API).",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4beca6_a239e96b",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T11:42:18Z",
+      "side": 1,
+      "message": "Suggestion: isolate-\u003efactory()-\u003eempty_fixed_array() and assert the passed handle !\u003d null in OnDebugBreak, wdyt?",
+      "revId": "2dcf43f708d826f4bd3480b28e7060ac312c0335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
