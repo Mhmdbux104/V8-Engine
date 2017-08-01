@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aed67f99_0ad73927",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T08:38:31Z",
+      "side": 1,
+      "message": "Please do not add const to FunctionSig*. FunctionSig is already immutable.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
