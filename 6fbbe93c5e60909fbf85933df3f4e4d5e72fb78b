@@ -16,6 +16,24 @@
       "revId": "6fbbe93c5e60909fbf85933df3f4e4d5e72fb78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a20a5bd3_6cfda6a9",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-01T17:24:17Z",
+      "side": 0,
+      "message": "I think this is just stale state, it does not actually do anything in the asm.js case, BuildAtomicOperator in unimplemented so it fails on invalid opcode.",
+      "parentUuid": "5be6d8df_4bca4ffe",
+      "revId": "6fbbe93c5e60909fbf85933df3f4e4d5e72fb78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
