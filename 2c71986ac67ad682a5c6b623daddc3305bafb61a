@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0573334d_75870403",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T13:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91f46f9a_66e8e4bf",
+      "range": {
+        "startLine": 1947,
+        "startChar": 0,
+        "endLine": 1947,
+        "endChar": 2
+      },
+      "revId": "2c71986ac67ad682a5c6b623daddc3305bafb61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4145a84f_db4ccfc5",
         "filename": "src/assembler.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f93218e7_a6bbb3f9",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T13:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4145a84f_db4ccfc5",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "2c71986ac67ad682a5c6b623daddc3305bafb61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62771f5f_497075a4",
         "filename": "src/reglist.h",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "2c71986ac67ad682a5c6b623daddc3305bafb61a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf1ea841_5ea8f412",
+        "filename": "src/reglist.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-01T13:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62771f5f_497075a4",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "2c71986ac67ad682a5c6b623daddc3305bafb61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
