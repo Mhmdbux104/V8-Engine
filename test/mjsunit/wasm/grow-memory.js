@@ -479,7 +479,7 @@ testGrowMemoryDeclaredMaxTraps();
 function testGrowMemoryDeclaredSpecMaxTraps() {
   // The spec maximum is higher than the internal V8 maximum. This test only
   // checks that grow_memory does not grow past the internally defined maximum
-  // to reflect the currentl implementation.
+  // to reflect the current implementation.
   var builder = genGrowMemoryBuilder();
   var kSpecMaxPages = 65535;
   builder.addMemory(1, kSpecMaxPages, false);
