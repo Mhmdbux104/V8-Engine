@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "194b9231_da24ad12",
+        "filename": "test/mjsunit/wasm/embenchen/copy.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-01T16:10:56Z",
+      "side": 0,
+      "message": "The embenchen tests are copied from externally. I think it makes sense to keep them as they are.",
+      "revId": "fcaa2c2e57113b68e1469a09e519828c0bda0ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
