@@ -107,6 +107,8 @@ class SafepointTable BASE_EMBEDDED {
     return Memory::int_at(GetTrampolineLocation(index));
   }
 
+  unsigned find_return_pc(unsigned pc_offset);
+
   SafepointEntry GetEntry(unsigned index) const {
     DCHECK(index < length_);
     unsigned info = Memory::uint32_at(GetInfoLocation(index));

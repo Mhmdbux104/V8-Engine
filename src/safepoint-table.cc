@@ -48,6 +48,17 @@ SafepointTable::SafepointTable(Code* code) {
                 Safepoint::kNoDeoptimizationIndex);
 }
 
+unsigned SafepointTable::find_return_pc(unsigned pc_offset) {
+  for (unsigned i = 0; i < length(); i++) {
+    if (GetTrampolinePcOffset(i) == pc_offset) {
+      return GetPcOffset(i);
+    } else if (GetPcOffset(i) == pc_offset) {
+      return pc_offset;
+    }
+  }
+  UNREACHABLE();
+  return 0;
+}
 
 SafepointEntry SafepointTable::FindEntry(Address pc) const {
   unsigned pc_offset = static_cast<unsigned>(pc - code_->instruction_start());
@@ -151,11 +162,9 @@ void SafepointTableBuilder::UpdateDeoptimizationInfo(int pc, int trampoline) {
       break;
     }
   }
-  DCHECK(index >= 0);
+  CHECK(index >= 0);
   DCHECK(index < deoptimization_info_.length());
-  if (index >= 0) {
-    deoptimization_info_[index].trampoline = trampoline;
-  }
+  deoptimization_info_[index].trampoline = trampoline;
 }
 
 void SafepointTableBuilder::Emit(Assembler* assembler, int bits_per_entry) {

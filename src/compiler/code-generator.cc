@@ -224,7 +224,7 @@ void CodeGenerator::AssembleCode() {
     if (ds->kind() == DeoptimizeKind::kLazy) {
       safepoints()->UpdateDeoptimizationInfo(ds->pc_offset(), trampoline_pc);
     }
-    ds->set_trampoline_pc(trampoline_pc);
+    // ds->set_trampoline_pc(trampoline_pc);
     AssembleDeoptimizerCall(deoptimization_id, exit->pos());
   }
 
@@ -635,8 +635,8 @@ void CodeGenerator::PopulateDeoptimizationData(Handle<Code> code_object) {
     CHECK(deoptimization_state);
     data->SetTranslationIndex(
         i, Smi::FromInt(deoptimization_state->translation_id()));
-    data->SetTrampolinePc(i,
-                          Smi::FromInt(deoptimization_state->trampoline_pc()));
+    //    data->SetTrampolinePc(i,
+    //                      Smi::FromInt(deoptimization_state->trampoline_pc()));
     data->SetPc(i, Smi::FromInt(deoptimization_state->pc_offset()));
   }
 
@@ -679,7 +679,6 @@ void CodeGenerator::RecordCallPosition(Instruction* instr) {
     DeoptimizationExit* const exit = new (zone())
         DeoptimizationExit(deopt_state_id, current_source_position_);
     deoptimization_exits_.push_back(exit);
-
     safepoints()->RecordLazyDeoptimizationIndex(deopt_state_id);
   }
 }
