@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb96173f_7c83638d",
+        "filename": "test/mjsunit/harmony/intl-pluralrules-select.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-08-01T12:58:11Z",
+      "side": 1,
+      "message": "Nice tests in this file.\n\nNit: If you want to be super-modern, you could do `${n}${suffixes[pr.select(n)]}`. Or, you can also omit the \"\" + at the beginning, since Number + String -\u003e String.",
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
