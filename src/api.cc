@@ -754,8 +754,20 @@ StartupData V8::CreateSnapshotDataBlob(const char* embedded_source) {
   StartupData result = {nullptr, 0};
   base::ElapsedTimer timer;
   timer.Start();
+
+#if V8_TARGET_ARCH_X64
+  i::set_snapshot_optimization(i::kCollection);
+  { SnapshotCreator snapshot_creator; }
+  i::set_snapshot_optimization(i::kOptimization);
+#endif
+
   {
     SnapshotCreator snapshot_creator;
+
+#if V8_TARGET_ARCH_X64
+    i::set_snapshot_optimization(i::kDisabled);
+#endif
+
     Isolate* isolate = snapshot_creator.GetIsolate();
     {
       HandleScope scope(isolate);
