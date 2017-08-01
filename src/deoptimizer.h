@@ -404,7 +404,7 @@ class Deoptimizer : public Malloced {
   // patching. If there is not enough room a new relocation
   // information object is allocated and comments are added until it
   // is big enough.
-  static void EnsureRelocSpaceForLazyDeoptimization(Handle<Code> code);
+  // static void EnsureRelocSpaceForLazyDeoptimization(Handle<Code> code);
 
   // Deoptimize the function now. Its current optimized code will never be run
   // again and any activations of the optimized code will get deoptimized when
@@ -427,7 +427,7 @@ class Deoptimizer : public Malloced {
   static void UnlinkOptimizedCode(Code* code, Context* native_context);
 
   // The size in bytes of the code required at a lazy deopt patch site.
-  static int patch_size();
+  // static int patch_size();
 
   ~Deoptimizer();
 
@@ -553,7 +553,7 @@ class Deoptimizer : public Malloced {
   static void DeoptimizeMarkedCodeForContext(Context* native_context);
 
   // Patch the given code so that it will deoptimize itself.
-  static void PatchCodeForDeoptimization(Isolate* isolate, Code* code);
+  // static void PatchCodeForDeoptimization(Isolate* isolate, Code* code);
 
   // Searches the list of known deoptimizing code for a Code object
   // containing the given address (which is supposedly faster than

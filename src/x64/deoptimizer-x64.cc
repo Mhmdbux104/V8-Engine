@@ -17,19 +17,17 @@ namespace internal {
 
 const int Deoptimizer::table_entry_size_ = 10;
 
+// int Deoptimizer::patch_size() {
+//  return Assembler::kCallSequenceLength;
+//}
 
-int Deoptimizer::patch_size() {
-  return Assembler::kCallSequenceLength;
-}
+// TODO(juliana): can this be removed?
+// void Deoptimizer::EnsureRelocSpaceForLazyDeoptimization(Handle<Code> code) {
+// Empty because there is no need for relocation information for the code
+// patching in Deoptimizer::PatchCodeForDeoptimization below.
+//}
 
-
-void Deoptimizer::EnsureRelocSpaceForLazyDeoptimization(Handle<Code> code) {
-  // Empty because there is no need for relocation information for the code
-  // patching in Deoptimizer::PatchCodeForDeoptimization below.
-}
-
-
-void Deoptimizer::PatchCodeForDeoptimization(Isolate* isolate, Code* code) {
+/*void Deoptimizer::PatchCodeForDeoptimization(Isolate* isolate, Code* code) {
   Address instruction_start = code->instruction_start();
   // Invalidate the relocation information, as it will become invalid by the
   // code patching below, and is not needed any more.
@@ -83,8 +81,7 @@ void Deoptimizer::PatchCodeForDeoptimization(Isolate* isolate, Code* code) {
     prev_call_address = call_address;
 #endif
   }
-}
-
+  }*/
 
 #define __ masm()->
 
