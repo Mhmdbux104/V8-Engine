@@ -12,6 +12,20 @@
 namespace v8 {
 namespace internal {
 
+#if V8_TARGET_ARCH_ARM64
+typedef uint64_t RegList;
+#else
+typedef uint32_t RegList;
+#endif
+
+// Get the number of registers in a given register list.
+inline int NumRegs(RegList list) { return base::bits::CountPopulation(list); }
+
+void SetUpJSCallerSavedCodeData();
+
+// Return the code of the n-th saved register available to JavaScript.
+int JSCallerSavedCode(int n);
+
 // An architecture independent representation of the sets of registers available
 // for instruction creation.
 class V8_EXPORT_PRIVATE RegisterConfiguration {
