@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb38792a_6752f0e3",
+        "filename": "test/inspector/console/let-const-with-api.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-01T08:07:33Z",
+      "side": 1,
+      "message": "Nit: I think the description needs to be updated.",
+      "revId": "8a262df2f13aff98455edeccc3a111a8379b10d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
