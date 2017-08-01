@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad0dbeb0_879b82d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2017-08-01T00:01:43Z",
+      "side": 1,
+      "message": "s/it\u0027s result/its result/g throughout this entire patch",
+      "revId": "929cd335e6a66ec0ea18feafca51d3cb14e63423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
