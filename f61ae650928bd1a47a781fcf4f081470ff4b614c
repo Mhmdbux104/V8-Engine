@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f2adfca_c85c670d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-01T09:32:05Z",
+      "side": 1,
+      "message": "memory",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "f61ae650928bd1a47a781fcf4f081470ff4b614c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ef8ded_0746d41f",
+        "filename": "test/mjsunit/wasm/import-memory.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-01T09:32:05Z",
+      "side": 1,
+      "message": "Can you put this constant to wasm-constants.js?",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "f61ae650928bd1a47a781fcf4f081470ff4b614c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86367588_9b4dde38",
+        "filename": "test/mjsunit/wasm/import-memory.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-01T09:32:05Z",
+      "side": 1,
+      "message": "Would you trigger the bug as well if you grow memory on instance_1? If yes, could you add a test for that as well?",
+      "revId": "f61ae650928bd1a47a781fcf4f081470ff4b614c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
