@@ -317,7 +317,8 @@ class WasmGraphBuilder {
   Node* MemBuffer(uint32_t offset);
   void BoundsCheckMem(MachineType memtype, Node* index, uint32_t offset,
                       wasm::WasmCodePosition position);
-  const Operator* GetSafeStoreOperator(int offset, wasm::ValueType type);
+  const Operator* GetSafeLoadOperator(int offset, MachineType type);
+  const Operator* GetSafeStoreOperator(int offset, MachineRepresentation rep);
   Node* BuildChangeEndiannessStore(Node* node, MachineType type,
                                    wasm::ValueType wasmtype = wasm::kWasmStmt);
   Node* BuildChangeEndiannessLoad(Node* node, MachineType type,

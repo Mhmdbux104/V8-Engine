@@ -2896,10 +2896,9 @@ void WasmGraphBuilder::BuildWasmInterpreterEntry(
   int param_index = 0;
   int offset = 0;
 
-  for (int i = 0; i < wasm_count; i++) {
+  for (wasm::ValueType type : sig->parameters()) {
     Node* param = Param(param_index++);
-    if (Int64Lowering::IsI64AsTwoParameters(jsgraph()->machine(),
-                                            sig->GetParam(i))) {
+    if (Int64Lowering::IsI64AsTwoParameters(jsgraph()->machine(), type)) {
       int lower_half_offset = offset + kInt64LowerHalfMemoryOffset;
       int upper_half_offset = offset + kInt64UpperHalfMemoryOffset;
 
@@ -2914,11 +2913,10 @@ void WasmGraphBuilder::BuildWasmInterpreterEntry(
       offset += 8;
 
     } else {
-      MachineRepresentation param_rep = sig->GetParam(i);
       *effect_ =
-          graph()->NewNode(GetSafeStoreOperator(offset, param_rep), arg_buffer,
+          graph()->NewNode(GetSafeStoreOperator(offset, type), arg_buffer,
                            Int32Constant(offset), param, *effect_, *control_);
-      offset += 1 << ElementSizeLog2Of(param_rep);
+      offset += 1 << ElementSizeLog2Of(type);
     }
   }
   DCHECK_EQ(param_count, param_index);
@@ -3187,15 +3185,25 @@ void WasmGraphBuilder::BoundsCheckMem(MachineType memtype, Node* index,
   TrapIfFalse(wasm::kTrapMemOutOfBounds, cond, position);
 }
 
-const Operator* WasmGraphBuilder::GetSafeStoreOperator(int offset,
-                                                       wasm::ValueType type) {
-  int alignment = offset % (1 << ElementSizeLog2Of(type));
-  if (alignment == 0 || jsgraph()->machine()->UnalignedStoreSupported(type)) {
-    StoreRepresentation rep(type, WriteBarrierKind::kNoWriteBarrier);
-    return jsgraph()->machine()->Store(rep);
+const Operator* WasmGraphBuilder::GetSafeLoadOperator(int offset,
+                                                      MachineType type) {
+  MachineRepresentation rep = type.representation();
+  int alignment = offset % (1 << ElementSizeLog2Of(rep));
+  if (alignment == 0 || jsgraph()->machine()->UnalignedLoadSupported(rep)) {
+    return jsgraph()->machine()->Load(type);
   }
-  UnalignedStoreRepresentation rep(type);
-  return jsgraph()->machine()->UnalignedStore(rep);
+  return jsgraph()->machine()->UnalignedLoad(type);
+}
+
+const Operator* WasmGraphBuilder::GetSafeStoreOperator(
+    int offset, MachineRepresentation rep) {
+  int alignment = offset % (1 << ElementSizeLog2Of(rep));
+  if (alignment == 0 || jsgraph()->machine()->UnalignedStoreSupported(rep)) {
+    return jsgraph()->machine()->Store(
+        StoreRepresentation(rep, WriteBarrierKind::kNoWriteBarrier));
+  }
+  return jsgraph()->machine()->UnalignedStore(
+      UnalignedStoreRepresentation(rep));
 }
 
 Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
@@ -3209,22 +3217,15 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
     BoundsCheckMem(memtype, index, offset, position);
   }
 
-  if (memtype.representation() == MachineRepresentation::kWord8 ||
-      jsgraph()->machine()->UnalignedLoadSupported(memtype.representation())) {
-    if (FLAG_wasm_trap_handler && V8_TRAP_HANDLER_SUPPORTED) {
-      DCHECK(FLAG_wasm_guard_pages);
-      Node* position_node = jsgraph()->Int32Constant(position);
-      load = graph()->NewNode(jsgraph()->machine()->ProtectedLoad(memtype),
-                              MemBuffer(offset), index, position_node, *effect_,
-                              *control_);
-    } else {
-      load = graph()->NewNode(jsgraph()->machine()->Load(memtype),
-                              MemBuffer(offset), index, *effect_, *control_);
-    }
-  } else {
+  if (FLAG_wasm_trap_handler && V8_TRAP_HANDLER_SUPPORTED) {
     // TODO(eholk): Support unaligned loads with trap handlers.
-    DCHECK(!FLAG_wasm_trap_handler || !V8_TRAP_HANDLER_SUPPORTED);
-    load = graph()->NewNode(jsgraph()->machine()->UnalignedLoad(memtype),
+    DCHECK(FLAG_wasm_guard_pages);
+    Node* position_node = jsgraph()->Int32Constant(position);
+    load = graph()->NewNode(jsgraph()->machine()->ProtectedLoad(memtype),
+                            MemBuffer(offset), index, position_node, *effect_,
+                            *control_);
+  } else {
+    load = graph()->NewNode(GetSafeLoadOperator(offset, memtype),
                             MemBuffer(offset), index, *effect_, *control_);
   }
 
@@ -3265,26 +3266,16 @@ Node* WasmGraphBuilder::StoreMem(MachineType memtype, Node* index,
   val = BuildChangeEndiannessStore(val, memtype, type);
 #endif
 
-  if (memtype.representation() == MachineRepresentation::kWord8 ||
-      jsgraph()->machine()->UnalignedStoreSupported(memtype.representation())) {
-    if (FLAG_wasm_trap_handler && V8_TRAP_HANDLER_SUPPORTED) {
-      Node* position_node = jsgraph()->Int32Constant(position);
-      store = graph()->NewNode(
-          jsgraph()->machine()->ProtectedStore(memtype.representation()),
-          MemBuffer(offset), index, val, position_node, *effect_, *control_);
-    } else {
-      StoreRepresentation rep(memtype.representation(), kNoWriteBarrier);
-      store =
-          graph()->NewNode(jsgraph()->machine()->Store(rep), MemBuffer(offset),
-                           index, val, *effect_, *control_);
-    }
-  } else {
+  if (FLAG_wasm_trap_handler && V8_TRAP_HANDLER_SUPPORTED) {
     // TODO(eholk): Support unaligned stores with trap handlers.
-    DCHECK(!FLAG_wasm_trap_handler || !V8_TRAP_HANDLER_SUPPORTED);
-    UnalignedStoreRepresentation rep(memtype.representation());
-    store =
-        graph()->NewNode(jsgraph()->machine()->UnalignedStore(rep),
-                         MemBuffer(offset), index, val, *effect_, *control_);
+    Node* position_node = jsgraph()->Int32Constant(position);
+    store = graph()->NewNode(
+        jsgraph()->machine()->ProtectedStore(memtype.representation()),
+        MemBuffer(offset), index, val, position_node, *effect_, *control_);
+  } else {
+    store = graph()->NewNode(
+        GetSafeStoreOperator(alignment, memtype.representation()),
+        MemBuffer(offset), index, val, *effect_, *control_);
   }
 
   *effect_ = store;
