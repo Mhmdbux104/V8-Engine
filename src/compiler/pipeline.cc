@@ -607,8 +607,9 @@ class PipelineCompilationJob final : public CompilationJob {
       : CompilationJob(function->GetIsolate(), &info_, "TurboFan"),
         parse_info_(parse_info),
         zone_stats_(function->GetIsolate()->allocator()),
-        info_(parse_info_.get()->zone(), parse_info_.get(),
-              function->GetIsolate(), shared_info, function),
+        info_(CompilationInfo::CreateOptimizing(
+            parse_info_.get()->zone(), parse_info_.get(),
+            function->GetIsolate(), shared_info, function)),
         pipeline_statistics_(CreatePipelineStatistics(info(), &zone_stats_)),
         data_(&zone_stats_, info(), pipeline_statistics_.get()),
         pipeline_(&data_),

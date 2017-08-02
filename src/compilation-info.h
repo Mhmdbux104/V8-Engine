@@ -54,12 +54,22 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
     kBlockCoverageEnabled = 1 << 16,
   };
 
+  static CompilationInfo CreateOptimizing(Zone* zone, ParseInfo* parse_info,
+                                          Isolate* isolate,
+                                          Handle<SharedFunctionInfo> shared,
+                                          Handle<JSFunction> closure) {
+    CompilationInfo ret(zone, parse_info, isolate, shared, closure);
+    ret.SetOptimizing();
+    return ret;
+  }
+
   CompilationInfo(Zone* zone, ParseInfo* parse_info, Isolate* isolate,
                   Handle<SharedFunctionInfo> shared,
                   Handle<JSFunction> closure);
   CompilationInfo(Vector<const char> debug_name, Isolate* isolate, Zone* zone,
                   Code::Flags code_flags);
   ~CompilationInfo();
+  MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(CompilationInfo);
 
   ParseInfo* parse_info() const { return parse_info_; }
 
@@ -227,9 +237,8 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
   bool IsOptimizing() const { return mode_ == OPTIMIZE; }
   bool IsStub() const { return mode_ == STUB; }
   bool IsWasm() const { return output_code_kind() == Code::WASM_FUNCTION; }
-  void SetOptimizing();
   void SetOptimizingForOsr(BailoutId osr_ast_id, JavaScriptFrame* osr_frame) {
-    SetOptimizing();
+    DCHECK(IsOptimizing());
     osr_ast_id_ = osr_ast_id;
     osr_frame_ = osr_frame;
   }
@@ -274,7 +283,10 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
 
   CompilationDependencies* dependencies() { return &dependencies_; }
 
-  int optimization_id() const { return optimization_id_; }
+  int optimization_id() const {
+    DCHECK(IsOptimizing());
+    return optimization_id_;
+  }
 
   int osr_expr_stack_height() {
     DCHECK_GE(osr_expr_stack_height_, 0);
@@ -342,6 +354,8 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
   ParseInfo* parse_info_;
   Isolate* isolate_;
 
+  void SetOptimizing();
+
   void SetMode(Mode mode) { mode_ = mode; }
 
   void SetFlag(Flag flag) { flags_ |= flag; }
@@ -407,8 +421,6 @@ class V8_EXPORT_PRIVATE CompilationInfo final {
   // Encapsulates coverage information gathered by the bytecode generator.
   // Needs to be stored on the shared function info once compilation completes.
   Handle<CoverageInfo> coverage_info_;
-
-  DISALLOW_COPY_AND_ASSIGN(CompilationInfo);
 };
 
 }  // namespace internal

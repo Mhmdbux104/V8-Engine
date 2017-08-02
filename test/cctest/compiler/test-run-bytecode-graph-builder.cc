@@ -123,9 +123,9 @@ class BytecodeGraphTester {
     Handle<SharedFunctionInfo> shared(function->shared());
     ParseInfo parse_info(shared);
 
-    CompilationInfo compilation_info(parse_info.zone(), &parse_info,
-                                     function->GetIsolate(), shared, function);
-    compilation_info.SetOptimizing();
+    CompilationInfo compilation_info = CompilationInfo::CreateOptimizing(
+        parse_info.zone(), &parse_info, function->GetIsolate(), shared,
+        function);
     compilation_info.MarkAsDeoptimizationEnabled();
     compilation_info.MarkAsOptimizeFromBytecode();
     Handle<Code> code = Pipeline::GenerateCodeForTesting(&compilation_info);

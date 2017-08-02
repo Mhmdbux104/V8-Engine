@@ -141,10 +141,9 @@ Handle<JSFunction> FunctionTester::ForMachineGraph(Graph* graph,
 Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function) {
   Handle<SharedFunctionInfo> shared(function->shared());
   ParseInfo parse_info(shared);
-  CompilationInfo info(parse_info.zone(), &parse_info, function->GetIsolate(),
-                       shared, function);
+  CompilationInfo info = CompilationInfo::CreateOptimizing(
+      parse_info.zone(), &parse_info, function->GetIsolate(), shared, function);
 
-  info.SetOptimizing();
   if (flags_ & CompilationInfo::kInliningEnabled) {
     info.MarkAsInliningEnabled();
   }
@@ -172,12 +171,11 @@ Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function) {
 Handle<JSFunction> FunctionTester::CompileGraph(Graph* graph) {
   Handle<SharedFunctionInfo> shared(function->shared());
   ParseInfo parse_info(shared);
-  CompilationInfo info(parse_info.zone(), &parse_info, function->GetIsolate(),
-                       shared, function);
+  CompilationInfo info = CompilationInfo::CreateOptimizing(
+      parse_info.zone(), &parse_info, function->GetIsolate(), shared, function);
 
   CHECK(parsing::ParseFunction(info.parse_info(), info.shared_info(),
                                info.isolate()));
-  info.SetOptimizing();
 
   Handle<Code> code = Pipeline::GenerateCodeForTesting(&info, graph);
   CHECK(!code.is_null());
