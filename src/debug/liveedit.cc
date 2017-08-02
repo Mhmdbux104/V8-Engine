@@ -1266,6 +1266,7 @@ static const char* DropActivationsInActiveThreadImpl(Isolate* isolate,
   Zone zone(isolate->allocator(), ZONE_NAME);
   Vector<StackFrame*> frames = CreateStackMap(isolate, &zone);
 
+  // TODO(titzer): this could all be simplified into one damn loop.
   int top_frame_index = -1;
   int frame_index = 0;
   for (; frame_index < frames.length(); frame_index++) {
@@ -1292,6 +1293,7 @@ static const char* DropActivationsInActiveThreadImpl(Isolate* isolate,
   bool non_droppable_frame_found = false;
   LiveEdit::FunctionPatchabilityStatus non_droppable_reason;
 
+  // TODO(titzer): this and the below loop could be combined into one.
   for (; frame_index < frames.length(); frame_index++) {
     StackFrame* frame = frames[frame_index];
     if (frame->is_exit() || frame->is_builtin_exit()) {
@@ -1354,6 +1356,8 @@ static const char* DropActivationsInActiveThreadImpl(Isolate* isolate,
     return "Stack manipulations are not supported in this architecture.";
   }
 
+  // TODO(titzer): this is really the only frame that needs to be copied,
+  // and actually, we could avoid the copy by just iterating the stack again.
   debug->ScheduleFrameRestart(frames[bottom_js_frame_index]);
   return NULL;
 }
