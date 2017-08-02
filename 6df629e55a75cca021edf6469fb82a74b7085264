@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "01314a65_6abe43bc",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:47:40Z",
+      "side": 1,
+      "message": "Sorry, I think i misunderstood the problem, I was thinking in terms of the RMW operators, read value from address, modify, and store the result to the same address, and the return value should be the value before it was modified, so it made sense to me for it to be the same variable. Agree that it is more readable to use initial/expected, fixed cast, test, and the tests below.",
+      "parentUuid": "6a697215_9cb02a57",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78605d48_cef48253",
         "filename": "test/mjsunit/wasm/atomics.js",
         "patchSetId": 4
