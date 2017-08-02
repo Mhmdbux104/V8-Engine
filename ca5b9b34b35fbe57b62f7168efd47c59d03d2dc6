@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eca9f110_23e2e4e1",
+        "filename": "src/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-02T14:03:56Z",
+      "side": 1,
+      "message": "Alpha-sorted.",
+      "revId": "ca5b9b34b35fbe57b62f7168efd47c59d03d2dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
