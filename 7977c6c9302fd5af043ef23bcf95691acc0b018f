@@ -22,6 +22,30 @@
       "revId": "7977c6c9302fd5af043ef23bcf95691acc0b018f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad8ec12_0c00b19b",
+        "filename": "test/mjsunit/wasm/jsapi-harness.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T17:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81ff62d_48ad8911",
+      "range": {
+        "startLine": 86,
+        "startChar": 29,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "7977c6c9302fd5af043ef23bcf95691acc0b018f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
