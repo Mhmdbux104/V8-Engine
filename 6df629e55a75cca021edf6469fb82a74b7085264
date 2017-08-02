@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81867010_1901199e",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T00:13:45Z",
+      "side": 1,
+      "message": "nit: Terminology in src/wasm and src/compiler seems to be AtomicAdd, AtomicSub, AtomicOpcode, etc. so AtomicOp here? (Even though in JS everything\u0027s Atomics.XX).\n\nSame comment to other occurrences of Atomics / atomics in this CL.",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 23
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a0306e_be89d18e",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T00:13:45Z",
+      "side": 1,
+      "message": "atomic_index",
+      "range": {
+        "startLine": 1327,
+        "startChar": 17,
+        "endLine": 1327,
+        "endChar": 30
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "816e8d76_bb06017e",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T00:13:45Z",
+      "side": 1,
+      "message": "DecodeAtomicOpcode",
+      "range": {
+        "startLine": 1643,
+        "startChar": 11,
+        "endLine": 1643,
+        "endChar": 30
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47a4bec_232e7a68",
+        "filename": "test/cctest/compiler/value-helper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T00:13:45Z",
+      "side": 1,
+      "message": "You could merge the int16/uint16 value lists and use the copying trick used by int32_vector() above.",
+      "range": {
+        "startLine": 317,
+        "startChar": 3,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daad0d74_f84854ed",
+        "filename": "test/cctest/compiler/value-helper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T00:13:45Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 330,
+        "startChar": 3,
+        "endLine": 330,
+        "endChar": 0
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38651c8a_596ca0bb",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T00:13:45Z",
+      "side": 1,
+      "message": "It took me a while to grok this test. I think this might be clearer:\n\n  FOR_UINT32_INPUTS(i) {\n    uint32_t initial \u003d *i;\n    FOR_UINT32_INPUTS(j) {\n      r.module().WriteMemory(\u0026memory[0], initial);\n      CHECK_EQ(initial, r.Call(*j));\n      uint32_t expected \u003d expected_op(*i, *j);\n      CHECK_EQ(expected, r.module().ReadMemory(\u0026memory[0]));\n    }\n  }",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78605d48_cef48253",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T00:13:45Z",
+      "side": 1,
+      "message": "nit: ; per coding style",
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea93845_076c0fc7",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T00:13:45Z",
+      "side": 1,
+      "message": "Not clear what ~maximum means. Near?",
+      "range": {
+        "startLine": 18,
+        "startChar": 30,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81457d60_f7538402",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T00:13:45Z",
+      "side": 1,
+      "message": "These arrays make the code a little less clear. It seems they\u0027re really only needed for the VerifyBoundsCheck call at the end, so why not create the arrays there, and use the actual values in the atomic op test loops?",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
