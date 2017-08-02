@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96ff08e3_742e8752",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-02T11:04:10Z",
+      "side": 1,
+      "message": "As discussed offline: We should not have this class in an internel header like wasm-result.h. Maybe it would be a good idea to create wasm-api.h and put it there.",
+      "revId": "fe95381cc8b6b77249f51162ba80e4094065d3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
