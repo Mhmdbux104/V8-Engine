@@ -52,6 +52,24 @@
       "revId": "e2970b793491882f76c085f8523df78d47b45896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "461f8ccb_3a77dd94",
+        "filename": "test/mjsunit/wasm/jsapi-harness.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T06:45:19Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong, but it\u0027s just different syntax - the intent was to use the sameValue in mjsunit.js, Agreed that it doesn\u0027t really give much value, I\u0027ve removed the strict equals and the test harness functionality matches the one in the spec now.",
+      "parentUuid": "d1605050_79393281",
+      "revId": "e2970b793491882f76c085f8523df78d47b45896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
