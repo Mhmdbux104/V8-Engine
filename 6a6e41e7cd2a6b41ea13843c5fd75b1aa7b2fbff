@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "ce2cf79b_2633bc3e",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d84dbb32_d7892c5a",
+      "range": {
+        "startLine": 1648,
+        "startChar": 50,
+        "endLine": 1648,
+        "endChar": 51
+      },
+      "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f58334b7_b8a4ccab",
         "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
         "patchSetId": 3
@@ -213,6 +237,24 @@
     },
     {
       "key": {
+        "uuid": "f34e5781_c8a94dd8",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac7837d_9c6625c8",
+      "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4b9e67e_8163d78b",
         "filename": "test/mjsunit/wasm/atomics.js",
         "patchSetId": 3
@@ -242,6 +284,24 @@
       "side": 1,
       "message": "Done, also refactored the test to use the right JS APIs for shared memory, new instances.",
       "parentUuid": "f4b9e67e_8163d78b",
+      "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39117c73_2ddf3dbc",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4b3ab2_f4a1261d",
       "revId": "6a6e41e7cd2a6b41ea13843c5fd75b1aa7b2fbff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c820ab99_7161d133",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "Done, there\u0027s some other references to Atomics, but outside of wasm and in the runtime code that interface with JS, haven\u0027t changed those.",
+      "parentUuid": "81867010_1901199e",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 23
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1a0306e_be89d18e",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b31218e4_12bf1297",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a0306e_be89d18e",
+      "range": {
+        "startLine": 1327,
+        "startChar": 17,
+        "endLine": 1327,
+        "endChar": 30
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "816e8d76_bb06017e",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9134774_40c5bf84",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "816e8d76_bb06017e",
+      "range": {
+        "startLine": 1643,
+        "startChar": 11,
+        "endLine": 1643,
+        "endChar": 30
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "2a4cf533_e921be1e",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "This breaks the test because it does not test *i + *j, it tests expected + *j, because call is reading, and writing to the same location. For the test to be correct, it would have to be - \n\n  FOR_UINT32_INPUTS(i) {\n    uint32_t expected \u003d *i;\n    FOR_UINT32_INPUTS(j) {\n      r.module().WriteMemory(\u0026memory[0], expected);\n      CHECK_EQ(expected, r.Call(*j));\n      expected \u003d expected_op(expected, *j);\n      CHECK_EQ(expected, r.module().ReadMemory(\u0026memory[0]));\n    }\n  }\n\nWhich to me, is more confusing than to think of it as just a regular add of *i, *j.",
+      "parentUuid": "38651c8a_596ca0bb",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78605d48_cef48253",
         "filename": "test/mjsunit/wasm/atomics.js",
         "patchSetId": 4
@@ -157,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "9b001ee1_c19d2cb4",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78605d48_cef48253",
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ea93845_076c0fc7",
         "filename": "test/mjsunit/wasm/atomics.js",
         "patchSetId": 4
@@ -168,6 +282,30 @@
       "writtenOn": "2017-08-02T00:13:45Z",
       "side": 1,
       "message": "Not clear what ~maximum means. Near?",
+      "range": {
+        "startLine": 18,
+        "startChar": 30,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ccd8b46_dc9bd25e",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "Clarified in the comment to be maximum + 1, intent is to check out of bounds access past the declared maximum in the module.",
+      "parentUuid": "9ea93845_076c0fc7",
       "range": {
         "startLine": 18,
         "startChar": 30,
@@ -272,6 +410,30 @@
       "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b963cbe_7a8fe890",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-02T21:06:38Z",
+      "side": 1,
+      "message": "Done, used actual values and created arrays before VerifyBoundsCheck, and used an array of objects instead of two separate arrays.",
+      "parentUuid": "2c880d00_55bc35a5",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
