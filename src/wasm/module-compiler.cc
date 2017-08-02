@@ -309,6 +309,10 @@ void ModuleCompiler::ValidateSequentially(ModuleBytesEnv* module_env,
     const WasmFunction& func = module->functions[i];
     if (func.imported) continue;
 
+    auto time_counter = module->is_wasm()
+                            ? counters()->wasm_decode_wasm_function_time()
+                            : counters()->wasm_decode_asm_function_time();
+    TimedHistogramScope wasm_decode_function_time_scope(time_counter);
     const byte* base = module_env->wire_bytes.start();
     FunctionBody body{func.sig, func.code.offset(), base + func.code.offset(),
                       base + func.code.end_offset()};
