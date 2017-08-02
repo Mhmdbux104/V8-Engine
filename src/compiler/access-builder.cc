@@ -478,13 +478,9 @@ FieldAccess AccessBuilder::ForFixedArrayLength() {
 
 // static
 FieldAccess AccessBuilder::ForPropertyArrayLength() {
-  // TODO(gsathya): Update the value range once we add the hash code.
-  FieldAccess access = {kTaggedBase,
-                        PropertyArray::kLengthOffset,
-                        MaybeHandle<Name>(),
-                        MaybeHandle<Map>(),
-                        TypeCache::Get().kPropertyArrayLengthType,
-                        MachineType::TaggedSigned(),
+  FieldAccess access = {kTaggedBase,         PropertyArray::kLengthOffset,
+                        MaybeHandle<Name>(), MaybeHandle<Map>(),
+                        Type::SignedSmall(), MachineType::TaggedSigned(),
                         kNoWriteBarrier};
   return access;
 }
