@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "ee0d69d5_4e0fb0bc",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "No disagreement there. What I meant by \"look at CodeSpecialization\" is \"do\".\n\nTo elaborate, my immediate goal is to get the function tables embedded as global handles (so immovable references ). Then, the RelocateObject stuff goes away, and a bit of the CodeSpecialization becomes easier to work with. That, or immediately after, seems like an opportune moment to get CodeSpecialization to work with ModuleEnvs.",
+      "parentUuid": "b5a497c6_0bdd0437",
+      "revId": "1dec60582d0be9cd1e9c65feff8f64eb00477ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fc7c566_eba60406",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 5

@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e17cfd10_c85b6744",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "It\u0027s an unfortunate side-effect of the module() member of ModuleEnv being const. I think that member is worth const-ing, to communicate clearly that consumers of ModuleEnvs that the WasmModule is not mutable by them.",
+      "parentUuid": "aed67f99_0ad73927",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "362cc3e3_f56f9651",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 6
@@ -50,6 +68,24 @@
       "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80ab339_9ab27b2f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "362cc3e3_f56f9651",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "63883c07_8e3bcd0e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2056,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2193f550_def38d7b",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e89401b9_3b68a617",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 6
@@ -81,6 +135,24 @@
       "writtenOn": "2017-08-01T13:35:07Z",
       "side": 1,
       "message": "{old_pages} and {new_pages} are only used in the DCHECKs. It would be nicer IMO to wrap them in \"#ifdef DEBUG\" instead of computing them (which might not be optimized away from the compiler in release builds) and then USEing them.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f04776_19e01cc8",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "do we do that anywhere else?",
+      "parentUuid": "e89401b9_3b68a617",
       "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +210,24 @@
     },
     {
       "key": {
+        "uuid": "f6389818_e7669d5f",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "I agree, I added more to the role of this type than necessary - the main goal (enforce invariants, clarify ownership) can be achieved with less localized behavior.",
+      "parentUuid": "e3f66571_eff8c8ef",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aad474c9_874961fd",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
@@ -155,6 +245,24 @@
     },
     {
       "key": {
+        "uuid": "68517c67_91db565d",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad474c9_874961fd",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "deff3356_faa0d1f5",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
@@ -166,6 +274,24 @@
       "writtenOn": "2017-08-01T13:35:07Z",
       "side": 1,
       "message": "I don\u0027t like this construct at all. We should try to reduce the amount of testing-specific code, and this goes in the opposite direction. In production, this always returns the same Handle, but via an indirect function call, which means overhead that the compiler cannot get rid of.\nWe should instead remove the need for this virtual method by making the testing paths use the same mechanisms as production code, i.e. first embed the illegal builtin as call target, then patch the real call targets.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d69043f1_b26dcb30",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "Agreed, however, see today\u0027s TestEnvironment and its use of the std::vector function_code. \n\nI started an offline thread about what we want to do there (in cctest). Meanwhile, I\u0027ll revert here closer to what we previously had - a vector of handles, albeit everywhere in production we set it (just like today) to a default value.",
+      "parentUuid": "deff3356_faa0d1f5",
       "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +315,24 @@
     },
     {
       "key": {
+        "uuid": "e111bcee_f1400519",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "Done.\n\nThis should go away if we fix up the cctest case.",
+      "parentUuid": "d20172fd_5217c86a",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3e3d218_34997e65",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
@@ -200,6 +344,24 @@
       "writtenOn": "2017-08-01T13:35:07Z",
       "side": 1,
       "message": "It looks like this is only called directly after creating the {ModuleEnv}. Shouldn\u0027t we take the {WasmModule*} as constructor argument then (potentially defaulted to {nullptr})?\nA similar argument could be made for the other fields, but IMO the module is the central field here, so it makes sense to initialize this always in the constructor.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06e312e1_9e190b75",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "If we have the {WasmModule*} ctor parameter potentially nullptr, we\u0027re ending up with DCHECKs everywhere, and muddy what constitutes a usable ModuleEnv.\n\nThis is all about addressing the cctest case, imho: we\u0027re using there the TestEnvironment to double as a WasmModule builder, and, somewhat related, have initialization order issues. This is a use case different from what we do in production. I believe that\u0027s an artifact of evolution - we\u0027ve added since the WasmModuleBuilder, but haven\u0027t updated everything yet. If we agree to move cctests to match production, this and the other few related issues noted here will go away.",
+      "parentUuid": "e3e3d218_34997e65",
       "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -223,6 +385,24 @@
     },
     {
       "key": {
+        "uuid": "97df6758_3fda30eb",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "I removed both of these. Let\u0027s discuss what we want on the cctest side first. I believe we won\u0027t need them either way, and I\u0027d like to be able to make ModuleEnv \u0027final\u0027, too.",
+      "parentUuid": "f43c062b_ebe5f88b",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a95688e0_11a088e5",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
@@ -234,6 +414,24 @@
       "writtenOn": "2017-08-01T08:55:28Z",
       "side": 1,
       "message": "Similar.",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da87eaa_bfe52125",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "This came from WasmInstance. I agree with the sentiment of not bringing more behavior to the type than necessary; if we want to be consistent, though, we should also move the other cases of this in async compilation. I\u0027m happy to do that in a separate CL.",
+      "parentUuid": "a95688e0_11a088e5",
       "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -257,6 +455,24 @@
     },
     {
       "key": {
+        "uuid": "9240632f_a00f908d",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4d62033_6185d8d2",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a043f18d_40f36083",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
@@ -274,6 +490,24 @@
     },
     {
       "key": {
+        "uuid": "9b9e13a6_955c8aa9",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "Removed the type.\n\nThe wasm_bytes aren\u0027t even optional, really - we need the wire bytes to decode and compile.",
+      "parentUuid": "a043f18d_40f36083",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c50e1a6_fac4a645",
         "filename": "test/cctest/wasm/wasm-run-utils.h",
         "patchSetId": 6
@@ -285,6 +519,24 @@
       "writtenOn": "2017-08-01T13:35:07Z",
       "side": 1,
       "message": "Why is this done here, instead of immediately when creating the WasmCompiledModule (in {InitInstanceObject})?",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c87ed03_5bf000a4",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-02T05:57:23Z",
+      "side": 1,
+      "message": "I agree; I think we should create the runtime objects the way we do in production. Let\u0027s talk on the offline thread.",
+      "parentUuid": "9c50e1a6_fac4a645",
       "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
