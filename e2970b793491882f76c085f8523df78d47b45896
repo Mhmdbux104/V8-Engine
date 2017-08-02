@@ -70,6 +70,24 @@
       "revId": "e2970b793491882f76c085f8523df78d47b45896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73862c03_64c69d8f",
+        "filename": "test/mjsunit/wasm/jsapi-harness.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-02T08:29:44Z",
+      "side": 1,
+      "message": "I guess I just wanted to make sure that we don\u0027t make the error again and use a different assert_equals implementation than the one proposed by the spec test harness. Thanks for doing this change.",
+      "parentUuid": "461f8ccb_3a77dd94",
+      "revId": "e2970b793491882f76c085f8523df78d47b45896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

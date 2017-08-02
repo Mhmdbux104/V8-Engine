@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f81ff62d_48ad8911",
+        "filename": "test/mjsunit/wasm/jsapi-harness.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-02T08:29:44Z",
+      "side": 1,
+      "message": "nit: you don\u0027t have to name the function here.\nlet assert_equals \u003d function(expected ....) is enough.",
+      "range": {
+        "startLine": 86,
+        "startChar": 29,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "7977c6c9302fd5af043ef23bcf95691acc0b018f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
