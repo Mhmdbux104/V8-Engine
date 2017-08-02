@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0c5f3fa_73ea0394",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "Parameters require explicit casts now.",
+      "range": {
+        "startLine": 1672,
+        "startChar": 25,
+        "endLine": 1672,
+        "endChar": 29
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac78a6c_21e0e4ae",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "corrected type",
+      "range": {
+        "startLine": 1715,
+        "startChar": 8,
+        "endLine": 1715,
+        "endChar": 14
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3501b62e_b0b85649",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "MSVC cannot handle the conditional operator with different types.",
+      "range": {
+        "startLine": 2043,
+        "startChar": 2,
+        "endLine": 2043,
+        "endChar": 4
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ecbf9ad_c9f85260",
+        "filename": "src/builtins/builtins-forin-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "The LoadElements was also used on JSProxy.",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7053908_830f00b7",
+        "filename": "src/builtins/builtins-utils-gen.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "The runtime check magic for Parameters didn\u0027t work well with readable error messages (would require a second ugly macro...), so I removed it to rely on CAST() in these cases. In the future, we should investigate if we can have static types for stub parameters.",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac89650_6a879be1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "as suggested",
+      "range": {
+        "startLine": 1170,
+        "startChar": 30,
+        "endLine": 1170,
+        "endChar": 51
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b20b40b_082c9a54",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "fix wrong types",
+      "range": {
+        "startLine": 445,
+        "startChar": 1,
+        "endLine": 450,
+        "endChar": 72
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e701da_12508a17",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "The new error message.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 2,
+        "endLine": 1132,
+        "endChar": 10
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f2a9d7_b571673b",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "Structs were missing from ObjectType, but used in dynamic checks.",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c3c481_19d727a4",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "Following the new pattern used for CSA_ASSERT.",
+      "range": {
+        "startLine": 425,
+        "startChar": 29,
+        "endLine": 425,
+        "endChar": 43
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd7461e_add6d226",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "Adding a location string for readable error messages.",
+      "range": {
+        "startLine": 442,
+        "startChar": 16,
+        "endLine": 442,
+        "endChar": 25
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3500ad48_deda71e9",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "The new CAST macro recording the callsite.",
+      "range": {
+        "startLine": 457,
+        "startChar": 8,
+        "endLine": 457,
+        "endChar": 12
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e85f2e5_212b128c",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "Removing all the parameter magic.",
+      "range": {
+        "startLine": 495,
+        "startChar": 8,
+        "endLine": 495,
+        "endChar": 17
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b8bcc2e_70a9a964",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "mixed up co- and contravariance.",
+      "range": {
+        "startLine": 876,
+        "startChar": 60,
+        "endLine": 876,
+        "endChar": 64
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc25cfb8_0f6424f8",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 6331,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T11:01:09Z",
+      "side": 1,
+      "message": "documenting the aliasing assumption.",
+      "range": {
+        "startLine": 6331,
+        "startChar": 2,
+        "endLine": 6331,
+        "endChar": 15
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
