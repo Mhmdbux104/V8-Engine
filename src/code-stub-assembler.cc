@@ -1137,6 +1137,8 @@ Node* CodeStubAssembler::TaggedDoesntHaveInstanceType(Node* any_tagged,
                 MachineRepresentation::kBit);
 }
 
+// TODO(gsathya): Protect every call of LoadProperties with a
+// TaggedIsSmi check.
 Node* CodeStubAssembler::LoadProperties(Node* object) {
   return LoadObjectField(object, JSObject::kPropertiesOrHashOffset);
 }
@@ -2212,6 +2214,9 @@ Node* CodeStubAssembler::AllocateNameDictionaryWithCapacity(Node* capacity) {
   StoreFixedArrayElement(result, NameDictionary::kNextEnumerationIndexIndex,
                          SmiConstant(PropertyDetails::kInitialIndex),
                          SKIP_WRITE_BARRIER);
+  StoreFixedArrayElement(result, NameDictionary::kObjectHashIndex,
+                         SmiConstant(PropertyArray::kNoHashSentinel),
+                         SKIP_WRITE_BARRIER);
 
   // Initialize NameDictionary elements.
   Node* result_word = BitcastTaggedToWord(result);
@@ -2450,18 +2455,6 @@ void CodeStubAssembler::InitializePropertyArrayLength(Node* property_array,
   StoreObjectFieldNoWriteBarrier(property_array, PropertyArray::kLengthOffset,
                                  ParameterToTagged(length, mode),
                                  MachineRepresentation::kTaggedSigned);
-}
-
-Node* CodeStubAssembler::LoadPropertyArrayLength(Node* property_array) {
-  // TODO(gsathya): Remove the IsEmptyFixedArray check once we have
-  // proper handling for the Smi case.
-  CSA_SLOW_ASSERT(this, Word32Or(IsEmptyFixedArray(property_array),
-                                 IsPropertyArray(property_array)));
-  Node* const value =
-      LoadObjectField(property_array, PropertyArray::kLengthOffset,
-                      MachineType::TaggedSigned());
-  Node* const length = SmiAnd(value, SmiConstant(PropertyArray::kLengthMask));
-  return length;
 }
 
 Node* CodeStubAssembler::AllocatePropertyArray(Node* capacity_node,
