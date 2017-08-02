@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d88849d3_8dadc02e",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T21:03:33Z",
+      "side": 1,
+      "message": "This seems awkward and complicates the use of this function. I see 2 options:\n1) Make VerifyWasmCodeInternal public (as an overload of VerifyWasmCode that doesn\u0027t take Counters*) and call it in tests.\n2) Create the TimedHistogramScope in a block around the two call sites of the old VerifyWasmCode. A little code duplication for simpler code.",
+      "range": {
+        "startLine": 2137,
+        "startChar": 11,
+        "endLine": 2137,
+        "endChar": 33
+      },
+      "revId": "d9f2f661bbebed82ac265d5053054d8a9a915a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
