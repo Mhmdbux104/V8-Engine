@@ -312,8 +312,9 @@ void ModuleCompiler::ValidateSequentially(ModuleBytesEnv* module_env,
     const byte* base = module_env->wire_bytes.start();
     FunctionBody body{func.sig, func.code.offset(), base + func.code.offset(),
                       base + func.code.end_offset()};
-    DecodeResult result = VerifyWasmCode(isolate_->allocator(),
-                                         module_env->module_env.module, body);
+    DecodeResult result =
+        VerifyWasmCode(isolate_->allocator(), module_env->module_env.module,
+                       body, isolate_->counters());
     if (result.failed()) {
       WasmName str = module_env->wire_bytes.GetName(&func);
       thrower->CompileError("Compiling function #%d:%.*s failed: %s @+%u", i,

@@ -123,7 +123,7 @@ class FunctionBodyDecoderTest : public TestWithZone {
     // Verify the code.
     DecodeResult result = VerifyWasmCode(
         zone()->allocator(), module == nullptr ? nullptr : module->module, sig,
-        start, end);
+        start, end, nullptr);
 
     uint32_t pc = result.error_offset();
     std::ostringstream str;
@@ -2318,8 +2318,8 @@ TEST_F(FunctionBodyDecoderTest, Regression709741) {
   PrepareBytecode(&start, &end);
 
   for (const byte* i = start; i < end; i++) {
-    DecodeResult result =
-        VerifyWasmCode(zone()->allocator(), nullptr, sigs.v_v(), start, i);
+    DecodeResult result = VerifyWasmCode(zone()->allocator(), nullptr,
+                                         sigs.v_v(), start, i, nullptr);
     if (result.ok()) {
       std::ostringstream str;
       str << "Expected verification to fail";

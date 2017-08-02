@@ -2118,13 +2118,28 @@ BytecodeIterator::BytecodeIterator(const byte* start, const byte* end,
   }
 }
 
-DecodeResult VerifyWasmCode(AccountingAllocator* allocator,
-                            const wasm::WasmModule* module,
-                            FunctionBody& body) {
+namespace {
+DecodeResult VerifyWasmCodeInternal(AccountingAllocator* allocator,
+                                    const wasm::WasmModule* module,
+                                    FunctionBody& body) {
   Zone zone(allocator, ZONE_NAME);
   WasmFullDecoder decoder(&zone, module, body);
   decoder.Decode();
   return decoder.toResult(nullptr);
+}
+}  // namespace
+
+DecodeResult VerifyWasmCode(AccountingAllocator* allocator,
+                            const wasm::WasmModule* module, FunctionBody& body,
+                            Counters* counters) {
+  // Note: Allow counters to be null for unit testing.
+  if (counters == nullptr)
+    return VerifyWasmCodeInternal(allocator, module, body);
+  auto time_counter = module->is_wasm()
+                          ? counters->wasm_decode_wasm_function_time()
+                          : counters->wasm_decode_asm_function_time();
+  TimedHistogramScope wasm_decode_function_time_scope(time_counter);
+  return VerifyWasmCodeInternal(allocator, module, body);
 }
 
 DecodeResult BuildTFGraph(AccountingAllocator* allocator, TFBuilder* builder,

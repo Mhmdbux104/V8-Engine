@@ -18,6 +18,8 @@ namespace internal {
 
 class BitVector;  // forward declaration
 
+class Counters;
+
 namespace compiler {  // external declarations from compiler.
 class WasmGraphBuilder;
 }
@@ -46,30 +48,36 @@ static inline FunctionBody FunctionBodyForTesting(const byte* start,
 // Storing {void} would require template specialization.
 using DecodeResult = Result<std::nullptr_t>;
 
+// Note: If calling in background, counters argument must be the dereferenced
+// shared pointer from isolate->async_counters() that was retrieved while
+// in a foreground thread. The counters argument is used to record UMA stats.
+// For testing, simply pass in nullptr to turn off UMA stat collection.
 V8_EXPORT_PRIVATE DecodeResult VerifyWasmCode(AccountingAllocator* allocator,
                                               const wasm::WasmModule* module,
-                                              FunctionBody& body);
-DecodeResult BuildTFGraph(AccountingAllocator* allocator, TFBuilder* builder,
-                          FunctionBody& body);
-bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
-                      const wasm::WasmModule* module);
-
-// A simplified form of AST printing, e.g. from a debugger.
-void PrintRawWasmCode(const byte* start, const byte* end);
-
+                                              FunctionBody& body,
+                                              Counters* counters);
 inline DecodeResult VerifyWasmCode(AccountingAllocator* allocator,
                                    const WasmModule* module, FunctionSig* sig,
-                                   const byte* start, const byte* end) {
+                                   const byte* start, const byte* end,
+                                   Counters* counters) {
   FunctionBody body = {sig, 0, start, end};
-  return VerifyWasmCode(allocator, module, body);
+  return VerifyWasmCode(allocator, module, body, counters);
 }
 
+DecodeResult BuildTFGraph(AccountingAllocator* allocator, TFBuilder* builder,
+                          FunctionBody& body);
 inline DecodeResult BuildTFGraph(AccountingAllocator* allocator,
                                  TFBuilder* builder, FunctionSig* sig,
                                  const byte* start, const byte* end) {
   FunctionBody body = {sig, 0, start, end};
   return BuildTFGraph(allocator, builder, body);
 }
+
+bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
+                      const wasm::WasmModule* module);
+
+// A simplified form of AST printing, e.g. from a debugger.
+void PrintRawWasmCode(const byte* start, const byte* end);
 
 struct BodyLocalDecls {
   // The size of the encoded declarations.
