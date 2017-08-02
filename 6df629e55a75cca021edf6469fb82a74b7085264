@@ -200,6 +200,30 @@
       "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b05dc67_2f993637",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-08-02T00:26:47Z",
+      "side": 1,
+      "message": "It\u0027s more natural in JS to use an array of objects here too:\n\nvar adds \u003d [{func: instance.exports.atomic_add, size: 4}, ...];",
+      "parentUuid": "81457d60_f7538402",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
