@@ -16,6 +16,24 @@
       "revId": "8d7f869997e6638cebd0f1096367063babfa94c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc330aa_9ab4d5e7",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-02T09:38:30Z",
+      "side": 1,
+      "message": "Well, my thinking was that I\u0027m using the full bit width now, plus various bits of machine code load it as unsigned, but fair enough, it\u0027s not consistent with the rest. Reverted.",
+      "parentUuid": "bba26c96_49b1f3e8",
+      "revId": "8d7f869997e6638cebd0f1096367063babfa94c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
