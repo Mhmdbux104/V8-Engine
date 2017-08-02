@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7d0b11ee_1d37a6ca",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T21:23:20Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "c820ab99_7161d133",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 23
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1a0306e_be89d18e",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 4
@@ -224,6 +248,30 @@
       "side": 1,
       "message": "This breaks the test because it does not test *i + *j, it tests expected + *j, because call is reading, and writing to the same location. For the test to be correct, it would have to be - \n\n  FOR_UINT32_INPUTS(i) {\n    uint32_t expected \u003d *i;\n    FOR_UINT32_INPUTS(j) {\n      r.module().WriteMemory(\u0026memory[0], expected);\n      CHECK_EQ(expected, r.Call(*j));\n      expected \u003d expected_op(expected, *j);\n      CHECK_EQ(expected, r.module().ReadMemory(\u0026memory[0]));\n    }\n  }\n\nWhich to me, is more confusing than to think of it as just a regular add of *i, *j.",
       "parentUuid": "38651c8a_596ca0bb",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a697215_9cb02a57",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T21:23:20Z",
+      "side": 1,
+      "message": "It confused me that \u0027expected\u0027 means 2 things. First, it\u0027s the initial value in the memory location (the first operand *i), which is the result of the Call (and the atomic op). Then it\u0027s the sum / difference, which is the final result in memory. I\u0027m suggesting having two locals for the two things to make it clearer.\n\nAlso, I can\u0027t see how the code I wrote above is wrong. Am I missing something?\n\nThe static_cast is also unnecessary.",
+      "parentUuid": "2a4cf533_e921be1e",
       "range": {
         "startLine": 43,
         "startChar": 3,
