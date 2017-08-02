@@ -1277,13 +1277,13 @@ void Heap::MoveElements(FixedArray* array, int dst_index, int src_index,
   if (FLAG_concurrent_marking && incremental_marking()->IsMarking()) {
     if (dst < src) {
       for (int i = 0; i < len; i++) {
-        base::AsAtomicWord::Relaxed_Store(
-            dst + i, base::AsAtomicWord::Relaxed_Load(src + i));
+        base::AsAtomicPointer::Relaxed_Store(
+            dst + i, base::AsAtomicPointer::Relaxed_Load(src + i));
       }
     } else {
       for (int i = len - 1; i >= 0; i--) {
-        base::AsAtomicWord::Relaxed_Store(
-            dst + i, base::AsAtomicWord::Relaxed_Load(src + i));
+        base::AsAtomicPointer::Relaxed_Store(
+            dst + i, base::AsAtomicPointer::Relaxed_Load(src + i));
       }
     }
   } else {
