@@ -248,6 +248,30 @@
       "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c880d00_55bc35a5",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-08-02T17:59:04Z",
+      "side": 1,
+      "message": "Oh, I see what you mean. I probably should have added my own comment rather than piggybacking on yours. Sorry for the confusion!",
+      "parentUuid": "ced3be3c_e109cf82",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
