@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d17ea1d_83c329e6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T22:37:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure what we should measure here. If it\u0027s just the call to VerifyWasmCode, perhaps it would be best to scope the TimedHistogramScope tighter to the call and give them both their own block.",
+      "range": {
+        "startLine": 315,
+        "startChar": 24,
+        "endLine": 315,
+        "endChar": 55
+      },
+      "revId": "8273b33cf41a220b51ea234177db2db8910d8a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
