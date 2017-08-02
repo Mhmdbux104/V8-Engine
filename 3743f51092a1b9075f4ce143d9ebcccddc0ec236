@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93b7cfe4_c6f6071e",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T15:23:38Z",
+      "side": 1,
+      "message": "nit: Why not just use the label directly, calling it either \"exit\" or \"black\"?",
+      "range": {
+        "startLine": 187,
+        "startChar": 11,
+        "endLine": 187,
+        "endChar": 16
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5ef40e_37bda02c",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T15:23:38Z",
+      "side": 1,
+      "message": "The two results of this function do not share code. So better make it two functions with a single result each. Then you can also avoid using pointers to pass out results.",
+      "range": {
+        "startLine": 238,
+        "startChar": 7,
+        "endLine": 238,
+        "endChar": 17
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ca724bf_287533df",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T15:23:38Z",
+      "side": 1,
+      "message": "This is the same value as in line 314, no? Perhaps we could save a load.",
+      "range": {
+        "startLine": 341,
+        "startChar": 10,
+        "endLine": 341,
+        "endChar": 15
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79632d76_041dc302",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T15:23:38Z",
+      "side": 1,
+      "message": "typo: is_marking",
+      "range": {
+        "startLine": 347,
+        "startChar": 33,
+        "endLine": 347,
+        "endChar": 44
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10c53c45_7507dce4",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-02T15:23:38Z",
+      "side": 1,
+      "message": "This reloads the page flags, which was already loaded in line 316.",
+      "range": {
+        "startLine": 348,
+        "startChar": 14,
+        "endLine": 348,
+        "endChar": 27
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
