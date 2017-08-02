@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c87cd40_35533695",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-08-02T15:58:28Z",
+      "side": 1,
+      "message": "This way, it looks more consistent, `Branch(..., not_black, black);` instead of `Branch(..., not_black, \u0026black);`.",
+      "parentUuid": "93b7cfe4_c6f6071e",
+      "range": {
+        "startLine": 187,
+        "startChar": 11,
+        "endLine": 187,
+        "endChar": 16
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da5ef40e_37bda02c",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-02T15:23:38Z",
       "side": 1,
       "message": "The two results of this function do not share code. So better make it two functions with a single result each. Then you can also avoid using pointers to pass out results.",
+      "range": {
+        "startLine": 238,
+        "startChar": 7,
+        "endLine": 238,
+        "endChar": 17
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da684762_862771fa",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-08-02T15:58:28Z",
+      "side": 1,
+      "message": "Since cell and mask are tightly coupled, I think it\u0027s preferable that they are obtained in a single function.",
+      "parentUuid": "da5ef40e_37bda02c",
       "range": {
         "startLine": 238,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "af66e04f_893f4951",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-08-02T15:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca724bf_287533df",
+      "range": {
+        "startLine": 341,
+        "startChar": 10,
+        "endLine": 341,
+        "endChar": 15
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79632d76_041dc302",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 11
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "cd2c4ccd_0f2520ae",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-08-02T15:58:28Z",
+      "side": 1,
+      "message": "Thanks. Done",
+      "parentUuid": "79632d76_041dc302",
+      "range": {
+        "startLine": 347,
+        "startChar": 33,
+        "endLine": 347,
+        "endChar": 44
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10c53c45_7507dce4",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 11
@@ -105,6 +201,30 @@
       "writtenOn": "2017-08-02T15:23:38Z",
       "side": 1,
       "message": "This reloads the page flags, which was already loaded in line 316.",
+      "range": {
+        "startLine": 348,
+        "startChar": 14,
+        "endLine": 348,
+        "endChar": 27
+      },
+      "revId": "3743f51092a1b9075f4ce143d9ebcccddc0ec236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2bb0e4c_f117674b",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-08-02T15:58:28Z",
+      "side": 1,
+      "message": "True, the same for all invocation of `IsPageFlagSet`. I have added a TODO for this.",
+      "parentUuid": "10c53c45_7507dce4",
       "range": {
         "startLine": 348,
         "startChar": 14,
