@@ -224,6 +224,30 @@
       "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ced3be3c_e109cf82",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-02T03:15:42Z",
+      "side": 1,
+      "message": "I\u0027m saying that\n\nassertEquals(i, instance.exports.atomic_add(i * 4, 0xACEDACED));\n\nis more readable than:\n\nassertEquals(i, adds[0](i * memtype_sizes[0], 0xACEDACED));\n\nUnless you can consume the array in a loop.",
+      "parentUuid": "8b05dc67_2f993637",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "6df629e55a75cca021edf6469fb82a74b7085264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
