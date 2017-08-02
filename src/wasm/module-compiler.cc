@@ -149,8 +149,8 @@ bool ModuleCompiler::FetchAndExecuteCompilationUnit(
 }
 
 size_t ModuleCompiler::InitializeCompilationUnits(
-    const std::vector<WasmFunction>& functions, ModuleBytesEnv& module_env) {
-  uint32_t start = module_env.module_env.module->num_imported_functions +
+    const std::vector<WasmFunction>& functions, const ModuleEnv& module_env) {
+  uint32_t start = module_env.module()->num_imported_functions +
                    FLAG_skip_compiling_wasm_funcs;
   uint32_t num_funcs = static_cast<uint32_t>(functions.size());
   uint32_t funcs_to_compile = start > num_funcs ? 0 : num_funcs - start;
@@ -159,10 +159,10 @@ size_t ModuleCompiler::InitializeCompilationUnits(
     const WasmFunction* func = &functions[i];
     uint32_t buffer_offset = func->code.offset();
     Vector<const uint8_t> bytes(
-        module_env.wire_bytes.start() + func->code.offset(),
+        module_env.wire_bytes().start() + func->code.offset(),
         func->code.end_offset() - func->code.offset());
-    WasmName name = module_env.wire_bytes.GetName(func);
-    builder.AddUnit(&module_env.module_env, func, buffer_offset, bytes, name);
+    WasmName name = module_env.wire_bytes().GetName(func);
+    builder.AddUnit(&module_env, func, buffer_offset, bytes, name);
   }
   builder.Commit();
   return funcs_to_compile;
@@ -219,10 +219,10 @@ MaybeHandle<Code> ModuleCompiler::FinishCompilationUnit(ErrorThrower* thrower,
   return unit->FinishCompilation(thrower);
 }
 
-void ModuleCompiler::CompileInParallel(ModuleBytesEnv* module_env,
+void ModuleCompiler::CompileInParallel(const ModuleEnv* module_env,
                                        std::vector<Handle<Code>>& results,
                                        ErrorThrower* thrower) {
-  const WasmModule* module = module_env->module_env.module;
+  const WasmModule* module = module_env->module();
   // Data structures for the parallel compilation.
 
   //-----------------------------------------------------------------------
@@ -275,12 +275,12 @@ void ModuleCompiler::CompileInParallel(ModuleBytesEnv* module_env,
   FinishCompilationUnits(results, thrower);
 }
 
-void ModuleCompiler::CompileSequentially(ModuleBytesEnv* module_env,
+void ModuleCompiler::CompileSequentially(const ModuleEnv* module_env,
                                          std::vector<Handle<Code>>& results,
                                          ErrorThrower* thrower) {
   DCHECK(!thrower->error());
 
-  const WasmModule* module = module_env->module_env.module;
+  const WasmModule* module = module_env->module();
   for (uint32_t i = FLAG_skip_compiling_wasm_funcs;
        i < module->functions.size(); ++i) {
     const WasmFunction& func = module->functions[i];
@@ -290,7 +290,7 @@ void ModuleCompiler::CompileSequentially(ModuleBytesEnv* module_env,
     MaybeHandle<Code> code = compiler::WasmCompilationUnit::CompileWasmFunction(
         thrower, isolate_, module_env, &func);
     if (code.is_null()) {
-      WasmName str = module_env->wire_bytes.GetName(&func);
+      WasmName str = module_env->wire_bytes().GetName(&func);
       // TODO(clemensh): Truncate the function name in the output.
       thrower->CompileError("Compilation of #%d:%.*s failed.", i, str.length(),
                             str.start());
@@ -300,22 +300,22 @@ void ModuleCompiler::CompileSequentially(ModuleBytesEnv* module_env,
   }
 }
 
-void ModuleCompiler::ValidateSequentially(ModuleBytesEnv* module_env,
+void ModuleCompiler::ValidateSequentially(const ModuleEnv* module_env,
                                           ErrorThrower* thrower) {
   DCHECK(!thrower->error());
 
-  const WasmModule* module = module_env->module_env.module;
+  const WasmModule* module = module_env->module();
   for (uint32_t i = 0; i < module->functions.size(); ++i) {
     const WasmFunction& func = module->functions[i];
     if (func.imported) continue;
 
-    const byte* base = module_env->wire_bytes.start();
+    const byte* base = module_env->wire_bytes().start();
     FunctionBody body{func.sig, func.code.offset(), base + func.code.offset(),
                       base + func.code.end_offset()};
-    DecodeResult result = VerifyWasmCode(isolate_->allocator(),
-                                         module_env->module_env.module, body);
+    DecodeResult result =
+        VerifyWasmCode(isolate_->allocator(), module_env->module(), body);
     if (result.failed()) {
-      WasmName str = module_env->wire_bytes.GetName(&func);
+      WasmName str = module_env->wire_bytes().GetName(&func);
       thrower->CompileError("Compiling function #%d:%.*s failed: %s @+%u", i,
                             str.length(), str.start(),
                             result.error_msg().c_str(), result.error_offset());
@@ -329,24 +329,12 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObject(
     Handle<Script> asm_js_script,
     Vector<const byte> asm_js_offset_table_bytes) {
   Factory* factory = isolate_->factory();
-  WasmInstance temp_instance(module_.get());
-  temp_instance.mem_size = WasmModule::kPageSize * module_->min_mem_pages;
-  temp_instance.mem_start = nullptr;
-  temp_instance.globals_start = nullptr;
-
-  // Initialize the indirect tables with placeholders.
-  int function_table_count = static_cast<int>(module_->function_tables.size());
-  for (int i = 0; i < function_table_count; ++i) {
-    temp_instance.function_tables[i] = factory->NewFixedArray(1, TENURED);
-    temp_instance.signature_tables[i] = factory->NewFixedArray(1, TENURED);
-  }
 
   TimedHistogramScope wasm_compile_module_time_scope(
       module_->is_wasm() ? counters()->wasm_compile_wasm_module_time()
                          : counters()->wasm_compile_asm_module_time());
   return CompileToModuleObjectInternal(thrower, wire_bytes, asm_js_script,
-                                       asm_js_offset_table_bytes, factory,
-                                       &temp_instance);
+                                       asm_js_offset_table_bytes, factory);
 }
 
 namespace {
@@ -548,21 +536,21 @@ void ResolvePromise(Isolate* isolate, Handle<Context> context,
   CHECK_IMPLIES(!maybe.FromMaybe(false), isolate->has_scheduled_exception());
 }
 
+void SetFunctionTablesToDefault(Factory* factory, wasm::ModuleEnv* module_env) {
+  for (uint32_t i = 0; i < module_env->function_tables().size(); ++i) {
+    DCHECK(module_env->function_tables()[i].is_null());
+    DCHECK(module_env->signature_tables()[i].is_null());
+    module_env->SetFunctionTable(i, factory->NewFixedArray(1, TENURED),
+                                 factory->NewFixedArray(1, TENURED));
+  }
+}
+
 }  // namespace
 
 MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
     ErrorThrower* thrower, const ModuleWireBytes& wire_bytes,
     Handle<Script> asm_js_script, Vector<const byte> asm_js_offset_table_bytes,
-    Factory* factory, WasmInstance* temp_instance) {
-  ModuleBytesEnv module_env(module_.get(), temp_instance, wire_bytes);
-
-  // The {code_table} array contains import wrappers and functions (which
-  // are both included in {functions.size()}, and export wrappers.
-  int code_table_size = static_cast<int>(module_->functions.size() +
-                                         module_->num_exported_functions);
-  Handle<FixedArray> code_table =
-      factory->NewFixedArray(static_cast<int>(code_table_size), TENURED);
-
+    Factory* factory) {
   // Check whether lazy compilation is enabled for this module.
   bool lazy_compile = compile_lazy(module_.get());
 
@@ -572,9 +560,20 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   Handle<Code> init_builtin = lazy_compile
                                   ? BUILTIN_CODE(isolate_, WasmCompileLazy)
                                   : BUILTIN_CODE(isolate_, Illegal);
-  for (int i = 0, e = static_cast<int>(module_->functions.size()); i < e; ++i) {
+
+  ModuleEnv env(module_.get(), wire_bytes, init_builtin);
+
+  SetFunctionTablesToDefault(factory, &env);
+
+  // The {code_table} array contains import wrappers and functions (which
+  // are both included in {functions.size()}, and export wrappers.
+  int code_table_size = static_cast<int>(module_->functions.size() +
+                                         module_->num_exported_functions);
+  Handle<FixedArray> code_table =
+      factory->NewFixedArray(static_cast<int>(code_table_size), TENURED);
+  // Initialize the code table.
+  for (int i = 0; i < code_table->length(); ++i) {
     code_table->set(i, *init_builtin);
-    temp_instance->function_code[i] = init_builtin;
   }
 
   (module_->is_wasm() ? counters()->wasm_functions_per_wasm_module()
@@ -588,13 +587,23 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
         !FLAG_trace_wasm_decoder && FLAG_wasm_num_compilation_tasks > 0 &&
         funcs_to_compile > 1 &&
         V8::GetCurrentPlatform()->NumberOfAvailableBackgroundThreads() > 0;
+    // Avoid a race condition by collecting results into a second vector.
+    std::vector<Handle<Code>> results(env.module()->functions.size());
+
     if (compile_parallel) {
-      // Avoid a race condition by collecting results into a second vector.
-      std::vector<Handle<Code>> results(temp_instance->function_code);
-      CompileInParallel(&module_env, results, thrower);
-      temp_instance->function_code.swap(results);
+      CompileInParallel(&env, results, thrower);
     } else {
-      CompileSequentially(&module_env, temp_instance->function_code, thrower);
+      CompileSequentially(&env, results, thrower);
+    }
+    if (thrower->error()) return {};
+
+    // At this point, compilation has completed. Update the code table.
+    for (size_t i =
+             module_->num_imported_functions + FLAG_skip_compiling_wasm_funcs;
+         i < results.size(); ++i) {
+      Code* code = *results[i];
+      code_table->set(static_cast<int>(i), code);
+      RecordStats(code, counters());
     }
   } else if (module_->is_wasm()) {
     // Validate wasm modules for lazy compilation. Don't validate asm.js
@@ -603,24 +612,16 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
     // TODO(clemensh): According to the spec, we can actually skip validation
     // at module creation time, and return a function that always traps at
     // (lazy) compilation time.
-    ValidateSequentially(&module_env, thrower);
+    ValidateSequentially(&env, thrower);
   }
   if (thrower->error()) return {};
-
-  // At this point, compilation has completed. Update the code table.
-  for (size_t i = FLAG_skip_compiling_wasm_funcs;
-       i < temp_instance->function_code.size(); ++i) {
-    Code* code = *temp_instance->function_code[i];
-    code_table->set(static_cast<int>(i), code);
-    RecordStats(code, counters());
-  }
 
   // Create heap objects for script, module bytes and asm.js offset table to
   // be stored in the shared module data.
   Handle<Script> script;
   Handle<ByteArray> asm_js_offset_table;
   if (asm_js_script.is_null()) {
-    script = CreateWasmScript(isolate_, wire_bytes);
+    script = CreateWasmScript(isolate_, env.wire_bytes());
   } else {
     script = asm_js_script;
     asm_js_offset_table =
@@ -632,8 +633,8 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   // {WasmModule}. E.g. function bodies could be omitted.
   Handle<String> module_bytes =
       factory
-          ->NewStringFromOneByte({wire_bytes.start(), wire_bytes.length()},
-                                 TENURED)
+          ->NewStringFromOneByte(
+              {env.wire_bytes().start(), env.wire_bytes().length()}, TENURED)
           .ToHandleChecked();
   DCHECK(module_bytes->IsSeqOneByteString());
 
@@ -657,9 +658,8 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   // and information needed at instantiation time. This object needs to be
   // serializable. Instantiation may occur off a deserialized version of this
   // object.
-  Handle<WasmCompiledModule> compiled_module = WasmCompiledModule::New(
-      isolate_, shared, code_table, *module_env.module_env.function_tables,
-      *module_env.module_env.signature_tables);
+  Handle<WasmCompiledModule> compiled_module =
+      WasmCompiledModule::New(isolate_, shared, code_table, env);
 
   // If we created a wasm script, finish it now and make it public to the
   // debugger.
@@ -1897,7 +1897,7 @@ AsyncCompileJob::~AsyncCompileJob() {
 void AsyncCompileJob::ReopenHandlesInDeferredScope() {
   DeferredHandleScope deferred(isolate_);
   code_table_ = handle(*code_table_, isolate_);
-  temp_instance_->ReopenHandles(isolate_);
+  module_env_->ReopenHandles(isolate_);
   compiler_->ReopenHandlesInDeferredScope();
   deferred_handles_.push_back(deferred.Detach());
 }
@@ -2051,21 +2051,15 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
     HandleScope scope(job_->isolate_);
 
     Factory* factory = job_->isolate_->factory();
-    job_->temp_instance_.reset(new WasmInstance(module_.get()));
-    job_->temp_instance_->mem_size =
-        WasmModule::kPageSize * module_->min_mem_pages;
-    job_->temp_instance_->mem_start = nullptr;
-    job_->temp_instance_->globals_start = nullptr;
+    // Initialize {code_table_} with the illegal builtin. All call sites
+    // will be patched at instantiation.
+    // TODO(wasm): Fix this for lazy compilation.
+    job_->module_env_.reset(
+        new ModuleEnv(module_.get(), job_->wire_bytes_,
+                      BUILTIN_CODE(job_->isolate_, Illegal)));
+    ModuleEnv* compile_params = job_->module_env_.get();
 
-    // Initialize the indirect tables with placeholders.
-    int function_table_count =
-        static_cast<int>(module_->function_tables.size());
-    for (int i = 0; i < function_table_count; ++i) {
-      job_->temp_instance_->function_tables[i] =
-          factory->NewFixedArray(1, TENURED);
-      job_->temp_instance_->signature_tables[i] =
-          factory->NewFixedArray(1, TENURED);
-    }
+    SetFunctionTablesToDefault(factory, compile_params);
 
     // The {code_table} array contains import wrappers and functions (which
     // are both included in {functions.size()}, and export wrappers.
@@ -2078,9 +2072,8 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
     // will be patched at instantiation.
     Handle<Code> illegal_builtin = BUILTIN_CODE(job_->isolate_, Illegal);
     // TODO(wasm): Fix this for lazy compilation.
-    for (uint32_t i = 0; i < module_->functions.size(); ++i) {
+    for (int i = 0; i < code_table_size; ++i) {
       job_->code_table_->set(static_cast<int>(i), *illegal_builtin);
-      job_->temp_instance_->function_code[i] = illegal_builtin;
     }
 
     job_->counters()->wasm_functions_per_wasm_module()->AddSample(
@@ -2112,11 +2105,8 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
                 Min(static_cast<size_t>(FLAG_wasm_num_compilation_tasks),
                     V8::GetCurrentPlatform()
                         ->NumberOfAvailableBackgroundThreads())));
-    job_->module_bytes_env_.reset(new ModuleBytesEnv(
-        module, job_->temp_instance_.get(), job_->wire_bytes_));
-
     job_->outstanding_units_ = job_->compiler_->InitializeCompilationUnits(
-        module->functions, *job_->module_bytes_env_);
+        module->functions, *job_->module_env_);
 
     job_->DoAsync<ExecuteAndFinishCompilationUnits>(num_background_tasks);
   }
@@ -2234,9 +2224,9 @@ class AsyncCompileJob::FinishCompile : public CompileStep {
     TRACE_COMPILE("(5b) Finish compile...\n");
     HandleScope scope(job_->isolate_);
     // At this point, compilation has completed. Update the code table.
-    for (size_t i = FLAG_skip_compiling_wasm_funcs;
-         i < job_->temp_instance_->function_code.size(); ++i) {
-      Code* code = Code::cast(job_->code_table_->get(static_cast<int>(i)));
+    for (int i = FLAG_skip_compiling_wasm_funcs;
+         i < job_->code_table_->length(); ++i) {
+      Code* code = Code::cast(job_->code_table_->get(i));
       RecordStats(code, job_->counters());
     }
 
@@ -2276,10 +2266,8 @@ class AsyncCompileJob::FinishCompile : public CompileStep {
     // and information needed at instantiation time. This object needs to be
     // serializable. Instantiation may occur off a deserialized version of
     // this object.
-    job_->compiled_module_ =
-        WasmCompiledModule::New(job_->isolate_, shared, job_->code_table_,
-                                job_->temp_instance_->function_tables,
-                                job_->temp_instance_->signature_tables);
+    job_->compiled_module_ = WasmCompiledModule::New(
+        job_->isolate_, shared, job_->code_table_, *job_->module_env_);
 
     // Finish the wasm script now and make it public to the debugger.
     script->set_wasm_compiled_module(*job_->compiled_module_);
