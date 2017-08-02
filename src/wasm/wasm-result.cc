@@ -161,7 +161,6 @@ ErrorThrower::~ErrorThrower() {
     isolate_->Throw(*Reify());
   }
 }
-
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
