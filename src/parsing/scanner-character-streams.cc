@@ -17,10 +17,8 @@
 namespace v8 {
 namespace internal {
 
-namespace {
 constexpr unibrow::uchar kUtf8Bom = 0xfeff;
 constexpr uint8_t kUtf8BomBytes[] = {0xef, 0xbb, 0xbf};
-}  // namespace
 
 // ----------------------------------------------------------------------------
 // BufferedUtf16CharacterStreams
@@ -188,7 +186,6 @@ size_t ExternalOneByteStringUtf16CharacterStream::FillBuffer(size_t from_pos) {
   return length;
 }
 
-namespace {
 
 // A linked-list container for the chunk data.
 // Shared by ChunksView and Chunks (which may execute on different threads).
@@ -594,7 +591,6 @@ class Utf8ChunkSource : public ChunkSource {
   size_t char_pos_ = 0;
 };
 
-}  // anonymous namespace
 
 // A stream of chunked data
 class ExternalStreamingStream : public BufferedUtf16CharacterStream {
