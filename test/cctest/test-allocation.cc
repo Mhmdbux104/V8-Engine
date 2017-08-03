@@ -89,7 +89,7 @@ TEST(AccountingAllocatorOOM) {
   v8::internal::AccountingAllocator allocator;
   CHECK(!platform.oom_callback_called);
   v8::internal::Segment* result = allocator.GetSegment(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
+  // On some systems, allocation always succeeds.
   CHECK_EQ(result == nullptr, platform.oom_callback_called);
 }
 
@@ -100,7 +100,7 @@ TEST(MallocedOperatorNewOOM) {
   // On failure, this won't return, since a Malloced::New failure is fatal.
   // In that case, behavior is checked in OnMallocedOperatorNewOOM before exit.
   void* result = v8::internal::Malloced::New(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
+  // On some systems, allocation always succeeds.
   CHECK_EQ(result == nullptr, platform.oom_callback_called);
 }
 
@@ -111,7 +111,7 @@ TEST(NewArrayOOM) {
   // On failure, this won't return, since a NewArray failure is fatal.
   // In that case, behavior is checked in OnNewArrayOOM before exit.
   int8_t* result = v8::internal::NewArray<int8_t>(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
+  // On some systems, allocation always succeeds.
   CHECK_EQ(result == nullptr, platform.oom_callback_called);
 }
 
@@ -123,7 +123,7 @@ TEST(AlignedAllocOOM) {
   // In that case, behavior is checked in OnAlignedAllocOOM before exit.
   void* result = v8::internal::AlignedAlloc(GetHugeMemoryAmount(),
                                             v8::base::OS::AllocateAlignment());
-  // On a few systems, allocation somehow succeeds.
+  // On some systems, allocation always succeeds.
   CHECK_EQ(result == nullptr, platform.oom_callback_called);
 }
 
@@ -133,7 +133,7 @@ TEST(AllocVirtualMemoryOOM) {
   v8::base::VirtualMemory result;
   bool success =
       v8::internal::AllocVirtualMemory(GetHugeMemoryAmount(), nullptr, &result);
-  // On a few systems, allocation somehow succeeds.
+  // On some systems, allocation always succeeds.
   CHECK_IMPLIES(success, result.IsReserved());
   CHECK_IMPLIES(!success, !result.IsReserved() && platform.oom_callback_called);
 }
@@ -145,7 +145,7 @@ TEST(AlignedAllocVirtualMemoryOOM) {
   bool success = v8::internal::AlignedAllocVirtualMemory(
       GetHugeMemoryAmount(), v8::base::OS::AllocateAlignment(), nullptr,
       &result);
-  // On a few systems, allocation somehow succeeds.
+  // On some systems, allocation always succeeds.
   CHECK_IMPLIES(success, result.IsReserved());
   CHECK_IMPLIES(!success, !result.IsReserved() && platform.oom_callback_called);
 }
