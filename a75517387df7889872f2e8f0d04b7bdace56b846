@@ -16,6 +16,24 @@
       "revId": "a75517387df7889872f2e8f0d04b7bdace56b846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a5ae031_6a1c765b",
+        "filename": "test/inspector/runtime/evaluate-async.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-03T01:02:13Z",
+      "side": 1,
+      "message": "I use async/await and destructuring, scope variables, e.t.c. as well :). This test was migrated from inspector-protocol a long time ago and I just was a bit lazy to rewrite it using async/await.",
+      "parentUuid": "65b9de88_d38b7a88",
+      "revId": "a75517387df7889872f2e8f0d04b7bdace56b846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
