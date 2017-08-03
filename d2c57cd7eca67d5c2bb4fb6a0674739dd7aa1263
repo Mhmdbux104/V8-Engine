@@ -238,6 +238,30 @@
       "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "732647a0_0f147d4d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-03T15:49:30Z",
+      "side": 1,
+      "message": "I think we\u0027re splitting hairs here. The module-local renumbering of signatures is just to implement constant-time signature checks. In some sense it\u0027s a philosophical issue whether to consider that module \"metadata\"--is the state of compiled functions \"metadata\"?\n\nHave a look at the implementation of tables. Every instance has a local dispatch table and the signatures stored there use the module-local numbering. This avoids lifetime management issues for signatures across modules and allows the code to be cached with stable, canonicalized signature numbers. Probably too complicated to explain in a code review comment, sorry :(",
+      "parentUuid": "38e2f1d4_9f052d7f",
+      "range": {
+        "startLine": 2327,
+        "startChar": 52,
+        "endLine": 2327,
+        "endChar": 64
+      },
+      "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
