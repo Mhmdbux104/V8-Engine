@@ -214,6 +214,30 @@
       "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e2f1d4_9f052d7f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-03T15:36:15Z",
+      "side": 1,
+      "message": "Ok, so in this design, it means that a WasmModule is incomplete until it was compiled, correct?\n\nIt\u0027s more, actually: it\u0027s never really done and frozen; we also call FindOrInsert when building an instance; and also when updating dispatch tables, which is at runtime. Actually: how\u0027s this last one work? Aren\u0027t tables a per-instance thing? Is it correct to update the module\u0027s canonical signatures?\n\nIs this the only thing we mutate on module? I understand the lifetimes coincide, but it does seem like we\u0027re mixing 2 concepts in one: the decoded information (unchanging); and a computed information for dynamic cases (which seems to be per specialization or instance, rather?)",
+      "parentUuid": "9f1ada6c_db0439bb",
+      "range": {
+        "startLine": 2327,
+        "startChar": 52,
+        "endLine": 2327,
+        "endChar": 64
+      },
+      "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
