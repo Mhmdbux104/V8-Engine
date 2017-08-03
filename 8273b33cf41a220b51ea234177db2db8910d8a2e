@@ -22,6 +22,30 @@
       "revId": "8273b33cf41a220b51ea234177db2db8910d8a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2d973c_4880fe46",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-03T15:22:08Z",
+      "side": 1,
+      "message": "Done here and in module_decoder.cc",
+      "parentUuid": "7d17ea1d_83c329e6",
+      "range": {
+        "startLine": 315,
+        "startChar": 24,
+        "endLine": 315,
+        "endChar": 55
+      },
+      "revId": "8273b33cf41a220b51ea234177db2db8910d8a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
