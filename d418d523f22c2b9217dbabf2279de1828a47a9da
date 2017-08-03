@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19c3a91f_8c14c89f",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-03T18:18:22Z",
+      "side": 1,
+      "message": "I think this can be a DCHECK, since we only call BuildParameterInitializationBlock for non-simple parameters.",
+      "range": {
+        "startLine": 388,
+        "startChar": 52,
+        "endLine": 388,
+        "endChar": 73
+      },
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5a85470_45f17f9c",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-03T18:18:22Z",
+      "side": 1,
+      "message": "This should be calls_sloppy_eval(): only the sloppy case is problematic, since it can introduce new variables into the enclosing scope with var declarations.\n\nSide note: I\u0027ve been meaning to replace the \"scope calls eval\" bit with a \"scope calls sloppy eval\" bit, since the former doesn\u0027t have any special semantics (besides its effect on the \"inner_scope_calls_eval\" bit).",
+      "range": {
+        "startLine": 389,
+        "startChar": 15,
+        "endLine": 389,
+        "endChar": 25
+      },
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc1b0ec7_4b49e971",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-03T18:18:22Z",
+      "side": 1,
+      "message": "Can you explain why this is \"inner_scope\"? It\u0027s not at all clear to me.",
+      "range": {
+        "startLine": 418,
+        "startChar": 17,
+        "endLine": 418,
+        "endChar": 39
+      },
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de8bfc0e_71a4df59",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-03T18:18:22Z",
+      "side": 1,
+      "message": "For clarification, nothing changed about MaybeAssigned in this patch, correct? This is just a renaming of a bool param?",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f87e86f_e659ad2f",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-03T18:18:22Z",
+      "side": 1,
+      "message": "s/Eval/Sloppy eval/\n\nand add tests for strict eval",
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed5a55d_bbedd220",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-03T18:18:22Z",
+      "side": 1,
+      "message": "Can you also add tests for eval in the body? It looks to me like that might also cause bailout when combined with non-simple parameters.",
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ef44ab_b5931130",
+        "filename": "test/mjsunit/skipping-inner-functions-bailout.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-03T18:18:22Z",
+      "side": 1,
+      "message": "Does this test just make sure we don\u0027t crash? That is, what does this test do without your fixes?",
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
