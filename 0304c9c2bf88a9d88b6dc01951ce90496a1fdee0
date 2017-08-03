@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a3d06b8_423d1816",
+        "filename": "src/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-03T09:40:13Z",
+      "side": 1,
+      "message": "nit: Not sure whether the style guide has anything to say about this, but having this assert in front of the \"public:\" seems weird. Can we move it down a bit, maybe even into the private section?",
+      "range": {
+        "startLine": 785,
+        "startChar": 2,
+        "endLine": 785,
+        "endChar": 15
+      },
+      "revId": "0304c9c2bf88a9d88b6dc01951ce90496a1fdee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60e51923_4c2676a3",
+        "filename": "src/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-03T09:40:13Z",
+      "side": 1,
+      "message": "nit: This used to be \"LT\" and now it is \"LE\". Is this intended? Does this class still work correctly if the underlying T is signed and the {element} bit lands in the most significant bit?",
+      "range": {
+        "startLine": 809,
+        "startChar": 10,
+        "endLine": 809,
+        "endChar": 13
+      },
+      "revId": "0304c9c2bf88a9d88b6dc01951ce90496a1fdee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
