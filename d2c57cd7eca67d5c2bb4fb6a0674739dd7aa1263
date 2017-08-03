@@ -190,6 +190,30 @@
       "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1ada6c_db0439bb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-03T14:58:35Z",
+      "side": 1,
+      "message": "No, because it lives exactly as the long as the module and represents the module-local renumber of global signatures.",
+      "parentUuid": "01c6f275_857ae491",
+      "range": {
+        "startLine": 2327,
+        "startChar": 52,
+        "endLine": 2327,
+        "endChar": 64
+      },
+      "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
