@@ -460,6 +460,18 @@ RUNTIME_FUNCTION(Runtime_ThrowCalledNonCallable) {
   THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewTypeError(id, callsite));
 }
 
+RUNTIME_FUNCTION(Runtime_ThrowFunctionPrototypeCallNoContext) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+  CallPrinter::ErrorHint hint = CallPrinter::kNone;
+  Handle<String> callsite = RenderCallSite(isolate, object, &hint);
+  MessageTemplate::Template id =
+      MessageTemplate::kFunctionPrototypeCallNoContext;
+  id = UpdateErrorTemplate(hint, id);
+  THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewTypeError(id, callsite));
+}
+
 RUNTIME_FUNCTION(Runtime_ThrowCalledOnNullOrUndefined) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());

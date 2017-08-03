@@ -562,6 +562,8 @@ class ErrorUtils : public AllStatic {
     "% loop variable declaration may not have an initializer.")                \
   T(ForInOfLoopMultiBindings,                                                  \
     "Invalid left-hand side in % loop: Must have a single binding.")           \
+  T(FunctionPrototypeCallNoContext,                                            \
+    "% is called with undefined as a context which is not a function")         \
   T(GeneratorInSingleStatementContext,                                         \
     "Generators can only be declared at the top level or inside a block.")     \
   T(AsyncFunctionInSingleStatementContext,                                     \
