@@ -248,13 +248,13 @@ KNOWN_MAPS = {
   0x03f39: (190, "ExternalMap"),
   0x03f91: (106, "NativeSourceStringMap"),
   0x03fe9: (152, "InterceptorInfoMap"),
-  0x04041: (208, "JSPromiseCapabilityMap"),
-  0x04099: (149, "AccessorInfoMap"),
-  0x040f1: (150, "AccessorPairMap"),
-  0x04149: (151, "AccessCheckInfoMap"),
-  0x041a1: (153, "FunctionTemplateInfoMap"),
-  0x041f9: (154, "ObjectTemplateInfoMap"),
-  0x04251: (155, "AllocationSiteMap"),
+  0x04041: (155, "AllocationSiteMap"),
+  0x04099: (208, "JSPromiseCapabilityMap"),
+  0x040f1: (149, "AccessorInfoMap"),
+  0x04149: (150, "AccessorPairMap"),
+  0x041a1: (151, "AccessCheckInfoMap"),
+  0x041f9: (153, "FunctionTemplateInfoMap"),
+  0x04251: (154, "ObjectTemplateInfoMap"),
   0x042a9: (156, "AllocationMementoMap"),
   0x04301: (158, "AliasedArgumentsEntryMap"),
   0x04359: (159, "PromiseResolveThenableJobInfoMap"),
@@ -320,7 +320,7 @@ KNOWN_OBJECTS = {
 # List of known V8 Frame Markers.
 FRAME_MARKERS = (
   "ENTRY",
-  "ENTRY_CONSTRUCT",
+  "CONSTRUCT_ENTRY",
   "EXIT",
   "JAVA_SCRIPT",
   "OPTIMIZED",
@@ -339,4 +339,4 @@ FRAME_MARKERS = (
   "BUILTIN_EXIT",
 )
 
-# This set of constants is generated from a shipping build.
+# This set of constants is generated from a non-shipping build.
