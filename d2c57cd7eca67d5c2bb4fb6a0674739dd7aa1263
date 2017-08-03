@@ -118,6 +118,30 @@
       "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "437ed60e_11319e44",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-03T14:31:53Z",
+      "side": 1,
+      "message": "Do I understand this correctly: the decoder shares the responsibility of decoding with the turbofan graph builder. Which means that the decoder in itself isn\u0027t sufficient for decoding wasm metadata, you need the compiler (or a separate component) to share in that responsibility.\n\nOr is it that the need to canonicalize signatures is a turbofan (or compiler) concern, so the map could be a separate thing?",
+      "parentUuid": "e69071c5_5cdf3b7e",
+      "range": {
+        "startLine": 2327,
+        "startChar": 52,
+        "endLine": 2327,
+        "endChar": 64
+      },
+      "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
