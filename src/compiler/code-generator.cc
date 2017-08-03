@@ -110,10 +110,15 @@ void CodeGenerator::AssembleCode() {
     AssembleSourcePosition(start_source_position());
   }
 
+  if (!info->IsStub()) {
+    SelfHealing();
+  }
+
   // Place function entry hook if requested to do so.
   if (linkage()->GetIncomingDescriptor()->IsJSFunctionCall()) {
     ProfileEntryHookStub::MaybeCallEntryHookDelayed(tasm(), zone());
   }
+
   // Architecture-specific, linkage-specific prologue.
   info->set_prologue_offset(tasm()->pc_offset());
 
