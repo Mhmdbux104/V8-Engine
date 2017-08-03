@@ -528,9 +528,9 @@ enum TrapReason {
 class V8_EXPORT_PRIVATE WasmOpcodes {
  public:
   static const char* OpcodeName(WasmOpcode opcode);
-  static FunctionSig* Signature(WasmOpcode opcode);
-  static FunctionSig* AsmjsSignature(WasmOpcode opcode);
-  static FunctionSig* AtomicSignature(WasmOpcode opcode);
+  static const FunctionSig* Signature(WasmOpcode opcode);
+  static const FunctionSig* AsmjsSignature(WasmOpcode opcode);
+  static const FunctionSig* AtomicSignature(WasmOpcode opcode);
   static bool IsPrefixOpcode(WasmOpcode opcode);
   static bool IsControlOpcode(WasmOpcode opcode);
   // Check whether the given opcode always jumps, i.e. all instructions after

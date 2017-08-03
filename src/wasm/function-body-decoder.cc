@@ -542,7 +542,7 @@ class WasmDecoder : public Decoder {
   std::pair<uint32_t, uint32_t> StackEffect(const byte* pc) {
     WasmOpcode opcode = static_cast<WasmOpcode>(*pc);
     // Handle "simple" opcodes with a fixed signature first.
-    FunctionSig* sig = WasmOpcodes::Signature(opcode);
+    const FunctionSig* sig = WasmOpcodes::Signature(opcode);
     if (!sig) sig = WasmOpcodes::AsmjsSignature(opcode);
     if (sig) return {sig->parameter_count(), sig->return_count()};
     if (WasmOpcodes::IsPrefixOpcode(opcode)) {
@@ -809,7 +809,7 @@ class WasmFullDecoder : public WasmDecoder {
       }
 #endif
 
-      FunctionSig* sig = WasmOpcodes::Signature(opcode);
+      const FunctionSig* sig = WasmOpcodes::Signature(opcode);
       if (sig) {
         BuildSimpleOperator(opcode, sig);
       } else {
@@ -1505,7 +1505,7 @@ class WasmFullDecoder : public WasmDecoder {
     }
   }
 
-  ValueType GetReturnType(FunctionSig* sig) {
+  ValueType GetReturnType(const FunctionSig* sig) {
     return sig->return_count() == 0 ? kWasmStmt : sig->GetReturn();
   }
 
@@ -1670,7 +1670,7 @@ class WasmFullDecoder : public WasmDecoder {
         len = DecodePrefixedStoreMem(kWasmS128, MachineType::Simd128());
         break;
       default: {
-        FunctionSig* sig = WasmOpcodes::Signature(opcode);
+        const FunctionSig* sig = WasmOpcodes::Signature(opcode);
         if (sig != nullptr) {
           compiler::NodeVector inputs(sig->parameter_count(), zone_);
           for (size_t i = sig->parameter_count(); i > 0; i--) {
@@ -1689,7 +1689,7 @@ class WasmFullDecoder : public WasmDecoder {
 
   unsigned DecodeAtomicOpcode(WasmOpcode opcode) {
     unsigned len = 0;
-    FunctionSig* sig = WasmOpcodes::AtomicSignature(opcode);
+    const FunctionSig* sig = WasmOpcodes::AtomicSignature(opcode);
     if (sig != nullptr) {
       compiler::NodeVector inputs(sig->parameter_count(), zone_);
       for (int i = static_cast<int>(sig->parameter_count() - 1); i >= 0; --i) {
@@ -2130,7 +2130,7 @@ class WasmFullDecoder : public WasmDecoder {
     return offset;
   }
 
-  inline void BuildSimpleOperator(WasmOpcode opcode, FunctionSig* sig) {
+  inline void BuildSimpleOperator(WasmOpcode opcode, const FunctionSig* sig) {
     TFNode* node;
     switch (sig->parameter_count()) {
       case 1: {
