@@ -10,6 +10,7 @@
 #include "src/base/utils/random-number-generator.h"
 #include "src/codegen.h"
 #include "src/objects-inl.h"
+#include "src/wasm/wasm-objects.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/compiler/codegen-tester.h"
 #include "test/cctest/compiler/graph-builder-tester.h"
@@ -18,21 +19,16 @@
 using namespace v8::internal;
 using namespace v8::internal::compiler;
 
-static void UpdateMemoryReferences(Handle<Code> code, Address old_base,
-                                   Address new_base, uint32_t old_size,
-                                   uint32_t new_size) {
+static void UpdateContextReferences(Handle<Code> code, Address old_base,
+                                    Address new_base, uint32_t old_size,
+                                    uint32_t new_size) {
   Isolate* isolate = CcTest::i_isolate();
   bool modified = false;
-  int mode_mask = RelocInfo::ModeMask(RelocInfo::WASM_MEMORY_REFERENCE) |
-                  RelocInfo::ModeMask(RelocInfo::WASM_MEMORY_SIZE_REFERENCE);
+  int mode_mask = RelocInfo::ModeMask(RelocInfo::WASM_CONTEXT_REFERENCE);
   for (RelocIterator it(*code, mode_mask); !it.done(); it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
-    if (RelocInfo::IsWasmMemoryReference(mode)) {
-      it.rinfo()->update_wasm_memory_reference(isolate, old_base, new_base);
-    } else {
-      DCHECK(RelocInfo::IsWasmMemorySizeReference(mode));
-      it.rinfo()->update_wasm_memory_size(isolate, old_size, new_size);
-    }
+    CHECK(RelocInfo::IsWasmContextReference(mode));
+    it.rinfo()->update_wasm_context_reference(isolate, old_base, new_base);
     modified = true;
   }
   if (modified) {
@@ -76,10 +72,10 @@ static void RunLoadStoreRelocation(MachineType rep) {
   uint32_t OK = 0x29000;
   RawMachineAssemblerTester<uint32_t> m;
   Node* base = m.RelocatableIntPtrConstant(reinterpret_cast<intptr_t>(raw),
-                                           RelocInfo::WASM_MEMORY_REFERENCE);
+                                           RelocInfo::WASM_CONTEXT_REFERENCE);
   Node* base1 = m.RelocatableIntPtrConstant(
       reinterpret_cast<intptr_t>(raw + sizeof(CType)),
-      RelocInfo::WASM_MEMORY_REFERENCE);
+      RelocInfo::WASM_CONTEXT_REFERENCE);
   Node* index = m.Int32Constant(0);
   Node* load = m.Load(rep, base, index);
   m.Store(rep.representation(), base1, index, load, kNoWriteBarrier);
@@ -89,8 +85,8 @@ static void RunLoadStoreRelocation(MachineType rep) {
   CHECK(buffer[0] == buffer[1]);
   m.GenerateCode();
   Handle<Code> code = m.GetCode();
-  UpdateMemoryReferences(code, raw, new_raw, sizeof(buffer),
-                         sizeof(new_buffer));
+  UpdateContextReferences(code, raw, new_raw, sizeof(buffer),
+                          sizeof(new_buffer));
   CHECK(new_buffer[0] != new_buffer[1]);
   CHECK_EQ(OK, m.Call());
   CHECK(new_buffer[0] == new_buffer[1]);
@@ -126,7 +122,7 @@ static void RunLoadStoreRelocationOffset(MachineType rep) {
     RawMachineAssemblerTester<int32_t> m;
     int32_t OK = 0x29000 + x;
     Node* base = m.RelocatableIntPtrConstant(reinterpret_cast<intptr_t>(buffer),
-                                             RelocInfo::WASM_MEMORY_REFERENCE);
+                                             RelocInfo::WASM_CONTEXT_REFERENCE);
     Node* index0 = m.IntPtrConstant(x * sizeof(buffer[0]));
     Node* load = m.Load(rep, base, index0);
     Node* index1 = m.IntPtrConstant(y * sizeof(buffer[0]));
@@ -147,8 +143,8 @@ static void RunLoadStoreRelocationOffset(MachineType rep) {
 
     // Perform relocation on generated code
     Handle<Code> code = m.GetCode();
-    UpdateMemoryReferences(code, raw, new_raw, sizeof(buffer),
-                           sizeof(new_buffer));
+    UpdateContextReferences(code, raw, new_raw, sizeof(buffer),
+                            sizeof(new_buffer));
 
     CHECK(new_buffer[x] != new_buffer[y]);
     CHECK_EQ(OK, m.Call());
@@ -172,8 +168,10 @@ TEST(Uint32LessThanMemoryRelocation) {
   RawMachineAssemblerTester<uint32_t> m;
   RawMachineLabel within_bounds, out_of_bounds;
   Node* index = m.Int32Constant(0x200);
-  Node* limit =
-      m.RelocatableInt32Constant(0x200, RelocInfo::WASM_MEMORY_SIZE_REFERENCE);
+  Node* wasm_context = m.RelocatableIntPtrConstant(
+      reinterpret_cast<uintptr_t>(nullptr), RelocInfo::WASM_CONTEXT_REFERENCE);
+  Node* offset = m.Int32Constant(offsetof(WasmContext, mem_size));
+  Node* limit = m.Load(MachineType::Uint32(), wasm_context, offset);
   Node* cond = m.AddNode(m.machine()->Uint32LessThan(), index, limit);
   m.Branch(cond, &within_bounds, &out_of_bounds);
   m.Bind(&within_bounds);
@@ -185,8 +183,8 @@ TEST(Uint32LessThanMemoryRelocation) {
   m.GenerateCode();
 
   Handle<Code> code = m.GetCode();
-  UpdateMemoryReferences(code, reinterpret_cast<Address>(1234),
-                         reinterpret_cast<Address>(1234), 0x200, 0x400);
+  UpdateContextReferences(code, reinterpret_cast<Address>(1234),
+                          reinterpret_cast<Address>(1234), 0x200, 0x400);
   // Check that after limit is increased, index is within bounds.
   CHECK_EQ(0xacedu, m.Call());
 }

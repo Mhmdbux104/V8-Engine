@@ -51,6 +51,12 @@ class WasmInstanceObject;
   static const int k##name##Offset = \
       kSize + (k##name##Index - kFieldCount) * kPointerSize;
 
+// Wasm context to store values referenced as ExternalReference.
+struct WasmContext {
+  uint32_t mem_size;
+  byte* mem_start;
+};
+
 // Representation of a WebAssembly.Module JavaScript-level object.
 class WasmModuleObject : public JSObject {
  public:
@@ -113,11 +119,13 @@ class WasmMemoryObject : public JSObject {
   DECL_ACCESSORS(array_buffer, JSArrayBuffer)
   DECL_INT_ACCESSORS(maximum_pages)
   DECL_OPTIONAL_ACCESSORS(instances, WeakFixedArray)
+  DECL_ACCESSORS(wasm_context, Managed<WasmContext>)
 
   enum {  // --
     kArrayBufferIndex,
     kMaximumPagesIndex,
     kInstancesIndex,
+    kWasmContextIndex,
     kFieldCount
   };
 
@@ -125,6 +133,7 @@ class WasmMemoryObject : public JSObject {
   DEF_OFFSET(ArrayBuffer)
   DEF_OFFSET(MaximumPages)
   DEF_OFFSET(Instances)
+  DEF_OFFSET(WasmContext)
 
   // Add an instance to the internal (weak) list. amortized O(n).
   static void AddInstance(Isolate* isolate, Handle<WasmMemoryObject> memory,
@@ -174,6 +183,7 @@ class WasmInstanceObject : public JSObject {
   DEF_OFFSET(DirectlyCalledInstances)
 
   WasmModuleObject* module_object();
+  WasmContext* wasm_context();
   V8_EXPORT_PRIVATE wasm::WasmModule* module();
 
   // Get the debug info associated with the given wasm object.
@@ -274,10 +284,10 @@ class WasmSharedModuleData : public FixedArray {
 // with all the information necessary for re-specializing them.
 //
 // We specialize wasm functions to their instance by embedding:
-//   - raw interior pointers into the backing store of the array buffer
-//     used as memory of a particular WebAssembly.Instance object.
-//   - bounds check limits, computed at compile time, relative to the
-//     size of the memory.
+//   - raw pointer to the wasm_context, that contains the size of the
+//     memory and the pointer into the backing store of the array buffer
+//     used as memory of a particular WebAssembly.Instance object. These
+//     information are then used to verify bounds check limits at runtime.
 //   - the objects representing the function tables and signature tables
 //   - raw pointer to the globals buffer.
 //
@@ -399,9 +409,8 @@ class WasmCompiledModule : public FixedArray {
   MACRO(OBJECT, FixedArray, function_tables)                  \
   MACRO(OBJECT, FixedArray, signature_tables)                 \
   MACRO(CONST_OBJECT, FixedArray, empty_function_tables)      \
-  MACRO(LARGE_NUMBER, size_t, embedded_mem_start)             \
+  MACRO(LARGE_NUMBER, size_t, embedded_context)               \
   MACRO(LARGE_NUMBER, size_t, globals_start)                  \
-  MACRO(LARGE_NUMBER, uint32_t, embedded_mem_size)            \
   MACRO(SMALL_CONST_NUMBER, uint32_t, min_mem_pages)          \
   MACRO(WEAK_LINK, WasmCompiledModule, next_instance)         \
   MACRO(WEAK_LINK, WasmCompiledModule, prev_instance)         \
@@ -439,10 +448,10 @@ class WasmCompiledModule : public FixedArray {
                                           Handle<WasmCompiledModule> module);
   static void Reset(Isolate* isolate, WasmCompiledModule* module);
 
-  Address GetEmbeddedMemStartOrNull() const {
+  Address GetEmbeddedContextOrNull() const {
     DisallowHeapAllocation no_gc;
-    if (has_embedded_mem_start()) {
-      return reinterpret_cast<Address>(embedded_mem_start());
+    if (has_embedded_context()) {
+      return reinterpret_cast<Address>(embedded_context());
     }
     return nullptr;
   }
@@ -458,10 +467,10 @@ class WasmCompiledModule : public FixedArray {
   uint32_t mem_size() const;
   uint32_t default_mem_size() const;
 
-  void ResetSpecializationMemInfoIfNeeded();
-  static void SetSpecializationMemInfoFrom(
+  void ResetSpecializationContextInfoIfNeeded();
+  static void SetSpecializationWasmContextInfo(
       Factory* factory, Handle<WasmCompiledModule> compiled_module,
-      Handle<JSArrayBuffer> buffer);
+      WasmContext* wasm_context);
   static void SetGlobalsStartAddressFrom(
       Factory* factory, Handle<WasmCompiledModule> compiled_module,
       Handle<JSArrayBuffer> buffer);
@@ -687,6 +696,8 @@ ACCESSORS(WasmTableObject, dispatch_tables, FixedArray, kDispatchTablesOffset)
 ACCESSORS(WasmMemoryObject, array_buffer, JSArrayBuffer, kArrayBufferOffset)
 SMI_ACCESSORS(WasmMemoryObject, maximum_pages, kMaximumPagesOffset)
 ACCESSORS(WasmMemoryObject, instances, WeakFixedArray, kInstancesOffset)
+ACCESSORS(WasmMemoryObject, wasm_context, Managed<WasmContext>,
+          kWasmContextOffset)
 
 // WasmInstanceObject
 ACCESSORS(WasmInstanceObject, compiled_module, WasmCompiledModule,
