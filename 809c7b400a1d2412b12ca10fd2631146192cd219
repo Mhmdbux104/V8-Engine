@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5883a44a_a8bbd061",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T20:17:24Z",
+      "side": 1,
+      "message": "nit: you can add these \"const\" tags if you like them; you can also drop them. They don\u0027t add much value, and existing code is inconsistent.",
+      "range": {
+        "startLine": 1055,
+        "startChar": 8,
+        "endLine": 1055,
+        "endChar": 13
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27a74e7_8fd19276",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T20:17:24Z",
+      "side": 1,
+      "message": "This conditional is a giveaway that this code isn\u0027t quite ideal. The point of having the ParameterMode system is to avoid unnecessary conversions while abstracting away from platform specific differences. Ideally we would have something like:\n\nNode* length_and_hash \u003d Select...(...,\n    IntPtrOrSmiConstant(0, mode),\n    LoadAsParameter(properties, kLengthOffset, mode),  // loads Smi or Intptr.\n    ...);\nNode* length \u003d WordOrSmiAnd(length_and_hash, IntPtrOrSmiConstant(kLengthMask, mode), mode);\n\nSome of those helpers don\u0027t seem to exist yet. I\u0027m fine with postponing this polishing to a future CL, but at least please leave a TODO about it.",
+      "range": {
+        "startLine": 1061,
+        "startChar": 23,
+        "endLine": 1061,
+        "endChar": 45
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e642125d_1b7dd7fe",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T20:17:24Z",
+      "side": 1,
+      "message": "similar here, these details should be hidden away (now or later) by using appropriate helpers.",
+      "range": {
+        "startLine": 1099,
+        "startChar": 29,
+        "endLine": 1099,
+        "endChar": 51
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32535ed0_bbf76a8b",
+        "filename": "src/js/weak-collection.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T20:17:24Z",
+      "side": 1,
+      "message": "nit: s/var hash \u003d/return/. Again below.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7202fc7_3ce612c7",
+        "filename": "src/objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T20:17:24Z",
+      "side": 1,
+      "message": "stray edit?",
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f63164d_73f961c0",
+        "filename": "src/objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6276,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T20:17:24Z",
+      "side": 1,
+      "message": "This DCHECK is both redundant (because the rest of the code enforces \"properties-\u003eIsPropertyArray() || properties \u003d\u003d empty_fixed_array() || properties-\u003eIsDictionary()\" anyway), and doesn\u0027t match the comment right above (because it doesn\u0027t guard against overwriting an existing hash in a PropertyArray or Dictionary).",
+      "range": {
+        "startLine": 6276,
+        "startChar": 2,
+        "endLine": 6276,
+        "endChar": 31
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f569b76_09b18b3f",
+        "filename": "src/objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6380,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T20:17:24Z",
+      "side": 1,
+      "message": "nit: slightly more elegant:\n\nint hash;\ndo {\n  hash \u003d isolate-\u003eGenerateIdentityHash(Smi::kMaxValue);\n} while (hash \u003d\u003d PropertyArray::kNoHashSentinel);",
+      "range": {
+        "startLine": 6380,
+        "startChar": 2,
+        "endLine": 6380,
+        "endChar": 7
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80113848_d894ce49",
+        "filename": "src/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T20:17:24Z",
+      "side": 1,
+      "message": "This comment is incorrect: this setter *always* uses the write barrier. (That\u0027s good, because otherwise this setter would be a footgun and I would urge you to remove it.)",
+      "range": {
+        "startLine": 1962,
+        "startChar": 5,
+        "endLine": 1962,
+        "endChar": 44
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e3c27f_6bdbe48a",
+        "filename": "test/cctest/test-dictionary.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T20:17:24Z",
+      "side": 1,
+      "message": "This comment needs more fixing. Suggestion:\n\n// Even though we simulate a full heap, generating an identity hash code\n// in subsequent calls will not request GC.",
+      "range": {
+        "startLine": 277,
+        "startChar": 5,
+        "endLine": 277,
+        "endChar": 33
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
