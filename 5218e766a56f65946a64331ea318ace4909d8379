@@ -1,0 +1,318 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09d709a1_093c668a",
+        "filename": "src/assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "This calculation is actually only needed if we embed the address of the two fields directly. Otherwise the whole {old_base} could be dropped; {old_base} should always be equal to {wasm_context_reference()}.\n\nBut if this is here anyway, then implementing the optimization as proposed earlier should actually be easy. Your choice :)",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4fe457_4665b8f3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "I think it makes sense to cache and reuse this node, just as the {mem_buffer_} before.",
+      "range": {
+        "startLine": 2820,
+        "startChar": 17,
+        "endLine": 2820,
+        "endChar": 42
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3636fbd_3ff1bc8e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2821,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "This cast is not needed.",
+      "range": {
+        "startLine": 2821,
+        "startChar": 10,
+        "endLine": 2821,
+        "endChar": 37
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f2c475_68078712",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2851,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "Same comments as above.",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f73c6aa_bc9d5db9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "Long-term, we should think about embedding the address of the {mem_size} and {mem_start} field directly instead of loading with an offset. This would make patching a bit harder, but reduce code size and potentially increase performance.\nMaybe drop a TODO for now.",
+      "range": {
+        "startLine": 2853,
+        "startChar": 31,
+        "endLine": 2853,
+        "endChar": 62
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c682514b_cd482a27",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3043,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "Here, we potentially add a second load for the memsize. You can call {MemSize()} once before the if, and then use that node in both places.",
+      "range": {
+        "startLine": 3043,
+        "startChar": 57,
+        "endLine": 3043,
+        "endChar": 64
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1491e88a_eeab7754",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "Please drop these parentheses.",
+      "range": {
+        "startLine": 986,
+        "startChar": 10,
+        "endLine": 986,
+        "endChar": 11
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eee44c7_a401172f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "Here I see the reason to add them, but IIANM we don\u0027t have them in the rest of the code base, so I would also drop them here.\n(edit:) Now I see where they come from ;)\nPlease drop them anyway.",
+      "range": {
+        "startLine": 988,
+        "startChar": 10,
+        "endLine": 988,
+        "endChar": 11
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f8b430e_a182e967",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "This comment is misplaced now. Maybe just put the {wasm_context_address} below {globals_start}?",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b37e2d0_43de8b9c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "Ah, this is the key change that makes me happy :)",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1b236e3_e2761eb7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "As this spans two lines anyway, you can also write it as two DCHECK_EQs.",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73546059_8b973ba1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1acc85f8_bac9bd24",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "You can use DCHECK_NOT_NULL.",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c3ebdba_bcde8284",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "Please add a bit more documentation here. At least we should mention that a pointer to this struct is embedded in the code and loaded from TF.\nAlso, technically this is not an ExternalReference IIANM.",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79a6e2b_c5fe3060",
+        "filename": "test/cctest/compiler/test-run-wasm-machops.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "{old_size} and {new_size} are unused.",
+      "range": {
+        "startLine": 23,
+        "startChar": 63,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e64bd6_c5b5ae08",
+        "filename": "test/cctest/compiler/test-run-wasm-machops.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T19:01:44Z",
+      "side": 1,
+      "message": "This update has no effect, as the old size and new size are unused. This also means that this test cannot work in it\u0027s current form.",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
