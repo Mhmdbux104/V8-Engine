@@ -22,6 +22,30 @@
       "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8662df24_a9f975ab",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T14:21:35Z",
+      "side": 1,
+      "message": "I would say it\u0027s more an effect of our implementation, but I don\u0027t see a real alternative. If we want to populate that signature map earlier, we would need to do another scan over the code to recognize all indirect calls before.\nI don\u0027t see the value of doing so.",
+      "parentUuid": "41f43b8a_f4880bab",
+      "range": {
+        "startLine": 2327,
+        "startChar": 52,
+        "endLine": 2327,
+        "endChar": 64
+      },
+      "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
