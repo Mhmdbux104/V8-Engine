@@ -518,6 +518,7 @@ namespace internal {
   TFJ(FastFunctionPrototypeBind,                                               \
       SharedFunctionInfo::kDontAdaptArgumentsSentinel)                         \
   ASM(FunctionPrototypeCall)                                                   \
+  ASM(CallFromFunctionPrototypeCall)                                           \
   /* ES6 #sec-function.prototype-@@hasinstance */                              \
   TFJ(FunctionPrototypeHasInstance, 1, kV)                                     \
   /* ES6 #sec-function.prototype.tostring */                                   \
