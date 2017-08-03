@@ -268,8 +268,6 @@ MaybeHandle<String> Object::ConvertToString(Isolate* isolate,
   }
 }
 
-namespace {
-
 bool IsErrorObject(Isolate* isolate, Handle<Object> object) {
   if (!object->IsJSReceiver()) return false;
   Handle<Symbol> symbol = isolate->factory()->stack_trace_symbol();
@@ -304,8 +302,6 @@ Handle<String> NoSideEffectsErrorToString(Isolate* isolate,
 
   return builder.Finish().ToHandleChecked();
 }
-
-}  // namespace
 
 // static
 Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
@@ -462,8 +458,6 @@ bool Object::BooleanValue() {
 }
 
 
-namespace {
-
 // TODO(bmeurer): Maybe we should introduce a marker interface Number,
 // where we put all these methods at some point?
 ComparisonResult NumberCompare(double x, double y) {
@@ -495,8 +489,6 @@ bool NumberEquals(const Object* x, const Object* y) {
 bool NumberEquals(Handle<Object> x, Handle<Object> y) {
   return NumberEquals(*x, *y);
 }
-
-}  // namespace
 
 
 // static
@@ -872,7 +864,6 @@ MaybeHandle<Object> Object::GetMethod(Handle<JSReceiver> receiver,
   return func;
 }
 
-namespace {
 MaybeHandle<FixedArray> CreateListFromArrayLikeFastPath(
     Isolate* isolate, Handle<Object> object, ElementTypes element_types) {
   if (element_types != ElementTypes::kAll || !object->IsJSArray()) {
@@ -887,7 +878,6 @@ MaybeHandle<FixedArray> CreateListFromArrayLikeFastPath(
   }
   return array->GetElementsAccessor()->CreateListFromArray(isolate, array);
 }
-}  // namespace
 
 // static
 MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
@@ -1693,7 +1683,6 @@ bool JSObject::AllCanRead(LookupIterator* it) {
   return false;
 }
 
-namespace {
 
 MaybeHandle<Object> GetPropertyWithInterceptorInternal(
     LookupIterator* it, Handle<InterceptorInfo> interceptor, bool* done) {
@@ -1910,7 +1899,6 @@ Maybe<bool> DefinePropertyWithInterceptorInternal(
   return Just(result);
 }
 
-}  // namespace
 
 MaybeHandle<Object> JSObject::GetPropertyWithFailedAccessCheck(
     LookupIterator* it) {
@@ -2078,7 +2066,6 @@ Maybe<bool> JSReceiver::HasInPrototypeChain(Isolate* isolate,
   }
 }
 
-namespace {
 
 bool HasExcludedProperty(
     const ScopedVector<Handle<Object>>* excluded_properties,
@@ -2185,7 +2172,6 @@ MUST_USE_RESULT Maybe<bool> FastAssign(
 
   return Just(true);
 }
-}  // namespace
 
 // static
 Maybe<bool> JSReceiver::SetOrCopyDataProperties(
@@ -2277,7 +2263,6 @@ Map* Map::GetPrototypeChainRootMap(Isolate* isolate) const {
   return isolate->heap()->null_value()->map();
 }
 
-namespace {
 
 // Returns a non-SMI for JSObjects, but returns the hash code for simple
 // objects.  This avoids a double lookup in the cases where we know we will
@@ -2312,7 +2297,6 @@ Object* GetSimpleHash(Object* object) {
   return object;
 }
 
-}  // namespace
 
 Object* Object::GetHash() {
   Object* hash = GetSimpleHash(this);
@@ -3790,7 +3774,6 @@ void JSObject::UpdatePrototypeUserRegistration(Handle<Map> old_map,
   }
 }
 
-namespace {
 // To migrate a fast instance to a fast map:
 // - First check whether the instance needs to be rewritten. If not, simply
 //   change the map.
@@ -4144,7 +4127,6 @@ void MigrateFastToSlow(Handle<JSObject> object, Handle<Map> new_map,
 #endif
 }
 
-}  // namespace
 
 // static
 void JSObject::NotifyMapChange(Handle<Map> old_map, Handle<Map> new_map,
@@ -7375,7 +7357,6 @@ Maybe<bool> JSReceiver::GetOwnPropertyDescriptor(Isolate* isolate,
   return GetOwnPropertyDescriptor(&it, desc);
 }
 
-namespace {
 
 Maybe<bool> GetPropertyDescriptorWithInterceptor(LookupIterator* it,
                                                  PropertyDescriptor* desc) {
@@ -7432,7 +7413,6 @@ Maybe<bool> GetPropertyDescriptorWithInterceptor(LookupIterator* it,
   it->Restart();
   return Just(false);
 }
-}  // namespace
 
 // ES6 9.1.5.1
 // Returns true on success, false if the property didn't exist, nothing if
@@ -7823,7 +7803,6 @@ Maybe<bool> JSReceiver::SetIntegrityLevel(Handle<JSReceiver> receiver,
   return Just(true);
 }
 
-namespace {
 
 template <typename Dictionary>
 bool TestDictionaryPropertiesIntegrityLevel(Dictionary* dict, Isolate* isolate,
@@ -7930,7 +7909,6 @@ Maybe<bool> GenericTestIntegrityLevel(Handle<JSReceiver> receiver,
   return Just(true);
 }
 
-}  // namespace
 
 Maybe<bool> JSReceiver::TestIntegrityLevel(Handle<JSReceiver> receiver,
                                            IntegrityLevel level) {
@@ -8127,7 +8105,6 @@ bool JSObject::IsExtensible(Handle<JSObject> object) {
   return object->map()->is_extensible();
 }
 
-namespace {
 
 template <typename Dictionary>
 void ApplyAttributesToDictionary(Isolate* isolate,
@@ -8150,7 +8127,6 @@ void ApplyAttributesToDictionary(Isolate* isolate,
   }
 }
 
-}  // namespace
 
 template <PropertyAttributes attrs>
 Maybe<bool> JSObject::PreventExtensionsWithTransition(
@@ -8908,7 +8884,6 @@ Handle<Map> Map::TransitionToImmutableProto(Handle<Map> map) {
   return new_map;
 }
 
-namespace {
 void EnsureInitialMap(Handle<Map> map) {
 #ifdef DEBUG
   Isolate* isolate = map->GetIsolate();
@@ -8935,7 +8910,6 @@ void EnsureInitialMap(Handle<Map> map) {
   DCHECK_EQ(map->NumberOfOwnDescriptors(),
             map->instance_descriptors()->number_of_descriptors());
 }
-}  // namespace
 
 // static
 Handle<Map> Map::CopyInitialMapNormalized(Handle<Map> map,
@@ -9392,7 +9366,6 @@ Handle<Map> Map::CopyForPreventExtensions(Handle<Map> map,
   return new_map;
 }
 
-namespace {
 
 bool CanHoldValue(DescriptorArray* descriptors, int descriptor,
                   PropertyConstness constness, Object* value) {
@@ -9442,7 +9415,6 @@ Handle<Map> UpdateDescriptorForValue(Handle<Map> map, int descriptor,
                                    representation, type);
 }
 
-}  // namespace
 
 // static
 Handle<Map> Map::PrepareForDataProperty(Handle<Map> map, int descriptor,
@@ -10248,7 +10220,6 @@ bool ArrayList::IsFull() {
   return kFirstIndex + Length() == capacity;
 }
 
-namespace {
 
 Handle<FixedArray> EnsureSpaceInFixedArray(Handle<FixedArray> array,
                                            int length) {
@@ -10263,7 +10234,6 @@ Handle<FixedArray> EnsureSpaceInFixedArray(Handle<FixedArray> array,
   return array;
 }
 
-}  // namespace
 
 // static
 Handle<ArrayList> ArrayList::EnsureSpace(Handle<ArrayList> array, int length) {
@@ -10593,7 +10563,6 @@ MaybeHandle<String> Name::ToFunctionName(Handle<Name> name,
   return builder.Finish();
 }
 
-namespace {
 
 bool AreDigits(const uint8_t* s, int from, int to) {
   for (int i = from; i < to; i++) {
@@ -10615,8 +10584,6 @@ int ParseDecimalInteger(const uint8_t* s, int from, int to) {
 
   return d;
 }
-
-}  // namespace
 
 
 // static
@@ -11564,7 +11531,6 @@ Object* String::IndexOf(Isolate* isolate, Handle<Object> receiver,
       String::IndexOf(isolate, receiver_string, search_string, index));
 }
 
-namespace {
 
 template <typename T>
 int SearchString(Isolate* isolate, String::FlatContent receiver_content,
@@ -11577,7 +11543,6 @@ int SearchString(Isolate* isolate, String::FlatContent receiver_content,
                       start_index);
 }
 
-}  // namespace
 
 int String::IndexOf(Isolate* isolate, Handle<String> receiver,
                     Handle<String> search, int start_index) {
@@ -11782,7 +11747,6 @@ MaybeHandle<String> String::GetSubstitution(Isolate* isolate, Match* match,
   UNREACHABLE();
 }
 
-namespace {  // for String.Prototype.lastIndexOf
 
 template <typename schar, typename pchar>
 int StringMatchBackwards(Vector<const schar> subject,
@@ -11817,7 +11781,6 @@ int StringMatchBackwards(Vector<const schar> subject,
   return -1;
 }
 
-}  // namespace
 
 Object* String::LastIndexOf(Isolate* isolate, Handle<Object> receiver,
                             Handle<Object> search, Handle<Object> position) {
@@ -12170,8 +12133,6 @@ int Map::Hash() {
 }
 
 
-namespace {
-
 bool CheckEquivalent(const Map* first, const Map* second) {
   return first->GetConstructor() == second->GetConstructor() &&
          first->prototype() == second->prototype() &&
@@ -12182,7 +12143,6 @@ bool CheckEquivalent(const Map* first, const Map* second) {
          first->has_hidden_prototype() == second->has_hidden_prototype();
 }
 
-}  // namespace
 
 bool Map::EquivalentToForTransition(const Map* other) const {
   if (!CheckEquivalent(this, other)) return false;
@@ -12690,7 +12650,6 @@ Handle<Object> CacheInitialJSArrayMaps(
   return initial_map;
 }
 
-namespace {
 
 void SetInstancePrototype(Isolate* isolate, Handle<JSFunction> function,
                           Handle<JSReceiver> value) {
@@ -12742,7 +12701,6 @@ void SetInstancePrototype(Isolate* isolate, Handle<JSFunction> function,
   }
 }
 
-}  // anonymous namespace
 
 void JSFunction::SetPrototype(Handle<JSFunction> function,
                               Handle<Object> value) {
@@ -12800,7 +12758,6 @@ void JSFunction::SetInitialMap(Handle<JSFunction> function, Handle<Map> map,
 
 
 #ifdef DEBUG
-namespace {
 
 bool CanSubclassHaveInobjectProperties(InstanceType instance_type) {
   switch (instance_type) {
@@ -12867,7 +12824,6 @@ bool CanSubclassHaveInobjectProperties(InstanceType instance_type) {
   }
 }
 
-}  // namespace
 #endif
 
 
@@ -13069,7 +13025,6 @@ bool JSFunction::SetName(Handle<JSFunction> function, Handle<Name> name,
   return true;
 }
 
-namespace {
 
 char const kNativeCodeSource[] = "function () { [native code] }";
 
@@ -13083,8 +13038,6 @@ Handle<String> NativeCodeFunctionSourceString(
   builder.AppendCString("() { [native code] }");
   return builder.Finish().ToHandleChecked();
 }
-
-}  // namespace
 
 
 // static
@@ -13246,7 +13199,6 @@ bool Script::GetPositionInfo(Handle<Script> script, int position,
 
 bool Script::IsUserJavaScript() { return type() == Script::TYPE_NORMAL; }
 
-namespace {
 bool GetPositionInfoSlow(const Script* script, int position,
                          Script::PositionInfo* info) {
   if (!script->source()->IsString()) return false;
@@ -13271,7 +13223,6 @@ bool GetPositionInfoSlow(const Script* script, int position,
   }
   return false;
 }
-}  // namespace
 
 #define SMI_VALUE(x) (Smi::ToInt(x))
 bool Script::GetPositionInfo(int position, PositionInfo* info,
@@ -14077,7 +14028,6 @@ void Code::ClearInlineCaches() {
   }
 }
 
-namespace {
 template <typename Code>
 void SetStackFrameCacheCommon(Handle<Code> code,
                               Handle<UnseededNumberDictionary> cache) {
@@ -14094,7 +14044,6 @@ void SetStackFrameCacheCommon(Handle<Code> code,
           table, cache);
   code->set_source_position_table(*table_with_cache);
 }
-}  // namespace
 
 // static
 void AbstractCode::SetStackFrameCache(Handle<AbstractCode> abstract_code,
@@ -14106,7 +14055,6 @@ void AbstractCode::SetStackFrameCache(Handle<AbstractCode> abstract_code,
   }
 }
 
-namespace {
 template <typename Code>
 void DropStackFrameCacheCommon(Code* code) {
   i::Object* maybe_table = code->source_position_table();
@@ -14116,7 +14064,6 @@ void DropStackFrameCacheCommon(Code* code) {
       i::SourcePositionTableWithFrameCache::cast(maybe_table)
           ->source_position_table());
 }
-}  // namespace
 
 void AbstractCode::DropStackFrameCache() {
   if (IsCode()) {
@@ -14437,7 +14384,6 @@ int DeoptimizationInputData::TrampolinePcToReturnPc(int pc_offset) {
 
 #ifdef ENABLE_DISASSEMBLER
 
-namespace {
 void print_pc(std::ostream& os, int pc) {
   if (pc == -1) {
     os << "NA";
@@ -14445,7 +14391,6 @@ void print_pc(std::ostream& os, int pc) {
     os << std::hex << pc << std::dec;
   }
 }
-}  // anonymous namespace
 
 void DeoptimizationInputData::DeoptimizationInputDataPrint(
     std::ostream& os) {  // NOLINT
@@ -16115,7 +16060,6 @@ const char* JSPromise::Status(int status) {
   UNREACHABLE();
 }
 
-namespace {
 
 JSRegExp::Flags RegExpFlagsFromString(Handle<String> flags, bool* success) {
   JSRegExp::Flags value = JSRegExp::kNone;
@@ -16157,8 +16101,6 @@ JSRegExp::Flags RegExpFlagsFromString(Handle<String> flags, bool* success) {
   *success = true;
   return value;
 }
-
-}  // namespace
 
 
 // static
@@ -16761,7 +16703,6 @@ template int
 Dictionary<SeededNumberDictionary,
            SeededNumberDictionaryShape>::NumberOfEnumerableProperties();
 
-namespace {
 
 bool CanonicalNumericIndexString(Isolate* isolate, Handle<Object> s,
                                  Handle<Object>* index) {
@@ -16782,7 +16723,6 @@ bool CanonicalNumericIndexString(Isolate* isolate, Handle<Object> s,
   return true;
 }
 
-}  // anonymous namespace
 
 // ES#sec-integer-indexed-exotic-objects-defineownproperty-p-desc
 // static
@@ -17068,7 +17008,6 @@ void StringTable::EnsureCapacityForDeserialization(Isolate* isolate,
   isolate->heap()->SetRootStringTable(*table);
 }
 
-namespace {
 
 template <class StringClass>
 void MigrateExternalStringResource(Isolate* isolate, String* from, String* to) {
@@ -17124,7 +17063,6 @@ void MakeStringThin(String* string, String* internalized, Isolate* isolate) {
   }
 }
 
-}  // namespace
 
 Handle<String> StringTable::LookupString(Isolate* isolate,
                                          Handle<String> string) {
@@ -17185,7 +17123,6 @@ Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
   return Handle<String>::cast(string);
 }
 
-namespace {
 
 class StringTableNoAllocateKey : public StringTableKey {
  public:
@@ -17301,7 +17238,6 @@ class StringTableNoAllocateKey : public StringTableKey {
   };
 };
 
-}  // namespace
 
 // static
 Object* StringTable::LookupStringIfExists_NoAllocate(String* string) {
@@ -17397,7 +17333,6 @@ Handle<Object> CompilationCacheTable::Lookup(Handle<String> src,
   return Handle<Object>(get(index + 1), isolate);
 }
 
-namespace {
 
 const int kLiteralEntryLength = 2;
 const int kLiteralInitialLength = 2;
@@ -17506,7 +17441,6 @@ Cell* SearchLiteralsMap(CompilationCacheTable* cache, int cache_entry,
   return result;
 }
 
-}  // namespace
 
 InfoVectorPair CompilationCacheTable::LookupScript(Handle<String> src,
                                                    Handle<Context> context,
@@ -19085,7 +19019,6 @@ void JSDate::SetCachedFields(int64_t local_time_ms, DateCache* date_cache) {
   set_sec(Smi::FromInt(sec), SKIP_WRITE_BARRIER);
 }
 
-namespace {
 
 Script* ScriptFromJSValue(Object* in) {
   DCHECK(in->IsJSValue());
@@ -19094,7 +19027,6 @@ Script* ScriptFromJSValue(Object* in) {
   return Script::cast(jsvalue->value());
 }
 
-}  // namespace
 
 int JSMessageObject::GetLineNumber() const {
   if (start_position() == -1) return Message::kNoLineNumberInfo;
@@ -19218,13 +19150,11 @@ void JSArrayBuffer::Setup(Handle<JSArrayBuffer> array_buffer, Isolate* isolate,
   }
 }
 
-namespace {
 
 inline int ConvertToMb(size_t size) {
   return static_cast<int>(size / static_cast<size_t>(MB));
 }
 
-}  // namespace
 
 bool JSArrayBuffer::SetupAllocatingData(Handle<JSArrayBuffer> array_buffer,
                                         Isolate* isolate,
@@ -19519,7 +19449,6 @@ MaybeHandle<Object> JSModuleNamespace::GetExport(Handle<String> name) {
   return value;
 }
 
-namespace {
 
 struct ModuleHandleHash {
   V8_INLINE size_t operator()(Handle<Module> module) const {
@@ -19583,7 +19512,6 @@ class UnorderedStringMap
                 zone)) {}
 };
 
-}  // anonymous namespace
 
 class Module::ResolveSet
     : public std::unordered_map<
@@ -19607,7 +19535,6 @@ class Module::ResolveSet
   Zone* zone_;
 };
 
-namespace {
 
 int ExportIndex(int cell_index) {
   DCHECK_EQ(ModuleDescriptor::GetCellIndexKind(cell_index),
@@ -19621,7 +19548,6 @@ int ImportIndex(int cell_index) {
   return -cell_index - 1;
 }
 
-}  // anonymous namespace
 
 void Module::CreateIndirectExport(Handle<Module> module, Handle<String> name,
                                   Handle<ModuleInfoEntry> entry) {
@@ -20200,7 +20126,6 @@ MaybeHandle<Object> Module::Evaluate(Handle<Module> module,
       isolate);
 }
 
-namespace {
 
 void FetchStarExports(Handle<Module> module, Zone* zone,
                       UnorderedModuleSet* visited) {
@@ -20274,7 +20199,6 @@ void FetchStarExports(Handle<Module> module, Zone* zone,
   module->set_exports(*exports);
 }
 
-}  // anonymous namespace
 
 Handle<JSModuleNamespace> Module::GetModuleNamespace(Handle<Module> module,
                                                      int module_request) {
