@@ -22,6 +22,30 @@
       "revId": "c2e54a19bbe7927769d198a718c52f8d0e27d190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61badf26_b7b20abb",
+        "filename": "src/interpreter/bytecode-register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-03T09:20:20Z",
+      "side": 1,
+      "message": "It\u0027s because of base::OS::Abort() used within  DISALLOW_NEW_AND_DELETE();",
+      "parentUuid": "e06e89f5_a2270bd0",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "c2e54a19bbe7927769d198a718c52f8d0e27d190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
