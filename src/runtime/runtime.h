@@ -304,6 +304,7 @@ namespace internal {
   F(ThrowCalledOnNullOrUndefined, 1, 1)                              \
   F(ThrowConstructedNonConstructable, 1, 1)                          \
   F(ThrowConstructorReturnedNonObject, 0, 1)                         \
+  F(ThrowFunctionPrototypeCallNoContext, 1, 1)                       \
   F(ThrowGeneratorRunning, 0, 1)                                     \
   F(ThrowIllegalInvocation, 0, 1)                                    \
   F(ThrowIncompatibleMethodReceiver, 2, 1)                           \
