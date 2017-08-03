@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "952d3906_64776a30",
+        "filename": "src/conversions-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-03T14:11:45Z",
+      "side": 1,
+      "message": "there is a std::isnan",
+      "revId": "31e8e3e74a6267d5dc39842b84685e3005a5816d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f291db48_73ece657",
+        "filename": "src/conversions-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-03T14:11:45Z",
+      "side": 1,
+      "message": "There are some tricky rounding issues with \u003c\u003d. PTAL at src/wasm/wasm-external-refs.cc for float64_to_int64 and friends. Probably needs to be pulled up to a common place.",
+      "revId": "31e8e3e74a6267d5dc39842b84685e3005a5816d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
