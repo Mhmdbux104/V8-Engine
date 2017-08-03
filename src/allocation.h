@@ -34,13 +34,12 @@ class V8_EXPORT_PRIVATE Malloced {
 
 template <typename T>
 T* NewArray(size_t size) {
-  T* result = new (std::nothrow) T[size];
-  if (result == nullptr) {
+  int retries = 0;
+  while (true) {
+    T* result = new T[size];
+    if (result != nullptr || retries++ == 1) return result;
     V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
-    result = new (std::nothrow) T[size];
-    if (result == nullptr) FatalProcessOutOfMemory("NewArray");
   }
-  return result;
 }
 
 template <typename T>
