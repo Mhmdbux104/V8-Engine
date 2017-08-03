@@ -1697,7 +1697,8 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // 4. Call the callable.
   // Since we did not create a frame for Function.prototype.call() yet,
   // we use a normal Call builtin here.
-  __ Jump(masm->isolate()->builtins()->Call(), RelocInfo::CODE_TARGET);
+  __ Jump(BUILTIN_CODE(masm->isolate(), CallFromFunctionPrototypeCall),
+          RelocInfo::CODE_TARGET);
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
@@ -2667,8 +2668,10 @@ void Builtins::Generate_CallBoundFunctionImpl(MacroAssembler* masm) {
           RelocInfo::CODE_TARGET);
 }
 
-// static
-void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
+namespace {
+
+void Generate_CallHelper(MacroAssembler* masm, ConvertReceiverMode mode,
+                         bool is_function_prototype_call) {
   // ----------- S t a t e -------------
   //  -- rax : the number of arguments (not including the receiver)
   //  -- rdi : the target to call (can be any Object)
@@ -2711,8 +2714,22 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ Push(rdi);
-    __ CallRuntime(Runtime::kThrowCalledNonCallable);
+    if (is_function_prototype_call) {
+      __ CallRuntime(Runtime::kThrowFunctionPrototypeCallNoContext);
+    } else {
+      __ CallRuntime(Runtime::kThrowCalledNonCallable);
+    }
   }
+}
+
+}  // namespace
+
+void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
+  Generate_CallHelper(masm, mode, false);
+}
+
+void Builtins::Generate_CallFromFunctionPrototypeCall(MacroAssembler* masm) {
+  Generate_CallHelper(masm, ConvertReceiverMode::kAny, true);
 }
 
 // static
