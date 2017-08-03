@@ -18920,7 +18920,7 @@ double JSDate::CurrentTimeValue(Isolate* isolate) {
   // the OS time.
   return Floor(FLAG_verify_predictable
                    ? isolate->heap()->MonotonicallyIncreasingTimeInMs()
-                   : base::OS::TimeCurrentMillis());
+                   : isolate->heap()->CurrentClockTimeInMs());
 }
 
 

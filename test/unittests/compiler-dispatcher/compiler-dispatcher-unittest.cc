@@ -160,6 +160,8 @@ class MockPlatform : public v8::Platform {
     return time_;
   }
 
+  double CurrentClockTime() override { return time_; }
+
   v8::TracingController* GetTracingController() override {
     return tracing_controller_;
   }

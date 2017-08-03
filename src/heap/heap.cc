@@ -4769,6 +4769,10 @@ double Heap::MonotonicallyIncreasingTimeInMs() {
          static_cast<double>(base::Time::kMillisecondsPerSecond);
 }
 
+double Heap::CurrentClockTimeInMs() {
+  return V8::GetCurrentPlatform()->CurrentClockTime() *
+         static_cast<double>(base::Time::kMillisecondsPerSecond);
+}
 
 bool Heap::IdleNotification(int idle_time_in_ms) {
   return IdleNotification(
