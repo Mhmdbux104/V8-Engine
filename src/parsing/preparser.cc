@@ -383,6 +383,57 @@ PreParser::LazyParsingResult PreParser::ParseStatementListAndLogFunction(
   return kLazyParsingComplete;
 }
 
+PreParserStatement PreParser::BuildParameterInitializationBlock(
+    const PreParserFormalParameters& parameters, bool* ok) {
+  if (FLAG_experimental_preparser_scope_analysis && !parameters.is_simple &&
+      scope()->calls_eval()) {
+    DCHECK_NOT_NULL(produced_preparsed_scope_data_);
+    // We cannot replicate the Scope structure constructed by the Parser,
+    // because we've lost information whether each individual parameter was
+    // simple or not. Give up trying to produce data to skip inner functions.
+    if (produced_preparsed_scope_data_->parent_data() != nullptr) {
+      // Lazy parsing started before the current function; the function which
+      // cannot contain skippable functions is the parent function. (Its inner
+      // functions cannot either; they are implicitly bailed out.)
+      produced_preparsed_scope_data_->parent_data()->Bailout();
+    } else {
+      // Lazy parsing started at the current function; it cannot contain
+      // skippable functions.
+      produced_preparsed_scope_data_->Bailout();
+    }
+  }
+
+  return PreParserStatement::Default();
+}
+
+void PreParser::DeclareArrowFunctionFormalParameters(
+    PreParserFormalParameters* parameters, PreParserExpression params,
+    const Scanner::Location& params_loc, Scanner::Location* duplicate_loc,
+    bool* ok) {
+  // TODO(wingo): Detect duplicated identifiers in paramlists.  Detect
+  // parameter lists that are too long.
+  if (track_unresolved_variables_) {
+    DCHECK(FLAG_lazy_inner_functions);
+    if (FLAG_experimental_preparser_scope_analysis && !parameters->is_simple &&
+        scope()->inner_scope_calls_eval()) {
+      DCHECK_NOT_NULL(produced_preparsed_scope_data_);
+      // We cannot replicate the Scope structure constructed by the Parser,
+      // because we've lost information about the structure of the expression
+      // which is really the parameter list. Give up trying to produce data to
+      // skip inner functions for the function which contains the arrow
+      // function. produced_preparsed_scope_data_ is the related data, since we
+      // haven't yet entered the arrow function.
+      produced_preparsed_scope_data_->Bailout();
+    }
+
+    if (params.variables_ != nullptr) {
+      for (auto variable : *params.variables_) {
+        parameters->scope->DeclareVariableName(variable->raw_name(), VAR);
+      }
+    }
+  }
+}
+
 PreParserExpression PreParser::ExpressionFromIdentifier(
     PreParserIdentifier name, int start_position, InferName infer) {
   VariableProxy* proxy = nullptr;
