@@ -22,6 +22,30 @@
       "revId": "45cc47a0234acb22ce36d2ca6db7bbad91a9ff38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83865bc_5103d087",
+        "filename": "test/unittests/base/template-utils-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-03T15:56:46Z",
+      "side": 1,
+      "message": "They are not exactly the same, but the differences are very subtle. The style guide allows both: https://google.github.io/styleguide/cppguide.html#Braced_Initializer_List\n\nHere is some discussion around them: https://stackoverflow.com/questions/18222926/why-is-list-initialization-using-curly-braces-better-than-the-alternatives",
+      "parentUuid": "1c5bd05a_f7f086ab",
+      "range": {
+        "startLine": 28,
+        "startChar": 29,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "45cc47a0234acb22ce36d2ca6db7bbad91a9ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
