@@ -531,6 +531,9 @@ class ModuleDecoder : public Decoder {
                                FLAG_wasm_max_table_size, &table->min_size,
                                &table->has_max, FLAG_wasm_max_table_size,
                                &table->max_size);
+      for(size_t i = 0; i < module_->signatures.size(); ++i) {
+        table->map.FindOrInsert(module_->signatures[i]);
+      }
     }
   }
 
