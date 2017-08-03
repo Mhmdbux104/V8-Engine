@@ -947,6 +947,8 @@ class Heap {
   // Returns whether SetUp has been called.
   bool HasBeenSetUp();
 
+  bool in_teardown() const { return in_teardown_; }
+
   // ===========================================================================
   // Getters for spaces. =======================================================
   // ===========================================================================
@@ -2393,6 +2395,8 @@ class Heap {
   LocalEmbedderHeapTracer* local_embedder_heap_tracer_;
 
   bool fast_promotion_mode_;
+
+  bool in_teardown_;
 
   // Used for testing purposes.
   bool force_oom_;
