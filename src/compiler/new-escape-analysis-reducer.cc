@@ -61,10 +61,11 @@ Reduction NewEscapeAnalysisReducer::Reduce(Node* node) {
   if (Node* replacement = analysis_result().GetReplacementOf(node)) {
     DCHECK(node->opcode() != IrOpcode::kAllocate &&
            node->opcode() != IrOpcode::kFinishRegion);
-    RelaxEffectsAndControls(node);
     if (replacement != jsgraph()->Dead()) {
       replacement = MaybeGuard(node, replacement);
     }
+    TRACE("replacing %s#%d with %s#%d\n", node->op()->mnemonic(), node->id(),
+          replacement->op()->mnemonic(), replacement->id());
     RelaxEffectsAndControls(node);
     return Replace(replacement);
   }
@@ -161,13 +162,17 @@ Node* NewEscapeAnalysisReducer::ReduceDeoptState(Node* node, Node* effect,
     if (deduplicator->SeenBefore(vobject)) {
       return ObjectIdNode(vobject);
     } else {
+      TRACE("Creating ObjectState for id %i:\n", vobject->id());
       std::vector<Node*> inputs;
       for (int offset = 0; offset < vobject->size(); offset += kPointerSize) {
         Node* field =
             analysis_result().GetVirtualObjectField(vobject, offset, effect);
         CHECK_NOT_NULL(field);
         if (field != jsgraph()->Dead()) {
-          inputs.push_back(ReduceDeoptState(field, effect, deduplicator));
+          Node* input = ReduceDeoptState(field, effect, deduplicator);
+          inputs.push_back(input);
+          TRACE("  offset %i: %s#%d\n", offset, input->op()->mnemonic(),
+                input->id());
         }
       }
       int num_inputs = static_cast<int>(inputs.size());
@@ -175,7 +180,9 @@ Node* NewEscapeAnalysisReducer::ReduceDeoptState(Node* node, Node* effect,
           &node_cache_,
           jsgraph()->common()->ObjectState(vobject->id(), num_inputs),
           num_inputs, &inputs.front(), NodeProperties::GetType(node));
-      return new_node.Get();
+      Node* result = new_node.Get();
+      TRACE("result: %s#%d\n", result->op()->mnemonic(), result->id());
+      return result;
     }
   } else {
     return node;
