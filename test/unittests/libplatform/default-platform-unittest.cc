@@ -30,6 +30,7 @@ class DefaultPlatformWithMockTime : public DefaultPlatform {
   DefaultPlatformWithMockTime()
       : DefaultPlatform(IdleTaskSupport::kEnabled), time_(0) {}
   double MonotonicallyIncreasingTime() override { return time_; }
+  double CurrentClockTime() override { return time_; }
   void IncreaseTime(double seconds) { time_ += seconds; }
 
  private:

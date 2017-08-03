@@ -278,6 +278,11 @@ double DefaultPlatform::MonotonicallyIncreasingTime() {
          static_cast<double>(base::Time::kMicrosecondsPerSecond);
 }
 
+double DefaultPlatform::CurrentClockTime() {
+  return base::OS::TimeCurrentMillis() /
+         static_cast<double>(base::Time::kMillisecondsPerSecond);
+}
+
 TracingController* DefaultPlatform::GetTracingController() {
   return tracing_controller_.get();
 }

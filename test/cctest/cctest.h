@@ -664,6 +664,10 @@ class TestPlatform : public v8::Platform {
     return old_platform_->MonotonicallyIncreasingTime();
   }
 
+  double CurrentClockTime() override {
+    return old_platform_->CurrentClockTime();
+  }
+
   void CallIdleOnForegroundThread(v8::Isolate* isolate,
                                   v8::IdleTask* task) override {
     old_platform_->CallIdleOnForegroundThread(isolate, task);
