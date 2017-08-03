@@ -94,6 +94,30 @@
       "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69071c5_5cdf3b7e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-03T14:23:56Z",
+      "side": 1,
+      "message": "Yes, we do it during decoding, which calls the graph builder methods (this one in particular).",
+      "parentUuid": "a23c26d8_185f0c95",
+      "range": {
+        "startLine": 2327,
+        "startChar": 52,
+        "endLine": 2327,
+        "endChar": 64
+      },
+      "revId": "d2c57cd7eca67d5c2bb4fb6a0674739dd7aa1263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
