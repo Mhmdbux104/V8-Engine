@@ -46,6 +46,30 @@
       "revId": "8041dbd8a38d61367f06eb1339d9ed81f26b48c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03de8a56_205c201d",
+        "filename": "src/compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-03T11:44:44Z",
+      "side": 1,
+      "message": "Really not a huge fan of the factory method. Especially because some places used the constructors and others use the factory method now. We were in exactly this situation years ago and it is not a fond memory.\n\nRoss seems to be separating the constructor for optimized code from the constructor for unoptimized code in another CL, would it be possible to move the call to {CompilationInfo::SetOptimizing} into the constructor after his CL?\n\nhttps://chromium-review.googlesource.com/c/598908/5/src/compilation-info.h",
+      "parentUuid": "44326fac_4f365f02",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "8041dbd8a38d61367f06eb1339d9ed81f26b48c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
