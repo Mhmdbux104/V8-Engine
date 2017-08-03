@@ -2498,9 +2498,11 @@ void Isolate::Deinit() {
   delete compiler_dispatcher_;
   compiler_dispatcher_ = nullptr;
 
+  // Tearing down heap might still spawn cancelable tasks.
+  heap_.TearDown();
+
   cancelable_task_manager()->CancelAndWait();
 
-  heap_.TearDown();
   logger_->TearDown();
 
   delete interpreter_;
