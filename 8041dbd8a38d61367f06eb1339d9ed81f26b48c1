@@ -22,6 +22,30 @@
       "revId": "8041dbd8a38d61367f06eb1339d9ed81f26b48c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44326fac_4f365f02",
+        "filename": "src/compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-03T11:04:35Z",
+      "side": 1,
+      "message": "I could add other static constructors for consistency?",
+      "parentUuid": "40e3a3a3_a987255b",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "8041dbd8a38d61367f06eb1339d9ed81f26b48c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
