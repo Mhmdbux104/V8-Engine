@@ -17,6 +17,9 @@
 #include "unicode/calendar.h"
 #include "unicode/gregocal.h"
 #include "unicode/timezone.h"
+#ifdef V8_OS_POSIX
+#include "unicode/tznames.h"
+#endif
 #include "unicode/ustring.h"
 #include "unicode/uvernum.h"
 #include "unicode/uversion.h"
@@ -356,7 +359,15 @@ MUST_USE_RESULT Object* ConvertCase(Handle<String> s, bool is_upper,
   return is_upper ? ConvertToUpper(s, isolate) : ConvertToLower(s, isolate);
 }
 
-ICUTimezoneCache::ICUTimezoneCache() : timezone_(nullptr) { Clear(); }
+ICUTimezoneCache::ICUTimezoneCache() : timezone_(nullptr) {
+  Clear();
+#ifdef V8_OS_POSIX
+  UErrorCode status = U_ZERO_ERROR;
+  timezone_short_names_.reset(
+      icu::TimeZoneNames::createTZDBInstance(icu::Locale::getRoot(), status));
+  DCHECK(U_SUCCESS(status));
+#endif
+}
 
 ICUTimezoneCache::~ICUTimezoneCache() { Clear(); }
 
@@ -365,7 +376,16 @@ const char* ICUTimezoneCache::LocalTimezone(double time_ms) {
   char* name = is_dst ? dst_timezone_name_ : timezone_name_;
   if (name[0] == '\0') {
     icu::UnicodeString result;
+#ifdef V8_OS_POSIX
+    icu::UnicodeString zone_id;
+    // getTimeZoneDisplayName() just returns an empty string with a
+    // TZDBInstance.
+    timezone_short_names_->getDisplayName(
+        GetTimeZone()->getID(zone_id),
+        is_dst ? UTZNM_SHORT_DAYLIGHT : UTZNM_SHORT_STANDARD, time_ms, result);
+#else
     GetTimeZone()->getDisplayName(is_dst, icu::TimeZone::LONG, result);
+#endif
     result += '\0';
 
     icu::CheckedArrayByteSink byte_sink(name, kMaxTimezoneChars);
