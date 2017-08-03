@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "baa80acb_12405cc3",
+        "filename": "src/conversions-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-08-03T14:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "952d3906_64776a30",
+      "revId": "31e8e3e74a6267d5dc39842b84685e3005a5816d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f291db48_73ece657",
         "filename": "src/conversions-inl.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-03T14:11:45Z",
       "side": 1,
       "message": "There are some tricky rounding issues with \u003c\u003d. PTAL at src/wasm/wasm-external-refs.cc for float64_to_int64 and friends. Probably needs to be pulled up to a common place.",
+      "revId": "31e8e3e74a6267d5dc39842b84685e3005a5816d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee27b48e_1014da35",
+        "filename": "src/conversions-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119504
+      },
+      "writtenOn": "2017-08-03T14:29:26Z",
+      "side": 1,
+      "message": "Took a look, but fortunately these issues don\u0027t matter here since we don\u0027t need to detect overflow, just saturate.",
+      "parentUuid": "f291db48_73ece657",
       "revId": "31e8e3e74a6267d5dc39842b84685e3005a5816d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
