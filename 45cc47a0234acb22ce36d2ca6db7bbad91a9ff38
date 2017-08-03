@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c5bd05a_f7f086ab",
+        "filename": "test/unittests/base/template-utils-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-03T15:18:47Z",
+      "side": 1,
+      "message": "Just out of curiosity: Are there any upsides/downsides of writing \nstd::array\u003cint, 3\u003e expected \u003d {1, 4, 7};",
+      "range": {
+        "startLine": 28,
+        "startChar": 29,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "45cc47a0234acb22ce36d2ca6db7bbad91a9ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
