@@ -5,8 +5,6 @@
 #ifndef V8_WASM_SIGNATURE_MAP_H_
 #define V8_WASM_SIGNATURE_MAP_H_
 
-#include <map>
-
 #include "src/signature.h"
 #include "src/wasm/wasm-opcodes.h"
 
@@ -22,25 +20,21 @@ class V8_EXPORT_PRIVATE SignatureMap {
   // Allow default construction and move construction (because we have vectors
   // of objects containing SignatureMaps), but disallow copy or assign. It's
   // too easy to get security bugs by accidentally updating a copy of the map.
-  SignatureMap();
+  SignatureMap() = default;
   SignatureMap(SignatureMap&&) = default;
-
-  // Gets the index for a signature, assigning a new index if necessary.
-  uint32_t FindOrInsert(FunctionSig* sig);
-
+  void Init(const std::vector<FunctionSig*>& signatures);
   // Gets the index for a signature, returning {-1} if not found.
   int32_t Find(FunctionSig* sig) const;
+  bool IsInitialized() const { return initialized_; }
+  size_t Size() const { return buckets_.size(); }
 
  private:
   // TODO(wasm): use a hashmap instead of an ordered map?
   struct CompareFunctionSigs {
     bool operator()(FunctionSig* a, FunctionSig* b) const;
   };
-  uint32_t next_ = 0;
-  // TODO(wasm): performance-critical, replace with a reader-writer lock
-  std::unique_ptr<base::Mutex> mutex_;
-  std::map<FunctionSig*, uint32_t, CompareFunctionSigs> map_;
-
+  bool initialized_ = false;
+  std::vector<FunctionSig*> buckets_;
   DISALLOW_COPY_AND_ASSIGN(SignatureMap);
 };
 

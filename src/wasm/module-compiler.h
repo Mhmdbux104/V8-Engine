@@ -184,14 +184,13 @@ class ModuleCompiler {
 
 class JSToWasmWrapperCache {
  public:
+  explicit JSToWasmWrapperCache(wasm::WasmModule* module);
   Handle<Code> CloneOrCompileJSToWasmWrapper(Isolate* isolate,
-                                             wasm::WasmModule* module,
                                              Handle<Code> wasm_code,
                                              uint32_t index);
 
  private:
-  // sig_map_ maps signatures to an index in code_cache_.
-  wasm::SignatureMap sig_map_;
+  wasm::WasmModule* module_;
   std::vector<Handle<Code>> code_cache_;
 };
 

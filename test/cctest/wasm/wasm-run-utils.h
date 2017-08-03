@@ -258,7 +258,6 @@ class TestingModule : public ModuleEnv {
     table.has_max = true;
     for (uint32_t i = 0; i < table_size; ++i) {
       table.values.push_back(function_indexes[i]);
-      table.map.FindOrInsert(module_.functions[function_indexes[i]].sig);
     }
 
     instance->function_tables.push_back(
@@ -277,7 +276,8 @@ class TestingModule : public ModuleEnv {
       int table_size = static_cast<int>(table.values.size());
       for (int j = 0; j < table_size; j++) {
         WasmFunction& function = module_.functions[table.values[j]];
-        signature_table->set(j, Smi::FromInt(table.map.Find(function.sig)));
+        signature_table->set(
+            j, Smi::FromInt(module_.canonical_signatures.Find(function.sig)));
         function_table->set(j, *instance->function_code[function.func_index]);
       }
     }
@@ -676,6 +676,9 @@ class WasmRunnerBase : public HandleAndZoneScope {
   void Build(const byte* start, const byte* end) {
     CHECK(!compiled_);
     compiled_ = true;
+    if (!module_.module->canonical_signatures.IsInitialized()) {
+      module_.module->canonical_signatures.Init(module_.module->signatures);
+    }
     functions_[0]->Build(start, end);
   }
 
