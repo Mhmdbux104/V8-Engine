@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e6b6e48_1f574bdd",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-03T13:15:08Z",
+      "side": 1,
+      "message": "Name for error thrower looks like cut and paste here.",
+      "revId": "3deff9ea6c028fef628d110c66139ae7d1735a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
