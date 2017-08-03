@@ -5094,6 +5094,9 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
 
   // Parsed expression statement, followed by semicolon.
   ExpectSemicolon(CHECK_OK);
+  if (labels != nullptr) {
+    impl()->CountUsage(v8::Isolate::kLabeledExpressionStatement);
+  }
   return factory()->NewExpressionStatement(expr, pos);
 }
 
