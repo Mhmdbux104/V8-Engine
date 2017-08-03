@@ -255,6 +255,29 @@
     },
     {
       "key": {
+        "uuid": "16181e63_a7f264c1",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-03T22:38:57Z",
+      "side": 1,
+      "message": "Can this (and TO_STRING_LITERAL) be #undef\u0027ed after the definition of CAST, or would that break CAST?",
+      "range": {
+        "startLine": 455,
+        "startChar": 1,
+        "endLine": 455,
+        "endChar": 17
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3500ad48_deda71e9",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 15
