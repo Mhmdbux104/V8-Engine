@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c40763c_9c4d14f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-08-03T13:21:30Z",
+      "side": 1,
+      "message": "Why the -?\n\"not needed\" or \"incorrect\"?\nCan you break at 80 characters so the messages fits nicely?\nProduce garbage or run garbage collection?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "faf8e1b281bd7f22e263c587f5d2679bdc9ca7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
