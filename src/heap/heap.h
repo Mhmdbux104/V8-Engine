@@ -801,6 +801,7 @@ class Heap {
                               void* data);
 
   double MonotonicallyIncreasingTimeInMs();
+  double CurrentClockTimeInMs();
 
   void RecordStats(HeapStats* stats, bool take_snapshot = false);
 
