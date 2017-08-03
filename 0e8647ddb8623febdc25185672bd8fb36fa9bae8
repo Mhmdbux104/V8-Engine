@@ -508,6 +508,24 @@
     },
     {
       "key": {
+        "uuid": "caa36aad_270b9638",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-03T00:33:10Z",
+      "side": 1,
+      "message": "Actually, after chatting with ahaas@, wire_bytes are not only optional, but not needed by the \ncompiler - because streaming compilation can\u0027t assume their presence. Decided to pass them \nexplicitly for now, where needed. Likely we may be able to do better than that, but I\u0027d wait\nfor streaming compilation to land first.",
+      "parentUuid": "9b9e13a6_955c8aa9",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c50e1a6_fac4a645",
         "filename": "test/cctest/wasm/wasm-run-utils.h",
         "patchSetId": 6
