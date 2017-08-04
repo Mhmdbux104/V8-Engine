@@ -1060,8 +1060,16 @@ void AccessorAssembler::ExtendPropertiesBackingStore(Node* object,
 
   ParameterMode mode = OptimalParameterMode();
 
+  // Properties is either EmptyFixedArray, Smi, or a PropertyArray.
   Node* properties = LoadProperties(object);
-  Node* length = TaggedToParameter(LoadPropertyArrayLength(properties), mode);
+  Node* length_and_hash_int32 = SelectConstant(
+      TaggedIsSmi(properties), Int32Constant(0),
+      LoadAndUntagToWord32ObjectField(properties, PropertyArray::kLengthOffset),
+      MachineRepresentation::kWord32);
+  Node* length_int32 = Word32And(length_and_hash_int32,
+                                 Int32Constant(PropertyArray::kLengthMask));
+  Node* length = mode == SMI_PARAMETERS ? SmiFromWord32(length_int32)
+                                        : ChangeInt32ToIntPtr(length_int32);
 
   // Previous property deletion could have left behind unused backing store
   // capacity even for a map that think it doesn't have any unused fields.
@@ -1095,7 +1103,15 @@ void AccessorAssembler::ExtendPropertiesBackingStore(Node* object,
   CopyPropertyArrayValues(properties, new_properties, length,
                           SKIP_WRITE_BARRIER, mode);
 
-  // TODO(gsathya): Update hash code here.
+  Node* masked_hash_int32 =
+      Word32And(length_and_hash_int32, Int32Constant(JSReceiver::kHashMask));
+  Node* new_capacity_int32 = mode == SMI_PARAMETERS
+                                 ? SmiToWord32(new_capacity)
+                                 : TruncateWordToWord32(new_capacity);
+  Node* new_length_and_hash_int32 =
+      Word32Or(masked_hash_int32, new_capacity_int32);
+  StoreObjectField(new_properties, PropertyArray::kLengthOffset,
+                   SmiFromWord32(new_length_and_hash_int32));
   StoreObjectField(object, JSObject::kPropertiesOrHashOffset, new_properties);
   Comment("] Extend storage");
   Goto(&done);
