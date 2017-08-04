@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec011655_6b071530",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2923,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-04T11:19:51Z",
+      "side": 1,
+      "message": "We only need to do this if there were int64 params or returns.",
+      "revId": "c2aa0066e9b44ab84f8df9d2c0bb42cdc92acedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
