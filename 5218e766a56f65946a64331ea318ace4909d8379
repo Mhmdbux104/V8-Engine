@@ -37,6 +37,29 @@
     },
     {
       "key": {
+        "uuid": "f2dfc00c_b30d2282",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-04T10:40:21Z",
+      "side": 1,
+      "message": "Is this how you support cctests where we do no patching? Could you add a comment for this?",
+      "range": {
+        "startLine": 2817,
+        "startChar": 26,
+        "endLine": 2817,
+        "endChar": 65
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d4fe457_4665b8f3",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -81,6 +104,30 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f539f25f_680af3c2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-04T10:40:21Z",
+      "side": 1,
+      "message": "The whole Load should eventually be cached, but this has to be done in the SSA environment and will be the next step of the project. Enrico, did you send out your document?",
+      "parentUuid": "7d4fe457_4665b8f3",
+      "range": {
+        "startLine": 2820,
+        "startChar": 17,
+        "endLine": 2820,
+        "endChar": 42
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -307,6 +354,29 @@
     },
     {
       "key": {
+        "uuid": "b4ac92ad_89d2b894",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-04T10:40:21Z",
+      "side": 1,
+      "message": "shouldn\u0027t this always be false here?",
+      "range": {
+        "startLine": 986,
+        "startChar": 11,
+        "endLine": 986,
+        "endChar": 40
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6eee44c7_a401172f",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -351,6 +421,29 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ec9c24d_63cf498f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-04T10:40:21Z",
+      "side": 1,
+      "message": "I think it would be nice to call this variable new_wasm_context_address, similar to the variables in the CodeSpecialization.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 36,
+        "endLine": 1004,
+        "endChar": 56
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

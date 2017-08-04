@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2654932_a18fc3f8",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-04T10:40:21Z",
+      "side": 0,
+      "message": "As discussed offline, keep this test with RelocInfo::WASM_CONTEXT_REFERENCE",
+      "range": {
+        "startLine": 188,
+        "startChar": 34,
+        "endLine": 188,
+        "endChar": 60
+      },
+      "revId": "715a85e2edd747a98d869d1a20bf8c13c9738168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
