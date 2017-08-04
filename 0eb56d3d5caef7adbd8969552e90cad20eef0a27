@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60cccb2e_ebe559ac",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4273,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T07:14:10Z",
+      "side": 1,
+      "message": "Wouldn\u0027t IsAsyncFunction(kind) be more future proof here?",
+      "range": {
+        "startLine": 4273,
+        "startChar": 36,
+        "endLine": 4273,
+        "endChar": 55
+      },
+      "revId": "0eb56d3d5caef7adbd8969552e90cad20eef0a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
