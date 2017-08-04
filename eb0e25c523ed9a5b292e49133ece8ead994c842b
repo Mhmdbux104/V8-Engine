@@ -46,6 +46,30 @@
       "revId": "eb0e25c523ed9a5b292e49133ece8ead994c842b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298f2330_aa0d6533",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5098,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T17:50:10Z",
+      "side": 1,
+      "message": "I think it makes sense to land this as is to get the first numbers, and iterate if needed.",
+      "parentUuid": "282160ac_c791e4fb",
+      "range": {
+        "startLine": 5098,
+        "startChar": 12,
+        "endLine": 5098,
+        "endChar": 22
+      },
+      "revId": "eb0e25c523ed9a5b292e49133ece8ead994c842b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
