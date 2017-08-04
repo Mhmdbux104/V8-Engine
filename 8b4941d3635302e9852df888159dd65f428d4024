@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc27e466_a6246907",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-08-04T08:07:54Z",
+      "side": 1,
+      "message": "I am surprised this works.\n\nI think the offset should be\n\nCode::kKindSpecificFlags2Offset - (Code::kHeaderSize + pc_offset());\n\nBasically you need to subtract (Code::kHeaderSize + pc_offset()) to get to the beginning of the code object, and then add Code::kKindSpecificFlags2Offset to get to the flags.\n\n(kPrologueOffset was wrong.)",
+      "range": {
+        "startLine": 832,
+        "startChar": 2,
+        "endLine": 832,
+        "endChar": 71
+      },
+      "revId": "8b4941d3635302e9852df888159dd65f428d4024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
