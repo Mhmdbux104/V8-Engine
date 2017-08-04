@@ -129,6 +129,12 @@ class TestingModule : public ModuleEnv {
     return reinterpret_cast<T*>(instance->globals_start + global->offset);
   }
 
+  void Canonicalize() {
+    if (!module_.canonical_signatures.IsInitialized()) {
+      module_.canonical_signatures.Init(module_.signatures);
+    }
+  }
+
   byte AddSignature(FunctionSig* sig) {
     module_.signatures.push_back(sig);
     size_t size = module->signatures.size();
@@ -258,7 +264,6 @@ class TestingModule : public ModuleEnv {
     table.has_max = true;
     for (uint32_t i = 0; i < table_size; ++i) {
       table.values.push_back(function_indexes[i]);
-      table.map.FindOrInsert(module_.functions[function_indexes[i]].sig);
     }
 
     instance->function_tables.push_back(
@@ -277,7 +282,8 @@ class TestingModule : public ModuleEnv {
       int table_size = static_cast<int>(table.values.size());
       for (int j = 0; j < table_size; j++) {
         WasmFunction& function = module_.functions[table.values[j]];
-        signature_table->set(j, Smi::FromInt(table.map.Find(function.sig)));
+        signature_table->set(
+            j, Smi::FromInt(module_.canonical_signatures.Find(function.sig)));
         function_table->set(j, *instance->function_code[function.func_index]);
       }
     }
