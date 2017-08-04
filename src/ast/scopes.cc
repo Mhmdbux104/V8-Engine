@@ -259,7 +259,7 @@ Scope::Scope(Zone* zone, ScopeType scope_type, Handle<ScopeInfo> scope_info)
 #ifdef DEBUG
   already_resolved_ = true;
 #endif
-  if (scope_info->CallsEval()) RecordEvalCall();
+  if (scope_info->CallsSloppyEval()) scope_calls_eval_ = true;
   set_language_mode(scope_info->language_mode());
   num_heap_slots_ = scope_info->ContextLength();
   DCHECK_LE(Context::MIN_CONTEXT_SLOTS, num_heap_slots_);
@@ -793,6 +793,10 @@ Scope* Scope::FinalizeBlockScope() {
     return this;
   }
 
+  // The above check for calls_sloppy_eval() should enforce
+  // that this scope won't have the "calls eval" bit set.
+  DCHECK(!scope_calls_eval_);
+
   // Remove this scope from outer scope.
   outer_scope()->RemoveInnerScope(this);
 
@@ -822,7 +826,6 @@ Scope* Scope::FinalizeBlockScope() {
     unresolved_ = nullptr;
   }
 
-  if (scope_calls_eval_) outer_scope()->scope_calls_eval_ = true;
   if (inner_scope_calls_eval_) outer_scope()->inner_scope_calls_eval_ = true;
 
   // This block does not need a context.
