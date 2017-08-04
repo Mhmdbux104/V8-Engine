@@ -106,6 +106,10 @@ void CodeGenerator::AssembleCode() {
   // the frame (that is done in AssemblePrologue).
   FrameScope frame_scope(tasm(), StackFrame::MANUAL);
 
+  if (!info->IsStub()) {
+    SelfHealing();
+  }
+
   if (info->is_source_positions_enabled()) {
     AssembleSourcePosition(start_source_position());
   }
@@ -114,6 +118,7 @@ void CodeGenerator::AssembleCode() {
   if (linkage()->GetIncomingDescriptor()->IsJSFunctionCall()) {
     ProfileEntryHookStub::MaybeCallEntryHookDelayed(tasm(), zone());
   }
+
   // Architecture-specific, linkage-specific prologue.
   info->set_prologue_offset(tasm()->pc_offset());
 
