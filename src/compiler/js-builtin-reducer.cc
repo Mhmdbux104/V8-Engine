@@ -2345,9 +2345,15 @@ Reduction JSBuiltinReducer::ReduceObjectCreate(Node* node) {
             AccessBuilder::ForDictionaryNextEnumerationIndex()),
         value, jsgraph()->SmiConstant(PropertyDetails::kInitialIndex), effect,
         control);
+    effect = graph()->NewNode(
+        simplified()->StoreField(AccessBuilder::ForDictionaryObjectHashIndex()),
+        value, jsgraph()->SmiConstant(PropertyArray::kNoHashSentinel), effect,
+        control);
     // Initialize the Properties fields.
-    for (int index = NameDictionary::kNextEnumerationIndexIndex + 1;
-         index < length; index++) {
+    STATIC_ASSERT(NameDictionary::kElementsStartIndex ==
+                  NameDictionary::kObjectHashIndex + 1);
+    for (int index = NameDictionary::kElementsStartIndex; index < length;
+         index++) {
       effect = graph()->NewNode(
           simplified()->StoreField(
               AccessBuilder::ForFixedArraySlot(index, kNoWriteBarrier)),
