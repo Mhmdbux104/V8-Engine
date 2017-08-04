@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "25b36202_2b85fe9c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T11:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2dfc00c_b30d2282",
+      "range": {
+        "startLine": 2817,
+        "startChar": 26,
+        "endLine": 2817,
+        "endChar": 65
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d4fe457_4665b8f3",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -128,6 +152,30 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccc3d43c_f9e82325",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T11:13:01Z",
+      "side": 1,
+      "message": "Not yet, I\u0027ll send it out soon.",
+      "parentUuid": "f539f25f_680af3c2",
+      "range": {
+        "startLine": 2820,
+        "startChar": 17,
+        "endLine": 2820,
+        "endChar": 42
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -377,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "760a1eac_c5154470",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T11:13:01Z",
+      "side": 1,
+      "message": "I don\u0027t think so (also, tests are failing if I hardcode any of the two values of this ternary operator). For example if the module defines its own memory but the initial size is zero, we don\u0027t enter the if at line 969, so we don\u0027t have a memory_buffer, but {module_-\u003ehas_memory} will return true. In that case we need {Handle\u003cJSArrayBuffer\u003e::null()}. But if the initial size is not zero, then the instance has a memory buffer, so we need {handle(instance-\u003ememory_buffer())}.",
+      "parentUuid": "b4ac92ad_89d2b894",
+      "range": {
+        "startLine": 986,
+        "startChar": 11,
+        "endLine": 986,
+        "endChar": 40
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6eee44c7_a401172f",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -444,6 +516,30 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deee0891_e39d3a3b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T11:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec9c24d_63cf498f",
+      "range": {
+        "startLine": 1004,
+        "startChar": 36,
+        "endLine": 1004,
+        "endChar": 56
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

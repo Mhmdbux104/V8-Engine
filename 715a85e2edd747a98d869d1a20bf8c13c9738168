@@ -22,6 +22,30 @@
       "revId": "715a85e2edd747a98d869d1a20bf8c13c9738168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c33afb36_b3dc91db",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T11:13:01Z",
+      "side": 0,
+      "message": "In patch set 3 I used RelocInfo::WASM_FUNCTION_TABLE_SIZE_REFERENCE, which is a uint32_t alike RelocInfo::WASM_MEMORY_SIZE_REFERENCE (probably it does not really influence the outcome of the test). Tell me if I missed something and I should use RelocInfo::WASM_CONTEXT_REFERENCE instead.",
+      "parentUuid": "f2654932_a18fc3f8",
+      "range": {
+        "startLine": 188,
+        "startChar": 34,
+        "endLine": 188,
+        "endChar": 60
+      },
+      "revId": "715a85e2edd747a98d869d1a20bf8c13c9738168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
