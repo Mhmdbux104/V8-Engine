@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "40bc9e44_53d27ecb",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-04T18:05:43Z",
+      "side": 1,
+      "message": "this #include should not be needed. (And if it is needed, then the code should be organized differently so that it isn\u0027t.)",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 44
+      },
+      "revId": "357cdaa9090eef1c6302315ee5eed0d18073fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dc3e3c0_58da2826",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5745,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-04T18:05:43Z",
+      "side": 1,
+      "message": "nit: outdated comment",
+      "range": {
+        "startLine": 5745,
+        "startChar": 4,
+        "endLine": 5745,
+        "endChar": 70
+      },
+      "revId": "357cdaa9090eef1c6302315ee5eed0d18073fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed1ce60_3059f72e",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5485,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-04T18:05:43Z",
+      "side": 1,
+      "message": "for consistency with existing code, use the helper:\nMAYBE_RETURN(JSProxy::CheckHasTrap(...), Nothing\u003cbool\u003e());",
+      "range": {
+        "startLine": 5485,
+        "startChar": 4,
+        "endLine": 5485,
+        "endChar": 29
+      },
+      "revId": "357cdaa9090eef1c6302315ee5eed0d18073fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "612daa71_7e3e2316",
         "filename": "test/mjsunit/es6/proxies-has-own-property.js",
         "patchSetId": 1
