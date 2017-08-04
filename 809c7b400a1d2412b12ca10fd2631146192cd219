@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b4918043_2d20a4d3",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-04T23:30:17Z",
+      "side": 1,
+      "message": "Yes, please add a TODO. As I wrote, the point of ParameterMode is to avoid unnecessary conversions. While your new code gets around the manual modecheck, it still converts the value from Smi to Word32 to Intptr and back to Smi.",
+      "parentUuid": "fb98676f_78c10039",
+      "range": {
+        "startLine": 1061,
+        "startChar": 23,
+        "endLine": 1061,
+        "endChar": 45
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e642125d_1b7dd7fe",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 15
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "e642125d_1b7dd7fe",
+      "range": {
+        "startLine": 1099,
+        "startChar": 29,
+        "endLine": 1099,
+        "endChar": 51
+      },
+      "revId": "809c7b400a1d2412b12ca10fd2631146192cd219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c03db4f_16f410f1",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-04T23:30:17Z",
+      "side": 1,
+      "message": "Same here, conversions are not avoided, so please add a TODO.",
+      "parentUuid": "18a8e1cc_42e8d859",
       "range": {
         "startLine": 1099,
         "startChar": 29,

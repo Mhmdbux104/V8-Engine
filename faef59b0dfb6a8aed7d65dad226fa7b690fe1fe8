@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0e9da5f_68d62f0c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-04T23:30:17Z",
+      "side": 1,
+      "message": "outdated comment",
+      "range": {
+        "startLine": 1063,
+        "startChar": 2,
+        "endLine": 1063,
+        "endChar": 67
+      },
+      "revId": "faef59b0dfb6a8aed7d65dad226fa7b690fe1fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
