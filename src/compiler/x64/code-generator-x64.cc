@@ -824,6 +824,22 @@ void CodeGenerator::AssembleTailCallAfterGap(Instruction* instr,
                                 first_unused_stack_slot);
 }
 
+void CodeGenerator::SelfHealing() {
+  Label current;
+  __ leaq(rcx, Operand(&current));
+  __ bind(&current);
+  int pc = __ pc_offset();
+  int offset = Code::kKindSpecificFlags2Offset - (Code::kHeaderSize + pc);
+  __ movl(rcx, Operand(rcx, offset));
+  __ testl(rcx, Immediate(1 << Code::kMarkedForDeoptimizationBit));
+  Label cont;
+  __ j(equal, &cont);
+  Handle<Code> code =
+      isolate()->builtins()->builtin_handle(Builtins::kCompileLazy);
+  __ jmp(code, RelocInfo::CODE_TARGET);
+  __ bind(&cont);
+}
+
 // Assembles an instruction after register allocation, producing machine code.
 CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     Instruction* instr) {

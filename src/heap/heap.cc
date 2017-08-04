@@ -2087,7 +2087,7 @@ void Heap::UpdateReferencesInExternalStringTable(
 
 
 void Heap::ProcessAllWeakReferences(WeakObjectRetainer* retainer) {
-  ProcessNativeContexts(retainer);
+  ProcessNativeContexts(retainer);  // TODO(juliana) remove it.
   ProcessAllocationSites(retainer);
 }
 
