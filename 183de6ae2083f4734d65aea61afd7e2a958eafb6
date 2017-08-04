@@ -278,6 +278,30 @@
     },
     {
       "key": {
+        "uuid": "2590e2b7_48a06ea2",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-04T00:38:28Z",
+      "side": 1,
+      "message": "No, unfortunately the macro has to be expanded on the callsite. However, we have about 4 definitions of STRINGIFY under various names in the codebase. I think we should unify them and put it in macros.h",
+      "parentUuid": "16181e63_a7f264c1",
+      "range": {
+        "startLine": 455,
+        "startChar": 1,
+        "endLine": 455,
+        "endChar": 17
+      },
+      "revId": "183de6ae2083f4734d65aea61afd7e2a958eafb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3500ad48_deda71e9",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 15
