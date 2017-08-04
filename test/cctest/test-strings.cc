@@ -1220,6 +1220,25 @@ TEST(InternalizeExternal) {
   CcTest::CollectGarbage(i::OLD_SPACE);
 }
 
+TEST(LargeThinString) {
+  CcTest::InitializeVM();
+  i::Isolate* isolate = CcTest::i_isolate();
+  Heap* heap = isolate->heap();
+  v8::HandleScope handle_scope(CcTest::isolate());
+  v8::Local<v8::String> v8_string =
+      CompileRun(
+          "var result = 'a';"
+          "for (var i = 0; i < 20; i++) { result += result;}"
+          "result;")
+          ->ToString(CcTest::isolate()->GetCurrentContext())
+          .ToLocalChecked();
+  Handle<String> string = v8::Utils::OpenHandle(*v8_string);
+  isolate->factory()->InternalizeName(string);
+  DCHECK(heap->lo_space()->Contains(*string));
+  CHECK(string->IsThinString());
+  CcTest::CollectGarbage(i::OLD_SPACE);
+}
+
 TEST(SliceFromExternal) {
   FLAG_string_slices = true;
   CcTest::InitializeVM();

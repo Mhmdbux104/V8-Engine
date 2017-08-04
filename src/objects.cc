@@ -17118,12 +17118,9 @@ void MakeStringThin(String* string, String* internalized, Isolate* isolate) {
     string->synchronized_set_map(*map);
     ThinString* thin = ThinString::cast(string);
     thin->set_actual(internalized);
-    Address thin_end = thin->address() + ThinString::kSize;
     int size_delta = old_size - ThinString::kSize;
     if (size_delta != 0) {
-      Heap* heap = isolate->heap();
-      heap->CreateFillerObjectAt(thin_end, size_delta, ClearRecordedSlots::kNo);
-      heap->AdjustLiveBytes(thin, -size_delta);
+      isolate->heap()->RightTrimThinString(thin, size_delta);
     }
   }
 }
