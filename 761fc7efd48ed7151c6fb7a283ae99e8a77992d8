@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d749e993_9e8c4c98",
+        "filename": "src/allocation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-04T07:06:11Z",
+      "side": 1,
+      "message": "Looking at the uses of NewArray [1], I think we rely on it to crash when running OOM, no? Continuing would create all sorts of cromecrash entries IIUC.\n\nhttps://cs.chromium.org/search/?q\u003dNewArray",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "761fc7efd48ed7151c6fb7a283ae99e8a77992d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
