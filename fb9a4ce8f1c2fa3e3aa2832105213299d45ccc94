@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8428bbf7_0978075f",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-04T12:49:58Z",
+      "side": 1,
+      "message": "This argument was misleading; DeserializeObject would unconditionally set it to true later.",
+      "revId": "fb9a4ce8f1c2fa3e3aa2832105213299d45ccc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
