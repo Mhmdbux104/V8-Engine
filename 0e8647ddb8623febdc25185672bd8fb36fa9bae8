@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4c5f747d_739eff9c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Does that matter?\nWe are computing values here (including memory accesses) that are only used for debugging. So either put the whole computation in the DCHECK, or only compute when you need it. The #ifdef would not be longer than the current USE constructs.",
+      "parentUuid": "82f04776_19e01cc8",
+      "revId": "0e8647ddb8623febdc25185672bd8fb36fa9bae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2155353_89f75cf1",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 6

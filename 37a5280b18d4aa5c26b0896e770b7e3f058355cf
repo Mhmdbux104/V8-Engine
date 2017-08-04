@@ -1,0 +1,521 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77326a12_a7fb0360",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "As noted previously by Ben, this should just use the private field.",
+      "range": {
+        "startLine": 197,
+        "startChar": 36,
+        "endLine": 197,
+        "endChar": 46
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2a2c96_086d343c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2278,
+        "startChar": 22,
+        "endLine": 2278,
+        "endChar": 32
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9640960_1e373eac",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "And here.",
+      "range": {
+        "startLine": 2284,
+        "startChar": 37,
+        "endLine": 2284,
+        "endChar": 47
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a348613_a4ce49f0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "And here (and way more below, skipping the rest).",
+      "range": {
+        "startLine": 2293,
+        "startChar": 18,
+        "endLine": 2293,
+        "endChar": 28
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c5ccdc_15620c16",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "This const_cast should be removed, see comments below on the {GetSignature} method.",
+      "range": {
+        "startLine": 2299,
+        "startChar": 5,
+        "endLine": 2299,
+        "endChar": 36
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc1dc78_15ff3f4e",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "This const does not look correct, given the recent discussion. There is a good chance that this even does not compile any more after yesterday\u0027s removal of \"const WasmModule*\" at several locations.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 7
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69ef1843_55ef8260",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "IMO this should either be a const reference, or a non-const pointer.\nAs mentioned earlier, I think it needs to be a non-const pointer here anyway, since the signature map is modified during compilation.\n(There are more occurences of this.)",
+      "range": {
+        "startLine": 223,
+        "startChar": 39,
+        "endLine": 223,
+        "endChar": 66
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d168a5a6_46cc00a3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "This value should only be computed once, like in\nfor (uint32_t i \u003d 0, e \u003d module_env-\u003efunction_tables().size(); i \u003c e; ++i) {",
+      "range": {
+        "startLine": 550,
+        "startChar": 27,
+        "endLine": 550,
+        "endChar": 63
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e497f8ec_f2744d3a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "I don\u0027t see the equivalent of this in the old code. Why is this needed now, but was not before?",
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e418f1c0_e1485e00",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "missing closing parenthesis.",
+      "range": {
+        "startLine": 578,
+        "startChar": 67,
+        "endLine": 578,
+        "endChar": 68
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1240700_ee05275d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Again, this loop bound should only be computed once.",
+      "range": {
+        "startLine": 585,
+        "startChar": 22,
+        "endLine": 585,
+        "endChar": 42
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b7fee7a_d511c179",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "This name is confusing. Please use {module_env} or {env} as everywhere else.",
+      "range": {
+        "startLine": 2067,
+        "startChar": 15,
+        "endLine": 2067,
+        "endChar": 29
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c03c16cc_2829967d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "If you move this a few lines up, you can reuse it for the {ModuleEnv}.",
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b32e1b_042a0038",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Another loop bound that should be cached.",
+      "range": {
+        "startLine": 2235,
+        "startChar": 13,
+        "endLine": 2235,
+        "endChar": 40
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d494152_ba0f1ca6",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "This can be written in one line now (either with a braced initializer list, or calling the Vector constructor).",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022dc336_432e48b1",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Please cache this compiled module in a local variable. I don\u0027t like relying on compiler optimizations too much. (Also in the methods below.)\nI am a bit worried about interpreter performance here anyway. Before, we were just loading memory start and size from a struct, now we get it from objects on the heap. The access has several branches now.\nCan you please check the performance impact on the JetStream-wasm-interpreted benchmark?",
+      "range": {
+        "startLine": 1281,
+        "startChar": 11,
+        "endLine": 1281,
+        "endChar": 28
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "774e4def_ae2ce454",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make sense to pass this as ModuleWireBytes, for consistency and readability (to document what this bytes are)?",
+      "range": {
+        "startLine": 174,
+        "startChar": 18,
+        "endLine": 174,
+        "endChar": 49
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052dc07c_6f0d8607",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Looks like you intentionally regress performance here ;)\nNo, just kidding, I don\u0027t expect this to have a significant impact, but please revert to the old version where we cached this value in a local variable.\nReason: I don\u0027t trust the compiler to be smart enough to hoist this computation out of the loop.",
+      "range": {
+        "startLine": 233,
+        "startChar": 28,
+        "endLine": 233,
+        "endChar": 64
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2e0b57_3227b421",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Again, you should use the private field directly here (and below).",
+      "range": {
+        "startLine": 331,
+        "startChar": 18,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42ca245e_c205351b",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Please return a non-const signature here, and do the const_cast inside this method.",
+      "range": {
+        "startLine": 346,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 7
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb83d1b_2c834f40",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 350,
+        "startChar": 2,
+        "endLine": 350,
+        "endChar": 7
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ac2d75_0fbf7349",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Name.",
+      "range": {
+        "startLine": 785,
+        "startChar": 52,
+        "endLine": 785,
+        "endChar": 73
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e4f3047_025ce491",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-04T08:45:54Z",
+      "side": 1,
+      "message": "Again, we should stick to one name for this thing, and this was {module_env} or {env} before.",
+      "range": {
+        "startLine": 423,
+        "startChar": 29,
+        "endLine": 423,
+        "endChar": 50
+      },
+      "revId": "37a5280b18d4aa5c26b0896e770b7e3f058355cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
