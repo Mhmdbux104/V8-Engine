@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5daf2f94_fc40c706",
+        "filename": "src/assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "I\u0027ll implement the optimization proposed here ( https://chromium-review.googlesource.com/c/600667/2/src%252Fcompiler%252Fwasm-compiler.cc#2853 )",
+      "parentUuid": "09d709a1_093c668a",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d4fe457_4665b8f3",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77833729_373432f4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "We are considering putting the mem_size and mem_start value nodes in the SSA Environment in a future prototype, but for now your proposal is surely an improvement. I\u0027ll implement it in the next Patch Set.",
+      "parentUuid": "7d4fe457_4665b8f3",
+      "range": {
+        "startLine": 2820,
+        "startChar": 17,
+        "endLine": 2820,
+        "endChar": 42
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "bee7f4a2_a9d92ebb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2821,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3636fbd_3ff1bc8e",
+      "range": {
+        "startLine": 2821,
+        "startChar": 10,
+        "endLine": 2821,
+        "endChar": 37
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49f2c475_68078712",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -79,6 +145,24 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb83fd3_65375280",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2851,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49f2c475_68078712",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "806b750a_c3ea803e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done. The patching code was already supporting the case in which relocatable_pointer !\u003d wasm_context_address.",
+      "parentUuid": "8f73c6aa_bc9d5db9",
+      "range": {
+        "startLine": 2853,
+        "startChar": 31,
+        "endLine": 2853,
+        "endChar": 62
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c682514b_cd482a27",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -125,6 +233,30 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a75e61d2_e8e8b361",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3043,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c682514b_cd482a27",
+      "range": {
+        "startLine": 3043,
+        "startChar": 57,
+        "endLine": 3043,
+        "endChar": 64
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "b9f0dccb_a0fade2f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1491e88a_eeab7754",
+      "range": {
+        "startLine": 986,
+        "startChar": 10,
+        "endLine": 986,
+        "endChar": 11
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6eee44c7_a401172f",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "be59c3d2_b741abea",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eee44c7_a401172f",
+      "range": {
+        "startLine": 988,
+        "startChar": 10,
+        "endLine": 988,
+        "endChar": 11
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f8b430e_a182e967",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 2
@@ -191,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "89a39c3e_b03151a8",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f8b430e_a182e967",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b37e2d0_43de8b9c",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
@@ -202,6 +400,24 @@
       "writtenOn": "2017-08-03T19:01:44Z",
       "side": 1,
       "message": "Ah, this is the key change that makes me happy :)",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1bcce34_0bc69545",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "5b37e2d0_43de8b9c",
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -225,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "5045999f_62bd3ef8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b236e3_e2761eb7",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73546059_8b973ba1",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
@@ -239,6 +473,24 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489dbc79_7a0c6523",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73546059_8b973ba1",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -259,6 +511,24 @@
     },
     {
       "key": {
+        "uuid": "0fd7a382_24405695",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1acc85f8_bac9bd24",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c3ebdba_bcde8284",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 2
@@ -273,6 +543,24 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9cb4fec_ed650f8e",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c3ebdba_bcde8284",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -299,6 +587,30 @@
     },
     {
       "key": {
+        "uuid": "12dbb020_cf3c5056",
+        "filename": "test/cctest/compiler/test-run-wasm-machops.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "The next patch set will totally remove this function since it\u0027s not needed anymore (we can just change the values in the WasmContext structure). I\u0027ve also rewritten the tests to load the values from the WasmContext.",
+      "parentUuid": "a79a6e2b_c5fe3060",
+      "range": {
+        "startLine": 23,
+        "startChar": 63,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74e64bd6_c5b5ae08",
         "filename": "test/cctest/compiler/test-run-wasm-machops.cc",
         "patchSetId": 2
@@ -313,6 +625,24 @@
       "revId": "5218e766a56f65946a64331ea318ace4909d8379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "172e7e28_d566d2a4",
+        "filename": "test/cctest/compiler/test-run-wasm-machops.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-04T10:31:06Z",
+      "side": 1,
+      "message": "The next patch set fixes this. Thanks for pointing out the issue.",
+      "parentUuid": "74e64bd6_c5b5ae08",
+      "revId": "5218e766a56f65946a64331ea318ace4909d8379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
