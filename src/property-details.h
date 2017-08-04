@@ -32,7 +32,6 @@ enum PropertyAttributes {
   // a non-existent property.
 };
 
-
 enum PropertyFilter {
   ALL_PROPERTIES = 0,
   ONLY_WRITABLE = 1,
