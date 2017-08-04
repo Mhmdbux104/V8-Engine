@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ce2b4cc_ca081e55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-04T09:50:13Z",
+      "side": 1,
+      "message": "enables executing",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "6acaff12b4575ad9d4a07bc5578014196e482f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab796cd3_2a31096d",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 18923,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-04T09:50:13Z",
+      "side": 1,
+      "message": "I still think this should just call V8::GetCurrentPlatform()-\u003eCurrentClockTimeMillis() now and rely on PredictablePlatform doing the right thing (whether that is having it monotonically increase each time it\u0027s called, or be a fixed value).\n\nMonotonically increasing each time would still give deterministic execution since it should be called the same number of times and in the same order by the scripts assuming everything else is deterministic.",
+      "range": {
+        "startLine": 18921,
+        "startChar": 15,
+        "endLine": 18923,
+        "endChar": 73
+      },
+      "revId": "6acaff12b4575ad9d4a07bc5578014196e482f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
