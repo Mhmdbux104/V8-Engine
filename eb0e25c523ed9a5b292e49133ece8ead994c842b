@@ -22,6 +22,30 @@
       "revId": "eb0e25c523ed9a5b292e49133ece8ead994c842b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "282160ac_c791e4fb",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5098,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-04T17:46:27Z",
+      "side": 1,
+      "message": "It wasn\u0027t my intention to skip the PreParser; if this did become an early error, we\u0027d want to catch it there too. So it seems my \"this is just a one-liner\" claim is incorrect. Will consider passing something non-empty down for label list, but that\u0027ll put this on the back burner for now.\n\nAlso happy to land this as-is: that\u0027d still get us some data (in case this turns out to be, surprisingly, common). Thoughts?",
+      "parentUuid": "2c13bc94_5f53d020",
+      "range": {
+        "startLine": 5098,
+        "startChar": 12,
+        "endLine": 5098,
+        "endChar": 22
+      },
+      "revId": "eb0e25c523ed9a5b292e49133ece8ead994c842b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
