@@ -16,6 +16,7 @@ handler.has = function() { assertUnreachable() }
 handler.getOwnPropertyDescriptor = function () {}
 
 assertTrue(target.hasOwnProperty('a'));
+%DebugPrint(proxy);
 assertFalse(proxy.hasOwnProperty('a'));
 assertFalse(target.hasOwnProperty('b'));
 assertFalse(proxy.hasOwnProperty('b'));

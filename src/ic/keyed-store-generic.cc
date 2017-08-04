@@ -534,12 +534,13 @@ void KeyedStoreGenericAssembler::LookupPropertyOnPrototypeChain(
     Node* instance_type = LoadMapInstanceType(holder_map);
     Label next_proto(this);
     {
-      Label found(this), found_fast(this), found_dict(this), found_global(this);
+      Label found(this), found_fast(this), found_dict(this), found_global(this),
+          found_proxy(this);
       VARIABLE(var_meta_storage, MachineRepresentation::kTagged);
       VARIABLE(var_entry, MachineType::PointerRepresentation());
       TryLookupProperty(holder, holder_map, instance_type, name, &found_fast,
                         &found_dict, &found_global, &var_meta_storage,
-                        &var_entry, &next_proto, bailout);
+                        &var_entry, &next_proto, &found_proxy, bailout);
       BIND(&found_fast);
       {
         Node* descriptors = var_meta_storage.value();
@@ -589,6 +590,13 @@ void KeyedStoreGenericAssembler::LookupPropertyOnPrototypeChain(
         var_accessor_pair->Bind(value);
         var_accessor_holder->Bind(holder);
         Goto(accessor);
+      }
+
+      BIND(&found_proxy);
+      {
+        var_accessor_pair->Bind(SmiConstant(0));
+        var_accessor_holder->Bind(SmiConstant(0));
+        Goto(bailout);
       }
     }
 

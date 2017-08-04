@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 #include "src/code-stub-assembler.h"
+#include "src/builtins/builtins-proxy-gen.h"
 #include "src/code-factory.h"
 #include "src/frames-inl.h"
 #include "src/frames.h"
@@ -5704,7 +5705,7 @@ void CodeStubAssembler::TryLookupProperty(
     Node* object, Node* map, Node* instance_type, Node* unique_name,
     Label* if_found_fast, Label* if_found_dict, Label* if_found_global,
     Variable* var_meta_storage, Variable* var_name_index, Label* if_not_found,
-    Label* if_bailout) {
+    Label* if_proxy, Label* if_bailout) {
   DCHECK_EQ(MachineRepresentation::kTagged, var_meta_storage->rep());
   DCHECK_EQ(MachineType::PointerRepresentation(), var_name_index->rep());
 
@@ -5742,6 +5743,7 @@ void CodeStubAssembler::TryLookupProperty(
   BIND(&if_objectisspecial);
   {
     // Handle global object here and other special objects in runtime.
+    GotoIf(Word32Equal(instance_type, Int32Constant(JS_PROXY_TYPE)), if_proxy);
     GotoIfNot(Word32Equal(instance_type, Int32Constant(JS_GLOBAL_OBJECT_TYPE)),
               if_bailout);
 
@@ -5758,8 +5760,8 @@ void CodeStubAssembler::TryLookupProperty(
   }
 }
 
-void CodeStubAssembler::TryHasOwnProperty(Node* object, Node* map,
-                                          Node* instance_type,
+void CodeStubAssembler::TryHasOwnProperty(Node* context, Node* object,
+                                          Node* map, Node* instance_type,
                                           Node* unique_name, Label* if_found,
                                           Label* if_not_found,
                                           Label* if_bailout) {
@@ -5767,10 +5769,10 @@ void CodeStubAssembler::TryHasOwnProperty(Node* object, Node* map,
   VARIABLE(var_meta_storage, MachineRepresentation::kTagged);
   VARIABLE(var_name_index, MachineType::PointerRepresentation());
 
-  Label if_found_global(this);
+  Label if_found_global(this), if_proxy(this, Label::kDeferred);
   TryLookupProperty(object, map, instance_type, unique_name, if_found, if_found,
                     &if_found_global, &var_meta_storage, &var_name_index,
-                    if_not_found, if_bailout);
+                    if_not_found, &if_proxy, if_bailout);
   BIND(&if_found_global);
   {
     VARIABLE(var_value, MachineRepresentation::kTagged);
@@ -5780,6 +5782,12 @@ void CodeStubAssembler::TryHasOwnProperty(Node* object, Node* map,
                                      var_name_index.value(), &var_value,
                                      &var_details, if_not_found);
     Goto(if_found);
+  }
+  BIND(&if_proxy);
+  {
+    TNode<Int32T> result = SmiToWord32(
+        CallBuiltin(Builtins::kProxyHasProperty, context, object, unique_name));
+    Branch(result, if_found, if_not_found);
   }
 }
 
@@ -6049,7 +6057,8 @@ void CodeStubAssembler::TryGetOwnProperty(
   VARIABLE(var_meta_storage, MachineRepresentation::kTagged);
   VARIABLE(var_entry, MachineType::PointerRepresentation());
 
-  Label if_found_fast(this), if_found_dict(this), if_found_global(this);
+  Label if_found_fast(this), if_found_dict(this), if_found_global(this),
+      if_proxy(this, Label::kDeferred);
 
   VARIABLE(local_var_details, MachineRepresentation::kWord32);
   if (!var_details) {
@@ -6060,7 +6069,7 @@ void CodeStubAssembler::TryGetOwnProperty(
 
   TryLookupProperty(object, map, instance_type, unique_name, &if_found_fast,
                     &if_found_dict, &if_found_global, &var_meta_storage,
-                    &var_entry, if_not_found, if_bailout);
+                    &var_entry, if_not_found, &if_proxy, if_bailout);
   BIND(&if_found_fast);
   {
     Node* descriptors = var_meta_storage.value();
@@ -6097,6 +6106,8 @@ void CodeStubAssembler::TryGetOwnProperty(
     var_value->Bind(value);
     Goto(if_found_value);
   }
+  BIND(&if_proxy);
+  { Goto(if_bailout); }
 }
 
 void CodeStubAssembler::TryLookupElement(Node* object, Node* map,
@@ -6253,9 +6264,9 @@ void CodeStubAssembler::TryPrototypeChainLookup(
     Label if_objectisreceiver(this);
     STATIC_ASSERT(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
     STATIC_ASSERT(FIRST_JS_RECEIVER_TYPE == JS_PROXY_TYPE);
-    Branch(
-        Int32GreaterThan(instance_type, Int32Constant(FIRST_JS_RECEIVER_TYPE)),
-        &if_objectisreceiver, if_bailout);
+    Branch(Int32GreaterThanOrEqual(instance_type,
+                                   Int32Constant(FIRST_JS_RECEIVER_TYPE)),
+           &if_objectisreceiver, if_bailout);
     BIND(&if_objectisreceiver);
   }
 
@@ -8855,11 +8866,12 @@ Node* CodeStubAssembler::HasProperty(
       return_false(this), end(this);
 
   CodeStubAssembler::LookupInHolder lookup_property_in_holder =
-      [this, &return_true](Node* receiver, Node* holder, Node* holder_map,
-                           Node* holder_instance_type, Node* unique_name,
-                           Label* next_holder, Label* if_bailout) {
-        TryHasOwnProperty(holder, holder_map, holder_instance_type, unique_name,
-                          &return_true, next_holder, if_bailout);
+      [this, &return_true, context](
+          Node* receiver, Node* holder, Node* holder_map,
+          Node* holder_instance_type, Node* unique_name, Label* next_holder,
+          Label* if_bailout) {
+        TryHasOwnProperty(context, holder, holder_map, holder_instance_type,
+                          unique_name, &return_true, next_holder, if_bailout);
       };
 
   CodeStubAssembler::LookupInHolder lookup_element_in_holder =
