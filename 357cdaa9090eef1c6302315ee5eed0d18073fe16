@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "612daa71_7e3e2316",
+        "filename": "test/mjsunit/es6/proxies-has-own-property.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-04T13:35:02Z",
+      "side": 1,
+      "message": "This will be reverted.",
+      "revId": "357cdaa9090eef1c6302315ee5eed0d18073fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
