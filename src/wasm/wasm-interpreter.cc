@@ -2166,12 +2166,11 @@ class ThreadImpl {
       if (code->function->sig_index != sig_index) {
         // If not an exact match, we have to do a canonical check.
         // TODO(titzer): make this faster with some kind of caching?
-        const WasmIndirectFunctionTable* table =
-            &module()->function_tables[table_index];
-        int function_key = table->map.Find(code->function->sig);
+        int function_key =
+            module()->canonical_signatures.Find(code->function->sig);
         if (function_key < 0 ||
-            (function_key !=
-             table->map.Find(module()->signatures[sig_index]))) {
+            (function_key != module()->canonical_signatures.Find(
+                                 module()->signatures[sig_index]))) {
           return {ExternalCallResult::SIGNATURE_MISMATCH};
         }
       }
@@ -2190,10 +2189,8 @@ class ThreadImpl {
 
       // Canonicalize signature index.
       // TODO(titzer): make this faster with some kind of caching?
-      const WasmIndirectFunctionTable* table =
-          &module()->function_tables[table_index];
       FunctionSig* sig = module()->signatures[sig_index];
-      uint32_t canonical_sig_index = table->map.Find(sig);
+      uint32_t canonical_sig_index = module()->canonical_signatures.Find(sig);
 
       // Check signature.
       FixedArray* sig_tables = compiled_module->ptr_to_signature_tables();
