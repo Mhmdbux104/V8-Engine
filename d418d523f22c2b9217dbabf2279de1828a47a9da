@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7dcb3f8_e82b6529",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T09:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19c3a91f_8c14c89f",
+      "range": {
+        "startLine": 388,
+        "startChar": 52,
+        "endLine": 388,
+        "endChar": 73
+      },
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5a85470_45f17f9c",
         "filename": "src/parsing/preparser.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc63e36_34b1abb8",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T09:23:56Z",
+      "side": 1,
+      "message": "Oops, indeed, it\u0027s calls_sloppy_eval in the parser too. For fixing this, I had to fix the test a bit too (expecting a bailout only in sloppy mode).",
+      "parentUuid": "b5a85470_45f17f9c",
+      "range": {
+        "startLine": 389,
+        "startChar": 15,
+        "endLine": 389,
+        "endChar": 25
+      },
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "502774a5_83fdfe07",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T09:23:56Z",
+      "side": 1,
+      "message": "Because we\u0027ve already moved the eval call into a subscope after realizing it\u0027s an arrow function (scope reparenting).\n\n*But* this code shouldn\u0027t be necessary at all since BuildParameterInitializationBlock should also be called for arrow functions, and it should be enough.\n\nBut it wasn\u0027t; the problem was that arrow functions with a single-expression body (which the test luckily had!) were missing out, since PreParser::AdddParameterInitializationBlock doesn\u0027t call PreParser::BuildParameterInitializationBlock (but in Parser it\u0027s true).\n\n-\u003e Removed this change altogether, BuildParameterInitializationBlock handles all. Added the missing call. Added another test case for arrow functions with a body.",
+      "parentUuid": "fc1b0ec7_4b49e971",
+      "range": {
+        "startLine": 418,
+        "startChar": 17,
+        "endLine": 418,
+        "endChar": 39
+      },
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de8bfc0e_71a4df59",
         "filename": "test/cctest/parsing/test-preparser.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a76a3edc_9f0f5586",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T09:23:56Z",
+      "side": 1,
+      "message": "Yes. Especially, I wanted to be able to overload like\n\nfoo(..., PreciseMaybeAssigned);\nfoo(..., Bailout);\n\nand that\u0027s not possible if both are bool ;) (Also not if they\u0027re enum, but enum class works.)",
+      "parentUuid": "de8bfc0e_71a4df59",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f87e86f_e659ad2f",
         "filename": "test/cctest/parsing/test-preparser.cc",
         "patchSetId": 4
@@ -108,6 +204,24 @@
       "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c939b9c1_c9f3600e",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T09:23:56Z",
+      "side": 1,
+      "message": "1) s// done\n\n2) The test framework already generates tests for strict mode :)\n\nWe need to SKIP_STRICT_FUNCTION because this is not legal:\n\n(function outer() { function test(var1, var2 \u003d eval(\u0027\u0027), var3) { \u0027use strict\u0027;  let var4 \u003d 0; \nfunction skippable() { } } })();\n\nBut this test case is already generated:\n\n(function outer() { \u0027use strict\u0027; function test(var1, var2 \u003d eval(\u0027\u0027), var3) { let var4 \u003d 0; \nfunction skippable() { } } })();\n\n3) I also had to fix the bailout so that we only bailout in sloppy mode.",
+      "parentUuid": "3f87e86f_e659ad2f",
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "13a9d861_683d728d",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T09:23:56Z",
+      "side": 1,
+      "message": "It doesn\u0027t (in the fixed version - it probably did in the version you reviewed). It\u0027s because if the parameter list is not simple, we first create a varblockscope, put it to the scope stack with a BlockState, parse the body into it, and after we\u0027re done with that, pop it from the scope stack. And only then we do BuildParameterInitializationBlock. The scope of the body is not the one where we check the sloppy_eval() from.\n\nAnyhow, I added tests asserting that it doesn\u0027t :)",
+      "parentUuid": "fed5a55d_bbedd220",
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2ef44ab_b5931130",
         "filename": "test/mjsunit/skipping-inner-functions-bailout.js",
         "patchSetId": 4
@@ -142,6 +274,24 @@
       "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479b4e45_1eec627c",
+        "filename": "test/mjsunit/skipping-inner-functions-bailout.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T09:23:56Z",
+      "side": 1,
+      "message": "Without the fixes, the test stumbles upon a CHECK checking the sanity of the produced data when we try to restore data.",
+      "parentUuid": "b2ef44ab_b5931130",
+      "revId": "d418d523f22c2b9217dbabf2279de1828a47a9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
