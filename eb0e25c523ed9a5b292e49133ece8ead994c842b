@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c13bc94_5f53d020",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5098,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-04T07:32:57Z",
+      "side": 1,
+      "message": "This doesn\u0027t count inside lazy functions (because PreParser::DeclareLabel doesn\u0027t really add the label), is that intentional?\n\nOtoh maybe that\u0027s exactly what we want, if we make PreParser not recognize this error anyway.\n\nIt might be possible to just create an empty label list in PreParser::DeclareLabel (just to signal there are some labels instead of no labels) but I\u0027m not sure if that would break anything.",
+      "range": {
+        "startLine": 5098,
+        "startChar": 12,
+        "endLine": 5098,
+        "endChar": 22
+      },
+      "revId": "eb0e25c523ed9a5b292e49133ece8ead994c842b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
