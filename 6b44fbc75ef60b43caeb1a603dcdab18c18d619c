@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53d8e332_384feca2",
+        "filename": "src/wasm/signature-map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-08-04T22:21:42Z",
+      "side": 1,
+      "message": "Can\u0027t you use std::binary_search here?",
+      "revId": "6b44fbc75ef60b43caeb1a603dcdab18c18d619c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
