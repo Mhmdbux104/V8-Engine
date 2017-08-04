@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f966037_f5fa7433",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3312,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-04T18:42:28Z",
+      "side": 1,
+      "message": "Why are we restricting that? Please add the reason to the CL description.",
+      "range": {
+        "startLine": 3312,
+        "startChar": 2,
+        "endLine": 3312,
+        "endChar": 16
+      },
+      "revId": "184d5a9bf3e2583a3bb8fdd616a53f14168a6e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
