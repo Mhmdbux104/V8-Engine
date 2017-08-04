@@ -22,6 +22,30 @@
       "revId": "761fc7efd48ed7151c6fb7a283ae99e8a77992d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5a4bb7_0d835e0a",
+        "filename": "src/allocation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-04T15:09:09Z",
+      "side": 1,
+      "message": "My mistake. We should FatalProcessOutOfMemory after 1 retry.",
+      "parentUuid": "d749e993_9e8c4c98",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "761fc7efd48ed7151c6fb7a283ae99e8a77992d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
