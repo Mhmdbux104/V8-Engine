@@ -31,7 +31,7 @@ class ConcurrentMarking {
     ConcurrentMarking* concurrent_marking_;
   };
 
-  static const int kTasks = 4;
+  static const int kTasks = 2;
   using MarkingWorklist = Worklist<HeapObject*, 64 /* segment size */>;
   using WeakCellWorklist = Worklist<WeakCell*, 64 /* segment size */>;
 
