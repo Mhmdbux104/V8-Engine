@@ -185,8 +185,9 @@ TEST(Breakpoint_I32Add) {
   WasmRunner<int32_t, uint32_t, uint32_t> r(kExecuteInterpreted);
 
   r.Build(code, code + arraysize(code));
+  r.module().FinishInstanceObject();
 
-  WasmInterpreter* interpreter = r.interpreter();
+  WasmInterpreter* interpreter = r.module().interpreter();
   WasmInterpreter::Thread* thread = interpreter->GetThread(0);
   for (int i = 0; i < kNumBreakpoints; i++) {
     interpreter->SetBreakpoint(r.function(), kLocalsDeclSize + offsets[i],
@@ -224,8 +225,9 @@ TEST(Step_I32Mul) {
   WasmRunner<int32_t, uint32_t, uint32_t> r(kExecuteInterpreted);
 
   r.Build(code, code + arraysize(code));
+  r.module().FinishInstanceObject();
 
-  WasmInterpreter* interpreter = r.interpreter();
+  WasmInterpreter* interpreter = r.module().interpreter();
   WasmInterpreter::Thread* thread = interpreter->GetThread(0);
 
   FOR_UINT32_INPUTS(a) {
@@ -262,8 +264,9 @@ TEST(Breakpoint_I32And_disable) {
   WasmRunner<int32_t, uint32_t, uint32_t> r(kExecuteInterpreted);
 
   r.Build(code, code + arraysize(code));
+  r.module().FinishInstanceObject();
 
-  WasmInterpreter* interpreter = r.interpreter();
+  WasmInterpreter* interpreter = r.module().interpreter();
   WasmInterpreter::Thread* thread = interpreter->GetThread(0);
 
   FOR_UINT32_INPUTS(a) {
@@ -395,8 +398,9 @@ TEST(WasmInterpreterActivations) {
   WasmRunner<void> r(kExecuteInterpreted);
   Isolate* isolate = r.main_isolate();
   BUILD(r, WASM_NOP);
+  r.module().FinishInstanceObject();
 
-  WasmInterpreter* interpreter = r.interpreter();
+  WasmInterpreter* interpreter = r.module().interpreter();
   WasmInterpreter::Thread* thread = interpreter->GetThread(0);
   CHECK_EQ(0, thread->NumActivations());
   uint32_t act0 = thread->StartActivation();
