@@ -20,7 +20,8 @@ class WasmInstanceObject;
 namespace wasm {
 
 // forward declarations.
-struct ModuleBytesEnv;
+class ModuleEnv;
+struct ModuleWireBytes;
 struct WasmFunction;
 struct WasmModule;
 class WasmInterpreterInternals;
@@ -171,7 +172,8 @@ class V8_EXPORT_PRIVATE WasmInterpreter {
     uint32_t ActivationFrameBase(uint32_t activation_id);
   };
 
-  WasmInterpreter(Isolate* isolate, const ModuleBytesEnv& env);
+  WasmInterpreter(Isolate* isolate, WasmModule* module_env,
+                  const ModuleWireBytes& wire_bytes);
   ~WasmInterpreter();
 
   //==========================================================================
@@ -197,12 +199,8 @@ class V8_EXPORT_PRIVATE WasmInterpreter {
   Thread* GetThread(int id);
 
   //==========================================================================
-  // Memory access.
+  // Update the cached memory parameters after a grow memory event.
   //==========================================================================
-  size_t GetMemorySize();
-  WasmValue ReadMemory(size_t offset);
-  void WriteMemory(size_t offset, WasmValue val);
-  // Update the memory region, e.g. after external GrowMemory.
   void UpdateMemory(byte* mem_start, uint32_t mem_size);
 
   //==========================================================================
