@@ -56,7 +56,7 @@ bool IncrementalMarking::BaseRecordWrite(HeapObject* obj, Object* value) {
   DCHECK(!ObjectMarking::IsImpossible<kAtomicity>(
       value_heap_obj, marking_state(value_heap_obj)));
   DCHECK(!ObjectMarking::IsImpossible<kAtomicity>(obj, marking_state(obj)));
-  const bool need_recording =
+  const bool need_recording = true ||
       FLAG_concurrent_marking ||
       ObjectMarking::IsBlack<kAtomicity>(obj, marking_state(obj));
 
@@ -563,7 +563,7 @@ void IncrementalMarking::StartMarking() {
 
   heap_->isolate()->compilation_cache()->MarkCompactPrologue();
 
-  if (FLAG_concurrent_marking && !black_allocation_) {
+  if ((FLAG_concurrent_marking || true) && !black_allocation_) {
     StartBlackAllocation();
   }
 
