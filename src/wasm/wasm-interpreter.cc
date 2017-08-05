@@ -597,18 +597,20 @@ inline int64_t ExecuteI64ReinterpretF64(WasmValue a) {
 
 inline int32_t ExecuteGrowMemory(uint32_t delta_pages,
                                  MaybeHandle<WasmInstanceObject> instance_obj,
-                                 WasmInstance* instance) {
-  DCHECK_EQ(0, instance->mem_size % WasmModule::kPageSize);
-  uint32_t old_pages = instance->mem_size / WasmModule::kPageSize;
+                                 uint32_t old_mem_size) {
+  Handle<WasmInstanceObject> instance = instance_obj.ToHandleChecked();
+  DCHECK_EQ(0, old_mem_size % WasmModule::kPageSize);
 
-  Isolate* isolate = instance_obj.ToHandleChecked()->GetIsolate();
-  int32_t ret = WasmInstanceObject::GrowMemory(
-      isolate, instance_obj.ToHandleChecked(), delta_pages);
-  // Some sanity checks.
-  DCHECK_EQ(ret == -1 ? old_pages : old_pages + delta_pages,
-            instance->mem_size / WasmModule::kPageSize);
-  DCHECK(ret == -1 || static_cast<uint32_t>(ret) == old_pages);
-  USE(old_pages);
+  Isolate* isolate = instance->GetIsolate();
+  int32_t ret = WasmInstanceObject::GrowMemory(isolate, instance, delta_pages);
+// Some sanity checks.
+#ifdef DEBUG
+  uint32_t old_pages = old_mem_size / WasmModule::kPageSize;
+  uint32_t new_pages =
+      instance->compiled_module()->embedded_mem_size() / WasmModule::kPageSize;
+  CHECK_EQ(ret == -1 ? old_pages : old_pages + delta_pages, new_pages);
+  CHECK(ret == -1 || static_cast<uint32_t>(ret) == old_pages);
+#endif
   return ret;
 }
 
@@ -1098,9 +1100,9 @@ class ThreadImpl {
   };
 
  public:
-  ThreadImpl(Zone* zone, CodeMap* codemap, WasmInstance* instance)
+  ThreadImpl(Zone* zone, CodeMap* codemap, ModuleEnv* module_env)
       : codemap_(codemap),
-        instance_(instance),
+        module_env_(module_env),
         zone_(zone),
         frames_(zone),
         activations_(zone) {}
@@ -1260,7 +1262,7 @@ class ThreadImpl {
   friend class InterpretedFrameImpl;
 
   CodeMap* codemap_;
-  WasmInstance* instance_;
+  ModuleEnv* module_env_ = nullptr;
   Zone* zone_;
   WasmValue* stack_start_ = nullptr;  // Start of allocated stack space.
   WasmValue* stack_limit_ = nullptr;  // End of allocated stack space.
@@ -1276,9 +1278,11 @@ class ThreadImpl {
   // inspection).
   ZoneVector<Activation> activations_;
 
-  CodeMap* codemap() { return codemap_; }
-  WasmInstance* instance() { return instance_; }
-  const WasmModule* module() { return instance_->module; }
+  CodeMap* codemap() const { return codemap_; }
+  const WasmModule* module() const { return module_env_->module(); }
+  uint32_t mem_size() const { return module_env_->mem_size(); }
+  byte* mem_start() const { return module_env_->mem_start(); }
+  byte* globals_start() const { return module_env_->globals_start(); }
 
   void DoTrap(TrapReason trap, pc_t pc) {
     state_ = WasmInterpreter::TRAPPED;
@@ -1424,11 +1428,11 @@ class ThreadImpl {
   bool ExecuteLoad(Decoder* decoder, InterpreterCode* code, pc_t pc, int& len) {
     MemoryAccessOperand<false> operand(decoder, code->at(pc), sizeof(ctype));
     uint32_t index = Pop().to<uint32_t>();
-    if (!BoundsCheck<mtype>(instance()->mem_size, operand.offset, index)) {
+    if (!BoundsCheck<mtype>(mem_size(), operand.offset, index)) {
       DoTrap(kTrapMemOutOfBounds, pc);
       return false;
     }
-    byte* addr = instance()->mem_start + operand.offset + index;
+    byte* addr = mem_start() + operand.offset + index;
     WasmValue result(static_cast<ctype>(ReadLittleEndianValue<mtype>(addr)));
 
     Push(result);
@@ -1443,11 +1447,11 @@ class ThreadImpl {
     WasmValue val = Pop();
 
     uint32_t index = Pop().to<uint32_t>();
-    if (!BoundsCheck<mtype>(instance()->mem_size, operand.offset, index)) {
+    if (!BoundsCheck<mtype>(mem_size(), operand.offset, index)) {
       DoTrap(kTrapMemOutOfBounds, pc);
       return false;
     }
-    byte* addr = instance()->mem_start + operand.offset + index;
+    byte* addr = mem_start() + operand.offset + index;
     WriteLittleEndianValue<mtype>(addr, static_cast<mtype>(val.to<ctype>()));
     len = 1 + operand.length;
 
@@ -1742,7 +1746,7 @@ class ThreadImpl {
         case kExprGetGlobal: {
           GlobalIndexOperand<false> operand(&decoder, code->at(pc));
           const WasmGlobal* global = &module()->globals[operand.index];
-          byte* ptr = instance()->globals_start + global->offset;
+          byte* ptr = globals_start() + global->offset;
           WasmValue val;
           switch (global->type) {
 #define CASE_TYPE(wasm, ctype)                       \
@@ -1761,7 +1765,7 @@ class ThreadImpl {
         case kExprSetGlobal: {
           GlobalIndexOperand<false> operand(&decoder, code->at(pc));
           const WasmGlobal* global = &module()->globals[operand.index];
-          byte* ptr = instance()->globals_start + global->offset;
+          byte* ptr = globals_start() + global->offset;
           WasmValue val = Pop();
           switch (global->type) {
 #define CASE_TYPE(wasm, ctype)                        \
@@ -1820,10 +1824,10 @@ class ThreadImpl {
   case kExpr##name: {                                               \
     uint32_t index = Pop().to<uint32_t>();                          \
     ctype result;                                                   \
-    if (!BoundsCheck<mtype>(instance()->mem_size, 0, index)) {      \
+    if (!BoundsCheck<mtype>(mem_size(), 0, index)) {                \
       result = defval;                                              \
     } else {                                                        \
-      byte* addr = instance()->mem_start + index;                   \
+      byte* addr = mem_start() + index;                             \
       /* TODO(titzer): alignment for asmjs load mem? */             \
       result = static_cast<ctype>(*reinterpret_cast<mtype*>(addr)); \
     }                                                               \
@@ -1845,8 +1849,8 @@ class ThreadImpl {
   case kExpr##name: {                                                          \
     WasmValue val = Pop();                                                     \
     uint32_t index = Pop().to<uint32_t>();                                     \
-    if (BoundsCheck<mtype>(instance()->mem_size, 0, index)) {                  \
-      byte* addr = instance()->mem_start + index;                              \
+    if (BoundsCheck<mtype>(mem_size(), 0, index)) {                            \
+      byte* addr = mem_start() + index;                                        \
       /* TODO(titzer): alignment for asmjs store mem? */                       \
       *(reinterpret_cast<mtype*>(addr)) = static_cast<mtype>(val.to<ctype>()); \
     }                                                                          \
@@ -1864,14 +1868,24 @@ class ThreadImpl {
           MemoryIndexOperand<false> operand(&decoder, code->at(pc));
           uint32_t delta_pages = Pop().to<uint32_t>();
           Push(WasmValue(ExecuteGrowMemory(
-              delta_pages, codemap_->maybe_instance(), instance())));
+              delta_pages, codemap_->maybe_instance(), mem_size())));
+#ifdef DEBUG
+          {
+            DisallowHeapAllocation no_gc;
+            WasmCompiledModule* mod =
+                codemap_->maybe_instance().ToHandleChecked()->compiled_module();
+            uint32_t mod_mem_size =
+                mod->has_embedded_mem_size() ? mod->embedded_mem_size() : 0;
+            CHECK_EQ(mem_size(), mod_mem_size);
+          }
+#endif
           len = 1 + operand.length;
           break;
         }
         case kExprMemorySize: {
           MemoryIndexOperand<false> operand(&decoder, code->at(pc));
-          Push(WasmValue(static_cast<uint32_t>(instance()->mem_size /
-                                               WasmModule::kPageSize)));
+          Push(WasmValue(
+              static_cast<uint32_t>(mem_size() / WasmModule::kPageSize)));
           len = 1 + operand.length;
           break;
         }
@@ -2416,32 +2430,31 @@ uint32_t WasmInterpreter::Thread::ActivationFrameBase(uint32_t id) {
 //============================================================================
 class WasmInterpreterInternals : public ZoneObject {
  public:
-  WasmInstance* instance_;
+  ModuleEnv* module_env;
   // Create a copy of the module bytes for the interpreter, since the passed
   // pointer might be invalidated after constructing the interpreter.
   const ZoneVector<uint8_t> module_bytes_;
   CodeMap codemap_;
   ZoneVector<ThreadImpl> threads_;
 
-  WasmInterpreterInternals(Isolate* isolate, Zone* zone,
-                           const ModuleBytesEnv& env)
-      : instance_(env.module_env.instance),
-        module_bytes_(env.wire_bytes.start(), env.wire_bytes.end(), zone),
-        codemap_(
-            isolate,
-            env.module_env.instance ? env.module_env.instance->module : nullptr,
-            module_bytes_.data(), zone),
+  WasmInterpreterInternals(Isolate* isolate, Zone* zone, ModuleEnv* module_env,
+                           const ModuleWireBytes& wire_bytes)
+      : module_env(module_env),
+        module_bytes_(wire_bytes.start(), wire_bytes.end(), zone),
+        codemap_(isolate, module_env->module(), module_bytes_.data(), zone),
         threads_(zone) {
-    threads_.emplace_back(zone, &codemap_, env.module_env.instance);
+    threads_.emplace_back(zone, &codemap_, module_env);
   }
 };
 
 //============================================================================
 // Implementation of the public interface of the interpreter.
 //============================================================================
-WasmInterpreter::WasmInterpreter(Isolate* isolate, const ModuleBytesEnv& env)
+WasmInterpreter::WasmInterpreter(Isolate* isolate, ModuleEnv* module_env,
+                                 const ModuleWireBytes& wire_bytes)
     : zone_(isolate->allocator(), ZONE_NAME),
-      internals_(new (&zone_) WasmInterpreterInternals(isolate, &zone_, env)) {}
+      internals_(new (&zone_) WasmInterpreterInternals(
+          isolate, &zone_, module_env, wire_bytes)) {}
 
 WasmInterpreter::~WasmInterpreter() { internals_->~WasmInterpreterInternals(); }
 
@@ -2493,22 +2506,11 @@ WasmInterpreter::Thread* WasmInterpreter::GetThread(int id) {
   return ToThread(&internals_->threads_[id]);
 }
 
-size_t WasmInterpreter::GetMemorySize() {
-  return internals_->instance_->mem_size;
-}
-
-WasmValue WasmInterpreter::ReadMemory(size_t offset) {
-  UNIMPLEMENTED();
-  return WasmValue();
-}
-
-void WasmInterpreter::WriteMemory(size_t offset, WasmValue val) {
-  UNIMPLEMENTED();
-}
-
 void WasmInterpreter::UpdateMemory(byte* mem_start, uint32_t mem_size) {
-  internals_->instance_->mem_start = mem_start;
-  internals_->instance_->mem_size = mem_size;
+  internals_->module_env->set_mem_start(mem_start);
+  // We just transfer what we're given. This may be called from test,
+  // for example, where we set non-conforming mem sizes intentionally.
+  internals_->module_env->SetMemSizeUnchecked(mem_size);
 }
 
 void WasmInterpreter::AddFunctionForTesting(const WasmFunction* function) {

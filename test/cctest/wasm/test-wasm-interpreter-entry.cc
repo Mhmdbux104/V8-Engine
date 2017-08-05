@@ -35,18 +35,18 @@ class ArgPassingHelper {
                    std::initializer_list<uint8_t> bytes_inner_function,
                    std::initializer_list<uint8_t> bytes_outer_function,
                    const T& expected_lambda)
-      : isolate_(runner.main_isolate()),
-        expected_lambda_(expected_lambda),
-        debug_info_(WasmInstanceObject::GetOrCreateDebugInfo(
-            runner.module().instance_object())) {
+      : isolate_(runner.main_isolate()), expected_lambda_(expected_lambda) {
     std::vector<uint8_t> inner_code{bytes_inner_function};
     inner_compiler.Build(inner_code.data(),
                          inner_code.data() + inner_code.size());
-
     std::vector<uint8_t> outer_code{bytes_outer_function};
     runner.Build(outer_code.data(), outer_code.data() + outer_code.size());
+    runner.module().FinishInstanceObject();
 
     int funcs_to_redict[] = {static_cast<int>(inner_compiler.function_index())};
+
+    debug_info_ = WasmInstanceObject::GetOrCreateDebugInfo(
+        runner.module().instance_object());
     WasmDebugInfo::RedirectToInterpreter(debug_info_,
                                          ArrayVector(funcs_to_redict));
     main_fun_wrapper_ = runner.module().WrapCode(runner.function_index());
