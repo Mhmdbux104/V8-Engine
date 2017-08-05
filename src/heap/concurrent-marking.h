@@ -43,17 +43,19 @@ class ConcurrentMarking {
   void RescheduleTasksIfNeeded();
 
  private:
-  struct TaskLock {
+  struct TaskInterrupt {
     base::Mutex lock;
+    base::AtomicValue<bool> request;
+    base::ConditionVariable condition;
     char cache_line_padding[64];
   };
   class Task;
-  void Run(int task_id, base::Mutex* lock);
+  void Run(int task_id, TaskInterrupt* interrupt);
   Heap* heap_;
   MarkingWorklist* shared_;
   MarkingWorklist* bailout_;
   WeakCellWorklist* weak_cells_;
-  TaskLock task_lock_[kTasks + 1];
+  TaskInterrupt task_interrupt_[kTasks + 1];
   base::Mutex pending_lock_;
   base::ConditionVariable pending_condition_;
   int pending_task_count_;
