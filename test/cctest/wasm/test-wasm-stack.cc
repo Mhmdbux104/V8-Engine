@@ -90,6 +90,7 @@ TEST(CollectDetailedWasmStack_ExplicitThrowFromJs) {
   WasmFunctionCompiler& f2 = r.NewFunction<void>("call_main");
   BUILD(f2, WASM_CALL_FUNCTION0(wasm_index_1));
   uint32_t wasm_index_2 = f2.function_index();
+  r.module().FinishInstanceObject();
 
   Handle<JSFunction> js_wasm_wrapper = r.module().WrapCode(wasm_index_2);
 
@@ -131,6 +132,7 @@ TEST(CollectDetailedWasmStack_WasmError) {
   WasmFunctionCompiler& f2 = r.NewFunction<int>("call_main");
   BUILD(f2, WASM_CALL_FUNCTION0(0));
   uint32_t wasm_index_2 = f2.function_index();
+  r.module().FinishInstanceObject();
 
   Handle<JSFunction> js_wasm_wrapper = r.module().WrapCode(wasm_index_2);
 

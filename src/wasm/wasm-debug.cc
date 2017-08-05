@@ -95,10 +95,9 @@ InterpreterHandle* GetInterpreterHandle(WasmDebugInfo* debug_info);
 
 class InterpreterHandle {
   MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(InterpreterHandle);
-
-  WasmInstance instance_;
-  WasmInterpreter interpreter_;
+  ModuleEnv module_env;
   Isolate* isolate_;
+  WasmInterpreter interpreter_;
   StepAction next_step_action_ = StepNone;
   int last_step_stack_depth_ = 0;
   std::unordered_map<Address, uint32_t> activations_;
@@ -132,50 +131,44 @@ class InterpreterHandle {
     return {frame_base, frame_limit};
   }
 
- public:
-  // Initialize in the right order, using helper methods to make this possible.
-  // WasmInterpreter has to be allocated in place, since it is not movable.
-  InterpreterHandle(Isolate* isolate, WasmDebugInfo* debug_info,
-                    WasmInstance* external_instance = nullptr)
-      : instance_(debug_info->wasm_instance()->compiled_module()->module()),
-        interpreter_(isolate, GetBytesEnv(external_instance ? external_instance
-                                                            : &instance_,
-                                          debug_info)),
-        isolate_(isolate) {
-    DisallowHeapAllocation no_gc;
-
-    WasmInstanceObject* instance = debug_info->wasm_instance();
-
-    // Set memory start pointer and size.
-    instance_.mem_start = nullptr;
-    instance_.mem_size = 0;
-    if (instance->has_memory_buffer()) {
-      UpdateMemory(instance->memory_buffer());
-    } else {
-      DCHECK_EQ(0, instance_.module->min_mem_pages);
-    }
-
-    // Set pointer to globals storage.
-    instance_.globals_start =
-        debug_info->wasm_instance()->compiled_module()->GetGlobalsStartOrNull();
-  }
-
-  ~InterpreterHandle() {
-    DCHECK_EQ(0, activations_.size());
-  }
-
-  static ModuleBytesEnv GetBytesEnv(WasmInstance* instance,
-                                    WasmDebugInfo* debug_info) {
+  static Vector<const byte> GetBytes(WasmDebugInfo* debug_info) {
     // Return raw pointer into heap. The WasmInterpreter will make its own copy
     // of this data anyway, and there is no heap allocation in-between.
     SeqOneByteString* bytes_str =
         debug_info->wasm_instance()->compiled_module()->module_bytes();
-    Vector<const byte> bytes(bytes_str->GetChars(), bytes_str->length());
-    return {instance->module, instance, bytes};
+    return {bytes_str->GetChars(), bytes_str->length()};
   }
 
+ public:
+  InterpreterHandle(Isolate* isolate, WasmDebugInfo* debug_info)
+      : module_env(debug_info->wasm_instance()->compiled_module()->module(),
+                   Handle<Code>::null()),
+        isolate_(isolate),
+        interpreter_(isolate, &module_env, GetBytes(debug_info)) {
+    // TODO(wasm): the problem of constructing a module env from runtime objects
+    // reappears in lazy compilation. Consider consolidating.
+    // For the time being, a notable difference is that we do not
+    // copy function tables here.
+    // TODO(wasm): can we reuse the module env's function table structures?
+    DisallowHeapAllocation no_gc;
+    WasmCompiledModule* compiled_module =
+        debug_info->wasm_instance()->compiled_module();
+    module_env.SetMemSizeUnchecked(compiled_module->has_embedded_mem_size()
+                                       ? compiled_module->embedded_mem_size()
+                                       : 0);
+    module_env.set_globals_start(reinterpret_cast<byte*>(
+        compiled_module->has_globals_start() ? compiled_module->globals_start()
+                                             : 0));
+    module_env.set_mem_start(
+        reinterpret_cast<byte*>(compiled_module->has_embedded_mem_start()
+                                    ? compiled_module->embedded_mem_start()
+                                    : 0));
+  }
+
+  ~InterpreterHandle() { DCHECK_EQ(0, activations_.size()); }
+
   WasmInterpreter* interpreter() { return &interpreter_; }
-  const WasmModule* module() { return instance_.module; }
+  const WasmModule* module() const { return module_env.module(); }
 
   void PrepareStep(StepAction step_action) {
     next_step_action_ = step_action;
@@ -646,11 +639,10 @@ Handle<WasmDebugInfo> WasmDebugInfo::New(Handle<WasmInstanceObject> instance) {
 }
 
 WasmInterpreter* WasmDebugInfo::SetupForTesting(
-    Handle<WasmInstanceObject> instance_obj, WasmInstance* instance) {
+    Handle<WasmInstanceObject> instance_obj) {
   Handle<WasmDebugInfo> debug_info = WasmDebugInfo::New(instance_obj);
   Isolate* isolate = instance_obj->GetIsolate();
-  InterpreterHandle* cpp_handle =
-      new InterpreterHandle(isolate, *debug_info, instance);
+  InterpreterHandle* cpp_handle = new InterpreterHandle(isolate, *debug_info);
   Handle<Object> handle = Managed<InterpreterHandle>::New(isolate, cpp_handle);
   debug_info->set(kInterpreterHandleIndex, *handle);
   return cpp_handle->interpreter();
