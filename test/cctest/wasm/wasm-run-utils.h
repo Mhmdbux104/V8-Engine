@@ -89,8 +89,7 @@ class TestingModule : public ModuleEnv {
     memset(global_data, 0, sizeof(global_data));
     instance_object_ = InitInstanceObject();
     if (mode == kExecuteInterpreted) {
-      interpreter_ =
-          WasmDebugInfo::SetupForTesting(instance_object_, &instance_);
+      interpreter_ = WasmDebugInfo::SetupForTesting(instance_object_);
     }
   }
 
@@ -113,6 +112,9 @@ class TestingModule : public ModuleEnv {
     CHECK(size == 0 || instance->mem_start);
     memset(instance->mem_start, 0, size);
     instance->mem_size = size;
+    if (interpreter_) {
+      interpreter_->UpdateMemory(instance->mem_start, instance->mem_size);
+    }
     return instance->mem_start;
   }
 
@@ -346,6 +348,12 @@ class TestingModule : public ModuleEnv {
     std::vector<Handle<FixedArray>> empty;
     Handle<WasmCompiledModule> compiled_module = WasmCompiledModule::New(
         isolate_, shared_module_data, code_table, empty, empty);
+    WasmCompiledModule::recreate_globals_start(
+        compiled_module, isolate_->factory(),
+        reinterpret_cast<size_t>(instance->globals_start));
+    // This method is called when we initialize TestEnvironment. We don't
+    // have a memory yet, so we won't create it here. We'll update the
+    // interpreter when we get a memory.
     Handle<FixedArray> weak_exported = isolate_->factory()->NewFixedArray(0);
     compiled_module->set_weak_exported_functions(weak_exported);
     DCHECK(WasmCompiledModule::IsWasmCompiledModule(*compiled_module));
@@ -678,6 +686,16 @@ class WasmRunnerBase : public HandleAndZoneScope {
     CHECK(!compiled_);
     compiled_ = true;
     functions_[0]->Build(start, end);
+    // At this point, the memory size, pointer, and globals must have been
+    // decided. Finish setting up the {WasmCompiledModule}
+    Handle<WasmCompiledModule> compiled_module =
+        handle(module().instance_object()->compiled_module());
+    Factory* factory = CcTest::i_isolate()->factory();
+    WasmCompiledModule::recreate_embedded_mem_size(compiled_module, factory,
+                                                   module_.instance->mem_size);
+    WasmCompiledModule::recreate_embedded_mem_start(
+        compiled_module, factory,
+        reinterpret_cast<size_t>(module_.instance->mem_start));
   }
 
   // Resets the state for building the next function.
