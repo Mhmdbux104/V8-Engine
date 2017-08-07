@@ -485,7 +485,7 @@ class ParserBase {
   };
 
   struct DeclarationDescriptor {
-    enum Kind { NORMAL, PARAMETER, LEXICAL_FOR_EACH };
+    enum Kind { NORMAL, PARAMETER };
     Scope* scope;
     VariableMode mode;
     int declaration_pos;
