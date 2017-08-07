@@ -1144,6 +1144,9 @@ class V8_EXPORT Module {
    */
   int GetIdentityHash() const;
 
+  // TODO(gsathya): Add doc
+  int GetScriptId() const;
+
   typedef MaybeLocal<Module> (*ResolveCallback)(Local<Context> context,
                                                 Local<String> specifier,
                                                 Local<Module> referrer);
@@ -6193,6 +6196,7 @@ typedef void (*DeprecatedCallCompletedCallback)();
  * embedder to load a module. This is used as part of the dynamic
  * import syntax.
  *
+ * TODO(gsathya): Update doc
  * The referrer is the name of the file which calls the dynamic
  * import. The referrer can be used to resolve the module location.
  *
@@ -6209,7 +6213,7 @@ typedef void (*DeprecatedCallCompletedCallback)();
  * that exception by returning an empty MaybeLocal.
  */
 typedef MaybeLocal<Promise> (*HostImportModuleDynamicallyCallback)(
-    Local<Context> context, Local<String> referrer, Local<String> specifier);
+    Local<Context> context, int script_id, Local<String> specifier);
 
 /**
  * PromiseHook with type kInit is called when a new promise is

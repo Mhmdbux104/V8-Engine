@@ -412,6 +412,9 @@ class PerIsolateData {
     PerIsolateData* data_;
   };
 
+  std::string GetScriptName(int id);
+  bool SetScriptName(int id, std::string name);
+
  private:
   friend class Shell;
   friend class RealmScope;
@@ -421,6 +424,9 @@ class PerIsolateData {
   int realm_switch_;
   Global<Context>* realms_;
   Global<Value> realm_shared_;
+
+  // Map from script id to script name.
+  std::unordered_map<int, std::string> script_id_to_name_map_;
 
   int RealmIndexOrThrow(const v8::FunctionCallbackInfo<v8::Value>& args,
                         int arg_offset);
@@ -553,10 +559,20 @@ MaybeLocal<Script> Shell::CompileString(
   return result;
 }
 
+namespace {
+
+std::string ToSTLString(Local<String> v8_str) {
+  String::Utf8Value utf8(v8_str);
+  // Should not be able to fail since the input is a String.
+  CHECK(*utf8);
+  return *utf8;
+}
+
+}  // anonymous namespace
 
 // Executes a string within the current v8 context.
 bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
-                          Local<Value> name, bool print_result,
+                          Local<String> name, bool print_result,
                           bool report_exceptions) {
   HandleScope handle_scope(isolate);
   TryCatch try_catch(isolate);
@@ -575,6 +591,8 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       if (report_exceptions) ReportException(isolate, &try_catch);
       return false;
     }
+    CHECK(data->SetScriptName(script->GetUnboundScript()->GetId(),
+                              ToSTLString(name)));
     maybe_result = script->Run(realm);
     EmptyMessageQueues(isolate);
     data->realm_current_ = data->realm_switch_;
@@ -606,13 +624,6 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
 }
 
 namespace {
-
-std::string ToSTLString(Local<String> v8_str) {
-  String::Utf8Value utf8(v8_str);
-  // Should not be able to fail since the input is a String.
-  CHECK(*utf8);
-  return *utf8;
-}
 
 bool IsAbsolutePath(const std::string& path) {
 #if defined(_WIN32) || defined(_WIN64)
@@ -749,6 +760,9 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Context> context,
     return MaybeLocal<Module>();
   }
 
+  PerIsolateData* data = PerIsolateData::Get(isolate);
+  CHECK(data->SetScriptName(module->GetScriptId(), file_name));
+
   ModuleEmbedderData* d = GetModuleDataFromContext(context);
   CHECK(d->specifier_to_module_map
             .insert(std::make_pair(file_name, Global<Module>(isolate, module)))
@@ -775,17 +789,16 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Context> context,
 namespace {
 
 struct DynamicImportData {
-  DynamicImportData(Isolate* isolate_, Local<String> referrer_,
-                    Local<String> specifier_,
+  DynamicImportData(Isolate* isolate_, int script_id_, Local<String> specifier_,
                     Local<Promise::Resolver> resolver_)
       : isolate(isolate_) {
-    referrer.Reset(isolate, referrer_);
+    script_id = script_id_;
     specifier.Reset(isolate, specifier_);
     resolver.Reset(isolate, resolver_);
   }
 
   Isolate* isolate;
-  Global<String> referrer;
+  int script_id;
   Global<String> specifier;
   Global<Promise::Resolver> resolver;
 };
@@ -793,7 +806,7 @@ struct DynamicImportData {
 }  // namespace
 
 MaybeLocal<Promise> Shell::HostImportModuleDynamically(
-    Local<Context> context, Local<String> referrer, Local<String> specifier) {
+    Local<Context> context, int script_id, Local<String> specifier) {
   Isolate* isolate = context->GetIsolate();
 
   MaybeLocal<Promise::Resolver> maybe_resolver =
@@ -801,7 +814,7 @@ MaybeLocal<Promise> Shell::HostImportModuleDynamically(
   Local<Promise::Resolver> resolver;
   if (maybe_resolver.ToLocal(&resolver)) {
     DynamicImportData* data =
-        new DynamicImportData(isolate, referrer, specifier, resolver);
+        new DynamicImportData(isolate, script_id, specifier, resolver);
     isolate->EnqueueMicrotask(Shell::DoHostImportModuleDynamically, data);
     return resolver->GetPromise();
   }
@@ -815,7 +828,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
   Isolate* isolate(import_data_->isolate);
   HandleScope handle_scope(isolate);
 
-  Local<String> referrer(import_data_->referrer.Get(isolate));
+  int script_id = import_data_->script_id;
   Local<String> specifier(import_data_->specifier.Get(isolate));
   Local<Promise::Resolver> resolver(import_data_->resolver.Get(isolate));
 
@@ -823,7 +836,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
   Local<Context> realm = data->realms_[data->realm_current_].Get(isolate);
   Context::Scope context_scope(realm);
 
-  std::string source_url = ToSTLString(referrer);
+  std::string source_url = data->GetScriptName(script_id);
   std::string dir_name =
       DirName(IsAbsolutePath(source_url)
                   ? source_url
@@ -900,6 +913,16 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
   }
   DCHECK(!try_catch.HasCaught());
   return true;
+}
+
+std::string PerIsolateData::GetScriptName(int id) {
+  auto script_it = script_id_to_name_map_.find(id);
+  CHECK(script_it != script_id_to_name_map_.end());
+  return script_it->second;
+}
+
+bool PerIsolateData::SetScriptName(int id, std::string name) {
+  return script_id_to_name_map_.insert(std::make_pair(id, name)).second;
 }
 
 PerIsolateData::RealmScope::RealmScope(PerIsolateData* data) : data_(data) {
