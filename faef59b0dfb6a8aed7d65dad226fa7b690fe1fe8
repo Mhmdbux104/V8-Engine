@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "65a55d59_bdd8b2db",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-07T11:34:58Z",
+      "side": 1,
+      "message": "nit: This should be renamed to ForJSObjectPropertiesOrHash as well.",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "faef59b0dfb6a8aed7d65dad226fa7b690fe1fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f49e716_03c94c7c",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-07T11:34:58Z",
+      "side": 1,
+      "message": "This is now no longer guaranteed to be {TaggedPointer} but {AnyTagged} instead.",
+      "range": {
+        "startLine": 60,
+        "startChar": 58,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "faef59b0dfb6a8aed7d65dad226fa7b690fe1fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23294a98_beac78f0",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-07T11:34:58Z",
+      "side": 1,
+      "message": "nit: I assume this will also be renamed to {ForPropertyArrayLengthAndHash} when the corresponding TODO in objects.h is addressed. Correct?",
+      "range": {
+        "startLine": 480,
+        "startChar": 27,
+        "endLine": 480,
+        "endChar": 49
+      },
+      "revId": "faef59b0dfb6a8aed7d65dad226fa7b690fe1fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0e9da5f_68d62f0c",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 19
