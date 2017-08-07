@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19648281_4da415f3",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T14:47:17Z",
+      "side": 1,
+      "message": "Sure, added a comment to the CompilationInfo constructor.",
+      "parentUuid": "a67f0d76_53b1a01b",
+      "range": {
+        "startLine": 481,
+        "startChar": 32,
+        "endLine": 481,
+        "endChar": 48
+      },
+      "revId": "4956f4a969e69716f24f821ccbe93bd88e405a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "592d5012_85062c79",
         "filename": "src/compiler.cc",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Ack. Lets leave a TODO in that regard.",
       "parentUuid": "592d5012_85062c79",
+      "range": {
+        "startLine": 529,
+        "startChar": 2,
+        "endLine": 529,
+        "endChar": 34
+      },
+      "revId": "4956f4a969e69716f24f821ccbe93bd88e405a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e523968_c7c12968",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T14:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a98748f6_3699caf4",
       "range": {
         "startLine": 529,
         "startChar": 2,
