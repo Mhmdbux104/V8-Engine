@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c2ad51a_8d368880",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-07T08:42:02Z",
+      "side": 1,
+      "message": "nit: Drive-by s/FinalizeJobImp/FinalizeJobImpl/, just because I stumbled over it for the second time in an unrelated CL now. :)",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 22
+      },
+      "revId": "2ff6da13e441a73a992463f679fc8c05206c077b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "614bf301_d7c39619",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-07T08:42:02Z",
+      "side": 1,
+      "message": "nit: This relies on the FinalizeJob() implementation for asm.js job to never fail. Lets leave a comment in that regard here.",
+      "range": {
+        "startLine": 429,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 78
+      },
+      "revId": "2ff6da13e441a73a992463f679fc8c05206c077b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
