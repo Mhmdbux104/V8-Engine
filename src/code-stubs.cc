@@ -758,7 +758,7 @@ TF_STUB(GetPropertyStub, CodeStubAssembler) {
         Goto(if_bailout);
       };
 
-  TryPrototypeChainLookup(object, key, lookup_property_in_holder,
+  TryPrototypeChainLookup(context, object, key, lookup_property_in_holder,
                           lookup_element_in_holder, &return_undefined,
                           &call_runtime);
 

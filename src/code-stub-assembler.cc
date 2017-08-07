@@ -1226,6 +1226,30 @@ TNode<Object> CodeStubAssembler::LoadMapPrototype(SloppyTNode<Map> map) {
   return CAST(LoadObjectField(map, Map::kPrototypeOffset));
 }
 
+Node* CodeStubAssembler::LoadPrototype(Node* context, Node* object,
+                                       SloppyTNode<Map> map,
+                                       Node* instance_type) {
+  VARIABLE(result, MachineRepresentation::kTagged);
+  Label done(this), if_normal(this), if_proxy(this, Label::kDeferred);
+
+  Branch(Word32Equal(instance_type, Int32Constant(JS_PROXY_TYPE)), &if_proxy,
+         &if_normal);
+  BIND(&if_normal);
+  {
+    result.Bind(LoadMapPrototype(map));
+    Goto(&done);
+  }
+
+  BIND(&if_proxy);
+  {
+    result.Bind(CallRuntime(Runtime::kGetPrototype, context, object));
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return result.value();
+}
+
 TNode<PrototypeInfo> CodeStubAssembler::LoadMapPrototypeInfo(
     SloppyTNode<Map> map, Label* if_no_proto_info) {
   CSA_ASSERT(this, IsMap(map));
@@ -5704,7 +5728,7 @@ void CodeStubAssembler::TryLookupProperty(
     Node* object, Node* map, Node* instance_type, Node* unique_name,
     Label* if_found_fast, Label* if_found_dict, Label* if_found_global,
     Variable* var_meta_storage, Variable* var_name_index, Label* if_not_found,
-    Label* if_bailout) {
+    Label* if_bailout, Label* if_proxy /* = nullptr*/) {
   DCHECK_EQ(MachineRepresentation::kTagged, var_meta_storage->rep());
   DCHECK_EQ(MachineType::PointerRepresentation(), var_name_index->rep());
 
@@ -5741,7 +5765,10 @@ void CodeStubAssembler::TryLookupProperty(
   }
   BIND(&if_objectisspecial);
   {
-    // Handle global object here and other special objects in runtime.
+    if (if_proxy) {
+      GotoIf(Word32Equal(instance_type, Int32Constant(JS_PROXY_TYPE)),
+             if_proxy);
+    }
     GotoIfNot(Word32Equal(instance_type, Int32Constant(JS_GLOBAL_OBJECT_TYPE)),
               if_bailout);
 
@@ -5758,11 +5785,12 @@ void CodeStubAssembler::TryLookupProperty(
   }
 }
 
-void CodeStubAssembler::TryHasOwnProperty(Node* object, Node* map,
-                                          Node* instance_type,
+void CodeStubAssembler::TryHasOwnProperty(Node* context, Node* object,
+                                          Node* map, Node* instance_type,
                                           Node* unique_name, Label* if_found,
                                           Label* if_not_found,
-                                          Label* if_bailout) {
+                                          Label* if_bailout,
+                                          Label* if_proxy /* = nullptr*/) {
   Comment("TryHasOwnProperty");
   VARIABLE(var_meta_storage, MachineRepresentation::kTagged);
   VARIABLE(var_name_index, MachineType::PointerRepresentation());
@@ -5770,7 +5798,8 @@ void CodeStubAssembler::TryHasOwnProperty(Node* object, Node* map,
   Label if_found_global(this);
   TryLookupProperty(object, map, instance_type, unique_name, if_found, if_found,
                     &if_found_global, &var_meta_storage, &var_name_index,
-                    if_not_found, if_bailout);
+                    if_not_found, if_bailout, if_proxy);
+
   BIND(&if_found_global);
   {
     VARIABLE(var_value, MachineRepresentation::kTagged);
@@ -6239,7 +6268,8 @@ template void CodeStubAssembler::NumberDictionaryLookup<
     UnseededNumberDictionary>(Node*, Node*, Label*, Variable*, Label*);
 
 void CodeStubAssembler::TryPrototypeChainLookup(
-    Node* receiver, Node* key, const LookupInHolder& lookup_property_in_holder,
+    Node* context, Node* receiver, Node* key,
+    const LookupInHolder& lookup_property_in_holder,
     const LookupInHolder& lookup_element_in_holder, Label* if_end,
     Label* if_bailout) {
   // Ensure receiver is JSReceiver, otherwise bailout.
@@ -6253,9 +6283,9 @@ void CodeStubAssembler::TryPrototypeChainLookup(
     Label if_objectisreceiver(this);
     STATIC_ASSERT(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
     STATIC_ASSERT(FIRST_JS_RECEIVER_TYPE == JS_PROXY_TYPE);
-    Branch(
-        Int32GreaterThan(instance_type, Int32Constant(FIRST_JS_RECEIVER_TYPE)),
-        &if_objectisreceiver, if_bailout);
+    Branch(Int32GreaterThanOrEqual(instance_type,
+                                   Int32Constant(FIRST_JS_RECEIVER_TYPE)),
+           &if_objectisreceiver, if_bailout);
     BIND(&if_objectisreceiver);
   }
 
@@ -6293,7 +6323,8 @@ void CodeStubAssembler::TryPrototypeChainLookup(
           Word32Equal(holder_instance_type, Int32Constant(JS_TYPED_ARRAY_TYPE)),
           if_bailout);
 
-      Node* proto = LoadMapPrototype(holder_map);
+      Node* proto = LoadPrototype(context, var_holder.value(), holder_map,
+                                  holder_instance_type);
 
       Label if_not_null(this);
       Branch(WordEqual(proto, NullConstant()), if_end, &if_not_null);
@@ -8852,14 +8883,23 @@ Node* CodeStubAssembler::HasProperty(
     Node* object, Node* key, Node* context,
     Runtime::FunctionId fallback_runtime_function_id) {
   Label call_runtime(this, Label::kDeferred), return_true(this),
-      return_false(this), end(this);
+      return_false(this), end(this), if_proxy(this, Label::kDeferred);
 
   CodeStubAssembler::LookupInHolder lookup_property_in_holder =
-      [this, &return_true](Node* receiver, Node* holder, Node* holder_map,
-                           Node* holder_instance_type, Node* unique_name,
-                           Label* next_holder, Label* if_bailout) {
-        TryHasOwnProperty(holder, holder_map, holder_instance_type, unique_name,
-                          &return_true, next_holder, if_bailout);
+      [this, &return_true, &if_proxy, context](
+          Node* receiver, Node* holder, Node* holder_map,
+          Node* holder_instance_type, Node* unique_name, Label* next_holder,
+          Label* if_bailout) {
+        TryHasOwnProperty(context, holder, holder_map, holder_instance_type,
+                          unique_name, &return_true, next_holder, if_bailout,
+                          &if_proxy);
+
+        BIND(&if_proxy);
+        {
+          TNode<Int32T> result = SmiToWord32(CallBuiltin(
+              Builtins::kProxyHasProperty, context, holder, unique_name));
+          Branch(result, &return_true, next_holder);
+        }
       };
 
   CodeStubAssembler::LookupInHolder lookup_element_in_holder =
@@ -8871,7 +8911,7 @@ Node* CodeStubAssembler::HasProperty(
                          &return_true, &return_false, next_holder, if_bailout);
       };
 
-  TryPrototypeChainLookup(object, key, lookup_property_in_holder,
+  TryPrototypeChainLookup(context, object, key, lookup_property_in_holder,
                           lookup_element_in_holder, &return_false,
                           &call_runtime);
 
