@@ -157,6 +157,8 @@ class ConsoleDelegate {
                        const ConsoleContext& context) {}
   virtual void ProfileEnd(const ConsoleCallArguments& args,
                           const ConsoleContext& context) {}
+  virtual void ReportMetrics(const ConsoleCallArguments& args,
+                             const ConsoleContext& context) = 0;
   virtual void Timeline(const ConsoleCallArguments& args,
                         const ConsoleContext& context) {}
   virtual void TimelineEnd(const ConsoleCallArguments& args,

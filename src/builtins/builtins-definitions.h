@@ -402,6 +402,7 @@ namespace internal {
   CPP(ConsoleMarkTimeline)                                                     \
   CPP(ConsoleProfile)                                                          \
   CPP(ConsoleProfileEnd)                                                       \
+  CPP(ConsoleReportMetrics)                                                    \
   CPP(ConsoleTimeline)                                                         \
   CPP(ConsoleTimelineEnd)                                                      \
   CPP(ConsoleTime)                                                             \

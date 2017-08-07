@@ -2669,6 +2669,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           NONE);
     SimpleInstallFunction(console, "assert", Builtins::kFastConsoleAssert, 1,
                           false, NONE);
+    SimpleInstallFunction(console, "reportMetrics",
+                          Builtins::kConsoleReportMetrics, 0, false, NONE);
     SimpleInstallFunction(console, "markTimeline",
                           Builtins::kConsoleMarkTimeline, 1, false, NONE);
     SimpleInstallFunction(console, "profile", Builtins::kConsoleProfile, 1,
