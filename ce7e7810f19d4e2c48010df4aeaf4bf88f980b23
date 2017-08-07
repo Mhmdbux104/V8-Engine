@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22b9fbad_0fd66220",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-07T07:18:41Z",
+      "side": 1,
+      "message": "Can we just name this mem_info_? That would match the type name. If we later extend it to contain other information too, we can just rename both.",
+      "range": {
+        "startLine": 1296,
+        "startChar": 28,
+        "endLine": 1296,
+        "endChar": 49
+      },
+      "revId": "ce7e7810f19d4e2c48010df4aeaf4bf88f980b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b5f55c1_e77464a5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-07T07:18:41Z",
+      "side": 1,
+      "message": "This should also be mem_info then.",
+      "range": {
+        "startLine": 2455,
+        "startChar": 21,
+        "endLine": 2455,
+        "endChar": 42
+      },
+      "revId": "ce7e7810f19d4e2c48010df4aeaf4bf88f980b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
