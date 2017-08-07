@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c6341d4_bc87e95f",
+        "filename": "src/parsing/expression-scope-reparenter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-07T19:08:47Z",
+      "side": 1,
+      "message": "I\u0027d prefer to leave this with a generic name, if that\u0027s OK with you. I think it was a mistake to make the name narrower than needed. All that\u0027d need updating in this and the .cc file would be the comment and the DCHECKs (and I\u0027m not sure I really want the DCHECKs at this point).",
+      "revId": "1ef3d89208c076549a7e27c64fff9b4d2a4bbfac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a3cb19_0c17b61e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5548,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-07T19:08:47Z",
+      "side": 1,
+      "message": "Now that this is done in the correct scope, do we still need to defer the actual declaration (as we do by passing kForStatement)? Or can we just let ParseVariableDeclarations do the declaration now?",
+      "revId": "1ef3d89208c076549a7e27c64fff9b4d2a4bbfac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d4c1fa7_e2a049b0",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5566,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-07T19:08:47Z",
+      "side": 1,
+      "message": "Is this because BuildInitializationBlock declares the variables in the \"for scope\"? That might answer my question above about why we still need to defer declaration.",
+      "revId": "1ef3d89208c076549a7e27c64fff9b4d2a4bbfac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df317dff_dd962c4f",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5646,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-07T19:08:47Z",
+      "side": 1,
+      "message": "Ah, so here I see where the start position gets set (and as you say, it hasn\u0027t changed). My question for Yang then, is: why doesn\u0027t it cause problems that this Scope\u0027s start_position comes after some code that runs in this scope?",
+      "revId": "1ef3d89208c076549a7e27c64fff9b4d2a4bbfac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
