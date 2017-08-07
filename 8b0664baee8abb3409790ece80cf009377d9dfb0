@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce9a221a_944a0725",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T14:46:30Z",
+      "side": 1,
+      "message": "I think you might have to expose this API, and implement it in Chromium before you can change the rest of V8 to use it, otherwise Chromium is going to see 0.0 for the current time until the period between the V8 roll landing and the change to add CurrentClockTimeMillis() to v8_platform in Gin. Also, is there an equivalanet to base::OS::TimeCurrentMillis() in Chromium which you intend to use for Gin\u0027s platform implementation?",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 39
+      },
+      "revId": "8b0664baee8abb3409790ece80cf009377d9dfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
