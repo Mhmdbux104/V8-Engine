@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "993a6a7b_00991df3",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2017-08-07T16:05:07Z",
+      "side": 1,
+      "message": "I\u0027ve updated the interpreter entry trampoline to add the padding (as it reads that from the frame_size field of the bytecode array, which I have not modified). This was the first thing I tried but it does not work on its own, as it messes up the deoptimizer frame size calculations (the interpreter frames created by the deoptimizer will not have this padding) and makes a lot of tests fail.\n\nI\u0027m not very familiar with the deoptimizer so I may have missed the right place to make this change! I tried various ways to tell the deoptimizer to add an extra slot to the frame contents for an interpreted frame to pad the register slots. For instance, I tried rounding up the FrameDescriptor\u0027s size when the register count is odd, but this didn\u0027t work as there are various assertions that compare the frame descriptor with the information that gets propagated from the TF FrameState nodes, and \"lying\" only in one part doesn\u0027t seem possible without breaking various assertions in other places. I can\u0027t see a clear distinction between the actual number of registers and how they affect the frame size and setting up the translated frame in the deoptimizer.\n\nI believe it would be possible to round up the frame size of the FrameDescriptors in the deoptimizer alone (src/arm64/deoptimizer-arm64.cc) but we cannot do this in isolation - it would have to be part of a larger patch. I think that the deoptimizer at that point does not have enough information about the frame to distinguish the specific case we\u0027re trying to update (odd number of registers in an interpreter frame) from:\n- other types of frames that are not a multiple of 16 bytes that the deoptimizer deals with (that might need to be padded differently)\n- an interpreter frame that has an even number of registers but odd number of arguments (we need to add padding before the arguments in that case, and this change alone will probably end up being a lot larger as it has to do with setting up function arguments in general)\n- an interpreter frame with a size that\u0027s a multiple of 16 bytes but still has an odd number of registers (which I believe would not be detected in the deoptimizer without padding the arguments first).",
+      "parentUuid": "5cf2c6ec_27860325",
+      "range": {
+        "startLine": 2823,
+        "startChar": 0,
+        "endLine": 2828,
+        "endChar": 0
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "293f8867_897bb3fe",
         "filename": "src/objects.h",
         "patchSetId": 1
@@ -82,6 +106,30 @@
       "writtenOn": "2017-08-07T14:22:11Z",
       "side": 1,
       "message": "I don\u0027t think this comment is right - the frame size is actually the additional size after the fixed frame, so doesn\u0027t include any of the fixed frame (including the padding).",
+      "range": {
+        "startLine": 3305,
+        "startChar": 29,
+        "endLine": 3307,
+        "endChar": 26
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f44afa_49c4303c",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3307,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2017-08-07T16:05:07Z",
+      "side": 1,
+      "message": "Indeed this does not include the fixed frame, and it also does not include the arguments. The padding I refer to is the register padding though (not the padding in the fixed frame). frame_size is only the *actual* register_count * kPointerSize, really.\n\nAbout including the (register) padding here: I considered updating the frame_size to be a multiple of 16 bytes for ARM64. This is  possibly less ugly than faking the register count directly? But it does change the register_count indirectly, since it\u0027s calculated from the frame_size. (It would avoid the need to round up in the interpreter entry trampoline, however.)\n\nMoreover, if we change the frame_size we have a problem with the bytecode expectation tests using the frame_size in the golden reference (divided by the pointer size, so it\u0027s really the register count without padding) - we\u0027d end up with different output for different architectures.",
+      "parentUuid": "293f8867_897bb3fe",
       "range": {
         "startLine": 3305,
         "startChar": 29,
