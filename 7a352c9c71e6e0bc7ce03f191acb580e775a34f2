@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13178f2d_3ac4e51f",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-08-07T23:59:59Z",
+      "side": 1,
+      "message": "Please keep the original comment about _why_ we need these checks, not about _what_ they check.",
+      "revId": "7a352c9c71e6e0bc7ce03f191acb580e775a34f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
