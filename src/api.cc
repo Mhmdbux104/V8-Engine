@@ -2166,6 +2166,14 @@ Local<Value> Module::GetModuleNamespace() {
 
 int Module::GetIdentityHash() const { return Utils::OpenHandle(this)->hash(); }
 
+int Module::GetScriptId() const {
+  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  i::HandleScope scope(isolate);
+  i::Handle<i::Module> self = Utils::OpenHandle(this);
+  i::Handle<i::Script> script(self->script(), isolate);
+  return script->id();
+}
+
 bool Module::Instantiate(Local<Context> context,
                          Module::ResolveCallback callback) {
   return InstantiateModule(context, callback).FromMaybe(false);
