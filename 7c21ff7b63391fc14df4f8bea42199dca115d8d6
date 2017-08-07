@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "954d7146_f3c4330c",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-07T11:27:05Z",
+      "side": 1,
+      "message": "Nit: I think you can omit this comment.",
+      "revId": "7c21ff7b63391fc14df4f8bea42199dca115d8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
