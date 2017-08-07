@@ -115,4 +115,7 @@ void D8Console::TimeEnd(const debug::ConsoleCallArguments& args,
   printf("%f\n", delta.InMillisecondsF());
 }
 
+void D8Console::ReportMetrics(const debug::ConsoleCallArguments& args,
+                              const v8::debug::ConsoleContext&) {}
+
 }  // namespace v8
