@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35671b16_cb6d1840",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T15:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c2ad51a_8d368880",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 22
+      },
+      "revId": "2ff6da13e441a73a992463f679fc8c05206c077b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "614bf301_d7c39619",
         "filename": "src/compiler.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "2ff6da13e441a73a992463f679fc8c05206c077b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f55fd3_924501c4",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T15:12:50Z",
+      "side": 1,
+      "message": "Right, or rather it relies on the fact that FinalizeJob for asm.js will never fail in a way that would be recoverable if compiled with Ignition. Added a comment here as such.",
+      "parentUuid": "614bf301_d7c39619",
+      "range": {
+        "startLine": 429,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 78
+      },
+      "revId": "2ff6da13e441a73a992463f679fc8c05206c077b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
