@@ -177,6 +177,15 @@ void MacroAssembler::PushRoot(Heap::RootListIndex index) {
   Push(Operand(kRootRegister, (index << kPointerSizeLog2) - kRootRegisterBias));
 }
 
+void MacroAssembler::PushPaddingSlot() {
+#if DEBUG
+  Push(Smi::FromInt(
+      isolate()->random_number_generator()->NextInt(Smi::kMaxValue)));
+#else
+  Push(Smi::FromInt(0));
+#endif
+}
+
 void TurboAssembler::CompareRoot(Register with, Heap::RootListIndex index) {
   DCHECK(root_array_available_);
   cmpp(with, Operand(kRootRegister,

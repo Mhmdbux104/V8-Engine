@@ -1194,6 +1194,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   // Push new.target, bytecode array and Smi tagged bytecode array offset.
   __ SmiTag(r4, kInterpreterBytecodeOffsetRegister);
   __ Push(r5, kInterpreterBytecodeArrayRegister, r4);
+  __ PushPaddingSlot();
 
   // Allocate the local and temporary register file on the stack.
   {

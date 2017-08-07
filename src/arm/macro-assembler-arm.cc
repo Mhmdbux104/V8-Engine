@@ -1992,6 +1992,15 @@ void MacroAssembler::CompareRoot(Register obj,
   cmp(obj, scratch);
 }
 
+void MacroAssembler::PushPaddingSlot() {
+#if DEBUG
+  Push(Smi::FromInt(
+      isolate()->random_number_generator()->NextInt(Smi::kMaxValue)));
+#else
+  Push(Smi::FromInt(0));
+#endif
+}
+
 void MacroAssembler::CompareMap(Register obj,
                                 Register scratch,
                                 Handle<Map> map,

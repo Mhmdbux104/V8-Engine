@@ -7,6 +7,7 @@
 #if V8_TARGET_ARCH_MIPS64
 
 #include "src/base/division-by-constant.h"
+#include "src/base/utils/random-number-generator.h"
 #include "src/bootstrapper.h"
 #include "src/codegen.h"
 #include "src/debug/debug.h"
@@ -73,6 +74,15 @@ void MacroAssembler::Store(Register src,
     }
     Sd(src, dst);
   }
+}
+
+void MacroAssembler::PushPaddingSlot() {
+#if DEBUG
+  Push(Smi::FromInt(
+      isolate()->random_number_generator()->NextInt(Smi::kMaxValue)));
+#else
+  Push(Smi::FromInt(0));
+#endif
 }
 
 void TurboAssembler::LoadRoot(Register destination, Heap::RootListIndex index) {

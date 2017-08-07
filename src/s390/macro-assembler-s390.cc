@@ -9,6 +9,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/division-by-constant.h"
+#include "src/base/utils/random-number-generator.h"
 #include "src/bootstrapper.h"
 #include "src/codegen.h"
 #include "src/debug/debug.h"
@@ -1629,6 +1630,15 @@ void MacroAssembler::CompareInstanceType(Register map, Register type_reg,
 
 void MacroAssembler::CompareRoot(Register obj, Heap::RootListIndex index) {
   CmpP(obj, MemOperand(kRootRegister, index << kPointerSizeLog2));
+}
+
+void MacroAssembler::PushPaddingSlot() {
+#if DEBUG
+  Push(Smi::FromInt(
+      isolate()->random_number_generator()->NextInt(Smi::kMaxValue)));
+#else
+  Push(Smi::FromInt(0));
+#endif
 }
 
 void MacroAssembler::SmiToDouble(DoubleRegister value, Register smi) {

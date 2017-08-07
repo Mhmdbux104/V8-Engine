@@ -272,11 +272,12 @@ class BuiltinExitFrameConstants : public CommonFrameConstants {
 
 class InterpreterFrameConstants : public AllStatic {
  public:
-  // Fixed frame includes new.target, bytecode array, and bytecode offset.
+  // Fixed frame includes new.target, bytecode array, bytecode offset and a slot
+  // of padding.
   static const int kFixedFrameSize =
-      StandardFrameConstants::kFixedFrameSize + 3 * kPointerSize;
+      StandardFrameConstants::kFixedFrameSize + 4 * kPointerSize;
   static const int kFixedFrameSizeFromFp =
-      StandardFrameConstants::kFixedFrameSizeFromFp + 3 * kPointerSize;
+      StandardFrameConstants::kFixedFrameSizeFromFp + 4 * kPointerSize;
 
   // FP-relative.
   static const int kLastParamFromFp = StandardFrameConstants::kCallerSPOffset;
@@ -288,8 +289,9 @@ class InterpreterFrameConstants : public AllStatic {
       -StandardFrameConstants::kFixedFrameSizeFromFp - 2 * kPointerSize;
   static const int kBytecodeOffsetFromFp =
       -StandardFrameConstants::kFixedFrameSizeFromFp - 3 * kPointerSize;
+  // Slot 4 is padding.
   static const int kRegisterFileFromFp =
-      -StandardFrameConstants::kFixedFrameSizeFromFp - 4 * kPointerSize;
+      -StandardFrameConstants::kFixedFrameSizeFromFp - 5 * kPointerSize;
 
   static const int kExpressionsOffset = kRegisterFileFromFp;
 
@@ -299,8 +301,8 @@ class InterpreterFrameConstants : public AllStatic {
       StandardFrameConstants::kFixedFrameSize / kPointerSize;
 
   // Expression index for {StandardFrame::GetExpressionAddress}.
-  static const int kBytecodeArrayExpressionIndex = -2;
-  static const int kBytecodeOffsetExpressionIndex = -1;
+  static const int kBytecodeArrayExpressionIndex = -3;
+  static const int kBytecodeOffsetExpressionIndex = -2;
   static const int kRegisterFileExpressionIndex = 0;
 };
 

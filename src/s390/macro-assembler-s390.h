@@ -1085,6 +1085,7 @@ class MacroAssembler : public TurboAssembler {
     LoadRoot(r0, index);
     Push(r0);
   }
+  void PushPaddingSlot();
 
   // Jump to a runtime routine.
   void JumpToExternalReference(const ExternalReference& builtin,

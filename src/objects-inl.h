@@ -2820,7 +2820,12 @@ int BytecodeArray::frame_size() const {
 
 
 int BytecodeArray::register_count() const {
-  return frame_size() / kPointerSize;
+  int register_count_without_padding = frame_size() / kPointerSize;
+#if V8_TARGET_ARCH_ARM64
+  return RoundUp(register_count_without_padding, 2);
+#else
+  return register_count_without_padding;
+#endif
 }
 
 

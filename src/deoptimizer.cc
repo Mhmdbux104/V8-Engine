@@ -991,6 +991,10 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
     PrintF(trace_scope_->file(), "    -------------------------\n");
   }
 
+  // Padding.
+  output_offset -= kPointerSize;
+  WriteValueToOutput(nullptr, 0, frame_index, output_offset, "padding ");
+
   // Translate the rest of the interpreter registers in the frame.
   for (unsigned i = 0; i < height - 1; ++i) {
     output_offset -= kPointerSize;

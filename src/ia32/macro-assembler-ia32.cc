@@ -124,6 +124,15 @@ void MacroAssembler::PushRoot(Heap::RootListIndex index) {
   PushObject(isolate()->heap()->root_handle(index));
 }
 
+void MacroAssembler::PushPaddingSlot() {
+#if DEBUG
+  Push(Smi::FromInt(
+      isolate()->random_number_generator()->NextInt(Smi::kMaxValue)));
+#else
+  Push(Smi::FromInt(0));
+#endif
+}
+
 #define REG(Name) \
   { Register::kCode_##Name }
 

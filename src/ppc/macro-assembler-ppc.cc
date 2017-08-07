@@ -9,6 +9,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/division-by-constant.h"
+#include "src/base/utils/random-number-generator.h"
 #include "src/bootstrapper.h"
 #include "src/codegen.h"
 #include "src/debug/debug.h"
@@ -1673,6 +1674,15 @@ void MacroAssembler::CompareRoot(Register obj, Heap::RootListIndex index) {
   DCHECK(!obj.is(r0));
   LoadRoot(r0, index);
   cmp(obj, r0);
+}
+
+void MacroAssembler::PushPaddingSlot() {
+#if DEBUG
+  Push(Smi::FromInt(
+      isolate()->random_number_generator()->NextInt(Smi::kMaxValue)));
+#else
+  Push(Smi::FromInt(0));
+#endif
 }
 
 void TurboAssembler::AddAndCheckForOverflow(Register dst, Register left,

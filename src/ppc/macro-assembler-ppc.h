@@ -1005,6 +1005,7 @@ class MacroAssembler : public TurboAssembler {
     LoadRoot(r0, index);
     Push(r0);
   }
+  void PushPaddingSlot();
 
   // Compare the object in a register to a value and jump if they are equal.
   void JumpIfRoot(Register with, Heap::RootListIndex index, Label* if_equal) {

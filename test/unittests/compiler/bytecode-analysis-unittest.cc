@@ -54,25 +54,50 @@ class BytecodeAnalysisTest : public TestWithIsolateAndZone {
     return out;
   }
 
+  std::string AdjustExpectedLiveness(const std::string& expected_liveness) {
+#if V8_TARGET_ARCH_ARM64
+    // Exclude the accumulator in the register count.
+    const size_t kRegisterCount = expected_liveness.length() - 1;
+    if (kRegisterCount % 2 != 0) {
+      // The padding is shown as an extra unused register, that will appear in
+      // the liveness string representation between the rest of the registers
+      // and the accumulator, which is always last.
+      std::string copy(expected_liveness);
+      copy.insert(kRegisterCount, ".");
+      return copy;
+    }
+#endif
+    return expected_liveness;
+  }
+
   void EnsureLivenessMatches(
       Handle<BytecodeArray> bytecode,
       const std::vector<std::pair<std::string, std::string>>&
           expected_liveness) {
+    if (FLAG_print_bytecode) {
+      OFStream os(stdout);
+      bytecode->Disassemble(os);
+      os << std::flush;
+    }
+
     BytecodeAnalysis analysis(bytecode, zone(), true);
     analysis.Analyze(BailoutId::None());
 
     interpreter::BytecodeArrayIterator iterator(bytecode);
+
     for (auto liveness : expected_liveness) {
       std::stringstream ss;
       ss << std::setw(4) << iterator.current_offset() << " : ";
       iterator.PrintTo(ss);
 
-      EXPECT_EQ(liveness.first, ToLivenessString(analysis.GetInLivenessFor(
-                                    iterator.current_offset())))
+      EXPECT_EQ(AdjustExpectedLiveness(liveness.first),
+                ToLivenessString(
+                    analysis.GetInLivenessFor(iterator.current_offset())))
           << " at bytecode " << ss.str();
 
-      EXPECT_EQ(liveness.second, ToLivenessString(analysis.GetOutLivenessFor(
-                                     iterator.current_offset())))
+      EXPECT_EQ(AdjustExpectedLiveness(liveness.second),
+                ToLivenessString(
+                    analysis.GetOutLivenessFor(iterator.current_offset())))
           << " at bytecode " << ss.str();
 
       iterator.Advance();

@@ -3302,11 +3302,15 @@ class BytecodeArray : public FixedArrayBase {
   // Returns data start address.
   inline Address GetFirstBytecodeAddress();
 
-  // Accessors for frame size.
+  // Accessors for frame size (this frame size does not include an optional
+  // slot of padding for ARM64 that we might need to make the frame size a
+  // multiple of 16 bytes).
   inline int frame_size() const;
   inline void set_frame_size(int frame_size);
 
   // Accessor for register count (derived from frame_size).
+  // The count returned by this function includes an optional slot of padding
+  // for ARM64, which is needed for maintaining stack alignment.
   inline int register_count() const;
 
   // Accessors for parameter count (including implicit 'this' receiver).

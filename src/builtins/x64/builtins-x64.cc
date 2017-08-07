@@ -907,6 +907,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ Push(kInterpreterBytecodeArrayRegister);
   __ Integer32ToSmi(rcx, kInterpreterBytecodeOffsetRegister);
   __ Push(rcx);
+  __ PushPaddingSlot();
 
   // Allocate the local and temporary register file on the stack.
   {
