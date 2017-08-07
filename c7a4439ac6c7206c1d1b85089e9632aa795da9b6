@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "296a7157_0c34bbe6",
+        "filename": "src/frame-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T14:22:11Z",
+      "side": 1,
+      "message": "Michi / Georg: What do you think of removing the new.target slot from the interpreter\u0027s fixed stack frame? \n\nWe could modify bytecode array to include a \"new_target_register\" field which identifies which bytecode register which holds the new_target variable, and have the InterpreterEntryTrampoline directly store the new target in that bytecode register, rather than reserving a slot directly in the fixed frame for this (and immediately moving it to the actual bytecode register in the bytecode\u0027s prologue like we do now).\n\nDoing this would mean we don\u0027t need to add an extra slot of padding to be 16 byte aligned. WDYT?",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 72
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f0dab7c_9565e315",
+        "filename": "src/frame-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T14:22:11Z",
+      "side": 1,
+      "message": "Could you explicitly add this as a slot with an offset to make this clearer in the code please.",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 23
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cf2c6ec_27860325",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T14:22:11Z",
+      "side": 1,
+      "message": "Please don\u0027t fake the number of registers needed on Arm64. Instead, I think all you need to do is add padding in Arm64\u0027s interpreter entry trampoline to push an extra padding word on the stack frame. This padding word should never be accessed or treated like a bytecode register, it is only necessary for alignment.",
+      "range": {
+        "startLine": 2823,
+        "startChar": 0,
+        "endLine": 2828,
+        "endChar": 0
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "293f8867_897bb3fe",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3307,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T14:22:11Z",
+      "side": 1,
+      "message": "I don\u0027t think this comment is right - the frame size is actually the additional size after the fixed frame, so doesn\u0027t include any of the fixed frame (including the padding).",
+      "range": {
+        "startLine": 3305,
+        "startChar": 29,
+        "endLine": 3307,
+        "endChar": 26
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e31666_a5da3ed3",
+        "filename": "test/unittests/compiler/bytecode-analysis-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-07T14:22:11Z",
+      "side": 1,
+      "message": "I really don\u0027t like special casing Arm64 here. Hopefully this isn\u0027t needed after the register_count change mentioned in the comment above.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
