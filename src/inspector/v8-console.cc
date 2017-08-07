@@ -315,6 +315,11 @@ void V8Console::Assert(const v8::debug::ConsoleCallArguments& info,
   m_inspector->debugger()->breakProgramOnAssert(helper.groupId());
 }
 
+void V8Console::ReportMetrics(const v8::debug::ConsoleCallArguments& info,
+                              const v8::debug::ConsoleContext& consoleContext) {
+  m_inspector->client()->consoleReportMetrics();
+}
+
 void V8Console::MarkTimeline(const v8::debug::ConsoleCallArguments& info,
                              const v8::debug::ConsoleContext& consoleContext) {
   ConsoleHelper(info, consoleContext, m_inspector)

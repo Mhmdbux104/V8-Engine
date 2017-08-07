@@ -207,6 +207,7 @@ class V8_EXPORT V8InspectorClient {
   typedef void (*TimerCallback)(void*);
   virtual void startRepeatingTimer(double, TimerCallback, void* data) {}
   virtual void cancelTimer(void* data) {}
+  virtual void consoleReportMetrics() {}
 
   // TODO(dgozman): this was added to support service worker shadow page. We
   // should not connect at all.
