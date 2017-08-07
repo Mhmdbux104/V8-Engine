@@ -52,7 +52,7 @@ RUNTIME_FUNCTION(Runtime_GetPropertyWithReceiver) {
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, holder, 0);
   CONVERT_ARG_HANDLE_CHECKED(Name, name, 1);
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 2);
+  CONVERT_ARG_HANDLE_CHECKED(Object, receiver, 2);
 
   LookupIterator it =
       LookupIterator::PropertyOrElement(isolate, receiver, name, holder);
