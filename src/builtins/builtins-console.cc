@@ -30,6 +30,7 @@ namespace internal {
   V(Clear, clear)                   \
   V(Count, count)                   \
   V(Assert, assert)                 \
+  V(ReportMetrics, reportMetrics)   \
   V(MarkTimeline, markTimeline)     \
   V(Profile, profile)               \
   V(ProfileEnd, profileEnd)         \
