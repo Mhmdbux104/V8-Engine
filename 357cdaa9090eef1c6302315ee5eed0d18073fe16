@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7751973f_4df6fe34",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-07T11:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40bc9e44_53d27ecb",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 44
+      },
+      "revId": "357cdaa9090eef1c6302315ee5eed0d18073fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dc3e3c0_58da2826",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "de4537eb_a33c76da",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5745,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-07T11:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc3e3c0_58da2826",
+      "range": {
+        "startLine": 5745,
+        "startChar": 4,
+        "endLine": 5745,
+        "endChar": 70
+      },
+      "revId": "357cdaa9090eef1c6302315ee5eed0d18073fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bed1ce60_3059f72e",
         "filename": "src/objects.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "357cdaa9090eef1c6302315ee5eed0d18073fe16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24804a04_aa9b744c",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5485,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-07T11:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed1ce60_3059f72e",
+      "range": {
+        "startLine": 5485,
+        "startChar": 4,
+        "endLine": 5485,
+        "endChar": 29
+      },
+      "revId": "357cdaa9090eef1c6302315ee5eed0d18073fe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
