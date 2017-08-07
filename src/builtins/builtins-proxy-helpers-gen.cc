@@ -39,6 +39,7 @@ TF_BUILTIN(ProxyGetProperty, ProxyAssembler) {
   Handle<Name> trap_name = factory()->get_string();
   Node* trap = GetMethod(context, handler, trap_name, &trap_undefined);
 
+  GotoIf(IsNumber(trap), &trap_not_callable);
   GotoIfNot(IsCallable(trap), &trap_not_callable);
 
   // 8. Let trapResult be ? Call(trap, handler, « target, P, Receiver »).
