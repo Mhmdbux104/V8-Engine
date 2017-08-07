@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a67f0d76_53b1a01b",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-07T08:22:17Z",
+      "side": 1,
+      "message": "nit: It seems somewhat dangerous to pass the outer ParseInfo to the constructor of the unoptimized CompilationInfo. AFAICT all predicates that are being used should be global for the entire script, but I would still suggest to leave a comment in the CompilationInfo constructor (i.e. in compilation-info.cc inside the constructor implementation) warning that the given ParseInfo does _not_ correspond to the literal. Or alternatively we can leave the comment here, not sure which is better. WDYT?",
+      "range": {
+        "startLine": 481,
+        "startChar": 32,
+        "endLine": 481,
+        "endChar": 48
+      },
+      "revId": "4956f4a969e69716f24f821ccbe93bd88e405a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "592d5012_85062c79",
         "filename": "src/compiler.cc",
         "patchSetId": 1
@@ -22,6 +45,30 @@
       "revId": "4956f4a969e69716f24f821ccbe93bd88e405a86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98748f6_3699caf4",
+        "filename": "src/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-07T08:22:17Z",
+      "side": 1,
+      "message": "Ack. Lets leave a TODO in that regard.",
+      "parentUuid": "592d5012_85062c79",
+      "range": {
+        "startLine": 529,
+        "startChar": 2,
+        "endLine": 529,
+        "endChar": 34
+      },
+      "revId": "4956f4a969e69716f24f821ccbe93bd88e405a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
