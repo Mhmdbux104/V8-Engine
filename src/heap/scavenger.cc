@@ -69,7 +69,8 @@ Scavenger::Scavenger(Heap* heap, bool is_logging, CopiedList* copied_list,
       allocator_(heap),
       is_logging_(is_logging),
       is_incremental_marking_(heap->incremental_marking()->IsMarking()),
-      is_compacting_(heap->incremental_marking()->IsCompacting()) {}
+      is_compacting_(heap->incremental_marking()->IsCompacting()),
+      marking_state_(heap->mark_compact_collector()->marking_state()) {}
 
 void Scavenger::IterateAndScavengePromotedObject(HeapObject* target, int size) {
   // We are not collecting slots on new space objects during mutation
@@ -78,9 +79,7 @@ void Scavenger::IterateAndScavengePromotedObject(HeapObject* target, int size) {
   // objects. Grey object's slots would be rescanned.
   // White object might not survive until the end of collection
   // it would be a violation of the invariant to record it's slots.
-  const bool record_slots =
-      is_compacting_ && ObjectMarking::IsBlack<AccessMode::ATOMIC>(
-                            target, MarkingState::Internal(target));
+  const bool record_slots = is_compacting_ && marking_state_->IsBlack(target);
   IterateAndScavengePromotedObjectsVisitor visitor(heap(), this, record_slots);
   if (target->IsJSFunction()) {
     // JSFunctions reachable through kNextFunctionLinkOffset are weak. Slots for

@@ -13,17 +13,14 @@ namespace v8 {
 namespace internal {
 
 void MarkCompactCollector::PushBlack(HeapObject* obj) {
-  DCHECK((ObjectMarking::IsBlack<AccessMode::NON_ATOMIC>(
-      obj, MarkingState::Internal(obj))));
+  DCHECK(non_atomic_marking_state()->IsBlack(obj));
   if (!marking_worklist()->Push(obj)) {
-    ObjectMarking::BlackToGrey<AccessMode::NON_ATOMIC>(
-        obj, MarkingState::Internal(obj));
+    non_atomic_marking_state()->BlackToGrey(obj);
   }
 }
 
 void MarkCompactCollector::MarkObject(HeapObject* host, HeapObject* obj) {
-  if (ObjectMarking::WhiteToBlack<AccessMode::NON_ATOMIC>(
-          obj, MarkingState::Internal(obj))) {
+  if (non_atomic_marking_state()->WhiteToBlack(obj)) {
     PushBlack(obj);
     if (V8_UNLIKELY(FLAG_track_retaining_path)) {
       heap_->AddRetainer(host, obj);
@@ -32,8 +29,7 @@ void MarkCompactCollector::MarkObject(HeapObject* host, HeapObject* obj) {
 }
 
 void MarkCompactCollector::MarkExternallyReferencedObject(HeapObject* obj) {
-  if (ObjectMarking::WhiteToBlack<AccessMode::NON_ATOMIC>(
-          obj, MarkingState::Internal(obj))) {
+  if (non_atomic_marking_state()->WhiteToBlack(obj)) {
     PushBlack(obj);
     if (V8_UNLIKELY(FLAG_track_retaining_path)) {
       heap_->AddRetainingRoot(Root::kWrapperTracing, obj);
@@ -47,22 +43,20 @@ void MarkCompactCollector::RecordSlot(HeapObject* object, Object** slot,
   Page* source_page = Page::FromAddress(reinterpret_cast<Address>(object));
   if (target_page->IsEvacuationCandidate<AccessMode::ATOMIC>() &&
       !source_page->ShouldSkipEvacuationSlotRecording<AccessMode::ATOMIC>()) {
-    DCHECK_IMPLIES(
-        !FLAG_concurrent_marking,
-        ObjectMarking::IsBlackOrGrey(object, MarkingState::Internal(object)));
     RememberedSet<OLD_TO_OLD>::Insert(source_page,
                                       reinterpret_cast<Address>(slot));
   }
 }
 
-template <LiveObjectIterationMode mode>
-LiveObjectRange<mode>::iterator::iterator(MemoryChunk* chunk,
-                                          MarkingState state, Address start)
+template <LiveObjectIterationMode mode, typename MarkingState>
+LiveObjectRange<mode, MarkingState>::iterator::iterator(MemoryChunk* chunk,
+                                                        MarkingState* state,
+                                                        Address start)
     : chunk_(chunk),
       one_word_filler_map_(chunk->heap()->one_pointer_filler_map()),
       two_word_filler_map_(chunk->heap()->two_pointer_filler_map()),
       free_space_map_(chunk->heap()->free_space_map()),
-      it_(chunk, state) {
+      it_(chunk, state->bitmap(chunk)) {
   it_.Advance(Bitmap::IndexToCell(
       Bitmap::CellAlignIndex(chunk_->AddressToMarkbitIndex(start))));
   if (!it_.Done()) {
@@ -74,23 +68,23 @@ LiveObjectRange<mode>::iterator::iterator(MemoryChunk* chunk,
   }
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator& LiveObjectRange<mode>::iterator::
-operator++() {
+template <LiveObjectIterationMode mode, typename MarkingState>
+typename LiveObjectRange<mode, MarkingState>::iterator&
+    LiveObjectRange<mode, MarkingState>::iterator::operator++() {
   AdvanceToNextValidObject();
   return *this;
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator LiveObjectRange<mode>::iterator::
-operator++(int) {
+template <LiveObjectIterationMode mode, typename MarkingState>
+typename LiveObjectRange<mode, MarkingState>::iterator
+    LiveObjectRange<mode, MarkingState>::iterator::operator++(int) {
   iterator retval = *this;
   ++(*this);
   return retval;
 }
 
-template <LiveObjectIterationMode mode>
-void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
+template <LiveObjectIterationMode mode, typename MarkingState>
+void LiveObjectRange<mode, MarkingState>::iterator::AdvanceToNextValidObject() {
   while (!it_.Done()) {
     HeapObject* object = nullptr;
     int size = 0;
@@ -191,13 +185,15 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
   current_object_ = nullptr;
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator LiveObjectRange<mode>::begin() {
+template <LiveObjectIterationMode mode, typename MarkingState>
+typename LiveObjectRange<mode, MarkingState>::iterator
+LiveObjectRange<mode, MarkingState>::begin() {
   return iterator(chunk_, state_, start_);
 }
 
-template <LiveObjectIterationMode mode>
-typename LiveObjectRange<mode>::iterator LiveObjectRange<mode>::end() {
+template <LiveObjectIterationMode mode, typename MarkingState>
+typename LiveObjectRange<mode, MarkingState>::iterator
+LiveObjectRange<mode, MarkingState>::end() {
   return iterator(chunk_, state_, end_);
 }
 

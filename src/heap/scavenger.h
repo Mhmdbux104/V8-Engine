@@ -14,6 +14,8 @@
 namespace v8 {
 namespace internal {
 
+class MajorMarkingState;
+
 static const int kCopiedListSegmentSize = 256;
 static const int kPromotionListSegmentSize = 256;
 
@@ -136,6 +138,7 @@ class Scavenger {
   const bool is_logging_;
   const bool is_incremental_marking_;
   const bool is_compacting_;
+  MajorMarkingState* marking_state_;
 
   friend class IterateAndScavengePromotedObjectsVisitor;
 };
