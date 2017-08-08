@@ -70,6 +70,30 @@
       "revId": "650d65c951de2dfadc9a0a6817879dd8bbf8d630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b728d21_2db0dad3",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-08T16:39:10Z",
+      "side": 1,
+      "message": "There\u0027s currently no way to pass the AllocationSite _and_ do the spreading at the same time. But I see your point, and will submit a CL to separate the construct logic from the call logic.",
+      "parentUuid": "c7d036a9_683ef18f",
+      "range": {
+        "startLine": 679,
+        "startChar": 28,
+        "endLine": 679,
+        "endChar": 37
+      },
+      "revId": "650d65c951de2dfadc9a0a6817879dd8bbf8d630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
