@@ -21,6 +21,7 @@ InspectorTest.runTestSuite([
   function promise(next)
   {
     checkExpression("Promise.resolve(42)")
+      .then(() => checkExpression("Promise.reject({x: 1})"))
       .then(() => checkExpression("new Promise(() => undefined)"))
       .then(next);
   },
@@ -86,19 +87,32 @@ function dumpInternalPropertiesAndEntries(message)
   try {
     var preview = message.params.args[0].preview;
     properties = preview.properties;
+    internalProperties = preview.internalProperties;
     entries = preview.entries;
   } catch (e) {
     InspectorTest.logMessage(message);
     return;
   }
-  if (!properties) {
-    InspectorTest.logMessage(message);
-    return;
+  if (properties && properties.length) {
+    InspectorTest.log("properties:");
+    for (var property of properties) {
+      if (property.name.startsWith("[["))
+        InspectorTest.logMessage(property);
+    }
+  } else {
+    InspectorTest.log("No properties.");
   }
-  for (var property of properties) {
-    if (property.name.startsWith("[["))
-      InspectorTest.logMessage(property);
+
+  if (internalProperties && internalProperties.length) {
+    InspectorTest.log("internalProperties:");
+    for (var property of internalProperties) {
+      if (property.name.startsWith("[["))
+        InspectorTest.logMessage(property);
+    }
+  } else {
+    InspectorTest.log("No internalProperties.");
   }
+
   if (entries) {
     InspectorTest.log("[[Entries]]:");
     InspectorTest.logMessage(entries);
