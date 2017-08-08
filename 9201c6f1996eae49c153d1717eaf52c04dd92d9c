@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dce894b_9fbfcbf9",
+        "filename": "src/compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-08T14:43:12Z",
+      "side": 1,
+      "message": "Jakob - this changes the predicate for enabling block coverage from IsUserJavaScript() to !is_native(). Does this capture all the cases which you care about disallowing block coverage?",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "9201c6f1996eae49c153d1717eaf52c04dd92d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
