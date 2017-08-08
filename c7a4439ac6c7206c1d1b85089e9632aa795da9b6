@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be54e8f9_56ab74a7",
+        "filename": "src/frame-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-08T13:47:03Z",
+      "side": 1,
+      "message": "I like the idea! AFAICT this should work and I don\u0027t see a particular issues that would block us from doing this. From what I can tell the stack-walker doesn\u0027t look at this specific slot. Also is would remove the wrinkle from {Deoptimizer::DoComputeInterpretedFrame} where we always store \"undefined\" in that register, which makes me feel uneasy every time I stumble over it.\n\nOne question just for my own clarification: Were you thinking to always have a valid register in {ByteCodeArray::new_target_register} even when the variable is not used? Or would you allow for some sentinel value that tells the InterpreterEntryTrampoline to just discard the new.target value?",
+      "parentUuid": "296a7157_0c34bbe6",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 72
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f0dab7c_9565e315",
         "filename": "src/frame-constants.h",
         "patchSetId": 1
