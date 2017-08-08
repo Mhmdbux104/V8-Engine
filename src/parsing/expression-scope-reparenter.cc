@@ -96,7 +96,8 @@ void ReparentExpressionScope(uintptr_t stack_limit, Expression* expr,
   // Both uses of this function should pass in a block scope.
   DCHECK(scope->is_block_scope());
   // These hold for the sloppy parameters-with-eval case...
-  DCHECK_IMPLIES(scope->is_declaration_scope(), scope->calls_sloppy_eval());
+  DCHECK_IMPLIES(scope->is_declaration_scope(),
+                 scope->AsDeclarationScope()->calls_sloppy_eval());
   DCHECK_IMPLIES(scope->is_declaration_scope(),
                  scope->outer_scope()->is_function_scope());
   // ...whereas these hold for lexical declarations in for-in/of loops.
