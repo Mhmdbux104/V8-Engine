@@ -16,6 +16,24 @@
       "revId": "43e3973b1e5b523ccc98b426b20cbe6fd576b729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ddca63_9b3a528a",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-08T08:55:02Z",
+      "side": 0,
+      "message": "No let\u0027s remove this test. Let\u0027s also assert in PartialSerializer::Serialize that we must be serializing a native context.",
+      "parentUuid": "715754b7_295f3738",
+      "revId": "43e3973b1e5b523ccc98b426b20cbe6fd576b729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
