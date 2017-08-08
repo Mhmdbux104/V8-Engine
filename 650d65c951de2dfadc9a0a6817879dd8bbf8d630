@@ -22,6 +22,30 @@
       "revId": "650d65c951de2dfadc9a0a6817879dd8bbf8d630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7cd7801_f5247252",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-08T09:04:09Z",
+      "side": 1,
+      "message": "Maybe. Depends on how it goes with the AllocationSite feedback.",
+      "parentUuid": "bae99ef4_5c5a7b18",
+      "range": {
+        "startLine": 679,
+        "startChar": 28,
+        "endLine": 679,
+        "endChar": 37
+      },
+      "revId": "650d65c951de2dfadc9a0a6817879dd8bbf8d630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
