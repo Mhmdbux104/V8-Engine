@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9b4fd424_10e546c7",
+        "filename": "src/parsing/expression-scope-reparenter.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-08T12:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c6341d4_bc87e95f",
+      "revId": "1ef3d89208c076549a7e27c64fff9b4d2a4bbfac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6a3cb19_0c17b61e",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 5
@@ -47,6 +65,24 @@
       "writtenOn": "2017-08-07T19:08:47Z",
       "side": 1,
       "message": "Is this because BuildInitializationBlock declares the variables in the \"for scope\"? That might answer my question above about why we still need to defer declaration.",
+      "revId": "1ef3d89208c076549a7e27c64fff9b4d2a4bbfac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e266b9f6_1a7e371c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5566,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-08T12:57:20Z",
+      "side": 1,
+      "message": "In the current code (before this CL), the extra block scope is only created inside ParseForEachStatementWithDeclarations. Now I\u0027m creating it earlier *without* knowing if it\u0027d be needed, so, I\u0027m cancelling that by doing FinalizeBlockScope in the case when it\u0027s not needed.\n\nSo to replicate the current scope tree, it\u0027s needed to defer the declarations. I guess we need to replicate it and it\u0027s not OK to add a block scope to the case which hits this code path?",
+      "parentUuid": "1d4c1fa7_e2a049b0",
       "revId": "1ef3d89208c076549a7e27c64fff9b4d2a4bbfac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
