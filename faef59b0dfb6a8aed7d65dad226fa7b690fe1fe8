@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86671109_e58b3f05",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-08T22:45:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "65a55d59_bdd8b2db",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "faef59b0dfb6a8aed7d65dad226fa7b690fe1fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f49e716_03c94c7c",
         "filename": "src/compiler/access-builder.cc",
         "patchSetId": 19
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-07T11:34:58Z",
       "side": 1,
       "message": "This is now no longer guaranteed to be {TaggedPointer} but {AnyTagged} instead.",
+      "range": {
+        "startLine": 60,
+        "startChar": 58,
+        "endLine": 60,
+        "endChar": 71
+      },
+      "revId": "faef59b0dfb6a8aed7d65dad226fa7b690fe1fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26471eb9_b949fd0e",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-08T22:45:35Z",
+      "side": 1,
+      "message": "Updated. This makes me wonder if I should be guarding every access with a Smi check? I guess TF doesn\u0027t operate on the Smi case, so it\u0027s probably fine?",
+      "parentUuid": "2f49e716_03c94c7c",
       "range": {
         "startLine": 60,
         "startChar": 58,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f17386d6_dc20abd5",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-08T22:45:35Z",
+      "side": 1,
+      "message": "Yes, will change this as well. Added a TODO for now.",
+      "parentUuid": "23294a98_beac78f0",
+      "range": {
+        "startLine": 480,
+        "startChar": 27,
+        "endLine": 480,
+        "endChar": 49
+      },
+      "revId": "faef59b0dfb6a8aed7d65dad226fa7b690fe1fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0e9da5f_68d62f0c",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 19
@@ -91,6 +163,30 @@
       "revId": "faef59b0dfb6a8aed7d65dad226fa7b690fe1fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5be7fd_667b8ade",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-08T22:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0e9da5f_68d62f0c",
+      "range": {
+        "startLine": 1063,
+        "startChar": 2,
+        "endLine": 1063,
+        "endChar": 67
+      },
+      "revId": "faef59b0dfb6a8aed7d65dad226fa7b690fe1fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

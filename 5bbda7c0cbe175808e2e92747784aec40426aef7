@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6cced45c_fd8115b7",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-08T22:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e536da_729ab084",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "5bbda7c0cbe175808e2e92747784aec40426aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc70fd87_7dcc2b67",
         "filename": "src/objects-inl.h",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "5bbda7c0cbe175808e2e92747784aec40426aef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c449a401_88136a43",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-08T22:45:35Z",
+      "side": 1,
+      "message": "Hmm, what\u0027s the best way to do this? At this point, there\u0027s just garbage in the kLengthOffset slot, so I can\u0027t just do a DCHECK(Hash() \u003d\u003d kNoHashSentinel) because that fails the Smi check in Hash().",
+      "parentUuid": "dc70fd87_7dcc2b67",
+      "range": {
+        "startLine": 2690,
+        "startChar": 2,
+        "endLine": 2690,
+        "endChar": 13
+      },
+      "revId": "5bbda7c0cbe175808e2e92747784aec40426aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
