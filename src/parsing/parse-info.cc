@@ -57,6 +57,7 @@ ParseInfo::ParseInfo(Handle<SharedFunctionInfo> shared)
   function_literal_id_ = shared->function_literal_id();
   set_language_mode(shared->language_mode());
   set_module(shared->kind() == FunctionKind::kModule);
+  set_asm_wasm_broken(shared->is_asm_wasm_broken());
 
   Handle<Script> script(Script::cast(shared->script()));
   set_script(script);
@@ -198,12 +199,6 @@ void ParseInfo::ShareAstValueFactory(ParseInfo* other) {
   DCHECK(!ast_value_factory_.get());
   ast_value_factory_ = other->ast_value_factory_;
 }
-
-#ifdef DEBUG
-bool ParseInfo::script_is_native() const {
-  return script_->type() == Script::TYPE_NATIVE;
-}
-#endif  // DEBUG
 
 }  // namespace internal
 }  // namespace v8
