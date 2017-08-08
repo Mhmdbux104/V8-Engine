@@ -14,6 +14,8 @@
 namespace v8 {
 namespace internal {
 
+class MajorMarkingState;
+
 static const int kCopiedListSegmentSize = 256;
 static const int kPromotionListSegmentSize = 256;
 
