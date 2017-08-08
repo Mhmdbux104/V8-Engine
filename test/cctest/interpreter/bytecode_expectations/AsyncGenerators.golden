@@ -385,7 +385,7 @@ snippet: "
 "
 frame size: 23
 parameter count: 1
-bytecode array length: 742
+bytecode array length: 739
 bytecodes: [
                 B(Mov), R(new_target), R(10),
                 B(Ldar), R(new_target),
@@ -441,8 +441,6 @@ bytecodes: [
                 B(Star), R(12),
                 B(Mov), R(17), R(13),
                 B(JumpConstant), U8(26),
-                B(LdaTheHole),
-                B(Star), R(1),
                 B(LdaZero),
                 B(Star), R(6),
                 B(Mov), R(context), R(18),
@@ -698,10 +696,10 @@ bytecodes: [
 constant pool: [
   Smi [46],
   Smi [87],
-  Smi [160],
-  Smi [160],
-  Smi [160],
-  Smi [577],
+  Smi [157],
+  Smi [157],
+  Smi [157],
+  Smi [574],
   Smi [59],
   Smi [7],
   TUPLE2_TYPE,
@@ -722,17 +720,17 @@ constant pool: [
   Smi [6],
   Smi [14],
   FIXED_ARRAY_TYPE,
-  Smi [543],
+  Smi [540],
   Smi [6],
   Smi [28],
   Smi [35],
 ]
 handlers: [
-  [52, 669, 675],
-  [55, 630, 632],
-  [149, 432, 438],
-  [152, 392, 394],
-  [499, 509, 511],
+  [52, 666, 672],
+  [55, 627, 629],
+  [146, 429, 435],
+  [149, 389, 391],
+  [496, 506, 508],
 ]
 
 ---
