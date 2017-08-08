@@ -892,16 +892,11 @@ InjectedScript.RemoteObject.prototype = {
                     entries = /** @type {!Array<*>} */(rawInternalProperties[i + 1]);
                     continue;
                 }
-                var internalPropertyDescriptor = {
-                    name: rawInternalProperties[i],
-                    value: rawInternalProperties[i + 1],
-                    isOwn: true,
-                    enumerable: true,
-                    __proto__: null
-                };
-                if (!addPropertyIfNeeded(descriptors, internalPropertyDescriptor))
-                    break;
+                var internalProperty = this._buildPropertyPreview(/** @type {string} */ (rawInternalProperties[i]), rawInternalProperties[i + 1], preview);
+                push(internalProperties, internalProperty);
             }
+            if (internalProperties.length)
+                preview.internalProperties = internalProperties;
             this._appendPropertyPreviewDescriptors(preview, descriptors, secondLevelKeys, isTable);
 
             if (subtype === "map" || subtype === "set" || subtype === "weakmap" || subtype === "weakset" || subtype === "iterator")
@@ -966,51 +961,59 @@ InjectedScript.RemoteObject.prototype = {
         for (var i = 0; i < descriptors.length; ++i) {
             var descriptor = descriptors[i];
             var name = descriptor.name;
-            var value = descriptor.value;
-            var type = typeof value;
-
-            // Special-case HTMLAll.
-            if (type === "undefined" && injectedScript._isHTMLAllCollection(value))
-                type = "object";
-
             // Ignore computed properties unless they have getters.
             if (descriptor.get && !("value" in descriptor)) {
                 push(preview.properties, { name: name, type: "accessor", __proto__: null });
                 continue;
             }
-
-            // Render own properties.
-            if (value === null) {
-                push(preview.properties, { name: name, type: "object", subtype: "null", value: "null", __proto__: null });
-                continue;
-            }
-
-            var maxLength = 100;
-            if (InjectedScript.primitiveTypes[type]) {
-                if (type === "string" && value.length > maxLength)
-                    value = this._abbreviateString(value, maxLength, true);
-                push(preview.properties, { name: name, type: type, value: toStringDescription(value), __proto__: null });
-                continue;
-            }
-
-            var property = { name: name, type: type, __proto__: null };
-            var subtype = injectedScript._subtype(value);
-            if (subtype)
-                property.subtype = subtype;
-
-            if (secondLevelKeys === null || secondLevelKeys) {
-                var subPreview = this._generatePreview(value, secondLevelKeys || undefined, undefined, isTable);
-                property.valuePreview = subPreview;
-                if (subPreview.overflow)
-                    preview.overflow = true;
-            } else {
-                var description = "";
-                if (type !== "function")
-                    description = this._abbreviateString(/** @type {string} */ (injectedScript._describe(value)), maxLength, subtype === "regexp");
-                property.value = description;
-            }
+            var property = this._buildPropertyPreview(name, descriptor.value, preview, secondLevelKeys, isTable);
             push(preview.properties, property);
         }
+    },
+
+    /**
+     * @param {string} name
+     * @param {*} value
+     * @param {!RuntimeAgent.ObjectPreview} preview
+     * @param {?Array.<string>=} secondLevelKeys
+     * @param {boolean=} isTable
+     * @return {!Object}
+     */
+    _buildPropertyPreview: function(name, value, preview, secondLevelKeys, isTable) {
+        var type = typeof value;
+
+        // Special-case HTMLAll.
+        if (type === "undefined" && injectedScript._isHTMLAllCollection(value))
+            type = "object";
+
+        // Render own properties.
+        if (value === null)
+            return { name: name, type: "object", subtype: "null", value: "null", __proto__: null };
+
+        var maxLength = 100;
+        if (InjectedScript.primitiveTypes[type]) {
+            if (type === "string" && value.length > maxLength)
+                value = this._abbreviateString(/** @type {string} */ (value), maxLength, true);
+            return { name: name, type: type, value: toStringDescription(value), __proto__: null };
+        }
+
+        var property = { name: name, type: type, __proto__: null };
+        var subtype = injectedScript._subtype(value);
+        if (subtype)
+            property.subtype = subtype;
+
+        if (secondLevelKeys === null || secondLevelKeys) {
+            var subPreview = this._generatePreview(/** @type {!Object} */ (value), secondLevelKeys || undefined, undefined, isTable);
+            property.valuePreview = subPreview;
+            if (subPreview.overflow)
+                preview.overflow = true;
+        } else {
+            var description = "";
+            if (type !== "function")
+                description = this._abbreviateString(/** @type {string} */ (injectedScript._describe(value)), maxLength, subtype === "regexp");
+            property.value = description;
+        }
+        return property;
     },
 
     /**

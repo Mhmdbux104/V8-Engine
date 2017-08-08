@@ -2,6 +2,8 @@ Check internal properties reported in object preview.
 
 Running test: boxedObjects
 expression: new Number(239)
+No properties.
+internalProperties:
 {
     name : [[PrimitiveValue]]
     type : number
@@ -9,6 +11,8 @@ expression: new Number(239)
 }
 
 expression: new Boolean(false)
+No properties.
+internalProperties:
 {
     name : [[PrimitiveValue]]
     type : boolean
@@ -16,6 +20,8 @@ expression: new Boolean(false)
 }
 
 expression: new String("abc")
+properties:
+internalProperties:
 {
     name : [[PrimitiveValue]]
     type : string
@@ -23,21 +29,19 @@ expression: new String("abc")
 }
 
 expression: Object(Symbol(42))
+No properties.
+internalProperties:
 {
     name : [[PrimitiveValue]]
     type : symbol
-    valuePreview : {
-        description : Symbol
-        overflow : false
-        properties : [
-        ]
-        type : object
-    }
+    value : Symbol(42)
 }
 
 
 Running test: promise
 expression: Promise.resolve(42)
+No properties.
+internalProperties:
 {
     name : [[PromiseStatus]]
     type : string
@@ -49,7 +53,23 @@ expression: Promise.resolve(42)
     value : 42
 }
 
+expression: Promise.reject({x: 1})
+No properties.
+internalProperties:
+{
+    name : [[PromiseStatus]]
+    type : string
+    value : rejected
+}
+{
+    name : [[PromiseValue]]
+    type : object
+    value : Object
+}
+
 expression: new Promise(() => undefined)
+No properties.
+internalProperties:
 {
     name : [[PromiseStatus]]
     type : string
@@ -64,6 +84,8 @@ expression: new Promise(() => undefined)
 
 Running test: generatorObject
 expression: (function* foo() { yield 1 })()
+No properties.
+internalProperties:
 {
     name : [[GeneratorStatus]]
     type : string
@@ -73,6 +95,8 @@ expression: (function* foo() { yield 1 })()
 
 Running test: entriesInMapAndSet
 expression: new Map([[1,2]])
+No properties.
+No internalProperties.
 [[Entries]]:
 [
     [0] : {
@@ -94,6 +118,8 @@ expression: new Map([[1,2]])
 ]
 
 expression: new Set([1])
+No properties.
+No internalProperties.
 [[Entries]]:
 [
     [0] : {
@@ -108,6 +134,8 @@ expression: new Set([1])
 ]
 
 expression: new WeakMap([[{}, 42]])
+No properties.
+No internalProperties.
 [[Entries]]:
 [
     [0] : {
@@ -129,6 +157,8 @@ expression: new WeakMap([[{}, 42]])
 ]
 
 expression: new WeakSet([{}])
+No properties.
+No internalProperties.
 [[Entries]]:
 [
     [0] : {
@@ -145,21 +175,8 @@ expression: new WeakSet([{}])
 
 Running test: iteratorObject
 expression: (new Map([[1,2]])).entries()
-{
-    name : [[IteratorHasMore]]
-    type : boolean
-    value : true
-}
-{
-    name : [[IteratorIndex]]
-    type : number
-    value : 0
-}
-{
-    name : [[IteratorKind]]
-    type : string
-    value : entries
-}
+No properties.
+No internalProperties.
 [[Entries]]:
 [
     [0] : {
@@ -181,21 +198,8 @@ expression: (new Map([[1,2]])).entries()
 ]
 
 expression: (new Set([[1,2]])).entries()
-{
-    name : [[IteratorHasMore]]
-    type : boolean
-    value : true
-}
-{
-    name : [[IteratorIndex]]
-    type : number
-    value : 0
-}
-{
-    name : [[IteratorKind]]
-    type : string
-    value : entries
-}
+No properties.
+No internalProperties.
 [[Entries]]:
 [
     [0] : {
@@ -237,12 +241,20 @@ Running test: noPreviewForFunctionObject
 
 Running test: otherObjects
 expression: [1,2,3]
+properties:
+No internalProperties.
 
 expression: /123/
+properties:
+No internalProperties.
 
 expression: ({})
+No properties.
+No internalProperties.
 
 
 Running test: overridenArrayGetter
 expression: Promise.resolve(42)
+No properties.
+No internalProperties.
 
