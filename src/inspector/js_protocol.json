@@ -85,6 +85,7 @@
                     { "name": "description", "type": "string", "optional": true, "description": "String representation of the object." },
                     { "name": "overflow", "type": "boolean", "description": "True iff some of the properties or entries of the original object did not fit." },
                     { "name": "properties", "type": "array", "items": { "$ref": "PropertyPreview" }, "description": "List of the properties." },
+                    { "name": "internalProperties", "type": "array", "items": { "$ref": "PropertyPreview" }, "optional": true, "description": "List of internal properties." },
                     { "name": "entries", "type": "array", "items": { "$ref": "EntryPreview" }, "optional": true, "description": "List of the entries. Specified for <code>map</code> and <code>set</code> subtype values only." }
                 ]
             },
