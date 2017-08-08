@@ -78,6 +78,7 @@ class V8_EXPORT_PRIVATE ParseInfo : public UnoptimizedCompileJobFinishCallback {
   FLAG_ACCESSOR(kLazyCompile, lazy_compile, set_lazy_compile)
   FLAG_ACCESSOR(kCollectTypeProfile, collect_type_profile,
                 set_collect_type_profile)
+  FLAG_ACCESSOR(kIsAsmWasmBroken, is_asm_wasm_broken, set_asm_wasm_broken)
 #undef FLAG_ACCESSOR
 
   void set_parse_restriction(ParseRestriction restriction) {
@@ -251,10 +252,6 @@ class V8_EXPORT_PRIVATE ParseInfo : public UnoptimizedCompileJobFinishCallback {
 
   void ParseFinished(std::unique_ptr<ParseInfo> info) override;
 
-#ifdef DEBUG
-  bool script_is_native() const;
-#endif  // DEBUG
-
  private:
   // Various configuration flags for parsing.
   enum Flag {
@@ -272,6 +269,7 @@ class V8_EXPORT_PRIVATE ParseInfo : public UnoptimizedCompileJobFinishCallback {
     kSerializing = 1 << 10,
     kLazyCompile = 1 << 11,
     kCollectTypeProfile = 1 << 12,
+    kIsAsmWasmBroken = 1 << 13,
   };
 
   //------------- Inputs to parsing and scope analysis -----------------------
