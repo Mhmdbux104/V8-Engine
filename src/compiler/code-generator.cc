@@ -38,7 +38,7 @@ class CodeGenerator::JumpTable final : public ZoneObject {
 CodeGenerator::CodeGenerator(Zone* codegen_zone, Frame* frame, Linkage* linkage,
                              InstructionSequence* code, CompilationInfo* info,
                              base::Optional<OsrHelper> osr_helper,
-                             int start_source_position)
+                             int start_source_position, AsmExtraInfo* asm_extra)
     : zone_(codegen_zone),
       frame_access_state_(nullptr),
       linkage_(linkage),
@@ -72,6 +72,10 @@ CodeGenerator::CodeGenerator(Zone* codegen_zone, Frame* frame, Linkage* linkage,
   }
   CreateFrameAccessState(frame);
   CHECK_EQ(info->is_osr(), osr_helper_.has_value());
+
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
+  tasm_.set_extra(asm_extra);
+#endif
 }
 
 Isolate* CodeGenerator::isolate() const { return info_->isolate(); }
@@ -138,8 +142,13 @@ void CodeGenerator::AssembleCode() {
       if (block->IsDeferred() == (deferred == 0)) {
         continue;
       }
-      // Align loop headers on 16-byte boundaries.
-      if (block->IsLoopHeader()) tasm()->Align(16);
+
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
+      // TODO(kanghua): disable align loop headers for snapshot
+      if (!isolate()->serializer_enabled())
+#endif
+        // Align loop headers on 16-byte boundaries.
+        if (block->IsLoopHeader()) tasm()->Align(16);
       // Ensure lazy deopt doesn't patch handler entry points.
       if (block->IsHandler()) EnsureSpaceForLazyDeopt();
       // Bind a label for a block.

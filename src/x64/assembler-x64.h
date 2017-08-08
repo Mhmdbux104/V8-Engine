@@ -343,6 +343,21 @@ enum RoundingMode {
   kRoundToZero = 0x3
 };
 
+class AsmExtraInfo {
+ public:
+  enum Stage { kCollection, kOptimization };
+
+  Stage stage() { return stage_; }
+  void set_optimization_stage() { stage_ = kOptimization; }
+  bool optimizable() { return has_optimizable_farjmp; }
+
+ private:
+  friend class Assembler;
+
+  Stage stage_ = kCollection;
+  bool has_optimizable_farjmp = false;
+  std::vector<uint32_t> farjmp_bitmap;
+};
 
 // -----------------------------------------------------------------------------
 // Machine instruction Immediates
@@ -2023,6 +2038,8 @@ class Assembler : public AssemblerBase {
 
   void RecordProtectedInstructionLanding(int pc_offset);
 
+  void set_extra(AsmExtraInfo* asm_extra) { extra_ = asm_extra; }
+
   // Writes a single word of data in the code stream.
   // Used for inline tables, e.g., jump-tables.
   void db(uint8_t data);
@@ -2504,6 +2521,11 @@ class Assembler : public AssemblerBase {
   void bmi2l(SIMDPrefix pp, byte op, Register reg, Register vreg,
              const Operand& rm);
 
+  // record the position of jmp/jcc instruction
+  void record_farjmp_position(Label* L, int pos);
+
+  bool is_optimizable_farjmp(int idx);
+
   friend class CodePatcher;
   friend class EnsureSpace;
   friend class RegExpMacroAssemblerX64;
@@ -2530,6 +2552,12 @@ class Assembler : public AssemblerBase {
   void AllocateAndInstallRequestedHeapObjects(Isolate* isolate);
 
   std::forward_list<HeapObjectRequest> heap_object_requests_;
+
+  // Variables for this instance of assembler
+  AsmExtraInfo* extra_ = nullptr;
+  int farjmp_num_ = 0;
+  std::deque<int> farjmp_positions_;
+  std::map<Label*, std::vector<int>> label_farjmp_maps_;
 };
 
 

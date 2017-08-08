@@ -147,7 +147,8 @@ class PipelineData {
 
   // For machine graph testing entry point.
   PipelineData(ZoneStats* zone_stats, CompilationInfo* info, Graph* graph,
-               Schedule* schedule, SourcePositionTable* source_positions)
+               Schedule* schedule, SourcePositionTable* source_positions,
+               AsmExtraInfo* asm_extra = nullptr)
       : isolate_(info->isolate()),
         info_(info),
         debug_name_(info_->GetDebugName()),
@@ -161,7 +162,8 @@ class PipelineData {
         codegen_zone_scope_(zone_stats_, ZONE_NAME),
         codegen_zone_(codegen_zone_scope_.zone()),
         register_allocation_zone_scope_(zone_stats_, ZONE_NAME),
-        register_allocation_zone_(register_allocation_zone_scope_.zone()) {
+        register_allocation_zone_(register_allocation_zone_scope_.zone()),
+        asm_extra_(asm_extra) {
     is_asm_ = false;
   }
   // For register allocation testing entry point.
@@ -269,6 +271,8 @@ class PipelineData {
     return protected_instructions_;
   }
 
+  AsmExtraInfo* asm_extra() const { return asm_extra_; }
+
   void DeleteGraphZone() {
     if (graph_zone_ == nullptr) return;
     graph_zone_scope_.Destroy();
@@ -351,7 +355,7 @@ class PipelineData {
     DCHECK_NULL(code_generator_);
     code_generator_ =
         new CodeGenerator(codegen_zone(), frame(), linkage, sequence(), info(),
-                          osr_helper_, start_source_position_);
+                          osr_helper_, start_source_position_, asm_extra_);
   }
 
   void BeginPhaseKind(const char* phase_kind_name) {
@@ -426,6 +430,8 @@ class PipelineData {
 
   ZoneVector<trap_handler::ProtectedInstructionData>* protected_instructions_ =
       nullptr;
+
+  AsmExtraInfo* asm_extra_ = nullptr;
 
   DISALLOW_COPY_AND_ASSIGN(PipelineData);
 };
@@ -1874,14 +1880,16 @@ Handle<Code> Pipeline::GenerateCodeForCodeStub(Isolate* isolate,
                                                CallDescriptor* call_descriptor,
                                                Graph* graph, Schedule* schedule,
                                                Code::Flags flags,
-                                               const char* debug_name) {
+                                               const char* debug_name,
+                                               AsmExtraInfo* asm_extra) {
   CompilationInfo info(CStrVector(debug_name), isolate, graph->zone(), flags);
   if (isolate->serializer_enabled()) info.MarkAsSerializing();
 
   // Construct a pipeline for scheduling and code generation.
   ZoneStats zone_stats(isolate->allocator());
   SourcePositionTable source_positions(graph);
-  PipelineData data(&zone_stats, &info, graph, schedule, &source_positions);
+  PipelineData data(&zone_stats, &info, graph, schedule, &source_positions,
+                    asm_extra);
   data.set_verify_graph(FLAG_verify_csa);
   std::unique_ptr<PipelineStatistics> pipeline_statistics;
   if (FLAG_turbo_stats || FLAG_turbo_stats_nvp) {
@@ -2122,7 +2130,13 @@ Handle<Code> PipelineImpl::FinalizeCode() {
   }
 
   info()->SetCode(code);
-  v8::internal::CodeGenerator::PrintCode(code, info());
+
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
+  auto extra = data->asm_extra();
+  if (!extra || extra->stage() == AsmExtraInfo::kOptimization ||
+      !extra->optimizable())
+#endif
+    v8::internal::CodeGenerator::PrintCode(code, info());
 
   if (FLAG_trace_turbo) {
     TurboJsonFile json_of(info(), std::ios_base::app);

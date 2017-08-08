@@ -154,9 +154,30 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state) {
 
   RawMachineAssembler* rasm = state->raw_assembler_.get();
   Schedule* schedule = rasm->Export();
+  AsmExtraInfo* extra = nullptr;
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
+  if (rasm->isolate()->serializer_enabled()) {
+    extra = new AsmExtraInfo;
+  }
+#endif
+
   Handle<Code> code = Pipeline::GenerateCodeForCodeStub(
       rasm->isolate(), rasm->call_descriptor(), rasm->graph(), schedule,
-      state->flags_, state->name_);
+      state->flags_, state->name_, extra);
+
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
+  if (extra) {
+    if (extra->optimizable()) {
+      extra->set_optimization_stage();
+
+      // Regenerate machine code
+      code = Pipeline::GenerateCodeForCodeStub(
+          rasm->isolate(), rasm->call_descriptor(), rasm->graph(), schedule,
+          state->flags_, state->name_, extra);
+    }
+    delete extra;
+  }
+#endif
 
   state->code_generated_ = true;
   return code;

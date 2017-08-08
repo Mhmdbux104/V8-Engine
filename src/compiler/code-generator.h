@@ -19,6 +19,7 @@
 namespace v8 {
 namespace internal {
 
+class AsmExtraInfo;
 class CompilationInfo;
 
 namespace compiler {
@@ -82,7 +83,8 @@ class CodeGenerator final : public GapResolver::Assembler {
   explicit CodeGenerator(Zone* codegen_zone, Frame* frame, Linkage* linkage,
                          InstructionSequence* code, CompilationInfo* info,
                          base::Optional<OsrHelper> osr_helper,
-                         int start_source_position);
+                         int start_source_position,
+                         AsmExtraInfo* asm_extra = nullptr);
 
   // Generate native code. After calling AssembleCode, call FinalizeCode to
   // produce the actual code object. If an error occurs during either phase,

@@ -493,6 +493,21 @@ class Displacement BASE_EMBEDDED {
   void init(Label* L, Type type);
 };
 
+class AsmExtraInfo {
+ public:
+  enum Stage { kCollection, kOptimization };
+
+  Stage stage() { return stage_; }
+  void set_optimization_stage() { stage_ = kOptimization; }
+  bool optimizable() { return has_optimizable_farjmp; }
+
+ private:
+  friend class Assembler;
+
+  Stage stage_ = kCollection;
+  bool has_optimizable_farjmp = false;
+  std::vector<uint32_t> farjmp_bitmap;
+};
 
 class Assembler : public AssemblerBase {
  private:
@@ -1732,6 +1747,8 @@ class Assembler : public AssemblerBase {
     UNREACHABLE();
   }
 
+  void set_extra(AsmExtraInfo* asm_extra) { extra_ = asm_extra; }
+
  protected:
   void emit_sse_operand(XMMRegister reg, const Operand& adr);
   void emit_sse_operand(XMMRegister dst, XMMRegister src);
@@ -1812,6 +1829,11 @@ class Assembler : public AssemblerBase {
   // record reloc info for current pc_
   void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data = 0);
 
+  // record the position of jmp/jcc instruction
+  void record_farjmp_position(Label* L, int pos);
+
+  bool is_optimizable_farjmp(int idx);
+
   friend class CodePatcher;
   friend class EnsureSpace;
 
@@ -1835,6 +1857,12 @@ class Assembler : public AssemblerBase {
   void AllocateAndInstallRequestedHeapObjects(Isolate* isolate);
 
   std::forward_list<HeapObjectRequest> heap_object_requests_;
+
+  // Variables for this instance of assembler
+  AsmExtraInfo* extra_ = nullptr;
+  int farjmp_num_ = 0;
+  std::deque<int> farjmp_positions_;
+  std::map<Label*, std::vector<int>> label_farjmp_maps_;
 };
 
 

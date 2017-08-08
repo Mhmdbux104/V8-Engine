@@ -14,6 +14,7 @@
 namespace v8 {
 namespace internal {
 
+class AsmExtraInfo;
 class CompilationInfo;
 class CompilationJob;
 class RegisterConfiguration;
@@ -55,7 +56,8 @@ class Pipeline : public AllStatic {
                                               CallDescriptor* call_descriptor,
                                               Graph* graph, Schedule* schedule,
                                               Code::Flags flags,
-                                              const char* debug_name);
+                                              const char* debug_name,
+                                              AsmExtraInfo* asm_extra);
 
   // Run the entire pipeline and generate a handle to a code object suitable for
   // testing.
