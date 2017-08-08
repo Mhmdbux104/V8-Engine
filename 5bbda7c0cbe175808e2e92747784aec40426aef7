@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52e536da_729ab084",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-08T11:23:43Z",
+      "side": 1,
+      "message": "This is no longer \"Type::Internal\" now, since the field can either be a Smi or a PropertyArray. I would suggest \"Type::Any\" for now.",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "5bbda7c0cbe175808e2e92747784aec40426aef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
