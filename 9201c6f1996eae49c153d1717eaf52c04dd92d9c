@@ -22,6 +22,30 @@
       "revId": "9201c6f1996eae49c153d1717eaf52c04dd92d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebff043c_9535d31d",
+        "filename": "src/compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-08T15:09:09Z",
+      "side": 1,
+      "message": "`IsUserJavaScript` is true for Script::TYPE_NORMAL. `!is_native` is true for all but Script::TYPE_NATIVE, which leaves EXTENSION, NORMAL, WASM, and INSPECTOR scripts.\n\nBut.. we could check `IsUserJavaScript` when setting `source_range_map` in `ParseInfo::InitFromisolate`, wdyt?\n\nThe `CompilationInfo::kBlockCoverageEnabled` flag could also be removed and we could rely only on the presence of `source_range_map`.",
+      "parentUuid": "9dce894b_9fbfcbf9",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "9201c6f1996eae49c153d1717eaf52c04dd92d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
