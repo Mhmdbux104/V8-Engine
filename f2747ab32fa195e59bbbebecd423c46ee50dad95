@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcfaf42c_5818e3ae",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-08T12:25:18Z",
+      "side": 1,
+      "message": "This function moved without any change.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "f2747ab32fa195e59bbbebecd423c46ee50dad95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "445671e0_5fb50075",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-08T12:25:18Z",
+      "side": 1,
+      "message": "The only change in this function (besides the template parameter)",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "f2747ab32fa195e59bbbebecd423c46ee50dad95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23cec5ae_55e620fc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4157,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-08T12:25:18Z",
+      "side": 1,
+      "message": "This removes virtual function call.",
+      "range": {
+        "startLine": 4157,
+        "startChar": 28,
+        "endLine": 4157,
+        "endChar": 41
+      },
+      "revId": "f2747ab32fa195e59bbbebecd423c46ee50dad95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2cbaa8_4fce31d8",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-08T12:25:18Z",
+      "side": 1,
+      "message": "Items use different marking states for MinorMC and MC.",
+      "range": {
+        "startLine": 288,
+        "startChar": 24,
+        "endLine": 288,
+        "endChar": 49
+      },
+      "revId": "f2747ab32fa195e59bbbebecd423c46ee50dad95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

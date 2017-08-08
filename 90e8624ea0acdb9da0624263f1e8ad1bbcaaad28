@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71df5c06_eaa2dcdb",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-08T12:25:18Z",
+      "side": 0,
+      "message": "This function was only used in ATOMIC mode. I removed the template.",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "90e8624ea0acdb9da0624263f1e8ad1bbcaaad28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
