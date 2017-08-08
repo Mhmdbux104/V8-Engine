@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "9461844d_a931ccf0",
+        "filename": "src/snapshot/partial-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-08T06:51:27Z",
+      "side": 1,
+      "message": "Done, added a TODO.",
+      "parentUuid": "63b6a976_6753ba5f",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 31
+      },
+      "revId": "fb9a4ce8f1c2fa3e3aa2832105213299d45ccc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc4bcac_685abe3f",
         "filename": "src/snapshot/partial-deserializer.h",
         "patchSetId": 2
@@ -80,6 +104,30 @@
       "revId": "fb9a4ce8f1c2fa3e3aa2832105213299d45ccc94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac2deb9_847a2497",
+        "filename": "src/snapshot/partial-deserializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-08T06:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc4bcac_685abe3f",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "fb9a4ce8f1c2fa3e3aa2832105213299d45ccc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
