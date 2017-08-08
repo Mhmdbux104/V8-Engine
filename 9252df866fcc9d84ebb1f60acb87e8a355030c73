@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "daf32854_2d7c3bad",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-08T15:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a8d739_e2dbacc1",
+      "revId": "9252df866fcc9d84ebb1f60acb87e8a355030c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a68d8199_4071fc11",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 29
@@ -30,6 +48,30 @@
       "writtenOn": "2017-08-08T09:32:01Z",
       "side": 1,
       "message": "This const_cast is not needed any more. After removing it, the comment is also not needed any more IMO.",
+      "range": {
+        "startLine": 2298,
+        "startChar": 6,
+        "endLine": 2298,
+        "endChar": 36
+      },
+      "revId": "9252df866fcc9d84ebb1f60acb87e8a355030c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f865918_8c291e96",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-08T15:05:27Z",
+      "side": 1,
+      "message": "Thanks for catching it, I seem to have missed this one!",
+      "parentUuid": "a68d8199_4071fc11",
       "range": {
         "startLine": 2298,
         "startChar": 6,
