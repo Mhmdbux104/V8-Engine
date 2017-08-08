@@ -181,6 +181,9 @@ class Serializer : public SerializerDeserializer {
   bool SerializeBackReference(HeapObject* obj, HowToCode how_to_code,
                               WhereToPoint where_to_point, int skip);
 
+  void SerializeBuiltinReference(int builtin_index, HowToCode how_to_code,
+                                 WhereToPoint where_to_point);
+
   inline void FlushSkip(int skip) {
     if (skip != 0) {
       sink_.Put(kSkip, "SkipFromSerializeObject");

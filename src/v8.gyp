@@ -1341,6 +1341,8 @@
         'signature.h',
         'simulator.h',
         'small-pointer-list.h',
+        'snapshot/builtin-serializer.cc',
+        'snapshot/builtin-serializer.h',
         'snapshot/code-serializer.cc',
         'snapshot/code-serializer.h',
         'snapshot/deserializer.cc',
