@@ -16,6 +16,70 @@
       "revId": "fb9a4ce8f1c2fa3e3aa2832105213299d45ccc94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588a4826_6c6860ed",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-08T05:53:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8428bbf7_0978075f",
+      "revId": "fb9a4ce8f1c2fa3e3aa2832105213299d45ccc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63b6a976_6753ba5f",
+        "filename": "src/snapshot/partial-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-08T05:53:43Z",
+      "side": 1,
+      "message": "Now that I think about this, at some point we could make this a shared buffer to be reused. We do this in Serializer::CopyCode and I remember some noticeable speed up.",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 31
+      },
+      "revId": "fb9a4ce8f1c2fa3e3aa2832105213299d45ccc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc4bcac_685abe3f",
+        "filename": "src/snapshot/partial-deserializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-08T05:53:43Z",
+      "side": 1,
+      "message": "Let\u0027s fix this comment to \"deserialize any\" :)",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "fb9a4ce8f1c2fa3e3aa2832105213299d45ccc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
