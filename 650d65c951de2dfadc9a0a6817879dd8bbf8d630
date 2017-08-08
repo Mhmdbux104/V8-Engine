@@ -46,6 +46,30 @@
       "revId": "650d65c951de2dfadc9a0a6817879dd8bbf8d630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d036a9_683ef18f",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-08T09:40:31Z",
+      "side": 1,
+      "message": "I don\u0027t have any context on what \"how it goes with the AllocationSite feedback\" means. Do you have a doc on what the planned changes here are? As an alternative, is there any reason the Construct and ConstructWithSpread can\u0027t share a common CollectConstructFeedback and avoid the changes to CollectCallFeedback?",
+      "parentUuid": "a7cd7801_f5247252",
+      "range": {
+        "startLine": 679,
+        "startChar": 28,
+        "endLine": 679,
+        "endChar": 37
+      },
+      "revId": "650d65c951de2dfadc9a0a6817879dd8bbf8d630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
