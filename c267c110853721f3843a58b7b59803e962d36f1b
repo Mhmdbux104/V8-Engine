@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da551791_18f19998",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-08T15:06:49Z",
+      "side": 1,
+      "message": "Why wouldn\u0027t this be necessary? Hmm.. probably related to the declaration scope thing which I don\u0027t yet understand..",
+      "range": {
+        "startLine": 827,
+        "startChar": 37,
+        "endLine": 827,
+        "endChar": 46
+      },
+      "revId": "c267c110853721f3843a58b7b59803e962d36f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2c50de1_8c9d3bcd",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-08T15:06:49Z",
+      "side": 1,
+      "message": "Is this ever called for non-declaration scopes? Should this move to DeclarationScope? Should this be renamed to isDeclarationScopeAndCallsSloppyEval?\n\nIt\u0027s potentially confusing that for non-declaration scopes this returns false even though they call sloppy eval..",
+      "range": {
+        "startLine": 366,
+        "startChar": 7,
+        "endLine": 366,
+        "endChar": 24
+      },
+      "revId": "c267c110853721f3843a58b7b59803e962d36f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

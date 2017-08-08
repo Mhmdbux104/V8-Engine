@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fc3f8b5_5bb7ff0d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-08T15:06:49Z",
+      "side": 0,
+      "message": "This is now unnecessary, since calls_sloppy_eval now implies is_declaration_scope.\n\n(Here and in other places.)",
+      "range": {
+        "startLine": 792,
+        "startChar": 7,
+        "endLine": 792,
+        "endChar": 27
+      },
+      "revId": "93d84f28d6e5568139fe7180dd727f710d396d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
