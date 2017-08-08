@@ -6293,6 +6293,9 @@ class JSProxy: public JSReceiver {
                                                  Handle<JSProxy> proxy,
                                                  Handle<Name> name);
 
+  static Maybe<bool> CheckHasTrap(Isolate* isolate, Handle<Name> name,
+                                  Handle<JSReceiver> target);
+
   // ES6 9.5.8
   MUST_USE_RESULT static MaybeHandle<Object> GetProperty(
       Isolate* isolate, Handle<JSProxy> proxy, Handle<Name> name,
