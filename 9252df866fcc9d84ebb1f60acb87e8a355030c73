@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a8d739_e2dbacc1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-08T09:32:01Z",
+      "side": 1,
+      "message": "This comment is not needed here IMO.",
+      "revId": "9252df866fcc9d84ebb1f60acb87e8a355030c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a68d8199_4071fc11",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-08T09:32:01Z",
+      "side": 1,
+      "message": "This const_cast is not needed any more. After removing it, the comment is also not needed any more IMO.",
+      "range": {
+        "startLine": 2298,
+        "startChar": 6,
+        "endLine": 2298,
+        "endChar": 36
+      },
+      "revId": "9252df866fcc9d84ebb1f60acb87e8a355030c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
