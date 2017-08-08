@@ -34,6 +34,24 @@
       "revId": "43e3973b1e5b523ccc98b426b20cbe6fd576b729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e3a33d_8956d9ca",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-08T11:21:36Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e7ddca63_9b3a528a",
+      "revId": "43e3973b1e5b523ccc98b426b20cbe6fd576b729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
