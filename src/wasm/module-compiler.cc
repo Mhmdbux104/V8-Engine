@@ -666,14 +666,14 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   }
 
   // Compile JS->wasm wrappers for exported functions.
-  JSToWasmWrapperCache js_to_wasm_cache;
+  JSToWasmWrapperCache js_to_wasm_cache(module);
   int func_index = 0;
   for (auto exp : module->export_table) {
     if (exp.kind != kExternalFunction) continue;
     Handle<Code> wasm_code = EnsureExportedLazyDeoptData(
         isolate_, Handle<WasmInstanceObject>::null(), code_table, exp.index);
     Handle<Code> wrapper_code = js_to_wasm_cache.CloneOrCompileJSToWasmWrapper(
-        isolate_, module, wasm_code, exp.index);
+        isolate_, wasm_code, exp.index);
     int export_index = static_cast<int>(module->functions.size() + func_index);
     code_table->set(export_index, *wrapper_code);
     RecordStats(*wrapper_code, counters());
@@ -683,12 +683,17 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   return WasmModuleObject::New(isolate_, compiled_module);
 }
 
+JSToWasmWrapperCache::JSToWasmWrapperCache(wasm::WasmModule* module)
+    : module_(module) {
+  code_cache_.resize(module->canonical_signatures.Size());
+}
+
 Handle<Code> JSToWasmWrapperCache::CloneOrCompileJSToWasmWrapper(
-    Isolate* isolate, wasm::WasmModule* module, Handle<Code> wasm_code,
-    uint32_t index) {
-  const wasm::WasmFunction* func = &module->functions[index];
-  int cached_idx = sig_map_.Find(func->sig);
-  if (cached_idx >= 0) {
+    Isolate* isolate, Handle<Code> wasm_code, uint32_t index) {
+  const wasm::WasmFunction* func = &module_->functions[index];
+  uint32_t cached_idx = module_->canonical_signatures.Find(func->sig_index);
+  DCHECK_EQ(cached_idx, module_->canonical_signatures.Find(func->sig));
+  if (!code_cache_[cached_idx].is_null() && code_cache_[cached_idx]->IsCode()) {
     Handle<Code> code = isolate->factory()->CopyCode(code_cache_[cached_idx]);
     // Now patch the call to wasm code.
     for (RelocIterator it(*code, RelocInfo::kCodeTargetMask);; it.next()) {
@@ -707,11 +712,8 @@ Handle<Code> JSToWasmWrapperCache::CloneOrCompileJSToWasmWrapper(
   }
 
   Handle<Code> code =
-      compiler::CompileJSToWasmWrapper(isolate, module, wasm_code, index);
-  uint32_t new_cache_idx = sig_map_.FindOrInsert(func->sig);
-  DCHECK_EQ(code_cache_.size(), new_cache_idx);
-  USE(new_cache_idx);
-  code_cache_.push_back(code);
+      compiler::CompileJSToWasmWrapper(isolate, module_, wasm_code, index);
+  code_cache_[cached_idx] = code;
   return code;
 }
 
@@ -727,6 +729,7 @@ InstanceBuilder::InstanceBuilder(
       module_object_(module_object),
       ffi_(ffi),
       memory_(memory),
+      js_to_wasm_cache_(module_object->compiled_module()->module()),
       instance_finalizer_callback_(instance_finalizer_callback) {}
 
 // Build an instance, in all of its glory.
@@ -1096,7 +1099,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
         isolate_, instance, code_table, start_index);
     FunctionSig* sig = module_->functions[start_index].sig;
     Handle<Code> wrapper_code = js_to_wasm_cache_.CloneOrCompileJSToWasmWrapper(
-        isolate_, module_, startup_code, start_index);
+        isolate_, startup_code, start_index);
     Handle<WasmExportedFunction> startup_fct = WasmExportedFunction::New(
         isolate_, instance, MaybeHandle<String>(), start_index,
         static_cast<int>(sig->parameter_count()), wrapper_code);
@@ -1369,7 +1372,7 @@ int InstanceBuilder::ProcessImports(Handle<FixedArray> code_table,
                                 index, i);
             return -1;
           }
-          int sig_index = table.map.FindOrInsert(function->sig);
+          int sig_index = module_->canonical_signatures.Find(function->sig);
           table_instance.signature_table->set(i, Smi::FromInt(sig_index));
           table_instance.function_table->set(i, *UnwrapImportWrapper(val));
         }
@@ -1774,7 +1777,6 @@ void InstanceBuilder::LoadTableSegments(Handle<FixedArray> code_table,
                                         Handle<WasmInstanceObject> instance) {
   int function_table_count = static_cast<int>(module_->function_tables.size());
   for (int index = 0; index < function_table_count; ++index) {
-    WasmIndirectFunctionTable& table = module_->function_tables[index];
     TableInstance& table_instance = table_instances_[index];
 
     Handle<FixedArray> all_dispatch_tables;
@@ -1812,8 +1814,8 @@ void InstanceBuilder::LoadTableSegments(Handle<FixedArray> code_table,
         uint32_t func_index = table_init.entries[i];
         WasmFunction* function = &module_->functions[func_index];
         int table_index = static_cast<int>(i + base);
-        int32_t sig_index = table.map.Find(function->sig);
-        DCHECK_GE(sig_index, 0);
+        uint32_t sig_index =
+            module_->canonical_signatures.Find(function->sig_index);
         table_instance.signature_table->set(table_index,
                                             Smi::FromInt(sig_index));
         Handle<Code> wasm_code = EnsureTableExportLazyDeoptData(
@@ -1830,7 +1832,7 @@ void InstanceBuilder::LoadTableSegments(Handle<FixedArray> code_table,
 
             Handle<Code> wrapper_code =
                 js_to_wasm_cache_.CloneOrCompileJSToWasmWrapper(
-                    isolate_, module_, wasm_code, func_index);
+                    isolate_, wasm_code, func_index);
             MaybeHandle<String> func_name;
             if (module_->is_asm_js()) {
               // For modules arising from asm.js, honor the names section.
@@ -2302,15 +2304,15 @@ class AsyncCompileJob::CompileWrappers : public CompileStep {
     TRACE_COMPILE("(6) Compile wrappers...\n");
     // Compile JS->wasm wrappers for exported functions.
     HandleScope scope(job_->isolate_);
-    JSToWasmWrapperCache js_to_wasm_cache;
-    int func_index = 0;
     WasmModule* module = job_->compiled_module_->module();
+    JSToWasmWrapperCache js_to_wasm_cache(module);
+    int func_index = 0;
     for (auto exp : module->export_table) {
       if (exp.kind != kExternalFunction) continue;
       Handle<Code> wasm_code(Code::cast(job_->code_table_->get(exp.index)),
                              job_->isolate_);
       Handle<Code> wrapper_code =
-          js_to_wasm_cache.CloneOrCompileJSToWasmWrapper(job_->isolate_, module,
+          js_to_wasm_cache.CloneOrCompileJSToWasmWrapper(job_->isolate_,
                                                          wasm_code, exp.index);
       int export_index =
           static_cast<int>(module->functions.size() + func_index);

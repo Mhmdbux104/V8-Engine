@@ -779,28 +779,20 @@ Handle<JSObject> WasmDebugInfo::GetLocalScopeObject(
 
 // static
 Handle<JSFunction> WasmDebugInfo::GetCWasmEntry(
-    Handle<WasmDebugInfo> debug_info, FunctionSig* sig) {
+    Handle<WasmDebugInfo> debug_info, FunctionSig* sig, uint32_t canonical_id) {
   Isolate* isolate = debug_info->GetIsolate();
-  DCHECK_EQ(debug_info->has_c_wasm_entries(),
-            debug_info->has_c_wasm_entry_map());
-  if (!debug_info->has_c_wasm_entries()) {
-    auto entries = isolate->factory()->NewFixedArray(4, TENURED);
-    debug_info->set_c_wasm_entries(*entries);
-    auto managed_map =
-        Managed<wasm::SignatureMap>::New(isolate, new wasm::SignatureMap());
-    debug_info->set_c_wasm_entry_map(*managed_map);
-  }
   Handle<FixedArray> entries(debug_info->c_wasm_entries(), isolate);
-  wasm::SignatureMap* map = debug_info->c_wasm_entry_map()->get();
-  int32_t index = map->Find(sig);
-  if (index == -1) {
-    index = static_cast<int32_t>(map->FindOrInsert(sig));
-    if (index == entries->length()) {
-      entries = isolate->factory()->CopyFixedArrayAndGrow(
-          entries, entries->length(), TENURED);
-      debug_info->set_c_wasm_entries(*entries);
-    }
-    DCHECK(entries->get(index)->IsUndefined(isolate));
+  const wasm::SignatureMap& map = debug_info->wasm_instance()
+                                      ->compiled_module()
+                                      ->module()
+                                      ->canonical_signatures;
+  int32_t index = static_cast<int32_t>(canonical_id);
+  if (entries->IsUndefined(isolate)) {
+    entries = isolate->factory()->NewFixedArray(static_cast<int>(map.Size()),
+                                                TENURED);
+    debug_info->set_c_wasm_entries(*entries);
+  }
+  if (entries->get(index)->IsUndefined(isolate)) {
     Handle<Code> new_entry_code = compiler::CompileCWasmEntry(isolate, sig);
     Handle<String> name = isolate->factory()->InternalizeOneByteString(
         STATIC_CHAR_VECTOR("c-wasm-entry"));

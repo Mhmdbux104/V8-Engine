@@ -584,7 +584,6 @@ class WasmDebugInfo : public FixedArray {
   DECL_GETTER(wasm_instance, WasmInstanceObject)
   DECL_OPTIONAL_ACCESSORS(locals_names, FixedArray)
   DECL_OPTIONAL_ACCESSORS(c_wasm_entries, FixedArray)
-  DECL_OPTIONAL_ACCESSORS(c_wasm_entry_map, Managed<wasm::SignatureMap>)
 
   enum {
     kInstanceIndex,              // instance object.
@@ -671,7 +670,8 @@ class WasmDebugInfo : public FixedArray {
                                               int frame_index);
 
   static Handle<JSFunction> GetCWasmEntry(Handle<WasmDebugInfo>,
-                                          wasm::FunctionSig*);
+                                          wasm::FunctionSig* sig,
+                                          uint32_t canonical_id);
 };
 
 // TODO(titzer): these should be moved to wasm-objects-inl.h
@@ -733,8 +733,6 @@ OPTIONAL_ACCESSORS(WasmSharedModuleData, lazy_compilation_orchestrator, Foreign,
 OPTIONAL_ACCESSORS(WasmDebugInfo, locals_names, FixedArray, kLocalsNamesOffset)
 OPTIONAL_ACCESSORS(WasmDebugInfo, c_wasm_entries, FixedArray,
                    kCWasmEntriesOffset)
-OPTIONAL_ACCESSORS(WasmDebugInfo, c_wasm_entry_map, Managed<wasm::SignatureMap>,
-                   kCWasmEntryMapOffset)
 
 #undef OPTIONAL_ACCESSORS
 #undef DECL_OOL_QUERY

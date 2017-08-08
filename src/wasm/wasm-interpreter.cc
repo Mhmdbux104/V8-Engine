@@ -2163,11 +2163,12 @@ class ThreadImpl {
 
   ExternalCallResult CallExternalWasmFunction(Isolate* isolate,
                                               Handle<Code> code,
-                                              FunctionSig* sig) {
+                                              FunctionSig* sig,
+                                              uint32_t canonical_id) {
     Handle<WasmDebugInfo> debug_info(codemap()->instance()->debug_info(),
                                      isolate);
     Handle<JSFunction> wasm_entry =
-        WasmDebugInfo::GetCWasmEntry(debug_info, sig);
+        WasmDebugInfo::GetCWasmEntry(debug_info, sig, canonical_id);
 
     TRACE("  => Calling external wasm function\n");
 
@@ -2248,7 +2249,8 @@ class ThreadImpl {
   }
 
   ExternalCallResult CallCodeObject(Isolate* isolate, Handle<Code> code,
-                                    FunctionSig* signature) {
+                                    FunctionSig* signature,
+                                    uint32_t canonical_id) {
     DCHECK(AllowHandleAllocation::IsAllowed());
     DCHECK(AllowHeapAllocation::IsAllowed());
 
@@ -2258,7 +2260,7 @@ class ThreadImpl {
       WasmInstanceObject* target_instance =
           WasmInstanceObject::cast(WeakCell::cast(deopt_data->get(0))->value());
       if (target_instance != codemap()->instance()) {
-        return CallExternalWasmFunction(isolate, code, signature);
+        return CallExternalWasmFunction(isolate, code, signature, canonical_id);
       }
       int target_func_idx = Smi::ToInt(deopt_data->get(1));
       DCHECK_LE(0, target_func_idx);
@@ -2277,8 +2279,10 @@ class ThreadImpl {
 
     Handle<Code> target(codemap()->GetImportedFunction(function_index),
                         isolate);
-    return CallCodeObject(isolate, target,
-                          codemap()->module()->functions[function_index].sig);
+    return CallCodeObject(
+        isolate, target, codemap()->module()->functions[function_index].sig,
+        codemap()->module()->canonical_signatures.Find(
+            codemap()->module()->functions[function_index].sig_index));
   }
 
   ExternalCallResult CallIndirectFunction(uint32_t table_index,
@@ -2295,12 +2299,11 @@ class ThreadImpl {
       if (code->function->sig_index != sig_index) {
         // If not an exact match, we have to do a canonical check.
         // TODO(titzer): make this faster with some kind of caching?
-        const WasmIndirectFunctionTable* table =
-            &module()->function_tables[table_index];
-        int function_key = table->map.Find(code->function->sig);
+        int function_key =
+            module()->canonical_signatures.Find(code->function->sig);
         if (function_key < 0 ||
-            (function_key !=
-             table->map.Find(module()->signatures[sig_index]))) {
+            (function_key != module()->canonical_signatures.Find(
+                                 module()->signatures[sig_index]))) {
           return {ExternalCallResult::SIGNATURE_MISMATCH};
         }
       }
@@ -2319,10 +2322,8 @@ class ThreadImpl {
 
       // Canonicalize signature index.
       // TODO(titzer): make this faster with some kind of caching?
-      const WasmIndirectFunctionTable* table =
-          &module()->function_tables[table_index];
       FunctionSig* sig = module()->signatures[sig_index];
-      uint32_t canonical_sig_index = table->map.Find(sig);
+      uint32_t canonical_sig_index = module()->canonical_signatures.Find(sig);
 
       // Check signature.
       FixedArray* sig_tables = compiled_module->ptr_to_signature_tables();
@@ -2353,7 +2354,9 @@ class ThreadImpl {
     HandleScope handle_scope(isolate);
     FunctionSig* signature =
         &codemap()->module()->signatures[table_index][sig_index];
-    return CallCodeObject(isolate, handle(target, isolate), signature);
+    return CallCodeObject(
+        isolate, handle(target, isolate), signature,
+        codemap()->module()->canonical_signatures.Find(sig_index));
   }
 
   inline Activation current_activation() {

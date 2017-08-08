@@ -40,7 +40,9 @@ class CWasmEntryArgTester {
     Handle<WasmInstanceObject> instance(runner_.module().instance_object());
     Handle<WasmDebugInfo> debug_info =
         WasmInstanceObject::GetOrCreateDebugInfo(instance);
-    c_wasm_entry_fn_ = WasmDebugInfo::GetCWasmEntry(debug_info, sig_);
+    c_wasm_entry_fn_ = WasmDebugInfo::GetCWasmEntry(
+        debug_info, sig_,
+        runner_.module().module->canonical_signatures.Find(sig_));
   }
 
   template <typename... Rest>

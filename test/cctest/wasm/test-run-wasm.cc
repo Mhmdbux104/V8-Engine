@@ -2614,7 +2614,7 @@ WASM_EXEC_TEST(SimpleCallIndirect) {
   r.module().AddSignature(sigs.f_ff());
   r.module().AddSignature(sigs.i_ii());
   r.module().AddSignature(sigs.d_dd());
-
+  r.module().Canonicalize();
   // Function table.
   uint16_t indirect_function_table[] = {
       static_cast<uint16_t>(t1.function_index()),
