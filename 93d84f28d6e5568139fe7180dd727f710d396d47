@@ -22,6 +22,30 @@
       "revId": "93d84f28d6e5568139fe7180dd727f710d396d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec18ba9_35f31edd",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-08T19:02:27Z",
+      "side": 0,
+      "message": "In most places this turned into \"is_declaration_scope() \u0026\u0026 AsDeclarationScope()-\u003ecalls_sloppy_eval()\". A few places don\u0027t need the check because they\u0027re assumed (and DCHECKed) to be function scopes.",
+      "parentUuid": "6fc3f8b5_5bb7ff0d",
+      "range": {
+        "startLine": 792,
+        "startChar": 7,
+        "endLine": 792,
+        "endChar": 27
+      },
+      "revId": "93d84f28d6e5568139fe7180dd727f710d396d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

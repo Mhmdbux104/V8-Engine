@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03e78da6_192adb1f",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-08T19:02:27Z",
+      "side": 1,
+      "message": "Hmm, I want to figure this out before landing, thanks for the reminder.",
+      "parentUuid": "da551791_18f19998",
+      "range": {
+        "startLine": 827,
+        "startChar": 37,
+        "endLine": 827,
+        "endChar": 46
+      },
+      "revId": "c267c110853721f3843a58b7b59803e962d36f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2c50de1_8c9d3bcd",
         "filename": "src/ast/scopes.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "c267c110853721f3843a58b7b59803e962d36f1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ebfc07_b5687a5c",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-08T19:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c50de1_8c9d3bcd",
+      "range": {
+        "startLine": 366,
+        "startChar": 7,
+        "endLine": 366,
+        "endChar": 24
+      },
+      "revId": "c267c110853721f3843a58b7b59803e962d36f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
