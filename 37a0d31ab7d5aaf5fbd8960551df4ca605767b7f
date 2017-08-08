@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "456e0cc5_382bbafe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "Please clean up the commit message to remove unnecessary duplication. Suggestion:\n\nReland^2 \"[builtins] Port getting property from Proxy to CSA\"\n\nWith fixes for crbug.com/752846, crbug.com/752712, crbug.com/752850\n\nPreviously landed as: 47a97aa53bc / 47113\nPreviously landed as: 15ef03cbf3a / 47159\n\nBug: v8:6559, v8:6557",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c95b33_3ba97910",
+        "filename": "test/mjsunit/regress/regress-crbug-752712.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "nit: punctuation please",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 14
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee88411_4de9ddb0",
+        "filename": "test/mjsunit/regress/regress-crbug-752712.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "nit: space before \"{\"; again several times below\nnit: space after \",\"; again below",
+      "range": {
+        "startLine": 10,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae5d05ac_da0e3d0d",
+        "filename": "test/mjsunit/regress/regress-crbug-752712.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "nit: braces around the \"if\" statement\u0027s body, and a space after \"return\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e5c75f_349644be",
+        "filename": "test/mjsunit/regress/regress-crbug-752712.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "what is this function needed for?",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658c1088_6b14d920",
+        "filename": "test/mjsunit/regress/regress-crbug-752712.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "nit: space after \"if\"",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b010e8_68f172c5",
+        "filename": "test/mjsunit/regress/regress-crbug-752712.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "nit: either everything on one line:\n\nif (!properties.length) return undefined;\n\nor spaces around the body.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9531353_1990554f",
+        "filename": "test/mjsunit/regress/regress-crbug-752712.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "why is this necessary?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b52c00_02ee40d6",
+        "filename": "test/mjsunit/regress/regress-crbug-752712.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "isn\u0027t this guaranteed?",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 54
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eae24ce_3b396c59",
+        "filename": "test/mjsunit/regress/regress-crbug-752712.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "nit: stray \";\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b16f71eb_6966685c",
+        "filename": "test/mjsunit/regress/regress-crbug-752846.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "nit: punctuation please.",
+      "range": {
+        "startLine": 8,
+        "startChar": 14,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203c9a50_b5a8acb2",
+        "filename": "test/mjsunit/regress/regress-crbug-752846.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "is this needed?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171799da_2b7d727d",
+        "filename": "test/mjsunit/regress/regress-crbug-752846.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-08T18:38:50Z",
+      "side": 1,
+      "message": "is this needed?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "37a0d31ab7d5aaf5fbd8960551df4ca605767b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
