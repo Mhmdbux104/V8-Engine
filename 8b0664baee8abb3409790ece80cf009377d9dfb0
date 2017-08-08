@@ -22,6 +22,30 @@
       "revId": "8b0664baee8abb3409790ece80cf009377d9dfb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12206361_e03e81a3",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1237241
+      },
+      "writtenOn": "2017-08-08T00:37:30Z",
+      "side": 1,
+      "message": "There is an equivalent: base::Time::Now()\n\nBut yes, good point. I\u0027ll do it in two stages.",
+      "parentUuid": "ce9a221a_944a0725",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 39
+      },
+      "revId": "8b0664baee8abb3409790ece80cf009377d9dfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
