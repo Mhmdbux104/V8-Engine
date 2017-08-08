@@ -240,6 +240,12 @@ void ObjectStats::CheckpointObjectStats() {
 
 Isolate* ObjectStats::isolate() { return heap()->isolate(); }
 
+ObjectStatsCollector::ObjectStatsCollector(Heap* heap, ObjectStats* stats)
+    : heap_(heap),
+      stats_(stats),
+      marking_state_(
+          heap->mark_compact_collector()->non_atomic_marking_state()) {}
+
 void ObjectStatsCollector::CollectStatistics(HeapObject* obj) {
   Map* map = obj->map();
 
@@ -342,18 +348,19 @@ static bool IsCowArray(Heap* heap, FixedArrayBase* array) {
   return array->map() == heap->fixed_cow_array_map();
 }
 
-static bool SameLiveness(HeapObject* obj1, HeapObject* obj2) {
+static bool SameLiveness(
+    MarkCompactCollector::NonAtomicMarkingState* marking_state,
+    HeapObject* obj1, HeapObject* obj2) {
   return obj1 == nullptr || obj2 == nullptr ||
-         ObjectMarking::Color(obj1, MarkingState::Internal(obj1)) ==
-             ObjectMarking::Color(obj2, MarkingState::Internal(obj2));
+         marking_state->Color(obj1) == marking_state->Color(obj2);
 }
 
 bool ObjectStatsCollector::RecordFixedArrayHelper(HeapObject* parent,
                                                   FixedArray* array,
                                                   int subtype,
                                                   size_t overhead) {
-  if (SameLiveness(parent, array) && CanRecordFixedArray(heap_, array) &&
-      !IsCowArray(heap_, array)) {
+  if (SameLiveness(marking_state_, parent, array) &&
+      CanRecordFixedArray(heap_, array) && !IsCowArray(heap_, array)) {
     return stats_->RecordFixedArraySubTypeStats(array, subtype, array->Size(),
                                                 overhead);
   }
@@ -389,7 +396,8 @@ void ObjectStatsCollector::RecordJSObjectDetails(JSObject* object) {
   size_t overhead = 0;
   FixedArrayBase* elements = object->elements();
   if (CanRecordFixedArray(heap_, elements) && !IsCowArray(heap_, elements)) {
-    if (elements->IsDictionary() && SameLiveness(object, elements)) {
+    if (elements->IsDictionary() &&
+        SameLiveness(marking_state_, object, elements)) {
       SeededNumberDictionary* dict = SeededNumberDictionary::cast(elements);
       RecordHashTableHelper(object, dict, DICTIONARY_ELEMENTS_SUB_TYPE);
     } else {
@@ -408,13 +416,13 @@ void ObjectStatsCollector::RecordJSObjectDetails(JSObject* object) {
     GlobalDictionary* properties =
         JSGlobalObject::cast(object)->global_dictionary();
     if (CanRecordFixedArray(heap_, properties) &&
-        SameLiveness(object, properties)) {
+        SameLiveness(marking_state_, object, properties)) {
       RecordHashTableHelper(object, properties, DICTIONARY_PROPERTIES_SUB_TYPE);
     }
   } else if (!object->HasFastProperties()) {
     NameDictionary* properties = object->property_dictionary();
     if (CanRecordFixedArray(heap_, properties) &&
-        SameLiveness(object, properties)) {
+        SameLiveness(marking_state_, object, properties)) {
       RecordHashTableHelper(object, properties, DICTIONARY_PROPERTIES_SUB_TYPE);
     }
   }
@@ -452,7 +460,7 @@ void ObjectStatsCollector::RecordScriptDetails(Script* obj) {
 void ObjectStatsCollector::RecordMapDetails(Map* map_obj) {
   DescriptorArray* array = map_obj->instance_descriptors();
   if (map_obj->owns_descriptors() && array != heap_->empty_descriptor_array() &&
-      SameLiveness(map_obj, array)) {
+      SameLiveness(marking_state_, map_obj, array)) {
     RecordFixedArrayHelper(map_obj, array, DESCRIPTOR_ARRAY_SUB_TYPE, 0);
     if (array->HasEnumCache()) {
       RecordFixedArrayHelper(array, array->GetEnumCache(), ENUM_CACHE_SUB_TYPE,
