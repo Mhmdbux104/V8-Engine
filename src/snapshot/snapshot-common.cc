@@ -81,11 +81,15 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
 }
 
 void ProfileDeserialization(const SnapshotData* startup_snapshot,
+                            const SnapshotData* builtins_snapshot,
                             const List<SnapshotData*>* context_snapshots) {
   if (FLAG_profile_deserialization) {
     int startup_total = 0;
     PrintF("Deserialization will reserve:\n");
     for (const auto& reservation : startup_snapshot->Reservations()) {
+      startup_total += reservation.chunk_size();
+    }
+    for (const auto& reservation : builtins_snapshot->Reservations()) {
       startup_total += reservation.chunk_size();
     }
     PrintF("%10d bytes per isolate\n", startup_total);
@@ -100,23 +104,27 @@ void ProfileDeserialization(const SnapshotData* startup_snapshot,
 }
 
 v8::StartupData Snapshot::CreateSnapshotBlob(
-    const SnapshotData* startup_snapshot,
+    const SnapshotData* startup_snapshot, const SnapshotData* builtins_snapshot,
     const List<SnapshotData*>* context_snapshots, bool can_be_rehashed) {
   int num_contexts = context_snapshots->length();
   int startup_snapshot_offset = StartupSnapshotOffset(num_contexts);
   int total_length = startup_snapshot_offset;
   total_length += startup_snapshot->RawData().length();
+  total_length += builtins_snapshot->RawData().length();
   for (const auto& context_snapshot : *context_snapshots) {
     total_length += context_snapshot->RawData().length();
   }
 
-  ProfileDeserialization(startup_snapshot, context_snapshots);
+  ProfileDeserialization(startup_snapshot, builtins_snapshot,
+                         context_snapshots);
 
   char* data = new char[total_length];
   memcpy(data + kNumberOfContextsOffset, &num_contexts, kInt32Size);
   int rehashability = can_be_rehashed ? 1 : 0;
   memcpy(data + kRehashabilityOffset, &rehashability, kInt32Size);
-  int payload_offset = StartupSnapshotOffset(num_contexts);
+
+  // Startup snapshot (isolate-specific data).
+  int payload_offset = startup_snapshot_offset;
   int payload_length = startup_snapshot->RawData().length();
   memcpy(data + payload_offset, startup_snapshot->RawData().start(),
          payload_length);
@@ -125,6 +133,20 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
            payload_length);
   }
   payload_offset += payload_length;
+
+  // Builtins.
+  memcpy(data + kBuiltinsOffsetOffset, &payload_offset, kInt32Size);
+  DCHECK_IMPLIES(builtins_snapshot->Payload().length() != 0,
+                 FLAG_lazy_deserialization);
+  payload_length = builtins_snapshot->RawData().length();
+  memcpy(data + payload_offset, builtins_snapshot->RawData().start(),
+         payload_length);
+  if (FLAG_profile_deserialization) {
+    PrintF("%10d bytes for builtins\n", payload_length);
+  }
+  payload_offset += payload_length;
+
+  // Partial snapshots (context-specific data).
   for (int i = 0; i < num_contexts; i++) {
     memcpy(data + ContextSnapshotOffsetOffset(i), &payload_offset, kInt32Size);
     SnapshotData* context_snapshot = context_snapshots->at(i);
@@ -138,6 +160,7 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
   }
 
   v8::StartupData result = {data, total_length};
+  DCHECK_EQ(total_length, payload_offset);
   return result;
 }
 
