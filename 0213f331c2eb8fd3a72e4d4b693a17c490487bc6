@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0049fa22_028e8d75",
+        "filename": "src/builtins/builtins-proxy-helpers-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-08T11:10:34Z",
+      "side": 1,
+      "message": "Why IsNumber instead of TaggedIsSmi? That would imply two map checks if `trap` is not a number, instead of only one with\n\nGotoIf(TaggedIsSmi(trap), ...)\nGotoIfNot(IsCallable(trap), ...)",
+      "revId": "0213f331c2eb8fd3a72e4d4b693a17c490487bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07ef6066_489bf750",
+        "filename": "src/builtins/builtins-proxy-helpers-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-08T11:10:34Z",
+      "side": 1,
+      "message": "Just double-checking: is `target` guaranteed to be a JSReceiver?",
+      "revId": "0213f331c2eb8fd3a72e4d4b693a17c490487bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
