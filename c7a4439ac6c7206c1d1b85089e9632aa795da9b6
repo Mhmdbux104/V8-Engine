@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b1f983b4_694b7084",
+        "filename": "src/frame-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-09T09:22:36Z",
+      "side": 1,
+      "message": "I was thinking of having a sentinel value when the variable isn\u0027t used, although I haven\u0027t fully thought it through yet. What do you think?",
+      "parentUuid": "be54e8f9_56ab74a7",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 72
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f0dab7c_9565e315",
         "filename": "src/frame-constants.h",
         "patchSetId": 1
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "16553932_98b50b8e",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-09T09:22:36Z",
+      "side": 1,
+      "message": "I think it would be better to fix the deoptimizer to always add the right padding. Specifically, we should probably keep the FrameDescription objects as they are, but modify src/arm64/deoptimizer-arm64.cc to pad the frame when necessary. Since you are doing the alignment incrementally, and only for Interpreted frames right now, I think all that would be needed is to check if the FrameDescriptor\u0027s type is StackFrame::INTERPRETED, and if it is, and it\u0027s frame size is not a multiple of 16 bytes, just push a padding slot at the end of writing the output frame from the FrameDescription. WDYT?\n\nSome more comments below:\n\n\u003e an interpreter frame that has an even number of registers but odd number of arguments (we need to add padding before the arguments in that case, and this change alone will probably end up being a lot larger as it has to do with setting up function arguments in general)\n\nWouldn\u0027t we pad the arguments (i.e., add one padding lost before the rest of the arguments) to ensure the arguments are always aligned to 16 bytes? \n\n\u003e an interpreter frame with a size that\u0027s a multiple of 16 bytes but still has an odd number of registers (which I believe would not be detected in the deoptimizer without padding the arguments first).\n\nI\u0027m not sure how we would end up in this situation - the interpreter frame is just the fixed frame plus the registers, so if both are multiples of 16 bytes then we should be good shouldn\u0027t we?",
+      "parentUuid": "993a6a7b_00991df3",
+      "range": {
+        "startLine": 2823,
+        "startChar": 0,
+        "endLine": 2828,
+        "endChar": 0
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "293f8867_897bb3fe",
         "filename": "src/objects.h",
         "patchSetId": 1
@@ -154,6 +202,30 @@
       "side": 1,
       "message": "Indeed this does not include the fixed frame, and it also does not include the arguments. The padding I refer to is the register padding though (not the padding in the fixed frame). frame_size is only the *actual* register_count * kPointerSize, really.\n\nAbout including the (register) padding here: I considered updating the frame_size to be a multiple of 16 bytes for ARM64. This is  possibly less ugly than faking the register count directly? But it does change the register_count indirectly, since it\u0027s calculated from the frame_size. (It would avoid the need to round up in the interpreter entry trampoline, however.)\n\nMoreover, if we change the frame_size we have a problem with the bytecode expectation tests using the frame_size in the golden reference (divided by the pointer size, so it\u0027s really the register count without padding) - we\u0027d end up with different output for different architectures.",
       "parentUuid": "293f8867_897bb3fe",
+      "range": {
+        "startLine": 3305,
+        "startChar": 29,
+        "endLine": 3307,
+        "endChar": 26
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48f57ce_1b5542bc",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3307,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-09T09:22:36Z",
+      "side": 1,
+      "message": "As discussed in the other comment, I don\u0027t think we should change frame_size or register_count here, but instead do the extra alignment in the InterpreterEntryTrampoline and deoptimizer.",
+      "parentUuid": "82f44afa_49c4303c",
       "range": {
         "startLine": 3305,
         "startChar": 29,
