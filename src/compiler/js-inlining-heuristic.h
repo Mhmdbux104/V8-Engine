@@ -56,6 +56,7 @@ class JSInliningHeuristic final : public AdvancedReducer {
 
   // Dumps candidates to console.
   void PrintCandidates();
+  void PrintCandidate(const Candidate& candidate);
   Reduction InlineCandidate(Candidate const& candidate, bool force_inline);
 
   CommonOperatorBuilder* common() const;
@@ -68,7 +69,10 @@ class JSInliningHeuristic final : public AdvancedReducer {
   Candidates candidates_;
   ZoneSet<NodeId> seen_;
   JSGraph* const jsgraph_;
+  CompilationInfo* info_;
   int cumulative_count_ = 0;
+  int original_size_ = 0;
+  int small_function_count_ = 0;
 };
 
 }  // namespace compiler
