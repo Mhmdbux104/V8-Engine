@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70f02f44_211695f2",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-09T10:38:46Z",
+      "side": 1,
+      "message": "High-level comment about the data-structure: I think we should move the AsmExtraInfo data-structure into the assembler.h file so that is available on all architectures. That way we don\u0027t need to guard all uses with the #if guard. On architectures other than ia32 and x64 the data-structure would just never be used (and its respective field would always be null).\n\nWe could either have the field present in all {Assembler} classes by adding it to {AssemblerBase} or have the respective getter return {nullptr} and the respective setter be a no-op on other architectures. I prefer the latter.\n\nThen we also can just have the data-structure be stack-local here instead of malloc\u0027inc it and having to manually manage it.",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 28
+      },
+      "revId": "d5ff42d99fe1bdf7b35aacaab2186f52103c952e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800e7ab1_a08421c6",
+        "filename": "src/compiler/code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-09T10:38:46Z",
+      "side": 1,
+      "message": "As mentioned in an earlier comment, we should just be able to write \"tasm()-\u003eextra() !\u003d nullptr\" here without the #if guards.",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 43
+      },
+      "revId": "d5ff42d99fe1bdf7b35aacaab2186f52103c952e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3623e85_bc938a1b",
+        "filename": "src/compiler/code-generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-09T10:38:46Z",
+      "side": 1,
+      "message": "nit: AFAICT there are only two call-sites for this constructor. Lets be explicit at those two call-sites and remove the default argument.",
+      "range": {
+        "startLine": 87,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 58
+      },
+      "revId": "d5ff42d99fe1bdf7b35aacaab2186f52103c952e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb710193_7c46fe0c",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-09T10:38:46Z",
+      "side": 1,
+      "message": "I would vote for being more concrete about the purpose of this class with the name. Lets rename this to {JumpOptimizationInfo} or even just {JumpOptimization}. What do you think?",
+      "range": {
+        "startLine": 496,
+        "startChar": 6,
+        "endLine": 496,
+        "endChar": 18
+      },
+      "revId": "d5ff42d99fe1bdf7b35aacaab2186f52103c952e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ae8fb8_2aa077a3",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-09T10:38:46Z",
+      "side": 1,
+      "message": "nit: Instead of making {Assembler} a friend, can we add a getter for the {farjmp_bitmap}?",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 24
+      },
+      "revId": "d5ff42d99fe1bdf7b35aacaab2186f52103c952e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
