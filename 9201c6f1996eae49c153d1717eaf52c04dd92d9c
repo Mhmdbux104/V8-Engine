@@ -46,6 +46,30 @@
       "revId": "9201c6f1996eae49c153d1717eaf52c04dd92d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cabd5ff_8b0e3942",
+        "filename": "src/compilation-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-09T08:32:58Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "ebff043c_9535d31d",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "9201c6f1996eae49c153d1717eaf52c04dd92d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
