@@ -29,10 +29,11 @@ JSInliningHeuristic::JSInliningHeuristic(Editor* editor, Mode mode,
       inliner_(editor, local_zone, info, jsgraph, source_positions),
       candidates_(local_zone),
       seen_(local_zone),
-      jsgraph_(jsgraph) {
+      jsgraph_(jsgraph),
+      info_(info) {
   // Initialize cumulative_count_ with the size of the current function.
   if (info->shared_info()->HasBytecodeArray()) {
-    cumulative_count_ = info->shared_info()->bytecode_array()->length();
+    original_size_ = info->shared_info()->bytecode_array()->length();
   }
 }
 
@@ -190,6 +191,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     return NoChange();
   }
 
+  USE(small_inline);
   // Forcibly inline small functions here. In the case of polymorphic inlining
   // small_inline is set only when all functions are small.
   if (small_inline &&
@@ -204,6 +206,29 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   return NoChange();
 }
 
+void JSInliningHeuristic::PrintCandidate(const Candidate& candidate) {
+  OFStream os(stdout);
+  os << "  #" << candidate.node->id() << ":" << candidate.node->op()->mnemonic()
+     << ", frequency: " << candidate.frequency << std::endl;
+  for (int i = 0; i < candidate.num_functions; ++i) {
+    Handle<SharedFunctionInfo> shared =
+        candidate.functions[i].is_null()
+            ? candidate.shared_info
+            : handle(candidate.functions[i]->shared());
+    PrintF("  - size:%d, name: %s(%p) ch\n", shared->bytecode_array()->length(),
+           shared->DebugName()->ToCString().get(), *shared);
+  }
+}
+
+int scaledSize(int size, double frequency) {
+  if (frequency > 1) {
+    return (size / (1 + log10(frequency)));
+  } else {
+    return (size / frequency);
+  }
+  return size;
+}
+
 void JSInliningHeuristic::Finalize() {
   if (candidates_.empty()) return;  // Nothing to do without candidates.
   if (FLAG_trace_turbo_inlining) PrintCandidates();
@@ -213,9 +238,40 @@ void JSInliningHeuristic::Finalize() {
   // on things that aren't called very often.
   // TODO(bmeurer): Use std::priority_queue instead of std::set here.
   while (!candidates_.empty()) {
-    if (cumulative_count_ > FLAG_max_inlined_bytecode_size_cumulative) return;
     auto i = candidates_.begin();
     Candidate candidate = *i;
+    double size_of_candidate = 0;
+    for (int i = 0; i < candidate.num_functions; ++i) {
+      Handle<SharedFunctionInfo> shared =
+          candidate.functions[i].is_null()
+              ? candidate.shared_info
+              : handle(candidate.functions[i]->shared());
+      if (candidate.can_inline_function[i]) {
+        size_of_candidate += shared->bytecode_array()->length();
+      }
+    }
+    // Make sure we have some extra budget left, so that any small functions
+    // exposed by this function would be given a chance to inline.
+    /*double frequency =
+        candidate.frequency.IsKnown() ? candidate.frequency.value() : 1;
+    size_of_candidate = scaledSize(size_of_candidate, frequency);
+    size_of_candidate *= 1.2;*/
+    int total_size = cumulative_count_ + static_cast<int>(size_of_candidate);
+
+    if (total_size > FLAG_max_inlined_bytecode_size_cumulative) {
+      USE(info_);
+      if (FLAG_trace_turbo_inlining) {
+        printf("Limit reached: %s %d %d %d %f ",
+               info_->shared_info()->DebugName()->ToCString().get(),
+               original_size_, small_function_count_, cumulative_count_,
+               size_of_candidate);
+        PrintCandidate(candidate);
+      }
+      // Give other functions a chance.
+      candidates_.erase(i);
+      return;
+      // continue;
+    }
     candidates_.erase(i);
     // Make sure we don't try to inline dead candidate nodes.
     if (!candidate.node->IsDead()) {
@@ -237,6 +293,8 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
     Reduction const reduction = inliner_.ReduceJSCall(node);
     if (reduction.Changed()) {
       cumulative_count_ += shared->bytecode_array()->length();
+      if (force_inline)
+        small_function_count_ += shared->bytecode_array()->length();
     }
     return reduction;
   }
@@ -327,6 +385,9 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
         // make sure we do not resurrect the node.
         node->Kill();
         cumulative_count_ += function->shared()->bytecode_array()->length();
+        if (force_inline)
+          small_function_count_ +=
+              function->shared()->bytecode_array()->length();
       }
     }
   }
@@ -367,8 +428,8 @@ void JSInliningHeuristic::PrintCandidates() {
           candidate.functions[i].is_null()
               ? candidate.shared_info
               : handle(candidate.functions[i]->shared());
-      PrintF("  - size:%d, name: %s\n", shared->bytecode_array()->length(),
-             shared->DebugName()->ToCString().get());
+      PrintF("  - size:%d, name: %s(%p)\n", shared->bytecode_array()->length(),
+             shared->DebugName()->ToCString().get(), *shared);
     }
   }
 }
