@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9145fd0a_17a745d6",
+        "filename": "src/builtins/s390/builtins-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2196,
+      "author": {
+        "id": 1159449
+      },
+      "writtenOn": "2017-08-09T15:20:17Z",
+      "side": 1,
+      "message": "we can use tmll here.\n__ tmll(scratch, Operand(Map::kIsConstructor));",
+      "range": {
+        "startLine": 2196,
+        "startChar": 7,
+        "endLine": 2196,
+        "endChar": 14
+      },
+      "revId": "ff59f724c4feba18d616cff958e496cba9f06d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
