@@ -22,6 +22,30 @@
       "revId": "2b37a32f07d4e01a569eb34cb52ac79df3cc6a55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec313dd_e6ab0ae7",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-09T10:28:21Z",
+      "side": 0,
+      "message": "Right, this should be in AttachOuterScopeInfo. Done.",
+      "parentUuid": "cbfbbbc6_b965c70a",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 630,
+        "endChar": 39
+      },
+      "revId": "2b37a32f07d4e01a569eb34cb52ac79df3cc6a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
