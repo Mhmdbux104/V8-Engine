@@ -1947,7 +1947,7 @@ enum class AllocationSiteUpdateMode { kUpdate, kCheckOnly };
 
 // JSReceiver includes types on which properties can be defined, i.e.,
 // JSObject and JSProxy.
-class JSReceiver: public HeapObject {
+class JSReceiver : public HeapObject {
  public:
   // Returns true if there is no slow (ie, dictionary) backing store.
   inline bool HasFastProperties() const;
