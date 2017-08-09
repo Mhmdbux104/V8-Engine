@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4919ca88_fa17ce44",
+        "filename": "src/frame-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-09T10:45:11Z",
+      "side": 1,
+      "message": "Hmm, both approaches seem to have merit. Allowing for the sentinel value seems to be better for stack size but introduces the need for an additional check in the trampoline. Given that we already have this fixed slot now, we would essentially just move it from the constant typed frame slots into the register file. Hard to tell, I would be fine with either approach.",
+      "parentUuid": "b1f983b4_694b7084",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 72
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f0dab7c_9565e315",
         "filename": "src/frame-constants.h",
         "patchSetId": 1
