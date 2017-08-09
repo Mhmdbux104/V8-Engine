@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e59f965c_d8e504a1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-08-09T02:51:13Z",
+      "side": 1,
+      "message": "that\u0027s not what it looks like it does, it looks like it reports kAwaitNotInAsyncFunction in that case.\n\nHow does it do what you\u0027re saying it does?",
+      "parentUuid": "dd166ec2_ad95603d",
+      "revId": "a71dee8e364595ffd17679f2dc1a5bbbc326c0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdcfe189_a84bdd4b",
         "filename": "test/mjsunit/regress/regress-751789.js",
         "patchSetId": 1
