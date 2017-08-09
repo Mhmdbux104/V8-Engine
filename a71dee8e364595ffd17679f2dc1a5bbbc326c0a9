@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "910fde54_0d862a48",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-09T04:53:19Z",
+      "side": 1,
+      "message": "Because the regression test has an async function which fails the !is_async_function() test in the above conditional. Maybe I\u0027m missing something?",
+      "parentUuid": "e59f965c_d8e504a1",
+      "revId": "a71dee8e364595ffd17679f2dc1a5bbbc326c0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdcfe189_a84bdd4b",
         "filename": "test/mjsunit/regress/regress-751789.js",
         "patchSetId": 1
@@ -92,6 +110,24 @@
       "revId": "a71dee8e364595ffd17679f2dc1a5bbbc326c0a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce7099a_07f5cea6",
+        "filename": "test/mjsunit/regress/regress-751789.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-09T04:53:19Z",
+      "side": 1,
+      "message": "I don\u0027t follow. There\u0027s actually no error in this case.",
+      "parentUuid": "56fcaba0_eb72eaf3",
+      "revId": "a71dee8e364595ffd17679f2dc1a5bbbc326c0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
