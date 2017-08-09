@@ -62,6 +62,7 @@
 #include "src/runtime-profiler.h"
 #include "src/runtime/runtime.h"
 #include "src/simulator.h"
+#include "src/snapshot/builtin-serializer.h"
 #include "src/snapshot/code-serializer.h"
 #include "src/snapshot/natives.h"
 #include "src/snapshot/snapshot.h"
@@ -730,6 +731,11 @@ StartupData SnapshotCreator::CreateBlob(
   startup_serializer.SerializeWeakReferencesAndDeferred();
   can_be_rehashed = can_be_rehashed && startup_serializer.can_be_rehashed();
 
+  i::BuiltinSerializer builtin_serializer(isolate, &startup_serializer);
+  if (i::FLAG_lazy_deserialization) {
+    builtin_serializer.SerializeBuiltins();
+  }
+
 #ifdef DEBUG
   if (i::FLAG_external_reference_stats) {
     i::ExternalReferenceTable::instance(isolate)->PrintCount();
@@ -737,8 +743,10 @@ StartupData SnapshotCreator::CreateBlob(
 #endif  // DEBUG
 
   i::SnapshotData startup_snapshot(&startup_serializer);
-  StartupData result = i::Snapshot::CreateSnapshotBlob(
-      &startup_snapshot, &context_snapshots, can_be_rehashed);
+  i::SnapshotData builtin_snapshot(&builtin_serializer);
+  StartupData result =
+      i::Snapshot::CreateSnapshotBlob(&startup_snapshot, &builtin_snapshot,
+                                      &context_snapshots, can_be_rehashed);
 
   // Delete heap-allocated context snapshot instances.
   for (const auto& context_snapshot : context_snapshots) {
