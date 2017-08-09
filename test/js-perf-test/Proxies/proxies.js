@@ -210,6 +210,7 @@ newBenchmark("HasOnProxyWithoutTrap", {
     return value === true;
   }
 });
+
 // ----------------------------------------------------------------------------
 
 newBenchmark("HasOnProxyWithTrap", {
@@ -227,5 +228,46 @@ newBenchmark("HasOnProxyWithTrap", {
   },
   teardown() {
     return value === true;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+obj = {
+  prop: undefined
+}
+value = SOME_NUMBER;
+
+newBenchmark("SetPropertyOfProxyWithoutTrap", {
+  setup() {
+    p = new Proxy(obj, {});
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      p.prop = value;
+    }
+  },
+  teardown() {
+    return value === SOME_NUMBER;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+newBenchmark("SetPropertyOfProxyWithTrap", {
+  setup() {
+    p = new Proxy(obj, {
+      set: function(target, propertyKey, value, receiver) {
+        Reflect.set(target, propertyKey, SOME_OTHER_NUMBER);
+      }
+    });
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      p.prop = value;
+    }
+  },
+  teardown() {
+    return value === SOME_OTHER_NUMBER;
   }
 });
