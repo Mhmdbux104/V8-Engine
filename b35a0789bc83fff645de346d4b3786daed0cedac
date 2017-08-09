@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61de4453_ffd0a475",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6923,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-09T00:08:35Z",
+      "side": 0,
+      "message": "nit: I would prefer to keep this line explicitly, for symmetry with the \"else\" branch below and with the spec text; but I don\u0027t feel strongly about it, you can keep the version you have if you want.",
+      "range": {
+        "startLine": 6923,
+        "startChar": 6,
+        "endLine": 6923,
+        "endChar": 50
+      },
+      "revId": "b35a0789bc83fff645de346d4b3786daed0cedac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
