@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c98044ee_7db804fa",
+        "filename": "src/compiler/wasm-linkage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1122985
+      },
+      "writtenOn": "2017-08-09T18:51:17Z",
+      "side": 0,
+      "message": "There is also a regloc function in src/compiler/linkage.cc which we could also replace with direct calls, but there is no longer any clash if we remove all these others.  It might be worth removing those in linkage.cc too, I\u0027m open to opinions on this.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "1c9de0b2c29c96fb2ba4853a1b741dd1101c166c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

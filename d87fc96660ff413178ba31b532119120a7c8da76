@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6192cc92_d1e6997a",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1122985
+      },
+      "writtenOn": "2017-08-09T18:51:17Z",
+      "side": 1,
+      "message": "This is speculative- I am unsure which build configurations use this path.",
+      "range": {
+        "startLine": 191,
+        "startChar": 12,
+        "endLine": 191,
+        "endChar": 20
+      },
+      "revId": "d87fc96660ff413178ba31b532119120a7c8da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
