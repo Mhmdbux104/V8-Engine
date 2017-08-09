@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "1b5ab090_4a661558",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2017-08-09T15:16:28Z",
+      "side": 1,
+      "message": "\u003e I think it would be better to fix the deoptimizer to always add the right padding. Specifically, we should probably keep the FrameDescription objects as they are, but modify src/arm64/deoptimizer-arm64.cc to pad the frame when necessary. Since you are doing the alignment incrementally, and only for Interpreted frames right now, I think all that would be needed is to check if the FrameDescriptor\u0027s type is StackFrame::INTERPRETED, and if it is, and it\u0027s frame size is not a multiple of 16 bytes, just push a padding slot at the end of writing the output frame from the FrameDescription. WDYT?\n\nIn summary: I agree, it is possible to make this work with only changing the arm64 deoptimizer - it is more involved than it seems, though, and will require other changes to be done first.\n\nIn more detail:\n\nThe FrameDescription\u0027s frame_content_ array contains:\n- arguments\n- fixed part of the frame\n- registers\n- accumulator (for the topmost frame)\n\nThe FrameDescription also contains the bailout state as a separate field.\n\nThe actual frame we push for the interpreter will have:\n- arguments\n- fixed part of the frame\n- registers\n- register padding (if necessary)\n- accumulator (if topmost frame) -\u003e this is not truly part of the interpreter frame and is popped into the accumulator register by NotifySoftDeoptimized, NotifyLazyDeoptimized etc\n- bailout state -\u003e similar to accumulator, popped by NotifySoftDeoptimized, NotifyLazyDeoptimized etc.\n\nNote that the padding is not just added at the end of the frame_content_ contents. Which means \nthat when iterating over the frames in the arm64 deoptimizer, we need to treat the last (topmost) one differently when it\u0027s an interpreter frame, because the size will include the accumulator and because the padding will have to be in the \"middle\" of the frame contents.\n\n\u003e I\u0027m not sure how we would end up in this situation - the interpreter frame is just the fixed frame plus the registers, so if both are multiples of 16 bytes then we should be good shouldn\u0027t we?\n\nWe have to be able to detect when the register count specifically is not a multiple of two, based on the total frame contents size. We just haven\u0027t padded the arguments yet and that messes with the decision whether to pad if we try this now, so we\u0027ll have a dependency on the argument padding changes. (We can probably try to work out the register count from the fp in the FrameDescription, but this would be a temporary change only, not sure it is worth it).\n\nThe accumulator and state also cause complications as we will not be able to push/pop them individually anymore and will probably require some sort of padding. This affects other types of continuations as well (e.g. the builtin continuations).\n\nMaking some updates to the FrameDescription would help make the code less complicated and more maintainable (I think): e.g. storing the accumulator separately for example, like we do for the state, since it is only pushed for the topmost frame.\n\nAnother complication of not including the changes in the FrameDescription is that the output in --trace-deopt that prints the state of the stack will be incorrect (it will not include the padding and will not print the correct value for the stack pointer). We will have to special case something for arm64 here if we want this output to be meaningful. Any ideas about this?\n\nFinally, I forgot to mention that the OSR entrypoint generation also needs to round up the register count to calculate the correct number of slots to claim but this quite simple to deal with. It will still require some special-casing for arm64 in OsrHelper::UnoptimizedFrameSlots() or the places where it\u0027s used (one of which is in generic code).\n\nWhat do you think? In the meanwhile, it sounds like I should abandon this change, if we deal with the fixed frame part differently as well?",
+      "parentUuid": "16553932_98b50b8e",
+      "range": {
+        "startLine": 2823,
+        "startChar": 0,
+        "endLine": 2828,
+        "endChar": 0
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "293f8867_897bb3fe",
         "filename": "src/objects.h",
         "patchSetId": 1
