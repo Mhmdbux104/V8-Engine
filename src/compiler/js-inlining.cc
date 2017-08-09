@@ -475,23 +475,6 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
     return NoChange();
   }
 
-  // TODO(turbofan): TranslatedState::GetAdaptedArguments() currently relies on
-  // not inlining recursive functions. We might want to relax that at some
-  // point.
-  for (Node* frame_state = call.frame_state();
-       frame_state->opcode() == IrOpcode::kFrameState;
-       frame_state = frame_state->InputAt(kFrameStateOuterStateInput)) {
-    FrameStateInfo const& frame_info = OpParameter<FrameStateInfo>(frame_state);
-    Handle<SharedFunctionInfo> frame_shared_info;
-    if (frame_info.shared_info().ToHandle(&frame_shared_info) &&
-        *frame_shared_info == *shared_info) {
-      TRACE("Not inlining %s into %s because call is recursive\n",
-            shared_info->DebugName()->ToCString().get(),
-            info_->shared_info()->DebugName()->ToCString().get());
-      return NoChange();
-    }
-  }
-
   // Calls surrounded by a local try-block are only inlined if the appropriate
   // flag is active. We also discover the {IfException} projection this way.
   Node* exception_target = nullptr;
