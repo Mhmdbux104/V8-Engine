@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5e7d8a8_30aa1feb",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "I think you shouldn\u0027t do more here than what JSProxy::IsRevoked does. I.e., just check if the handler is not a JSReceiver.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6734b65a_3d10e839",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "Given that this code does not assume object to be a proxy, I would rename the function to GotoIfRevokedProxy.",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1e03a6_42a7c6d6",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "Use a more general name.",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583da2b6_ccee60fc",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "See above, just check for !IsJSReceiver.",
+      "range": {
+        "startLine": 280,
+        "startChar": 56,
+        "endLine": 280,
+        "endChar": 0
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ecd2d7_1e051fb6",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "in CheckHasTrapResult",
+      "range": {
+        "startLine": 303,
+        "startChar": 56,
+        "endLine": 303,
+        "endChar": 61
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3422718_2fa11b57",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "You shouldn\u0027t go to the runtime function here but to the HasProperty stub (not sure whether via a Call or just inlining it). I think it\u0027s quite common for a proxy to not have handlers for everything. This also needs to be fixed in your previous CL.",
+      "range": {
+        "startLine": 318,
+        "startChar": 66,
+        "endLine": 318,
+        "endChar": 0
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5f85d9_ca0080d1",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "Is there a reason why you return a Smi instead of a Boolean?",
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64140b6d_dc6a1fe6",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "This must be \u0027target\u0027, not \u0027proxy\u0027.",
+      "range": {
+        "startLine": 363,
+        "startChar": 29,
+        "endLine": 363,
+        "endChar": 34
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62b0f471_8470c577",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "That\u0027s the wrong attribute. Non-configurable corresponds to \u0027kAttributesDontDeleteMask\u0027.",
+      "range": {
+        "startLine": 373,
+        "startChar": 51,
+        "endLine": 373,
+        "endChar": 74
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01203427_968d7136",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T13:35:59Z",
+      "side": 1,
+      "message": "Oooops. This must jump to check_passed.",
+      "range": {
+        "startLine": 381,
+        "startChar": 32,
+        "endLine": 381,
+        "endChar": 0
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
