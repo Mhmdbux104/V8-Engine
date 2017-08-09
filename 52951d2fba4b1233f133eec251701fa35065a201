@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a0fd6f4_385fdf83",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-08-09T15:38:56Z",
+      "side": 1,
+      "message": "Is there any reason that you can\u0027t move \"automatic\" constant folding into IntPtrRoundUpToPowerOfTwo32 or at the very least HashTableComputeCapacity? Specifically IntPtrXXX operations already do constant folding in many places (see code-assembler.cc for the implementation with constant folding of IntPtrAdd for an example). I think if you add constant folding in the right low-level place (e.g. IntPtrRoundUpToPowerOfTwo32), you will get the right result automatically.",
+      "revId": "52951d2fba4b1233f133eec251701fa35065a201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
