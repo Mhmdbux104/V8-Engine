@@ -223,6 +223,23 @@
       "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff68d4e3_4acf7bcf",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8889,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T14:01:18Z",
+      "side": 1,
+      "message": "As discussed offline, element lookup should also be implemented for proxies here.",
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
