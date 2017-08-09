@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbfbbbc6_b965c70a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-09T07:41:23Z",
+      "side": 0,
+      "message": "This DCHECK is now in neither of the functions, is that intentional?",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 630,
+        "endChar": 39
+      },
+      "revId": "2b37a32f07d4e01a569eb34cb52ac79df3cc6a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
