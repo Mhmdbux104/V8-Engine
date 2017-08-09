@@ -22,6 +22,30 @@
       "revId": "b35a0789bc83fff645de346d4b3786daed0cedac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fa45860_eaf0ae8d",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6923,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-09T08:35:12Z",
+      "side": 0,
+      "message": "It would have to become \"if (!result.FromMaybe(false)) ...\" which I had first but found hard to read.",
+      "parentUuid": "61de4453_ffd0a475",
+      "range": {
+        "startLine": 6923,
+        "startChar": 6,
+        "endLine": 6923,
+        "endChar": 50
+      },
+      "revId": "b35a0789bc83fff645de346d4b3786daed0cedac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
