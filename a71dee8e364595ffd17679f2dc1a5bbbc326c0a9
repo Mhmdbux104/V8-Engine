@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6cc795b0_3bb7f404",
+        "filename": "test/mjsunit/regress/regress-751789.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-09T18:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdcfe189_a84bdd4b",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a71dee8e364595ffd17679f2dc1a5bbbc326c0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56fcaba0_eb72eaf3",
         "filename": "test/mjsunit/regress/regress-751789.js",
         "patchSetId": 1
@@ -143,6 +167,24 @@
       "side": 1,
       "message": "Then maybe without the declaration. Some ASI path should get us there, with the last token being AWAIT in a non-async function.",
       "parentUuid": "1ce7099a_07f5cea6",
+      "revId": "a71dee8e364595ffd17679f2dc1a5bbbc326c0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c62b1cf8_f494b3bc",
+        "filename": "test/mjsunit/regress/regress-751789.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-09T18:20:07Z",
+      "side": 1,
+      "message": "Here are some tests for this --\nhttps://chromium.googlesource.com/v8/v8/+/62a7c080d5348bf35a9e1dd3a84449bc51d154b1%5E%21/#F10\n\nPlease file a bug if you have a valid test case.",
+      "parentUuid": "5744d901_41a504b6",
       "revId": "a71dee8e364595ffd17679f2dc1a5bbbc326c0a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
