@@ -128,6 +128,24 @@
       "revId": "a71dee8e364595ffd17679f2dc1a5bbbc326c0a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5744d901_41a504b6",
+        "filename": "test/mjsunit/regress/regress-751789.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-08-09T05:20:33Z",
+      "side": 1,
+      "message": "Then maybe without the declaration. Some ASI path should get us there, with the last token being AWAIT in a non-async function.",
+      "parentUuid": "1ce7099a_07f5cea6",
+      "revId": "a71dee8e364595ffd17679f2dc1a5bbbc326c0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
