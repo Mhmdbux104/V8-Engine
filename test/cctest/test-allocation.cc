@@ -88,20 +88,31 @@ TEST(AccountingAllocatorOOM) {
   AllocationPlatform platform;
   v8::internal::AccountingAllocator allocator;
   CHECK(!platform.oom_callback_called);
-  v8::internal::Segment* result = allocator.GetSegment(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  size_t huge = GetHugeMemoryAmount();
+  while (true) {
+    v8::internal::Segment* result = allocator.GetSegment(huge);
+    if (result == nullptr) {
+      CHECK(platform.oom_callback_called);
+      break;
+    }
+    allocator.ReturnSegment(result);
+    huge *= 2;
+  }
 }
 
 TEST(MallocedOperatorNewOOM) {
   AllocationPlatform platform;
   CHECK(!platform.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnMallocedOperatorNewOOM);
-  // On failure, this won't return, since a Malloced::New failure is fatal.
-  // In that case, behavior is checked in OnMallocedOperatorNewOOM before exit.
-  void* result = v8::internal::Malloced::New(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  // On failure, Malloced::New won't return.
+  // Callback behavior is checked in OnMallocedOperatorNewOOM before exit.
+  size_t huge = GetHugeMemoryAmount();
+  while (true) {
+    void* result = v8::internal::Malloced::New(huge);
+    CHECK_NE(nullptr, result);
+    v8::internal::Malloced::Delete(result);
+    huge *= 2;
+  }
 }
 
 TEST(NewArrayOOM) {
@@ -109,10 +120,14 @@ TEST(NewArrayOOM) {
   CHECK(!platform.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnNewArrayOOM);
   // On failure, this won't return, since a NewArray failure is fatal.
-  // In that case, behavior is checked in OnNewArrayOOM before exit.
-  int8_t* result = v8::internal::NewArray<int8_t>(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  // Callback behavior is checked in OnNewArrayOOM before exit.
+  size_t huge = GetHugeMemoryAmount();
+  while (true) {
+    int8_t* result = v8::internal::NewArray<int8_t>(huge);
+    CHECK_NE(nullptr, result);
+    v8::internal::DeleteArray<int8_t>(result);
+    huge *= 2;
+  }
 }
 
 TEST(AlignedAllocOOM) {
@@ -120,34 +135,50 @@ TEST(AlignedAllocOOM) {
   CHECK(!platform.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnAlignedAllocOOM);
   // On failure, this won't return, since an AlignedAlloc failure is fatal.
-  // In that case, behavior is checked in OnAlignedAllocOOM before exit.
-  void* result = v8::internal::AlignedAlloc(GetHugeMemoryAmount(),
-                                            v8::base::OS::AllocateAlignment());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  // Callback behavior is checked in OnAlignedAllocOOM before exit.
+  size_t huge = GetHugeMemoryAmount();
+  while (true) {
+    void* result =
+        v8::internal::AlignedAlloc(huge, v8::base::OS::AllocateAlignment());
+    CHECK_NE(nullptr, result);
+    v8::internal::AlignedFree(result);
+    huge *= 2;
+  }
 }
 
 TEST(AllocVirtualMemoryOOM) {
   AllocationPlatform platform;
   CHECK(!platform.oom_callback_called);
-  v8::base::VirtualMemory result;
-  bool success =
-      v8::internal::AllocVirtualMemory(GetHugeMemoryAmount(), nullptr, &result);
-  // On a few systems, allocation somehow succeeds.
-  CHECK_IMPLIES(success, result.IsReserved());
-  CHECK_IMPLIES(!success, !result.IsReserved() && platform.oom_callback_called);
+  size_t huge = GetHugeMemoryAmount();
+  while (true) {
+    v8::base::VirtualMemory result;
+    bool success = v8::internal::AllocVirtualMemory(huge, nullptr, &result);
+    if (!success) {
+      CHECK(!result.IsReserved());
+      CHECK(platform.oom_callback_called);
+      break;
+    }
+    result.Release();
+    huge *= 2;
+  }
 }
 
 TEST(AlignedAllocVirtualMemoryOOM) {
   AllocationPlatform platform;
   CHECK(!platform.oom_callback_called);
-  v8::base::VirtualMemory result;
-  bool success = v8::internal::AlignedAllocVirtualMemory(
-      GetHugeMemoryAmount(), v8::base::OS::AllocateAlignment(), nullptr,
-      &result);
-  // On a few systems, allocation somehow succeeds.
-  CHECK_IMPLIES(success, result.IsReserved());
-  CHECK_IMPLIES(!success, !result.IsReserved() && platform.oom_callback_called);
+  size_t huge = GetHugeMemoryAmount();
+  while (true) {
+    v8::base::VirtualMemory result;
+    bool success = v8::internal::AlignedAllocVirtualMemory(
+        huge, v8::base::OS::AllocateAlignment(), nullptr, &result);
+    if (!success) {
+      CHECK(!result.IsReserved());
+      CHECK(platform.oom_callback_called);
+      break;
+    }
+    result.Release();
+    huge *= 2;
+  }
 }
 
 #endif  // !defined(V8_USE_ADDRESS_SANITIZER) && !defined(MEMORY_SANITIZER) &&
