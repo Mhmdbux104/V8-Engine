@@ -51,6 +51,10 @@ void StartupSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
     }
   }
 
+  if (FLAG_lazy_deserialization) {
+    if (SerializeBuiltinReference(obj, how_to_code, where_to_point, skip))
+      return;
+  }
   if (SerializeHotObject(obj, how_to_code, where_to_point, skip)) return;
 
   int root_index = root_index_map_.Lookup(obj);

@@ -29,6 +29,7 @@ void BuiltinSerializer::VisitRootPointers(Root root, Object** start,
     Code* code = Code::cast(*current);
     SerializeBuiltin(code);
   }
+  Pad();  // Pad with kNop since GetInt() might read too far.
 }
 
 void BuiltinSerializer::SerializeBuiltin(Code* code) {

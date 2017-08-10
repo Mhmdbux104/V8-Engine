@@ -153,6 +153,37 @@ uint32_t StringTableInsertionKey::ComputeHashField(String* string) {
   return string->hash_field();
 }
 
+void Deserializer::PostProcessDeferredBuiltinReferences() {
+  for (const DeferredBuiltinReference& ref : builtin_references_) {
+    const byte where = ref.bytecode & kWhereMask;
+    const byte how = ref.bytecode & kHowToCodeMask;
+    const byte within = ref.bytecode & kWhereToPointMask;
+
+    Object* new_object = isolate()->builtins()->builtin(
+        static_cast<Builtins::Name>(ref.builtin_id));
+
+    DCHECK(where == kBuiltin);
+    DCHECK(new_object->IsCode());
+
+    // TODO(jgruber): Copied from below.
+    if (within == kInnerPointer) {
+      DCHECK(how == kFromCode);
+      Code* new_code_object = Code::cast(new_object);
+      new_object =
+          reinterpret_cast<Object*>(new_code_object->instruction_start());
+    }
+
+    if (how == kFromCode) {
+      Code* code = Code::cast(HeapObject::FromAddress(ref.current_object));
+      Assembler::deserialization_set_special_target_at(
+          isolate(), reinterpret_cast<Address>(ref.current), code,
+          reinterpret_cast<Address>(new_object));
+    } else {
+      UnalignedCopy(ref.current, &new_object);
+    }
+  }
+}
+
 HeapObject* Deserializer::PostProcessNewObject(HeapObject* obj, int space) {
   if (deserializing_user_code()) {
     if (obj->IsString()) {
@@ -307,6 +338,32 @@ void Deserializer::ReadObject(int space_number, Object** write_back) {
 #endif  // DEBUG
 }
 
+void Deserializer::ReadAndRecordBuiltinReference(byte bytecode,
+                                                 Object** current,
+                                                 Address current_object,
+                                                 Object** new_object,
+                                                 bool* emit_write_barrier) {
+  int builtin_id = source_.GetInt();
+  DCHECK_LE(0, builtin_id);
+  DCHECK_LT(builtin_id, Builtins::builtin_count);
+  Builtins::Name name = static_cast<Builtins::Name>(builtin_id);
+  *new_object = isolate()->builtins()->builtin(name);
+  *emit_write_barrier = false;
+
+  builtin_references_.emplace_back(bytecode, builtin_id, current_object,
+                                   current);
+}
+
+void Deserializer::ReadBuiltinReference(Object** new_object,
+                                        bool* emit_write_barrier) {
+  int builtin_id = source_.GetInt();
+  DCHECK_LE(0, builtin_id);
+  DCHECK_LT(builtin_id, Builtins::builtin_count);
+  Builtins::Name name = static_cast<Builtins::Name>(builtin_id);
+  *new_object = isolate()->builtins()->builtin(name);
+  *emit_write_barrier = false;
+}
+
 // We know the space requirements before deserialization and can
 // pre-allocate that reserved space. During deserialization, all we need
 // to do is to bump up the pointer for each space in the reserved
@@ -411,13 +468,8 @@ bool Deserializer::ReadData(Object** current, Object** limit, int source_space,
         emit_write_barrier = isolate->heap()->InNewSpace(new_object);          \
       } else {                                                                 \
         DCHECK(where == kBuiltin);                                             \
-        DCHECK(deserializing_user_code());                                     \
-        int builtin_id = source_.GetInt();                                     \
-        DCHECK_LE(0, builtin_id);                                              \
-        DCHECK_LT(builtin_id, Builtins::builtin_count);                        \
-        Builtins::Name name = static_cast<Builtins::Name>(builtin_id);         \
-        new_object = isolate->builtins()->builtin(name);                       \
-        emit_write_barrier = false;                                            \
+        ReadAndRecordBuiltinReference(data, current, current_object_address,   \
+                                      &new_object, &emit_write_barrier);       \
       }                                                                        \
       if (within == kInnerPointer) {                                           \
         DCHECK(how == kFromCode);                                              \
@@ -524,6 +576,7 @@ bool Deserializer::ReadData(Object** current, Object** limit, int source_space,
       // Find an object in the partial snapshots cache and write a pointer to it
       // to the current object.
       SINGLE_CASE(kPartialSnapshotCache, kPlain, kStartOfObject, 0)
+      SINGLE_CASE(kPartialSnapshotCache, kFromCode, kInnerPointer, 0)
       // Find an external reference and write a pointer to it to the current
       // object.
       SINGLE_CASE(kExternalReference, kPlain, kStartOfObject, 0)

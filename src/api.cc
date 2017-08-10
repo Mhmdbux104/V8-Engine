@@ -728,13 +728,16 @@ StartupData SnapshotCreator::CreateBlob(
     context_snapshots.Add(new i::SnapshotData(&partial_serializer));
   }
 
-  startup_serializer.SerializeWeakReferencesAndDeferred();
-  can_be_rehashed = can_be_rehashed && startup_serializer.can_be_rehashed();
-
+  // Builtin serialization places additional objects into the partial snapshot
+  // cache and thus needs to happen before SerializeWeakReferencesAndDeferred
+  // is called below.
   i::BuiltinSerializer builtin_serializer(isolate, &startup_serializer);
   if (i::FLAG_lazy_deserialization) {
     builtin_serializer.SerializeBuiltins();
   }
+
+  startup_serializer.SerializeWeakReferencesAndDeferred();
+  can_be_rehashed = can_be_rehashed && startup_serializer.can_be_rehashed();
 
 #ifdef DEBUG
   if (i::FLAG_external_reference_stats) {
