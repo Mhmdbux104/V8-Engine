@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecfc1608_a93ce572",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-10T13:26:43Z",
+      "side": 1,
+      "message": "Let\u0027s improve the names a little. I\u0027d remove \"OfProxy/OnProxy/Proxy\" everyhwere. Instead of appending \"Index\" or \"Symbol\" at the end, I would put it right after the operation\u0027s name, and also make \"String\" explicit, e.g. \"HasStringWithTrap\". I\u0027d also rename \"GetProperty\" to just \"Get\" (same for \"SetProperty\".",
+      "range": {
+        "startLine": 28,
+        "startChar": 55,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "58db99a3d9294d3c77846a4ab58cefe7c4bdcce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa2de15_d58d4700",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-10T13:26:43Z",
+      "side": 1,
+      "message": "Later you should also add the Reflect version for each test, e.g. here \"Reflect.has(p, symbol)\".",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 28
+      },
+      "revId": "58db99a3d9294d3c77846a4ab58cefe7c4bdcce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "193bf6f8_43b3d0dd",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-10T13:26:43Z",
+      "side": 1,
+      "message": "Since you\u0027re not using Reflect anywhere else so far, and since you\u0027re ignoring the receiver anyway, I\u0027d prefer you do \"target[propertyKey] \u003d SOME_OTHER_NUMBER\" here and similarly below.",
+      "revId": "58db99a3d9294d3c77846a4ab58cefe7c4bdcce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
