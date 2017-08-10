@@ -59,3 +59,48 @@ assertFalse("in_your_dreams" in proxy);
   var object = Object.create(proxy);
   object.hasOwnProperty(0);
 })();
+
+(function FalseTargetPropExists() {
+  var target2 = {
+    attr: 1
+  };
+  var p = new Proxy(target2, {
+    has: function(t, prop) {
+      return false;
+    }
+  });
+
+  assertFalse("attr" in p);
+})();
+
+(function ProxyHasAccessorProperty() {
+  var target = {};
+  Object.defineProperty(target, 'prop', {
+    get: function() {
+      assertSame(this, target);
+      return 42;
+    },
+    configurable: true
+  })
+  var proxy = new Proxy(target, {
+    has: function(t, prop) {
+      return false;
+    },
+  });
+  'prop' in proxy;
+})();
+
+(function TargetHasNonProperty() {
+  var target = {};
+  Object.defineProperty(target, 'prop', {
+    value: 42,
+    configurable: false,
+    writable: true
+  })
+  var proxy = new Proxy(target, {
+    has: function(t, prop) {
+      return false;
+    },
+  });
+  assertThrows(function() { 'prop' in proxy; }, TypeError);
+})();

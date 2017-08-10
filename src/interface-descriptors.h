@@ -543,6 +543,36 @@ class GetPropertyDescriptor final : public CallInterfaceDescriptor {
                              kParameterCount)
 };
 
+/*class HasPropertyDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kKey, kObject, kNewContext, kBailoutForProxy)
+  DECLARE_DESCRIPTOR_WITH_BASE(HasPropertyDescriptor, CallInterfaceDescriptor) \
+ protected:
+  static const int kRegisterParams =
+      kParameterCount > kMaxBuiltinRegisterParams ? kMaxBuiltinRegisterParams
+                                                  : kParameterCount;
+  static const int kStackParams = kParameterCount - kRegisterParams;
+  void InitializePlatformSpecific(CallInterfaceDescriptorData* data)
+      override {
+    DefaultInitializePlatformSpecific(data, kRegisterParams);
+  }
+
+  void InitializePlatformIndependent(CallInterfaceDescriptorData* data)
+      override {
+        MachineType machine_types[] = {MachineType::AnyTagged(),
+                                   MachineType::AnyTagged(),
+                                   MachineType::Int32(),
+                                   MachineType::AnyTagged(),
+                                   MachineType::AnyTagged(),
+                                   MachineType::AnyTagged(),
+                                   MachineType::Int32()};
+    data->InitializePlatformIndependent(arraysize(machine_types),
+                                        kParameterCount, machine_types);
+  }
+  HasPropertyDescriptor(Isolate* isolate, CallDescriptors::Key key)
+   : CallInterfaceDescriptor(isolate, key) {}
+};*/
+
 class TypeofDescriptor : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS(kObject)
