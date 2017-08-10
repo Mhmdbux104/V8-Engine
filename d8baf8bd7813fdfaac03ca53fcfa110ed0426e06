@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f4c2605_c2fda08b",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-10T15:56:40Z",
+      "side": 1,
+      "message": "Are these changes intended? They look like rebase errors (Benedikt landed a change which undid this change a couple of days ago).",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 37
+      },
+      "revId": "d8baf8bd7813fdfaac03ca53fcfa110ed0426e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
