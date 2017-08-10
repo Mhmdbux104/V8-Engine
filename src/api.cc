@@ -6297,8 +6297,17 @@ static void* ExternalValue(i::Object* obj) {
       obj->IsUndefined(i::HeapObject::cast(obj)->GetIsolate())) {
     return NULL;
   }
-  i::Object* foreign = i::JSObject::cast(obj)->GetEmbedderField(0);
-  return i::Foreign::cast(foreign)->foreign_address();
+  i::JSObject* js_obj = i::JSObject::cast(obj);
+
+  i::Object* high_raw = js_obj->GetEmbedderField(0);
+  DCHECK(high_raw->IsSmi());
+  intptr_t high = reinterpret_cast<intptr_t>(high_raw);
+
+  i::Object* low_raw = js_obj->GetEmbedderField(1);
+  DCHECK(low_raw->IsSmi());
+  intptr_t low = reinterpret_cast<intptr_t>(low_raw);
+
+  return reinterpret_cast<void*>(high | (low >> 1));
 }
 
 
