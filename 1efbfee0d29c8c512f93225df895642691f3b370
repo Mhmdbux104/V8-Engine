@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "4ac1c9d8_1f512eac",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-10T13:14:17Z",
+      "side": 1,
+      "message": "Nit: All these tiny labels don\u0027t really need an extra block scope, and they\u0027d be less noisy to read without surrounding brackets.",
+      "revId": "1efbfee0d29c8c512f93225df895642691f3b370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a68e49f2_e62926a3",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 6
