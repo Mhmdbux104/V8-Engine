@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "224b2765_52e8edfb",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T20:57:25Z",
+      "side": 1,
+      "message": "This is incorrect for sloppy arguments elements, which the DCHECK above explicitly allows. You want \"accessor-\u003eGetCapacity(result, result-\u003eelements())\".",
+      "range": {
+        "startLine": 466,
+        "startChar": 6,
+        "endLine": 466,
+        "endChar": 80
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f5974f6_d3df7b8b",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T20:57:25Z",
+      "side": 1,
+      "message": "Who guarantees that we won\u0027t see holey elements here? I think this should be:\n\nif (!accessor-\u003eHasElement(*result, i)) continue;",
+      "range": {
+        "startLine": 468,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 45
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10dfe2b_c906a53c",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T20:57:25Z",
+      "side": 1,
+      "message": "I don\u0027t think executing JavaScript (via Object::ToNumber) and ToHandleChecked are a good combination. JS execution can throw: even if the code doesn\u0027t contain explicit \"throw\" statements, there could be RangeErrors (out of stack, out of bounds), TypeErrors and whatnot.\n\nI see two options:\n(1) Establish an API contract that forces the embedder to return a number; document this somewhere and enforce it by doing CHECK(result-\u003eToUint32(...)) on the result. That\u0027s probably fine for Blink\u0027s use case.\n(2) Allow the full flexibility of JS with .valueOf etc, keep using Object::ToNumber, and properly handle exceptions. That\u0027s not very complicated either, as the surrounding code uses Maybe return types already; so FilterForIndexedEnumerableProperties would just have to return a Maybe\u003cbool\u003e as well.\n\nIf it were up to me, then for simplicity reasons, I would prefer to go with (1); but what I feel most strongly about is that we don\u0027t create inconsistency by mixing them.",
+      "range": {
+        "startLine": 470,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 68
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef628a9_78ba4584",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T20:57:25Z",
+      "side": 1,
+      "message": "What if {attributes} is an object with a .valueOf? Same considerations as above; I think V8\u0027s behavior should be consistent (either always require the embedder to give us values that don\u0027t require conversion, or handle exceptions properly everywhere).",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 41
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32cc18d_b3129682",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T20:57:25Z",
+      "side": 1,
+      "message": "nit: use the handlified version",
+      "range": {
+        "startLine": 483,
+        "startChar": 28,
+        "endLine": 483,
+        "endChar": 34
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f6f7e8_3cc89612",
+        "filename": "test/cctest/test-api-interceptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4975,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T20:57:25Z",
+      "side": 1,
+      "message": "nit: unnecessary comment",
+      "range": {
+        "startLine": 4975,
+        "startChar": 13,
+        "endLine": 4975,
+        "endChar": 35
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
