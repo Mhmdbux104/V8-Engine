@@ -35,8 +35,8 @@
 #include "test/cctest/heap/heap-tester.h"
 #include "test/cctest/heap/heap-utils.h"
 
-using namespace v8::internal;
-
+namespace v8 {
+namespace internal {
 
 AllocationResult v8::internal::HeapTester::AllocateAfterFailures() {
   Heap* heap = CcTest::heap();
@@ -198,10 +198,9 @@ unsigned int Pseudorandom() {
 
 
 // Plain old data class.  Represents a block of allocated memory.
-class Block {
+class AllocBlock {
  public:
-  Block(Address base_arg, int size_arg)
-      : base(base_arg), size(size_arg) {}
+  AllocBlock(Address base_arg, int size_arg) : base(base_arg), size(size_arg) {}
 
   Address base;
   int size;
@@ -215,7 +214,7 @@ TEST(CodeRange) {
   code_range.SetUp(code_range_size);
   size_t current_allocated = 0;
   size_t total_allocated = 0;
-  List< ::Block> blocks(1000);
+  List<AllocBlock> blocks(1000);
 
   while (total_allocated < 5 * code_range_size) {
     if (current_allocated < code_range_size / 10) {
@@ -234,7 +233,7 @@ TEST(CodeRange) {
           requested, requested - (2 * MemoryAllocator::CodePageGuardSize()),
           &allocated);
       CHECK(base != NULL);
-      blocks.Add(::Block(base, static_cast<int>(allocated)));
+      blocks.Add(AllocBlock(base, static_cast<int>(allocated)));
       current_allocated += static_cast<int>(allocated);
       total_allocated += static_cast<int>(allocated);
     } else {
@@ -250,3 +249,6 @@ TEST(CodeRange) {
     }
   }
 }
+
+}  // namespace internal
+}  // namespace v8
