@@ -2275,7 +2275,7 @@ Node* WasmGraphBuilder::CallDirect(uint32_t index, Node** args, Node*** rets,
 
   // Add code object as constant.
   // TODO(wasm): Always use the illegal builtin, except for testing.
-  Handle<Code> code = module_env_->GetFunctionCode(index);
+  Handle<Code> code = module_env_->GetDefaultFunctionCode();
 
   DCHECK(!code.is_null());
   args[0] = HeapConstant(code);
