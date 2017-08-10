@@ -25,8 +25,10 @@ enum class GraphReducer::State : uint8_t {
 
 void Reducer::Finalize() {}
 
-GraphReducer::GraphReducer(Zone* zone, Graph* graph, Node* dead)
+GraphReducer::GraphReducer(Zone* zone, Graph* graph,
+                           CommonOperatorBuilder* common, Node* dead)
     : graph_(graph),
+      common_(common),
       dead_(dead),
       state_(graph, 4),
       reducers_(zone),
@@ -74,9 +76,19 @@ void GraphReducer::ReduceNode(Node* node) {
   DCHECK(stack_.empty());
 }
 
-
-void GraphReducer::ReduceGraph() { ReduceNode(graph()->end()); }
-
+void GraphReducer::ReduceGraph() {
+  while (true) {
+    set_revisit_all_nodes(false);
+    ReduceNode(graph()->end());
+    if (revisit_all_nodes()) {
+      // Reset the states of all nodes for the next pass, to be able to visit
+      // them again.
+      state_.reset(graph_);
+    } else {
+      break;
+    }
+  }
+}
 
 Reduction GraphReducer::Reduce(Node* const node) {
   auto skip = reducers_.end();
@@ -120,6 +132,7 @@ Reduction GraphReducer::Reduce(Node* const node) {
 
 
 void GraphReducer::ReduceTop() {
+  DCHECK(!stack_.empty());
   NodeState& entry = stack_.top();
   Node* node = entry.node;
   DCHECK(state_.Get(node) == State::kOnStack);
@@ -132,6 +145,9 @@ void GraphReducer::ReduceTop() {
   int start = entry.input_index < node_inputs.count() ? entry.input_index : 0;
   for (int i = start; i < node_inputs.count(); ++i) {
     Node* input = node_inputs[i];
+    if (input->opcode() == IrOpcode::kReplacementPlaceholder) {
+      node->ReplaceInput(i, input->InputAt(0));
+    }
     if (input != node && Recurse(input)) {
       entry.input_index = i + 1;
       return;
@@ -139,11 +155,17 @@ void GraphReducer::ReduceTop() {
   }
   for (int i = 0; i < start; ++i) {
     Node* input = node_inputs[i];
+    if (input->opcode() == IrOpcode::kReplacementPlaceholder) {
+      node->ReplaceInput(i, input->InputAt(0));
+    }
+
     if (input != node && Recurse(input)) {
       entry.input_index = i + 1;
       return;
     }
   }
+
+  if (node->opcode() == IrOpcode::kReplacementPlaceholder) return Pop();
 
   // Remember the max node id before reduction.
   NodeId const max_id = static_cast<NodeId>(graph()->NodeCount() - 1);
@@ -156,6 +178,7 @@ void GraphReducer::ReduceTop() {
 
   // Check if the reduction is an in-place update of the {node}.
   Node* const replacement = reduction.replacement();
+
   if (replacement == node) {
     // In-place update of {node}, may need to recurse on an input.
     Node::Inputs node_inputs = node->inputs();
@@ -174,8 +197,9 @@ void GraphReducer::ReduceTop() {
   // Check if we have a new replacement.
   if (replacement != node) {
     Replace(node, replacement, max_id);
-  } else {
-    // Revisit all uses of the node.
+  } else if (!revisit_all_nodes()) {
+    // Always goes here if it's an in-place replacement and the
+    // turbo_revisit_whole_graph is not set. Revisit all uses of the node.
     for (Node* const user : node->uses()) {
       // Don't revisit this node if it refers to itself.
       if (user != node) Revisit(user);
@@ -193,16 +217,50 @@ void GraphReducer::Replace(Node* node, Node* replacement, NodeId max_id) {
   if (node == graph()->start()) graph()->SetStart(replacement);
   if (node == graph()->end()) graph()->SetEnd(replacement);
   if (replacement->id() <= max_id) {
-    // {replacement} is an old node, so unlink {node} and assume that
-    // {replacement} was already reduced and finish.
-    for (Edge edge : node->use_edges()) {
-      Node* const user = edge.from();
-      Verifier::VerifyEdgeInputReplacement(edge, replacement);
-      edge.UpdateTo(replacement);
-      // Don't revisit this node if it refers to itself.
-      if (user != node) Revisit(user);
+    if (FLAG_turbo_reduction_placeholder) {
+      int has_value_output = replacement->op()->ValueOutputCount() ? 1 : 0;
+      int has_effect_output = replacement->op()->EffectOutputCount() ? 1 : 0;
+      int has_control_output = replacement->op()->ControlOutputCount() ? 1 : 0;
+      int nb_total_output =
+          has_value_output + has_effect_output + has_control_output;
+      if (!nb_total_output || node->raw_uses().empty()) {
+        // We assume {node} only has itself as uses. Otherwise a DCHECK in kill
+        // will fail.
+        node->Kill();
+        return;
+      }
+      node->TrimInputCount(0);
+      Node* new_input = replacement;
+      while (new_input->opcode() == IrOpcode::kReplacementPlaceholder) {
+        new_input = new_input->InputAt(0);
+      }
+      DCHECK_NE(new_input->opcode(), IrOpcode::kReplacementPlaceholder);
+      for (int i = 0; i < nb_total_output; i++) {
+        node->AppendInput(graph()->zone(), new_input);
+      }
+      NodeProperties::ChangeOpNoCheck(
+          node, common()->ReplacementPlaceholder(
+                    has_value_output, has_effect_output, has_control_output));
+
+      if (FLAG_turbo_revisit_whole_graph) {
+        set_revisit_all_nodes(true);
+      } else {
+        for (Node* const user : node->raw_uses()) {
+          // Don't revisit this node if it refers to itself.
+          if (user != node) Revisit(user);
+        }
+      }
+    } else {
+      for (Edge edge : node->use_edges()) {
+        Node* const user = edge.from();
+        Verifier::VerifyEdgeInputReplacement(edge, replacement);
+        edge.UpdateTo(replacement);
+        // Don't revisit this node if it refers to itself.
+        if (user != node) Revisit(user);
+      }
+      node->Kill();
     }
-    node->Kill();
+
   } else {
     // Replace all old uses of {node} with {replacement}, but allow new nodes
     // created by this reduction to use {node}.
@@ -215,7 +273,7 @@ void GraphReducer::Replace(Node* node, Node* replacement, NodeId max_id) {
       }
     }
     // Unlink {node} if it's no longer used.
-    if (node->uses().empty()) node->Kill();
+    if (node->raw_uses().empty()) node->Kill();
 
     // If there was a replacement, reduce it after popping {node}.
     Recurse(replacement);
@@ -284,8 +342,12 @@ bool GraphReducer::Recurse(Node* node) {
 
 void GraphReducer::Revisit(Node* node) {
   if (state_.Get(node) == State::kVisited) {
-    state_.Set(node, State::kRevisit);
-    revisit_.push(node);
+    if (FLAG_turbo_revisit_whole_graph) {
+      set_revisit_all_nodes(true);
+    } else {
+      state_.Set(node, State::kRevisit);
+      revisit_.push(node);
+    }
   }
 }
 

@@ -317,7 +317,7 @@ void OsrHelper::Deconstruct(CompilationInfo* info, JSGraph* jsgraph,
   // Run control reduction and graph trimming.
   // TODO(bmeurer): The OSR deconstruction could be a regular reducer and play
   // nice together with the rest, instead of having this custom stuff here.
-  GraphReducer graph_reducer(tmp_zone, graph);
+  GraphReducer graph_reducer(tmp_zone, graph, jsgraph->common());
   DeadCodeElimination dce(&graph_reducer, graph, common);
   CommonOperatorReducer cor(&graph_reducer, graph, common, jsgraph->machine());
   graph_reducer.AddReducer(&dce);

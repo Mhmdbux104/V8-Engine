@@ -95,7 +95,8 @@ Reduction DeadCodeElimination::ReduceLoopOrMerge(Node* node) {
     return Replace(dead());
   } else if (live_input_count == 1) {
     // Due to compaction above, the live input is at offset 0.
-    for (Node* const use : node->uses()) {
+    for (Edge use_edge : node->use_edges()) {
+      Node* const use = use_edge.from();
       if (NodeProperties::IsPhi(use)) {
         Replace(use, use->InputAt(0));
       } else if (use->opcode() == IrOpcode::kLoopExit &&
@@ -128,7 +129,8 @@ Reduction DeadCodeElimination::ReduceLoopOrMerge(Node* node) {
 
 Reduction DeadCodeElimination::RemoveLoopExit(Node* node) {
   DCHECK_EQ(IrOpcode::kLoopExit, node->opcode());
-  for (Node* const use : node->uses()) {
+  for (Edge const edge : node->use_edges()) {
+    Node* const use = edge.from();
     if (use->opcode() == IrOpcode::kLoopExitValue ||
         use->opcode() == IrOpcode::kLoopExitEffect) {
       Replace(use, use->InputAt(0));
