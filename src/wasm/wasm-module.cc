@@ -221,6 +221,19 @@ ModuleEnv CreateModuleEnvFromRuntimeObject(
   wasm::ModuleEnv module_env(compiled_module->module(),
                              BUILTIN_CODE(isolate, WasmCompileLazy));
 
+  // We set unchecked because the data on the compiled module
+  // is authoritative.
+  module_env.SetMemSizeUnchecked(compiled_module->has_embedded_mem_size()
+                                     ? compiled_module->embedded_mem_size()
+                                     : 0);
+  module_env.set_mem_start(
+      reinterpret_cast<byte*>(compiled_module->has_embedded_mem_start()
+                                  ? compiled_module->embedded_mem_start()
+                                  : 0));
+  module_env.set_globals_start(reinterpret_cast<byte*>(
+      compiled_module->has_globals_start() ? compiled_module->globals_start()
+                                           : 0));
+
   DCHECK_EQ(compiled_module->has_function_tables(),
             compiled_module->has_signature_tables());
 
