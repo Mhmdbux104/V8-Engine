@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4502793_39a546fe",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94576194_09806165",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d16289e6_f8e38e20",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b87eab2c_119e1c1f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d16289e6_f8e38e20",
+      "range": {
+        "startLine": 913,
+        "startChar": 21,
+        "endLine": 913,
+        "endChar": 34
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "85403727_9ee91659",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ebab283_69c66ccf",
+      "range": {
+        "startLine": 58,
+        "startChar": 38,
+        "endLine": 58,
+        "endChar": 51
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7a0df0b_69273808",
         "filename": "src/heap/incremental-marking.h",
         "patchSetId": 12
@@ -91,6 +163,30 @@
       "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5bf100_3f057f0c",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7a0df0b_69273808",
+      "range": {
+        "startLine": 62,
+        "startChar": 47,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8c967e98_70cd9eac",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f8a976_cfc84a0e",
+      "range": {
+        "startLine": 1355,
+        "startChar": 6,
+        "endLine": 1355,
+        "endChar": 31
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8109130_77566a12",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 12
@@ -137,6 +257,30 @@
       "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7b5a88_7720eda7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8109130_77566a12",
+      "range": {
+        "startLine": 1392,
+        "startChar": 6,
+        "endLine": 1392,
+        "endChar": 31
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "86603b22_b91dc856",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b35dab4_8fa57c0a",
+      "range": {
+        "startLine": 317,
+        "startChar": 6,
+        "endLine": 317,
+        "endChar": 23
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e8a7c5e_da4d8bbb",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 12
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "e67ea348_1933686c",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e8a7c5e_da4d8bbb",
+      "range": {
+        "startLine": 330,
+        "startChar": 11,
+        "endLine": 330,
+        "endChar": 21
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0dd7be1_44073971",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 12
@@ -197,6 +389,30 @@
       "writtenOn": "2017-08-10T14:57:20Z",
       "side": 1,
       "message": "Please remove this one. For the parallel marker we need the atomic ones.",
+      "range": {
+        "startLine": 343,
+        "startChar": 6,
+        "endLine": 343,
+        "endChar": 32
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5922f4ea_f0de638d",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Keeping this after offline discussion: it is currently used.",
+      "parentUuid": "d0dd7be1_44073971",
       "range": {
         "startLine": 343,
         "startChar": 6,
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "0d6ba193_d7ad46ca",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03a78f2_e19f2e66",
+      "range": {
+        "startLine": 439,
+        "startChar": 6,
+        "endLine": 439,
+        "endChar": 23
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f8831c3_e17681fd",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 12
@@ -275,6 +515,30 @@
       "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db385c44_97105cd4",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f8831c3_e17681fd",
+      "range": {
+        "startLine": 442,
+        "startChar": 10,
+        "endLine": 442,
+        "endChar": 16
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "1511cbf0_9adeb243",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51eaa048_29912007",
+      "range": {
+        "startLine": 451,
+        "startChar": 11,
+        "endLine": 451,
+        "endChar": 21
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1a555f7_209966ec",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 12
@@ -321,6 +609,30 @@
       "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df4498b3_cfa9f080",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a555f7_209966ec",
+      "range": {
+        "startLine": 463,
+        "startChar": 6,
+        "endLine": 463,
+        "endChar": 32
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "f0754082_bc043668",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ebbb750_c9c93fa9",
+      "range": {
+        "startLine": 467,
+        "startChar": 10,
+        "endLine": 467,
+        "endChar": 16
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc2e76b4_0facd770",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 12
@@ -367,6 +703,30 @@
       "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d69f631_0e1b39d8",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc2e76b4_0facd770",
+      "range": {
+        "startLine": 475,
+        "startChar": 11,
+        "endLine": 475,
+        "endChar": 21
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -393,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "25bf673b_9b6edc47",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd5abef6_0056f3bb",
+      "range": {
+        "startLine": 351,
+        "startChar": 12,
+        "endLine": 351,
+        "endChar": 24
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "270271da_5123ee82",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 12
@@ -413,6 +797,30 @@
       "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b37a827a_24057c7d",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "270271da_5123ee82",
+      "range": {
+        "startLine": 87,
+        "startChar": 45,
+        "endLine": 87,
+        "endChar": 58
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -439,6 +847,30 @@
     },
     {
       "key": {
+        "uuid": "258e5f4e_12644737",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba01b1f_9c377a37",
+      "range": {
+        "startLine": 112,
+        "startChar": 45,
+        "endLine": 112,
+        "endChar": 58
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da0dbb92_295d8889",
         "filename": "test/cctest/heap/test-compaction.cc",
         "patchSetId": 12
@@ -459,6 +891,30 @@
       "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a3cd37_a1c4e8d0",
+        "filename": "test/cctest/heap/test-compaction.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-10T16:21:01Z",
+      "side": 1,
+      "message": "Ack :)",
+      "parentUuid": "da0dbb92_295d8889",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
