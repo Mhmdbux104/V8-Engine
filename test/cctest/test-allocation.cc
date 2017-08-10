@@ -46,23 +46,6 @@ bool DidCallOnCriticalMemoryPressure() {
          AllocationPlatform::current_platform->oom_callback_called;
 }
 
-// No OS should be able to malloc/new this number of bytes. Generate enough
-// random values in the address space to get a very large fraction of it. Using
-// even larger values is that overflow from rounding or padding can cause the
-// allocations to succeed somehow.
-size_t GetHugeMemoryAmount() {
-  static size_t huge_memory = 0;
-  if (!huge_memory) {
-    for (int i = 0; i < 100; i++) {
-      huge_memory |= bit_cast<size_t>(v8::base::OS::GetRandomMmapAddr());
-    }
-    // Make it larger than the available address space.
-    huge_memory *= 2;
-    CHECK_NE(0, huge_memory);
-  }
-  return huge_memory;
-}
-
 void OnMallocedOperatorNewOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
   if (DidCallOnCriticalMemoryPressure())
@@ -88,66 +71,109 @@ TEST(AccountingAllocatorOOM) {
   AllocationPlatform platform;
   v8::internal::AccountingAllocator allocator;
   CHECK(!platform.oom_callback_called);
-  v8::internal::Segment* result = allocator.GetSegment(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  // Start with an allocation that should succeed on all platforms, and grow it
+  // until we get a failure.
+  size_t size = 1024 * 1024 * 16;
+  while (true) {
+    v8::internal::Segment* result = allocator.GetSegment(size);
+    if (result == nullptr) {
+      CHECK(platform.oom_callback_called);
+      break;
+    }
+    allocator.ReturnSegment(result);
+    size *= 2;
+  }
 }
 
 TEST(MallocedOperatorNewOOM) {
   AllocationPlatform platform;
   CHECK(!platform.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnMallocedOperatorNewOOM);
-  // On failure, this won't return, since a Malloced::New failure is fatal.
-  // In that case, behavior is checked in OnMallocedOperatorNewOOM before exit.
-  void* result = v8::internal::Malloced::New(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  // Start with an allocation that should succeed on all platforms, and grow it
+  // until we get a failure.
+  size_t size = 1024 * 1024 * 16;
+  // On failure, Malloced::New won't return.
+  // Callback behavior is checked in OnMallocedOperatorNewOOM before exit.
+  while (true) {
+    void* result = v8::internal::Malloced::New(size);
+    CHECK_NOT_NULL(result);
+    v8::internal::Malloced::Delete(result);
+    size *= 2;
+  }
 }
 
 TEST(NewArrayOOM) {
   AllocationPlatform platform;
   CHECK(!platform.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnNewArrayOOM);
+  // Start with an allocation that should succeed on all platforms, and grow it
+  // until we get a failure.
+  size_t size = 1024 * 1024 * 16;
   // On failure, this won't return, since a NewArray failure is fatal.
-  // In that case, behavior is checked in OnNewArrayOOM before exit.
-  int8_t* result = v8::internal::NewArray<int8_t>(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  // Callback behavior is checked in OnNewArrayOOM before exit.
+  while (true) {
+    int8_t* result = v8::internal::NewArray<int8_t>(size);
+    CHECK_NOT_NULL(result);
+    v8::internal::DeleteArray<int8_t>(result);
+    size *= 2;
+  }
 }
 
 TEST(AlignedAllocOOM) {
   AllocationPlatform platform;
   CHECK(!platform.oom_callback_called);
   CcTest::isolate()->SetFatalErrorHandler(OnAlignedAllocOOM);
+  // Start with an allocation that should succeed on all platforms, and grow it
+  // until we get a failure.
+  size_t size = 1024 * 1024 * 16;
   // On failure, this won't return, since an AlignedAlloc failure is fatal.
-  // In that case, behavior is checked in OnAlignedAllocOOM before exit.
-  void* result = v8::internal::AlignedAlloc(GetHugeMemoryAmount(),
-                                            v8::base::OS::AllocateAlignment());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  // Callback behavior is checked in OnAlignedAllocOOM before exit.
+  while (true) {
+    void* result =
+        v8::internal::AlignedAlloc(size, v8::base::OS::AllocateAlignment());
+    CHECK_NOT_NULL(result);
+    v8::internal::AlignedFree(result);
+    size *= 2;
+  }
 }
 
 TEST(AllocVirtualMemoryOOM) {
   AllocationPlatform platform;
   CHECK(!platform.oom_callback_called);
-  v8::base::VirtualMemory result;
-  bool success =
-      v8::internal::AllocVirtualMemory(GetHugeMemoryAmount(), nullptr, &result);
-  // On a few systems, allocation somehow succeeds.
-  CHECK_IMPLIES(success, result.IsReserved());
-  CHECK_IMPLIES(!success, !result.IsReserved() && platform.oom_callback_called);
+  // Start with an allocation that should succeed on all platforms, and grow it
+  // until we get a failure.
+  size_t size = 1024 * 1024 * 16;
+  while (true) {
+    v8::base::VirtualMemory result;
+    bool success = v8::internal::AllocVirtualMemory(size, nullptr, &result);
+    if (!success) {
+      CHECK(!result.IsReserved());
+      CHECK(platform.oom_callback_called);
+      break;
+    }
+    result.Release();
+    size *= 2;
+  }
 }
 
 TEST(AlignedAllocVirtualMemoryOOM) {
   AllocationPlatform platform;
   CHECK(!platform.oom_callback_called);
-  v8::base::VirtualMemory result;
-  bool success = v8::internal::AlignedAllocVirtualMemory(
-      GetHugeMemoryAmount(), v8::base::OS::AllocateAlignment(), nullptr,
-      &result);
-  // On a few systems, allocation somehow succeeds.
-  CHECK_IMPLIES(success, result.IsReserved());
-  CHECK_IMPLIES(!success, !result.IsReserved() && platform.oom_callback_called);
+  // Start with an allocation that should succeed on all platforms, and grow it
+  // until we get a failure.
+  size_t size = 1024 * 1024 * 16;
+  while (true) {
+    v8::base::VirtualMemory result;
+    bool success = v8::internal::AlignedAllocVirtualMemory(
+        size, v8::base::OS::AllocateAlignment(), nullptr, &result);
+    if (!success) {
+      CHECK(!result.IsReserved());
+      CHECK(platform.oom_callback_called);
+      break;
+    }
+    result.Release();
+    size *= 2;
+  }
 }
 
 #endif  // !defined(V8_USE_ADDRESS_SANITIZER) && !defined(MEMORY_SANITIZER) &&
