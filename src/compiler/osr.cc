@@ -3,22 +3,12 @@
 // found in the LICENSE file.
 
 #include "src/compiler/osr.h"
-#include "src/ast/scopes.h"
+
 #include "src/compilation-info.h"
-#include "src/compiler/all-nodes.h"
-#include "src/compiler/common-operator-reducer.h"
-#include "src/compiler/common-operator.h"
-#include "src/compiler/dead-code-elimination.h"
 #include "src/compiler/frame.h"
-#include "src/compiler/graph-reducer.h"
-#include "src/compiler/graph-trimmer.h"
-#include "src/compiler/graph-visualizer.h"
-#include "src/compiler/graph.h"
-#include "src/compiler/js-graph.h"
-#include "src/compiler/loop-analysis.h"
-#include "src/compiler/node-marker.h"
-#include "src/compiler/node.h"
 #include "src/objects-inl.h"
+#include "src/objects.h"
+#include "src/objects/shared-function-info.h"
 
 namespace v8 {
 namespace internal {
@@ -26,15 +16,10 @@ namespace compiler {
 
 OsrHelper::OsrHelper(CompilationInfo* info)
     : parameter_count_(
-          info->is_optimizing_from_bytecode()
-              ? info->shared_info()->bytecode_array()->parameter_count()
-              : info->scope()->num_parameters()),
+          info->shared_info()->bytecode_array()->parameter_count()),
       stack_slot_count_(
-          info->is_optimizing_from_bytecode()
-              ? info->shared_info()->bytecode_array()->register_count() +
-                    InterpreterFrameConstants::kExtraSlotCount
-              : info->scope()->num_stack_slots() +
-                    info->osr_expr_stack_height()) {}
+          info->shared_info()->bytecode_array()->register_count() +
+          InterpreterFrameConstants::kExtraSlotCount) {}
 
 #ifdef DEBUG
 #define TRACE_COND (FLAG_trace_turbo_graph && FLAG_trace_osr)
@@ -317,7 +302,7 @@ void OsrHelper::Deconstruct(CompilationInfo* info, JSGraph* jsgraph,
   // Run control reduction and graph trimming.
   // TODO(bmeurer): The OSR deconstruction could be a regular reducer and play
   // nice together with the rest, instead of having this custom stuff here.
-  GraphReducer graph_reducer(tmp_zone, graph);
+  GraphReducer graph_reducer(tmp_zone, graph, jsgraph->common());
   DeadCodeElimination dce(&graph_reducer, graph, common);
   CommonOperatorReducer cor(&graph_reducer, graph, common, jsgraph->machine());
   graph_reducer.AddReducer(&dce);
@@ -329,6 +314,7 @@ void OsrHelper::Deconstruct(CompilationInfo* info, JSGraph* jsgraph,
   trimmer.TrimGraph(roots.begin(), roots.end());
 }
 
+>>>>>>> initial try
 
 void OsrHelper::SetupFrame(Frame* frame) {
   // The optimized frame will subsume the unoptimized frame. Do so by reserving

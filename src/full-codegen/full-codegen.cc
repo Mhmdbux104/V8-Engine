@@ -30,8 +30,10 @@ namespace internal {
 class FullCodegenCompilationJob final : public CompilationJob {
  public:
   explicit FullCodegenCompilationJob(ParseInfo* parse_info,
-                                     CompilationInfo* info)
-      : CompilationJob(info->isolate(), parse_info, info, "Full-Codegen") {}
+                                     FunctionLiteral* literal, Isolate* isolate)
+      : CompilationJob(isolate, parse_info, &compilation_info_, "Full-Codegen"),
+        zone_(isolate->allocator(), ZONE_NAME),
+        compilation_info_(&zone_, isolate, parse_info, literal) {}
 
   bool can_execute_on_background_thread() const override { return false; }
 
@@ -48,6 +50,9 @@ class FullCodegenCompilationJob final : public CompilationJob {
   CompilationJob::Status FinalizeJobImpl() final { return SUCCEEDED; }
 
  private:
+  Zone zone_;
+  CompilationInfo compilation_info_;
+
   DISALLOW_COPY_AND_ASSIGN(FullCodegenCompilationJob);
 };
 
@@ -68,14 +73,17 @@ FullCodeGenerator::FullCodeGenerator(MacroAssembler* masm,
       source_position_table_builder_(info->zone(),
                                      info->SourcePositionRecordingMode()),
       ic_total_count_(0) {
+  // TODO(6409, rmcilroy): Remove fullcodegen in followup CL.
+  UNREACHABLE();
   DCHECK(!info->IsStub());
   Initialize(stack_limit);
 }
 
 // static
-CompilationJob* FullCodeGenerator::NewCompilationJob(
-    ParseInfo* parse_info, CompilationInfo* compilation_info) {
-  return new FullCodegenCompilationJob(parse_info, compilation_info);
+CompilationJob* FullCodeGenerator::NewCompilationJob(ParseInfo* parse_info,
+                                                     FunctionLiteral* literal,
+                                                     Isolate* isolate) {
+  return new FullCodegenCompilationJob(parse_info, literal, isolate);
 }
 
 // static
@@ -83,7 +91,8 @@ bool FullCodeGenerator::MakeCode(ParseInfo* parse_info, CompilationInfo* info,
                                  uintptr_t stack_limit) {
   Isolate* isolate = info->isolate();
 
-  DCHECK(!info->literal()->must_use_ignition());
+  // TODO(6409, rmcilroy): Remove fullcodegen in followup CL.
+  UNREACHABLE();
   DCHECK(!FLAG_minimal);
   RuntimeCallTimerScope runtimeTimer(isolate,
                                      &RuntimeCallStats::CompileFullCode);

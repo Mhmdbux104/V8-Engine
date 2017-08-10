@@ -10,6 +10,7 @@
 #include "src/objects-inl.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parser.h"
+#include "src/vm-state-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -18,6 +19,8 @@ namespace parsing {
 bool ParseProgram(ParseInfo* info, Isolate* isolate) {
   DCHECK(info->is_toplevel());
   DCHECK_NULL(info->literal());
+
+  VMState<PARSER> state(isolate);
 
   Parser parser(info);
 
@@ -31,6 +34,7 @@ bool ParseProgram(ParseInfo* info, Isolate* isolate) {
   if (result == nullptr) {
     parser.ReportErrors(isolate, info->script());
   } else {
+    result->scope()->AttachOuterScopeInfo(info, isolate);
     info->set_language_mode(info->literal()->language_mode());
   }
   parser.UpdateStatistics(isolate, info->script());
@@ -43,6 +47,8 @@ bool ParseFunction(ParseInfo* info, Handle<SharedFunctionInfo> shared_info,
   DCHECK(!shared_info.is_null());
   DCHECK_NULL(info->literal());
 
+  VMState<PARSER> state(isolate);
+
   Parser parser(info);
 
   FunctionLiteral* result = nullptr;
@@ -53,6 +59,8 @@ bool ParseFunction(ParseInfo* info, Handle<SharedFunctionInfo> shared_info,
   info->set_literal(result);
   if (result == nullptr) {
     parser.ReportErrors(isolate, info->script());
+  } else {
+    result->scope()->AttachOuterScopeInfo(info, isolate);
   }
   parser.UpdateStatistics(isolate, info->script());
   return (result != nullptr);
