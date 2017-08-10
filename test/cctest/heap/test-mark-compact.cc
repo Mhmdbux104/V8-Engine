@@ -49,8 +49,8 @@
 #include "test/cctest/heap/heap-tester.h"
 #include "test/cctest/heap/heap-utils.h"
 
-using namespace v8::internal;
-using v8::Just;
+namespace v8 {
+namespace internal {
 
 TEST(SequentialMarkingDeque) {
   CcTest::InitializeVM();
@@ -362,3 +362,6 @@ TEST(Regress5829) {
 }
 
 #endif  // __linux__ and !USE_SIMULATOR
+
+}  // namespace internal
+}  // namespace v8
