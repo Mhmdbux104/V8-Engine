@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1699fb13_b1b8cedf",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-10T18:02:04Z",
+      "side": 1,
+      "message": "I feel like I\u0027m missing something: what does this have to do with function declarations?",
+      "revId": "f61f96c20596d2bf2988a3d089bbb0c71355f61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
