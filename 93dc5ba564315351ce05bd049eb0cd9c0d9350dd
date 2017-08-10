@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88472127_49071668",
+        "filename": "src/keys.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-10T17:56:54Z",
+      "side": 1,
+      "message": "ToNumber can run arbitrary script (e.g., if the value is an Object like `{ valueOf() { throw \"hello world\" } }`), so the ToHandleChecked call is unsound.\n\nI\u0027m not sure how we\u0027re supposed to handle such cases (the logic is buried somewhere in keys.cc and elements.cc), but I definitely think we want to avoid calling into script here. Adding jkummerow for runtime expertise.",
+      "revId": "93dc5ba564315351ce05bd049eb0cd9c0d9350dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a33f01_e6eeaab7",
+        "filename": "src/keys.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-10T17:56:54Z",
+      "side": 1,
+      "message": "Same thing here, ToName can have side effects.",
+      "revId": "93dc5ba564315351ce05bd049eb0cd9c0d9350dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b63381_96b0a8dd",
+        "filename": "test/cctest/test-api-interceptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4969,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-10T17:56:54Z",
+      "side": 1,
+      "message": "Nit: no need for \"static\" inside an anonymous namespace (here and below).",
+      "range": {
+        "startLine": 4969,
+        "startChar": 0,
+        "endLine": 4969,
+        "endChar": 6
+      },
+      "revId": "93dc5ba564315351ce05bd049eb0cd9c0d9350dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "886feef4_697ec71e",
+        "filename": "test/cctest/test-api-interceptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4988,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-10T17:56:54Z",
+      "side": 1,
+      "message": "Please add CHECK() around each of these FromJust() calls.",
+      "revId": "93dc5ba564315351ce05bd049eb0cd9c0d9350dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
