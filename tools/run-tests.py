@@ -402,7 +402,8 @@ def SetupEnvironment(options):
   )
 
   if options.asan:
-    asan_options = [symbolizer, "allow_user_segv_handler=1"]
+    asan_options = [symbolizer, "allow_user_segv_handler=1",
+                    "allocator_may_return_null=1"]
     if not utils.GuessOS() == 'macos':
       # LSAN is not available on mac.
       asan_options.append('detect_leaks=1')
@@ -411,6 +412,7 @@ def SetupEnvironment(options):
   if options.sancov_dir:
     assert os.path.exists(options.sancov_dir)
     os.environ['ASAN_OPTIONS'] = ":".join([
+      'allocator_may_return_null=1',
       'coverage=1',
       'coverage_dir=%s' % options.sancov_dir,
       symbolizer,
@@ -432,13 +434,14 @@ def SetupEnvironment(options):
     ])
 
   if options.msan:
-    os.environ['MSAN_OPTIONS'] = symbolizer
+    os.environ['MSAN_OPTIONS'] = [symbolizer, "allocator_may_return_null=1"]
 
   if options.tsan:
     suppressions_file = os.path.join(
         BASE_DIR, 'tools', 'sanitizers', 'tsan_suppressions.txt')
     os.environ['TSAN_OPTIONS'] = " ".join([
       symbolizer,
+      'allocator_may_return_null=1',
       'suppressions=%s' % suppressions_file,
       'exit_code=0',
       'report_thread_leaks=0',
