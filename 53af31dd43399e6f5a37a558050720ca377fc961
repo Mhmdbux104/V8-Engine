@@ -1,0 +1,464 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94576194_09806165",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d16289e6_f8e38e20",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: Maybe remove \u0027ignored\u0027?",
+      "range": {
+        "startLine": 913,
+        "startChar": 21,
+        "endLine": 913,
+        "endChar": 34
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ebab283_69c66ccf",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: Maybe add DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 58,
+        "startChar": 38,
+        "endLine": 58,
+        "endChar": 51
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7a0df0b_69273808",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: Maybe add DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 62,
+        "startChar": 47,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f8a976_cfc84a0e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: either const ref or pointer. const should work here, no?",
+      "range": {
+        "startLine": 1355,
+        "startChar": 6,
+        "endLine": 1355,
+        "endChar": 31
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8109130_77566a12",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: same as above.",
+      "range": {
+        "startLine": 1392,
+        "startChar": 6,
+        "endLine": 1392,
+        "endChar": 31
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b35dab4_8fa57c0a",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 317,
+        "startChar": 6,
+        "endLine": 317,
+        "endChar": 23
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8a7c5e_da4d8bbb",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "const method",
+      "range": {
+        "startLine": 330,
+        "startChar": 11,
+        "endLine": 330,
+        "endChar": 21
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0dd7be1_44073971",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "Please remove this one. For the parallel marker we need the atomic ones.",
+      "range": {
+        "startLine": 343,
+        "startChar": 6,
+        "endLine": 343,
+        "endChar": 32
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f16a21e_491a7dcc",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 439,
+        "startChar": 6,
+        "endLine": 439,
+        "endChar": 23
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d03a78f2_e19f2e66",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 439,
+        "startChar": 6,
+        "endLine": 439,
+        "endChar": 23
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f8831c3_e17681fd",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 442,
+        "startChar": 10,
+        "endLine": 442,
+        "endChar": 16
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51eaa048_29912007",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 451,
+        "startChar": 11,
+        "endLine": 451,
+        "endChar": 21
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a555f7_209966ec",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 463,
+        "startChar": 6,
+        "endLine": 463,
+        "endChar": 32
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ebbb750_c9c93fa9",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 467,
+        "startChar": 10,
+        "endLine": 467,
+        "endChar": 16
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2e76b4_0facd770",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 475,
+        "startChar": 11,
+        "endLine": 475,
+        "endChar": 21
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5abef6_0056f3bb",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: Maybe make this a helper on ObjectStatsCollector now, so that you don\u0027t need to pass around marking_state_.",
+      "range": {
+        "startLine": 351,
+        "startChar": 12,
+        "endLine": 351,
+        "endChar": 24
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270271da_5123ee82",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: This should be non-atomic as we are checking the locally allocated object.",
+      "range": {
+        "startLine": 87,
+        "startChar": 45,
+        "endLine": 87,
+        "endChar": 58
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba01b1f_9c377a37",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "nit: This should be non-atomic as we are checking the locally allocated object.",
+      "range": {
+        "startLine": 112,
+        "startChar": 45,
+        "endLine": 112,
+        "endChar": 58
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0dbb92_295d8889",
+        "filename": "test/cctest/heap/test-compaction.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-10T14:57:20Z",
+      "side": 1,
+      "message": "*facepalm* ... abstractions ftw!",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "53af31dd43399e6f5a37a558050720ca377fc961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
