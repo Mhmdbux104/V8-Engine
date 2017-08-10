@@ -293,6 +293,8 @@ DEFINE_BOOL(block_coverage, true, "enable block code coverage")
 DEFINE_BOOL(trace_block_coverage, false,
             "trace collected block coverage information")
 DEFINE_IMPLICATION(trace_block_coverage, block_coverage)
+DEFINE_BOOL(lazy_deserialization, false,
+            "deserialize builtins and bytecode handlers lazily")
 DEFINE_BOOL(feedback_normalization, false,
             "feed back normalization to constructors")
 // TODO(jkummerow): This currently adds too much load on the stub cache.
