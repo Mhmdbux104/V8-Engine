@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/compiler/branch-elimination.h"
+#include <iostream>
 
 #include "src/compiler/js-graph.h"
 #include "src/compiler/node-properties.h"

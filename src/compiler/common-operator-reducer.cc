@@ -107,7 +107,9 @@ Reduction CommonOperatorReducer::ReduceBranch(Node* node) {
   Decision const decision = DecideCondition(cond);
   if (decision == Decision::kUnknown) return NoChange();
   Node* const control = node->InputAt(1);
-  for (Node* const use : node->uses()) {
+
+  for (Edge use_edge : node->use_edges()) {
+    Node* const use = use_edge.from();
     switch (use->opcode()) {
       case IrOpcode::kIfTrue:
         Replace(use, (decision == Decision::kTrue) ? control : dead());

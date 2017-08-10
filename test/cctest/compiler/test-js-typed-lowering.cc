@@ -96,7 +96,7 @@ class JSTypedLoweringTester : public HandleAndZoneScope {
     JSGraph jsgraph(main_isolate(), &graph, &common, &javascript, &simplified,
                     &machine);
     // TODO(titzer): mock the GraphReducer here for better unit testing.
-    GraphReducer graph_reducer(main_zone(), &graph);
+    GraphReducer graph_reducer(main_zone(), &graph, jsgraph.common());
     JSTypedLowering reducer(&graph_reducer, &deps, flags, &jsgraph,
                             main_zone());
     Reduction reduction = reducer.Reduce(node);

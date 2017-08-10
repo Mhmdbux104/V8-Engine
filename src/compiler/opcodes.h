@@ -72,7 +72,8 @@
   V(LoopExitEffect)         \
   V(Projection)             \
   V(Retain)                 \
-  V(TypeGuard)
+  V(TypeGuard)              \
+  V(ReplacementPlaceholder)
 
 #define COMMON_OP_LIST(V) \
   CONSTANT_OP_LIST(V)     \
