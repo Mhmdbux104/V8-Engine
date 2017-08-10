@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53812e5c_65fdfd29",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T08:32:19Z",
+      "side": 1,
+      "message": "nit: [... in] any interpreter frame for this bytecode [will ...]",
+      "range": {
+        "startLine": 172,
+        "startChar": 53,
+        "endLine": 172,
+        "endChar": 60
+      },
+      "revId": "16911c4348f03f5c0ba1ba9d835608a1cc11bdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59bcafe1_e4c283a8",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T08:32:19Z",
+      "side": 1,
+      "message": "AFAICT this will no longer count ticks for optimized frames. Is that intended? I actually agree that this seems like a worthwhile change, but I would vote to have it in a separate CL. Unless I am missing something here.",
+      "range": {
+        "startLine": 335,
+        "startChar": 46,
+        "endLine": 335,
+        "endChar": 54
+      },
+      "revId": "16911c4348f03f5c0ba1ba9d835608a1cc11bdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb00a67_7ab59633",
+        "filename": "src/runtime-profiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T08:32:19Z",
+      "side": 1,
+      "message": "nit: One white-space character oughta be enough for everyone. :)",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "16911c4348f03f5c0ba1ba9d835608a1cc11bdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0048a5e6_035be8a6",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T08:32:19Z",
+      "side": 1,
+      "message": "I will look into this one.",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 51
+      },
+      "revId": "16911c4348f03f5c0ba1ba9d835608a1cc11bdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
