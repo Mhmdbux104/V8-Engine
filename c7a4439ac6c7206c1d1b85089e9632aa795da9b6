@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "3ead5115_b3b662a7",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-10T14:24:56Z",
+      "side": 1,
+      "message": "Another possibility is doing the special-casing to pad out the FrameDescriptor in deoptimizer.cc. There is some precidence for this (e.g., see the \"if (FLAG_enable_embedded_constant_pool) {\" code which adds a slot in the fixed portion of the frame for PPC\u0027s constant pool pointer). I\u0027m not sure which would be easier or would turn out cleanest.",
+      "parentUuid": "64362d87_131596ce",
+      "range": {
+        "startLine": 2823,
+        "startChar": 0,
+        "endLine": 2828,
+        "endChar": 0
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "293f8867_897bb3fe",
         "filename": "src/objects.h",
         "patchSetId": 1
