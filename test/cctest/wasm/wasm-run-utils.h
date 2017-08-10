@@ -25,6 +25,7 @@
 #include "src/trap-handler/trap-handler.h"
 #include "src/wasm/function-body-decoder.h"
 #include "src/wasm/local-decl-encoder.h"
+#include "src/wasm/wasm-code-specialization.h"
 #include "src/wasm/wasm-external-refs.h"
 #include "src/wasm/wasm-interpreter.h"
 #include "src/wasm/wasm-js.h"
@@ -85,6 +86,7 @@ class TestingModule : public ModuleEnv {
     test_module_.globals_size = kMaxGlobalsSize;
     memset(global_data, 0, sizeof(global_data));
     instance_object_ = InitInstanceObject();
+    default_function_code_ = BUILTIN_CODE(isolate_, Illegal);
     if (mode == kExecuteInterpreted) {
       interpreter_ = WasmDebugInfo::SetupForTesting(instance_object_);
     }
@@ -126,7 +128,10 @@ class TestingModule : public ModuleEnv {
     return mem_start();
   }
 
-  size_t FunctionCodeSize() const { return function_code_.size(); }
+  size_t FunctionCodeSize() const {
+    return static_cast<size_t>(
+        instance_object_->compiled_module()->code_table()->length());
+  }
 
   template <typename T>
   T* AddMemoryElems(uint32_t count) {
@@ -200,7 +205,7 @@ class TestingModule : public ModuleEnv {
     test_module_.max_mem_pages = max_mem_pages;
   }
 
-  uint32_t AddFunction(FunctionSig* sig, Handle<Code> code, const char* name) {
+  uint32_t AddFunction(FunctionSig* sig, const char* name) {
     if (module()->functions.size() == 0) {
       // TODO(titzer): Reserving space here to avoid the underlying WasmFunction
       // structs from moving.
@@ -214,7 +219,7 @@ class TestingModule : public ModuleEnv {
       test_module_.functions.back().name = {
           AddBytes(name_vec), static_cast<uint32_t>(name_vec.length())};
     }
-    function_code_.push_back(code);
+    EnsureCodeTableSizeForIndex(static_cast<int>(index));
     if (interpreter_) {
       interpreter_->AddFunctionForTesting(&module()->functions.back());
     }
@@ -222,20 +227,40 @@ class TestingModule : public ModuleEnv {
     return index;
   }
 
+  void EnsureCodeTableSizeForIndex(int index) {
+    Handle<WasmCompiledModule> compiled_module =
+        handle(instance_object_->compiled_module());
+    Handle<FixedArray> code_table = compiled_module->code_table();
+    if (code_table->length() <= index) {
+      Handle<FixedArray> new_code_table =
+          isolate_->factory()->CopyFixedArrayAndGrow(
+              code_table, index + 1 - code_table->length(), TENURED);
+      code_table = new_code_table;
+      compiled_module->ReplaceCodeTableForTesting(code_table);
+    }
+    // TODO(mtrofin): investigate whether WasmRunner always needs that
+    // one function, which is not always set. Because of that, we need
+    // *some* value here, otherwise CodeSpecialization will croak.
+    code_table->set(index, *BUILTIN_CODE(isolate_, Illegal));
+  }
+
   uint32_t AddJsFunction(FunctionSig* sig, const char* source) {
     Handle<JSFunction> jsfunc = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
         *v8::Local<v8::Function>::Cast(CompileRun(source))));
-    uint32_t index = AddFunction(sig, Handle<Code>::null(), nullptr);
+    uint32_t index = AddFunction(sig, nullptr);
     Handle<Code> code = CompileWasmToJSWrapper(
         isolate_, jsfunc, sig, index, Handle<String>::null(),
         Handle<String>::null(), module()->origin());
-    function_code_[index] = code;
+    // AddFunction ensured {index} is valid.
+    instance_object_->compiled_module()->code_table()->set(index, *code);
     return index;
   }
 
   Handle<JSFunction> WrapCode(uint32_t index) {
     // Wrap the code so it can be called as a JS function.
-    Handle<Code> code = function_code_[index];
+    Handle<Code> code = handle(
+        Code::cast(instance_object_->compiled_module()->code_table()->get(
+            static_cast<int>(index))));
     Handle<Code> ret_code =
         compiler::CompileJSToWasmWrapper(isolate_, module(), code, index);
     Handle<JSFunction> ret = WasmExportedFunction::New(
@@ -259,7 +284,18 @@ class TestingModule : public ModuleEnv {
   }
 
   void SetFunctionCode(uint32_t index, Handle<Code> code) {
-    function_code_[index] = code;
+    instance_object_->compiled_module()->code_table()->set(
+        static_cast<int>(index), *code);
+    Zone zone(isolate_->allocator(), ZONE_NAME);
+    CodeSpecialization specialization(isolate_, &zone);
+    specialization.RelocateDirectCalls(instance_object_);
+    specialization.ApplyToWholeInstance(*instance_object_);
+  }
+
+  Handle<Code> GetFunctionCode(uint32_t index) {
+    return handle(
+        Code::cast(instance_object_->compiled_module()->code_table()->get(
+            static_cast<int>(index))));
   }
 
   void AddIndirectFunctionTable(uint16_t* function_indexes,
@@ -289,7 +325,7 @@ class TestingModule : public ModuleEnv {
       for (int j = 0; j < table_size; j++) {
         WasmFunction& function = test_module_.functions[table.values[j]];
         signature_table->set(j, Smi::FromInt(table.map.Find(function.sig)));
-        function_table->set(j, *function_code_[function.func_index]);
+        function_table->set(j, *GetFunctionCode(function.func_index));
       }
     }
   }
@@ -578,16 +614,6 @@ class WasmFunctionCompiler : private GraphAndBuilders {
     Handle<WasmCompiledModule> compiled_module(
         testing_module_->instance_object()->compiled_module(), isolate());
     Handle<FixedArray> code_table = compiled_module->code_table();
-    if (static_cast<int>(function_index()) >= code_table->length()) {
-      Handle<FixedArray> new_arr = isolate()->factory()->NewFixedArray(
-          static_cast<int>(function_index()) + 1);
-      code_table->CopyTo(0, *new_arr, 0, code_table->length());
-      code_table = new_arr;
-      compiled_module->ReplaceCodeTableForTesting(code_table);
-    }
-    DCHECK(code_table->get(static_cast<int>(function_index()))
-               ->IsUndefined(isolate()));
-    code_table->set(static_cast<int>(function_index()), *code);
     if (trap_handler::UseTrapHandler()) {
       UnpackAndRegisterProtectedInstructions(isolate(), code_table);
     }
@@ -619,7 +645,7 @@ class WasmFunctionCompiler : private GraphAndBuilders {
         interpreter_(module->interpreter()),
         runtime_exception_support_(runtime_exception_support) {
     // Get a new function from the testing module.
-    int index = module->AddFunction(sig, Handle<Code>::null(), name);
+    int index = module->AddFunction(sig, name);
     function_ = testing_module_->GetFunctionAt(index);
   }
 
