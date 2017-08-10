@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ccb5bb7_affb574e",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T13:34:42Z",
+      "side": 1,
+      "message": "nit: s/jo/jump_optimization/ here and everywhere else. Descriptive local variable names are preferred, makes the code easier to read (especially at the use-sites).",
+      "range": {
+        "startLine": 157,
+        "startChar": 23,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "e3a8b4f9e041388ddac0f313aba735900ef41f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
