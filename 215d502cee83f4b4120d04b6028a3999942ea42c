@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7225a3c0_060fea59",
+        "filename": "src/compilation-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T09:50:31Z",
+      "side": 1,
+      "message": "nit: It seems kDeoptimizationEnabled can also be removed now.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "215d502cee83f4b4120d04b6028a3999942ea42c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa5b2fb8_39176f29",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T09:50:31Z",
+      "side": 1,
+      "message": "nit: Redundant parenthesis.",
+      "range": {
+        "startLine": 711,
+        "startChar": 13,
+        "endLine": 711,
+        "endChar": 14
+      },
+      "revId": "215d502cee83f4b4120d04b6028a3999942ea42c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922fdf01_bfd3bf22",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T09:50:31Z",
+      "side": 1,
+      "message": "Now that graph building can no longer report a compilation failure, we can get rid of this bailout case.",
+      "range": {
+        "startLine": 1634,
+        "startChar": 0,
+        "endLine": 1637,
+        "endChar": 3
+      },
+      "revId": "215d502cee83f4b4120d04b6028a3999942ea42c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ec272236_0294cbf7",
+        "filename": "src/compiler/typed-optimization.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T09:50:31Z",
+      "side": 0,
+      "message": "Stray change?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 44
+      },
+      "revId": "16911c4348f03f5c0ba1ba9d835608a1cc11bdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af298a73_6fd1d54c",
         "filename": "test/cctest/compiler/test-js-typed-lowering.cc",
         "patchSetId": 5
@@ -22,6 +45,30 @@
       "revId": "16911c4348f03f5c0ba1ba9d835608a1cc11bdd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a59b6fc4_ea7a7b81",
+        "filename": "test/cctest/compiler/test-js-typed-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-10T09:50:31Z",
+      "side": 0,
+      "message": "Ack. Agreed, those tests no longer apply, AFAICT everything else is already covered by other tests.",
+      "parentUuid": "af298a73_6fd1d54c",
+      "range": {
+        "startLine": 919,
+        "startChar": 0,
+        "endLine": 1036,
+        "endChar": 1
+      },
+      "revId": "16911c4348f03f5c0ba1ba9d835608a1cc11bdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
