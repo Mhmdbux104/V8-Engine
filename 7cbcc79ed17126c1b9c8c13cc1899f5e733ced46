@@ -402,6 +402,29 @@
       "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3120cdb7_3d2cbb07",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-10T03:50:20Z",
+      "side": 1,
+      "message": "Also as discussed offline, this should not bailout for proxies but use your new code.",
+      "range": {
+        "startLine": 2092,
+        "startChar": 70,
+        "endLine": 2092,
+        "endChar": 71
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
