@@ -248,3 +248,32 @@ function TestSloppyEvalInFunctionWithComplexParams() {
 }
 
 TestSloppyEvalInFunctionWithComplexParams();
+
+function TestSkippableFunctionInForOf() {
+  var c;
+  function inner() {
+    for (let [a, b = c = function() { return a }] of [[10]]) {
+    }
+  }
+  inner();
+  var result = c();
+  assertEquals(10, result);
+}
+
+TestSkippableFunctionInForOf();
+
+function TestSkippableFunctionInForOfBody() {
+  var c;
+  function inner() {
+    for (let [a, b] of [[10, 11]]) {
+      c = function f() {
+        return a + b;
+      }
+    }
+  }
+  inner();
+  var result = c();
+  assertEquals(21, result);
+}
+
+TestSkippableFunctionInForOfBody();
