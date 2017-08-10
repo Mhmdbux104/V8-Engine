@@ -14,6 +14,7 @@ namespace internal {
 
 class CompilationInfo;
 class CompilationJob;
+class FunctionLiteral;
 class JSArrayBuffer;
 class ParseInfo;
 class SharedFunctionInfo;
@@ -22,7 +23,8 @@ class SharedFunctionInfo;
 class AsmJs {
  public:
   static CompilationJob* NewCompilationJob(ParseInfo* parse_info,
-                                           CompilationInfo* compilation_info);
+                                           FunctionLiteral* literal,
+                                           Isolate* isolate);
   static MaybeHandle<Object> InstantiateAsmWasm(Isolate* isolate,
                                                 Handle<SharedFunctionInfo>,
                                                 Handle<FixedArray> wasm_data,

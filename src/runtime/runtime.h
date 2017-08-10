@@ -230,18 +230,20 @@ namespace internal {
   F(IsFunction, 1, 1)                      \
   F(FunctionToString, 1, 1)
 
-#define FOR_EACH_INTRINSIC_GENERATOR(F)          \
-  F(CreateJSGeneratorObject, 2, 1)               \
-  F(GeneratorClose, 1, 1)                        \
-  F(GeneratorGetFunction, 1, 1)                  \
-  F(GeneratorGetReceiver, 1, 1)                  \
-  F(GeneratorGetContext, 1, 1)                   \
-  F(GeneratorGetInputOrDebugPos, 1, 1)           \
-  F(AsyncGeneratorResolve, 3, 1)                 \
-  F(AsyncGeneratorReject, 2, 1)                  \
-  F(GeneratorGetContinuation, 1, 1)              \
-  F(GeneratorGetSourcePosition, 1, 1)            \
-  F(GeneratorGetResumeMode, 1, 1)
+#define FOR_EACH_INTRINSIC_GENERATOR(F) \
+  F(CreateJSGeneratorObject, 2, 1)      \
+  F(GeneratorClose, 1, 1)               \
+  F(GeneratorGetFunction, 1, 1)         \
+  F(GeneratorGetReceiver, 1, 1)         \
+  F(GeneratorGetContext, 1, 1)          \
+  F(GeneratorGetInputOrDebugPos, 1, 1)  \
+  F(AsyncGeneratorResolve, 3, 1)        \
+  F(AsyncGeneratorReject, 2, 1)         \
+  F(AsyncGeneratorYield, 3, 1)          \
+  F(GeneratorGetContinuation, 1, 1)     \
+  F(GeneratorGetSourcePosition, 1, 1)   \
+  F(GeneratorGetResumeMode, 1, 1)       \
+  F(AsyncGeneratorHasCatchHandlerForPC, 1, 1)
 
 #ifdef V8_INTL_SUPPORT
 #define FOR_EACH_INTRINSIC_INTL(F)           \
@@ -463,9 +465,7 @@ namespace internal {
   F(IsJSProxy, 1, 1)                \
   F(JSProxyGetTarget, 1, 1)         \
   F(JSProxyGetHandler, 1, 1)        \
-  F(JSProxyRevoke, 1, 1)            \
-  F(GetPropertyWithReceiver, 2, 1)  \
-  F(CheckProxyGetTrapResult, 2, 1)
+  F(JSProxyRevoke, 1, 1)
 
 #define FOR_EACH_INTRINSIC_REGEXP(F)                \
   F(IsRegExp, 1, 1)                                 \

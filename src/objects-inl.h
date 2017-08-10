@@ -902,11 +902,17 @@ bool JSObject::PrototypeHasNoElements(Isolate* isolate, JSObject* object) {
   DisallowHeapAllocation no_gc;
   HeapObject* prototype = HeapObject::cast(object->map()->prototype());
   HeapObject* null = isolate->heap()->null_value();
-  HeapObject* empty = isolate->heap()->empty_fixed_array();
+  HeapObject* empty_fixed_array = isolate->heap()->empty_fixed_array();
+  HeapObject* empty_slow_element_dictionary =
+      isolate->heap()->empty_slow_element_dictionary();
   while (prototype != null) {
     Map* map = prototype->map();
     if (map->instance_type() <= LAST_CUSTOM_ELEMENTS_RECEIVER) return false;
-    if (JSObject::cast(prototype)->elements() != empty) return false;
+    HeapObject* elements = JSObject::cast(prototype)->elements();
+    if (elements != empty_fixed_array &&
+        elements != empty_slow_element_dictionary) {
+      return false;
+    }
     prototype = HeapObject::cast(map->prototype());
   }
   return true;
@@ -2948,6 +2954,11 @@ int FixedTypedArrayBase::DataSize() const {
   return DataSize(map()->instance_type());
 }
 
+size_t FixedTypedArrayBase::ByteLength() const {
+  return static_cast<size_t>(length()) *
+         static_cast<size_t>(ElementSize(map()->instance_type()));
+}
+
 int FixedTypedArrayBase::size() const {
   return OBJECT_POINTER_ALIGN(kDataOffset + DataSize());
 }
@@ -3390,6 +3401,10 @@ void Map::set_is_prototype_map(bool value) {
 
 bool Map::is_prototype_map() const {
   return IsPrototypeMapBits::decode(bit_field2());
+}
+
+bool Map::is_abandoned_prototype_map() const {
+  return is_prototype_map() && !owns_descriptors();
 }
 
 bool Map::should_be_fast_prototype_map() const {
@@ -6047,13 +6062,7 @@ void JSArray::set_length(Smi* length) {
 
 
 bool JSArray::SetLengthWouldNormalize(Heap* heap, uint32_t new_length) {
-  // This constant is somewhat arbitrary. Any large enough value would work.
-  const uint32_t kMaxFastArrayLength = 32 * 1024 * 1024;
-  // If the new array won't fit in a some non-trivial fraction of the max old
-  // space size, then force it to go dictionary mode.
-  uint32_t heap_based_upper_bound =
-      static_cast<uint32_t>((heap->MaxOldGenerationSize() / kDoubleSize) / 4);
-  return new_length >= Min(kMaxFastArrayLength, heap_based_upper_bound);
+  return new_length > kMaxFastArrayLength;
 }
 
 

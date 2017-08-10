@@ -23,7 +23,6 @@
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
 #include "src/frames-inl.h"
-#include "src/full-codegen/full-codegen.h"
 #include "src/globals.h"
 #include "src/heap/heap.h"
 #include "src/interpreter/interpreter.h"
@@ -256,24 +255,8 @@ void EnsureFeedbackMetadata(CompilationInfo* compilation_info) {
       compilation_info->literal()->feedback_vector_spec()));
 }
 
-bool ShouldUseFullCodegen(FunctionLiteral* literal) {
-  // Code which can't be supported by the old pipeline should use Ignition.
-  if (literal->must_use_ignition()) return false;
-
-  // Resumable functions are not supported by {FullCodeGenerator}, suspended
-  // activations stored as {JSGeneratorObject} on the heap always assume the
-  // underlying code to be based on the bytecode array.
-  DCHECK(!IsResumableFunction(literal->kind()));
-
-  // Use full-codegen for asm.js functions.
-  if (literal->scope()->asm_function()) return true;
-
-  // If stressing full-codegen then use it for all functions it can support.
-  return FLAG_stress_fullcodegen;
-}
-
-bool UseAsmWasm(DeclarationScope* scope, Handle<SharedFunctionInfo> shared_info,
-                bool is_debug) {
+bool UseAsmWasm(FunctionLiteral* literal,
+                Handle<SharedFunctionInfo> shared_info, bool is_debug) {
   // Check whether asm.js validation is enabled.
   if (!FLAG_validate_asm) return false;
 
@@ -288,22 +271,7 @@ bool UseAsmWasm(DeclarationScope* scope, Handle<SharedFunctionInfo> shared_info,
   if (FLAG_stress_validate_asm) return true;
 
   // In general, we respect the "use asm" directive.
-  return scope->asm_module();
-}
-
-CompilationJob* GetUnoptimizedCompilationJob(
-    ParseInfo* parse_info, CompilationInfo* compilation_info) {
-  // Function should have been parsed and analyzed before creating a compilation
-  // job.
-  DCHECK_NOT_NULL(compilation_info->literal());
-  DCHECK_NOT_NULL(compilation_info->scope());
-
-  if (ShouldUseFullCodegen(compilation_info->literal())) {
-    return FullCodeGenerator::NewCompilationJob(parse_info, compilation_info);
-  } else {
-    return interpreter::Interpreter::NewCompilationJob(parse_info,
-                                                       compilation_info);
-  }
+  return literal->scope()->asm_module();
 }
 
 void InstallUnoptimizedCode(CompilationInfo* compilation_info) {
@@ -385,29 +353,7 @@ void SetSharedFunctionFlagsFromLiteral(FunctionLiteral* literal,
 CompilationJob::Status FinalizeUnoptimizedCompilationJob(CompilationJob* job) {
   CompilationInfo* compilation_info = job->compilation_info();
   ParseInfo* parse_info = job->parse_info();
-  Isolate* isolate = compilation_info->isolate();
 
-  // Internalize ast values onto the heap.
-  parse_info->ast_value_factory()->Internalize(isolate);
-
-  // Allocate scope infos for the literal.
-  DeclarationScope::AllocateScopeInfos(parse_info, isolate,
-                                       AnalyzeMode::kRegular);
-
-  if (parse_info->is_toplevel()) {
-    // Allocate a shared function info and an array for shared function infos
-    // for inner functions.
-    EnsureSharedFunctionInfosArrayOnScript(parse_info, isolate);
-    DCHECK_EQ(kNoSourcePosition,
-              compilation_info->literal()->function_token_position());
-    if (!compilation_info->has_shared_info()) {
-      Handle<SharedFunctionInfo> shared =
-          isolate->factory()->NewSharedFunctionInfoForLiteral(
-              compilation_info->literal(), compilation_info->script());
-      shared->set_is_toplevel(true);
-      compilation_info->set_shared_info(shared);
-    }
-  }
   SetSharedFunctionFlagsFromLiteral(compilation_info->literal(),
                                     compilation_info->shared_info());
 
@@ -437,80 +383,30 @@ bool Renumber(ParseInfo* parse_info,
                                 parse_info->collect_type_profile());
 }
 
-bool RunUnoptimizedCompilationJob(CompilationJob* job) {
-  if (job->PrepareJob() != CompilationJob::SUCCEEDED) return false;
-  if (job->ExecuteJob() != CompilationJob::SUCCEEDED) return false;
-  return FinalizeUnoptimizedCompilationJob(job) == CompilationJob::SUCCEEDED;
-}
-
-Handle<SharedFunctionInfo> GenerateUnoptimizedCode(
-    ParseInfo* parse_info, Handle<SharedFunctionInfo> shared_info,
-    Isolate* isolate) {
-  // TODO(rmcilroy): Move the compilation info to be owned by the compilation
-  // job.
-  Zone compile_zone(isolate->allocator(), ZONE_NAME);
-  CompilationInfo compilation_info(&compile_zone, isolate, parse_info,
-                                   shared_info);
-
-  if (UseAsmWasm(parse_info->scope(), shared_info, parse_info->is_debug())) {
-    std::unique_ptr<CompilationJob> job(
-        AsmJs::NewCompilationJob(parse_info, &compilation_info));
-    if (RunUnoptimizedCompilationJob(job.get())) {
-      return compilation_info.shared_info();
+std::unique_ptr<CompilationJob> PrepareAndExecuteUnoptimizedCompileJob(
+    ParseInfo* parse_info, FunctionLiteral* literal,
+    Handle<SharedFunctionInfo> shared_info, Isolate* isolate) {
+  if (UseAsmWasm(literal, shared_info, parse_info->is_debug())) {
+    std::unique_ptr<CompilationJob> asm_job(
+        AsmJs::NewCompilationJob(parse_info, literal, isolate));
+    if (asm_job->PrepareJob() == CompilationJob::SUCCEEDED &&
+        asm_job->ExecuteJob() == CompilationJob::SUCCEEDED) {
+      return asm_job;
     }
     // asm.js validation failed, fall through to standard unoptimized compile.
+    // Note: we rely on the fact that AsmJs jobs have done all validation in the
+    // PrepareJob and ExecuteJob phases and can't fail in FinalizeJob with
+    // with a validation error or another error that could be solve by falling
+    // through to standard unoptimized compile.
   }
   std::unique_ptr<CompilationJob> job(
-      GetUnoptimizedCompilationJob(parse_info, &compilation_info));
-  if (RunUnoptimizedCompilationJob(job.get())) {
-    return compilation_info.shared_info();
+      interpreter::Interpreter::NewCompilationJob(parse_info, literal,
+                                                  isolate));
+  if (job->PrepareJob() == CompilationJob::SUCCEEDED &&
+      job->ExecuteJob() == CompilationJob::SUCCEEDED) {
+    return job;
   }
-  return Handle<SharedFunctionInfo>::null();  // Compilation failed.
-}
-
-bool CompileUnoptimizedInnerFunctions(
-    Compiler::EagerInnerFunctionLiterals* literals, Handle<Script> script,
-    ParseInfo* outer_parse_info, Isolate* isolate) {
-  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
-               "V8.CompileUnoptimizedInnerFunctions");
-  bool is_debug = outer_parse_info->is_debug();
-  bool will_serialize = outer_parse_info->will_serialize();
-  RuntimeCallTimerScope runtimeTimer(isolate,
-                                     &RuntimeCallStats::CompileInnerFunction);
-
-  for (auto it : *literals) {
-    FunctionLiteral* literal = it->value();
-    Handle<SharedFunctionInfo> shared =
-        Compiler::GetSharedFunctionInfo(literal, script, isolate);
-    if (shared->is_compiled()) continue;
-
-    // Generate unoptimized code now.
-    ParseInfo parse_info(script);
-    parse_info.set_toplevel(false);
-    parse_info.set_literal(literal);
-    parse_info.set_function_literal_id(shared->function_literal_id());
-    parse_info.set_language_mode(literal->scope()->language_mode());
-    parse_info.ShareAstValueFactory(outer_parse_info);
-    parse_info.set_source_range_map(outer_parse_info->source_range_map());
-
-    if (will_serialize) parse_info.set_will_serialize();
-    if (is_debug) parse_info.set_is_debug();
-
-    if (GenerateUnoptimizedCode(&parse_info, shared, isolate).is_null()) {
-      if (!isolate->has_pending_exception()) isolate->StackOverflow();
-      return false;
-    }
-  }
-  return true;
-}
-
-bool InnerFunctionShouldUseFullCodegen(
-    ThreadedList<ThreadedListZoneEntry<FunctionLiteral*>>* literals) {
-  for (auto it : *literals) {
-    FunctionLiteral* literal = it->value();
-    if (ShouldUseFullCodegen(literal)) return true;
-  }
-  return false;
+  return std::unique_ptr<CompilationJob>();  // Compilation failed, return null.
 }
 
 Handle<SharedFunctionInfo> CompileUnoptimizedCode(
@@ -519,37 +415,82 @@ Handle<SharedFunctionInfo> CompileUnoptimizedCode(
   DCHECK(AllowCompilation::IsAllowed(isolate));
 
   Compiler::EagerInnerFunctionLiterals inner_literals;
-  if (!Compiler::Analyze(parse_info, isolate, &inner_literals)) {
+  if (!Compiler::Analyze(parse_info, &inner_literals)) {
     if (!isolate->has_pending_exception()) isolate->StackOverflow();
     return Handle<SharedFunctionInfo>::null();
   }
 
-  if (ShouldUseFullCodegen(parse_info->literal()) ||
-      InnerFunctionShouldUseFullCodegen(&inner_literals)) {
-    // If we might compile with full-codegen internalize now, otherwise
-    // we internalize when finalizing compilation.
-    parse_info->ast_value_factory()->Internalize(isolate);
+  // Prepare and execute compilation of the outer-most function.
+  std::unique_ptr<CompilationJob> outer_job(
+      PrepareAndExecuteUnoptimizedCompileJob(parse_info, parse_info->literal(),
+                                             shared_info, isolate));
+  if (!outer_job) {
+    if (!isolate->has_pending_exception()) isolate->StackOverflow();
+    return Handle<SharedFunctionInfo>::null();
+  }
 
-    // Full-codegen needs to access ScopeInfos when compiling, so allocate now.
-    DeclarationScope::AllocateScopeInfos(parse_info, isolate,
-                                         AnalyzeMode::kRegular);
+  // Prepare and execute compilation jobs for eager inner functions.
+  std::forward_list<std::unique_ptr<CompilationJob>> inner_jobs;
+  for (auto it : inner_literals) {
+    FunctionLiteral* inner_literal = it->value();
+    std::unique_ptr<CompilationJob> inner_job(
+        PrepareAndExecuteUnoptimizedCompileJob(
+            parse_info, inner_literal, Handle<SharedFunctionInfo>::null(),
+            isolate));
+    if (!inner_job) {
+      if (!isolate->has_pending_exception()) isolate->StackOverflow();
+      return Handle<SharedFunctionInfo>::null();
+    }
+    inner_jobs.emplace_front(std::move(inner_job));
+  }
 
-    if (parse_info->is_toplevel()) {
-      // Full-codegen needs to access SFI when compiling, so allocate the array
-      // now.
-      EnsureSharedFunctionInfosArrayOnScript(parse_info, isolate);
+  // Internalize ast values onto the heap.
+  parse_info->ast_value_factory()->Internalize(isolate);
+
+  // Allocate scope infos for the literal.
+  DeclarationScope::AllocateScopeInfos(parse_info, isolate,
+                                       AnalyzeMode::kRegular);
+
+  // If compiling top-level code, allocate a shared function info and an array
+  // for shared function infos for inner functions.
+  if (parse_info->is_toplevel()) {
+    EnsureSharedFunctionInfosArrayOnScript(parse_info, isolate);
+    DCHECK_EQ(kNoSourcePosition,
+              parse_info->literal()->function_token_position());
+    if (shared_info.is_null()) {
+      shared_info = isolate->factory()->NewSharedFunctionInfoForLiteral(
+          parse_info->literal(), parse_info->script());
+      shared_info->set_is_toplevel(true);
     }
   }
 
-  Handle<SharedFunctionInfo> result =
-      GenerateUnoptimizedCode(parse_info, shared_info, isolate);
-  if (result.is_null() ||
-      !CompileUnoptimizedInnerFunctions(&inner_literals, parse_info->script(),
-                                        parse_info, isolate)) {
+  // Finalize the outer-most function's compilation job.
+  outer_job->compilation_info()->set_shared_info(shared_info);
+  if (FinalizeUnoptimizedCompilationJob(outer_job.get()) !=
+      CompilationJob::SUCCEEDED) {
     if (!isolate->has_pending_exception()) isolate->StackOverflow();
     return Handle<SharedFunctionInfo>::null();
   }
-  return result;
+
+  // Finalize the inner functions' compilation jobs.
+  for (auto&& inner_job : inner_jobs) {
+    Handle<SharedFunctionInfo> inner_shared_info =
+        Compiler::GetSharedFunctionInfo(
+            inner_job->compilation_info()->literal(), parse_info->script(),
+            isolate);
+    // The inner function might be compiled already if compiling for debug.
+    // TODO(rmcilroy): Fix this and DCHECK !is_compiled() once Full-Codegen dies
+    if (inner_shared_info->is_compiled()) continue;
+    inner_job->compilation_info()->set_shared_info(inner_shared_info);
+    if (FinalizeUnoptimizedCompilationJob(inner_job.get()) !=
+        CompilationJob::SUCCEEDED) {
+      if (!isolate->has_pending_exception()) isolate->StackOverflow();
+      return Handle<SharedFunctionInfo>::null();
+    }
+  }
+
+  // Compilation succeeded, return result.
+  return shared_info;
 }
 
 MUST_USE_RESULT MaybeHandle<Code> CompileUnoptimizedFunction(
@@ -557,7 +498,7 @@ MUST_USE_RESULT MaybeHandle<Code> CompileUnoptimizedFunction(
     Handle<SharedFunctionInfo> shared_info) {
   RuntimeCallTimerScope runtimeTimer(
       isolate, &RuntimeCallStats::CompileUnoptimizedFunction);
-  VMState<COMPILER> state(isolate);
+  VMState<BYTECODE_COMPILER> state(isolate);
   PostponeInterruptsScope postpone(isolate);
 
   // Parse and update ParseInfo with the results.
@@ -622,8 +563,6 @@ void InsertCodeIntoOptimizedCodeCache(CompilationInfo* compilation_info) {
     ClearOptimizedCodeCache(compilation_info);
     return;
   }
-  // Frame specialization implies function context specialization.
-  DCHECK(!compilation_info->is_frame_specializing());
 
   // Cache optimized context-specific code.
   Handle<JSFunction> function = compilation_info->closure();
@@ -639,21 +578,6 @@ void InsertCodeIntoOptimizedCodeCache(CompilationInfo* compilation_info) {
 bool GetOptimizedCodeNow(CompilationJob* job) {
   CompilationInfo* compilation_info = job->compilation_info();
   Isolate* isolate = compilation_info->isolate();
-
-  // Parsing is not required when optimizing from existing bytecode.
-  if (!compilation_info->is_optimizing_from_bytecode()) {
-    ParseInfo* parse_info = job->parse_info();
-    if (!Compiler::ParseAndAnalyze(parse_info, compilation_info->shared_info(),
-                                   isolate)) {
-      return false;
-    }
-    compilation_info->set_literal(parse_info->literal());
-    parse_info->ast_value_factory()->Internalize(isolate);
-    DeclarationScope::AllocateScopeInfos(parse_info, isolate,
-                                         AnalyzeMode::kRegular);
-    EnsureFeedbackMetadata(compilation_info);
-  }
-
   TimerEventScope<TimerEventRecompileSynchronous> timer(isolate);
   RuntimeCallTimerScope runtimeTimer(isolate,
                                      &RuntimeCallStats::RecompileSynchronous);
@@ -703,19 +627,6 @@ bool GetOptimizedCodeLater(CompilationJob* job) {
     return false;
   }
 
-  // Parsing is not required when optimizing from existing bytecode.
-  if (!compilation_info->is_optimizing_from_bytecode()) {
-    ParseInfo* parse_info = job->parse_info();
-    if (!Compiler::ParseAndAnalyze(parse_info, compilation_info->shared_info(),
-                                   isolate)) {
-      return false;
-    }
-    compilation_info->set_literal(parse_info->literal());
-    DeclarationScope::AllocateScopeInfos(parse_info, isolate,
-                                         AnalyzeMode::kRegular);
-    EnsureFeedbackMetadata(compilation_info);
-  }
-
   TimerEventScope<TimerEventRecompileSynchronous> timer(isolate);
   RuntimeCallTimerScope runtimeTimer(isolate,
                                      &RuntimeCallStats::RecompileSynchronous);
@@ -739,11 +650,6 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
                                    JavaScriptFrame* osr_frame = nullptr) {
   Isolate* isolate = function->GetIsolate();
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
-
-  bool ignition_osr = osr_frame && osr_frame->is_interpreted();
-  USE(ignition_osr);
-  DCHECK_IMPLIES(ignition_osr, !osr_ast_id.IsNone());
-  DCHECK_IMPLIES(ignition_osr, FLAG_ignition_osr);
 
   // Make sure we clear the optimization marker on the function so that we
   // don't try to re-optimize.
@@ -806,21 +712,6 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   TimerEventScope<TimerEventOptimizeCode> optimize_code_timer(isolate);
   RuntimeCallTimerScope runtimeTimer(isolate, &RuntimeCallStats::OptimizeCode);
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.OptimizeCode");
-
-  // TurboFan can optimize directly from existing bytecode.
-  if (shared->HasBytecodeArray()) {
-    compilation_info->MarkAsOptimizeFromBytecode();
-  }
-
-  // Verify that OSR compilations are delegated to the correct graph builder.
-  // Depending on the underlying frame the semantics of the {BailoutId} differ
-  // and the various graph builders hard-code a certain semantic:
-  //  - Interpreter : The BailoutId represents a bytecode offset.
-  //  - FullCodegen : The BailoutId represents the id of an AST node.
-  DCHECK_IMPLIES(compilation_info->is_osr() && ignition_osr,
-                 compilation_info->is_optimizing_from_bytecode());
-  DCHECK_IMPLIES(compilation_info->is_osr() && !ignition_osr,
-                 !compilation_info->is_optimizing_from_bytecode());
 
   // In case of concurrent recompilation, all handles below this point will be
   // allocated in a deferred handle scope that is detached and handed off to
@@ -1000,7 +891,7 @@ Handle<SharedFunctionInfo> CompileToplevel(
   Handle<SharedFunctionInfo> result;
 
   {
-    VMState<COMPILER> state(isolate);
+    VMState<BYTECODE_COMPILER> state(isolate);
     if (parse_info->literal() == nullptr &&
         !parsing::ParseProgram(parse_info, isolate)) {
       return Handle<SharedFunctionInfo>::null();
@@ -1035,13 +926,13 @@ Handle<SharedFunctionInfo> CompileToplevel(
 // ----------------------------------------------------------------------------
 // Implementation of Compiler
 
-bool Compiler::Analyze(ParseInfo* parse_info, Isolate* isolate,
+bool Compiler::Analyze(ParseInfo* parse_info,
                        EagerInnerFunctionLiterals* eager_literals) {
   DCHECK_NOT_NULL(parse_info->literal());
-  RuntimeCallTimerScope runtimeTimer(isolate,
+  RuntimeCallTimerScope runtimeTimer(parse_info->runtime_call_stats(),
                                      &RuntimeCallStats::CompileAnalyse);
   if (!Rewriter::Rewrite(parse_info)) return false;
-  DeclarationScope::Analyze(parse_info, isolate);
+  DeclarationScope::Analyze(parse_info);
   if (!Renumber(parse_info, eager_literals)) return false;
   return true;
 }
@@ -1052,7 +943,7 @@ bool Compiler::ParseAndAnalyze(ParseInfo* parse_info,
   if (!parsing::ParseAny(parse_info, shared_info, isolate)) {
     return false;
   }
-  return Compiler::Analyze(parse_info, isolate);
+  return Compiler::Analyze(parse_info);
 }
 
 bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag) {
@@ -1611,10 +1502,11 @@ MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,
 }
 
 CompilationJob* Compiler::PrepareUnoptimizedCompilationJob(
-    ParseInfo* parse_info, CompilationInfo* compilation_info) {
-  VMState<COMPILER> state(compilation_info->isolate());
+    ParseInfo* parse_info, Isolate* isolate) {
+  VMState<BYTECODE_COMPILER> state(isolate);
   std::unique_ptr<CompilationJob> job(
-      GetUnoptimizedCompilationJob(parse_info, compilation_info));
+      interpreter::Interpreter::NewCompilationJob(
+          parse_info, parse_info->literal(), isolate));
   if (job->PrepareJob() != CompilationJob::SUCCEEDED) {
     return nullptr;
   }
@@ -1625,11 +1517,12 @@ bool Compiler::FinalizeCompilationJob(CompilationJob* raw_job) {
   // Take ownership of compilation job.  Deleting job also tears down the zone.
   std::unique_ptr<CompilationJob> job(raw_job);
 
-  VMState<COMPILER> state(job->compilation_info()->isolate());
   if (job->compilation_info()->IsOptimizing()) {
+    VMState<COMPILER> state(job->compilation_info()->isolate());
     return FinalizeOptimizedCompilationJob(job.get()) ==
            CompilationJob::SUCCEEDED;
   } else {
+    VMState<BYTECODE_COMPILER> state(job->compilation_info()->isolate());
     return FinalizeUnoptimizedCompilationJob(job.get()) ==
            CompilationJob::SUCCEEDED;
   }

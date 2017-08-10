@@ -341,7 +341,7 @@ ZoneVector<MachineType> const* MachineTypesOf(Operator const* op) {
   return OpParameter<TypedObjectStateInfo>(op).machine_types();
 }
 
-#define CACHED_OP_LIST(V)                                                     \
+#define COMMON_CACHED_OP_LIST(V)                                              \
   V(Dead, Operator::kFoldable, 0, 0, 0, 1, 1, 1)                              \
   V(IfTrue, Operator::kKontrol, 0, 0, 1, 0, 0, 1)                             \
   V(IfFalse, Operator::kKontrol, 0, 0, 1, 0, 0, 1)                            \
@@ -454,6 +454,14 @@ ZoneVector<MachineType> const* MachineTypesOf(Operator const* op) {
   V(5)                           \
   V(6)
 
+#define CACHED_REPLACEMENT_PLACEHOLDER_LIST(V) \
+  V(0, 0, 1)                                   \
+  V(0, 1, 0)                                   \
+  V(0, 1, 1)                                   \
+  V(1, 0, 0)                                   \
+  V(1, 0, 1)                                   \
+  V(1, 1, 0)                                   \
+  V(1, 1, 1)
 
 #define CACHED_PHI_LIST(V) \
   V(kTagged, 1)            \
@@ -501,7 +509,7 @@ struct CommonOperatorGlobalCache final {
                    control_output_count) {}                                  \
   };                                                                         \
   Name##Operator k##Name##Operator;
-  CACHED_OP_LIST(CACHED)
+  COMMON_CACHED_OP_LIST(CACHED)
 #undef CACHED
 
   template <size_t kInputCount>
@@ -750,16 +758,28 @@ struct CommonOperatorGlobalCache final {
   StateValuesOperator<input_count> kStateValues##input_count##Operator;
   CACHED_STATE_VALUES_LIST(CACHED_STATE_VALUES)
 #undef CACHED_STATE_VALUES
+
+  template <int nb_value, int nb_effect, int nb_control>
+  struct ReplacementPlaceholderOperator final : public Operator {
+    ReplacementPlaceholderOperator()
+        : Operator(IrOpcode::kReplacementPlaceholder,
+                   Operator::kPure,           // opcode
+                   "ReplacementPlaceholder",  // name
+                   nb_value, nb_effect, nb_control, nb_value, nb_effect,
+                   nb_control) {}  // counts
+  };
+#define CACHED_REPLACEMENT_PLACEHOLDER(nb_value, nb_effect, nb_control) \
+  ReplacementPlaceholderOperator<nb_value, nb_effect, nb_control>       \
+      kReplacementPlaceholder##nb_value##nb_effect##nb_control##Operator;
+  CACHED_REPLACEMENT_PLACEHOLDER_LIST(CACHED_REPLACEMENT_PLACEHOLDER)
+#undef CACHED_REPLACEMENT_PLACEHOLDER
 };
 
-
-static base::LazyInstance<CommonOperatorGlobalCache>::type kCache =
-    LAZY_INSTANCE_INITIALIZER;
-
+static base::LazyInstance<CommonOperatorGlobalCache>::type
+    kCommonOperatorGlobalCache = LAZY_INSTANCE_INITIALIZER;
 
 CommonOperatorBuilder::CommonOperatorBuilder(Zone* zone)
-    : cache_(kCache.Get()), zone_(zone) {}
-
+    : cache_(kCommonOperatorGlobalCache.Get()), zone_(zone) {}
 
 #define CACHED(Name, properties, value_input_count, effect_input_count,      \
                control_input_count, value_output_count, effect_output_count, \
@@ -767,7 +787,7 @@ CommonOperatorBuilder::CommonOperatorBuilder(Zone* zone)
   const Operator* CommonOperatorBuilder::Name() {                            \
     return &cache_.k##Name##Operator;                                        \
   }
-CACHED_OP_LIST(CACHED)
+COMMON_CACHED_OP_LIST(CACHED)
 #undef CACHED
 
 
@@ -1368,6 +1388,22 @@ CommonOperatorBuilder::CreateFrameStateFunctionInfo(
     Handle<SharedFunctionInfo> shared_info) {
   return new (zone()->New(sizeof(FrameStateFunctionInfo)))
       FrameStateFunctionInfo(type, parameter_count, local_count, shared_info);
+}
+
+const Operator* CommonOperatorBuilder::ReplacementPlaceholder(int nb_value,
+                                                              int nb_effect,
+                                                              int nb_control) {
+  // Each of the parameters is either 0 or 1.
+  int hash = nb_value + (nb_effect << 1) + (nb_control << 2);
+  switch (hash) {
+#define CACHED_REPLACEMENT_PLACEHOLDER(value, effect, control) \
+  case value + (effect << 1) + (control << 2):                 \
+    return &cache_.kReplacementPlaceholder##value##effect##control##Operator;
+    CACHED_REPLACEMENT_PLACEHOLDER_LIST(CACHED_REPLACEMENT_PLACEHOLDER)
+#undef CACHED_REPLACEMENT_PLACEHOLDER
+    default:
+      UNREACHABLE();
+  }
 }
 
 }  // namespace compiler

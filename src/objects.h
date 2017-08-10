@@ -1883,9 +1883,6 @@ class HeapNumber: public HeapObject {
 
   DECL_CAST(HeapNumber)
 
-  // Dispatched behavior.
-  bool HeapNumberBooleanValue();
-
   V8_EXPORT_PRIVATE void HeapNumberPrint(std::ostream& os);  // NOLINT
   DECL_VERIFIER(HeapNumber)
 
@@ -3490,6 +3487,8 @@ class FixedTypedArrayBase: public FixedArrayBase {
 
   inline int DataSize() const;
 
+  inline size_t ByteLength() const;
+
  private:
   static inline int ElementSize(InstanceType type);
 
@@ -4022,9 +4021,6 @@ class Code: public HeapObject {
   DECL_VERIFIER(Code)
 
   void ClearInlineCaches();
-
-  BailoutId TranslatePcOffsetToBytecodeOffset(uint32_t pc_offset);
-  uint32_t TranslateBytecodeOffsetToPcOffset(BailoutId bytecode_offset);
 
 #define DECL_CODE_AGE_ENUM(X) k##X##CodeAge,
   enum Age {
@@ -6299,11 +6295,6 @@ class JSProxy: public JSReceiver {
       Isolate* isolate, Handle<JSProxy> proxy, Handle<Name> name,
       Handle<Object> receiver, bool* was_found);
 
-  static MaybeHandle<Object> CheckGetTrapResult(Isolate* isolate,
-                                                Handle<Name> name,
-                                                Handle<JSReceiver> target,
-                                                Handle<Object> trap_result);
-
   // ES6 9.5.9
   MUST_USE_RESULT static Maybe<bool> SetProperty(Handle<JSProxy> proxy,
                                                  Handle<Name> name,
@@ -6873,6 +6864,9 @@ class JSArray: public JSObject {
 
   // Max. number of elements being copied in Array builtins.
   static const int kMaxCopyElements = 100;
+
+  // This constant is somewhat arbitrary. Any large enough value would work.
+  static const uint32_t kMaxFastArrayLength = 32 * 1024 * 1024;
 
   static const int kInitialMaxFastElementArray =
       (kMaxRegularHeapObjectSize - FixedArray::kHeaderSize - kSize -

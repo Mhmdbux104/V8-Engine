@@ -18,13 +18,17 @@ namespace internal {
 
 CompilationInfo::CompilationInfo(Zone* zone, Isolate* isolate,
                                  ParseInfo* parse_info,
-                                 Handle<SharedFunctionInfo> shared)
+                                 FunctionLiteral* literal)
     : CompilationInfo(parse_info->script(), {},
                       Code::ComputeFlags(Code::FUNCTION), BASE, isolate, zone) {
-  DCHECK_NOT_NULL(parse_info->literal());
-  literal_ = parse_info->literal();
+  // NOTE: The parse_info passed here represents the global information gathered
+  // during parsing, but does not represent specific details of the actual
+  // function literal being compiled for this CompilationInfo. As such,
+  // parse_info->literal() might be different from literal, and only global
+  // details of the script being parsed are relevant to this CompilationInfo.
+  DCHECK_NOT_NULL(literal);
+  literal_ = literal;
   source_range_map_ = parse_info->source_range_map();
-  shared_info_ = shared;
 
   // Collect source positions for optimized code when profiling or if debugger
   // is active, to be able to get more precise source positions at the price of
@@ -122,11 +126,7 @@ bool CompilationInfo::is_this_defined() const { return !IsStub(); }
 // profiler, so they trigger their own optimization when they're called
 // for the SharedFunctionInfo::kCallsUntilPrimitiveOptimization-th time.
 // TODO(6409) Remove when Full-Codegen dies.
-bool CompilationInfo::ShouldSelfOptimize() {
-  return FLAG_opt && !literal()->dont_self_optimize() &&
-         !literal()->dont_optimize() &&
-         literal()->scope()->AllowsLazyCompilation();
-}
+bool CompilationInfo::ShouldSelfOptimize() { return false; }
 
 void CompilationInfo::set_deferred_handles(
     std::shared_ptr<DeferredHandles> deferred_handles) {

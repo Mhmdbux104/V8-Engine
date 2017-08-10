@@ -302,106 +302,6 @@ UNINITIALIZED_TEST(StartupSerializerTwiceRunScript) {
   isolate->Dispose();
 }
 
-static void PartiallySerializeObject(Vector<const byte>* startup_blob_out,
-                                     Vector<const byte>* partial_blob_out) {
-  v8::Isolate* v8_isolate = TestIsolate::NewInitialized(true);
-  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
-  v8_isolate->Enter();
-  {
-    Heap* heap = isolate->heap();
-
-    v8::Persistent<v8::Context> env;
-    {
-      HandleScope scope(isolate);
-      env.Reset(v8_isolate, v8::Context::New(v8_isolate));
-    }
-    CHECK(!env.IsEmpty());
-    {
-      v8::HandleScope handle_scope(v8_isolate);
-      v8::Local<v8::Context>::New(v8_isolate, env)->Enter();
-    }
-
-    heap->CollectAllAvailableGarbage(i::GarbageCollectionReason::kTesting);
-    heap->CollectAllAvailableGarbage(i::GarbageCollectionReason::kTesting);
-
-    Object* raw_foo;
-    {
-      v8::HandleScope handle_scope(v8_isolate);
-      v8::Local<v8::String> foo = v8_str("foo");
-      CHECK(!foo.IsEmpty());
-      raw_foo = *(v8::Utils::OpenHandle(*foo));
-    }
-
-    {
-      v8::HandleScope handle_scope(v8_isolate);
-      v8::Local<v8::Context>::New(v8_isolate, env)->Exit();
-    }
-    env.Reset();
-
-    StartupSerializer startup_serializer(
-        isolate, v8::SnapshotCreator::FunctionCodeHandling::kClear);
-    startup_serializer.SerializeStrongReferences();
-
-    PartialSerializer partial_serializer(isolate, &startup_serializer,
-                                         v8::SerializeInternalFieldsCallback());
-    partial_serializer.Serialize(&raw_foo, false);
-
-    startup_serializer.SerializeWeakReferencesAndDeferred();
-
-    SnapshotData startup_snapshot(&startup_serializer);
-    SnapshotData partial_snapshot(&partial_serializer);
-
-    *partial_blob_out = WritePayload(partial_snapshot.RawData());
-    *startup_blob_out = WritePayload(startup_snapshot.RawData());
-  }
-  v8_isolate->Exit();
-  v8_isolate->Dispose();
-}
-
-UNINITIALIZED_TEST(PartialSerializerObject) {
-  DisableAlwaysOpt();
-  Vector<const byte> startup_blob;
-  Vector<const byte> partial_blob;
-  PartiallySerializeObject(&startup_blob, &partial_blob);
-
-  v8::Isolate* v8_isolate = InitializeFromBlob(startup_blob);
-  startup_blob.Dispose();
-  CHECK(v8_isolate);
-  {
-    v8::Isolate::Scope isolate_scope(v8_isolate);
-
-    Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
-    HandleScope handle_scope(isolate);
-    Handle<Object> root;
-    // Intentionally empty handle. The deserializer should not come across
-    // any references to the global proxy in this test.
-    Handle<JSGlobalProxy> global_proxy = Handle<JSGlobalProxy>::null();
-    {
-      SnapshotData snapshot_data(partial_blob);
-      PartialDeserializer deserializer(&snapshot_data);
-      root = deserializer
-                 .Deserialize(isolate, global_proxy,
-                              v8::DeserializeInternalFieldsCallback())
-                 .ToHandleChecked();
-      CHECK(root->IsString());
-    }
-
-    Handle<Object> root2;
-    {
-      SnapshotData snapshot_data(partial_blob);
-      PartialDeserializer deserializer(&snapshot_data);
-      root2 = deserializer
-                  .Deserialize(isolate, global_proxy,
-                               v8::DeserializeInternalFieldsCallback())
-                  .ToHandleChecked();
-      CHECK(root2->IsString());
-      CHECK(root.is_identical_to(root2));
-    }
-    partial_blob.Dispose();
-  }
-  v8_isolate->Dispose();
-}
-
 static void PartiallySerializeContext(Vector<const byte>* startup_blob_out,
                                       Vector<const byte>* partial_blob_out) {
   v8::Isolate* v8_isolate = TestIsolate::NewInitialized(true);
@@ -474,10 +374,9 @@ UNINITIALIZED_TEST(PartialSerializerContext) {
             JSGlobalProxy::SizeWithEmbedderFields(0));
     {
       SnapshotData snapshot_data(partial_blob);
-      PartialDeserializer deserializer(&snapshot_data);
-      root = deserializer
-                 .Deserialize(isolate, global_proxy,
-                              v8::DeserializeInternalFieldsCallback())
+      root = PartialDeserializer::DeserializeContext(
+                 isolate, &snapshot_data, false, global_proxy,
+                 v8::DeserializeInternalFieldsCallback())
                  .ToHandleChecked();
       CHECK(root->IsContext());
       CHECK(Handle<Context>::cast(root)->global_proxy() == *global_proxy);
@@ -486,10 +385,9 @@ UNINITIALIZED_TEST(PartialSerializerContext) {
     Handle<Object> root2;
     {
       SnapshotData snapshot_data(partial_blob);
-      PartialDeserializer deserializer(&snapshot_data);
-      root2 = deserializer
-                  .Deserialize(isolate, global_proxy,
-                               v8::DeserializeInternalFieldsCallback())
+      root2 = PartialDeserializer::DeserializeContext(
+                  isolate, &snapshot_data, false, global_proxy,
+                  v8::DeserializeInternalFieldsCallback())
                   .ToHandleChecked();
       CHECK(root2->IsContext());
       CHECK(!root.is_identical_to(root2));
@@ -592,10 +490,9 @@ UNINITIALIZED_TEST(PartialSerializerCustomContext) {
             JSGlobalProxy::SizeWithEmbedderFields(0));
     {
       SnapshotData snapshot_data(partial_blob);
-      PartialDeserializer deserializer(&snapshot_data);
-      root = deserializer
-                 .Deserialize(isolate, global_proxy,
-                              v8::DeserializeInternalFieldsCallback())
+      root = PartialDeserializer::DeserializeContext(
+                 isolate, &snapshot_data, false, global_proxy,
+                 v8::DeserializeInternalFieldsCallback())
                  .ToHandleChecked();
       CHECK(root->IsContext());
       Handle<Context> context = Handle<Context>::cast(root);
@@ -689,6 +586,255 @@ TEST(CustomSnapshotDataBlob1) {
     CHECK(CompileRun("this.g")->IsUndefined());
   }
   isolate1->Dispose();
+}
+
+struct InternalFieldData {
+  uint32_t data;
+};
+
+v8::StartupData SerializeInternalFields(v8::Local<v8::Object> holder, int index,
+                                        void* data) {
+  CHECK_EQ(reinterpret_cast<void*>(2016), data);
+  InternalFieldData* embedder_field = static_cast<InternalFieldData*>(
+      holder->GetAlignedPointerFromInternalField(index));
+  int size = sizeof(*embedder_field);
+  char* payload = new char[size];
+  DCHECK(embedder_field != nullptr);
+  // We simply use memcpy to serialize the content.
+  memcpy(payload, embedder_field, size);
+  return {payload, size};
+}
+
+std::vector<InternalFieldData*> deserialized_data;
+
+void DeserializeInternalFields(v8::Local<v8::Object> holder, int index,
+                               v8::StartupData payload, void* data) {
+  CHECK_EQ(reinterpret_cast<void*>(2017), data);
+  InternalFieldData* embedder_field = new InternalFieldData{0};
+  memcpy(embedder_field, payload.data, payload.raw_size);
+  holder->SetAlignedPointerInInternalField(index, embedder_field);
+  deserialized_data.push_back(embedder_field);
+}
+
+typedef std::vector<std::tuple<const char*, int32_t>> Int32Expectations;
+
+void TestInt32Expectations(const Int32Expectations& expectations) {
+  for (const auto& e : expectations) {
+    ExpectInt32(std::get<0>(e), std::get<1>(e));
+  }
+}
+
+void TypedArrayTestHelper(const char* code,
+                          const Int32Expectations& expectations) {
+  DisableAlwaysOpt();
+  i::FLAG_allow_natives_syntax = true;
+  v8::StartupData blob;
+  {
+    v8::SnapshotCreator creator;
+    v8::Isolate* isolate = creator.GetIsolate();
+    {
+      v8::HandleScope handle_scope(isolate);
+      v8::Local<v8::Context> context = v8::Context::New(isolate);
+      v8::Context::Scope context_scope(context);
+
+      CompileRun(code);
+      TestInt32Expectations(expectations);
+      creator.SetDefaultContext(
+          context, v8::SerializeInternalFieldsCallback(
+                       SerializeInternalFields, reinterpret_cast<void*>(2016)));
+    }
+    blob =
+        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+  }
+
+  v8::Isolate::CreateParams create_params;
+  create_params.snapshot_blob = &blob;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = TestIsolate::New(create_params);
+  {
+    v8::Isolate::Scope i_scope(isolate);
+    v8::HandleScope h_scope(isolate);
+    v8::Local<v8::Context> context = v8::Context::New(
+        isolate, NULL, v8::MaybeLocal<v8::ObjectTemplate>(),
+        v8::MaybeLocal<v8::Value>(),
+        v8::DeserializeInternalFieldsCallback(DeserializeInternalFields,
+                                              reinterpret_cast<void*>(2017)));
+    delete[] blob.data;  // We can dispose of the snapshot blob now.
+    v8::Context::Scope c_scope(context);
+    TestInt32Expectations(expectations);
+  }
+  isolate->Dispose();
+}
+
+TEST(CustomSnapshotDataBlobWithOffHeapTypedArray) {
+  const char* code =
+      "var x = new Uint8Array(128);"
+      "x[0] = 12;"
+      "var arr = new Array(17);"
+      "arr[1] = 24;"
+      "var y = new Uint32Array(arr);"
+      "var buffer = new ArrayBuffer(128);"
+      "var z = new Int16Array(buffer);"
+      "z[0] = 48;";
+  Int32Expectations expectations = {std::make_tuple("x[0]", 12),
+                                    std::make_tuple("y[1]", 24),
+                                    std::make_tuple("z[0]", 48)};
+
+  TypedArrayTestHelper(code, expectations);
+}
+
+TEST(CustomSnapshotDataBlobSharedArrayBuffer) {
+  const char* code =
+      "var x = new Int32Array([12, 24, 48, 96]);"
+      "var y = new Uint8Array(x.buffer)";
+  Int32Expectations expectations = {
+      std::make_tuple("x[0]", 12), std::make_tuple("x[1]", 24),
+      std::make_tuple("y[0]", 12), std::make_tuple("y[1]", 0),
+      std::make_tuple("y[2]", 0),  std::make_tuple("y[3]", 0),
+      std::make_tuple("y[4]", 24)};
+
+  TypedArrayTestHelper(code, expectations);
+}
+
+TEST(CustomSnapshotDataBlobDataView) {
+  const char* code =
+      "var x = new Int8Array([1, 2, 3, 4]);"
+      "var v = new DataView(x.buffer)";
+  Int32Expectations expectations = {std::make_tuple("v.getInt8(0)", 1),
+                                    std::make_tuple("v.getInt8(1)", 2),
+                                    std::make_tuple("v.getInt16(0)", 258),
+                                    std::make_tuple("v.getInt16(1)", 515)};
+
+  TypedArrayTestHelper(code, expectations);
+}
+
+TEST(CustomSnapshotDataBlobNeuteredArrayBuffer) {
+  const char* code =
+      "var x = new Int16Array([12, 24, 48]);"
+      "%ArrayBufferNeuter(x.buffer);";
+  Int32Expectations expectations = {std::make_tuple("x.buffer.byteLength", 0),
+                                    std::make_tuple("x.length", 0)};
+
+  DisableAlwaysOpt();
+  i::FLAG_allow_natives_syntax = true;
+  v8::StartupData blob;
+  {
+    v8::SnapshotCreator creator;
+    v8::Isolate* isolate = creator.GetIsolate();
+    {
+      v8::HandleScope handle_scope(isolate);
+      v8::Local<v8::Context> context = v8::Context::New(isolate);
+      v8::Context::Scope context_scope(context);
+
+      CompileRun(code);
+      TestInt32Expectations(expectations);
+      creator.SetDefaultContext(
+          context, v8::SerializeInternalFieldsCallback(
+                       SerializeInternalFields, reinterpret_cast<void*>(2016)));
+    }
+    blob =
+        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+  }
+
+  v8::Isolate::CreateParams create_params;
+  create_params.snapshot_blob = &blob;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = TestIsolate::New(create_params);
+  {
+    v8::Isolate::Scope i_scope(isolate);
+    v8::HandleScope h_scope(isolate);
+    v8::Local<v8::Context> context = v8::Context::New(
+        isolate, NULL, v8::MaybeLocal<v8::ObjectTemplate>(),
+        v8::MaybeLocal<v8::Value>(),
+        v8::DeserializeInternalFieldsCallback(DeserializeInternalFields,
+                                              reinterpret_cast<void*>(2017)));
+    delete[] blob.data;  // We can dispose of the snapshot blob now.
+    v8::Context::Scope c_scope(context);
+    TestInt32Expectations(expectations);
+
+    v8::Local<v8::Value> x = CompileRun("x");
+    CHECK(x->IsTypedArray());
+    i::Handle<i::JSTypedArray> array =
+        i::Handle<i::JSTypedArray>::cast(v8::Utils::OpenHandle(*x));
+    CHECK(array->WasNeutered());
+    CHECK_NULL(
+        FixedTypedArrayBase::cast(array->elements())->external_pointer());
+  }
+  isolate->Dispose();
+}
+
+i::Handle<i::JSArrayBuffer> GetBufferFromTypedArray(
+    v8::Local<v8::Value> typed_array) {
+  CHECK(typed_array->IsTypedArray());
+
+  i::Handle<i::JSArrayBufferView> view = i::Handle<i::JSArrayBufferView>::cast(
+      v8::Utils::OpenHandle(*typed_array));
+
+  return i::handle(i::JSArrayBuffer::cast(view->buffer()));
+}
+
+TEST(CustomSnapshotDataBlobOnOrOffHeapTypedArray) {
+  const char* code =
+      "var x = new Uint8Array(8);"
+      "x[0] = 12;"
+      "x[7] = 24;"
+      "var y = new Int16Array([12, 24, 48]);"
+      "var z = new Int32Array(64);"
+      "z[0] = 96;";
+  Int32Expectations expectations = {
+      std::make_tuple("x[0]", 12), std::make_tuple("x[7]", 24),
+      std::make_tuple("y[2]", 48), std::make_tuple("z[0]", 96)};
+
+  DisableAlwaysOpt();
+  i::FLAG_allow_natives_syntax = true;
+  v8::StartupData blob;
+  {
+    v8::SnapshotCreator creator;
+    v8::Isolate* isolate = creator.GetIsolate();
+    {
+      v8::HandleScope handle_scope(isolate);
+      v8::Local<v8::Context> context = v8::Context::New(isolate);
+      v8::Context::Scope context_scope(context);
+
+      CompileRun(code);
+      TestInt32Expectations(expectations);
+      creator.SetDefaultContext(
+          context, v8::SerializeInternalFieldsCallback(
+                       SerializeInternalFields, reinterpret_cast<void*>(2016)));
+    }
+    blob =
+        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+  }
+
+  v8::Isolate::CreateParams create_params;
+  create_params.snapshot_blob = &blob;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = TestIsolate::New(create_params);
+  {
+    v8::Isolate::Scope i_scope(isolate);
+    v8::HandleScope h_scope(isolate);
+    v8::Local<v8::Context> context = v8::Context::New(
+        isolate, NULL, v8::MaybeLocal<v8::ObjectTemplate>(),
+        v8::MaybeLocal<v8::Value>(),
+        v8::DeserializeInternalFieldsCallback(DeserializeInternalFields,
+                                              reinterpret_cast<void*>(2017)));
+    delete[] blob.data;  // We can dispose of the snapshot blob now.
+    v8::Context::Scope c_scope(context);
+    TestInt32Expectations(expectations);
+
+    i::Handle<i::JSArrayBuffer> buffer =
+        GetBufferFromTypedArray(CompileRun("x"));
+    // The resulting buffer should be on-heap.
+    CHECK_NULL(buffer->backing_store());
+
+    buffer = GetBufferFromTypedArray(CompileRun("y"));
+    CHECK_NULL(buffer->backing_store());
+
+    buffer = GetBufferFromTypedArray(CompileRun("z"));
+    // The resulting buffer should be off-heap.
+    CHECK_NOT_NULL(buffer->backing_store());
+  }
+  isolate->Dispose();
 }
 
 TEST(CustomSnapshotDataBlob2) {
@@ -1180,10 +1326,6 @@ TEST(CodeSerializerLargeCodeObjectWithIncrementalMarking) {
   FLAG_stress_incremental_marking = false;
   FLAG_serialize_toplevel = true;
   FLAG_always_opt = false;
-  // This test relies on (full-codegen) code objects going to large object
-  // space. Once FCG goes away, it must either be redesigned (to put some
-  // other large deserialized object into LO space), or it can be deleted.
-  FLAG_stress_fullcodegen = true;
   const char* filter_flag = "--turbo-filter=NOTHING";
   FlagList::SetFlagsFromString(filter_flag, StrLength(filter_flag));
   FLAG_black_allocation = true;
@@ -1199,7 +1341,7 @@ TEST(CodeSerializerLargeCodeObjectWithIncrementalMarking) {
   Vector<const uint8_t> source = ConstructSource(
       STATIC_CHAR_VECTOR("var j=1; if (j == 0) {"),
       STATIC_CHAR_VECTOR("for (var i = 0; i < Object.prototype; i++);"),
-      STATIC_CHAR_VECTOR("} j=7; var s = 'happy_hippo'; j"), 2200);
+      STATIC_CHAR_VECTOR("} j=7; var s = 'happy_hippo'; j"), 10000);
   Handle<String> source_str =
       isolate->factory()->NewStringFromOneByte(source).ToHandleChecked();
 
@@ -1821,61 +1963,6 @@ TEST(CodeSerializerWithHarmonyScoping) {
   isolate2->Dispose();
 }
 
-TEST(CodeSerializerEagerCompilationAndPreAge) {
-  if (!FLAG_stress_fullcodegen) return;
-
-  FLAG_lazy = true;
-  FLAG_serialize_toplevel = true;
-  FLAG_serialize_age_code = true;
-  FLAG_serialize_eager = true;
-
-  static const char* source =
-      "function f() {"
-      "  function g() {"
-      "    return 1;"
-      "  }"
-      "  return g();"
-      "}"
-      "'abcdef';";
-
-  v8::ScriptCompiler::CachedData* cache = ProduceCache(source);
-
-  v8::Isolate::CreateParams create_params;
-  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
-  v8::Isolate* isolate2 = v8::Isolate::New(create_params);
-  {
-    v8::Isolate::Scope iscope(isolate2);
-    v8::HandleScope scope(isolate2);
-    v8::Local<v8::Context> context = v8::Context::New(isolate2);
-    v8::Context::Scope context_scope(context);
-
-    v8::Local<v8::String> source_str = v8_str(source);
-    v8::ScriptOrigin origin(v8_str("test"));
-    v8::ScriptCompiler::Source source(source_str, origin, cache);
-    v8::Local<v8::UnboundScript> unbound =
-        v8::ScriptCompiler::CompileUnboundScript(
-            isolate2, &source, v8::ScriptCompiler::kConsumeCodeCache)
-            .ToLocalChecked();
-
-    CHECK(!cache->rejected);
-
-    Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate2);
-    HandleScope i_scope(i_isolate);
-    Handle<SharedFunctionInfo> toplevel = v8::Utils::OpenHandle(*unbound);
-    Handle<Script> script(Script::cast(toplevel->script()));
-    // Every function has been pre-compiled from the code cache.
-    int count = 0;
-    SharedFunctionInfo::ScriptIterator iterator(script);
-    while (SharedFunctionInfo* shared = iterator.Next()) {
-      CHECK(shared->is_compiled());
-      CHECK_EQ(Code::kPreAgedCodeAge, shared->code()->GetAge());
-      count++;
-    }
-    CHECK_EQ(3, count);
-  }
-  isolate2->Dispose();
-}
-
 TEST(Regress503552) {
   if (!FLAG_incremental_marking) return;
   // Test that the code serializer can deal with weak cells that form a linked
@@ -2162,33 +2249,6 @@ TEST(SnapshotCreatorUnknownExternalReferences) {
       creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
 
   delete[] blob.data;
-}
-
-struct InternalFieldData {
-  uint32_t data;
-};
-
-v8::StartupData SerializeInternalFields(v8::Local<v8::Object> holder, int index,
-                                        void* data) {
-  CHECK_EQ(reinterpret_cast<void*>(2016), data);
-  InternalFieldData* embedder_field = static_cast<InternalFieldData*>(
-      holder->GetAlignedPointerFromInternalField(index));
-  int size = sizeof(*embedder_field);
-  char* payload = new char[size];
-  // We simply use memcpy to serialize the content.
-  memcpy(payload, embedder_field, size);
-  return {payload, size};
-}
-
-std::vector<InternalFieldData*> deserialized_data;
-
-void DeserializeInternalFields(v8::Local<v8::Object> holder, int index,
-                               v8::StartupData payload, void* data) {
-  CHECK_EQ(reinterpret_cast<void*>(2017), data);
-  InternalFieldData* embedder_field = new InternalFieldData{0};
-  memcpy(embedder_field, payload.data, payload.raw_size);
-  holder->SetAlignedPointerInInternalField(index, embedder_field);
-  deserialized_data.push_back(embedder_field);
 }
 
 TEST(SnapshotCreatorTemplates) {
