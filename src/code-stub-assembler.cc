@@ -2211,7 +2211,8 @@ Node* CodeStubAssembler::AllocateRegExpResult(Node* context, Node* length,
 }
 
 Node* CodeStubAssembler::AllocateNameDictionary(int at_least_space_for) {
-  return AllocateNameDictionary(IntPtrConstant(at_least_space_for));
+  int capacity = HashTableBase::ComputeCapacity(at_least_space_for);
+  return AllocateNameDictionaryWithCapacity(IntPtrConstant(capacity));
 }
 
 Node* CodeStubAssembler::AllocateNameDictionary(Node* at_least_space_for) {
@@ -3272,7 +3273,7 @@ Node* CodeStubAssembler::ChangeNumberToIntPtr(Node* value) {
 }
 
 Node* CodeStubAssembler::TimesPointerSize(Node* value) {
-  return WordShl(value, IntPtrConstant(kPointerSizeLog2));
+  return WordShl(value, kPointerSizeLog2);
 }
 
 Node* CodeStubAssembler::ToThisValue(Node* context, Node* value,

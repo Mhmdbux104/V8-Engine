@@ -420,15 +420,45 @@ TNode<WordT> CodeAssembler::IntPtrSub(SloppyTNode<WordT> left,
   return UncheckedCast<IntPtrT>(raw_assembler()->IntPtrSub(left, right));
 }
 
+TNode<WordT> CodeAssembler::IntPtrMul(SloppyTNode<WordT> left,
+                                      SloppyTNode<WordT> right) {
+  intptr_t left_constant;
+  bool is_left_constant = ToIntPtrConstant(left, left_constant);
+  intptr_t right_constant;
+  bool is_right_constant = ToIntPtrConstant(right, right_constant);
+  if (is_left_constant) {
+    if (is_right_constant) {
+      return IntPtrConstant(left_constant * right_constant);
+    }
+  } else if (is_right_constant) {
+    if (right_constant == 1) {
+      return left;
+    }
+  }
+  return UncheckedCast<IntPtrT>(raw_assembler()->IntPtrMul(left, right));
+}
+
 TNode<WordT> CodeAssembler::WordShl(SloppyTNode<WordT> value, int shift) {
+  intptr_t constant;
+  if (ToIntPtrConstant(value, constant)) {
+    return IntPtrConstant(constant << shift);
+  }
   return (shift != 0) ? WordShl(value, IntPtrConstant(shift)) : value;
 }
 
 TNode<WordT> CodeAssembler::WordShr(SloppyTNode<WordT> value, int shift) {
+  intptr_t constant;
+  if (ToIntPtrConstant(value, constant)) {
+    return IntPtrConstant((uintptr_t)constant >> shift);
+  }
   return (shift != 0) ? WordShr(value, IntPtrConstant(shift)) : value;
 }
 
 TNode<Word32T> CodeAssembler::Word32Shr(SloppyTNode<Word32T> value, int shift) {
+  int32_t constant;
+  if (ToInt32Constant(value, constant)) {
+    return Int32Constant((uint32_t)constant >> shift);
+  }
   return (shift != 0) ? Word32Shr(value, Int32Constant(shift)) : value;
 }
 
