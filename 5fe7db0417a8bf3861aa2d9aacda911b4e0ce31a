@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48e6c346_ade413b7",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-08-10T10:46:08Z",
+      "side": 1,
+      "message": "Isn\u0027t this change no longer necessary? Won\u0027t the constant folding HashTableComputeCapacity do all of the work... that\u0027s what the rest of your CL now ensures, right?",
+      "revId": "5fe7db0417a8bf3861aa2d9aacda911b4e0ce31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8538ad09_786fbb19",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-08-10T10:46:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t WordShl with a Node* argument also have similar constant folding logic as IntPtrAdd/Sub/Mul? i.e. detect arguments that are constant and special-case them? That means although this change is correct, it wouldn\u0027t be strictly necessary.",
+      "revId": "5fe7db0417a8bf3861aa2d9aacda911b4e0ce31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75902f78_144183c1",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-08-10T10:46:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the case also be handled where the left side is constant 1?",
+      "revId": "5fe7db0417a8bf3861aa2d9aacda911b4e0ce31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
