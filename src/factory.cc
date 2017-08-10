@@ -1716,9 +1716,13 @@ Handle<PreParsedScopeData> Factory::NewPreParsedScopeData() {
 }
 
 Handle<JSObject> Factory::NewExternal(void* value) {
-  Handle<Foreign> foreign = NewForeign(static_cast<Address>(value));
   Handle<JSObject> external = NewJSObjectFromMap(external_map());
-  external->SetEmbedderField(0, *foreign);
+  intptr_t value_raw = reinterpret_cast<intptr_t>(value);
+  Object* high =
+      reinterpret_cast<Object*>(value_raw & ~static_cast<intptr_t>(1));
+  Object* low = reinterpret_cast<Object*>((value_raw & 1) << 1);
+  external->SetEmbedderField(0, Smi::cast(high));
+  external->SetEmbedderField(1, Smi::cast(low));
   return external;
 }
 
