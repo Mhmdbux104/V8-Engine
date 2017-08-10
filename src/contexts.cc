@@ -442,7 +442,7 @@ Handle<Object> Context::Lookup(Handle<String> name, ContextLookupFlags flags,
   return Handle<Object>::null();
 }
 
-void Context::AddOptimizedFunction(JSFunction* function) {
+/*void Context::AddOptimizedFunction(JSFunction* function) {
   DCHECK(IsNativeContext());
 #ifdef ENABLE_SLOW_DCHECKS
   Isolate* isolate = GetIsolate();
@@ -499,20 +499,18 @@ void Context::RemoveOptimizedFunction(JSFunction* function) {
     element = element_function->next_function_link();
   }
   UNREACHABLE();
-}
+  }*/
 
-
-void Context::SetOptimizedFunctionsListHead(Object* head) {
+/*void Context::SetOptimizedFunctionsListHead(Object* head) {
   DCHECK(IsNativeContext());
   set(OPTIMIZED_FUNCTIONS_LIST, head, UPDATE_WEAK_WRITE_BARRIER);
-}
+  }
 
 
 Object* Context::OptimizedFunctionsListHead() {
   DCHECK(IsNativeContext());
   return get(OPTIMIZED_FUNCTIONS_LIST);
-}
-
+  }*/
 
 void Context::AddOptimizedCode(Code* code) {
   DCHECK(IsNativeContext());

@@ -666,10 +666,12 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   __ jmp(&stepping_prepared);
 }
 
+// TODO(juliana): if we remove the code below then we don't need all
+// the parameters.
 static void ReplaceClosureCodeWithOptimizedCode(
     MacroAssembler* masm, Register optimized_code, Register closure,
     Register scratch1, Register scratch2, Register scratch3) {
-  Register native_context = scratch1;
+  // Register native_context = scratch1;
 
   // Store the optimized code in the closure.
   __ movp(FieldOperand(closure, JSFunction::kCodeOffset), optimized_code);
@@ -677,7 +679,7 @@ static void ReplaceClosureCodeWithOptimizedCode(
   __ RecordWriteField(closure, JSFunction::kCodeOffset, scratch1, scratch2,
                       kDontSaveFPRegs, OMIT_REMEMBERED_SET, OMIT_SMI_CHECK);
 
-  // Link the closure into the optimized function list.
+  /*// Link the closure into the optimized function list.
   __ movp(native_context, NativeContextOperand());
   __ movp(scratch3,
           ContextOperand(native_context, Context::OPTIMIZED_FUNCTIONS_LIST));
@@ -693,7 +695,7 @@ static void ReplaceClosureCodeWithOptimizedCode(
   __ movp(scratch3, closure);
   __ RecordWriteContextSlot(native_context, function_list_offset, closure,
                             scratch2, kDontSaveFPRegs);
-  __ movp(closure, scratch3);
+                            __ movp(closure, scratch3); */
 }
 
 static void LeaveInterpreterFrame(MacroAssembler* masm, Register scratch1,
@@ -1242,6 +1244,17 @@ void Builtins::Generate_CheckOptimizationMarker(MacroAssembler* masm) {
 
   // Otherwise, tail call the SFI code.
   GenerateTailCallToSharedCode(masm);
+}
+
+void Builtins::Generate_CompileLazyIfDeoptimized(MacroAssembler* masm) {
+  Register closure = rdi;
+  // Set the code slot inside the JSFunction to the trampoline to the
+  // interpreter entry.
+  __ movq(rcx, FieldOperand(closure, JSFunction::kSharedFunctionInfoOffset));
+  __ movq(rcx, FieldOperand(rcx, SharedFunctionInfo::kCodeOffset));
+  __ movq(FieldOperand(closure, JSFunction::kCodeOffset), rcx);
+  // jump to compile lazy
+  Generate_CompileLazy(masm);
 }
 
 void Builtins::Generate_CompileLazy(MacroAssembler* masm) {

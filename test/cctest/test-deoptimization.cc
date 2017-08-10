@@ -113,6 +113,10 @@ static Handle<JSFunction> GetJSFunction(v8::Local<v8::Context> context,
   return i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*fun));
 }
 
+static bool check_is_optimized(Handle<JSFunction> function) {
+  return function->IsOptimized() &&
+         !function->code()->marked_for_deoptimization();
+}
 
 TEST(DeoptimizeSimple) {
   ManualGCScope manual_gc_scope;
@@ -136,7 +140,7 @@ TEST(DeoptimizeSimple) {
                   .ToLocalChecked()
                   ->Int32Value(env.local())
                   .FromJust());
-  CHECK(!GetJSFunction(env.local(), "f")->IsOptimized());
+  CHECK(!check_is_optimized(GetJSFunction(env.local(), "f")));
   CHECK_EQ(0, Deoptimizer::GetDeoptimizedCodeCount(CcTest::i_isolate()));
 
   // Test lazy deoptimization of a simple function. Call the function after the
@@ -156,7 +160,7 @@ TEST(DeoptimizeSimple) {
                   .ToLocalChecked()
                   ->Int32Value(env.local())
                   .FromJust());
-  CHECK(!GetJSFunction(env.local(), "f")->IsOptimized());
+  CHECK(!check_is_optimized(GetJSFunction(env.local(), "f")));
   CHECK_EQ(0, Deoptimizer::GetDeoptimizedCodeCount(CcTest::i_isolate()));
 }
 
@@ -183,7 +187,7 @@ TEST(DeoptimizeSimpleWithArguments) {
                   .ToLocalChecked()
                   ->Int32Value(env.local())
                   .FromJust());
-  CHECK(!GetJSFunction(env.local(), "f")->IsOptimized());
+  CHECK(!check_is_optimized(GetJSFunction(env.local(), "f")));
   CHECK_EQ(0, Deoptimizer::GetDeoptimizedCodeCount(CcTest::i_isolate()));
 
   // Test lazy deoptimization of a simple function with some arguments. Call the
@@ -204,7 +208,7 @@ TEST(DeoptimizeSimpleWithArguments) {
                   .ToLocalChecked()
                   ->Int32Value(env.local())
                   .FromJust());
-  CHECK(!GetJSFunction(env.local(), "f")->IsOptimized());
+  CHECK(!check_is_optimized(GetJSFunction(env.local(), "f")));
   CHECK_EQ(0, Deoptimizer::GetDeoptimizedCodeCount(CcTest::i_isolate()));
 }
 
@@ -237,7 +241,7 @@ TEST(DeoptimizeSimpleNested) {
                     .ToLocalChecked()
                     ->Int32Value(env.local())
                     .FromJust());
-    CHECK(!GetJSFunction(env.local(), "f")->IsOptimized());
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "f")));
     CHECK_EQ(0, Deoptimizer::GetDeoptimizedCodeCount(CcTest::i_isolate()));
   }
 }
@@ -457,7 +461,7 @@ UNINITIALIZED_TEST(DeoptimizeBinaryOperationADDString) {
     }
     NonIncrementalGC(i_isolate);
 
-    CHECK(!GetJSFunction(env.local(), "f")->IsOptimized());
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "f")));
     CHECK_EQ(1, env->Global()
                     ->Get(env.local(), v8_str("count"))
                     .ToLocalChecked()
@@ -516,7 +520,7 @@ static void TestDeoptimizeBinaryOpHelper(LocalContext* env,
   CompileRun("deopt = true;"
              "var result = f(7, new X());");
   NonIncrementalGC(i_isolate);
-  CHECK(!GetJSFunction((*env).local(), "f")->IsOptimized());
+  CHECK(!check_is_optimized(GetJSFunction((*env).local(), "f")));
 }
 
 
@@ -674,7 +678,6 @@ UNINITIALIZED_TEST(DeoptimizeBinaryOperationMOD) {
   isolate->Dispose();
 }
 
-
 UNINITIALIZED_TEST(DeoptimizeCompare) {
   ManualGCScope manual_gc_scope;
   i::FLAG_concurrent_recompilation = false;
@@ -722,7 +725,7 @@ UNINITIALIZED_TEST(DeoptimizeCompare) {
     }
     NonIncrementalGC(i_isolate);
 
-    CHECK(!GetJSFunction(env.local(), "f")->IsOptimized());
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "f")));
     CHECK_EQ(1, env->Global()
                     ->Get(env.local(), v8_str("count"))
                     .ToLocalChecked()
@@ -821,10 +824,10 @@ UNINITIALIZED_TEST(DeoptimizeLoadICStoreIC) {
     }
     NonIncrementalGC(i_isolate);
 
-    CHECK(!GetJSFunction(env.local(), "f1")->IsOptimized());
-    CHECK(!GetJSFunction(env.local(), "g1")->IsOptimized());
-    CHECK(!GetJSFunction(env.local(), "f2")->IsOptimized());
-    CHECK(!GetJSFunction(env.local(), "g2")->IsOptimized());
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "f1")));
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "g1")));
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "f2")));
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "g2")));
     CHECK_EQ(4, env->Global()
                     ->Get(env.local(), v8_str("count"))
                     .ToLocalChecked()
@@ -923,10 +926,10 @@ UNINITIALIZED_TEST(DeoptimizeLoadICStoreICNested) {
     }
     NonIncrementalGC(i_isolate);
 
-    CHECK(!GetJSFunction(env.local(), "f1")->IsOptimized());
-    CHECK(!GetJSFunction(env.local(), "g1")->IsOptimized());
-    CHECK(!GetJSFunction(env.local(), "f2")->IsOptimized());
-    CHECK(!GetJSFunction(env.local(), "g2")->IsOptimized());
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "f1")));
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "g1")));
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "f2")));
+    CHECK(!check_is_optimized(GetJSFunction(env.local(), "g2")));
     CHECK_EQ(1, env->Global()
                     ->Get(env.local(), v8_str("count"))
                     .ToLocalChecked()

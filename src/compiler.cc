@@ -217,6 +217,12 @@ void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
             BUILTIN_CODE(compilation_info->isolate(), CompileLazy))) {
       return;
     }
+
+    if (abstract_code.is_identical_to(BUILTIN_CODE(compilation_info->isolate(),
+                                                   CompileLazyIfDeoptimized))) {
+      return;
+    }
+
     int line_num = Script::GetLineNumber(script, shared->start_position()) + 1;
     int column_num =
         Script::GetColumnNumber(script, shared->start_position()) + 1;
@@ -991,6 +997,7 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag) {
 bool Compiler::CompileOptimized(Handle<JSFunction> function,
                                 ConcurrencyMode mode) {
   if (function->IsOptimized()) return true;
+
   Isolate* isolate = function->GetIsolate();
   DCHECK(AllowCompilation::IsAllowed(isolate));
 

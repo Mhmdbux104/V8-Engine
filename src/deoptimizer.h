@@ -421,10 +421,10 @@ class Deoptimizer : public Malloced {
   static void DeoptimizeMarkedCode(Isolate* isolate);
 
   // Visit all the known optimized functions in a given isolate.
-  static void VisitAllOptimizedFunctions(
-      Isolate* isolate, OptimizedFunctionVisitor* visitor);
+  // static void VisitAllOptimizedFunctions(
+  //    Isolate* isolate, OptimizedFunctionVisitor* visitor);
 
-  static void UnlinkOptimizedCode(Code* code, Context* native_context);
+  // static void UnlinkOptimizedCode(Code* code, Context* native_context);
 
   // The size in bytes of the code required at a lazy deopt patch site.
   static int patch_size();
@@ -498,6 +498,8 @@ class Deoptimizer : public Malloced {
 
   Isolate* isolate() const { return isolate_; }
 
+  static bool find_activation_on_stack(Isolate* isolate, Code* code);
+
  private:
   static const int kMinNumberOfEntries = 64;
   static const int kMaxNumberOfEntries = 16384;
@@ -546,8 +548,8 @@ class Deoptimizer : public Malloced {
   static void MarkAllCodeForContext(Context* native_context);
 
   // Visit all the known optimized functions in a given context.
-  static void VisitAllOptimizedFunctionsForContext(
-      Context* context, OptimizedFunctionVisitor* visitor);
+  // static void VisitAllOptimizedFunctionsForContext(
+  //    Context* context, OptimizedFunctionVisitor* visitor);
 
   // Deoptimizes all code marked in the given context.
   static void DeoptimizeMarkedCodeForContext(Context* native_context);
