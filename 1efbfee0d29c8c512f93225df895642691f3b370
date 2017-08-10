@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b13728fe_83363310",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T21:37:46Z",
+      "side": 1,
+      "message": "...or just TailCallStub(...) :-)",
+      "parentUuid": "57fbc206_8a835205",
+      "range": {
+        "startLine": 322,
+        "startChar": 28,
+        "endLine": 322,
+        "endChar": 0
+      },
+      "revId": "1efbfee0d29c8c512f93225df895642691f3b370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ac1c9d8_1f512eac",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 6
@@ -76,6 +100,29 @@
       "writtenOn": "2017-08-10T13:11:06Z",
       "side": 1,
       "message": "Please delete.",
+      "revId": "1efbfee0d29c8c512f93225df895642691f3b370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412d3101_b15c4125",
+        "filename": "test/mjsunit/es6/proxies-has.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T21:37:46Z",
+      "side": 1,
+      "message": "assertFalse?",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 17
+      },
       "revId": "1efbfee0d29c8c512f93225df895642691f3b370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
