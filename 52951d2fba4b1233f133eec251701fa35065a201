@@ -16,6 +16,24 @@
       "revId": "52951d2fba4b1233f133eec251701fa35065a201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07690f37_4acfbdee",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2017-08-10T01:40:00Z",
+      "side": 1,
+      "message": "If I understand correctly, there is only IntPtrAdd and IntPtrSub currently support constant folding optimization. We can see many WordShift and other Ops in the IntPtrRoundUpToPowerOfTwo32, Specifically the IntPtrMax Op.",
+      "parentUuid": "2a0fd6f4_385fdf83",
+      "revId": "52951d2fba4b1233f133eec251701fa35065a201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
