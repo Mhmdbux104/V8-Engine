@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "83ee2d7d_3e055a82",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-10T13:03:59Z",
+      "side": 1,
+      "message": "That\u0027s an \"implementation\" detail of the specification, it cannot be observed by the user. We happen to also use null in V8 but it could equally well be some other magic token. It makes sense to minimize the places in the code where null is hardcoded. It also makes sense to keep different implementations of the same thing in sync.",
+      "parentUuid": "550c8705_5da8f7ce",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6734b65a_3d10e839",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 5
