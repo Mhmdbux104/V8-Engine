@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9671c343_91ab1414",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4075,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-10T23:56:48Z",
+      "side": 1,
+      "message": "I don\u0027t like this style of comment either, since it makes it harder to find with grep or other search tools. However, this is the standard way to write heading comments like this in the surrounding code (e.g. line 4022).",
+      "parentUuid": "fb231349_a55127b5",
+      "range": {
+        "startLine": 4075,
+        "startChar": 8,
+        "endLine": 4075,
+        "endChar": 38
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "240b6321_a81d7a43",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 8
@@ -106,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "2c7874ad_f8b19545",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-10T23:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13473e5b_22cad087",
+      "range": {
+        "startLine": 678,
+        "startChar": 40,
+        "endLine": 678,
+        "endChar": 58
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4519e351_15ad2433",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 8
@@ -126,6 +174,30 @@
       "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7b7dde_9d133511",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-10T23:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4519e351_15ad2433",
+      "range": {
+        "startLine": 713,
+        "startChar": 6,
+        "endLine": 713,
+        "endChar": 23
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -152,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "2fe62bb0_bd835e7d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-10T23:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83ac0ee0_50788ce9",
+      "range": {
+        "startLine": 716,
+        "startChar": 6,
+        "endLine": 716,
+        "endChar": 25
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "634898d0_e40bbcf7",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 8
@@ -172,6 +268,30 @@
       "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4bb725_02886b28",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-10T23:56:48Z",
+      "side": 1,
+      "message": "Done, but still kept `i` around for the LookupIterator constructor below.",
+      "parentUuid": "634898d0_e40bbcf7",
+      "range": {
+        "startLine": 718,
+        "startChar": 2,
+        "endLine": 718,
+        "endChar": 39
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -198,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "0cbaf10a_03b1c22d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-10T23:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe64986_4bba0aba",
+      "range": {
+        "startLine": 720,
+        "startChar": 8,
+        "endLine": 720,
+        "endChar": 26
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77d7aa22_41fee01b",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 8
@@ -218,6 +362,30 @@
       "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831c78fd_5563b182",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-10T23:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d7aa22_41fee01b",
+      "range": {
+        "startLine": 725,
+        "startChar": 16,
+        "endLine": 725,
+        "endChar": 50
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -244,6 +412,30 @@
     },
     {
       "key": {
+        "uuid": "6f65f96c_194b5bf3",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-10T23:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf9a5805_244ff305",
+      "range": {
+        "startLine": 950,
+        "startChar": 6,
+        "endLine": 950,
+        "endChar": 17
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0de6a16f_216e47f3",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 8
@@ -264,6 +456,30 @@
       "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cfd67f6_397f30b2",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-10T23:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0de6a16f_216e47f3",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
