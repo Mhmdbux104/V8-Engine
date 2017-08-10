@@ -26,6 +26,8 @@ BackgroundParsingTask::BackgroundParsingTask(
          options == ScriptCompiler::kProduceCodeCache ||
          options == ScriptCompiler::kNoCompileOptions);
 
+  VMState<PARSER> state(isolate);
+
   // Prepare the data for the internalization phase and compilation phase, which
   // will happen in the main thread after parsing.
   ParseInfo* info = new ParseInfo(isolate->allocator());
