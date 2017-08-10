@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "64362d87_131596ce",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-10T14:17:20Z",
+      "side": 1,
+      "message": "Hmm, this is indeed more complex than I thought. I still think we should fix this closer to where the padding get\u0027s added rather than special-casing the number of registers on Arm64 (which means the bytecode suddenly becomes architecture specific which it has never been until now).\n\nRegarding the address calculations for top address - yeah this is an issue. My suggestion would be to have a GetFramePadding function in architecture specific code which takes a given FrameDescriptor and returns the amount of padding that the frame will get when pushed onto the stack - that way the top_address can be updated based on the padding of the preceeding frame. This would also fix the --print-deopt issue you mention above. WDYT?\n\nRegarding accumulator / bailout state. So I\u0027m planning on removing bailout state after deleting FCG since it shouldn\u0027t be necessary any longer. I agree with you that the accumulator should be held in a seperate field in FrameDescriptor since it isn\u0027t really part of the frame. I think doing this means you never need to add different padding in the middle of a frame descriptor (except perhaps for arguments, however that\u0027s a seperate issue which I don\u0027t think would be fixed by hacking the register_count anyway) - is this the case?\n\n\u003e We have to be able to detect when the register count specifically is not a multiple of two, based on the total frame contents size. We just haven\u0027t padded the arguments yet and that messes with the decision whether to pad if we try this now, so we\u0027ll have a dependency on the argument padding changes. (We can probably try to work out the register count from the fp in the FrameDescription, but this would be a temporary change only, not sure it is worth it).\n\nI\u0027m not sure I follow this part - given you haven\u0027t yet padded arguments then the interpreter frames are still going to be unaligned until you add that argument padding anyway, aren\u0027t they? Also, I\u0027m not sure how you would deal with argument padding when building deoptimizing frames - the padding in register_count doesn\u0027t fix the issue with arguments, so I surely you need to add support in the deoptimizer for ensuring padding for arguments as well?\n \n\u003e What do you think? In the meanwhile, it sounds like I should abandon this change, if we deal with the fixed frame part differently as well?\n\nYeah I think we should abandon this change and try and fix the deoptimizer if the comments above make that possible. For the fixed part of the frame I have uploaded https://chromium-review.googlesource.com/c/608966 which removes the new.target variable so the fixed frame should be aligned to 16 bytes once that lands.",
+      "parentUuid": "440dbfdb_634c3a6e",
+      "range": {
+        "startLine": 2823,
+        "startChar": 0,
+        "endLine": 2828,
+        "endChar": 0
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "293f8867_897bb3fe",
         "filename": "src/objects.h",
         "patchSetId": 1
