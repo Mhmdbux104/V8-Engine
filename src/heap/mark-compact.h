@@ -784,6 +784,10 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   // This is for non-incremental marking only.
   V8_INLINE void MarkObject(HeapObject* host, HeapObject* obj);
 
+  // Marks the root black and pushes it on the marking stack.
+  // This is for non-incremental marking only.
+  V8_INLINE void MarkRootObject(Root root, HeapObject* obj);
+
   // Used by wrapper tracing.
   V8_INLINE void MarkExternallyReferencedObject(HeapObject* obj);
 
