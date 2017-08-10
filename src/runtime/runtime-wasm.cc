@@ -22,6 +22,8 @@
 namespace v8 {
 namespace internal {
 
+constexpr int kInvalidExceptionTag = -1;
+
 namespace {
 WasmInstanceObject* GetWasmInstanceOnStackTop(Isolate* isolate) {
   DisallowHeapAllocation no_allocation;
@@ -142,20 +144,39 @@ RUNTIME_FUNCTION(Runtime_WasmThrowTypeError) {
 }
 
 RUNTIME_FUNCTION(Runtime_WasmThrow) {
+#if 0
   // TODO(kschimpf): Change this to build a runtime exception with
   // wasm properties, instead of just an integer.
+#endif
   HandleScope scope(isolate);
+#if 1
+  DCHECK_NULL(isolate->context());
+  isolate->set_context(GetWasmContextOnStackTop(isolate));
+
+#endif
   DCHECK_EQ(2, args.length());
   CONVERT_SMI_ARG_CHECKED(lower, 0);
   CONVERT_SMI_ARG_CHECKED(upper, 1);
 
   const int32_t thrown_value = (upper << 16) | lower;
-
+#if 0
   // Set the current isolate's context.
   DCHECK_NULL(isolate->context());
   isolate->set_context(GetWasmContextOnStackTop(isolate));
 
   return isolate->Throw(*isolate->factory()->NewNumberFromInt(thrown_value));
+#else
+  CHECK(Internals::IsValidSmi(thrown_value));
+  Handle<Object> tag(Smi::FromInt(thrown_value), isolate);
+
+  Handle<Object> except = isolate->factory()->NewWasmRuntimeError(
+      static_cast<MessageTemplate::Template>(
+          MessageTemplate::kWasmExceptionError));
+  CHECK(!JSReceiver::SetProperty(
+             except, isolate->factory()->WasmExceptionTag_string(), tag, STRICT)
+             .is_null());
+  return isolate->Throw(*except);
+#endif
 }
 
 RUNTIME_FUNCTION(Runtime_WasmRethrow) {
@@ -166,14 +187,36 @@ RUNTIME_FUNCTION(Runtime_WasmRethrow) {
   return isolate->Throw(exception);
 }
 
-RUNTIME_FUNCTION(Runtime_WasmSetCaughtExceptionValue) {
+RUNTIME_FUNCTION(Runtime_WasmGetExceptionTag) {
+  // Note: Returns Smi of tag if present, exception otherwise!
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   Object* exception = args[0];
+  DCHECK(isolate->is_catchable_by_wasm(exception));
+  Handle<Object> exception_handle(exception, isolate);
+  Handle<Object> tag_handle;
+  if (JSReceiver::GetProperty(Handle<JSReceiver>::cast(exception_handle),
+                              isolate->factory()->WasmExceptionTag_string())
+          .ToHandle(&tag_handle)) {
+    if (tag_handle->IsSmi()) return *tag_handle;
+  }
+  return Smi::FromInt(kInvalidExceptionTag);
+}
+
+RUNTIME_FUNCTION(Runtime_WasmSetCaughtExceptionValue) {
+  // TODO(kschimpf): Implement stack of caught exceptions, rather than
+  // just innermost.
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Object* exception = args[0];
+#if 0
   // The unwinder will only deliver exceptions to wasm if the exception is a
   // Number or a Smi (which we have just converted to a Number.) This logic
   // lives in Isolate::is_catchable_by_wasm(Object*).
   CHECK(exception->IsNumber());
+#else
+  DCHECK(isolate->is_catchable_by_wasm(exception));
+#endif
   isolate->set_wasm_caught_exception(exception);
   return exception;
 }

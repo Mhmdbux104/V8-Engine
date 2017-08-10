@@ -1838,12 +1838,21 @@ Node* WasmGraphBuilder::Rethrow() {
 
 Node* WasmGraphBuilder::Catch(Node* input, wasm::WasmCodePosition position) {
   SetNeedsStackCheck();
+#if 0
   CommonOperatorBuilder* common = jsgraph()->common();
+#endif
 
   Node* parameters[] = {input};  // caught value
   Node* value = BuildCallToRuntime(Runtime::kWasmSetCaughtExceptionValue,
                                    parameters, arraysize(parameters));
 
+#if 1
+  parameters[0] = value;
+  value = BuildCallToRuntime(Runtime::kWasmGetExceptionTag, parameters,
+                             arraysize(parameters));
+
+  return BuildChangeSmiToInt32(value);
+#else
   Node* is_smi;
   Node* is_heap;
   BranchExpectFalse(BuildTestNotSmi(value), &is_heap, &is_smi);
@@ -1877,6 +1886,7 @@ Node* WasmGraphBuilder::Catch(Node* input, wasm::WasmCodePosition position) {
   *control_ = merge;
   *effect_ = effect_merge;
   return value_i32;
+#endif
 }
 
 Node* WasmGraphBuilder::BuildI32DivS(Node* left, Node* right,
