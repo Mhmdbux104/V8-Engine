@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "62e3df6c_b3bd4338",
+        "filename": "src/builtins/builtins-forin-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T00:43:04Z",
+      "side": 1,
+      "message": "Please name this parameter to document its purpose:\n\nNode* bailout_for_proxy \u003d Int32Constant(1);\nNode* has_property \u003d HasProperty(..., bailout_for_proxy, ...);\n\nSame for the other call sites.",
+      "range": {
+        "startLine": 28,
+        "startChar": 57,
+        "endLine": 28,
+        "endChar": 73
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5e7d8a8_30aa1feb",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 5
@@ -140,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "e180af3f_86f14660",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T00:43:04Z",
+      "side": 1,
+      "message": "Definitely via (Tail-)Call, not inlining. Builtins size is an issue.",
+      "parentUuid": "b3422718_2fa11b57",
+      "range": {
+        "startLine": 318,
+        "startChar": 66,
+        "endLine": 318,
+        "endChar": 0
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c5f85d9_ca0080d1",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 5
@@ -151,6 +198,75 @@
       "writtenOn": "2017-08-09T13:35:59Z",
       "side": 1,
       "message": "Is there a reason why you return a Smi instead of a Boolean?",
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c1f09d_24cb86be",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T00:43:04Z",
+      "side": 1,
+      "message": "you already have target_map at the call site. Let\u0027s rename this to IsExtensibleMap, pass in a map, and put it into CSA (like e.g. IsCallableMap).",
+      "range": {
+        "startLine": 341,
+        "startChar": 14,
+        "endLine": 341,
+        "endChar": 21
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1fc84c_4428a6e2",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T00:43:04Z",
+      "side": 1,
+      "message": "easier:\nIsSetWord32(bit_field2, 1 \u003c\u003c Map::kIsExtensible)",
+      "range": {
+        "startLine": 345,
+        "startChar": 9,
+        "endLine": 345,
+        "endChar": 18
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "170e2d21_7aa5c1e7",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T00:43:04Z",
+      "side": 1,
+      "message": "nit: call this target_map to avoid confusion.",
+      "range": {
+        "startLine": 352,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 11
+      },
       "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -219,6 +335,52 @@
         "startChar": 32,
         "endLine": 381,
         "endChar": 0
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8177f85c_b0d74fcf",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5707,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T00:43:04Z",
+      "side": 1,
+      "message": "delete this, don\u0027t just comment it out",
+      "range": {
+        "startLine": 5707,
+        "startChar": 39,
+        "endLine": 5707,
+        "endChar": 53
+      },
+      "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "662208f7_52e2b429",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5769,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-10T00:43:04Z",
+      "side": 1,
+      "message": "delete this",
+      "range": {
+        "startLine": 5769,
+        "startChar": 58,
+        "endLine": 5769,
+        "endChar": 72
       },
       "revId": "7cbcc79ed17126c1b9c8c13cc1899f5e733ced46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
