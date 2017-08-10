@@ -177,12 +177,13 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
 
   // Forcibly inline small functions here. In the case of polymorphic inlining
   // small_inline is set only when all functions are small.
-  if (small_inline &&
+  USE(small_inline);
+  /*if (small_inline &&
       cumulative_count_ <= FLAG_max_inlined_bytecode_size_absolute) {
     TRACE("Inlining small function(s) at call site #%d:%s\n", node->id(),
           node->op()->mnemonic());
     return InlineCandidate(candidate, true);
-  }
+  }*/
 
   // In the general case we remember the candidate for later.
   candidates_.insert(candidate);
@@ -209,6 +210,10 @@ void JSInliningHeuristic::Finalize() {
     int total_size = cumulative_count_ + static_cast<int>(size_of_candidate);
     if (total_size > FLAG_max_inlined_bytecode_size_cumulative) {
       // Try if any smaller functions are available to inline.
+      if (FLAG_trace_turbo_inlining) {
+        printf("Not inlining ");
+        PrintCandidate(candidate);
+      }
       continue;
     }
 
@@ -347,6 +352,20 @@ bool JSInliningHeuristic::CandidateCompare::operator()(
     return false;
   } else {
     return left.node->id() > right.node->id();
+  }
+}
+
+void JSInliningHeuristic::PrintCandidate(const Candidate& candidate) {
+  OFStream os(stdout);
+  os << "  #" << candidate.node->id() << ":" << candidate.node->op()->mnemonic()
+     << ", frequency: " << candidate.frequency << std::endl;
+  for (int i = 0; i < candidate.num_functions; ++i) {
+    Handle<SharedFunctionInfo> shared =
+        candidate.functions[i].is_null()
+            ? candidate.shared_info
+            : handle(candidate.functions[i]->shared());
+    PrintF("  - size:%d, name: %s\n", shared->bytecode_array()->length(),
+           shared->DebugName()->ToCString().get());
   }
 }
 
