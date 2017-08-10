@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97e2bd92_7a10c3d7",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-10T18:15:56Z",
+      "side": 1,
+      "message": "Can you also add one that closes over _both_ var1 and var2?\n\nAlso, another function literal inside the loop that also closes over var1, var2, and both?",
+      "revId": "facf65b8811a566d26a1f18288d073da559010a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad6f7e1_08e63c34",
+        "filename": "test/mjsunit/skipping-inner-functions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-10T18:15:56Z",
+      "side": 1,
+      "message": "Can you also one that has functions in both positions (in the initializer and the body)?",
+      "revId": "facf65b8811a566d26a1f18288d073da559010a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
