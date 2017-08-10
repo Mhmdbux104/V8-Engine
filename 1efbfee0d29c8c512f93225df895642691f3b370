@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57fbc206_8a835205",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-10T13:11:06Z",
+      "side": 1,
+      "message": "I think you can return has_property directly.",
+      "range": {
+        "startLine": 322,
+        "startChar": 28,
+        "endLine": 322,
+        "endChar": 0
+      },
+      "revId": "1efbfee0d29c8c512f93225df895642691f3b370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a68e49f2_e62926a3",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-10T13:11:06Z",
+      "side": 1,
+      "message": "Please rename to non_configurable.",
+      "range": {
+        "startLine": 365,
+        "startChar": 10,
+        "endLine": 365,
+        "endChar": 19
+      },
+      "revId": "1efbfee0d29c8c512f93225df895642691f3b370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73461efe_628c441e",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-10T13:11:06Z",
+      "side": 1,
+      "message": "Please delete.",
+      "revId": "1efbfee0d29c8c512f93225df895642691f3b370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
