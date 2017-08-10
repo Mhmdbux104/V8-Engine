@@ -564,18 +564,18 @@ Node* InterpreterAssembler::IncrementCallCount(Node* feedback_vector,
                                  SKIP_WRITE_BARRIER, kPointerSize);
 }
 
-void InterpreterAssembler::CollectCallFeedback(Node* target, Node* context,
-                                               Node* feedback_vector,
-                                               Node* slot_id) {
+void InterpreterAssembler::CollectCallOrConstructFeedback(
+    Node* target_or_new_target, Node* context, Node* feedback_vector,
+    Node* slot_id) {
   Label extra_checks(this, Label::kDeferred), done(this);
 
   // Increment the call count.
   IncrementCallCount(feedback_vector, slot_id);
 
-  // Check if we have monomorphic {target} feedback already.
+  // Check if we have monomorphic {target_or_new_target} feedback already.
   Node* feedback_element = LoadFeedbackVectorSlot(feedback_vector, slot_id);
   Node* feedback_value = LoadWeakCellValueUnchecked(feedback_element);
-  Branch(WordEqual(target, feedback_value), &done, &extra_checks);
+  Branch(WordEqual(target_or_new_target, feedback_value), &done, &extra_checks);
 
   BIND(&extra_checks);
   {
@@ -612,17 +612,18 @@ void InterpreterAssembler::CollectCallFeedback(Node* target, Node* context,
       // Check if {target} is a JSFunction in the current native
       // context.
       Comment("check if function in same native context");
-      GotoIf(TaggedIsSmi(target), &mark_megamorphic);
+      GotoIf(TaggedIsSmi(target_or_new_target), &mark_megamorphic);
       // TODO(bmeurer): Add support for arbitrary callables here, and
       // check via GetFunctionRealm (see src/objects.cc).
-      GotoIfNot(IsJSFunction(target), &mark_megamorphic);
+      GotoIfNot(IsJSFunction(target_or_new_target), &mark_megamorphic);
       Node* target_context =
-          LoadObjectField(target, JSFunction::kContextOffset);
+          LoadObjectField(target_or_new_target, JSFunction::kContextOffset);
       Node* target_native_context = LoadNativeContext(target_context);
       GotoIfNot(WordEqual(LoadNativeContext(context), target_native_context),
                 &mark_megamorphic);
 
-      CreateWeakCellInFeedbackVector(feedback_vector, SmiTag(slot_id), target);
+      CreateWeakCellInFeedbackVector(feedback_vector, SmiTag(slot_id),
+                                     target_or_new_target);
       Goto(&done);
     }
 
@@ -664,7 +665,7 @@ Node* InterpreterAssembler::CallJSWithSpread(Node* function, Node* context,
                                              Node* feedback_vector) {
   DCHECK(Bytecodes::MakesCallAlongCriticalPath(bytecode_));
   DCHECK_EQ(Bytecodes::GetReceiverMode(bytecode_), ConvertReceiverMode::kAny);
-  CollectCallFeedback(function, context, feedback_vector, slot_id);
+  CollectCallOrConstructFeedback(function, context, feedback_vector, slot_id);
   Comment("call using CallWithSpread builtin");
   Callable callable = CodeFactory::InterpreterPushArgsThenCall(
       isolate(), ConvertReceiverMode::kAny,

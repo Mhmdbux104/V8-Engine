@@ -1,0 +1,97 @@
+Test collecting type profile data with Profiler.takeTypeProfile.
+
+Running test: testTypeProfile
+{
+    id : <messageId>
+    result : {
+        result : [
+            [0] : {
+                entries : [
+                    [0] : {
+                        offset : 224
+                        types : [
+                            [0] : {
+                                name : string
+                            }
+                        ]
+                    }
+                    [1] : {
+                        offset : 17
+                        types : [
+                            [0] : {
+                                name : undefined
+                            }
+                        ]
+                    }
+                    [2] : {
+                        offset : 12
+                        types : [
+                            [0] : {
+                                name : number
+                            }
+                        ]
+                    }
+                    [3] : {
+                        offset : 82
+                        types : [
+                            [0] : {
+                                name : Flower
+                            }
+                        ]
+                    }
+                    [4] : {
+                        offset : 67
+                        types : [
+                            [0] : {
+                                name : undefined
+                            }
+                        ]
+                    }
+                    [5] : {
+                        offset : 43
+                        types : [
+                            [0] : {
+                                name : Flower
+                            }
+                            [1] : {
+                                name : Object
+                            }
+                        ]
+                    }
+                    [6] : {
+                        offset : 37
+                        types : [
+                            [0] : {
+                                name : Object
+                            }
+                            [1] : {
+                                name : number
+                            }
+                        ]
+                    }
+                    [7] : {
+                        offset : 40
+                        types : [
+                            [0] : {
+                                name : Array
+                            }
+                            [1] : {
+                                name : number
+                            }
+                        ]
+                    }
+                    [8] : {
+                        offset : 64
+                        types : [
+                            [0] : {
+                                name : string
+                            }
+                        ]
+                    }
+                ]
+                scriptId : <scriptId>
+                url : testTypeProfile
+            }
+        ]
+    }
+}
