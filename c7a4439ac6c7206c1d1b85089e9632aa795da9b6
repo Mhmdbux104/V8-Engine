@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "440dbfdb_634c3a6e",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2017-08-10T13:36:42Z",
+      "side": 1,
+      "message": "Actually, taking another look at the deoptimizer, I think that not updating the FrameDescription will not work when we have multiple output frames.\n\nThe top address stored for each frame is calculated from the top address of the previous frame and the frame size, which will be off by the pointer size if we only pad in the arm64 deoptimizer without updating the FrameDescription. The frame pointer is calculated based on the top address of the frame and the number of slots below the frame pointer, which will also be off by the pointer size when we pad without updating the FrameDescription. For a single interpreter output frame these errors will cancel themselves out (I think) and we get the correct frame pointer, but in the case of multiple intepreter output frames (when deoptimising from inlined calls), the errors can add up if we need to pad some of the non-topomost frames, and we can end up with incorrect frame pointers.",
+      "parentUuid": "1b5ab090_4a661558",
+      "range": {
+        "startLine": 2823,
+        "startChar": 0,
+        "endLine": 2828,
+        "endChar": 0
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "293f8867_897bb3fe",
         "filename": "src/objects.h",
         "patchSetId": 1
