@@ -344,9 +344,9 @@ DEFINE_INT(max_inlined_bytecode_size, 500,
 DEFINE_INT(max_inlined_bytecode_size_absolute, 4000,
            "maximum absolute size of bytecode considered for inlining "
            "(incl. small functions)")
-DEFINE_INT(max_inlined_bytecode_size_cumulative, 1000,
+DEFINE_INT(max_inlined_bytecode_size_cumulative, 1200,
            "maximum cumulative size of bytecode considered for inlining")
-DEFINE_FLOAT(reserve_inline_budget_scale_factor, 1.2,
+DEFINE_FLOAT(reserve_inline_budget_scale_factor, 1.3,
              "maximum cumulative size of bytecode considered for inlining")
 DEFINE_INT(max_inlined_bytecode_size_small, 30,
            "maximum size of bytecode considered for small function inlining")
