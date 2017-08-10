@@ -25,8 +25,20 @@
         {"name": "ConstructProxyWithTrap"},
         {"name": "GetPropertyOfProxyWithoutTrap"},
         {"name": "GetPropertyOfProxyWithTrap"},
+        {"name": "GetPropertyOfProxyWithoutTrapIndex"},
+        {"name": "GetPropertyOfProxyWithTrapIndex"},
+        {"name": "GetPropertyOfProxyWithoutTrapSymbol"},
+        {"name": "GetPropertyOfProxyWithTrapSymbol"},
         {"name": "HasOnProxyWithoutTrap"},
-        {"name": "HasOnProxyWithTrap"}
+        {"name": "HasOnProxyWithTrap"},
+        {"name": "HasOnProxyWithoutTrapSymbol"},
+        {"name": "HasOnProxyWithTrapSymbol"},
+        {"name": "SetPropertyOfProxyWithoutTrap"},
+        {"name": "SetPropertyOfProxyWithTrap"},
+        {"name": "SetPropertyOfProxyWithoutTrapIndex"},
+        {"name": "SetPropertyOfProxyWithTrapIndex"},
+        {"name": "SetPropertyOfProxyWithoutTrapSymbol"},
+        {"name": "SetPropertyOfProxyWithTrapSymbol"}
       ]
     },
     {

@@ -195,6 +195,83 @@ newBenchmark("GetPropertyOfProxyWithTrap", {
 
 // ----------------------------------------------------------------------------
 
+obj = [SOME_NUMBER];
+
+newBenchmark("GetPropertyOfProxyWithoutTrapIndex", {
+  setup() {
+    p = new Proxy(obj, {});
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      value = p[0];
+    }
+  },
+  teardown() {
+    return value === SOME_NUMBER;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+newBenchmark("GetPropertyOfProxyWithTrapIndex", {
+  setup() {
+    p = new Proxy(obj, {
+      get: function(target, propertyKey, receiver) {
+        return SOME_OTHER_NUMBER;
+      }
+    });
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      value = p[0];
+    }
+  },
+  teardown() {
+    return value === SOME_OTHER_NUMBER;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+var symbol = Symbol();
+obj[symbol] = SOME_NUMBER;
+
+newBenchmark("GetPropertyOfProxyWithoutTrapSymbol", {
+  setup() {
+    p = new Proxy(obj, {});
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      value = p[symbol];
+    }
+  },
+  teardown() {
+    return value === SOME_NUMBER;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+newBenchmark("GetPropertyOfProxyWithTrapSymbol", {
+  setup() {
+    p = new Proxy(obj, {
+      get: function(target, propertyKey, receiver) {
+        return SOME_OTHER_NUMBER;
+      }
+    });
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      value = p[symbol];
+    }
+  },
+  teardown() {
+    return value === SOME_OTHER_NUMBER;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
 obj = {};
 
 newBenchmark("HasOnProxyWithoutTrap", {
@@ -210,6 +287,7 @@ newBenchmark("HasOnProxyWithoutTrap", {
     return value === true;
   }
 });
+
 // ----------------------------------------------------------------------------
 
 newBenchmark("HasOnProxyWithTrap", {
@@ -227,5 +305,161 @@ newBenchmark("HasOnProxyWithTrap", {
   },
   teardown() {
     return value === true;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+obj[symbol] = SOME_NUMBER;
+
+newBenchmark("HasOnProxyWithoutTrapSymbol", {
+  setup() {
+    p = new Proxy(obj, {});
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      value = (symbol in p);
+    }
+  },
+  teardown() {
+    return value === true;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+newBenchmark("HasOnProxyWithTrapSymbol", {
+  setup() {
+    p = new Proxy(obj, {
+      has: function(target, propertyKey) {
+        return true;
+      }
+    });
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      value = (symbol in p);
+    }
+  },
+  teardown() {
+    return value === true;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+obj = {
+  prop: undefined
+}
+value = SOME_NUMBER;
+
+newBenchmark("SetPropertyOfProxyWithoutTrap", {
+  setup() {
+    p = new Proxy(obj, {});
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      p.prop = value;
+    }
+  },
+  teardown() {
+    return value === SOME_NUMBER;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+newBenchmark("SetPropertyOfProxyWithTrap", {
+  setup() {
+    p = new Proxy(obj, {
+      set: function(target, propertyKey, value, receiver) {
+        Reflect.set(target, propertyKey, SOME_OTHER_NUMBER);
+      }
+    });
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      p.prop = value;
+    }
+  },
+  teardown() {
+    return value === SOME_OTHER_NUMBER;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+obj = [undefined];
+value = SOME_NUMBER;
+
+newBenchmark("SetPropertyOfProxyWithoutTrapIndex", {
+  setup() {
+    p = new Proxy(obj, {});
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      p[0] = value;
+    }
+  },
+  teardown() {
+    return value === SOME_NUMBER;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+newBenchmark("SetPropertyOfProxyWithTrapIndex", {
+  setup() {
+    p = new Proxy(obj, {
+      set: function(target, propertyKey, value, receiver) {
+        Reflect.set(target, propertyKey, SOME_OTHER_NUMBER);
+      }
+    });
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      p[0] = value;
+    }
+  },
+  teardown() {
+    return value === SOME_OTHER_NUMBER;
+  }
+});
+// ----------------------------------------------------------------------------
+
+obj[symbol] = undefined;
+value = SOME_NUMBER;
+
+newBenchmark("SetPropertyOfProxyWithoutTrapSymbol", {
+  setup() {
+    p = new Proxy(obj, {});
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      p[symbol] = value;
+    }
+  },
+  teardown() {
+    return value === SOME_NUMBER;
+  }
+});
+
+// ----------------------------------------------------------------------------
+
+newBenchmark("SetPropertyOfProxyWithTrapSymbol", {
+  setup() {
+    p = new Proxy(obj, {
+      set: function(target, propertyKey, value, receiver) {
+        Reflect.set(target, propertyKey, SOME_OTHER_NUMBER);
+      }
+    });
+  },
+  run() {
+    for(var i = 0; i < ITERATIONS; i++) {
+      p[symbol] = value;
+    }
+  },
+  teardown() {
+    return value === SOME_OTHER_NUMBER;
   }
 });
