@@ -196,9 +196,27 @@ void JSInliningHeuristic::Finalize() {
   // on things that aren't called very often.
   // TODO(bmeurer): Use std::priority_queue instead of std::set here.
   while (!candidates_.empty()) {
-    if (cumulative_count_ > FLAG_max_inlined_bytecode_size_cumulative) return;
     auto i = candidates_.begin();
     Candidate candidate = *i;
+
+    double size_of_candidate = 0;
+    for (int i = 0; i < candidate.num_functions; ++i) {
+      Handle<SharedFunctionInfo> shared =
+          candidate.functions[i].is_null()
+              ? candidate.shared_info
+              : handle(candidate.functions[i]->shared());
+      if (candidate.can_inline_function[i]) {
+        size_of_candidate += shared->bytecode_array()->length();
+      }
+    }
+    // Make sure we have some extra budget left, so that any small functions
+    // exposed by this function would be given a chance to inline.
+    size_of_candidate *= FLAG_reserve_inline_budget_scale_factor;
+    int total_size = cumulative_count_ + static_cast<int>(size_of_candidate);
+    if (total_size > FLAG_max_inlined_bytecode_size_cumulative) {
+      candidates_.erase(i);
+      return;
+    }
     candidates_.erase(i);
     // Make sure we don't try to inline dead candidate nodes.
     if (!candidate.node->IsDead()) {
