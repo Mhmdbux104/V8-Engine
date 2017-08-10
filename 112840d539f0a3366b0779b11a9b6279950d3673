@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10638388_40baa04b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-08-10T14:44:54Z",
+      "side": 1,
+      "message": "I think the paragraph part of a commit message should have punctuation, e.g., a period at the end.",
+      "revId": "112840d539f0a3366b0779b11a9b6279950d3673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
