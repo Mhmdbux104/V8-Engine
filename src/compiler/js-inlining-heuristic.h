@@ -63,6 +63,7 @@ class JSInliningHeuristic final : public AdvancedReducer {
 
   // Dumps candidates to console.
   void PrintCandidates();
+  void PrintCandidate(const Candidate& candidate);
   Reduction InlineCandidate(Candidate const& candidate, bool force_inline);
 
   CommonOperatorBuilder* common() const;
