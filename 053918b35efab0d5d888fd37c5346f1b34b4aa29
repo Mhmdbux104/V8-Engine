@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5629dc27_9778c9fc",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-10T08:12:14Z",
+      "side": 0,
+      "message": "In a previous CL, Caitlin was advocating having the Scope parameter explicitly. I don\u0027t have a strong opinion... maybe you two want to discuss this? :)",
+      "range": {
+        "startLine": 2991,
+        "startChar": 57,
+        "endLine": 2991,
+        "endChar": 71
+      },
+      "revId": "053918b35efab0d5d888fd37c5346f1b34b4aa29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
