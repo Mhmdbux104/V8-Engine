@@ -87,13 +87,14 @@ Segment* AccountingAllocator::AllocateSegment(size_t bytes) {
     V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
     memory = malloc(bytes);
   }
-  if (memory != nullptr) {
-    base::AtomicWord current =
-        base::Relaxed_AtomicIncrement(&current_memory_usage_, bytes);
-    base::AtomicWord max = base::Relaxed_Load(&max_memory_usage_);
-    while (current > max) {
-      max = base::Relaxed_CompareAndSwap(&max_memory_usage_, max, current);
-    }
+
+  if (memory == nullptr) return nullptr;
+
+  base::AtomicWord current =
+      base::Relaxed_AtomicIncrement(&current_memory_usage_, bytes);
+  base::AtomicWord max = base::Relaxed_Load(&max_memory_usage_);
+  while (current > max) {
+    max = base::Relaxed_CompareAndSwap(&max_memory_usage_, max, current);
   }
   return reinterpret_cast<Segment*>(memory);
 }
