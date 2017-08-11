@@ -167,6 +167,8 @@ class CodeGenerator final : public GapResolver::Assembler {
   CodeGenResult AssembleDeoptimizerCall(int deoptimization_id,
                                         SourcePosition pos);
 
+  void BailoutIfDeoptimized();
+
   // Generates an architecture-specific, descriptor-specific prologue
   // to set up a stack frame.
   void AssembleConstructFrame();

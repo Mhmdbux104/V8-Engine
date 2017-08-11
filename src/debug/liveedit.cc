@@ -855,7 +855,8 @@ static void DeoptimizeDependentFunctions(SharedFunctionInfo* function_info) {
   DisallowHeapAllocation no_allocation;
   DependentFunctionMarker marker(function_info);
   // TODO(titzer): need to traverse all optimized code to find OSR code here.
-  Deoptimizer::VisitAllOptimizedFunctions(function_info->GetIsolate(), &marker);
+  // Deoptimizer::VisitAllOptimizedFunctions(function_info->GetIsolate(),
+  // &marker);
 
   if (marker.found_) {
     // Only go through with the deoptimization if something was found.

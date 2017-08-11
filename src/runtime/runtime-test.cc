@@ -416,7 +416,9 @@ RUNTIME_FUNCTION(Runtime_GetDeoptCount) {
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
   // Functions without a feedback vector have never deoptimized.
-  if (!function->has_feedback_vector()) return Smi::kZero;
+  if (!function->has_feedback_vector()) {
+    return Smi::kZero;
+  }
   return Smi::FromInt(function->feedback_vector()->deopt_count());
 }
 
