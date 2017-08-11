@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee63440c_26a29420",
+        "filename": "test/mjsunit/es6/proxies-has.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-11T15:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3699e02_7303f180",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "4087b4a1618975effd5b78f1f239d9a650268c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad4f502d_630b6b3d",
         "filename": "test/mjsunit/es6/proxies-has.js",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "4087b4a1618975effd5b78f1f239d9a650268c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8491e19b_63bfe77d",
+        "filename": "test/mjsunit/es6/proxies-has.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-11T15:55:19Z",
+      "side": 1,
+      "message": "Uhm.. yes.",
+      "parentUuid": "ad4f502d_630b6b3d",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "4087b4a1618975effd5b78f1f239d9a650268c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
