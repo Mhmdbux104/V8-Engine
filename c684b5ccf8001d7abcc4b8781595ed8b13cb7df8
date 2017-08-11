@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "850a393e_f7295046",
+        "filename": "test/mjsunit/es6/proxies-has.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-11T07:47:19Z",
+      "side": 1,
+      "message": "This will be uncommented once indices are properly supported.",
+      "revId": "c684b5ccf8001d7abcc4b8781595ed8b13cb7df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
