@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68f6ec7b_69558840",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-08-11T16:59:22Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "224b2765_52e8edfb",
+      "range": {
+        "startLine": 466,
+        "startChar": 6,
+        "endLine": 466,
+        "endChar": 80
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f5974f6_d3df7b8b",
         "filename": "src/keys.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2bbc78c1_c18a06ef",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-08-11T16:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f5974f6_d3df7b8b",
+      "range": {
+        "startLine": 468,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 45
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c10dfe2b_c906a53c",
         "filename": "src/keys.cc",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-08-10T20:57:25Z",
       "side": 1,
       "message": "I don\u0027t think executing JavaScript (via Object::ToNumber) and ToHandleChecked are a good combination. JS execution can throw: even if the code doesn\u0027t contain explicit \"throw\" statements, there could be RangeErrors (out of stack, out of bounds), TypeErrors and whatnot.\n\nI see two options:\n(1) Establish an API contract that forces the embedder to return a number; document this somewhere and enforce it by doing CHECK(result-\u003eToUint32(...)) on the result. That\u0027s probably fine for Blink\u0027s use case.\n(2) Allow the full flexibility of JS with .valueOf etc, keep using Object::ToNumber, and properly handle exceptions. That\u0027s not very complicated either, as the surrounding code uses Maybe return types already; so FilterForIndexedEnumerableProperties would just have to return a Maybe\u003cbool\u003e as well.\n\nIf it were up to me, then for simplicity reasons, I would prefer to go with (1); but what I feel most strongly about is that we don\u0027t create inconsistency by mixing them.",
+      "range": {
+        "startLine": 470,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 68
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a3d20b8_963e59c9",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-08-11T16:59:22Z",
+      "side": 1,
+      "message": "Thanks. I went with 1). No ToName() or ToNumber() and CHECKs around the casts.",
+      "parentUuid": "c10dfe2b_c906a53c",
       "range": {
         "startLine": 470,
         "startChar": 8,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "10f1248c_07d337b5",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-08-11T16:59:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ef628a9_78ba4584",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 41
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b32cc18d_b3129682",
         "filename": "src/keys.cc",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f74d1b6b_6d8d1eb9",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-08-11T16:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32cc18d_b3129682",
+      "range": {
+        "startLine": 483,
+        "startChar": 28,
+        "endLine": 483,
+        "endChar": 34
+      },
+      "revId": "b25ab12f80ee444e99489371276c994d3b5561c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
