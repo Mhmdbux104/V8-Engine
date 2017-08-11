@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0902c588_7661b5c0",
+        "filename": "src/background-parsing-task.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-11T13:15:35Z",
+      "side": 1,
+      "message": "I assumed that DevTools might turn on block coverage and then when the user reloads the page we would go via background parsing tasks if the script gets pulled from the network. Is this not the case?",
+      "parentUuid": "1b8fe708_2c0948f9",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 46
+      },
+      "revId": "bcd2eeea61edb77fa5ddf23e52f734682783e79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0365dc83_9abe2070",
         "filename": "src/parsing/parse-info.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-11T12:41:24Z",
       "side": 1,
       "message": "Why is this code getting sprinkled in several places?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "bcd2eeea61edb77fa5ddf23e52f734682783e79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891da31d_6b7bf5c1",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-11T13:15:35Z",
+      "side": 1,
+      "message": "Because there is no way to know whether script-\u003eIsUserJavaScript() in InitFromIsolate.",
+      "parentUuid": "0365dc83_9abe2070",
       "range": {
         "startLine": 80,
         "startChar": 2,
