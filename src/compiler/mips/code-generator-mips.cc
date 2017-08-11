@@ -3117,7 +3117,13 @@ void CodeGenerator::AssembleArchTableSwitch(Instruction* instr) {
   });
 }
 
-CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
+CodeGenerator::CodeGenResult CodeGenerator::FinalizeAssembleDeoptimizerCall(
+    Address deoptimization_entry) {
+  __ Call(deoptimization_entry, RelocInfo::RUNTIME_ENTRY);
+  return kSuccess;
+}
+
+/*CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
     int deoptimization_id, SourcePosition pos) {
   DeoptimizeReason deoptimization_reason =
       GetDeoptimizationReason(deoptimization_id);
@@ -3131,7 +3137,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
   }
   __ Call(deopt_entry, RelocInfo::RUNTIME_ENTRY);
   return kSuccess;
-}
+  }*/
 
 void CodeGenerator::FinishFrame(Frame* frame) {
   CallDescriptor* descriptor = linkage()->GetIncomingDescriptor();
