@@ -4364,7 +4364,7 @@ AllocationResult Heap::AllocateFeedbackVector(SharedFunctionInfo* shared,
   vector->set_optimized_code_cell(Smi::FromEnum(OptimizationMarker::kNone));
   vector->set_length(length);
   vector->set_invocation_count(0);
-  vector->set_profiler_ticks(0);
+  vector->set_profiler_ticks(FeedbackVector::kProfilerTicksInitialSentinel);
   vector->set_deopt_count(0);
   // TODO(leszeks): Initialize based on the feedback metadata.
   MemsetPointer(vector->slots_start(), undefined_value(), length);

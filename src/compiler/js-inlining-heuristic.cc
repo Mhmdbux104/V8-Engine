@@ -113,16 +113,26 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
         candidate.functions[i].is_null()
             ? candidate.shared_info
             : handle(candidate.functions[i]->shared());
+    // TODO(mythria): move this to CanInlineFunction and also handle cases
+    // where we don't have JSFunction.
+    int profile_ticks =
+        candidate.functions[i].is_null()
+            ? 1
+            : candidate.functions[i]->feedback_vector()->profiler_ticks();
     if (!shared->force_inline()) {
       force_inline = false;
     }
+    if (!IsSmallInlineFunction(shared)) {
+      small_inline = false;
+    }
     candidate.can_inline_function[i] = CanInlineFunction(shared);
+    // If type feedback is not stable, don't inline this function
+    if (profile_ticks == 0) {
+      candidate.can_inline_function[i] = false;
+    }
     if (candidate.can_inline_function[i]) {
       can_inline = true;
       candidate.total_size += shared->bytecode_array()->length();
-    }
-    if (!IsSmallInlineFunction(shared)) {
-      small_inline = false;
     }
   }
   if (force_inline) return InlineCandidate(candidate, true);

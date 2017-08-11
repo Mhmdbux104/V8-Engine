@@ -457,7 +457,7 @@ void FeedbackVector::ClearSlots(JSFunction* host_function) {
     }
   }
   if (feedback_updated) {
-    IC::OnFeedbackChanged(isolate, this, host_function);
+    IC::OnFeedbackChanged(isolate, this, host_function, PREMONOMORPHIC);
   }
 }
 

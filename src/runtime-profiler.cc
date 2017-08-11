@@ -327,7 +327,9 @@ void RuntimeProfiler::MarkCandidatesForOptimization() {
     // TODO(leszeks): Move this increment to before the maybe optimize checks,
     // and update the tests to assume the increment has already happened.
     int ticks = function->feedback_vector()->profiler_ticks();
-    if (ticks < Smi::kMaxValue) {
+    if (ticks == FeedbackVector::kProfilerTicksInitialSentinel) {
+      function->feedback_vector()->set_profiler_ticks(1);
+    } else if (ticks < Smi::kMaxValue) {
       function->feedback_vector()->set_profiler_ticks(ticks + 1);
     }
   }

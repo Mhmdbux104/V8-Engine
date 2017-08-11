@@ -6538,10 +6538,16 @@ void CodeStubAssembler::UpdateFeedback(Node* feedback, Node* feedback_vector,
   {
     StoreFeedbackVectorSlot(feedback_vector, slot_id, combined_feedback,
                             SKIP_WRITE_BARRIER);
-    // Reset profiler ticks.
-    StoreObjectFieldNoWriteBarrier(
-        feedback_vector, FeedbackVector::kProfilerTicksOffset, SmiConstant(0));
-    Goto(&end);
+
+    // Don't reset ticks when going from uninitialized state.
+    GotoIf(SmiEqual(previous_feedback, SmiConstant(0)), &end);
+    {
+      // Reset profiler ticks.
+      StoreObjectFieldNoWriteBarrier(feedback_vector,
+                                     FeedbackVector::kProfilerTicksOffset,
+                                     SmiConstant(0));
+      Goto(&end);
+    }
   }
 
   BIND(&end);

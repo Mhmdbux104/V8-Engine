@@ -120,6 +120,9 @@ class FeedbackMetadata;
 class FeedbackVector : public HeapObject {
  public:
   // Casting.
+  // TODO(mythria): hack for a quick check
+  static const int kProfilerTicksInitialSentinel = 0x40000000;
+
   static inline FeedbackVector* cast(Object* obj);
 
   inline void ComputeCounts(int* with_type_info, int* generic,

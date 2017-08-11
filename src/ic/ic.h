@@ -70,7 +70,7 @@ class IC {
 
   // Nofity the IC system that a feedback has changed.
   static void OnFeedbackChanged(Isolate* isolate, FeedbackVector* vector,
-                                JSFunction* host_function);
+                                JSFunction* host_function, IC::State new_state);
 
  protected:
   Address fp() const { return fp_; }
