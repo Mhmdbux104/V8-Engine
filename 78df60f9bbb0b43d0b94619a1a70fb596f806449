@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdd3e884_f0470f14",
+        "filename": "src/compilation-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-11T12:41:24Z",
+      "side": 0,
+      "message": "Why? Because you don\u0027t want to deref the Script? Will CompilationInfo ever be constructed on the background thread?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "78df60f9bbb0b43d0b94619a1a70fb596f806449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
