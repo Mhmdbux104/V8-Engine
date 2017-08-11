@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c885d364_509b95aa",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "Nit: move this up, right after the IsName assertion.",
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec1dad8_389ccc3e",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "Nit: remove the assertion and move the comment above the GotoIfNot.",
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ba3491_8953dd5c",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "The label name is misleading. There might be a target desc, it\u0027s just that TryGetOwnProperty bailed out.",
+      "range": {
+        "startLine": 307,
+        "startChar": 8,
+        "endLine": 307,
+        "endChar": 22
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c6f183_f8b09445",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3445,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "Nit, remove the variable, just inline.",
+      "range": {
+        "startLine": 3445,
+        "startChar": 43,
+        "endLine": 3445,
+        "endChar": 0
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d06e24d_d35ea6be",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8869,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "Can\u0027t you move their declaration into the respective LookupInHolder lambda?",
+      "range": {
+        "startLine": 8868,
+        "startChar": 37,
+        "endLine": 8869,
+        "endChar": 50
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4706137c_7c3a4e2c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8880,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "The label name is misleading. We don\u0027t know yet if prop is in proxy.",
+      "range": {
+        "startLine": 8880,
+        "startChar": 14,
+        "endLine": 8880,
+        "endChar": 30
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c4440d_6b271dbb",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8889,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "Similar to elsewhere, you can just use TailCallBuiltin here and remove the Branch.",
+      "range": {
+        "startLine": 8889,
+        "startChar": 9,
+        "endLine": 8889,
+        "endChar": 0
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e06d247_a9d6dd9e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8901,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 8901,
+        "startChar": 14,
+        "endLine": 8901,
+        "endChar": 33
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda15b29_e6a581b9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8910,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 8910,
+        "startChar": 10,
+        "endLine": 8910,
+        "endChar": 16
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f479e4f7_f71d030d",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "Please add comment explaining that if_proxy is nullptr, then proxies go to if_bailout. Same for the other places where yo uadded this argument.",
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55608632_d008ae4a",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5516,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "Change this to return true. It\u0027s too weird to return false when the checks passed successfully. (You also need to change the caller of this then).",
+      "range": {
+        "startLine": 5516,
+        "startChar": 14,
+        "endLine": 5516,
+        "endChar": 19
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7718569_4a440898",
+        "filename": "src/objects.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6296,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T09:59:25Z",
+      "side": 1,
+      "message": "MUST_USE_RESULT because an empty Maybe means there\u0027s an exception. Please also add comment saying that this never returns false.",
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
