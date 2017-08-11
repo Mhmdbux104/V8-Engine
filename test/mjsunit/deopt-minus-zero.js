@@ -37,6 +37,9 @@ mul(0x80000001|0, -1);
 %OptimizeFunctionOnNextCall(mul);
 mul(0, -1);
 %OptimizeFunctionOnNextCall(mul);
+
+  //  %DebugPrint(mul);
+
 mul(0, -1);
 
 assertOptimized(mul);

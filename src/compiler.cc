@@ -217,6 +217,12 @@ void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
             BUILTIN_CODE(compilation_info->isolate(), CompileLazy))) {
       return;
     }
+
+    if (abstract_code.is_identical_to(BUILTIN_CODE(
+            compilation_info->isolate(), CompileLazyDeoptimizedCode))) {
+      return;
+    }
+
     int line_num = Script::GetLineNumber(script, shared->start_position()) + 1;
     int column_num =
         Script::GetColumnNumber(script, shared->start_position()) + 1;
