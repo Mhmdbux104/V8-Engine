@@ -1970,8 +1970,33 @@ bool PipelineImpl::ScheduleAndSelectInstructions(Linkage* linkage,
   bool run_verifier = FLAG_turbo_verify_allocation;
 
   // Allocate registers.
+
+#if V8_TARGET_ARCH_X64
+  if (call_descriptor->OnlyUseParametersForRegisterAllocation()) {
+#define small
+#ifdef small
+    int num = 4;
+    int* arr = new int[num];
+    arr[0] = rdx.code();
+    arr[1] = rcx.code();
+    arr[2] = rsi.code();
+    arr[3] = rdi.code();
+    AllocateRegisters(
+        RegisterConfiguration::CustomAllocatableRegisters(arr, num),
+        call_descriptor, run_verifier);
+#else
+    AllocateRegisters(RegisterConfiguration::Default(), call_descriptor,
+                      run_verifier);
+#endif
+#undef small
+  } else {
+    AllocateRegisters(RegisterConfiguration::Default(), call_descriptor,
+                      run_verifier);
+  }
+#else
   AllocateRegisters(RegisterConfiguration::Default(), call_descriptor,
                     run_verifier);
+#endif
   Run<FrameElisionPhase>();
   if (data->compilation_failed()) {
     info()->AbortOptimization(kNotEnoughVirtualRegistersRegalloc);

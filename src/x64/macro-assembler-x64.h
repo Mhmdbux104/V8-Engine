@@ -423,6 +423,9 @@ class TurboAssembler : public Assembler {
                       Register exclusion2 = no_reg,
                       Register exclusion3 = no_reg);
 
+  void PushCallerSaved5(SaveFPRegsMode fp_mode);
+  void PopCallerSaved5(SaveFPRegsMode fp_mode);
+
  protected:
   static const int kSmiShift = kSmiTagSize + kSmiShiftSize;
   int smi_count = 0;

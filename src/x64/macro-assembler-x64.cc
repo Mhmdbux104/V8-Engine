@@ -571,9 +571,45 @@ static const Register saved_regs[] = {
   REG(r9), REG(r10), REG(r11)
 };
 
+static const Register small_saved_regs[] = {REG(rbx), REG(rbp), REG(r8),
+                                            REG(r9),  REG(r10), REG(r11)};
+
 #undef REG
 
 static const int kNumberOfSavedRegs = sizeof(saved_regs) / sizeof(Register);
+
+void TurboAssembler::PushCallerSaved5(SaveFPRegsMode fp_mode) {
+  // We don't allow a GC during a store buffer overflow so there is no need to
+  // store the registers in any particular way, but we do have to store and
+  // restore them.
+  for (int i = 0; i < static_cast<int>(arraysize(small_saved_regs)); i++) {
+    Register reg = small_saved_regs[i];
+    pushq(reg);
+  }
+
+  // R12 to r15 are callee save on all platforms.
+  if (fp_mode == kSaveFPRegs) {
+    subp(rsp, Immediate(kDoubleSize * XMMRegister::kMaxNumRegisters));
+    for (int i = 0; i < XMMRegister::kMaxNumRegisters; i++) {
+      XMMRegister reg = XMMRegister::from_code(i);
+      Movsd(Operand(rsp, i * kDoubleSize), reg);
+    }
+  }
+}
+
+void TurboAssembler::PopCallerSaved5(SaveFPRegsMode fp_mode) {
+  if (fp_mode == kSaveFPRegs) {
+    for (int i = 0; i < XMMRegister::kMaxNumRegisters; i++) {
+      XMMRegister reg = XMMRegister::from_code(i);
+      Movsd(reg, Operand(rsp, i * kDoubleSize));
+    }
+    addp(rsp, Immediate(kDoubleSize * XMMRegister::kMaxNumRegisters));
+  }
+  for (int i = static_cast<int>(arraysize(small_saved_regs)) - 1; i >= 0; i--) {
+    Register reg = small_saved_regs[i];
+    popq(reg);
+  }
+}
 
 void TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode,
                                      Register exclusion1, Register exclusion2,

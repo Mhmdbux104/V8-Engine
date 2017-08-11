@@ -260,7 +260,19 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
     (void)remembered_set_action;
     // TODO(albertnetymk): Come up with a better way instead of blindly saving
     // all registers.
+#define small
+#ifdef small
+    // three parameters for stub
+    __ pushq(rdi);
+    __ pushq(rsi);
+    __ pushq(rdx);
+    // for shifting
+    __ pushq(rcx);
+    // for return value
+    __ pushq(rax);
+#else
     __ PushCallerSaved(save_fp_mode);
+#endif
     Callable const callable =
         Builtins::CallableFor(__ isolate(), Builtins::kRecordWrite);
     Register object_parameter(callable.descriptor().GetRegisterParameter(
@@ -280,7 +292,17 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
                    ExternalReference::isolate_address(__ isolate()));
     __ Call(callable.code(), RelocInfo::CODE_TARGET);
 
+#ifdef small
+    __ popq(rax);
+    __ popq(rcx);
+    __ popq(rdx);
+    __ popq(rsi);
+    __ popq(rdi);
+#else
     __ PopCallerSaved(save_fp_mode);
+#endif
+    (void)save_fp_mode;
+#undef small
 #else
     __ CallStubDelayed(
         new (zone_) RecordWriteStub(nullptr, object_, scratch0_, scratch1_,
@@ -923,6 +945,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       frame_access_state()->SetFrameAccessToFP();
       int const num_parameters = MiscField::decode(instr->opcode());
       __ PrepareCallCFunction(num_parameters);
+      break;
+    }
+    case kArchSaveCallerRegisters: {
+      __ PushCallerSaved5(kSaveFPRegs);
+      break;
+    }
+    case kArchRestoreCallerRegisters: {
+      __ PopCallerSaved5(kSaveFPRegs);
       break;
     }
     case kArchPrepareTailCall:

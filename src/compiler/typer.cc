@@ -850,6 +850,7 @@ Type* Typer::Visitor::TypeTypedObjectState(Node* node) {
 
 Type* Typer::Visitor::TypeCall(Node* node) { return Type::Any(); }
 
+Type* Typer::Visitor::TypeCallSave(Node* node) { return Type::Any(); }
 
 Type* Typer::Visitor::TypeProjection(Node* node) {
   Type* const type = Operand(node, 0);

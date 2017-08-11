@@ -503,6 +503,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 
   void ReturnIf(Node* condition, Node* value);
 
+  void SaveCallerRegisters();
+  void RestoreCallerRegisters();
   void DebugBreak();
   void Unreachable();
   void Comment(const char* format, ...);
@@ -755,6 +757,9 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   Node* CallCFunction1(MachineType return_type, MachineType arg0_type,
                        Node* function, Node* arg0);
 
+  Node* CallCFunction1Save(MachineType return_type, MachineType arg0_type,
+                           Node* function, Node* arg0);
+
   // Call to a C function with two arguments.
   Node* CallCFunction2(MachineType return_type, MachineType arg0_type,
                        MachineType arg1_type, Node* function, Node* arg0,
@@ -764,6 +769,10 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   Node* CallCFunction3(MachineType return_type, MachineType arg0_type,
                        MachineType arg1_type, MachineType arg2_type,
                        Node* function, Node* arg0, Node* arg1, Node* arg2);
+
+  Node* CallCFunction3Save(MachineType return_type, MachineType arg0_type,
+                           MachineType arg1_type, MachineType arg2_type,
+                           Node* function, Node* arg0, Node* arg1, Node* arg2);
 
   // Call to a C function with six arguments.
   Node* CallCFunction6(MachineType return_type, MachineType arg0_type,
