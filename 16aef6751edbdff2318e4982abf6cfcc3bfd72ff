@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42e86b90_b1bfd9c4",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-11T21:54:02Z",
+      "side": 1,
+      "message": "why don\u0027t you simply replace these two lines with:\n\nBranch(IsJSReceiver(LoadObjectField(proxy, JSProxy::kHandlerOffset)),\n       \u0026proxy_not_revoked, if_proxy_revoked);\n\nand delete {IsProxyRevoked}? That would save 10 lines of code *and* a comparison+jump pair of machine instructions :-)",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "16aef6751edbdff2318e4982abf6cfcc3bfd72ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
