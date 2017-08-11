@@ -173,12 +173,19 @@ class V8_EXPORT_PRIVATE GraphReducer
   bool Recurse(Node* node);
   void Revisit(Node* node) final;
 
+  // Sets all nodes to be revisited, to avoid travergins uses of nodes.
+  bool revisit_all_nodes() const { return revisit_all_nodes_; }
+  void set_revisit_all_nodes(bool revisit_all_nodes) {
+    revisit_all_nodes_ = revisit_all_nodes;
+  }
+
   Graph* const graph_;
   Node* const dead_;
   NodeMarker<State> state_;
   ZoneVector<Reducer*> reducers_;
   ZoneQueue<Node*> revisit_;
   ZoneStack<NodeState> stack_;
+  bool revisit_all_nodes_;
 
   DISALLOW_COPY_AND_ASSIGN(GraphReducer);
 };
