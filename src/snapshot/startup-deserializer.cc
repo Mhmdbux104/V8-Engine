@@ -6,6 +6,7 @@
 
 #include "src/assembler-inl.h"
 #include "src/heap/heap-inl.h"
+#include "src/snapshot/builtin-deserializer.h"
 #include "src/snapshot/snapshot.h"
 
 namespace v8 {
@@ -24,6 +25,9 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   // Builtins are not yet created.
   DCHECK(!isolate->builtins()->is_initialized());
 
+  BuiltinDeserializer builtin_deserializer(builtin_data_);
+  builtin_deserializer.InitializeAndReserveSpace(isolate);
+
   {
     DisallowHeapAllocation no_gc;
     isolate->heap()->IterateStrongRoots(this, VISIT_ONLY_STRONG_ROOT_LIST);
@@ -34,6 +38,11 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
     DeserializeDeferredObjects();
     FlushICacheForNewIsolate();
     RestoreExternalReferenceRedirectors(accessor_infos());
+
+    // Eagerly deserialize all builtins from the builtin snapshot.
+    // TODO(6624): Deserialize lazily.
+    CHECK(builtin_deserializer.DeserializeAllBuiltins());
+    PostProcessDeferredBuiltinReferences();
   }
 
   isolate->heap()->set_native_contexts_list(isolate->heap()->undefined_value());
