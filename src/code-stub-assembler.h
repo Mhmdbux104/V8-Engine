@@ -868,6 +868,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* IsAllocationSite(Node* object);
   Node* IsAnyHeapNumber(Node* object);
   Node* IsBoolean(Node* object);
+  Node* IsExtensibleMap(Node* map);
   Node* IsCallableMap(Node* map);
   Node* IsCallable(Node* object);
   Node* IsConsStringInstanceType(Node* instance_type);
@@ -1293,9 +1294,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void Add(Node* dictionary, Node* key, Node* value, Label* bailout);
 
   // Tries to check if {object} has own {unique_name} property.
+  // If if_proxy is nullptr, proxies go to if_bailout.
   void TryHasOwnProperty(Node* object, Node* map, Node* instance_type,
                          Node* unique_name, Label* if_found,
-                         Label* if_not_found, Label* if_bailout);
+                         Label* if_not_found, Label* if_bailout,
+                         Label* if_proxy = nullptr);
 
   // Tries to get {object}'s own {unique_name} property value. If the property
   // is an accessor then it also calls a getter. If the property is a double
@@ -1353,6 +1356,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // contain a dictionary and an index of the key field of the found entry.
   // If property is not found or given lookup is not supported then
   // the control goes to {if_not_found} or {if_bailout} respectively.
+  // If if_proxy is nullptr, proxies go to if_bailout.
   //
   // Note: this code does not check if the global dictionary points to deleted
   // entry! This has to be done by the caller.
@@ -1360,14 +1364,17 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                          Node* unique_name, Label* if_found_fast,
                          Label* if_found_dict, Label* if_found_global,
                          Variable* var_meta_storage, Variable* var_name_index,
-                         Label* if_not_found, Label* if_bailout);
+                         Label* if_not_found, Label* if_bailout,
+                         Label* if_proxy = nullptr);
 
   // This method jumps to if_found if the element is known to exist. To
   // if_absent if it's known to not exist. To if_not_found if the prototype
   // chain needs to be checked. And if_bailout if the lookup is unsupported.
+  // If if_proxy is nullptr, proxies go to if_bailout.
   void TryLookupElement(Node* object, Node* map, Node* instance_type,
                         Node* intptr_index, Label* if_found, Label* if_absent,
-                        Label* if_not_found, Label* if_bailout);
+                        Label* if_not_found, Label* if_bailout,
+                        Label* if_proxy = nullptr);
 
   // This is a type of a lookup in holder generator function. In case of a
   // property lookup the {key} is guaranteed to be an unique name and in case of
@@ -1566,7 +1573,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   Node* SameValue(Node* lhs, Node* rhs);
 
   Node* HasProperty(
-      Node* object, Node* key, Node* context,
+      Node* object, Node* key, Node* context, Node* bailout_for_proxy,
       Runtime::FunctionId fallback_runtime_function_id = Runtime::kHasProperty);
 
   Node* ClassOf(Node* object);
