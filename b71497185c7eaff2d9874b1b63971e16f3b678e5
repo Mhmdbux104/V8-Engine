@@ -483,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "d2cdef72_fe8d719c",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5516,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T12:15:27Z",
+      "side": 1,
+      "message": "Yes I understand. But when moving the check into a separate function, it\u0027s weird to have that function return false when the check passes. So for sanity I\u0027m suggesting to have the function return true instead and then explicitly return false at the call site. (Really we only need to distinguish between CheckHasTrap throwing an exception and not throwing an exception, but unfortunately we can\u0027t use Maybe\u003cvoid\u003e in C++.)",
+      "parentUuid": "d6def7da_8b9ce09d",
+      "range": {
+        "startLine": 5516,
+        "startChar": 14,
+        "endLine": 5516,
+        "endChar": 19
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7718569_4a440898",
         "filename": "src/objects.h",
         "patchSetId": 8
