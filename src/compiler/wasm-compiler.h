@@ -448,13 +448,15 @@ class WasmGraphBuilder {
   // Operations involving the CEntryStub, a dependency we want to remove
   // to get off the GC heap.
   //-----------------------------------------------------------------------
-  Node* BuildCallToRuntime(Runtime::FunctionId f, Node** parameters,
+  Node* BuildCallToRuntime(Runtime::FunctionId f, Node* const* parameters,
                            int parameter_count);
 
   Node* BuildCallToRuntimeWithContext(Runtime::FunctionId f, Node* context,
-                                      Node** parameters, int parameter_count);
+                                      Node* const* parameters,
+                                      int parameter_count);
 
-  Node* BuildModifyThreadInWasmFlag(bool new_value);
+  Node* BuildPrepareToEnterWasm();
+  Node* BuildOnExitWasm();
   Builtins::Name GetBuiltinIdForTrap(wasm::TrapReason reason);
 };
 
