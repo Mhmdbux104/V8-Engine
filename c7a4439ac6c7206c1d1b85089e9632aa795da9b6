@@ -287,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "6910eb5e_ea8d2019",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2017-08-11T14:28:41Z",
+      "side": 1,
+      "message": "I\u0027ll be OOO for a few weeks, so will try the special-casing for padding out the FrameDescriptor in deoptimizer.cc when I\u0027m back. It seems like the easiest approach to me. We can also use the same special-casing to pad the arguments and other padding we will need for the other types of frames in the deoptimizer.\n\nNice to hear about the bailout state, it will be one fewer thing to pad! Same for the fixed part of the frame. Regarding the accumulator, we\u0027ll just need to push a padding slot with it in src/arm64/deoptimizer-arm64.cc and pop the padding together with it in the builtins where it\u0027s read. It\u0027ll be useful (and a bit cleaner I think) to have it in a separate field, I\u0027ll give that a go.",
+      "parentUuid": "3ead5115_b3b662a7",
+      "range": {
+        "startLine": 2823,
+        "startChar": 0,
+        "endLine": 2828,
+        "endChar": 0
+      },
+      "revId": "c7a4439ac6c7206c1d1b85089e9632aa795da9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "293f8867_897bb3fe",
         "filename": "src/objects.h",
         "patchSetId": 1
