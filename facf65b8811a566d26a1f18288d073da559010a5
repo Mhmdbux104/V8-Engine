@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bda7f18f_976b5536",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-11T08:13:43Z",
+      "side": 1,
+      "message": "1) Done. My previous reasoning for omitting that case: I\u0027m trying to avoid combinatorial explosion in this file; it\u0027s rather unlikely that we\u0027d recognize correctly the closing over individually but not together.\n\n(I\u0027m also omitting maybe_assigned-related test cases here. But added them too.)\n\n2) Similar cases were already on lines 320-328, but added some more here (cases where we have a function both in the header and in the body).",
+      "parentUuid": "97e2bd92_7a10c3d7",
+      "revId": "facf65b8811a566d26a1f18288d073da559010a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6f7e1_08e63c34",
         "filename": "test/mjsunit/skipping-inner-functions.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "facf65b8811a566d26a1f18288d073da559010a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e08594a_c0bd3d24",
+        "filename": "test/mjsunit/skipping-inner-functions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-11T08:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad6f7e1_08e63c34",
+      "revId": "facf65b8811a566d26a1f18288d073da559010a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
