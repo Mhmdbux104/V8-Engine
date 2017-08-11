@@ -113,7 +113,6 @@ static Handle<JSFunction> GetJSFunction(v8::Local<v8::Context> context,
   return i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*fun));
 }
 
-
 TEST(DeoptimizeSimple) {
   ManualGCScope manual_gc_scope;
   LocalContext env;
@@ -673,7 +672,6 @@ UNINITIALIZED_TEST(DeoptimizeBinaryOperationMOD) {
   isolate->Exit();
   isolate->Dispose();
 }
-
 
 UNINITIALIZED_TEST(DeoptimizeCompare) {
   ManualGCScope manual_gc_scope;

@@ -238,7 +238,8 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
   }
 
   // If the function has optimized code, ensure that we check for it and return.
-  if (function->HasOptimizedCode()) {
+  if (function->HasOptimizedCode() &&
+      !function->code()->marked_for_deoptimization()) {
     if (!function->IsInterpreted()) {
       // For non I+TF path, install a shim which checks the optimization marker.
       function->ReplaceCode(
@@ -416,7 +417,9 @@ RUNTIME_FUNCTION(Runtime_GetDeoptCount) {
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
   // Functions without a feedback vector have never deoptimized.
-  if (!function->has_feedback_vector()) return Smi::kZero;
+  if (!function->has_feedback_vector()) {
+    return Smi::kZero;
+  }
   return Smi::FromInt(function->feedback_vector()->deopt_count());
 }
 
