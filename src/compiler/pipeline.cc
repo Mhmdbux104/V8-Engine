@@ -519,7 +519,8 @@ class SourcePositionWrapper final : public Reducer {
 class JSGraphReducer final : public GraphReducer {
  public:
   JSGraphReducer(JSGraph* jsgraph, Zone* zone)
-      : GraphReducer(zone, jsgraph->graph(), jsgraph->Dead()) {}
+      : GraphReducer(zone, jsgraph->graph(), jsgraph->common(),
+                     jsgraph->Dead()) {}
   ~JSGraphReducer() final {}
 };
 

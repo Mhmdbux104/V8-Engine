@@ -111,6 +111,8 @@ class V8_EXPORT_PRIVATE NodeProperties final {
   // Safe wrapper to mutate the operator of a node. Checks that the node is
   // currently in a state that satisfies constraints of the new operator.
   static void ChangeOp(Node* node, const Operator* new_op);
+  // Same as before, but skipping the check of the verifier.
+  static void ChangeOpNoCheck(Node* node, const Operator* new_op);
 
   // ---------------------------------------------------------------------------
   // Miscellaneous utilities.

@@ -252,6 +252,10 @@ void NodeProperties::ChangeOp(Node* node, const Operator* new_op) {
   Verifier::VerifyNode(node);
 }
 
+// static
+void NodeProperties::ChangeOpNoCheck(Node* node, const Operator* new_op) {
+  node->set_op(new_op);
+}
 
 // static
 Node* NodeProperties::FindFrameStateBefore(Node* node) {
@@ -267,7 +271,7 @@ Node* NodeProperties::FindFrameStateBefore(Node* node) {
 
 // static
 Node* NodeProperties::FindProjection(Node* node, size_t projection_index) {
-  for (auto use : node->uses()) {
+  for (auto use : node->raw_uses()) {
     if (use->opcode() == IrOpcode::kProjection &&
         ProjectionIndexOf(use->op()) == projection_index) {
       return use;

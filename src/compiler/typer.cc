@@ -348,7 +348,8 @@ void Typer::Run(const NodeVector& roots,
     induction_vars->ChangeToInductionVariablePhis();
   }
   Visitor visitor(this, induction_vars);
-  GraphReducer graph_reducer(zone(), graph());
+  CommonOperatorBuilder common(zone());
+  GraphReducer graph_reducer(zone(), graph(), &common);
   graph_reducer.AddReducer(&visitor);
   for (Node* const root : roots) graph_reducer.ReduceNode(root);
   graph_reducer.ReduceGraph();
@@ -614,6 +615,8 @@ Type* Typer::Visitor::TypeParameter(Node* node) {
 }
 
 Type* Typer::Visitor::TypeOsrValue(Node* node) { return Type::Any(); }
+
+Type* Typer::Visitor::TypeReplacementPlaceholder(Node* node) { UNREACHABLE(); }
 
 Type* Typer::Visitor::TypeRetain(Node* node) {
   UNREACHABLE();
