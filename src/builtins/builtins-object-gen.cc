@@ -609,7 +609,9 @@ TF_BUILTIN(HasProperty, ObjectBuiltinsAssembler) {
   Node* object = Parameter(Descriptor::kObject);
   Node* context = Parameter(Descriptor::kContext);
 
-  Return(HasProperty(object, key, context, Runtime::kHasProperty));
+  Node* bailout_for_proxy = Int32Constant(0);
+  Return(HasProperty(object, key, context, bailout_for_proxy,
+                     Runtime::kHasProperty));
 }
 
 TF_BUILTIN(InstanceOf, ObjectBuiltinsAssembler) {

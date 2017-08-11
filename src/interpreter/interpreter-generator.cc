@@ -2089,7 +2089,8 @@ IGNITION_HANDLER(TestIn, InterpreterAssembler) {
   Node* property = LoadRegister(reg_index);
   Node* object = GetAccumulator();
   Node* context = GetContext();
-  SetAccumulator(HasProperty(object, property, context));
+  Node* bailout_for_proxy = Int32Constant(0);
+  SetAccumulator(HasProperty(object, property, context, bailout_for_proxy));
   Dispatch();
 }
 

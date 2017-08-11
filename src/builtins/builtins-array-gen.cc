@@ -547,7 +547,8 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
 
       // b. Let kPresent be HasProperty(O, Pk).
       // c. ReturnIfAbrupt(kPresent).
-      Node* k_present = HasProperty(o(), p_k, context());
+      Node* bailout_for_proxy = Int32Constant(1);
+      Node* k_present = HasProperty(o(), p_k, context(), bailout_for_proxy);
 
       // d. If kPresent is true, then
       GotoIf(WordNotEqual(k_present, TrueConstant()), &done_element);
