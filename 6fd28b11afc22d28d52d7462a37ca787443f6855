@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eecccb7c_39b6f6ed",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "if you\u0027re not checking input type, then change ReplacementPlaceholder to only have one input/output.",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09bddaa7_7db7b87f",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "let\u0027s simplify this too",
+      "range": {
+        "startLine": 234,
+        "startChar": 10,
+        "endLine": 234,
+        "endChar": 26
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df4243d5_c42faf70",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "nit: spelling",
+      "range": {
+        "startLine": 248,
+        "startChar": 64,
+        "endLine": 248,
+        "endChar": 72
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09c5c47_12b0a8b0",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "why not call set_op directly?",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 1
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa557349_75426ba2",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "why raw_uses?",
+      "range": {
+        "startLine": 274,
+        "startChar": 24,
+        "endLine": 274,
+        "endChar": 32
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ec7e1e_a7911cbd",
+        "filename": "src/compiler/node.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "nit: use_edge",
+      "range": {
+        "startLine": 470,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 21
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102cd23d_68b21ef2",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "let\u0027s add comments to this and raw uses (and useedges) explaining what the difference is.",
+      "range": {
+        "startLine": 185,
+        "startChar": 26,
+        "endLine": 185,
+        "endChar": 30
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1706dbb7_817f2e43",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "remove comment",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 42
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f52924b_28423bda",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "nit: ReplacePlaceholderWithUses",
+      "range": {
+        "startLine": 667,
+        "startChar": 4,
+        "endLine": 667,
+        "endChar": 22
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538fe7a4_bf7c57c9",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "hold on, does this actually work? You\u0027re advancing the iterator, where do you undo all these forward steps?",
+      "range": {
+        "startLine": 675,
+        "startChar": 8,
+        "endLine": 675,
+        "endChar": 33
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8688c27_93897eca",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "nit: ancestor\nbut actually \"ancestor_not_placeholder\" sounds like a boolean, replace with \"non_placeholder_ancestor\"",
+      "range": {
+        "startLine": 677,
+        "startChar": 12,
+        "endLine": 677,
+        "endChar": 20
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a17e792_7821ce25",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "pass this through from pipeline.cc instead of creating a new one",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 23
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edb8bb8b_37d58082",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "nit: lazily",
+      "range": {
+        "startLine": 473,
+        "startChar": 57,
+        "endLine": 473,
+        "endChar": 61
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13962b05_5d0fdabf",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-11T14:57:33Z",
+      "side": 1,
+      "message": "remove since we don\u0027t know what performance is like",
+      "range": {
+        "startLine": 474,
+        "startChar": 13,
+        "endLine": 475,
+        "endChar": 34
+      },
+      "revId": "6fd28b11afc22d28d52d7462a37ca787443f6855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
