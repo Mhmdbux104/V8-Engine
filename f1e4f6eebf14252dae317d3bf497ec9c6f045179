@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b356fbf5_529d7ad4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 8866,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-11T14:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "607f4121_554f2330",
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fae683f3_1fb035a3",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "101e47bb_d989c7f0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 8872,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-11T14:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae683f3_1fb035a3",
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c3cbb39c_45ec64c3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 8883,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-11T14:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938200c4_165ddbfb",
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72351aac_63570559",
         "filename": "test/mjsunit/harmony/private-symbols.js",
         "patchSetId": 12
@@ -67,6 +121,24 @@
       "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dadd643b_619ed154",
+        "filename": "test/mjsunit/harmony/private-symbols.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-11T14:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72351aac_63570559",
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -90,6 +162,30 @@
       "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "842b15a1_33be7525",
+        "filename": "test/mjsunit/harmony/private-symbols.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-11T14:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0adfd573_abc89e0e",
+      "range": {
+        "startLine": 68,
+        "startChar": 40,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
