@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b9b2e45_ea5188f0",
+        "filename": "test/cctest/heap/test-alloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-11T10:06:41Z",
+      "side": 1,
+      "message": "This is now in line with the other components such as compiler or interpreter.",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "fc183d92d45cc2b56f6c8e088a187e0c3b53e2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
