@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d16ef22f_c0f6ba82",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6270,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T13:27:35Z",
+      "side": 1,
+      "message": "Nit: move this into the block above.",
+      "revId": "b6ffccd5e94c7fa0ac36e7e70fe4bb5aa63ddb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0126b16_00754b16",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T13:27:35Z",
+      "side": 1,
+      "message": "Nit: put {} around C++ entities to be consistent with the rest of the text.",
+      "revId": "b6ffccd5e94c7fa0ac36e7e70fe4bb5aa63ddb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

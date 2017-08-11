@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "607f4121_554f2330",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 8866,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T13:27:35Z",
+      "side": 1,
+      "message": "Nit: Move down to where it\u0027s used (if possible).",
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae683f3_1fb035a3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 8872,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T13:27:35Z",
+      "side": 1,
+      "message": "Please remove.",
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938200c4_165ddbfb",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 8883,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T13:27:35Z",
+      "side": 1,
+      "message": "Please remove.",
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72351aac_63570559",
+        "filename": "test/mjsunit/harmony/private-symbols.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T13:27:35Z",
+      "side": 1,
+      "message": "Please wrap line at 80.",
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0adfd573_abc89e0e",
+        "filename": "test/mjsunit/harmony/private-symbols.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-11T13:27:35Z",
+      "side": 1,
+      "message": "This tests [[Get]] but it\u0027s already tested below.",
+      "range": {
+        "startLine": 68,
+        "startChar": 40,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "f1e4f6eebf14252dae317d3bf497ec9c6f045179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
