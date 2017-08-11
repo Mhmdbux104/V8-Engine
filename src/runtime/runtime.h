@@ -636,6 +636,7 @@ namespace internal {
   F(WasmThrowTypeError, 0, 1)          \
   F(WasmThrow, 2, 1)                   \
   F(WasmRethrow, 0, 1)                 \
+  F(WasmGetExceptionTag, 1, 1)         \
   F(WasmSetCaughtExceptionValue, 1, 1) \
   F(WasmRunInterpreter, 3, 1)          \
   F(WasmStackGuard, 0, 1)              \
