@@ -35,8 +35,6 @@
 #include "test/cctest/heap/heap-tester.h"
 #include "test/cctest/heap/heap-utils.h"
 
-using namespace v8::internal;
-
 namespace v8 {
 namespace internal {
 namespace heap {
@@ -203,8 +201,7 @@ namespace {
 // Plain old data class.  Represents a block of allocated memory.
 class Block {
  public:
-  Block(Address base_arg, int size_arg)
-      : base(base_arg), size(size_arg) {}
+  Block(Address base_arg, int size_arg) : base(base_arg), size(size_arg) {}
 
   Address base;
   int size;
