@@ -16,6 +16,24 @@
       "revId": "f61f96c20596d2bf2988a3d089bbb0c71355f61e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d5cfff0_a33c6ad3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-11T07:58:58Z",
+      "side": 1,
+      "message": "This function mimics Scope::DeclareVariable, which does the following:\n\nif (var \u003d\u003d nullptr) {\n  declare it;\n} else if (IsLexicalVariableMode(mode) ||\n           IsLexicalVariableMode(var-\u003emode())) {\n  bool duplicate_allowed \u003d false;\n  if (is_sloppy(language_mode()) \u0026\u0026 is_function_declaration \u0026\u0026\n      var-\u003eis_function()) {\n    duplicate_allowed \u003d whether they\u0027re sloppy block functions and a couple of other conditions;\n  }\n  ...\n}\n\nand this function would essentially need to do the same (maybe some point in the future, but I don\u0027t want to return the error yet).",
+      "parentUuid": "1699fb13_b1b8cedf",
+      "revId": "f61f96c20596d2bf2988a3d089bbb0c71355f61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
