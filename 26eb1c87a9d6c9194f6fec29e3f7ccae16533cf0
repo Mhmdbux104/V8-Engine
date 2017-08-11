@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9912c9d_a187b032",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-11T11:48:43Z",
+      "side": 1,
+      "message": "This is not correct, please undo this part of the change. See the following CLs for details:\n- https://chromium-review.googlesource.com/c/610342\n- https://chromium-review.googlesource.com/c/611990",
+      "range": {
+        "startLine": 414,
+        "startChar": 61,
+        "endLine": 414,
+        "endChar": 64
+      },
+      "revId": "26eb1c87a9d6c9194f6fec29e3f7ccae16533cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
