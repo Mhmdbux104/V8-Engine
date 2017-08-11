@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51b61b6c_9cde8a2d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3086,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-11T18:52:28Z",
+      "side": 1,
+      "message": "Instead of this, and to avoid the re-entering (which makes it harder when reading/debugging), how about adding a BuildCallToRuntimeInternal, which OnEnter/Exit call, and then BuildCallToRuntimeWithContext do the enter/internal/exit sequence?",
+      "revId": "7e64c77aa80187b7af0883ab71efdafac1ad60e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f69f65_51596e03",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-11T18:52:28Z",
+      "side": 1,
+      "message": "BuildOnEnterWasm?",
+      "revId": "7e64c77aa80187b7af0883ab71efdafac1ad60e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3ab03a7_d947c90e",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-11T18:52:28Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be \"OnEnterWasm\" rather?",
+      "revId": "7e64c77aa80187b7af0883ab71efdafac1ad60e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
