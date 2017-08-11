@@ -468,6 +468,11 @@ DEFINE_BOOL(turbo_experimental, false,
 DEFINE_BOOL(turbo_revisit_whole_graph, false,
             "enable revisiting of whole graph for reducers instead of marking "
             "individual nodes for revisit")
+DEFINE_BOOL(turbo_reduction_placeholder, false,
+            "transform a replaced node into a placeholder, to postpone "
+            "updating the edges to its uses, doing it as lazy as possible. "
+            "Needs to be used with the turbo_revisit_whole_graph to have "
+            "possible improvement.")
 
 // Flags to help platform porters
 DEFINE_BOOL(minimal, false,

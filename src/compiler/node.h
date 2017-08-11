@@ -85,6 +85,12 @@ class V8_EXPORT_PRIVATE Node final {
     return *GetInputPtrConst(index);
   }
 
+ private:
+  struct Use;
+
+ public:
+  static void RewindPlaceholderUses(Use* use, Node* new_input);
+
   void ReplaceInput(int index, Node* new_to) {
     BOUNDS_CHECK(index);
     Node** input_ptr = GetInputPtr(index);
@@ -92,6 +98,13 @@ class V8_EXPORT_PRIVATE Node final {
     if (old_to != new_to) {
       Use* use = GetUsePtr(index);
       if (old_to) old_to->RemoveUse(use);
+
+      if (new_to != NULL) {
+        while (new_to->opcode() == IrOpcode::kReplacementPlaceholder) {
+          new_to = new_to->InputAt(0);
+        }
+        DCHECK_NE(new_to->opcode(), IrOpcode::kReplacementPlaceholder);
+      }
       *input_ptr = new_to;
       if (new_to) new_to->AppendUse(use);
     }
@@ -115,6 +128,24 @@ class V8_EXPORT_PRIVATE Node final {
   class Inputs;
   inline Inputs inputs() const;
 
+  class RawUseEdges final {
+   public:
+    typedef Edge value_type;
+
+    class iterator;
+    inline iterator begin() const;
+    inline iterator end() const;
+
+    bool empty() const;
+
+    explicit RawUseEdges(Node* node) : node_(node) {}
+
+   private:
+    Node* node_;
+  };
+
+  RawUseEdges raw_use_edges() { return RawUseEdges(this); }
+
   class UseEdges final {
    public:
     typedef Edge value_type;
@@ -133,7 +164,7 @@ class V8_EXPORT_PRIVATE Node final {
 
   UseEdges use_edges() { return UseEdges(this); }
 
-  class V8_EXPORT_PRIVATE Uses final {
+  class V8_EXPORT_PRIVATE RawUses final {
    public:
     typedef Node* value_type;
 
@@ -143,12 +174,29 @@ class V8_EXPORT_PRIVATE Node final {
 
     bool empty() const;
 
-    explicit Uses(Node* node) : node_(node) {}
+    explicit RawUses(Node* node) : node_(node) {}
 
    private:
     Node* node_;
   };
 
+  RawUses raw_uses() { return RawUses(this); }
+
+  class V8_EXPORT_PRIVATE Uses final {
+   public:
+    typedef Node* value_type;
+
+    class iterator;
+    inline iterator begin();
+    inline iterator end();
+
+    bool empty();
+
+    explicit Uses(Node* node) : node_(node) {}
+
+   private:
+    Node* node_;
+  };
   Uses uses() { return Uses(this); }
 
   // Returns true if {owner} is the user of {this} node.
@@ -165,7 +213,6 @@ class V8_EXPORT_PRIVATE Node final {
   void Print() const;
 
  private:
-  struct Use;
   // Out of line storage for inputs when the number of inputs overflowed the
   // capacity of the inline-allocated space.
   struct OutOfLineInputs {
@@ -375,6 +422,8 @@ class Edge final {
     return index;
   }
 
+  Node::Use* use() const { return use_; }
+
   bool operator==(const Edge& other) { return input_ptr_ == other.input_ptr_; }
   bool operator!=(const Edge& other) { return !(*this == other); }
 
@@ -388,6 +437,7 @@ class Edge final {
   }
 
  private:
+  friend class Node::RawUseEdges::iterator;
   friend class Node::UseEdges::iterator;
   friend class Node::InputEdges;
   friend class Node::InputEdges::iterator;
@@ -543,7 +593,7 @@ Node::Inputs::const_iterator Node::Inputs::end() const {
 Node* Node::Inputs::operator[](int index) const { return input_root_[index]; }
 
 // A forward iterator to visit the uses edges of a node.
-class Node::UseEdges::iterator final {
+class Node::RawUseEdges::iterator final {
  public:
   iterator(const iterator& other)
       : current_(other.current_), next_(other.next_) {}
@@ -557,6 +607,53 @@ class Node::UseEdges::iterator final {
     DCHECK_NOT_NULL(current_);
     current_ = next_;
     next_ = current_ ? current_->next : nullptr;
+    // if (current_) DCHECK_NE(this->current_->from()->opcode(),
+    // IrOpcode::kReplacementPlaceholder);
+    return *this;
+  }
+  iterator operator++(int);
+
+ private:
+  friend class Node::RawUseEdges;
+
+  iterator() : current_(nullptr), next_(nullptr) {}
+
+  explicit iterator(Node* node)
+      : current_(node->first_use_),
+        next_(current_ ? current_->next : nullptr) {}
+
+  Node::Use* current_;
+  Node::Use* next_;
+};
+
+Node::RawUseEdges::iterator Node::RawUseEdges::begin() const {
+  return Node::RawUseEdges::iterator(this->node_);
+}
+
+Node::RawUseEdges::iterator Node::RawUseEdges::end() const {
+  return Node::RawUseEdges::iterator();
+}
+
+// A forward iterator to visit the uses edges of a node.
+class Node::UseEdges::iterator final {
+ public:
+  iterator(const iterator& other)
+      : current_(other.current_), next_(other.next_) {}
+
+  Edge operator*() const { return Edge(current_, current_->input_ptr()); }
+  bool operator==(const iterator& other) const {
+    return current_ == other.current_;
+  }
+  bool operator!=(const iterator& other) const { return !(*this == other); }
+  iterator& operator++() {
+    DCHECK_NOT_NULL(current_);
+
+    current_ = next_;
+    HandlesPlaceholder();
+    next_ = current_ ? current_->next : nullptr;
+    if (current_)
+      DCHECK_NE(this->current_->from()->opcode(),
+                IrOpcode::kReplacementPlaceholder);
     return *this;
   }
   iterator operator++(int);
@@ -566,13 +663,32 @@ class Node::UseEdges::iterator final {
 
   iterator() : current_(nullptr), next_(nullptr) {}
   explicit iterator(Node* node)
-      : current_(node->first_use_),
-        next_(current_ ? current_->next : nullptr) {}
+      : current_(node->first_use_), next_(current_ ? current_->next : nullptr) {
+    HandlesPlaceholder();
+    next_ = current_ ? current_->next : nullptr;
+  }
+  void HandlesPlaceholder() {
+    while (current_ &&
+           current_->from()->opcode() == IrOpcode::kReplacementPlaceholder) {
+      Node* placeholder = current_->from();
+      while (current_->next && current_->next->from() == placeholder) {
+        current_ = current_->next;
+      }  // TODO(alexandret) bad because not parent...
+      Node* ancester_not_placeholder = *(current_->input_ptr());
+      while (ancester_not_placeholder->opcode() ==
+             IrOpcode::kReplacementPlaceholder) {
+        ancester_not_placeholder = ancester_not_placeholder->InputAt(0);
+      }
+      DCHECK_EQ(ancester_not_placeholder, *(current_->input_ptr()));
+      Node::RewindPlaceholderUses(current_, ancester_not_placeholder);
+      current_ = current_->next;
+      placeholder->Kill();
+    }
+  }
 
   Node::Use* current_;
   Node::Use* next_;
 };
-
 
 Node::UseEdges::iterator Node::UseEdges::begin() const {
   return Node::UseEdges::iterator(this->node_);
@@ -585,7 +701,7 @@ Node::UseEdges::iterator Node::UseEdges::end() const {
 
 
 // A forward iterator to visit the uses of a node.
-class Node::Uses::const_iterator final {
+class Node::RawUses::const_iterator final {
  public:
   typedef std::forward_iterator_tag iterator_category;
   typedef int difference_type;
@@ -623,7 +739,7 @@ class Node::Uses::const_iterator final {
   const_iterator operator++(int);
 
  private:
-  friend class Node::Uses;
+  friend class Node::RawUses;
 
   const_iterator() : current_(nullptr) {}
   explicit const_iterator(Node* node)
@@ -641,13 +757,81 @@ class Node::Uses::const_iterator final {
 #endif
 };
 
-
-Node::Uses::const_iterator Node::Uses::begin() const {
+Node::RawUses::const_iterator Node::RawUses::begin() const {
   return const_iterator(this->node_);
 }
 
+Node::RawUses::const_iterator Node::RawUses::end() const {
+  return const_iterator();
+}
 
-Node::Uses::const_iterator Node::Uses::end() const { return const_iterator(); }
+// A forward iterator to visit the uses of a node.
+class Node::Uses::iterator final {
+ public:
+  typedef std::forward_iterator_tag iterator_category;
+  typedef int difference_type;
+  typedef Node* value_type;
+  typedef Node** pointer;
+  typedef Node*& reference;
+
+  iterator(const iterator& other)
+      : current_(other.current_), next_(other.next_) {}
+
+  Node* operator*() const { return current_->from(); }
+  bool operator==(const iterator& other) const {
+    return other.current_ == current_;
+  }
+  bool operator!=(const iterator& other) const {
+    return other.current_ != current_;
+  }
+  iterator& operator++() {
+    DCHECK_NOT_NULL(current_);
+    current_ = next_;
+
+    HandlesPlaceholder();
+    next_ = current_ ? current_->next : nullptr;
+    if (current_)
+      DCHECK_NE(this->current_->from()->opcode(),
+                IrOpcode::kReplacementPlaceholder);
+    return *this;
+  }
+  iterator operator++(int);
+
+ private:
+  friend class Node::Uses;
+
+  iterator() : current_(nullptr) {}
+  explicit iterator(Node* node)
+      : current_(node->first_use_), next_(current_ ? current_->next : nullptr) {
+    HandlesPlaceholder();
+    next_ = current_ ? current_->next : nullptr;
+  }
+
+  void HandlesPlaceholder() {
+    while (current_ &&
+           current_->from()->opcode() == IrOpcode::kReplacementPlaceholder) {
+      Node* placeholder = current_->from();
+      while (current_->next && current_->next->from() == placeholder) {
+        current_ = current_->next;
+      }
+      Node* ancester_not_placeholder = *(current_->input_ptr());
+      while (ancester_not_placeholder->opcode() ==
+             IrOpcode::kReplacementPlaceholder) {
+        ancester_not_placeholder = ancester_not_placeholder->InputAt(0);
+      }
+      // DCHECK_EQ(ancester_not_placeholder, *(current_->input_ptr()));
+      Node::RewindPlaceholderUses(current_, ancester_not_placeholder);
+      current_ = current_->next;
+      placeholder->Kill();
+    }
+  }
+  Node::Use* current_;
+  Node::Use* next_;
+};
+
+Node::Uses::iterator Node::Uses::begin() { return iterator(this->node_); }
+
+Node::Uses::iterator Node::Uses::end() { return iterator(); }
 
 }  // namespace compiler
 }  // namespace internal

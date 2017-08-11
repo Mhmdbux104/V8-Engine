@@ -447,7 +447,6 @@ void wasm::UpdateDispatchTables(Isolate* isolate,
   }
 }
 
-
 void wasm::TableSet(ErrorThrower* thrower, Isolate* isolate,
                     Handle<WasmTableObject> table, int64_t index,
                     Handle<JSFunction> function) {

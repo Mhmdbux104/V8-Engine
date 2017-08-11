@@ -461,10 +461,10 @@ namespace internal {
   F(PromiseStatus, 1, 1)                    \
   F(ReportPromiseReject, 2, 1)
 
-#define FOR_EACH_INTRINSIC_PROXY(F)     \
-  F(IsJSProxy, 1, 1)                    \
-  F(JSProxyGetTarget, 1, 1)             \
-  F(JSProxyGetHandler, 1, 1)            \
+#define FOR_EACH_INTRINSIC_PROXY(F) \
+  F(IsJSProxy, 1, 1)                \
+  F(JSProxyGetTarget, 1, 1)         \
+  F(JSProxyGetHandler, 1, 1)        \
   F(JSProxyRevoke, 1, 1)
 
 #define FOR_EACH_INTRINSIC_REGEXP(F)                \
