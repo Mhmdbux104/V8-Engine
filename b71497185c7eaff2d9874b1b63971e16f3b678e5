@@ -507,6 +507,30 @@
     },
     {
       "key": {
+        "uuid": "7bcc8698_53053e89",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5516,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-11T12:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2cdef72_fe8d719c",
+      "range": {
+        "startLine": 5516,
+        "startChar": 14,
+        "endLine": 5516,
+        "endChar": 19
+      },
+      "revId": "b71497185c7eaff2d9874b1b63971e16f3b678e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7718569_4a440898",
         "filename": "src/objects.h",
         "patchSetId": 8
