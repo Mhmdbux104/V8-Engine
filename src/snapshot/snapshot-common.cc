@@ -19,7 +19,7 @@ namespace v8 {
 namespace internal {
 
 #ifdef DEBUG
-bool Snapshot::SnapshotIsValid(v8::StartupData* snapshot_blob) {
+bool Snapshot::SnapshotIsValid(const v8::StartupData* snapshot_blob) {
   return Snapshot::ExtractNumContexts(snapshot_blob) > 0;
 }
 #endif  // DEBUG
@@ -40,8 +40,11 @@ bool Snapshot::Initialize(Isolate* isolate) {
 
   const v8::StartupData* blob = isolate->snapshot_blob();
   Vector<const byte> startup_data = ExtractStartupData(blob);
-  SnapshotData snapshot_data(startup_data);
-  StartupDeserializer deserializer(&snapshot_data);
+  SnapshotData startup_snapshot_data(startup_data);
+  Vector<const byte> builtin_data = ExtractBuiltinData(blob);
+  SnapshotData builtin_snapshot_data(builtin_data);
+  StartupDeserializer deserializer(&startup_snapshot_data,
+                                   &builtin_snapshot_data);
   deserializer.SetRehashability(ExtractRehashability(blob));
   bool success = isolate->Init(&deserializer);
   if (FLAG_profile_deserialization) {
@@ -82,11 +85,15 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
 }
 
 void ProfileDeserialization(const SnapshotData* startup_snapshot,
+                            const SnapshotData* builtin_snapshot,
                             const List<SnapshotData*>* context_snapshots) {
   if (FLAG_profile_deserialization) {
     int startup_total = 0;
     PrintF("Deserialization will reserve:\n");
     for (const auto& reservation : startup_snapshot->Reservations()) {
+      startup_total += reservation.chunk_size();
+    }
+    for (const auto& reservation : builtin_snapshot->Reservations()) {
       startup_total += reservation.chunk_size();
     }
     PrintF("%10d bytes per isolate\n", startup_total);
@@ -101,23 +108,26 @@ void ProfileDeserialization(const SnapshotData* startup_snapshot,
 }
 
 v8::StartupData Snapshot::CreateSnapshotBlob(
-    const SnapshotData* startup_snapshot,
+    const SnapshotData* startup_snapshot, const SnapshotData* builtin_snapshot,
     const List<SnapshotData*>* context_snapshots, bool can_be_rehashed) {
   int num_contexts = context_snapshots->length();
   int startup_snapshot_offset = StartupSnapshotOffset(num_contexts);
   int total_length = startup_snapshot_offset;
   total_length += startup_snapshot->RawData().length();
+  total_length += builtin_snapshot->RawData().length();
   for (const auto& context_snapshot : *context_snapshots) {
     total_length += context_snapshot->RawData().length();
   }
 
-  ProfileDeserialization(startup_snapshot, context_snapshots);
+  ProfileDeserialization(startup_snapshot, builtin_snapshot, context_snapshots);
 
   char* data = new char[total_length];
   memcpy(data + kNumberOfContextsOffset, &num_contexts, kInt32Size);
   int rehashability = can_be_rehashed ? 1 : 0;
   memcpy(data + kRehashabilityOffset, &rehashability, kInt32Size);
-  int payload_offset = StartupSnapshotOffset(num_contexts);
+
+  // Startup snapshot (isolate-specific data).
+  int payload_offset = startup_snapshot_offset;
   int payload_length = startup_snapshot->RawData().length();
   memcpy(data + payload_offset, startup_snapshot->RawData().start(),
          payload_length);
@@ -126,6 +136,18 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
            payload_length);
   }
   payload_offset += payload_length;
+
+  // Builtins.
+  memcpy(data + kBuiltinOffsetOffset, &payload_offset, kInt32Size);
+  payload_length = builtin_snapshot->RawData().length();
+  memcpy(data + payload_offset, builtin_snapshot->RawData().start(),
+         payload_length);
+  if (FLAG_profile_deserialization) {
+    PrintF("%10d bytes for builtins\n", payload_length);
+  }
+  payload_offset += payload_length;
+
+  // Partial snapshots (context-specific data).
   for (int i = 0; i < num_contexts; i++) {
     memcpy(data + ContextSnapshotOffsetOffset(i), &payload_offset, kInt32Size);
     SnapshotData* context_snapshot = context_snapshots->at(i);
@@ -139,6 +161,7 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
   }
 
   v8::StartupData result = {data, total_length};
+  DCHECK_EQ(total_length, payload_offset);
   return result;
 }
 
@@ -160,14 +183,30 @@ Vector<const byte> Snapshot::ExtractStartupData(const v8::StartupData* data) {
   int num_contexts = ExtractNumContexts(data);
   int startup_offset = StartupSnapshotOffset(num_contexts);
   CHECK_LT(startup_offset, data->raw_size);
-  int first_context_offset;
-  memcpy(&first_context_offset, data->data + ContextSnapshotOffsetOffset(0),
-         kInt32Size);
-  CHECK_LT(first_context_offset, data->raw_size);
-  int startup_length = first_context_offset - startup_offset;
+  int builtin_offset;
+  memcpy(&builtin_offset, data->data + kBuiltinOffsetOffset, kInt32Size);
+  CHECK_LT(builtin_offset, data->raw_size);
+  int startup_length = builtin_offset - startup_offset;
   const byte* startup_data =
       reinterpret_cast<const byte*>(data->data + startup_offset);
   return Vector<const byte>(startup_data, startup_length);
+}
+
+Vector<const byte> Snapshot::ExtractBuiltinData(const v8::StartupData* data) {
+  DCHECK(SnapshotIsValid(data));
+
+  int from_offset;
+  memcpy(&from_offset, data->data + kBuiltinOffsetOffset, kInt32Size);
+  CHECK_LT(from_offset, data->raw_size);
+
+  int to_offset;
+  memcpy(&to_offset, data->data + ContextSnapshotOffsetOffset(0), kInt32Size);
+  CHECK_LT(to_offset, data->raw_size);
+
+  int length = to_offset - from_offset;
+  const byte* builtin_data =
+      reinterpret_cast<const byte*>(data->data + from_offset);
+  return Vector<const byte>(builtin_data, length);
 }
 
 Vector<const byte> Snapshot::ExtractContextData(const v8::StartupData* data,
