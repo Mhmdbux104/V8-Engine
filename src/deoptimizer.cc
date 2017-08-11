@@ -247,6 +247,8 @@ void Deoptimizer::DeoptimizeMarkedCodeForContext(Context* context) {
         code->set_deopt_already_counted(true);
       }
 
+      function->feedback_vector()->set_profiler_ticks(0);
+
       function->set_code(function->shared()->code());
 
       if (FLAG_trace_deopt) {
@@ -517,6 +519,7 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction* function,
       function->feedback_vector()->increment_deopt_count();
     }
   }
+  function->feedback_vector()->set_profiler_ticks(0);
   if (compiled_code_->kind() == Code::OPTIMIZED_FUNCTION) {
     compiled_code_->set_deopt_already_counted(true);
     PROFILE(isolate_,
