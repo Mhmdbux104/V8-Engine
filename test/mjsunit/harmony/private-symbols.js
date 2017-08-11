@@ -28,7 +28,7 @@ for (var key in object2) assertUnreachable();
 
 // Private symbols must never leak to proxy traps.
 
-var proxy = new Proxy({}, new Proxy({}, {get() {return () => {throw 666}}}));
+var proxy = new Proxy({}, new Proxy({}, {get() {return () => {throw new Error()}}}));
 var object = {__proto__: proxy};
 
 // [[Set]]
@@ -65,6 +65,7 @@ assertFalse(Object.prototype.hasOwnProperty.call(object, symbol));
 assertFalse(symbol in proxy);
 assertFalse(Reflect.has(proxy, symbol));
 assertFalse(symbol in object);
+assertEquals(object[symbol], undefined);
 assertFalse(Reflect.has(object, symbol));
 
 // [[Get]]

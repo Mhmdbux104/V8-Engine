@@ -25,8 +25,9 @@ Node* ForInBuiltinsAssembler::ForInFilter(Node* key, Node* object,
 
   VARIABLE(var_result, MachineRepresentation::kTagged, key);
 
-  Node* has_property =
-      HasProperty(object, key, context, Runtime::kForInHasProperty);
+  Node* bailout_for_proxy = Int32Constant(1);
+  Node* has_property = HasProperty(object, key, context, bailout_for_proxy,
+                                   Runtime::kForInHasProperty);
 
   Label end(this);
   GotoIf(WordEqual(has_property, BooleanConstant(true)), &end);
