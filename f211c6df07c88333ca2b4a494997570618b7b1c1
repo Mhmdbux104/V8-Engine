@@ -22,6 +22,30 @@
       "revId": "f211c6df07c88333ca2b4a494997570618b7b1c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc6f580_d3488097",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-11T08:18:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c43494_835cfc2e",
+      "range": {
+        "startLine": 1661,
+        "startChar": 10,
+        "endLine": 1661,
+        "endChar": 54
+      },
+      "revId": "f211c6df07c88333ca2b4a494997570618b7b1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
