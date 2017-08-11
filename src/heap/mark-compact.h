@@ -432,8 +432,8 @@ class MinorMarkCompactCollector final : public MarkCompactCollectorBase {
   friend class YoungGenerationMarkingVisitor;
 };
 
-class MajorMarkingState final
-    : public MarkingStateBase<MajorMarkingState, AccessMode::ATOMIC> {
+class MajorAtomicMarkingState final
+    : public MarkingStateBase<MajorAtomicMarkingState, AccessMode::ATOMIC> {
  public:
   Bitmap* bitmap(const MemoryChunk* chunk) const {
     return Bitmap::FromAddress(chunk->address() + MemoryChunk::kHeaderSize);
@@ -477,6 +477,128 @@ class MajorNonAtomicMarkingState final
   }
 };
 
+class MajorMarkingState {
+ public:
+  V8_INLINE MarkBit MarkBitFrom(HeapObject* obj) {
+    return MarkBitFrom(MemoryChunk::FromAddress(obj->address()),
+                       obj->address());
+  }
+
+  V8_INLINE MarkBit MarkBitFrom(MemoryChunk* p, Address addr) {
+    return bitmap(p)->MarkBitFromIndex(p->AddressToMarkbitIndex(addr));
+  }
+
+  Marking::ObjectColor Color(HeapObject* obj) {
+    return Marking::Color(MarkBitFrom(obj));
+  }
+
+  V8_INLINE bool IsImpossible(HeapObject* obj) {
+    return FLAG_concurrent_marking
+               ? Marking::IsImpossible<AccessMode::ATOMIC>(MarkBitFrom(obj))
+               : Marking::IsImpossible<AccessMode::NON_ATOMIC>(
+                     MarkBitFrom(obj));
+  }
+
+  V8_INLINE bool IsBlack(HeapObject* obj) {
+    return FLAG_concurrent_marking
+               ? Marking::IsBlack<AccessMode::ATOMIC>(MarkBitFrom(obj))
+               : Marking::IsBlack<AccessMode::NON_ATOMIC>(MarkBitFrom(obj));
+  }
+
+  V8_INLINE bool IsWhite(HeapObject* obj) {
+    return FLAG_concurrent_marking
+               ? Marking::IsWhite<AccessMode::ATOMIC>(MarkBitFrom(obj))
+               : Marking::IsWhite<AccessMode::NON_ATOMIC>(MarkBitFrom(obj));
+  }
+
+  V8_INLINE bool IsGrey(HeapObject* obj) {
+    return FLAG_concurrent_marking
+               ? Marking::IsGrey<AccessMode::ATOMIC>(MarkBitFrom(obj))
+               : Marking::IsGrey<AccessMode::NON_ATOMIC>(MarkBitFrom(obj));
+  }
+
+  V8_INLINE bool IsBlackOrGrey(HeapObject* obj) {
+    return FLAG_concurrent_marking
+               ? Marking::IsBlackOrGrey<AccessMode::ATOMIC>(MarkBitFrom(obj))
+               : Marking::IsBlackOrGrey<AccessMode::NON_ATOMIC>(
+                     MarkBitFrom(obj));
+  }
+
+  V8_INLINE bool BlackToGrey(HeapObject* obj) {
+    MemoryChunk* p = MemoryChunk::FromAddress(obj->address());
+    MarkBit markbit = MarkBitFrom(p, obj->address());
+    if (FLAG_concurrent_marking) {
+      UNREACHABLE();
+      return true;
+    } else {
+      if (!Marking::BlackToGrey<AccessMode::NON_ATOMIC>(markbit)) return false;
+      IncrementLiveBytes(p, -obj->Size());
+      return true;
+    }
+  }
+
+  V8_INLINE bool WhiteToGrey(HeapObject* obj) {
+    return FLAG_concurrent_marking
+               ? Marking::WhiteToGrey<AccessMode::ATOMIC>(MarkBitFrom(obj))
+               : Marking::WhiteToGrey<AccessMode::NON_ATOMIC>(MarkBitFrom(obj));
+  }
+
+  V8_INLINE bool WhiteToBlack(HeapObject* obj) {
+    return WhiteToGrey(obj) && GreyToBlack(obj);
+  }
+
+  V8_INLINE bool GreyToBlack(HeapObject* obj) {
+    MemoryChunk* p = MemoryChunk::FromAddress(obj->address());
+    MarkBit markbit = MarkBitFrom(p, obj->address());
+    if (FLAG_concurrent_marking) {
+      if (!Marking::GreyToBlack<AccessMode::ATOMIC>(markbit)) return false;
+      IncrementLiveBytes(p, obj->Size());
+      return true;
+    } else {
+      if (!Marking::GreyToBlack<AccessMode::NON_ATOMIC>(markbit)) return false;
+      IncrementLiveBytes(p, obj->Size());
+      return true;
+    }
+  }
+
+  void ClearLiveness(MemoryChunk* chunk) {
+    bitmap(chunk)->Clear();
+    SetLiveBytes(chunk, 0);
+  }
+
+  Bitmap* bitmap(const MemoryChunk* chunk) const {
+    return Bitmap::FromAddress(chunk->address() + MemoryChunk::kHeaderSize);
+  }
+
+  void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
+    if (FLAG_concurrent_marking) {
+      reinterpret_cast<base::AtomicNumber<intptr_t>*>(&chunk->live_byte_count_)
+          ->Increment(by);
+    } else {
+      chunk->live_byte_count_ += by;
+    }
+  }
+
+  intptr_t live_bytes(MemoryChunk* chunk) const {
+    if (FLAG_concurrent_marking) {
+      return reinterpret_cast<base::AtomicNumber<intptr_t>*>(
+                 &chunk->live_byte_count_)
+          ->Value();
+    } else {
+      return chunk->live_byte_count_;
+    }
+  }
+
+  void SetLiveBytes(MemoryChunk* chunk, intptr_t value) {
+    if (FLAG_concurrent_marking) {
+      reinterpret_cast<base::AtomicNumber<intptr_t>*>(&chunk->live_byte_count_)
+          ->SetValue(value);
+    } else {
+      chunk->live_byte_count_ = value;
+    }
+  }
+};
+
 // Weak objects encountered during marking.
 struct WeakObjects {
   Worklist<WeakCell*, 64> weak_cells;
@@ -486,13 +608,9 @@ struct WeakObjects {
 // Collector for young and old generation.
 class MarkCompactCollector final : public MarkCompactCollectorBase {
  public:
-#ifdef V8_CONCURRENT_MARKING
-  using MarkingState = MajorMarkingState;
-#else
-  using MarkingState = MajorNonAtomicMarkingState;
-#endif
   using NonAtomicMarkingState = MajorNonAtomicMarkingState;
-  using AtomicMarkingState = MajorMarkingState;
+  using AtomicMarkingState = MajorAtomicMarkingState;
+  using MarkingState = MajorMarkingState;
 
   static const int kMainThread = 0;
   // Wrapper for the shared and bailout worklists.
