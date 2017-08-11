@@ -109,7 +109,7 @@ void RecordWriteDescriptor::InitializePlatformIndependent(
 
 void RecordWriteDescriptor::InitializePlatformSpecific(
     CallInterfaceDescriptorData* data) {
-  DefaultInitializePlatformSpecific(data, kParameterCount);
+  CustomInitializePlatformSpecific(data, kParameterCount);
 }
 
 void LoadDescriptor::InitializePlatformIndependent(

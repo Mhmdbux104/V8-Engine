@@ -189,7 +189,8 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     // Does not ever try to allocate space on our heap.
     kNoAllocate = 1u << 8,
     // Push argument count as part of function prologue.
-    kPushArgumentCount = 1u << 9
+    kPushArgumentCount = 1u << 9,
+    kOnlyUseParametersForRegisterAllocation = 1u << 10,
   };
   typedef base::Flags<Flag> Flags;
 
@@ -254,6 +255,10 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   bool PushArgumentCount() const { return flags() & kPushArgumentCount; }
   bool InitializeRootRegister() const {
     return flags() & kInitializeRootRegister;
+  }
+
+  bool OnlyUseParametersForRegisterAllocation() const {
+    return flags() & kOnlyUseParametersForRegisterAllocation;
   }
 
   LinkageLocation GetReturnLocation(size_t index) const {

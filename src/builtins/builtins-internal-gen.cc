@@ -261,7 +261,8 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
     }
   }
 
-  void InsertToStoreBufferAndGoto(Node* isolate, Node* slot, Label* next) {
+  void InsertToStoreBufferAndGoto(Node* isolate, Node* slot, Label* next,
+                                  Label* next_restore) {
     Node* store_buffer_top_addr =
         ExternalConstant(ExternalReference::store_buffer_top(this->isolate()));
     Node* store_buffer_top =
@@ -281,11 +282,51 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
 
     BIND(&overflow);
     {
+      SaveCallerRegisters();
       Node* function = ExternalConstant(
           ExternalReference::store_buffer_overflow_function(this->isolate()));
       CallCFunction1(MachineType::Int32(), MachineType::Pointer(), function,
                      isolate);
-      Goto(next);
+      Goto(next_restore);
+    }
+  }
+
+  void CallIncrementalWriteBarrierAndGoto(Node* isolate, Node* object,
+                                          Node* slot, Node* value, Label* next,
+                                          Label* next_restore) {
+    Label call_incremental_wb(this);
+
+#ifndef V8_CONCURRENT_MARKING
+    GotoIfNotBlack(object, next);
+#endif
+
+    // There are two cases we need to call incremental write barrier.
+    // 1) value_is_white
+    GotoIf(IsWhite(value), &call_incremental_wb);
+
+    // 2) is_compacting && value_in_EC && obj_isnt_skip
+    // is_compacting = true when is_marking = true
+    GotoIfNot(IsPageFlagSet(value, MemoryChunk::kEvacuationCandidateMask),
+              next);
+    GotoIf(
+        IsPageFlagSet(object, MemoryChunk::kSkipEvacuationSlotsRecordingMask),
+        next);
+
+    Goto(&call_incremental_wb);
+
+    BIND(&call_incremental_wb);
+    {
+      if (next != next_restore) {
+        // Apparently, we didn't overflow for store buffer call.
+        SaveCallerRegisters();
+      }
+      Node* function = ExternalConstant(
+          ExternalReference::incremental_marking_record_write_function(
+              this->isolate()));
+      CallCFunction3(MachineType::Int32(), MachineType::Pointer(),
+                     MachineType::Pointer(), MachineType::Pointer(), function,
+                     object, slot, isolate);
+      Goto(next_restore);
     }
   }
 };
@@ -295,11 +336,11 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
   Node* slot = Parameter(Descriptor::kSlot);
   Node* isolate = Parameter(Descriptor::kIsolate);
   Node* value;
-  Node* function;
 
   Label test_old_to_new_flags(this);
   Label store_buffer_exit(this), store_buffer_incremental_wb(this);
-  Label incremental_wb(this);
+  Label incremental_wb(this), incremental_wb_restore(this);
+  Label restore(this);
   Label exit(this);
 
   // When incremental marking is not on, we skip cross generation pointer
@@ -327,43 +368,30 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
   }
 
   BIND(&store_buffer_exit);
-  { InsertToStoreBufferAndGoto(isolate, slot, &exit); }
+  { InsertToStoreBufferAndGoto(isolate, slot, &exit, &restore); }
 
   BIND(&store_buffer_incremental_wb);
-  { InsertToStoreBufferAndGoto(isolate, slot, &incremental_wb); }
+  {
+    InsertToStoreBufferAndGoto(isolate, slot, &incremental_wb,
+                               &incremental_wb_restore);
+  }
+
+  BIND(&incremental_wb_restore);
+  {
+    CallIncrementalWriteBarrierAndGoto(isolate, object, slot, value, &restore,
+                                       &restore);
+  }
 
   BIND(&incremental_wb);
   {
-    Label call_incremental_wb(this);
+    CallIncrementalWriteBarrierAndGoto(isolate, object, slot, value, &exit,
+                                       &restore);
+  }
 
-#ifndef V8_CONCURRENT_MARKING
-    GotoIfNotBlack(object, &exit);
-#endif
-
-    // There are two cases we need to call incremental write barrier.
-    // 1) value_is_white
-    GotoIf(IsWhite(value), &call_incremental_wb);
-
-    // 2) is_compacting && value_in_EC && obj_isnt_skip
-    // is_compacting = true when is_marking = true
-    GotoIfNot(IsPageFlagSet(value, MemoryChunk::kEvacuationCandidateMask),
-              &exit);
-    GotoIf(
-        IsPageFlagSet(object, MemoryChunk::kSkipEvacuationSlotsRecordingMask),
-        &exit);
-
-    Goto(&call_incremental_wb);
-
-    BIND(&call_incremental_wb);
-    {
-      function = ExternalConstant(
-          ExternalReference::incremental_marking_record_write_function(
-              this->isolate()));
-      CallCFunction3(MachineType::Int32(), MachineType::Pointer(),
-                     MachineType::Pointer(), MachineType::Pointer(), function,
-                     object, slot, isolate);
-      Goto(&exit);
-    }
+  BIND(&restore);
+  {
+    RestoreCallerRegisters();
+    Goto(&exit);
   }
 
   BIND(&exit);

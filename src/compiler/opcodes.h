@@ -65,6 +65,7 @@
   V(ObjectId)               \
   V(TypedObjectState)       \
   V(Call)                   \
+  V(CallSave)               \
   V(Parameter)              \
   V(OsrValue)               \
   V(LoopExit)               \
@@ -508,6 +509,8 @@
   MACHINE_FLOAT64_BINOP_LIST(V) \
   MACHINE_FLOAT64_UNOP_LIST(V)  \
   V(DebugBreak)                 \
+  V(SaveCallerRegisters)        \
+  V(RestoreCallerRegisters)     \
   V(Comment)                    \
   V(Load)                       \
   V(Store)                      \

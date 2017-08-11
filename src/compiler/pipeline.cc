@@ -1895,6 +1895,13 @@ bool Pipeline::AllocateRegistersForTesting(const RegisterConfiguration* config,
   return !data.compilation_failed();
 }
 
+static const int kAllocatableGeneralCodes[] = {
+    Register::kCode_rax, Register::kCode_rbx, Register::kCode_rdx,
+    Register::kCode_rcx, Register::kCode_rsi, Register::kCode_rdi,
+    Register::kCode_r8,  Register::kCode_r9,  Register::kCode_r11,
+    Register::kCode_r12, Register::kCode_r14, Register::kCode_r15,
+};
+
 bool PipelineImpl::ScheduleAndSelectInstructions(Linkage* linkage,
                                                  bool trim_graph) {
   CallDescriptor* call_descriptor = linkage->GetIncomingDescriptor();
@@ -1970,8 +1977,36 @@ bool PipelineImpl::ScheduleAndSelectInstructions(Linkage* linkage,
   bool run_verifier = FLAG_turbo_verify_allocation;
 
   // Allocate registers.
+
+#if V8_TARGET_ARCH_X64
+  if (call_descriptor->OnlyUseParametersForRegisterAllocation()) {
+#define small
+#ifdef small
+    int num = 4;
+    int* arr = new int[num];
+    arr[0] = rdx.code();
+    arr[1] = rcx.code();
+    arr[2] = rsi.code();
+    arr[3] = rdi.code();
+    AllocateRegisters(
+        RegisterConfiguration::CustomAllocatableRegisters(arr, num),
+        call_descriptor, run_verifier);
+    (void)kAllocatableGeneralCodes;
+#else
+    AllocateRegisters(
+        RegisterConfiguration::CustomAllocatableRegisters(
+            kAllocatableGeneralCodes, arraysize(kAllocatableGeneralCodes)),
+        call_descriptor, run_verifier);
+#endif
+#undef small
+  } else {
+    AllocateRegisters(RegisterConfiguration::Default(), call_descriptor,
+                      run_verifier);
+  }
+#else
   AllocateRegisters(RegisterConfiguration::Default(), call_descriptor,
                     run_verifier);
+#endif
   Run<FrameElisionPhase>();
   if (data->compilation_failed()) {
     info()->AbortOptimization(kNotEnoughVirtualRegistersRegalloc);

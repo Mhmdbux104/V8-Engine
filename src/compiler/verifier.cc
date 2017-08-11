@@ -518,6 +518,7 @@ void Verifier::Visitor::Check(Node* node) {
       // TODO(jarin): what are the constraints on these?
       break;
     case IrOpcode::kCall:
+    case IrOpcode::kCallSave:
       // TODO(rossberg): what are the constraints on these?
       break;
     case IrOpcode::kTailCall:
@@ -767,6 +768,8 @@ void Verifier::Visitor::Check(Node* node) {
       CheckNotTyped(node);
       break;
 
+    case IrOpcode::kSaveCallerRegisters:
+    case IrOpcode::kRestoreCallerRegisters:
     case IrOpcode::kComment:
     case IrOpcode::kDebugBreak:
     case IrOpcode::kRetain:
