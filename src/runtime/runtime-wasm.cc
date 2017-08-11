@@ -178,15 +178,15 @@ RUNTIME_FUNCTION(Runtime_WasmSetCaughtExceptionValue) {
   return exception;
 }
 
-RUNTIME_FUNCTION(Runtime_SetThreadInWasm) {
-  trap_handler::SetThreadInWasm();
+RUNTIME_FUNCTION(Runtime_OnEnterWasm) {
   if (!isolate->counters()->wasm_execution_time()->Running()) {
     isolate->counters()->wasm_execution_time()->Start();
   }
+  trap_handler::SetThreadInWasm();
   return isolate->heap()->undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_ClearThreadInWasm) {
+RUNTIME_FUNCTION(Runtime_OnExitWasm) {
   trap_handler::ClearThreadInWasm();
   if (isolate->counters()->wasm_execution_time()->Running()) {
     isolate->counters()->wasm_execution_time()->Stop();
