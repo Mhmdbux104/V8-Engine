@@ -698,6 +698,7 @@ class MemoryChunk {
 
   friend class ConcurrentMarkingState;
   friend class IncrementalAtomicMarkingState;
+  friend class IncrementalMarkingState;
   friend class IncrementalNonAtomicMarkingState;
   friend class MajorNonAtomicMarkingState;
   friend class MemoryAllocator;
