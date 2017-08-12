@@ -52,6 +52,11 @@ class ElementsAccessor {
 
   virtual Handle<Object> Get(Handle<JSObject> holder, uint32_t entry) = 0;
 
+  virtual Handle<Object> GetElement(Handle<JSObject> holder, uint32_t index) {
+    return Get(holder, GetEntryForIndex(holder->GetIsolate(), *holder,
+                                        holder->elements(), index));
+  }
+
   virtual PropertyDetails GetDetails(JSObject* holder, uint32_t entry) = 0;
   virtual bool HasAccessors(JSObject* holder) = 0;
   virtual uint32_t NumberOfElements(JSObject* holder) = 0;
