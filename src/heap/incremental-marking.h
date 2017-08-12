@@ -22,6 +22,26 @@ class PagedSpace;
 
 enum class StepOrigin { kV8, kTask };
 
+class IncrementalMarkingState final
+    : public MarkingStateBase<IncrementalMarkingState, AccessMode::ATOMIC> {
+ public:
+  Bitmap* bitmap(const MemoryChunk* chunk) const {
+    return Bitmap::FromAddress(chunk->address() + MemoryChunk::kHeaderSize);
+  }
+
+  void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
+    chunk->live_byte_count_ += by;
+  }
+
+  intptr_t live_bytes(MemoryChunk* chunk) const {
+    return chunk->live_byte_count_;
+  }
+
+  void SetLiveBytes(MemoryChunk* chunk, intptr_t value) {
+    chunk->live_byte_count_ = value;
+  }
+};
+
 class IncrementalAtomicMarkingState final
     : public MarkingStateBase<IncrementalAtomicMarkingState,
                               AccessMode::ATOMIC> {
@@ -78,11 +98,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
 
   enum GCRequestType { NONE, COMPLETE_MARKING, FINALIZATION };
 
-#ifdef V8_CONCURRENT_MARKING
-  using MarkingState = IncrementalAtomicMarkingState;
-#else
-  using MarkingState = IncrementalNonAtomicMarkingState;
-#endif
+  using MarkingState = IncrementalMarkingState;
   using AtomicMarkingState = IncrementalAtomicMarkingState;
   using NonAtomicMarkingState = IncrementalNonAtomicMarkingState;
 
@@ -228,11 +244,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   static const intptr_t kActivationThreshold = 0;
 #endif
 
-#ifdef V8_CONCURRENT_MARKING
   static const AccessMode kAtomicity = AccessMode::ATOMIC;
-#else
-  static const AccessMode kAtomicity = AccessMode::NON_ATOMIC;
-#endif
 
   void FinalizeSweeping();
 
