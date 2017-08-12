@@ -700,7 +700,8 @@ class MemoryChunk {
   friend class MinorMarkingState;
   friend class MinorNonAtomicMarkingState;
   friend class MajorMarkingState;
-  friend class MajorNonAtomicMarkingState;
+  friend class IncrementalAtomicMarkingState;
+  friend class IncrementalNonAtomicMarkingState;
   friend class MemoryAllocator;
   friend class MemoryChunkValidator;
 };
