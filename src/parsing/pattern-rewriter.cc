@@ -753,7 +753,6 @@ void PatternRewriter::VisitAssignment(Assignment* node) {
   set_context(old_context);
 }
 
-
 // =============== AssignmentPattern only ==================
 
 void PatternRewriter::VisitProperty(v8::internal::Property* node) {
@@ -782,6 +781,7 @@ NOT_A_PATTERN(CallRuntime)
 NOT_A_PATTERN(CaseClause)
 NOT_A_PATTERN(ClassLiteral)
 NOT_A_PATTERN(CompareOperation)
+NOT_A_PATTERN(CompoundAssignment)
 NOT_A_PATTERN(Conditional)
 NOT_A_PATTERN(ContinueStatement)
 NOT_A_PATTERN(CountOperation)

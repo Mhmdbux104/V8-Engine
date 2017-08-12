@@ -318,6 +318,36 @@ class Token {
     }
   }
 
+  static Value BinaryOpForAssignment(Value op) {
+    DCHECK(IsAssignmentOp(op));
+    switch (op) {
+      case Token::ASSIGN_BIT_OR:
+        return Token::BIT_OR;
+      case Token::ASSIGN_BIT_XOR:
+        return Token::BIT_XOR;
+      case Token::ASSIGN_BIT_AND:
+        return Token::BIT_AND;
+      case Token::ASSIGN_SHL:
+        return Token::SHL;
+      case Token::ASSIGN_SAR:
+        return Token::SAR;
+      case Token::ASSIGN_SHR:
+        return Token::SHR;
+      case Token::ASSIGN_ADD:
+        return Token::ADD;
+      case Token::ASSIGN_SUB:
+        return Token::SUB;
+      case Token::ASSIGN_MUL:
+        return Token::MUL;
+      case Token::ASSIGN_DIV:
+        return Token::DIV;
+      case Token::ASSIGN_MOD:
+        return Token::MOD;
+      default:
+        UNREACHABLE();
+    }
+  }
+
   static bool IsBitOp(Value op) {
     return (BIT_OR <= op && op <= SHR) || op == BIT_NOT;
   }
