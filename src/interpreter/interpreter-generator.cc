@@ -1707,6 +1707,7 @@ class InterpreterJSCallAssembler : public InterpreterAssembler {
     Node* first_arg = RegisterLocation(first_arg_reg);
     Node* arg_list_count = BytecodeOperandCount(2);
     Node* args_count;
+    Node* receiver_reg = nullptr;
     if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
       // The receiver is implied, so it is not in the argument list.
       args_count = arg_list_count;
@@ -1714,13 +1715,15 @@ class InterpreterJSCallAssembler : public InterpreterAssembler {
       // Subtract the receiver from the argument count.
       Node* receiver_count = Int32Constant(1);
       args_count = Int32Sub(arg_list_count, receiver_count);
+      receiver_reg = first_arg_reg;
     }
     Node* slot_id = BytecodeOperandIdx(3);
     Node* feedback_vector = LoadFeedbackVector();
     Node* context = GetContext();
 
     // Collect the {function} feedback.
-    CollectCallFeedback(function, context, feedback_vector, slot_id);
+    CollectCallFeedback(function, context, feedback_vector, slot_id,
+                        receiver_reg);
 
     Node* result =
         CallJS(function, context, first_arg, args_count, receiver_mode);
@@ -1751,7 +1754,12 @@ class InterpreterJSCallAssembler : public InterpreterAssembler {
     Node* context = GetContext();
 
     // Collect the {function} feedback.
-    CollectCallFeedback(function, context, feedback_vector, slot_id);
+    Node* receiver_reg =
+        (receiver_mode == ConvertReceiverMode::kNullOrUndefined)
+            ? nullptr
+            : BytecodeOperandReg(kFirstArgumentOperandIndex);
+    CollectCallFeedback(function, context, feedback_vector, slot_id,
+                        receiver_reg);
 
     std::array<Node*, Bytecodes::kMaxOperands + kBoilerplateParameterCount>
         temp;

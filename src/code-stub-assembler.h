@@ -1461,8 +1461,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   // Create a new weak cell with a specified value and install it into a
   // feedback vector.
-  Node* CreateWeakCellInFeedbackVector(Node* feedback_vector, Node* slot,
-                                       Node* value);
+  void CreateWeakCellInFeedbackVector(Node* feedback_vector, Node* slot,
+                                      Node* value);
+  Node* CreateWeakCell(Node* value);
+  Node* CreateTuple2(Node* value1, Node* value2);
 
   // Create a new AllocationSite and install it into a feedback vector.
   Node* CreateAllocationSiteInFeedbackVector(Node* feedback_vector, Node* slot);

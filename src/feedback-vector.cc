@@ -624,7 +624,8 @@ InlineCacheState CallICNexus::StateFromFeedback() const {
 
   if (feedback == *FeedbackVector::MegamorphicSentinel(isolate)) {
     return GENERIC;
-  } else if (feedback->IsAllocationSite() || feedback->IsWeakCell()) {
+  } else if (feedback->IsAllocationSite() || feedback->IsWeakCell() ||
+             feedback->IsTuple2()) {
     return MONOMORPHIC;
   }
 

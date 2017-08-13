@@ -20,6 +20,7 @@ namespace compiler {
 
 // Forward declarations.
 class CallFrequency;
+class CallParameters;
 class CommonOperatorBuilder;
 class JSGraph;
 class JSOperatorBuilder;
@@ -79,6 +80,11 @@ class JSCallReducer final : public AdvancedReducer {
   Reduction ReduceJSCallWithArrayLike(Node* node);
   Reduction ReduceJSCallWithSpread(Node* node);
   Reduction ReduceReturnReceiver(Node* node);
+
+  Node* BuildCheckConstant(Node* node, Handle<Object> constant, Node** effect,
+                           Node* control);
+  MaybeHandle<JSFunction> TryGetCallReceiverFeedback(CallParameters const& p,
+                                                     Node* receiver);
 
   Reduction ReduceSoftDeoptimize(Node* node, DeoptimizeReason reason);
 

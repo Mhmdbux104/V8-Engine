@@ -147,6 +147,16 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
   CallParameters const& p = CallParametersOf(node->op());
   size_t arity = p.arity();
   DCHECK_LE(2u, arity);
+  Handle<JSFunction> feedback_receiver;
+  Node* receiver = node->InputAt(1);
+  if (TryGetCallReceiverFeedback(p, receiver).ToHandle(&feedback_receiver)) {
+    Node* control = NodeProperties::GetControlInput(node);
+    Node* effect = NodeProperties::GetEffectInput(node);
+    Node* receiver_function =
+        BuildCheckConstant(receiver, feedback_receiver, &effect, control);
+    NodeProperties::ReplaceValueInput(node, receiver_function, 1);
+    NodeProperties::ReplaceEffectInput(node, effect);
+  }
   ConvertReceiverMode convert_mode = ConvertReceiverMode::kAny;
   if (arity == 2) {
     // Neither thisArg nor argArray was provided.
@@ -257,7 +267,6 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
   return reduction.Changed() ? reduction : Changed(node);
 }
 
-
 // ES6 section 19.2.3.3 Function.prototype.call (thisArg, ...args)
 Reduction JSCallReducer::ReduceFunctionPrototypeCall(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
@@ -273,6 +282,17 @@ Reduction JSCallReducer::ReduceFunctionPrototypeCall(Node* node) {
   // undefined instead.
   size_t arity = p.arity();
   DCHECK_LE(2u, arity);
+  Handle<JSFunction> feedback_receiver;
+  Node* receiver = node->InputAt(1);
+  if (TryGetCallReceiverFeedback(p, receiver).ToHandle(&feedback_receiver)) {
+    Node* control = NodeProperties::GetControlInput(node);
+    Node* effect = NodeProperties::GetEffectInput(node);
+    Node* receiver_function =
+        BuildCheckConstant(receiver, feedback_receiver, &effect, control);
+    NodeProperties::ReplaceValueInput(node, receiver_function, 1);
+    NodeProperties::ReplaceEffectInput(node, effect);
+  }
+
   ConvertReceiverMode convert_mode;
   if (arity == 2) {
     // The thisArg was not provided, use undefined as receiver.
@@ -1195,6 +1215,21 @@ bool ShouldUseCallICFeedback(Node* node) {
 
 }  // namespace
 
+MaybeHandle<JSFunction> JSCallReducer::TryGetCallReceiverFeedback(
+    CallParameters const& p, Node* receiver) {
+  if (!p.feedback().IsValid()) return MaybeHandle<JSFunction>();
+  CallICNexus nexus(p.feedback().vector(), p.feedback().slot());
+  Handle<Object> feedback(nexus.GetFeedback(), isolate());
+  if (!feedback->IsTuple2()) return MaybeHandle<JSFunction>();
+  if (!ShouldUseCallICFeedback(receiver)) return MaybeHandle<JSFunction>();
+  Handle<WeakCell> cell =
+      handle(WeakCell::cast(Handle<Tuple2>::cast(feedback)->value2()));
+  if (cell->value()->IsJSFunction()) {
+    return MaybeHandle<JSFunction>(JSFunction::cast(cell->value()), isolate());
+  }
+  return MaybeHandle<JSFunction>();
+}
+
 Reduction JSCallReducer::ReduceJSCall(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
@@ -1321,14 +1356,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
 
     Handle<WeakCell> cell = Handle<WeakCell>::cast(feedback);
     if (cell->value()->IsJSFunction()) {
-      Node* target_function =
-          jsgraph()->Constant(handle(cell->value(), isolate()));
-
-      // Check that the {target} is still the {target_function}.
-      Node* check = graph()->NewNode(simplified()->ReferenceEqual(), target,
-                                     target_function);
-      effect =
-          graph()->NewNode(simplified()->CheckIf(), check, effect, control);
+      Node* target_function = BuildCheckConstant(
+          target, handle(cell->value(), isolate()), &effect, control);
 
       // Specialize the JSCall node to the {target_function}.
       NodeProperties::ReplaceValueInput(node, target_function, 0);
@@ -1338,8 +1367,21 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
       Reduction const reduction = ReduceJSCall(node);
       return reduction.Changed() ? reduction : Changed(node);
     }
+  } else if (feedback->IsTuple2()) {
+    CHECK(false);
   }
   return NoChange();
+}
+
+Node* JSCallReducer::BuildCheckConstant(Node* node, Handle<Object> constant,
+                                        Node** effect, Node* control) {
+  Node* constant_node = jsgraph()->Constant(constant);
+
+  // Check that the {node} is still the {constant}.
+  Node* check =
+      graph()->NewNode(simplified()->ReferenceEqual(), constant_node, node);
+  *effect = graph()->NewNode(simplified()->CheckIf(), check, *effect, control);
+  return constant_node;
 }
 
 Reduction JSCallReducer::ReduceJSCallWithArrayLike(Node* node) {

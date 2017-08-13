@@ -7167,9 +7167,7 @@ Node* CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
   return site;
 }
 
-Node* CodeStubAssembler::CreateWeakCellInFeedbackVector(Node* feedback_vector,
-                                                        Node* slot,
-                                                        Node* value) {
+Node* CodeStubAssembler::CreateWeakCell(Node* value) {
   Node* size = IntPtrConstant(WeakCell::kSize);
   Node* cell = Allocate(size, CodeStubAssembler::kPretenured);
 
@@ -7177,11 +7175,27 @@ Node* CodeStubAssembler::CreateWeakCellInFeedbackVector(Node* feedback_vector,
   DCHECK(Heap::RootIsImmortalImmovable(Heap::kWeakCellMapRootIndex));
   StoreMapNoWriteBarrier(cell, Heap::kWeakCellMapRootIndex);
   StoreObjectField(cell, WeakCell::kValueOffset, value);
+  return cell;
+}
 
+void CodeStubAssembler::CreateWeakCellInFeedbackVector(Node* feedback_vector,
+                                                       Node* slot,
+                                                       Node* value) {
+  Node* cell = CreateWeakCell(value);
   // Store the WeakCell in the feedback vector.
   StoreFeedbackVectorSlot(feedback_vector, slot, cell, UPDATE_WRITE_BARRIER, 0,
                           CodeStubAssembler::SMI_PARAMETERS);
-  return cell;
+}
+
+Node* CodeStubAssembler::CreateTuple2(Node* value1, Node* value2) {
+  Node* size = IntPtrConstant(Tuple2::kSize);
+  Node* tuple = Allocate(size, CodeStubAssembler::kPretenured);
+
+  // Initialize the WeakCell.
+  StoreMapNoWriteBarrier(tuple, Tuple2MapConstant());
+  StoreObjectField(tuple, Tuple2::kValue1Offset, value1);
+  StoreObjectField(tuple, Tuple2::kValue2Offset, value2);
+  return tuple;
 }
 
 void CodeStubAssembler::HandleSlackTracking(Node* context, Node* object,
