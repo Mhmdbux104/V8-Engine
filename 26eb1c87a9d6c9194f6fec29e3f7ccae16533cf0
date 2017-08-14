@@ -22,6 +22,30 @@
       "revId": "26eb1c87a9d6c9194f6fec29e3f7ccae16533cf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd37ba7e_69ba8380",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-08-14T13:07:54Z",
+      "side": 1,
+      "message": "Done.  Thanks.\n\nBy the way, I\u0027m planning to support PropertyAccessInfo::accessor_holder() in order to get the accessor holder, as PropertyAccessInfo::holder() doesn\u0027t return what I want here.  If you have any concerns, please let me know.",
+      "parentUuid": "c9912c9d_a187b032",
+      "range": {
+        "startLine": 414,
+        "startChar": 61,
+        "endLine": 414,
+        "endChar": 64
+      },
+      "revId": "26eb1c87a9d6c9194f6fec29e3f7ccae16533cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
