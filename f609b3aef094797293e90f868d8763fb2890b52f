@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ab9a5df_3ede9e5d",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-14T16:03:34Z",
+      "side": 1,
+      "message": "How about making this more general and just naming it embedded_address()?",
+      "revId": "f609b3aef094797293e90f868d8763fb2890b52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1327f173_a5dd10d8",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-14T16:03:34Z",
+      "side": 1,
+      "message": "embedded_size() ?",
+      "revId": "f609b3aef094797293e90f868d8763fb2890b52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf0460c_ce57280e",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-14T16:03:34Z",
+      "side": 1,
+      "message": "set_embedded_address() ?",
+      "revId": "f609b3aef094797293e90f868d8763fb2890b52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
