@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b438f7e0_f67c5796",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-14T08:18:27Z",
+      "side": 1,
+      "message": "This is the reason test debug-liveedit-1.js fails in the second stress run because:\n\n- At some point LiveEdit calls Runtime_LiveEditReplaceFunctionCode.\n- That calls LiveEdit::ReplaceFunctionCode.\n- We replace the bytecode array on the shared function info.\n- Then we try to deoptimize all optimized instances that inlines the updated shared function info.\n- This is not being done with this patch. The JSFunction for ChooseAnimal still uses the old optimized code.\n- The old optimized code returns \"Cat\".",
+      "range": {
+        "startLine": 858,
+        "startChar": 1,
+        "endLine": 859,
+        "endChar": 14
+      },
+      "revId": "d5bc549103bb7fd9296bbd24184b712c0852c861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
