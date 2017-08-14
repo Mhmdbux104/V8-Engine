@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9566875f_eace9c41",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-08-14T10:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "269d42c9_89332492",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e4c25ef_4d904630",
         "filename": "src/compiler/node.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07fb1368_57e0756b",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-08-14T10:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e4c25ef_4d904630",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 53
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "492854d2_5bdfbb12",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-08-14T10:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7371664_d0fd54c9",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 31
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80f4a983_bf75f60e",
         "filename": "src/compiler/node.h",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "db701729_65d36f0f",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-08-14T10:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80f4a983_bf75f60e",
+      "range": {
+        "startLine": 677,
+        "startChar": 41,
+        "endLine": 682,
+        "endChar": 58
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f281fa8d_573b7c09",
         "filename": "src/compiler/node.h",
         "patchSetId": 6
@@ -114,6 +210,30 @@
       "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96af803d_10b07a6d",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1210037
+      },
+      "writtenOn": "2017-08-14T10:16:16Z",
+      "side": 1,
+      "message": "The rewinding function does no longer do recursive job.",
+      "parentUuid": "f281fa8d_573b7c09",
+      "range": {
+        "startLine": 702,
+        "startChar": 21,
+        "endLine": 702,
+        "endChar": 60
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
