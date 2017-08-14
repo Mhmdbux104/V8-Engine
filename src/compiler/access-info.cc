@@ -411,8 +411,7 @@ bool AccessInfoFactory::ComputePropertyAccessInfo(
             CallOptimization optimization(accessor);
             if (!optimization.is_simple_api_call()) return false;
             CallOptimization::HolderLookup lookup;
-            holder =
-                optimization.LookupHolderOfExpectedType(receiver_map, &lookup);
+            holder = optimization.LookupHolderOfExpectedType(map, &lookup);
             if (lookup == CallOptimization::kHolderNotFound) return false;
             DCHECK_IMPLIES(lookup == CallOptimization::kHolderIsReceiver,
                            holder.is_null());
