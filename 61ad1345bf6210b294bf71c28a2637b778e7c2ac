@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ee6e13dc_a05f3017",
+        "filename": "src/compiler/node.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-14T10:24:41Z",
+      "side": 1,
+      "message": "This probably shouldn\u0027t actually mutate the node (so that it\u0027s predictably constant-time), but rather just recurse through first_use_ pointers. Feel free to either add a TODO or just do it.",
+      "range": {
+        "startLine": 496,
+        "startChar": 17,
+        "endLine": 496,
+        "endChar": 22
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "269d42c9_89332492",
         "filename": "src/compiler/node.h",
         "patchSetId": 6
@@ -225,6 +248,30 @@
       "side": 1,
       "message": "The rewinding function does no longer do recursive job.",
       "parentUuid": "f281fa8d_573b7c09",
+      "range": {
+        "startLine": 702,
+        "startChar": 21,
+        "endLine": 702,
+        "endChar": 60
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6679f6f6_8ed2fae2",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-14T10:24:41Z",
+      "side": 1,
+      "message": "Ack, my mistake.",
+      "parentUuid": "96af803d_10b07a6d",
       "range": {
         "startLine": 702,
         "startChar": 21,
