@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4481f0c1_f43d8902",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-08-14T18:06:13Z",
+      "side": 1,
+      "message": "Strictly speaking, I think it\u0027s the size of the TLS area that glibc has a problem with.  If you had 4 1-byte TLS variables in a DSO, that would work OK.",
+      "revId": "b9daef67624ac8e2dab0dcf8c82c2f864f76ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d93c9a7_a7924655",
+        "filename": "src/trap-handler/handler-shared.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2017-08-14T18:06:13Z",
+      "side": 1,
+      "message": "Can you add a comment before this line?  It\u0027s easy to miss explanations that come afterwards.\n\nCan you make the comment something like this: \"We declare this as int rather than bool as a workaround for a glibc bug, in which the dynamic loader cannot handle DSOs whose TLS area is only 1 byte in size.\"",
+      "revId": "b9daef67624ac8e2dab0dcf8c82c2f864f76ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
