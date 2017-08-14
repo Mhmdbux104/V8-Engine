@@ -391,19 +391,6 @@ void CheckDebuggerUnloaded(bool check_functions) {
   HeapIterator iterator(CcTest::heap());
   for (HeapObject* obj = iterator.next(); obj != NULL; obj = iterator.next()) {
     CHECK(!obj->IsDebugInfo());
-
-    // If deep check of functions is requested check that no debug break code
-    // is left in all functions.
-    if (check_functions) {
-      if (obj->IsJSFunction()) {
-        JSFunction* fun = JSFunction::cast(obj);
-        for (RelocIterator it(fun->shared()->code(),
-                              RelocInfo::kDebugBreakSlotMask);
-             !it.done(); it.next()) {
-          CHECK(!it.rinfo()->IsPatchedDebugBreakSlotSequence());
-        }
-      }
-    }
   }
 }
 
@@ -6406,26 +6393,25 @@ TEST(BreakLocationIterator) {
   CHECK(i_isolate->debug()->EnsureBreakInfo(shared));
 
   Handle<i::DebugInfo> debug_info(shared->GetDebugInfo());
-  Handle<i::AbstractCode> abstract_code(shared->abstract_code());
 
   {
-    auto iterator = i::BreakIterator::GetIterator(debug_info, abstract_code);
-    CHECK(iterator->GetBreakLocation().IsDebuggerStatement());
-    CHECK_EQ(17, iterator->GetBreakLocation().position());
-    iterator->Next();
-    CHECK(iterator->GetBreakLocation().IsDebugBreakSlot());
-    CHECK_EQ(32, iterator->GetBreakLocation().position());
-    iterator->Next();
-    CHECK(iterator->GetBreakLocation().IsCall());
-    CHECK_EQ(32, iterator->GetBreakLocation().position());
-    iterator->Next();
-    CHECK(iterator->GetBreakLocation().IsDebuggerStatement());
-    CHECK_EQ(47, iterator->GetBreakLocation().position());
-    iterator->Next();
-    CHECK(iterator->GetBreakLocation().IsReturn());
-    CHECK_EQ(60, iterator->GetBreakLocation().position());
-    iterator->Next();
-    CHECK(iterator->Done());
+    i::BreakIterator iterator(debug_info);
+    CHECK(iterator.GetBreakLocation().IsDebuggerStatement());
+    CHECK_EQ(17, iterator.GetBreakLocation().position());
+    iterator.Next();
+    CHECK(iterator.GetBreakLocation().IsDebugBreakSlot());
+    CHECK_EQ(32, iterator.GetBreakLocation().position());
+    iterator.Next();
+    CHECK(iterator.GetBreakLocation().IsCall());
+    CHECK_EQ(32, iterator.GetBreakLocation().position());
+    iterator.Next();
+    CHECK(iterator.GetBreakLocation().IsDebuggerStatement());
+    CHECK_EQ(47, iterator.GetBreakLocation().position());
+    iterator.Next();
+    CHECK(iterator.GetBreakLocation().IsReturn());
+    CHECK_EQ(60, iterator.GetBreakLocation().position());
+    iterator.Next();
+    CHECK(iterator.Done());
   }
 
   DisableDebugger(isolate);
