@@ -2686,7 +2686,7 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code) {
       graph()->start());
 
   // Set the ThreadInWasm flag before we do the actual call.
-  BuildModifyThreadInWasmFlag(true);
+  BuildOnEnterWasm();
 
   if (!wasm::IsJSCompatibleSignature(sig_)) {
     // Throw a TypeError. Use the context of the calling javascript function
@@ -2732,7 +2732,7 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code) {
   *effect_ = call;
 
   // Clear the ThreadInWasmFlag
-  BuildModifyThreadInWasmFlag(false);
+  BuildOnExitWasm();
 
   Node* retval = call;
   Node* jsval = ToJS(
@@ -2779,7 +2779,7 @@ void WasmGraphBuilder::BuildWasmToJSWrapper(Handle<JSReceiver> target) {
 
   Node* call = nullptr;
 
-  BuildModifyThreadInWasmFlag(false);
+  BuildOnExitWasm();
 
   if (target->IsJSFunction()) {
     Handle<JSFunction> function = Handle<JSFunction>::cast(target);
@@ -2844,7 +2844,7 @@ void WasmGraphBuilder::BuildWasmToJSWrapper(Handle<JSReceiver> target) {
   *effect_ = call;
   SetSourcePosition(call, 0);
 
-  BuildModifyThreadInWasmFlag(true);
+  BuildOnEnterWasm();
 
   // Convert the return value back.
   Node* val = sig_->return_count() == 0
@@ -2942,7 +2942,7 @@ void WasmGraphBuilder::BuildCWasmEntry() {
   Node* arg_buffer = Param(CWasmEntryParameters::kArgumentsBuffer + 1);
 
   // Set the ThreadInWasm flag before we do the actual call.
-  BuildModifyThreadInWasmFlag(true);
+  BuildOnEnterWasm();
 
   int wasm_arg_count = static_cast<int>(sig_->parameter_count());
   int arg_count = wasm_arg_count + 3;  // args + code, control, effect
@@ -2973,7 +2973,7 @@ void WasmGraphBuilder::BuildCWasmEntry() {
   *effect_ = call;
 
   // Clear the ThreadInWasmFlag
-  BuildModifyThreadInWasmFlag(false);
+  BuildOnExitWasm();
 
   // Store the return value.
   DCHECK_GE(1, sig_->return_count());
@@ -3053,54 +3053,55 @@ void WasmGraphBuilder::EnsureFunctionTableNodes() {
   }
 }
 
-Node* WasmGraphBuilder::BuildModifyThreadInWasmFlag(bool new_value) {
+Node* WasmGraphBuilder::BuildOnEnterWasm() {
   // TODO(eholk): generate code to modify the thread-local storage directly,
   // rather than calling the runtime.
   //
   // Note that the runtime functions also toggle the wasm_execution_time
   // counters. Make sure this behavior is preserved if we avoid the runtime
   // call.
-  if (!trap_handler::UseTrapHandler()) {
-    return *control_;
-  }
+  Node* const* args = nullptr;
+  const int num_args = 0;
+  *effect_ = BuildCallToRuntimeInternal(
+      Runtime::kOnEnterWasm, jsgraph()->NoContextConstant(), args, num_args);
+  return *effect_;
+}
 
-  const Runtime::FunctionId f =
-      new_value ? Runtime::kSetThreadInWasm : Runtime::kClearThreadInWasm;
-  const Runtime::Function* fun = Runtime::FunctionForId(f);
-  DCHECK_EQ(0, fun->nargs);
-  const CallDescriptor* desc = Linkage::GetRuntimeCallDescriptor(
-      jsgraph()->zone(), f, fun->nargs, Operator::kNoProperties,
-      CallDescriptor::kNoFlags);
-  // CEntryStubConstant nodes have to be created and cached in the main
-  // thread. At the moment this is only done for CEntryStubConstant(1).
-  DCHECK_EQ(1, fun->result_size);
-  Node* inputs[] = {centry_stub_node_,
-                    jsgraph()->ExternalConstant(
-                        ExternalReference(f, jsgraph()->isolate())),  // ref
-                    jsgraph()->Int32Constant(fun->nargs),             // arity
-                    jsgraph()->NoContextConstant(),
-                    *effect_,
-                    *control_};
-
-  Node* node = jsgraph()->graph()->NewNode(jsgraph()->common()->Call(desc),
-                                           arraysize(inputs), inputs);
-  *effect_ = node;
-  return node;
+Node* WasmGraphBuilder::BuildOnExitWasm() {
+  // TODO(eholk): generate code to modify the thread-local storage directly,
+  // rather than calling the runtime.
+  //
+  // Note that the runtime functions also toggle the wasm_execution_time
+  // counters. Make sure this behavior is preserved if we avoid the runtime
+  // call.
+  Node* const* args = nullptr;
+  const int num_args = 0;
+  *effect_ = BuildCallToRuntimeInternal(
+      Runtime::kOnExitWasm, jsgraph()->NoContextConstant(), args, num_args);
+  return *effect_;
 }
 
 // Only call this function for code which is not reused across instantiations,
 // as we do not patch the embedded context.
 Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
                                                       Node* context,
-                                                      Node** parameters,
+                                                      Node* const* parameters,
                                                       int parameter_count) {
-  // Setting and clearing the thread-in-wasm flag should not be done as a normal
-  // runtime call.
-  DCHECK_NE(f, Runtime::kSetThreadInWasm);
-  DCHECK_NE(f, Runtime::kClearThreadInWasm);
-  // We're leaving Wasm code, so clear the flag.
-  *control_ = BuildModifyThreadInWasmFlag(false);
+  DCHECK(f != Runtime::kOnEnterWasm);
+  DCHECK(f != Runtime::kOnExitWasm);
+  *control_ = BuildOnExitWasm();
+  Node* const node =
+      BuildCallToRuntimeInternal(f, context, parameters, parameter_count);
+  *control_ = BuildOnEnterWasm();
+  return node;
+}
 
+// Only call this function for code which is not reused across instantiations,
+// as we do not patch the embedded context.
+Node* WasmGraphBuilder::BuildCallToRuntimeInternal(Runtime::FunctionId f,
+                                                   Node* context,
+                                                   Node* const* parameters,
+                                                   int parameter_count) {
   const Runtime::Function* fun = Runtime::FunctionForId(f);
   CallDescriptor* desc = Linkage::GetRuntimeCallDescriptor(
       jsgraph()->zone(), f, fun->nargs, Operator::kNoProperties,
@@ -3129,14 +3130,11 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
                                            count, inputs);
   *effect_ = node;
 
-  // Restore the thread-in-wasm flag, since we have returned to Wasm.
-  *control_ = BuildModifyThreadInWasmFlag(true);
-
   return node;
 }
 
 Node* WasmGraphBuilder::BuildCallToRuntime(Runtime::FunctionId f,
-                                           Node** parameters,
+                                           Node* const* parameters,
                                            int parameter_count) {
   return BuildCallToRuntimeWithContext(f, jsgraph()->NoContextConstant(),
                                        parameters, parameter_count);
