@@ -310,8 +310,7 @@ void RelocInfo::update_wasm_memory_reference(
   Address updated_reference = new_base + (wasm_memory_reference() - old_base);
   // The reference is not checked here but at runtime. Validity of references
   // may change over time.
-  unchecked_update_wasm_memory_reference(isolate, updated_reference,
-                                         icache_flush_mode);
+  unchecked_update_wasm_address(isolate, updated_reference, icache_flush_mode);
 }
 
 void RelocInfo::update_wasm_memory_size(Isolate* isolate, uint32_t old_size,
@@ -333,8 +332,27 @@ void RelocInfo::update_wasm_global_reference(
   DCHECK_LE(old_base, wasm_global_reference());
   updated_reference = new_base + (wasm_global_reference() - old_base);
   DCHECK_LE(new_base, updated_reference);
-  unchecked_update_wasm_memory_reference(isolate, updated_reference,
-                                         icache_flush_mode);
+  unchecked_update_wasm_address(isolate, updated_reference, icache_flush_mode);
+}
+
+Address RelocInfo::wasm_global_reference() const {
+  DCHECK(IsWasmGlobalReference(rmode_));
+  return unchecked_wasm_address();
+}
+
+uint32_t RelocInfo::wasm_function_table_size_reference() const {
+  DCHECK(IsWasmFunctionTableSizeReference(rmode_));
+  return unchecked_wasm_size();
+}
+
+uint32_t RelocInfo::wasm_memory_size_reference() const {
+  DCHECK(IsWasmMemorySizeReference(rmode_));
+  return unchecked_wasm_size();
+}
+
+Address RelocInfo::wasm_memory_reference() const {
+  DCHECK(IsWasmMemoryReference(rmode_));
+  return unchecked_wasm_address();
 }
 
 void RelocInfo::update_wasm_function_table_size_reference(
