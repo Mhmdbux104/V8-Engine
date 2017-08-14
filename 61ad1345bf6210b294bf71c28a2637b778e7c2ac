@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "269d42c9_89332492",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-14T09:31:17Z",
+      "side": 1,
+      "message": "put this documentation on raw_use_edges (\"returns an iterable object which...\"), and state explicitly that it does not do anything special for placeholders.",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e4c25ef_4d904630",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-14T09:31:17Z",
+      "side": 1,
+      "message": "as above, move this to use_edges.",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 53
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7371664_d0fd54c9",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-14T09:31:17Z",
+      "side": 1,
+      "message": "do a full documentation here (basically a copy of the above), rather than referring to previous comments.",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 31
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80f4a983_bf75f60e",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-14T09:31:17Z",
+      "side": 1,
+      "message": "nit: inline these implementation detail comments into the function, so that they document the parts of the function they apply to rather than the function itself.",
+      "range": {
+        "startLine": 677,
+        "startChar": 41,
+        "endLine": 682,
+        "endChar": 58
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f281fa8d_573b7c09",
+        "filename": "src/compiler/node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-14T09:31:17Z",
+      "side": 1,
+      "message": "I seems to be this can only happen if the placeholder had no uses -- otherwise, the next use is now one of the uses of the placeholder, in which case it should have been rewound by the recursion in RewindPlaceholderUses. If yes, then document this case explicitly.",
+      "range": {
+        "startLine": 702,
+        "startChar": 21,
+        "endLine": 702,
+        "endChar": 60
+      },
+      "revId": "61ad1345bf6210b294bf71c28a2637b778e7c2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
