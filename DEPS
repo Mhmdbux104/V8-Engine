@@ -23,6 +23,8 @@ deps = {
     Var("chromium_url") + "/chromium/src/third_party/jinja2.git" + "@" + "d34383206fa42d52faa10bb9931d6d538f3a57e0",
   "v8/third_party/markupsafe":
     Var("chromium_url") + "/chromium/src/third_party/markupsafe.git" + "@" + "8f45f5cfa0009d2a70589bcda0349b8cb2b72783",
+  "v8/third_party/zlib":
+    Var("chromium_url") + "/chromium/src/third_party/zlib.git" + "@" + "718f686437b89038ac83525f4f1b1888aadd9bfc",
   "v8/tools/swarming_client":
     Var('chromium_url') + '/external/swarming.client.git' + '@' + "42721e128da760b345ab60d7cf34e300269112d7",
   "v8/testing/gtest":

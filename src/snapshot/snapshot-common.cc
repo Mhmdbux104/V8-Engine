@@ -197,7 +197,9 @@ SnapshotData::SnapshotData(const Serializer* serializer) {
   DisallowHeapAllocation no_gc;
   List<Reservation> reservations;
   serializer->EncodeReservations(&reservations);
-  const List<byte>* payload = serializer->sink()->data();
+  const List<byte>* payload =
+      const_cast<SnapshotByteSink*>(const_cast<Serializer*>(serializer)->sink())
+          ->data();
 
   // Calculate sizes.
   int reservation_size = reservations.length() * kInt32Size;
@@ -215,6 +217,8 @@ SnapshotData::SnapshotData(const Serializer* serializer) {
   // Copy reservation chunk sizes.
   CopyBytes(data_ + kHeaderSize, reinterpret_cast<byte*>(reservations.begin()),
             reservation_size);
+
+  // printf("SnapshotData copying payload: length=%d\n", payload->length());
 
   // Copy serialized data.
   CopyBytes(data_ + kHeaderSize + reservation_size, payload->begin(),
