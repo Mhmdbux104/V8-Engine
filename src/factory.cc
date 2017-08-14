@@ -14,10 +14,13 @@
 #include "src/conversions.h"
 #include "src/isolate-inl.h"
 #include "src/macro-assembler.h"
+#include "src/objects-inl.h"
 #include "src/objects/debug-objects-inl.h"
 #include "src/objects/frame-array-inl.h"
 #include "src/objects/module-info.h"
 #include "src/objects/scope-info.h"
+
+#include "src/objects/object-macros.h"
 
 namespace v8 {
 namespace internal {
@@ -1716,9 +1719,14 @@ Handle<PreParsedScopeData> Factory::NewPreParsedScopeData() {
 }
 
 Handle<JSObject> Factory::NewExternal(void* value) {
-  Handle<Foreign> foreign = NewForeign(static_cast<Address>(value));
   Handle<JSObject> external = NewJSObjectFromMap(external_map());
-  external->SetEmbedderField(0, *foreign);
+  intptr_t value_raw = reinterpret_cast<intptr_t>(value);
+  Object* high =
+      reinterpret_cast<Object*>(value_raw & ~static_cast<intptr_t>(1));
+  Object* low = reinterpret_cast<Object*>((value_raw & 1) << 1);
+  JSObject* obj = *external;
+  WRITE_FIELD(obj, JSObject::kHeaderSize, Smi::cast(high));
+  WRITE_FIELD(obj, JSObject::kHeaderSize + kPointerSize, Smi::cast(low));
   return external;
 }
 
