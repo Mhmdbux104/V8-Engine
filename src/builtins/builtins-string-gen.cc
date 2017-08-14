@@ -956,6 +956,67 @@ TF_BUILTIN(StringIndexOf, StringBuiltinsAssembler) {
                 [this](Node* result) { this->Return(result); });
 }
 
+TF_BUILTIN(StringPrototypeIncludes, StringBuiltinsAssembler) {
+  const int kSearchString = 0;
+  const int kPosition = 1;
+
+  VARIABLE(position, MachineRepresentation::kTagged, SmiConstant(0));
+
+  Label argc_2(this), fast_path(this), slow_path(this), return_found(this),
+      return_not_found(this);
+
+  Node* argc = Parameter(BuiltinDescriptor::kArgumentsCount);
+  Node* context = Parameter(BuiltinDescriptor::kContext);
+  CodeStubArguments args(this, ChangeInt32ToIntPtr(argc));
+  Node* receiver = args.GetReceiver();
+
+  GotoIf(IntPtrEqual(argc, IntPtrConstant(1)), &fast_path);
+  GotoIf(IntPtrEqual(argc, IntPtrConstant(0)), &return_not_found);
+  Goto(&argc_2);
+  BIND(&argc_2);
+  {
+    Comment("2 Argument case");
+    position.Bind(args.AtIndex(kPosition));
+    GotoIfNot(TaggedIsSmi(position.value()), &slow_path);
+    Goto(&fast_path);
+  }
+  BIND(&fast_path);
+  {
+    Comment("Fast Path");
+    GotoIf(TaggedIsSmi(receiver), &slow_path);
+
+    Node* needle = args.AtIndex(kSearchString);
+    GotoIf(TaggedIsSmi(needle), &slow_path);
+
+    Node* instance_type = LoadInstanceType(receiver);
+    GotoIfNot(IsStringInstanceType(instance_type), &slow_path);
+
+    Node* needle_instance_type = LoadInstanceType(needle);
+    GotoIfNot(IsStringInstanceType(needle_instance_type), &slow_path);
+
+    Node* result = CallBuiltin(Builtins::kStringIndexOf, context, receiver,
+                               needle, position.value());
+
+    Branch(SmiEqual(result, SmiConstant(-1)), &return_not_found, &return_found);
+  }
+
+  BIND(&return_found);
+  args.PopAndReturn(TrueConstant());
+
+  BIND(&return_not_found);
+  args.PopAndReturn(FalseConstant());
+
+  BIND(&slow_path);
+  {
+    Node* target = LoadFromFrame(StandardFrameConstants::kFunctionOffset,
+                                 MachineType::TaggedPointer());
+    Isolate* myisolate = isolate();
+    TailCallStub(Callable(BUILTIN_CODE(myisolate, StringPrototypeIncludesSlow),
+                          BuiltinDescriptor(myisolate)),
+                 context, target, UndefinedConstant(), argc);
+  }
+}
+
 // ES6 String.prototype.indexOf(searchString [, position])
 // #sec-string.prototype.indexof
 TF_BUILTIN(StringPrototypeIndexOf, StringBuiltinsAssembler) {

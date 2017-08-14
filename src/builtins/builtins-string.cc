@@ -174,7 +174,7 @@ BUILTIN(StringPrototypeEndsWith) {
 
 // ES6 section 21.1.3.7
 // String.prototype.includes ( searchString [ , position ] )
-BUILTIN(StringPrototypeIncludes) {
+BUILTIN(StringPrototypeIncludesSlow) {
   HandleScope handle_scope(isolate);
   TO_THIS_STRING(str, "String.prototype.includes");
 
