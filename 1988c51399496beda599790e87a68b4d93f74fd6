@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a75a6a7d_b80245e1",
+        "filename": "src/keys.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-14T19:29:03Z",
+      "side": 1,
+      "message": "no, NumberOfElements counts the existing elements. It is not the same as \"length\".\n\nThe existing AddElementsToKeyAccumulatorImpl implementations in elements.cc use the \"GetCapacity/HasEntry/Get\" sequence. I\u0027m pretty sure that that\u0027s what you should use here too.\n\nIterating over indices (as opposed to entries) would be highly inefficient for dictionary elements (where we could e.g. have length \u003d 1 million, with only one element present at index \u003d 999999).",
+      "range": {
+        "startLine": 467,
+        "startChar": 30,
+        "endLine": 467,
+        "endChar": 46
+      },
+      "revId": "1988c51399496beda599790e87a68b4d93f74fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
