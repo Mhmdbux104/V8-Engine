@@ -763,14 +763,6 @@ static void* RandomizedVirtualAlloc(size_t size, int action, int protection,
 }
 
 void* OS::Allocate(const size_t requested, size_t* allocated,
-                   bool is_executable, void* hint) {
-  return OS::Allocate(requested, allocated,
-                      is_executable ? OS::MemoryPermission::kReadWriteExecute
-                                    : OS::MemoryPermission::kReadWrite,
-                      hint);
-}
-
-void* OS::Allocate(const size_t requested, size_t* allocated,
                    OS::MemoryPermission access, void* hint) {
   // VirtualAlloc rounds allocated size to page size automatically.
   size_t msize = RoundUp(requested, static_cast<int>(GetPageSize()));
@@ -820,10 +812,12 @@ void OS::ProtectCode(void* address, const size_t size) {
   VirtualProtect(address, size, PAGE_EXECUTE_READ, &old_protect);
 }
 
-
-void OS::Guard(void* address, const size_t size) {
-  DWORD oldprotect;
-  VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
+bool OS::Guard(void* address, const size_t size) {
+  if (NULL ==
+      VirtualAlloc(address, OS::CommitPageSize(), MEM_COMMIT, PAGE_NOACCESS)) {
+    return false;
+  }
+  return true;
 }
 
 void OS::Unprotect(void* address, const size_t size) {
@@ -1205,12 +1199,6 @@ int OS::ActivationFrameAlignment() {
 #endif
 }
 
-
-VirtualMemory::VirtualMemory() : address_(NULL), size_(0) { }
-
-VirtualMemory::VirtualMemory(size_t size, void* hint)
-    : address_(ReserveRegion(size, hint)), size_(size) {}
-
 VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
     : address_(NULL), size_(0) {
   DCHECK((alignment % OS::AllocateAlignment()) == 0);
@@ -1235,42 +1223,6 @@ VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
   }
   address_ = address;
   size_ = request_size;
-}
-
-
-VirtualMemory::~VirtualMemory() {
-  if (IsReserved()) {
-    bool result = ReleaseRegion(address(), size());
-    DCHECK(result);
-    USE(result);
-  }
-}
-
-void VirtualMemory::Reset() {
-  address_ = NULL;
-  size_ = 0;
-}
-
-
-bool VirtualMemory::Commit(void* address, size_t size, bool is_executable) {
-  return CommitRegion(address, size, is_executable);
-}
-
-
-bool VirtualMemory::Uncommit(void* address, size_t size) {
-  DCHECK(IsReserved());
-  return UncommitRegion(address, size);
-}
-
-
-bool VirtualMemory::Guard(void* address) {
-  if (NULL == VirtualAlloc(address,
-                           OS::CommitPageSize(),
-                           MEM_COMMIT,
-                           PAGE_NOACCESS)) {
-    return false;
-  }
-  return true;
 }
 
 void* VirtualMemory::ReserveRegion(size_t size, void* hint) {

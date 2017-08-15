@@ -1886,6 +1886,7 @@
         'base/platform/condition-variable.h',
         'base/platform/mutex.cc',
         'base/platform/mutex.h',
+        'base/platform/platform.cc',
         'base/platform/platform.h',
         'base/platform/semaphore.cc',
         'base/platform/semaphore.h',
