@@ -2282,8 +2282,24 @@ class Yield final : public Suspend {
 
 class YieldStar final : public Suspend {
  public:
+  // yield* contains 3 different Suspends for AsyncGenerators, but only 1 for
+  // ES6 sync Generators.
+  int await_iterator_close_id() const {
+    // If received "throw" with no throw method, await result of return call.
+    // Perform ? AsyncIteratorClose(iterator, closeCompletion).
+    return await_iterator_close_id_;
+  }
+  void set_await_iterator_close_id(int id) { await_iterator_close_id_ = id; }
+
+  int await_inner_result_id() const {
+    // Await result of delegated iterator calls which lead to yielding output.
+    // Set innerResult to ? Await(innerResult).
+    return await_inner_result_id_;
+  }
+  void set_await_inner_result_id(int id) { await_inner_result_id_ = id; }
+
   void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
-                           FeedbackSlotCache* cache) {
+                           FeedbackSlotCache* cache, FunctionKind kind) {
     load_iterable_iterator_slot_ = spec->AddLoadICSlot();
     load_iterator_return_slot_ = spec->AddLoadICSlot();
     load_iterator_next_slot_ = spec->AddLoadICSlot();
@@ -2295,6 +2311,10 @@ class YieldStar final : public Suspend {
     call_iterator_return_slot2_ = spec->AddCallICSlot();
     call_iterator_next_slot_ = spec->AddCallICSlot();
     call_iterator_throw_slot_ = spec->AddCallICSlot();
+    if (IsAsyncGeneratorFunction(kind)) {
+      load_iterable_async_iterator_slot_ = spec->AddLoadICSlot();
+      call_iterable_async_iterator_slot_ = spec->AddCallICSlot();
+    }
   }
 
   FeedbackSlot load_iterable_iterator_slot() const {
@@ -2328,13 +2348,21 @@ class YieldStar final : public Suspend {
   FeedbackSlot call_iterator_throw_slot() const {
     return call_iterator_throw_slot_;
   }
+  FeedbackSlot load_iterable_async_iterator_slot() const {
+    return load_iterable_async_iterator_slot_;
+  }
+  FeedbackSlot call_iterable_async_iterator_slot() const {
+    return call_iterable_async_iterator_slot_;
+  }
 
  private:
   friend class AstNodeFactory;
 
   YieldStar(Expression* expression, int pos)
       : Suspend(kYieldStar, expression, pos,
-                Suspend::OnAbruptResume::kNoControl) {}
+                Suspend::OnAbruptResume::kNoControl),
+        await_iterator_close_id_(-1),
+        await_inner_result_id_(-1) {}
 
   FeedbackSlot load_iterable_iterator_slot_;
   FeedbackSlot load_iterator_return_slot_;
@@ -2347,6 +2375,12 @@ class YieldStar final : public Suspend {
   FeedbackSlot call_iterator_return_slot2_;
   FeedbackSlot call_iterator_next_slot_;
   FeedbackSlot call_iterator_throw_slot_;
+
+  FeedbackSlot load_iterable_async_iterator_slot_;
+  FeedbackSlot call_iterable_async_iterator_slot_;
+
+  int await_iterator_close_id_;
+  int await_inner_result_id_;
 };
 
 class Await final : public Suspend {

@@ -59,10 +59,10 @@ class AstNumberingVisitor final : public AstVisitor<AstNumberingVisitor> {
     dont_optimize_reason_ = reason;
   }
 
-  template <typename Node>
-  void ReserveFeedbackSlots(Node* node) {
+  template <typename Node, typename... TArgs>
+  void ReserveFeedbackSlots(Node* node, TArgs... extra_args) {
     node->AssignFeedbackSlots(properties_.get_spec(), language_mode_,
-                              &slot_cache_);
+                              &slot_cache_, extra_args...);
   }
 
   class LanguageModeScope {
@@ -198,8 +198,12 @@ void AstNumberingVisitor::VisitSuspend(Suspend* node) {
 void AstNumberingVisitor::VisitYield(Yield* node) { VisitSuspend(node); }
 
 void AstNumberingVisitor::VisitYieldStar(YieldStar* node) {
+  if (IsAsyncGeneratorFunction(function_kind_)) {
+    node->set_await_iterator_close_id(suspend_count_++);
+    node->set_await_inner_result_id(suspend_count_++);
+  }
   VisitSuspend(node);
-  ReserveFeedbackSlots(node);
+  ReserveFeedbackSlots(node, function_kind_);
 }
 
 void AstNumberingVisitor::VisitAwait(Await* node) { VisitSuspend(node); }
