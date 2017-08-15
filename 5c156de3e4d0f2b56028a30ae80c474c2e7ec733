@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9aae718_c5f1856f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3875,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 0,
+      "message": "I think we should keep the TODO comment. When we build wrappers, we really don\u0027t need the env stuff. It\u0027d be nice if we factored out the things BuildJSToWasmWrapper needed.",
+      "revId": "5c156de3e4d0f2b56028a30ae80c474c2e7ec733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1dd2cac_19625f1b",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 0,
+      "message": "why remove any of these? wouldn\u0027t it a bug to repatch for no reason?",
+      "revId": "5c156de3e4d0f2b56028a30ae80c474c2e7ec733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b324135_3ba56f05",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "I think this comment should say now \"!env_\" - not that the old one was in sync either.",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61941074_0c0c5aa6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2276,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "shouldn\u0027t that try the other way around? First the function_code, if the index is right, then the default?",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5599cb9_5edadbeb",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "Not sure the term \"interface\" helps, it suggests an abstract class. \n\nHow about: ModuleEnv represents code specialization parameters. Instead of exposing them as members on WasmGraphBuilder, ModuleEnv allows sharing those parameters among many WasmGraphBuilders, for cases like parallel or async compilation.",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0a8edd_71fe832f",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "What if the elements of signature_maps do not come from {module}? This is the one design element that sticks out oddly, the user needs to be particularly careful to set this one up correctly.\n\nMaybe a debug-only validation step in WasmGraphBuilder, like we have now for function tables?\n\nWe could also revisit the signature maps and whether we get much value from lazy-populating them, but I think that\u0027s a separate discussion.",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c1e85e4_5c145117",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "mem_size is soflty-related to module-\u003einitial_size, because of how the compiler works (we static check dereferences). It\u0027d help if we highlighted that somewhere, maybe a comment? Probably a stronger check would be unnecessary, because we maybe want to set the memory to 0 even if the module has a different initial setting - or?",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "914b5068_0027cc2a",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "why would env_ be null, and wouldn\u0027t that be a bug here?",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a082e6_5e544994",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "oh! That\u0027s why we do the \n\n env_ ? env_-\u003emodule : nullptr\n\nin the WasmGraphBuilder? \n\nWhen would we have the decoder work off a nullptr module - it\u0027s a bit surprising. I wouldn\u0027t tie this to this CL (unless it\u0027s a trivial fix), worst case, a TODO + a burndown line item maybe?",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de4a780a_ae90f92f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "when would val not be Code? Would that be a bug?",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 366,
+        "endChar": 4
+      },
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f276e9_4637aceb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "Setting the signature_maps correctly is kind of important, correct? We should highlight that in a comment on ModuleEnv. It\u0027s the only quite non-independent data element of ModuleEnv.",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45af162_3afbc567",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "Don\u0027t we want to initialize mem_size to initial_size * kPageSize? We static check mem dereferences in the compiler against the provided size.\n\nAlso: if we initialize to nullptr the globals start and the mem_start, it may be easier to read.",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7d1ee5_310879a8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "I wonder, can we do the deferred reopening in CreateDefaultModuleEnv? We can then avoid the const_cast",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf2cb386_1d187b98",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "why would val not be Code? (why was it before?)",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be86e13d_e863703f",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "does this belong in a different CL?",
+      "range": {
+        "startLine": 31,
+        "startChar": 30,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10284bec_d7bd94a6",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "Reading the comment here, and seeing how the only difference between this and creating a default ModuleEnv is picking a value for the parameters, I wonder - should we have a shared factory method that can \"get it right\" (mainly, get the signature_maps right)? Then, for deferred handles, we do the deferring before calling it; here, we get the values out from the WasmCompiledModule and then call it; etc.",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "020ad201_86f544c6",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "won\u0027t globals_start be the same in the module_env, and then we don\u0027t need to relocate?",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "394e84ed_5a8eec5d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "same here - won\u0027t the memory buffer be the same?",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a1f229_b098fac1",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "I realize right now we wouldn\u0027t pick more than the function tables from the ModuleEnv, if we passed one here, albeit we could; any other reason we wouldn\u0027t pass a ModuleEnv here, or should we pass one, and copy the values to the WasmCompiledModule? The latter would have some level of consistency wrt the relation between ModuleEnv and compiled code, and therefore resulting WasmCompiledModule. WDYT?",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17914326_88bc4f2a",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "I like that this stopped being a ModuleEnv! This all fits better now.\n\nAkin unittests - should this be TestingModuleBuilder?",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9314b248_0501175d",
+        "filename": "test/mjsunit/wasm/test-wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-15T05:49:46Z",
+      "side": 1,
+      "message": "these prints - different CL?",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
