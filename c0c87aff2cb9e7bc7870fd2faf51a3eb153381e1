@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "a174891b_757c35b5",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-15T20:58:38Z",
+      "side": 1,
+      "message": "After doing some investigation into this issue, it doesn\u0027t seem like an ugly hack to me, but rather the behavior required by the spec. This doesn\u0027t seem like an ICU deficiency to me, but I could be missing something.\n\nAt any rate, I\u0027d prefer if you handled any feature request for this, as I don\u0027t think I have enough context.",
+      "parentUuid": "cb2a618b_f87d2458",
+      "range": {
+        "startLine": 439,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 48
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13473e5b_22cad087",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 8
@@ -503,6 +527,30 @@
       "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ac6dd9_ea279687",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1193261
+      },
+      "writtenOn": "2017-08-15T20:58:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f3926c92_4ba08973",
+      "range": {
+        "startLine": 709,
+        "startChar": 18,
+        "endLine": 709,
+        "endChar": 51
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
