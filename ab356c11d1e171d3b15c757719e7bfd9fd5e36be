@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8752d446_81f98fe4",
+        "filename": "test/cctest/compiler/test-run-native-calls.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-15T16:40:31Z",
+      "side": 1,
+      "message": "I would find \"TestGetRegConfig\" a more intuitive name than \"RNCGetRegConfig\".\n\nAlternative idea: would it be enough to wrap the entire file in a \"namespace test_run_native_calls { ... }\"?",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "ab356c11d1e171d3b15c757719e7bfd9fd5e36be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d307f190_4846d956",
+        "filename": "test/cctest/test-dtoa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-15T16:40:31Z",
+      "side": 1,
+      "message": "AFAICS the two clashing TrimRepresentation are identical. I\u0027d suggest to declare the function in cctest.h and simply drop one of the implementations.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "ab356c11d1e171d3b15c757719e7bfd9fd5e36be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54e1a3c_57ac0ebc",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-15T16:40:31Z",
+      "side": 1,
+      "message": "these too are identical with the copies in test-elements-kind.cc and can be combined.",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "ab356c11d1e171d3b15c757719e7bfd9fd5e36be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdbf4899_674af69e",
+        "filename": "test/cctest/test-weakmaps.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-15T16:40:31Z",
+      "side": 1,
+      "message": "here too my suggestion is to declare the function in cctest.h and drop one of the implementations.",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "ab356c11d1e171d3b15c757719e7bfd9fd5e36be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
