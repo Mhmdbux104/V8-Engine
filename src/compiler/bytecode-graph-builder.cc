@@ -69,7 +69,8 @@ class BytecodeGraphBuilder::Environment : public ZoneObject {
   void SetContext(Node* new_context) { context_ = new_context; }
 
   Environment* Copy();
-  void Merge(Environment* other);
+  void Merge(Environment* other,
+             const BytecodeLivenessState* liveness = nullptr);
 
   void FillWithOsrValues();
   void PrepareForLoop(const BytecodeLoopAssignments& assignments);
@@ -250,9 +251,9 @@ BytecodeGraphBuilder::Environment* BytecodeGraphBuilder::Environment::Copy() {
   return new (zone()) Environment(this);
 }
 
-
 void BytecodeGraphBuilder::Environment::Merge(
-    BytecodeGraphBuilder::Environment* other) {
+    BytecodeGraphBuilder::Environment* other,
+    const BytecodeLivenessState* liveness) {
   // Create a merge of the control dependencies of both environments and update
   // the current environment's control dependency accordingly.
   Node* control = builder()->MergeControl(GetControlDependency(),
@@ -265,11 +266,23 @@ void BytecodeGraphBuilder::Environment::Merge(
                                         other->GetEffectDependency(), control);
   UpdateEffectDependency(effect);
 
-  // Introduce Phi nodes for values that have differing input at merge points,
-  // potentially extending an existing Phi node if possible.
+  // Introduce Phi nodes for values that are live and have differing inputs at
+  // the merge point, potentially extending an existing Phi node if possible.
   context_ = builder()->MergeValue(context_, other->context_, control);
-  for (size_t i = 0; i < values_.size(); i++) {
+  for (int i = 0; i < parameter_count(); i++) {
     values_[i] = builder()->MergeValue(values_[i], other->values_[i], control);
+  }
+  for (int i = 0; i < register_count(); i++) {
+    if (liveness == nullptr || liveness->RegisterIsLive(i)) {
+      int index = register_base() + i;
+      values_[index] =
+          builder()->MergeValue(values_[index], other->values_[index], control);
+    }
+  }
+  if (liveness == nullptr || liveness->AccumulatorIsLive()) {
+    values_[accumulator_base()] =
+        builder()->MergeValue(values_[accumulator_base()],
+                              other->values_[accumulator_base()], control);
   }
 }
 
@@ -2599,7 +2612,8 @@ void BytecodeGraphBuilder::SwitchToMergeEnvironment(int current_offset) {
   if (it != merge_environments_.end()) {
     mark_as_needing_eager_checkpoint(true);
     if (environment() != nullptr) {
-      it->second->Merge(environment());
+      it->second->Merge(environment(),
+                        bytecode_analysis()->GetInLivenessFor(current_offset));
     }
     set_environment(it->second);
   }
@@ -2632,7 +2646,9 @@ void BytecodeGraphBuilder::MergeIntoSuccessorEnvironment(int target_offset) {
     NewMerge();
     merge_environment = environment();
   } else {
-    merge_environment->Merge(environment());
+    // Merge any values which are live coming into the successor.
+    merge_environment->Merge(
+        environment(), bytecode_analysis()->GetInLivenessFor(target_offset));
   }
   set_environment(nullptr);
 }
