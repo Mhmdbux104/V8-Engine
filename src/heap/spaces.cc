@@ -589,7 +589,7 @@ Page* Page::Initialize(Heap* heap, MemoryChunk* chunk, Executability executable,
   DCHECK(page->area_size() <= kAllocatableMemory);
   DCHECK(chunk->owner() == owner);
 
-  owner->IncreaseCapacity(page->area_size());
+  owner->IncreaseCapacity(page->area_size(), page);
   heap->incremental_marking()->SetOldSpacePageFlags(chunk);
 
   // Make sure that categories are initialized before freeing the area.
@@ -597,6 +597,7 @@ Page* Page::Initialize(Heap* heap, MemoryChunk* chunk, Executability executable,
   // In the case we do not free the memory, we effectively account for the whole
   // page as allocated memory that cannot be used for further allocations.
   if (mode == kFreeMemory) {
+    owner->AccountAllocatedBytes(page->area_size(), page);
     owner->Free(page->area_start(), page->area_size());
   }
   page->InitializationMemoryFence();
@@ -656,6 +657,7 @@ Page* Page::ConvertNewToOld(Page* old_page) {
   Page* new_page = Page::Initialize<kDoNotFreeMemory>(
       old_page->heap(), old_page, NOT_EXECUTABLE, old_space);
   new_page->InsertAfter(old_space->anchor()->prev_page());
+  old_space->AccountAllocatedBytes(old_page->live_byte_count_, old_page);
   return new_page;
 }
 
@@ -1421,19 +1423,27 @@ void PagedSpace::RefillFreeList() {
       // Only during compaction pages can actually change ownership. This is
       // safe because there exists no other competing action on the page links
       // during compaction.
-      if (is_local() && (p->owner() != this)) {
-        base::LockGuard<base::Mutex> guard(
-            reinterpret_cast<PagedSpace*>(p->owner())->mutex());
+      if (is_local()) {
+        DCHECK_NE(this, p->owner());
+        PagedSpace* owner = reinterpret_cast<PagedSpace*>(p->owner());
+        base::LockGuard<base::Mutex> guard(owner->mutex());
+        owner->AccountAfterSweeping(p);
         p->Unlink();
+        owner->AccountRemovedPage(p);
         p->set_owner(this);
         p->InsertAfter(anchor_.prev_page());
+        this->AccountAddedPage(p);
+        // reinterpret_cast<CompactionSpace*>(this)->AccountBorrowedPage(p);
+      } else {
+        base::LockGuard<base::Mutex> guard(mutex());
+        DCHECK_EQ(this, p->owner());
+        this->AccountAfterSweeping(p);
       }
       added += RelinkFreeListCategories(p);
       added += p->wasted_memory();
       if (is_local() && (added > kCompactionMemoryWanted)) break;
     }
   }
-  accounting_stats_.IncreaseCapacity(added);
 }
 
 void PagedSpace::MergeCompactionSpace(CompactionSpace* other) {
@@ -1446,29 +1456,29 @@ void PagedSpace::MergeCompactionSpace(CompactionSpace* other) {
 
   other->EmptyAllocationInfo();
 
-  // Update and clear accounting statistics.
-  accounting_stats_.Merge(other->accounting_stats_);
-  other->accounting_stats_.Clear();
-
   // The linear allocation area of {other} should be destroyed now.
   DCHECK(other->top() == nullptr);
   DCHECK(other->limit() == nullptr);
 
-  AccountCommitted(other->CommittedMemory());
-
   // Move over pages.
   for (auto it = other->begin(); it != other->end();) {
     Page* p = *(it++);
-
     // Relinking requires the category to be unlinked.
     other->UnlinkFreeListCategories(p);
-
     p->Unlink();
+    other->AccountRemovedPage(p);
     p->set_owner(this);
     p->InsertAfter(anchor_.prev_page());
+    this->AccountAddedPage(p);
     RelinkFreeListCategories(p);
     DCHECK_EQ(p->AvailableInFreeList(), p->available_in_free_list());
   }
+  // accounting_stats_.DeallocateBytes(other->borrowed_size_);
+  // accounting_stats_.DecreaseCapacity(other->borrowed_capacity_);
+  // AccountUncommitted(other->borrowed_committed_);
+  // other->borrowed_size_ = 0;
+  // other->borrowed_capacity_ = 0;
+  // other->borrowed_committed_ = 0;
 }
 
 
@@ -1490,8 +1500,104 @@ bool PagedSpace::ContainsSlow(Address addr) {
   return false;
 }
 
+void PagedSpace::AccountAfterSweeping(Page* page) {
+  CHECK(page->SweepingDone());
+  // printf("page %p: size before sweeping %d | live %d, from free %d\n", page,
+  // (int)accounting_stats_.ms[page], (int)page->live_byte_count_,
+  // (int)page->LiveBytesFromFreeList());
+  accounting_stats_.DeallocateBytes(page->live_byte_count_, page);
+  accounting_stats_.AllocateBytes(page->LiveBytesFromFreeList(), page);
+  // printf("page %p: size after sweeping %d\n", page,
+  // (int)accounting_stats_.ms[page]);
+  page->live_byte_count_ = 0;
+}
+
+void CompactionSpace::AccountBorrowedPage(Page* page) {
+  CHECK(page->SweepingDone());
+  borrowed_size_ += page->live_byte_count_;
+  borrowed_capacity_ += page->area_size();
+  borrowed_committed_ += page->size();
+  page->live_byte_count_ = 0;
+  accounting_stats_.IncreaseCapacity(page->area_size());
+  accounting_stats_.AllocateBytes(page->LiveBytesFromFreeList(), page);
+  AccountCommitted(page->size());
+}
+
+void PagedSpace::AccountAddedPage(Page* page) {
+  CHECK(page->SweepingDone());
+  AccountCommitted(page->size());
+  accounting_stats_.IncreaseCapacity(page->area_size());
+  // printf("page %p: before adding page %d\n", page,
+  // (int)accounting_stats_.ms[page]);
+  accounting_stats_.AllocateBytes(page->LiveBytesFromFreeList(), page);
+  // printf("page %p: after adding page %d\n", page,
+  // (int)accounting_stats_.ms[page]);
+}
+
+void PagedSpace::AccountRemovedPage(Page* page) {
+  CHECK(page->SweepingDone());
+  // printf("page %p: before removing page %d\n", page,
+  // (int)accounting_stats_.ms[page]);
+  accounting_stats_.DeallocateBytes(page->LiveBytesFromFreeList(), page);
+  // printf("page %p: after removing page %d\n", page,
+  // (int)accounting_stats_.ms[page]);
+  accounting_stats_.DecreaseCapacity(page->area_size());
+  AccountUncommitted(page->size());
+}
+
 Page* PagedSpace::RemovePageSafe(int size_in_bytes) {
   base::LockGuard<base::Mutex> guard(mutex());
+  // if (heap()->gc_state() != Heap::NOT_IN_GC) {
+  //   intptr_t space_capacity = 0;
+  //   intptr_t space_size = 0;
+  //   for (Page* page : *this) {
+  //     space_capacity += page->area_size();
+  //     CHECK(page->SweepingDone());
+  //     HeapObjectIterator it(page);
+  //     for (HeapObject* object = it.Next(); object != NULL; object =
+  //     it.Next()) {
+  //       int size = object->Size();
+  //       if (!object->IsFiller()) space_size += size;
+  //     }
+  //   }
+  //   if (static_cast<size_t>(space_size) != SizeOfObjects()) {
+  //     intptr_t new_space_size = 0;
+  //     for (Page* page : *this) {
+  //       CHECK(page->SweepingDone());
+  //       HeapObjectIterator it(page);
+  //       int ss = 0;
+  //       for (HeapObject* object = it.Next(); object != NULL; object =
+  //       it.Next()) {
+  //         int size = object->Size();
+  //         if (!object->IsFiller()) ss += size;
+  //       }
+  //       new_space_size += ss;
+  //       int expected = (int)page->LiveBytesFromFreeList();
+  //       int linear = 0;
+  //       if (Page::FromAddress(top()) == page) {
+  //         expected -= limit() - top();
+  //         linear = (int)(limit() - top());
+  //       }
+  //       CHECK_EQ(ss, expected);
+  //       if ((int)page->LiveBytesFromFreeList() !=
+  //       (int)accounting_stats_.ms[page]) {
+  //         printf("bad page %p\n", page);
+  //       }
+  //       CHECK_EQ((int)page->LiveBytesFromFreeList(),
+  //       accounting_stats_.ms[page]); printf("page %p: actual %d, live bytes
+  //       %d, accoung %d | linear %d\n", page, (int)ss,
+  //       (int)page->LiveBytesFromFreeList(), (int)accounting_stats_.ms[page],
+  //       linear);
+  //     }
+  //     CHECK_EQ(new_space_size, space_size);
+  //     printf("size of object %d | %d\n", (int)SizeOfObjects(),
+  //     (int)accounting_stats_.size_); printf("%p %p | %d\n", limit(), top(),
+  //     (int)(limit() - top()));
+  //   }
+  //   CHECK_EQ(static_cast<size_t>(space_capacity),
+  //   accounting_stats_.capacity_); CHECK_EQ(static_cast<size_t>(space_size),
+  //   SizeOfObjects());
+  // }
 
   // Check for pages that still contain free list entries. Bail out for smaller
   // categories.
@@ -1509,22 +1615,17 @@ Page* PagedSpace::RemovePageSafe(int size_in_bytes) {
   if (!page && static_cast<int>(kTiniest) >= minimum_category)
     page = free_list()->GetPageForCategoryType(kTiniest);
   if (!page) return nullptr;
-
-  AccountUncommitted(page->size());
-  accounting_stats_.DeallocateBytes(page->LiveBytesFromFreeList());
-  accounting_stats_.DecreaseCapacity(page->area_size());
   page->Unlink();
+  AccountRemovedPage(page);
   UnlinkFreeListCategories(page);
   return page;
 }
 
 void PagedSpace::AddPage(Page* page) {
-  AccountCommitted(page->size());
-  accounting_stats_.IncreaseCapacity(page->area_size());
-  accounting_stats_.AllocateBytes(page->LiveBytesFromFreeList());
   page->set_owner(this);
-  RelinkFreeListCategories(page);
   page->InsertAfter(anchor()->prev_page());
+  AccountAddedPage(page);
+  RelinkFreeListCategories(page);
 }
 
 void PagedSpace::ShrinkImmortalImmovablePages() {
@@ -1640,8 +1741,12 @@ void PagedSpace::EmptyAllocationInfo() {
   Free(current_top, current_limit - current_top);
 }
 
-void PagedSpace::IncreaseCapacity(size_t bytes) {
-  accounting_stats_.ExpandSpace(bytes);
+void PagedSpace::IncreaseCapacity(size_t bytes, Page* page) {
+  // printf("page %p: bebore initial %d\n", page,
+  // (int)accounting_stats_.ms[page]);
+  accounting_stats_.ExpandSpace(bytes, page);
+  // printf("page %p: after initial %d\n", page,
+  // (int)accounting_stats_.ms[page]);
 }
 
 void PagedSpace::ReleasePage(Page* page) {
@@ -1662,9 +1767,8 @@ void PagedSpace::ReleasePage(Page* page) {
     DCHECK(page->prev_chunk() != NULL);
     page->Unlink();
   }
-
   AccountUncommitted(page->size());
-  accounting_stats_.ShrinkSpace(page->area_size());
+  accounting_stats_.DecreaseCapacity(page->area_size());
   heap()->memory_allocator()->Free<MemoryAllocator::kPreFreeAndQueue>(page);
 }
 
@@ -1682,7 +1786,10 @@ void PagedSpace::Verify(ObjectVisitor* visitor) {
       (allocation_info_.top() == allocation_info_.limit());
   IncrementalMarking::MarkingState* marking_state =
       heap()->incremental_marking()->marking_state();
+  intptr_t space_capacity = 0;
+  intptr_t space_size = 0;
   for (Page* page : *this) {
+    space_capacity += page->area_size();
     CHECK(page->owner() == this);
     if (page == Page::FromAllocationAreaAddress(allocation_info_.top())) {
       allocation_pointer_found_in_space = true;
@@ -1713,6 +1820,7 @@ void PagedSpace::Verify(ObjectVisitor* visitor) {
 
       // All the interior pointers should be contained in the heap.
       int size = object->Size();
+      space_size += size;
       object->IterateBody(map->instance_type(), size, visitor);
       if (marking_state->IsBlack(object)) {
         black_size += size;
@@ -1723,6 +1831,8 @@ void PagedSpace::Verify(ObjectVisitor* visitor) {
     }
     CHECK_LE(black_size, marking_state->live_bytes(page));
   }
+  // CHECK_EQ(static_cast<size_t>(space_capacity), accounting_stats_.capacity_);
+  // CHECK_LE(static_cast<size_t>(space_size), accounting_stats_.size_);
   CHECK(allocation_pointer_found_in_space);
 }
 #endif  // VERIFY_HEAP
@@ -2868,7 +2978,12 @@ HeapObject* FreeList::Allocate(size_t size_in_bytes) {
 
   // Memory in the linear allocation area is counted as allocated.  We may free
   // a little of this again immediately - see below.
-  owner_->AccountAllocatedBytes(new_node_size);
+  Page* page = Page::FromAddress(new_node->address());
+  // printf("page %p: normal allocation %d\n", page,
+  // (int)owner_->accounting_stats_.ms[page]);
+  owner_->AccountAllocatedBytes(new_node_size, page);
+  // printf("page %p: normal allocation %d | %d\n", page,
+  // (int)owner_->accounting_stats_.ms[page], (int)new_node_size);
 
   if (owner_->heap()->inline_allocation_disabled()) {
     // Keep the linear allocation area empty if requested to do so, just

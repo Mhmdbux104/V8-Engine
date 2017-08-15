@@ -704,6 +704,8 @@ class MemoryChunk {
   friend class MemoryChunkValidator;
   friend class MinorMarkingState;
   friend class MinorNonAtomicMarkingState;
+  friend class PagedSpace;
+  friend class CompactionSpace;
 };
 
 static_assert(kMaxRegularHeapObjectSize <= MemoryChunk::kAllocatableMemory,
@@ -1614,7 +1616,10 @@ class AllocationStats BASE_EMBEDDED {
     size_ = 0;
   }
 
-  void ClearSize() { size_ = capacity_; }
+  void ClearSize() {
+    size_ = 0;
+    ms.clear();
+  }
 
   // Accessors for the allocation statistics.
   size_t Capacity() { return capacity_; }
@@ -1624,11 +1629,9 @@ class AllocationStats BASE_EMBEDDED {
   // Grow the space by adding available bytes.  They are initially marked as
   // being in use (part of the size), but will normally be immediately freed,
   // putting them on the free list and removing them from size_.
-  void ExpandSpace(size_t bytes) {
-    DCHECK_GE(size_ + bytes, size_);
+  void ExpandSpace(size_t bytes, Page* page) {
     DCHECK_GE(capacity_ + bytes, capacity_);
     capacity_ += bytes;
-    size_ += bytes;
     if (capacity_ > max_capacity_) {
       max_capacity_ = capacity_;
     }
@@ -1637,21 +1640,26 @@ class AllocationStats BASE_EMBEDDED {
   // Shrink the space by removing available bytes.  Since shrinking is done
   // during sweeping, bytes have been marked as being in use (part of the size)
   // and are hereby freed.
-  void ShrinkSpace(size_t bytes) {
+  void ShrinkSpace(size_t bytes, Page* page) {
     DCHECK_GE(capacity_, bytes);
     DCHECK_GE(size_, bytes);
     capacity_ -= bytes;
     size_ -= bytes;
+    DCHECK_GE(ms[page], bytes);
+    ms[page] -= bytes;
   }
 
-  void AllocateBytes(size_t bytes) {
+  void AllocateBytes(size_t bytes, Page* page) {
     DCHECK_GE(size_ + bytes, size_);
     size_ += bytes;
+    ms[page] += bytes;
   }
 
-  void DeallocateBytes(size_t bytes) {
+  void DeallocateBytes(size_t bytes, Page* page) {
     DCHECK_GE(size_, bytes);
     size_ -= bytes;
+    DCHECK_GE(ms[page], bytes);
+    ms[page] -= bytes;
   }
 
   void DecreaseCapacity(size_t bytes) {
@@ -1667,6 +1675,7 @@ class AllocationStats BASE_EMBEDDED {
 
   // Merge |other| into |this|.
   void Merge(const AllocationStats& other) {
+    UNREACHABLE();
     DCHECK_GE(capacity_ + other.capacity_, capacity_);
     DCHECK_GE(size_ + other.size_, size_);
     capacity_ += other.capacity_;
@@ -1676,7 +1685,7 @@ class AllocationStats BASE_EMBEDDED {
     }
   }
 
- private:
+ public:
   // |capacity_|: The number of object-area bytes (i.e., not including page
   // bookkeeping structures) currently in the space.
   size_t capacity_;
@@ -1686,6 +1695,8 @@ class AllocationStats BASE_EMBEDDED {
 
   // |size_|: The number of allocated bytes.
   size_t size_;
+
+  std::map<Page*, size_t> ms;
 };
 
 // A free list maintaining free blocks of memory. The free list is organized in
@@ -2065,7 +2076,12 @@ class V8_EXPORT_PRIVATE PagedSpace : NON_EXPORTED_BASE(public Space) {
   // no attempt to add area to free list is made.
   size_t Free(Address start, size_t size_in_bytes) {
     size_t wasted = free_list_.Free(start, size_in_bytes, kLinkCategory);
-    accounting_stats_.DeallocateBytes(size_in_bytes);
+    Page* page = Page::FromAddress(start);
+    // printf("page %p: before free %d | %d\n", page,
+    // (int)accounting_stats_.ms[page], (int)size_in_bytes);
+    accounting_stats_.DeallocateBytes(size_in_bytes, page);
+    // printf("page %p: after free %d\n", page,
+    // (int)accounting_stats_.ms[page]);
     DCHECK_GE(size_in_bytes, wasted);
     return size_in_bytes - wasted;
   }
@@ -2096,14 +2112,18 @@ class V8_EXPORT_PRIVATE PagedSpace : NON_EXPORTED_BASE(public Space) {
   void MarkAllocationInfoBlack();
   void UnmarkAllocationInfo();
 
-  void AccountAllocatedBytes(size_t bytes) {
-    accounting_stats_.AllocateBytes(bytes);
+  void AccountAllocatedBytes(size_t bytes, Page* page) {
+    accounting_stats_.AllocateBytes(bytes, page);
   }
 
-  void IncreaseCapacity(size_t bytes);
+  void IncreaseCapacity(size_t bytes, Page* page);
 
   // Releases an unused page and shrinks the space.
   void ReleasePage(Page* page);
+
+  void AccountAddedPage(Page* page);
+  void AccountRemovedPage(Page* page);
+  void AccountAfterSweeping(Page* page);
 
   // The dummy page that anchors the linked list of pages.
   Page* anchor() { return &anchor_; }
@@ -2211,6 +2231,7 @@ class V8_EXPORT_PRIVATE PagedSpace : NON_EXPORTED_BASE(public Space) {
 
   size_t area_size_;
 
+ public:
   // Accounting information for this space.
   AllocationStats accounting_stats_;
 
@@ -2762,9 +2783,14 @@ class PauseAllocationObserversScope {
 class V8_EXPORT_PRIVATE CompactionSpace : public PagedSpace {
  public:
   CompactionSpace(Heap* heap, AllocationSpace id, Executability executable)
-      : PagedSpace(heap, id, executable) {}
+      : PagedSpace(heap, id, executable),
+        borrowed_size_(0),
+        borrowed_capacity_(0),
+        borrowed_committed_(0) {}
 
   bool is_local() override { return true; }
+
+  void AccountBorrowedPage(Page* page);
 
  protected:
   // The space is temporary and not included in any snapshots.
@@ -2774,6 +2800,11 @@ class V8_EXPORT_PRIVATE CompactionSpace : public PagedSpace {
       int size_in_bytes) override;
 
   MUST_USE_RESULT HeapObject* SlowAllocateRaw(int size_in_bytes) override;
+
+ public:
+  size_t borrowed_size_;
+  size_t borrowed_capacity_;
+  size_t borrowed_committed_;
 };
 
 

@@ -1074,6 +1074,7 @@ void MarkCompactCollector::Finish() {
   }
 
   heap_->incremental_marking()->ClearIdleMarkingDelayCounter();
+  EnsureSweepingCompleted();
 }
 
 
@@ -3723,6 +3724,9 @@ int MarkCompactCollector::Sweeper::RawSweep(
   intptr_t max_freed_bytes = 0;
   int curr_region = -1;
 
+  intptr_t sl = 0;
+  intptr_t sf = 0;
+
   for (auto object_and_size :
        LiveObjectRange<kBlackObjects>(p, marking_state_->bitmap(p))) {
     HeapObject* const object = object_and_size.first;
@@ -3734,6 +3738,7 @@ int MarkCompactCollector::Sweeper::RawSweep(
       if (free_space_mode == ZAP_FREE_SPACE) {
         memset(free_start, 0xcc, size);
       }
+      sf += (int)size;
       if (free_list_mode == REBUILD_FREE_LIST) {
         freed_bytes = reinterpret_cast<PagedSpace*>(space)->UnaccountedFree(
             free_start, size);
@@ -3754,6 +3759,7 @@ int MarkCompactCollector::Sweeper::RawSweep(
     }
     Map* map = object->synchronized_map();
     int size = object->SizeFromMap(map);
+    sl += size;
     if (rebuild_skip_list) {
       int new_region_start = SkipList::RegionNumber(free_end);
       int new_region_end =
@@ -3769,6 +3775,7 @@ int MarkCompactCollector::Sweeper::RawSweep(
   if (free_start != p->area_end()) {
     CHECK_GT(p->area_end(), free_start);
     size_t size = static_cast<size_t>(p->area_end() - free_start);
+    sf += (int)size;
     if (free_space_mode == ZAP_FREE_SPACE) {
       memset(free_start, 0xcc, size);
     }
@@ -3804,9 +3811,14 @@ int MarkCompactCollector::Sweeper::RawSweep(
     }
   }
 
-  // Clear the mark bits of that page and reset live bytes count.
-  marking_state_->ClearLiveness(p);
+  // printf("page %p: sweeping live bytes %d, actual live %d, free %d\n", p,
+  // (int)marking_state_->live_bytes(p), (int)sl, (int)sf);
 
+  // Clear the mark bits of that page and reset live bytes count.
+  marking_state_->bitmap(p)->Clear();
+  if (free_list_mode == IGNORE_FREE_LIST) {
+    marking_state_->SetLiveBytes(p, 0);
+  }
   p->concurrent_sweeping_state().SetValue(Page::kSweepingDone);
   if (free_list_mode == IGNORE_FREE_LIST) return 0;
   return static_cast<int>(FreeList::GuaranteedAllocatable(max_freed_bytes));
@@ -4444,6 +4456,12 @@ void MarkCompactCollector::PostProcessEvacuationCandidates() {
                                                 failed_object->address());
     // Recompute live bytes.
     LiveObjectVisitor::RecomputeLiveBytes(page, non_atomic_marking_state());
+    intptr_t live_bytes_after = non_atomic_marking_state()->live_bytes(page);
+    PagedSpace* owner = reinterpret_cast<PagedSpace*>(page->owner());
+    owner->AccountAllocatedBytes(static_cast<size_t>(live_bytes_after), page);
+    // printf("page space %p: aborted evac candid %d\n", owner,
+    // (int)owner->accounting_stats_.size_);
+
     // Re-record slots.
     EvacuateRecordOnlyVisitor record_visitor(heap());
     LiveObjectVisitor::VisitBlackObjectsNoFail(page, non_atomic_marking_state(),
@@ -4555,9 +4573,6 @@ void MarkCompactCollector::Sweeper::PrepareToBeSweptPage(AllocationSpace space,
   page->concurrent_sweeping_state().SetValue(Page::kSweepingPending);
   DCHECK_GE(page->area_size(),
             static_cast<size_t>(marking_state_->live_bytes(page)));
-  size_t to_sweep = page->area_size() - marking_state_->live_bytes(page);
-  if (space != NEW_SPACE)
-    heap_->paged_space(space)->accounting_stats_.ShrinkSpace(to_sweep);
 }
 
 Page* MarkCompactCollector::Sweeper::GetSweepingPageSafe(
@@ -4588,6 +4603,14 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
       continue;
     }
 
+    size_t live_bytes =
+        static_cast<size_t>(non_atomic_marking_state()->live_bytes(p));
+    // printf("page %p: before initial mark %d | %d\n", p,
+    // (int)space->accounting_stats_.ms[p], (int)live_bytes);
+    space->AccountAllocatedBytes(live_bytes, p);
+    // printf("page %p: after initial mark %d\n", p,
+    // (int)space->accounting_stats_.ms[p]);
+
     if (p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE)) {
       // We need to sweep the page to get it into an iterable state again. Note
       // that this adds unusable memory into the free list that is later on
@@ -4602,14 +4625,19 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
     }
 
     // One unused page is kept, all further are released before sweeping them.
-    if (non_atomic_marking_state()->live_bytes(p) == 0) {
+    if (live_bytes == 0) {
       if (unused_page_present) {
         if (FLAG_gc_verbose) {
           PrintIsolate(isolate(), "sweeping: released page: %p",
                        static_cast<void*>(p));
         }
         ArrayBufferTracker::FreeAll(p);
+
+        // printf("page space %p: before release %d\n", space,
+        // (int)space->accounting_stats_.size_);
         space->ReleasePage(p);
+        // printf("page space %p: after release %d\n", space,
+        // (int)space->accounting_stats_.size_);
         continue;
       }
       unused_page_present = true;
