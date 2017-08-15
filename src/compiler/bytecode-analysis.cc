@@ -47,6 +47,15 @@ void BytecodeLoopAssignments::Union(const BytecodeLoopAssignments& other) {
   bit_vector_->Union(*other.bit_vector_);
 }
 
+void BytecodeLoopAssignments::RemoveDead(
+    const BytecodeLivenessState& liveness) {
+  for (int i = 0; i < local_count(); ++i) {
+    if (!liveness.RegisterIsLive(i)) {
+      bit_vector_->Remove(parameter_count_ + i);
+    }
+  }
+}
+
 bool BytecodeLoopAssignments::ContainsParameter(int index) const {
   DCHECK_GE(index, 0);
   DCHECK_LT(index, parameter_count());
@@ -243,7 +252,7 @@ void UpdateAssignments(Bytecode bytecode, BytecodeLoopAssignments& assignments,
 }  // namespace
 
 void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
-  loop_stack_.push({-1, nullptr});
+  loop_stack_.push({-1, -1, nullptr});
 
   BytecodeLivenessState* next_bytecode_in_liveness = nullptr;
 
@@ -286,11 +295,17 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
       LoopStackEntry& current_loop = loop_stack_.top();
       LoopInfo* current_loop_info = current_loop.loop_info;
 
-      // TODO(leszeks): Ideally, we'd only set values that were assigned in
-      // the loop *and* are live when the loop exits. However, this requires
-      // tracking the out-liveness of *all* loop exits, which is not
-      // information we currently have.
       UpdateAssignments(bytecode, current_loop_info->assignments(), iterator);
+
+      if (Bytecodes::IsForwardJump(bytecode)) {
+        int jump_target_offset = iterator.GetJumpTargetOffset();
+        if (jump_target_offset >= current_loop.end_offset) {
+          // TODO(leszeks): Don't insert the same exit target twice (e.g. two
+          // breaks). Possibly even optimize for the case that there is only one
+          // exit target.
+          current_loop_info->exits().push_back(jump_target_offset);
+        }
+      }
 
       if (current_offset == current_loop.header_offset) {
         loop_stack_.pop();
@@ -386,6 +401,25 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
   }
 
   DCHECK(LivenessIsValid());
+
+  // Now remove dead registers from the assignment set -- they may be set by the
+  // loop, but we don't care about them after the loop completes.
+
+  BytecodeLivenessState loop_exit_out_liveness(
+      bytecode_array()->register_count(), zone_);
+
+  for (auto& it : header_to_info_) {
+    LoopInfo& loop_info = it.second;
+
+    // The only assignments we want are those that are either live coming into
+    // the loop header, or live coming out of the loop's exits.
+    loop_exit_out_liveness.CopyFrom(*GetInLivenessFor(it.first));
+    for (int exit_offset : loop_info.exits()) {
+      loop_exit_out_liveness.Union(*GetInLivenessFor(exit_offset));
+    }
+
+    loop_info.assignments().RemoveDead(loop_exit_out_liveness);
+  }
 }
 
 void BytecodeAnalysis::PushLoop(int loop_header, int loop_end) {
@@ -403,7 +437,7 @@ void BytecodeAnalysis::PushLoop(int loop_header, int loop_end) {
   // Get the loop info pointer from the output of insert.
   LoopInfo* loop_info = &it.first->second;
 
-  loop_stack_.push({loop_header, loop_info});
+  loop_stack_.push({loop_header, loop_end, loop_info});
 }
 
 bool BytecodeAnalysis::IsLoopHeader(int offset) const {

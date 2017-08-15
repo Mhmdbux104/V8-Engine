@@ -27,6 +27,7 @@ class V8_EXPORT_PRIVATE BytecodeLoopAssignments {
   void Add(interpreter::Register r);
   void AddList(interpreter::Register r, uint32_t count);
   void Union(const BytecodeLoopAssignments& other);
+  void RemoveDead(const BytecodeLivenessState& liveness);
 
   bool ContainsParameter(int index) const;
   bool ContainsLocal(int index) const;
@@ -44,17 +45,24 @@ struct V8_EXPORT_PRIVATE LoopInfo {
   LoopInfo(int parent_offset, int parameter_count, int register_count,
            Zone* zone)
       : parent_offset_(parent_offset),
-        assignments_(parameter_count, register_count, zone) {}
+        assignments_(parameter_count, register_count, zone),
+        exits_(zone) {}
 
   int parent_offset() const { return parent_offset_; }
 
   BytecodeLoopAssignments& assignments() { return assignments_; }
   const BytecodeLoopAssignments& assignments() const { return assignments_; }
 
+  ZoneVector<int>& exits() { return exits_; }
+  const ZoneVector<int>& exits() const { return exits_; }
+
  private:
   // The offset to the parent loop, or -1 if there is no parent.
   int parent_offset_;
   BytecodeLoopAssignments assignments_;
+  // The exit offsets of the loop. This is the target offsets of jumps which
+  // exit the loop, not the offsets of the jumps themselves.
+  ZoneVector<int> exits_;
 };
 
 class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
@@ -93,6 +101,7 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis BASE_EMBEDDED {
  private:
   struct LoopStackEntry {
     int header_offset;
+    int end_offset;
     LoopInfo* loop_info;
   };
 

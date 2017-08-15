@@ -286,12 +286,14 @@ void BytecodeGraphBuilder::Environment::PrepareForLoop(
   context_ = builder()->NewPhi(1, context_, control);
   for (int i = 0; i < parameter_count(); i++) {
     if (assignments.ContainsParameter(i)) {
+      values_[i]->Print();
       values_[i] = builder()->NewPhi(1, values_[i], control);
     }
   }
   for (int i = 0; i < register_count(); i++) {
     if (assignments.ContainsLocal(i)) {
       int index = register_base() + i;
+      values_[index]->Print();
       values_[index] = builder()->NewPhi(1, values_[index], control);
     }
   }
