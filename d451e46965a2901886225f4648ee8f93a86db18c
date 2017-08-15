@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ea441b2_eb126942",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 16
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-08-15T18:03:51Z",
+      "side": 1,
+      "message": "Do you anticipate more properties to emerge on the TypeObject? For example, could we have a count per type here so that we had a better idea on the \u0027primary\u0027 type vs stray outliers?",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0111ed_20702a97",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 16
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-08-15T18:03:51Z",
+      "side": 1,
+      "message": "I would call it startTypeProfiler. Why is it not functional? It\u0027d be nice to have it working if we are introducing it.",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
