@@ -1,0 +1,11 @@
+Checks that console.log is not calling user code
+{
+    id : <messageId>
+    result : {
+        result : {
+            description : 0
+            type : number
+            value : 0
+        }
+    }
+}

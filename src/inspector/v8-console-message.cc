@@ -82,6 +82,9 @@ class V8ValueStringBuilder {
       : m_arrayLimit(maxArrayItemsLimit),
         m_isolate(context->GetIsolate()),
         m_tryCatch(context->GetIsolate()),
+        m_disallowJavaScript(
+            context->GetIsolate(),
+            v8::Isolate::DisallowJavascriptExecutionScope::THROW_ON_FAILURE),
         m_context(context) {}
 
   bool append(v8::Local<v8::Value> value, unsigned ignoreOptions = 0) {
@@ -171,6 +174,7 @@ class V8ValueStringBuilder {
   String16Builder m_builder;
   std::vector<v8::Local<v8::Array>> m_visitedArrays;
   v8::TryCatch m_tryCatch;
+  v8::Isolate::DisallowJavascriptExecutionScope m_disallowJavaScript;
   v8::Local<v8::Context> m_context;
 };
 
