@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "924821f2_bfb62719",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "It could be unsorted, from client point of view I\u0027d like to get return value type without parsing source file and if I can sort by source offset and return type always last one - it\u0027s good.",
+      "parentUuid": "17950c8a_bb62bdb3",
+      "revId": "3fc30fb7494123bbeaf5f623285277c81e502aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "577c9a3c_0fdb729b",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 2

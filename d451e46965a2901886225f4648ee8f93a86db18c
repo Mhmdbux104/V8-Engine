@@ -33,6 +33,216 @@
       "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a608a402_90921eea",
+        "filename": "test/inspector/type-profiler/type-profile-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "Please take a look on InspectorTest.Session logBreakLocations method and dump test results in following format:\n\nfunction f(/*Object,number,undefined*/a, /*Array,number,object*/b, /*boolean,Object,symbol*/c) {\n  return \u0027bye\u0027;\n/*string*/};\nf({}, [], true);\nf(3, 2.3, {a: 42});\nf(undefined, null, Symbol(\u0027hello\u0027))/*string*/;",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c54d81_23c2dadc",
+        "filename": "test/inspector/type-profiler/type-profile-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "What is difference between object and Object? It looks like object is null, can we return \"null\" as a type for null?",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b713c01_e4364f33",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "function f(/*number*/n) {\n/*undefined*/};\nf(5);\nfunction g(/*Object,number*/a, /*Array,number*/b, /*Flower,Object*/c) {\n  return \u0027bye\u0027;\n/*string*/};\n/*undefined*/class Tree {};\n/*Flower*/class Flower extends Tree{};\nvar f \u003d new Flower();\nf.constructor \u003d {};\nf.constructor.name \u003d \"Not a flower.\";\ng({}, [], f);\ng(3, 2.3, {a: 42});\n/*string*/",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f249811a_f50d9bde",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "Why this one?",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0b38c3_f6290827",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "Why this one?",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca10ec8e_2b49006c",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "nice!",
+      "range": {
+        "startLine": 34,
+        "startChar": 80,
+        "endLine": 34,
+        "endChar": 101
+      },
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7517d445_3d6e596d",
+        "filename": "test/inspector/type-profiler/type-profile-with-to-string-tag-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "function g(/*Object,number*/a, /*Array,number*/b, /*Dog,Object*/c) {\n  return \u0027bye\u0027;/*string*/\n};\n/*undefined*/class Tree {};\n/*Flower*/class Flower extends Tree{};\nvar f \u003d new Flower();\n// toStringTag is an object property, it cannot be inferred from the map.\nf[Symbol.toStringTag] \u003d \u0027Dog\u0027;\ng({}, [], f);\ng(3, 2.3, {a: 42});/*string*/",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850fee55_dbd68337",
+        "filename": "test/inspector/type-profiler/type-profile-with-to-string-tag-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "I don\u0027t actually understand comment in script source, does it mean that changing name with toStringTag will change type profiler output but changing constructor name wouldn\u0027t?",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b1ed46_9ae61edf",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "please add \u0027./type-profiler/\u0027 folder in inspector.isolate file to run these tests on try bots.",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935de79d_db69125e",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "do we really need all these flags?",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102777ff_b46eb607",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "please remove this line.",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "492cc72f_340c3e57",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-15T18:51:37Z",
+      "side": 1,
+      "message": "Please use InspectorTest.runAsyncTestSuite and async functions instead of chained promises:\n\nInspectorTest.runAsyncTestSuite([\n  async function testTypeProfile() {\n    Protocol.Runtime.enable();\n    let {result:{result:{scriptId}}} \u003d await Protocol.Runtime.compileScript({ expression: source, sourceURL: arguments.callee.name, persistScript: true};\n    await Protocol.Runtime.runScript({scriptId});\n    ...",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
