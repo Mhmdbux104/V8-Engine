@@ -599,7 +599,7 @@ v8::StartupData SerializeInternalFields(v8::Local<v8::Object> holder, int index,
       holder->GetAlignedPointerFromInternalField(index));
   int size = sizeof(*embedder_field);
   char* payload = new char[size];
-  DCHECK(embedder_field != nullptr);
+  if (embedder_field == nullptr) return {nullptr, 0};
   // We simply use memcpy to serialize the content.
   memcpy(payload, embedder_field, size);
   return {payload, size};
@@ -609,6 +609,9 @@ std::vector<InternalFieldData*> deserialized_data;
 
 void DeserializeInternalFields(v8::Local<v8::Object> holder, int index,
                                v8::StartupData payload, void* data) {
+  if (payload.raw_size == 0) {
+    holder->SetAlignedPointerInInternalField(index, nullptr);
+  }
   CHECK_EQ(reinterpret_cast<void*>(2017), data);
   InternalFieldData* embedder_field = new InternalFieldData{0};
   memcpy(embedder_field, payload.data, payload.raw_size);
