@@ -36,6 +36,47 @@
     },
     {
       "key": {
+        "uuid": "736ed715_fb4e944f",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 16
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-16T11:21:09Z",
+      "side": 1,
+      "message": "I think Franziska meant that --type-profile has to be enabled for this to work. Maybe we should enabled --type-profile by default first?",
+      "parentUuid": "dd0111ed_20702a97",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e161b35_c1a28be7",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6533,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-16T11:21:09Z",
+      "side": 1,
+      "message": "Are these stray edits?",
+      "range": {
+        "startLine": 6533,
+        "startChar": 24,
+        "endLine": 6533,
+        "endChar": 39
+      },
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a608a402_90921eea",
         "filename": "test/inspector/type-profiler/type-profile-expected.txt",
         "patchSetId": 16
@@ -206,6 +247,24 @@
       "writtenOn": "2017-08-15T18:51:37Z",
       "side": 1,
       "message": "do we really need all these flags?",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cabec53_35162204",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-16T11:21:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we need ignition and turbo by now.\n\nWhy do we need --always-opt?",
+      "parentUuid": "935de79d_db69125e",
       "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
