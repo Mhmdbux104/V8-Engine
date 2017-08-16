@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05578e9e_65bc8a26",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-16T16:49:11Z",
+      "side": 1,
+      "message": "This value is important here, can you store it in a constant?",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00b95c15_3f682745",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-16T16:49:11Z",
+      "side": 1,
+      "message": "I think \"store\" function is not used.",
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08bc8dc1_fcf68a3a",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-16T16:49:11Z",
+      "side": 1,
+      "message": "Do not use the constant 0 here as the function index of grow memory but acquire the function index when you create the grow function above. You can take a look at exceptions.js for an example.",
+      "range": {
+        "startLine": 39,
+        "startChar": 33,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a844f73e_29dda2da",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-16T16:49:11Z",
+      "side": 1,
+      "message": "This is not the index of the function, because this is not an indirect call. I think you can just drop one {kExprGetLocal, 0} pair.",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26673b0b_608aaf08",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-16T16:49:11Z",
+      "side": 1,
+      "message": "As above in the previous test.",
+      "range": {
+        "startLine": 57,
+        "startChar": 33,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83154c25_95c6dafa",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-16T16:49:11Z",
+      "side": 1,
+      "message": "This is the index, not the offset. The offset is a constant which appears after kExprI32StoreMem.",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10a8d876_23f35732",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-16T16:49:11Z",
+      "side": 1,
+      "message": "reads",
+      "range": {
+        "startLine": 71,
+        "startChar": 52,
+        "endLine": 71,
+        "endChar": 56
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a829b477_55634850",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-16T16:49:11Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 89,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd87bd7_f1e85195",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-16T16:49:11Z",
+      "side": 1,
+      "message": "same here, get the index from the module builder.",
+      "range": {
+        "startLine": 139,
+        "startChar": 24,
+        "endLine": 139,
+        "endChar": 25
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
