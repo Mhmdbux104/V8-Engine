@@ -1676,6 +1676,10 @@ ParserBase<Impl>::ParseIdentifierOrStrictReservedWord(
   if (next == Token::IDENTIFIER || (next == Token::AWAIT && !parsing_module_ &&
                                     !IsAsyncFunction(function_kind)) ||
       next == Token::ASYNC) {
+    if (next == Token::AWAIT && classifier_ != nullptr) {
+      classifier()->RecordAsyncArrowFormalParametersError(
+          scanner()->location(), MessageTemplate::kAwaitBindingIdentifier);
+    }
     *is_strict_reserved = false;
   } else if (next == Token::ESCAPED_STRICT_RESERVED_WORD ||
              next == Token::FUTURE_STRICT_RESERVED_WORD || next == Token::LET ||
