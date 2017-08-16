@@ -70,6 +70,30 @@
       "revId": "2608265882a9e308039cd07d1845517a92ac7198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2522068c_7c0f1726",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-16T10:43:55Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right of course. I\u0027ve got a CL in progress which prevents Phis from being generated for dead registers, I might merge this work into that then since it feels logically similar.",
+      "parentUuid": "5425f760_a615c44f",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 63
+      },
+      "revId": "2608265882a9e308039cd07d1845517a92ac7198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
