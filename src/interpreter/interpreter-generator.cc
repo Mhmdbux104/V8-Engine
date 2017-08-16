@@ -2089,6 +2089,26 @@ IGNITION_HANDLER(TestIn, InterpreterAssembler) {
   Node* property = LoadRegister(reg_index);
   Node* object = GetAccumulator();
   Node* context = GetContext();
+
+  Label if_normal_object(this), if_proxy(this, Label::kDeferred),
+      return_false(this, Label::kDeferred);
+  BranchIfProxy(object, &if_normal_object, &if_proxy);
+
+  BIND(&if_proxy);
+  {
+    Node* name = ToName(context, property);
+    GotoIf(IsPrivateSymbol(name), &return_false);
+
+    SetAccumulator(
+        CallBuiltin(Builtins::kProxyHasProperty, context, object, name));
+    Dispatch();
+
+    BIND(&return_false);
+    SetAccumulator(FalseConstant());
+    Dispatch();
+  }
+
+  BIND(&if_normal_object);
   SetAccumulator(HasProperty(object, property, context));
   Dispatch();
 }
