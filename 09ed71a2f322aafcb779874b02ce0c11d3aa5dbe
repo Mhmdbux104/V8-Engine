@@ -608,6 +608,30 @@
     },
     {
       "key": {
+        "uuid": "58286241_56e5a491",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-16T12:11:45Z",
+      "side": 1,
+      "message": "I like that suggestion. I have a followup CL (https://chromium-review.googlesource.com/c/616762) to do that.",
+      "parentUuid": "17914326_88bc4f2a",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9314b248_0501175d",
         "filename": "test/mjsunit/wasm/test-wasm-module-builder.js",
         "patchSetId": 2
