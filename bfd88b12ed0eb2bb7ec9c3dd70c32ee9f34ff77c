@@ -110,6 +110,24 @@
       "revId": "bfd88b12ed0eb2bb7ec9c3dd70c32ee9f34ff77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e07f9a67_47d7b2d5",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-16T09:51:27Z",
+      "side": 1,
+      "message": "We don\u0027t need this now that the above stuff is fixed up, but can you add an assert here that deserialized_data is empty? Just so if someone adds a test in the future that actually has non-nullptr embedder fields they don\u0027t have to rely on LSAN finding the leak",
+      "parentUuid": "1a938085_411de581",
+      "revId": "bfd88b12ed0eb2bb7ec9c3dd70c32ee9f34ff77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
