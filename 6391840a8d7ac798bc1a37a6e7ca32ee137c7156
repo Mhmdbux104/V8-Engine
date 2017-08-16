@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51331d81_c9f5efcd",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-16T12:15:28Z",
+      "side": 1,
+      "message": "I find this comment impossible to understand. Similarly for the other one below.",
+      "revId": "6391840a8d7ac798bc1a37a6e7ca32ee137c7156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1613d729_3d879c63",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2780,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-16T12:15:28Z",
+      "side": 1,
+      "message": "Maybe we should have a DCHECK here, ensuring that this id is less than the other two.",
+      "range": {
+        "startLine": 2780,
+        "startChar": 58,
+        "endLine": 2780,
+        "endChar": 0
+      },
+      "revId": "6391840a8d7ac798bc1a37a6e7ca32ee137c7156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6732a8_d08536be",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-16T12:15:28Z",
+      "side": 1,
+      "message": "The comment is confusing here since at this point the return method has already been called. I\u0027d just remove it.",
+      "revId": "6391840a8d7ac798bc1a37a6e7ca32ee137c7156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17f073e_2c832853",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2965,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-16T12:15:28Z",
+      "side": 1,
+      "message": "Please do something like\n\nExpressionT result \u003d delegating ? NewYieldStar... : NewYield...;\nRecordSuspendSourceRange...;\nreturn result;",
+      "revId": "6391840a8d7ac798bc1a37a6e7ca32ee137c7156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
