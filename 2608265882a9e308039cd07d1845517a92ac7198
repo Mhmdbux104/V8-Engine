@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af530a9b_f140162b",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-08-16T04:14:00Z",
+      "side": 1,
+      "message": "It seems to me there are two things we use the assignments for:\n1. To prune the phis for the loop.\n2. To build the right set of loop exit node.\n\nThis CL seems to be build the conservative set of assignments for both purposes, but in both cases it seems to me we could do better. For example, if a variable is alive in loop header, but not at loop exit, we do have create a phi for it, but we do not have to create the loop exit (and similarly for the opposite situation).\n\nSo I am wondering, could not we remove the dead nodes when actually creating the phi/loop-exit (i.e., in PrepareForLoop, PrepareForLoopExit)? That would be more precise and less code?",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 63
+      },
+      "revId": "2608265882a9e308039cd07d1845517a92ac7198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
