@@ -301,6 +301,7 @@ def _CheckCommitMessageBugEntry(input_api, output_api):
   for bug in (input_api.change.BUG or '').split(','):
     bug = bug.strip()
     if 'none'.startswith(bug.lower()):
+      print("none")
       continue
     if ':' not in bug:
       try:
