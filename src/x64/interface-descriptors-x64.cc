@@ -20,6 +20,22 @@ void CallInterfaceDescriptor::DefaultInitializePlatformSpecific(
                                    default_stub_registers);
 }
 
+void CallInterfaceDescriptor::RecordWriteInitializePlatformSpecific(
+    CallInterfaceDescriptorData* data, int register_parameter_count) {
+  // First three arguments according to calling convention, rcx for shifting
+  // and rax for return value.
+  // Use the same allocatable registers for passing parameter.
+  const Register default_stub_registers[] = {rdi, rsi, rdx, rcx, rax};
+
+  data->InitAllocatableGeneralRegisters(default_stub_registers,
+                                        arraysize(default_stub_registers));
+
+  CHECK_LE(static_cast<size_t>(register_parameter_count),
+           arraysize(default_stub_registers));
+  data->InitializePlatformSpecific(register_parameter_count,
+                                   default_stub_registers);
+}
+
 const Register FastNewFunctionContextDescriptor::FunctionRegister() {
   return rdi;
 }
