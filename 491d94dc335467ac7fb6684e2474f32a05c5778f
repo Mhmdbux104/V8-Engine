@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "266a1a39_8d16e9e1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2862,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-16T09:58:03Z",
+      "side": 0,
+      "message": "here",
+      "range": {
+        "startLine": 2862,
+        "startChar": 2,
+        "endLine": 2862,
+        "endChar": 28
+      },
+      "revId": "491d94dc335467ac7fb6684e2474f32a05c5778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
