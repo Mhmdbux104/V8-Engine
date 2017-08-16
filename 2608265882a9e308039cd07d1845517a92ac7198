@@ -46,6 +46,30 @@
       "revId": "2608265882a9e308039cd07d1845517a92ac7198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5425f760_a615c44f",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-08-16T10:36:57Z",
+      "side": 1,
+      "message": "Regarding live on exit, but not in entry - that certainly seems possible. E.g., in\n\nwhile (true) { if (f()) { x \u003d 1; break; } }\nprint(x);\n\nx is live on exit, but not in the entry. No?",
+      "parentUuid": "126d0579_de3db958",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 63
+      },
+      "revId": "2608265882a9e308039cd07d1845517a92ac7198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
