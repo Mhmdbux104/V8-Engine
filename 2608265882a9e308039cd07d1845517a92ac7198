@@ -22,6 +22,30 @@
       "revId": "2608265882a9e308039cd07d1845517a92ac7198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "126d0579_de3db958",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-16T09:43:06Z",
+      "side": 1,
+      "message": "I quite like that. Can it be the case that something is live on loop exit, but wasn\u0027t on loop entry? I wonder also if we could pass the current target offset to PrepareForLoopExit, and not have to calculate the \u0027aggregate\u0027 loop exit liveness?",
+      "parentUuid": "af530a9b_f140162b",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 63
+      },
+      "revId": "2608265882a9e308039cd07d1845517a92ac7198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
