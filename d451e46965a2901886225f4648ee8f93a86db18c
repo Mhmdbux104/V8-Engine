@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "aa6aea01_8848bd96",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 16
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-08-16T20:59:38Z",
+      "side": 1,
+      "message": "We don\u0027t operate flags in the protocol, it would make sense to enable --type-profile by default first.",
+      "parentUuid": "736ed715_fb4e944f",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e161b35_c1a28be7",
         "filename": "test/cctest/test-debug.cc",
         "patchSetId": 16
