@@ -46,7 +46,12 @@ bool ParseProgram(ParseInfo* info, Isolate* isolate) {
     info->set_language_mode(info->literal()->language_mode());
   }
   parser.UpdateStatistics(isolate, info->script());
-  info->ResetCharacterStream();
+
+  // Don't reset the character stream if there is an asm_module since it will
+  // be used again by the asm-parser.
+  if (result == nullptr || !result->scope()->ContainsAsmModule()) {
+    info->ResetCharacterStream();
+  }
   return (result != nullptr);
 }
 
@@ -80,7 +85,11 @@ bool ParseFunction(ParseInfo* info, Handle<SharedFunctionInfo> shared_info,
     result->scope()->AttachOuterScopeInfo(info, isolate);
   }
   parser.UpdateStatistics(isolate, info->script());
-  info->ResetCharacterStream();
+  // Don't reset the character stream if there is an asm_module since it will
+  // be used again by the asm-parser.
+  if (result == nullptr || !result->scope()->ContainsAsmModule()) {
+    info->ResetCharacterStream();
+  }
   return (result != nullptr);
 }
 

@@ -79,7 +79,12 @@ void BackgroundParsingTask::Run() {
     script_data_ = nullptr;
   }
 
-  source_->info->ResetCharacterStream();
+  // Don't reset the character stream if there is an asm_module since it will
+  // be used again by the asm-parser.
+  if (source_->info->literal() == nullptr ||
+      !source_->info->literal()->scope()->ContainsAsmModule()) {
+    source_->info->ResetCharacterStream();
+  }
 }
 
 }  // namespace internal
