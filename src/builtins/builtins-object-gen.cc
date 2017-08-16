@@ -609,6 +609,25 @@ TF_BUILTIN(HasProperty, ObjectBuiltinsAssembler) {
   Node* object = Parameter(Descriptor::kObject);
   Node* context = Parameter(Descriptor::kContext);
 
+  Label if_normal_object(this), if_proxy(this, Label::kDeferred),
+      return_false(this, Label::kDeferred);
+  Node* map = LoadMap(object);
+  Node* instance_type = LoadMapInstanceType(map);
+  Branch(Word32Equal(instance_type, Int32Constant(JS_PROXY_TYPE)), &if_proxy,
+         &if_normal_object);
+
+  BIND(&if_proxy);
+  {
+    Node* name = ToName(context, key);
+    GotoIf(IsPrivateSymbol(name), &return_false);
+
+    TailCallBuiltin(Builtins::kProxyHasProperty, context, object, name);
+
+    BIND(&return_false);
+    Return(FalseConstant());
+  }
+
+  BIND(&if_normal_object);
   Return(HasProperty(object, key, context, Runtime::kHasProperty));
 }
 
