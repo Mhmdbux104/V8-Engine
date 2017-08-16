@@ -22,6 +22,30 @@
       "revId": "16aef6751edbdff2318e4982abf6cfcc3bfd72ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09efe131_487edbf4",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-16T07:02:25Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "42e86b90_b1bfd9c4",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "16aef6751edbdff2318e4982abf6cfcc3bfd72ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
