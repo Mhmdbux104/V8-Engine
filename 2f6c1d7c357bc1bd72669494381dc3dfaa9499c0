@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac707a57_cdc19320",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-16T18:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05578e9e_65bc8a26",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00b95c15_3f682745",
         "filename": "test/mjsunit/wasm/grow-memory-control.js",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c31d019_af23a436",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-16T18:11:43Z",
+      "side": 1,
+      "message": "You are right, I\u0027ll remove it in the next patch set.",
+      "parentUuid": "00b95c15_3f682745",
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "3b308529_dc8852f9",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-16T18:11:43Z",
+      "side": 1,
+      "message": "Done. I also removed generateBuilder and added the relevant builder code directly in the tests.",
+      "parentUuid": "08bc8dc1_fcf68a3a",
+      "range": {
+        "startLine": 39,
+        "startChar": 33,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a844f73e_29dda2da",
         "filename": "test/mjsunit/wasm/grow-memory-control.js",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6894af86_7e7f8c3a",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-16T18:11:43Z",
+      "side": 1,
+      "message": "Correct, that was a typo, thanks for spotting this. I also changed kSig_i_iii to kSig_v_iii because the function is not supposed to return values.",
+      "parentUuid": "a844f73e_29dda2da",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "c7c3f799_4f3cf4bb",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-16T18:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26673b0b_608aaf08",
+      "range": {
+        "startLine": 57,
+        "startChar": 33,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83154c25_95c6dafa",
         "filename": "test/mjsunit/wasm/grow-memory-control.js",
         "patchSetId": 1
@@ -131,6 +245,30 @@
       "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd5410f3_fd6a88eb",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-16T18:11:43Z",
+      "side": 1,
+      "message": "As discusses, I changed every occurrence of offset with index.",
+      "parentUuid": "83154c25_95c6dafa",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "76834d83_de9a24a1",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-16T18:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a8d876_23f35732",
+      "range": {
+        "startLine": 71,
+        "startChar": 52,
+        "endLine": 71,
+        "endChar": 56
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a829b477_55634850",
         "filename": "test/mjsunit/wasm/grow-memory-control.js",
         "patchSetId": 1
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "e9b2ac79_43b51ce3",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-16T18:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a829b477_55634850",
+      "range": {
+        "startLine": 89,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bd87bd7_f1e85195",
         "filename": "test/mjsunit/wasm/grow-memory-control.js",
         "patchSetId": 1
@@ -200,6 +386,30 @@
       "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5786d17b_b77faae5",
+        "filename": "test/mjsunit/wasm/grow-memory-control.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-16T18:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bd87bd7_f1e85195",
+      "range": {
+        "startLine": 139,
+        "startChar": 24,
+        "endLine": 139,
+        "endChar": 25
+      },
+      "revId": "2f6c1d7c357bc1bd72669494381dc3dfaa9499c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
