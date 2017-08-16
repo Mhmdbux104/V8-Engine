@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed856754_072c8df6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3875,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-16T11:11:08Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b9aae718_c5f1856f",
+      "revId": "5c156de3e4d0f2b56028a30ae80c474c2e7ec733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1dd2cac_19625f1b",
         "filename": "src/wasm/wasm-code-specialization.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-15T05:49:46Z",
       "side": 0,
       "message": "why remove any of these? wouldn\u0027t it a bug to repatch for no reason?",
+      "revId": "5c156de3e4d0f2b56028a30ae80c474c2e7ec733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2d8d02_1642d874",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-16T11:11:08Z",
+      "side": 0,
+      "message": "Because the DCHECKs make this class less robust with no gain in checking. Instead, these DCHECKs just make the caller do its own checking first. This way, the caller can always pass the old size and the new size and it will work correctly in either case.",
+      "parentUuid": "c1dd2cac_19625f1b",
       "revId": "5c156de3e4d0f2b56028a30ae80c474c2e7ec733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
