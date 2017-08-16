@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c3f95a5_133eeeb0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3482,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-16T07:50:15Z",
+      "side": 1,
+      "message": "This one is tricky as we also right trim during full MC. In that case we should probably use the other getter. Not sure it is worth fixing.",
+      "range": {
+        "startLine": 3482,
+        "startChar": 8,
+        "endLine": 3482,
+        "endChar": 27
+      },
+      "revId": "19ae2fc1affa1ae38d4b8d8cbd53f44f679f69fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ea18e7_f116821f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-16T07:50:15Z",
+      "side": 1,
+      "message": "Again, this could be either one.",
+      "range": {
+        "startLine": 571,
+        "startChar": 8,
+        "endLine": 571,
+        "endChar": 27
+      },
+      "revId": "19ae2fc1affa1ae38d4b8d8cbd53f44f679f69fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3680b0cb_295f4a76",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-16T07:50:15Z",
+      "side": 1,
+      "message": "We release pages during the full MC, so why would that be incremental state?",
+      "range": {
+        "startLine": 1649,
+        "startChar": 17,
+        "endLine": 1649,
+        "endChar": 36
+      },
+      "revId": "19ae2fc1affa1ae38d4b8d8cbd53f44f679f69fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084b9812_ea82a248",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-16T07:50:15Z",
+      "side": 1,
+      "message": "Same here: We verify during full MC; why incremental state?",
+      "range": {
+        "startLine": 1683,
+        "startChar": 2,
+        "endLine": 1683,
+        "endChar": 20
+      },
+      "revId": "19ae2fc1affa1ae38d4b8d8cbd53f44f679f69fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
