@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "42dd8590_6df432b7",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "I understood the reason for this design, I am trying to see if we can have the design also clarify somehow the aliasing of the maps.\n\nFor this CL, would any of these suggestions make sense:\n- debug-only validation step in WasmGraphBuilder, checking that the passed maps are the ones from WasmModule\n- ModuleEnv ctor (we can then re-make the type MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR)\n- (surely there\u0027s more)",
+      "parentUuid": "c9e9d13e_8dcd58a1",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c1e85e4_5c145117",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 2
@@ -159,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "82281e83_aa0d2ddf",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "We have those in WasmModule - or you mean the min/max of the Memory object that we\u0027re specializing for?",
+      "parentUuid": "90a43c36_5a5cbfca",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "914b5068_0027cc2a",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 2
@@ -188,6 +224,24 @@
       "side": 1,
       "message": "There is at least one place where we pass a null env.",
       "parentUuid": "914b5068_0027cc2a",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0b1996b_3c0dbc83",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "Ack - and it seems related to the wrapper compilation, and we have a TODO there already.",
+      "parentUuid": "4b877fe0_ffb148a2",
       "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -246,6 +300,30 @@
       "side": 1,
       "message": "If the compilation fails early, there are still undefined entries in the code table.",
       "parentUuid": "de4a780a_ae90f92f",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 366,
+        "endChar": 4
+      },
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29dd30ab_01b8aa0e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "I see so we had a bug then before.\n\nIs this the right place to check this, though? Wouldn\u0027t it make more sense to not even call RecordStats if we failed compilation?",
+      "parentUuid": "fe98c7b2_0104f7ba",
       "range": {
         "startLine": 366,
         "startChar": 3,
@@ -328,6 +406,24 @@
     },
     {
       "key": {
+        "uuid": "f93fdf2a_3d27ea48",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "OK, but today, with how the compiler is, this (not passing the initial_size*kPageSize) would be a change in behavior, wouldn\u0027t it? Related, I\u0027m surprised tests pass, so maybe we don\u0027t have a test for that.\n\nOr are you proposing we do the min/max thing as part of this CL?",
+      "parentUuid": "356cbf2d_e268a2a7",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b7d1ee5_310879a8",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -363,6 +459,24 @@
     },
     {
       "key": {
+        "uuid": "8f5677f5_de9f6971",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "Could we scope the DeferredScope inside CreateDefaultModuleEnv, if we pass it a flag, and also the DeferredHandles vector to push in?",
+      "parentUuid": "b6f11b10_fcfdcf14",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf2cb386_1d187b98",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -392,6 +506,24 @@
       "side": 1,
       "message": "If the compilation fails.",
       "parentUuid": "bf2cb386_1d187b98",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ebc1304_ff09c199",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "Should we check if we have an error then, and bail out?",
+      "parentUuid": "4e91fb21_fa9d4803",
       "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -445,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "35ccf5de_fb83e758",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "Ah! Thanks, makes sense.",
+      "parentUuid": "9670a4bf_bf53e776",
+      "range": {
+        "startLine": 31,
+        "startChar": 30,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10284bec_d7bd94a6",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 2
@@ -474,6 +630,24 @@
       "side": 1,
       "message": "I don\u0027t think a factory method is necessary; in general it just pushes the logic further and further down, making it harder to understand what is actually happening.",
       "parentUuid": "10284bec_d7bd94a6",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d28f1ad3_76b418c8",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "Not quite sure I follow, but it was a nit, maybe when we address the TODO it\u0027d be more clear if we need this or not.",
+      "parentUuid": "3da8b30d_50387353",
       "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -579,6 +753,24 @@
       "side": 1,
       "message": "I removed this because ModuleEnv is an interface between the compiler and the WASM engine. It\u0027d be a misuse to use it here.",
       "parentUuid": "97a1f229_b098fac1",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a37b919_8af86f60",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 1,
+      "message": "OK - especially that some of the stuff hanging off the ModuleEnv (like sig maps) aren\u0027t really interesting here.",
+      "parentUuid": "5ae83b45_19fe0c31",
       "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

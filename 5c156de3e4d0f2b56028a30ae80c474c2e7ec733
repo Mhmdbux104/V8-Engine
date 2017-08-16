@@ -69,6 +69,24 @@
       "revId": "5c156de3e4d0f2b56028a30ae80c474c2e7ec733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d93c41_4e79a6a1",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-16T15:23:44Z",
+      "side": 0,
+      "message": "Ya, but in the \u003d\u003d case, it\u0027s a perf overhead. So the DCHECK kind of helps. Up to you.",
+      "parentUuid": "8c2d8d02_1642d874",
+      "revId": "5c156de3e4d0f2b56028a30ae80c474c2e7ec733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
