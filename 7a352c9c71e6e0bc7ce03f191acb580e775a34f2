@@ -16,6 +16,24 @@
       "revId": "7a352c9c71e6e0bc7ce03f191acb580e775a34f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a67b6c0_373a3b30",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-16T12:32:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13178f2d_3ac4e51f",
+      "revId": "7a352c9c71e6e0bc7ce03f191acb580e775a34f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
