@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29fb1052_69f28440",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-16T08:18:09Z",
+      "side": 1,
+      "message": "Do we leak this when the field is a nullptr? It looks like we return straight away and the ref to payload doesn\u0027t escape.",
+      "range": {
+        "startLine": 601,
+        "startChar": 18,
+        "endLine": 601,
+        "endChar": 21
+      },
+      "revId": "bfd88b12ed0eb2bb7ec9c3dd70c32ee9f34ff77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20928de9_f7c84460",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-16T08:18:09Z",
+      "side": 1,
+      "message": "Does this overwrite the result of the call to SetAlignedPointerInInternalField above? It seems like we could just return after line 613?",
+      "range": {
+        "startLine": 618,
+        "startChar": 10,
+        "endLine": 618,
+        "endChar": 42
+      },
+      "revId": "bfd88b12ed0eb2bb7ec9c3dd70c32ee9f34ff77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a938085_411de581",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-16T08:18:09Z",
+      "side": 1,
+      "message": "Looks like you will need to add\n\n    for (auto data : deserialized_data) delete data;\n    deserialized_data.clear();\n\nhere",
+      "revId": "bfd88b12ed0eb2bb7ec9c3dd70c32ee9f34ff77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
