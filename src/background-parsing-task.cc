@@ -6,6 +6,7 @@
 
 #include "src/objects-inl.h"
 #include "src/parsing/parser.h"
+#include "src/parsing/scanner-character-streams.h"
 #include "src/vm-state-inl.h"
 
 namespace v8 {
@@ -33,16 +34,18 @@ BackgroundParsingTask::BackgroundParsingTask(
   // will happen in the main thread after parsing.
   ParseInfo* info = new ParseInfo(isolate->allocator());
   info->InitFromIsolate(isolate);
-  info->set_toplevel();
-  source->info.reset(info);
-  info->set_source_stream(source->source_stream.get());
-  info->set_source_stream_encoding(source->encoding);
-  info->set_unicode_cache(&source_->unicode_cache);
-  info->set_compile_options(options);
-  info->set_allow_lazy_parsing();
   if (V8_UNLIKELY(FLAG_runtime_stats)) {
     info->set_runtime_call_stats(new (info->zone()) RuntimeCallStats());
   }
+  info->set_toplevel();
+  source->info.reset(info);
+  std::unique_ptr<Utf16CharacterStream> stream(
+      ScannerStream::For(source->source_stream.get(), source->encoding,
+                         info->runtime_call_stats()));
+  info->set_character_stream(std::move(stream));
+  info->set_unicode_cache(&source_->unicode_cache);
+  info->set_compile_options(options);
+  info->set_allow_lazy_parsing();
   if (V8_UNLIKELY(info->block_coverage_enabled())) {
     info->AllocateSourceRangeMap();
   }
@@ -54,7 +57,6 @@ BackgroundParsingTask::BackgroundParsingTask(
   source_->parser->DeserializeScopeChain(source_->info.get(),
                                          MaybeHandle<ScopeInfo>());
 }
-
 
 void BackgroundParsingTask::Run() {
   DisallowHeapAllocation no_allocation;
@@ -76,6 +78,9 @@ void BackgroundParsingTask::Run() {
     delete script_data_;
     script_data_ = nullptr;
   }
+
+  source_->info->ResetCharacterStream();
 }
+
 }  // namespace internal
 }  // namespace v8

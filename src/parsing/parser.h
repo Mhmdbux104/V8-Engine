@@ -1148,7 +1148,6 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   Mode mode_;
 
   std::vector<FunctionLiteral*> literals_to_stitch_;
-  Handle<String> source_;
   CompilerDispatcher* compiler_dispatcher_ = nullptr;
   ParseInfo* main_parse_info_ = nullptr;
 
