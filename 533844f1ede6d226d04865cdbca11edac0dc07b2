@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f784935_3dcaf076",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-16T11:42:35Z",
+      "side": 1,
+      "message": "Nit: Please use kHasProperty and kForInHasProperty (similar to the names of the runtime functions).",
+      "range": {
+        "startLine": 1573,
+        "startChar": 40,
+        "endLine": 1573,
+        "endChar": 46
+      },
+      "revId": "533844f1ede6d226d04865cdbca11edac0dc07b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
