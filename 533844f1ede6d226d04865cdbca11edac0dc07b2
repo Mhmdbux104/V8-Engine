@@ -2,6 +2,80 @@
   "comments": [
     {
       "key": {
+        "uuid": "b4d770d7_3b609a12",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-16T11:56:04Z",
+      "side": 1,
+      "message": "Remove this (see above).",
+      "revId": "533844f1ede6d226d04865cdbca11edac0dc07b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c3f54e6_ae6c5fbf",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 8903,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-16T11:56:04Z",
+      "side": 1,
+      "message": "You can move the BIND out of the conditional.",
+      "range": {
+        "startLine": 8903,
+        "startChar": 20,
+        "endLine": 8903,
+        "endChar": 0
+      },
+      "revId": "533844f1ede6d226d04865cdbca11edac0dc07b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255fb261_037f52c5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 8932,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-16T11:56:04Z",
+      "side": 1,
+      "message": "If you use a switch here then also use a switch above (such parallelism makes it easier to read the code).",
+      "revId": "533844f1ede6d226d04865cdbca11edac0dc07b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983d9f80_eef9b060",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-16T11:56:04Z",
+      "side": 1,
+      "message": "Remove this, it seems unused.",
+      "revId": "533844f1ede6d226d04865cdbca11edac0dc07b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f784935_3dcaf076",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 18
