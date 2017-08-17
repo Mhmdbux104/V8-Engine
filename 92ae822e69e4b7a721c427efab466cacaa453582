@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c168d706_457b3c77",
+        "filename": "test/mjsunit/wasm/grow-memory-in-call.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-17T05:18:31Z",
+      "side": 1,
+      "message": "The --expose-wasm flag is not needed.",
+      "range": {
+        "startLine": 5,
+        "startChar": 12,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "92ae822e69e4b7a721c427efab466cacaa453582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa68a97d_62c861df",
+        "filename": "test/mjsunit/wasm/grow-memory-in-call.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-17T05:18:31Z",
+      "side": 1,
+      "message": "Nit: Use named constants for new/old values.",
+      "range": {
+        "startLine": 188,
+        "startChar": 15,
+        "endLine": 188,
+        "endChar": 17
+      },
+      "revId": "92ae822e69e4b7a721c427efab466cacaa453582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
