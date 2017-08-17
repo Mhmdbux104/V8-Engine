@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f87b92a7_d55deea6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2039,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-17T15:02:47Z",
+      "side": 1,
+      "message": "Why a todo? It\u0027s unclear what is actionable about this.\nThe comment was a bit hard to understand for me, what about something like this:\n\nJump optimization runs instruction selection twice, but the instruction selector mutates nodes \nlike swapping the inputs of a load, which can violate the machine graph verification rules. So we skip the second verification on a graph that already verified before.",
+      "range": {
+        "startLine": 2037,
+        "startChar": 2,
+        "endLine": 2039,
+        "endChar": 71
+      },
+      "revId": "80d183873e8eaeefbbfef452742dde007f6d07a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
