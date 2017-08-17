@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09704e8c_643cd1aa",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-17T01:28:46Z",
+      "side": 1,
+      "message": "Agreed that this null check looks weird, but I don\u0027t believe it\u0027s actually harmful.",
+      "revId": "c9b2069dfe43af175d7aae881efe7a86cd7e13c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "734384d8_692b2f37",
+        "filename": "test/mjsunit/regress/regress-6714.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-17T01:28:46Z",
+      "side": 1,
+      "message": "Can you instead add this to cctest/test-parsing.cc? I expect there\u0027s already a test in there for negative cases of async arrow parsing.\n\nOther tests which I\u0027d like to see:\n  - a function expression, a generator expression, and an async function expression (all named \"await\") in this position.\n  - have the errant expression as a sub-expression",
+      "revId": "c9b2069dfe43af175d7aae881efe7a86cd7e13c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
