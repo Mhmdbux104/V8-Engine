@@ -39,7 +39,7 @@ void* AlignedAllocInternal(size_t size, size_t alignment) {
 void* Malloced::New(size_t size) {
   void* result = malloc(size);
   if (result == nullptr) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+    V8::GetCurrentPlatform()->ReleaseAddressSpace();
     result = malloc(size);
     if (result == nullptr) {
       V8::FatalProcessOutOfMemory("Malloced operator new");
@@ -78,7 +78,7 @@ void* AlignedAlloc(size_t size, size_t alignment) {
   DCHECK(base::bits::IsPowerOfTwo(alignment));
   void* ptr = AlignedAllocInternal(size, alignment);
   if (ptr == nullptr) {
-    V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+    V8::GetCurrentPlatform()->ReleaseAddressSpace();
     ptr = AlignedAllocInternal(size, alignment);
     if (ptr == nullptr) {
       V8::FatalProcessOutOfMemory("AlignedAlloc");
@@ -106,7 +106,7 @@ bool AllocVirtualMemory(size_t size, void* hint, base::VirtualMemory* result) {
     return true;
   }
 
-  V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+  V8::GetCurrentPlatform()->ReleaseAddressSpace();
   base::VirtualMemory second_try(size, hint);
   result->TakeControl(&second_try);
   return result->IsReserved();
@@ -120,7 +120,7 @@ bool AlignedAllocVirtualMemory(size_t size, size_t alignment, void* hint,
     return true;
   }
 
-  V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
+  V8::GetCurrentPlatform()->ReleaseAddressSpace();
   base::VirtualMemory second_try(size, alignment, hint);
   result->TakeControl(&second_try);
   return result->IsReserved();
