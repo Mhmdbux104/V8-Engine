@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee84df62_c5de4f7b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-17T15:19:42Z",
+      "side": 1,
+      "message": "we\u0027re still passing 0 for mem_size",
+      "revId": "28e2e39fb7264bdebdf4889ac16a82f461702bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "8f121803_4aa5de23",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-17T15:19:42Z",
+      "side": 1,
+      "message": "Thanks - Nit: I think it would also help the reader indicating why we need this property bag separate from the compiler (because we want to share it - otherwise, why not just have it all as properties on the compiler, right?).",
+      "parentUuid": "9fb24b52_77faccc3",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a0a8edd_71fe832f",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 2
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "The WasmGraphBuilder doesn\u0027t depend on the invariant that you mention, so it\u0027s best not to check it there IMO, since it will work fine without it.\n\nI wanted to avoid having a ModuleEnv ctor because it\u0027s just so noisy.",
       "parentUuid": "42dd8590_6df432b7",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb2e82b6_d6cb23b3",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-17T15:19:42Z",
+      "side": 1,
+      "message": "Actually - and sorry to hammer on this so much, I really want to avoid aliasing if possible - have you considered marking the {map} field of WasmModule as \"mutable\"?\n\nIn the least, adding a comment to make clear what the correspondence is expected to be (from a system point of view) would greatly help someone trying to understand the interplay between ModuleEnv, compiler, and runtime.",
+      "parentUuid": "53d4c14d_160e50c8",
       "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -402,6 +438,30 @@
       "side": 1,
       "message": "Maybe. As such I just made a local improvement to the robustness of this function. Since it\u0027s just for stats, I figure it shouldn\u0027t crash if it is handed an incomplete array of function code.",
       "parentUuid": "29dd30ab_01b8aa0e",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 366,
+        "endChar": 4
+      },
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a05de6a0_c7b96893",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-17T15:19:42Z",
+      "side": 1,
+      "message": "OK, I added an entry to the backlog sheet, I\u0027m hoping we don\u0027t spuriously call things like this when we fail (meaning, I\u0027m concerned the check here may just pave over a bug or a bug farm)",
+      "parentUuid": "4b832c7e_407bb4b0",
       "range": {
         "startLine": 366,
         "startChar": 3,
@@ -656,6 +716,24 @@
       "side": 1,
       "message": "Fails regression tests.",
       "parentUuid": "0ebc1304_ff09c199",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5ecb3f_23fbfc57",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-17T15:19:42Z",
+      "side": 1,
+      "message": "weird... OK, we have the item in the burndown list.",
+      "parentUuid": "1b7d4855_4021631c",
       "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
