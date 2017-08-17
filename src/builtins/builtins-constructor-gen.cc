@@ -777,5 +777,28 @@ TF_BUILTIN(FastCloneShallowObject, ConstructorBuiltinsAssembler) {
                   literals_index, boilerplate_description, flags);
 }
 
+Node* ConstructorBuiltinsAssembler::EmitCreateEmptyObjectLiteral(
+    Node* closure, Node* literal_index, Node* context) {
+  Node* native_context = LoadNativeContext(context);
+  Node* object_function =
+      LoadContextElement(native_context, Context::OBJECT_FUNCTION_INDEX);
+  Node* map = LoadObjectField(object_function,
+                              JSFunction::kPrototypeOrInitialMapOffset);
+  CSA_ASSERT(this, IsMap(map));
+  Node* empty_fixed_array = EmptyFixedArrayConstant();
+  Node* result =
+      AllocateJSObjectFromMap(map, empty_fixed_array, empty_fixed_array);
+  HandleSlackTracking(context, result, map, JSObject::kHeaderSize);
+  return result;
+}
+
+TF_BUILTIN(CreateEmptyObjectLiteral, ConstructorBuiltinsAssembler) {
+  Node* closure = Parameter(CreateEmptyObjectLiteralDescriptor::kClosure);
+  Node* literal_index =
+      Parameter(CreateEmptyObjectLiteralDescriptor::kLiteralIndex);
+  Node* context = Parameter(CreateEmptyObjectLiteralDescriptor::kContext);
+  Node* result = EmitCreateEmptyObjectLiteral(closure, literal_index, context);
+  Return(result);
+}
 }  // namespace internal
 }  // namespace v8
