@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe176427_165dd515",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-17T23:01:29Z",
+      "side": 1,
+      "message": "This is the core of the CL. The rest is just plumbing.",
+      "range": {
+        "startLine": 1798,
+        "startChar": 6,
+        "endLine": 1798,
+        "endChar": 37
+      },
+      "revId": "f2a74e749826edd2b35297e099e4d247bf16dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e70936_f9873fab",
+        "filename": "src/transitions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-17T23:01:29Z",
+      "side": 1,
+      "message": "\"GetTarget\" extracts the target map if the stored value is a handler. \"GetRawTarget\" returns the handler as-is. Yeah... oops :-)",
+      "range": {
+        "startLine": 203,
+        "startChar": 44,
+        "endLine": 203,
+        "endChar": 56
+      },
+      "revId": "f2a74e749826edd2b35297e099e4d247bf16dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6482a1ce_8d0dc308",
+        "filename": "src/transitions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-17T23:01:29Z",
+      "side": 1,
+      "message": "harmless drive-by fix to save an unnecessary check. FixedArray handlers are very rare in practice, so this doesn\u0027t have much impact.",
+      "range": {
+        "startLine": 261,
+        "startChar": 71,
+        "endLine": 261,
+        "endChar": 78
+      },
+      "revId": "f2a74e749826edd2b35297e099e4d247bf16dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
