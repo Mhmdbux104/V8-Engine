@@ -811,8 +811,9 @@ FunctionLiteral* Parser::DoParseFunction(ParseInfo* info) {
       impl()->GetDefaultStrings(&raw_name, &variable_name);
     } else {
       bool is_strict_reserved = true;
-      raw_name = ParseIdentifierOrStrictReservedWord(info->function_kind(),
-                                                     &is_strict_reserved, &ok);
+      bool is_async = false;
+      raw_name = ParseIdentifierOrStrictReservedWord(
+          info->function_kind(), &is_strict_reserved, &is_async, &ok);
       if (!ok) return nullptr;
       function_name_validity = is_strict_reserved
                                    ? kFunctionNameIsStrictReserved
