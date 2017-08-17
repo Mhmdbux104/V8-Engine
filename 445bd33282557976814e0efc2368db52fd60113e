@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "73589089_d05ba5a4",
+        "filename": "tools/release/mergeinfo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-17T10:43:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e845c611_af13f70d",
+      "revId": "445bd33282557976814e0efc2368db52fd60113e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aaf522d_1c4212b5",
         "filename": "tools/release/mergeinfo.py",
         "patchSetId": 2
