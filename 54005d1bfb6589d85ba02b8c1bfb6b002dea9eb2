@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c77aec59_dff59690",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-17T13:45:38Z",
+      "side": 1,
+      "message": "Can you return the ModuleEnv as a unique_ptr to show clearly that the caller will own the returned ModuleEnv?",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 20
+      },
+      "revId": "54005d1bfb6589d85ba02b8c1bfb6b002dea9eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a84cc05_15e520c4",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-17T13:45:38Z",
+      "side": 1,
+      "message": "Nit can you call the variable {compiler} and not {helper}?",
+      "range": {
+        "startLine": 803,
+        "startChar": 17,
+        "endLine": 803,
+        "endChar": 23
+      },
+      "revId": "54005d1bfb6589d85ba02b8c1bfb6b002dea9eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10147c0_a032522b",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-17T13:45:38Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 826,
+        "startChar": 17,
+        "endLine": 826,
+        "endChar": 23
+      },
+      "revId": "54005d1bfb6589d85ba02b8c1bfb6b002dea9eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
