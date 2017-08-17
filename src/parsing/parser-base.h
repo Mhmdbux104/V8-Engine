@@ -4301,9 +4301,8 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
     }
     impl()->CheckConflictingVarDeclarations(formal_parameters.scope, CHECK_OK);
 
-    if (is_lazy_top_level_function) {
+    if (function_state.outer() != nullptr) {
       FunctionState* parent_state = function_state.outer();
-      DCHECK_NOT_NULL(parent_state);
       DCHECK_GE(parent_state->destructuring_assignments_to_rewrite().length(),
                 rewritable_length);
       parent_state->RewindDestructuringAssignments(rewritable_length);
