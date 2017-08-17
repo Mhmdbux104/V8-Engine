@@ -49,6 +49,12 @@ def get_related_commits_not_on_master(git_working_dir, grep_command):
                                           GIT_OPTION_HASH_ONLY])
   return commits.splitlines()
 
+def get_tags_for_commit(git_working_dir, hash_to_search):
+  tags = git_execute(git_working_dir, [
+      'tag', '--sort=version:refname', '--contains', hash_to_search
+  ]).strip().splitlines()
+  return map(str.strip, tags)
+
 def get_branches_for_commit(git_working_dir, hash_to_search):
   branches = git_execute(git_working_dir, ['branch',
                                            '--contains',
@@ -76,6 +82,7 @@ def get_first_v8_version(branches):
   version = versions[0].split("/")[-1]
   return version
 
+
 def print_analysis(git_working_dir, hash_to_search):
   print '1.) Searching for "' + hash_to_search + '"'
   print '=====================ORIGINAL COMMIT START==================='
@@ -83,26 +90,28 @@ def print_analysis(git_working_dir, hash_to_search):
   print '=====================ORIGINAL COMMIT END====================='
   print '2.) General information:'
   branches = get_branches_for_commit(git_working_dir, hash_to_search)
-  print 'Is LKGR:         ' + str(is_lkgr(branches))
-  print 'Is on Canary:    ' + str(get_first_canary(branches))
-  print 'First V8 branch: ' + str(get_first_v8_version(branches)) + \
+  print '    Is LKGR:         ' + str(is_lkgr(branches))
+  print '    Is on Canary:    ' + str(get_first_canary(branches))
+  print '    First V8 branch: ' + str(get_first_v8_version(branches)) + \
       ' (Might not be the rolled version)'
   print '3.) Found follow-up commits, reverts and ports:'
   followups = get_followup_commits(git_working_dir, hash_to_search)
   for followup in followups:
-    print describe_commit(git_working_dir, followup, True)
-
+    print '    ' + describe_commit(git_working_dir, followup, True)
   print '4.) Found merges:'
-  merges = get_merge_commits(git_working_dir, hash_to_search)
-  for currentMerge in merges:
-    print describe_commit(git_working_dir, currentMerge, True)
-    print '---Merged to:'
-    mergeOutput = git_execute(git_working_dir, ['branch',
-                                                '--contains',
-                                                currentMerge,
-                                                '-r']).strip()
-    print mergeOutput
+  print_merges(git_working_dir, hash_to_search);
   print 'Finished successfully'
+
+def print_merges(git_working_dir, hash_to_search):
+  merges = get_merge_commits(git_working_dir, hash_to_search)
+  for merge_commit in merges:
+    print '    ' + describe_commit(git_working_dir, merge_commit, True)
+    print '    --- Merged to:'
+    mergeTags = get_tags_for_commit(git_working_dir, merge_commit)
+    if len(mergeTags) > 0:
+      print '        ' + str(mergeTags[0])
+    for commit in get_branches_for_commit(git_working_dir, merge_commit):
+      print '        ' + str(commit)
 
 if __name__ == '__main__':  # pragma: no cover
   parser = argparse.ArgumentParser('Tool to check where a git commit was'
