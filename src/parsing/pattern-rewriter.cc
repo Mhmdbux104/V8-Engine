@@ -293,12 +293,11 @@ void PatternRewriter::VisitRewritableExpression(RewritableExpression* node) {
   } else if (context() != ASSIGNMENT) {
     // This is not a destructuring assignment. Mark the node as rewritten to
     // prevent redundant rewriting and visit the underlying expression.
-    DCHECK(!node->is_rewritten());
-    node->Rewrite(node->expression());
+    if (!node->is_rewritten()) node->Rewrite(node->expression());
     return Visit(node->expression());
   }
 
-  DCHECK(!node->is_rewritten());
+  if (node->is_rewritten()) return;
   DCHECK_EQ(ASSIGNMENT, context());
   Assignment* assign = node->expression()->AsAssignment();
   DCHECK_NOT_NULL(assign);
