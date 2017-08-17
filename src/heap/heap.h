@@ -1496,6 +1496,8 @@ class Heap {
 #endif
 
 #ifdef DEBUG
+  void VerifyCounters();
+
   void set_allocation_timeout(int timeout) { allocation_timeout_ = timeout; }
 
   void Print();
