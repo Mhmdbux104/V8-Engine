@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cf475b3_728be961",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-17T06:54:17Z",
+      "side": 1,
+      "message": "Is creating the intermediate class SpaceWithLinearAllocationArea too much noise?",
+      "range": {
+        "startLine": 967,
+        "startChar": 11,
+        "endLine": 967,
+        "endChar": 42
+      },
+      "revId": "704efe0d38b2b86d7e982231afa9a66a701147cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
