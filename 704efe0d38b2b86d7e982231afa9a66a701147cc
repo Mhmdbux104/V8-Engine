@@ -22,6 +22,30 @@
       "revId": "704efe0d38b2b86d7e982231afa9a66a701147cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d730cf_cb1b1fa9",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2017-08-17T18:05:32Z",
+      "side": 1,
+      "message": "Actually I believe that this change is going to be the extent of the refactoring needed.",
+      "parentUuid": "5cf475b3_728be961",
+      "range": {
+        "startLine": 967,
+        "startChar": 11,
+        "endLine": 967,
+        "endChar": 42
+      },
+      "revId": "704efe0d38b2b86d7e982231afa9a66a701147cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
