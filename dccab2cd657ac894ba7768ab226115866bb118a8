@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c405a54_9c313ebd",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2540,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-17T16:21:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be Map::kIsConstructor?\nIf not, could you quickly explain why?",
+      "revId": "dccab2cd657ac894ba7768ab226115866bb118a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
