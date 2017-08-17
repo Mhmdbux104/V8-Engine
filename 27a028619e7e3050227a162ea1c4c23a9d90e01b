@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b9929a2_ef2795dd",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-17T17:24:15Z",
+      "side": 1,
+      "message": "nit: Can we DCHECK capacity and size against 0 for \"other\"?",
+      "range": {
+        "startLine": 1475,
+        "startChar": 0,
+        "endLine": 1475,
+        "endChar": 3
+      },
+      "revId": "27a028619e7e3050227a162ea1c4c23a9d90e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e2e052_5f98d9a3",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1770,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-17T17:24:15Z",
+      "side": 1,
+      "message": "DCHECKs here, because AllocatedOnPage also only works in DEBUG mode.",
+      "range": {
+        "startLine": 1770,
+        "startChar": 4,
+        "endLine": 1770,
+        "endChar": 12
+      },
+      "revId": "27a028619e7e3050227a162ea1c4c23a9d90e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef684d35_11e970c9",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-17T17:24:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this go through a marking state?",
+      "range": {
+        "startLine": 1783,
+        "startChar": 60,
+        "endLine": 1783,
+        "endChar": 76
+      },
+      "revId": "27a028619e7e3050227a162ea1c4c23a9d90e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01499e7e_b4e2e2b7",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-17T17:24:15Z",
+      "side": 1,
+      "message": "nit: Remove this comment",
+      "range": {
+        "startLine": 2450,
+        "startChar": 19,
+        "endLine": 2450,
+        "endChar": 24
+      },
+      "revId": "27a028619e7e3050227a162ea1c4c23a9d90e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
