@@ -46,6 +46,30 @@
       "revId": "61be351bf3446435795615ad513eb0c7f2a03eb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07627296_7f2824cb",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-17T08:38:13Z",
+      "side": 1,
+      "message": "Ah ok, this is fine (first I misread this and thought it might matter, but it doesn\u0027t). No need to move it back.",
+      "parentUuid": "0aead154_e00a2290",
+      "range": {
+        "startLine": 2631,
+        "startChar": 4,
+        "endLine": 2631,
+        "endChar": 10
+      },
+      "revId": "61be351bf3446435795615ad513eb0c7f2a03eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
