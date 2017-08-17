@@ -22,6 +22,30 @@
       "revId": "61be351bf3446435795615ad513eb0c7f2a03eb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aead154_e00a2290",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-17T08:33:37Z",
+      "side": 1,
+      "message": "I was reverting this change: https://chromium-review.googlesource.com/c/493348/11/src/parsing/parser.cc#b2706\n\nHappy to move it back though if you prefer?",
+      "parentUuid": "daf74224_081e5fb8",
+      "range": {
+        "startLine": 2631,
+        "startChar": 4,
+        "endLine": 2631,
+        "endChar": 10
+      },
+      "revId": "61be351bf3446435795615ad513eb0c7f2a03eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
