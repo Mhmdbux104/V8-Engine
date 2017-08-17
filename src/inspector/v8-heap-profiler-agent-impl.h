@@ -47,6 +47,11 @@ class V8HeapProfilerAgentImpl : public protocol::HeapProfiler::Backend {
   Response stopSampling(
       std::unique_ptr<protocol::HeapProfiler::SamplingHeapProfile>*) override;
 
+  Response queryObjects(
+      Maybe<int> executionContextId, Maybe<String16> constructorName,
+      Maybe<String16> objectGroup,
+      std::unique_ptr<protocol::Runtime::RemoteObject>* objects) override;
+
  private:
   void startTrackingHeapObjectsInternal(bool trackAllocations);
   void stopTrackingHeapObjectsInternal();
