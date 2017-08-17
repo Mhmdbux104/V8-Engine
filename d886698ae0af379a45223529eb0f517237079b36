@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8138309d_02e7ed7e",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2017-08-17T22:12:15Z",
+      "side": 1,
+      "message": "executionContextId",
+      "revId": "d886698ae0af379a45223529eb0f517237079b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
