@@ -11,6 +11,7 @@
 #include "src/inspector/v8-debugger.h"
 #include "src/inspector/v8-inspector-impl.h"
 #include "src/inspector/v8-inspector-session-impl.h"
+#include "src/inspector/v8-value-utils.h"
 
 #include "include/v8-inspector.h"
 #include "include/v8-profiler.h"
@@ -140,6 +141,37 @@ class HeapStatsStream final : public v8::OutputStream {
 
  private:
   protocol::HeapProfiler::Frontend* m_frontend;
+};
+
+Response ensureDefaultContext(V8InspectorSessionImpl* session,
+                              Maybe<int> executionContextId, int* contextId) {
+  if (executionContextId.isJust()) {
+    *contextId = executionContextId.fromJust();
+  } else {
+    V8InspectorImpl* inspector = session->inspector();
+    v8::HandleScope handles(inspector->isolate());
+    v8::Local<v8::Context> defaultContext =
+        inspector->client()->ensureDefaultContextInGroup(
+            session->contextGroupId());
+    if (defaultContext.IsEmpty())
+      return Response::Error("Cannot find default execution context");
+    *contextId = InspectedContext::contextId(defaultContext);
+  }
+  return Response::OK();
+}
+
+class QueryObjectPredicate : public v8::debug::QueryObjectPredicate {
+ public:
+  explicit QueryObjectPredicate(const String16& constructorName)
+      : m_constructorName(constructorName) {}
+
+  bool Filter(v8::Local<v8::Object> object) override {
+    if (m_constructorName.isEmpty()) return true;
+    return toProtocolString(object->GetConstructorName()) == m_constructorName;
+  }
+
+ private:
+  String16 m_constructorName;
 };
 
 }  // namespace
@@ -379,6 +411,33 @@ Response V8HeapProfilerAgentImpl::stopSampling(
                  .setHead(buildSampingHeapProfileNode(root))
                  .build();
   return Response::OK();
+}
+
+Response V8HeapProfilerAgentImpl::queryObjects(
+    Maybe<int> executionContextId, Maybe<String16> constructorName,
+    Maybe<String16> objectGroup,
+    std::unique_ptr<protocol::Runtime::RemoteObject>* objects) {
+  int contextId;
+  Response response = ensureDefaultContext(
+      m_session, std::move(executionContextId), &contextId);
+  if (!response.isSuccess()) return response;
+  InjectedScript::ContextScope scope(m_session, contextId);
+  response = scope.initialize();
+  if (!response.isSuccess()) return response;
+  v8::PersistentValueVector<v8::Object> v8Objects(m_isolate);
+  QueryObjectPredicate predicate(constructorName.fromMaybe(String16()));
+  v8::debug::QueryObjects(scope.context(), &predicate, v8Objects);
+
+  v8::MicrotasksScope microtasksScope(m_isolate,
+                                      v8::MicrotasksScope::kDoNotRunMicrotasks);
+  v8::Local<v8::Array> resultArray =
+      v8::Array::New(m_isolate, static_cast<int>(v8Objects.Size()));
+  for (size_t i = 0; i < v8Objects.Size(); ++i) {
+    createDataProperty(scope.context(), resultArray, static_cast<int>(i),
+                       v8Objects.Get(i));
+  }
+  return scope.injectedScript()->wrapObject(
+      resultArray, objectGroup.fromMaybe(String16()), false, false, objects);
 }
 
 }  // namespace v8_inspector
