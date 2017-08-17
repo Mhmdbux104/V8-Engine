@@ -33,6 +33,24 @@
       "revId": "c9b2069dfe43af175d7aae881efe7a86cd7e13c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067ddaf1_60fce177",
+        "filename": "test/mjsunit/regress/regress-6714.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-17T11:20:56Z",
+      "side": 1,
+      "message": "Done; pls see if I captured what you had in mind.\n\nI also refactored the test in test-parsing.cc a bit to test formal parameters to async / non async functions, and also function declarations / expressions, all at the same time.",
+      "parentUuid": "734384d8_692b2f37",
+      "revId": "c9b2069dfe43af175d7aae881efe7a86cd7e13c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
