@@ -5263,6 +5263,15 @@ void Heap::VerifyRememberedSetFor(HeapObject* object) {
 }
 #endif
 
+#ifdef DEBUG
+void Heap::VerifyCounters() {
+  PagedSpaces spaces(this);
+  for (PagedSpace* space = spaces.next(); space != nullptr;
+       space = spaces.next()) {
+    space->VerifyCounters();
+  }
+}
+#endif
 
 void Heap::ZapFromSpace() {
   if (!new_space_->IsFromSpaceCommitted()) return;
