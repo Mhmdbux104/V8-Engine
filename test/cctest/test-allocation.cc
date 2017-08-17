@@ -33,7 +33,7 @@ class AllocationPlatform : public TestPlatform {
   }
   virtual ~AllocationPlatform() = default;
 
-  void OnCriticalMemoryPressure() override { oom_callback_called = true; }
+  void ReleaseAddressSpace() override { oom_callback_called = true; }
 
   static AllocationPlatform* current_platform;
   bool oom_callback_called = false;
@@ -41,7 +41,7 @@ class AllocationPlatform : public TestPlatform {
 
 AllocationPlatform* AllocationPlatform::current_platform = nullptr;
 
-bool DidCallOnCriticalMemoryPressure() {
+bool DidCallReleaseAddressSpace() {
   return AllocationPlatform::current_platform &&
          AllocationPlatform::current_platform->oom_callback_called;
 }
@@ -65,20 +65,20 @@ size_t GetHugeMemoryAmount() {
 
 void OnMallocedOperatorNewOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
-  if (DidCallOnCriticalMemoryPressure())
+  if (DidCallReleaseAddressSpace())
     exit(strcmp(location, "Malloced operator new"));
   exit(1);
 }
 
 void OnNewArrayOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
-  if (DidCallOnCriticalMemoryPressure()) exit(strcmp(location, "NewArray"));
+  if (DidCallReleaseAddressSpace()) exit(strcmp(location, "NewArray"));
   exit(1);
 }
 
 void OnAlignedAllocOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
-  if (DidCallOnCriticalMemoryPressure()) exit(strcmp(location, "AlignedAlloc"));
+  if (DidCallReleaseAddressSpace()) exit(strcmp(location, "AlignedAlloc"));
   exit(1);
 }
 

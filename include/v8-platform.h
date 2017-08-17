@@ -139,7 +139,7 @@ class Platform {
    * error.
    * Embedder overrides of this function must NOT call back into V8.
    */
-  virtual void OnCriticalMemoryPressure() {}
+  virtual void ReleaseAddressSpace() {}
 
   /**
    * Gets the number of threads that are used to execute background tasks. Is
