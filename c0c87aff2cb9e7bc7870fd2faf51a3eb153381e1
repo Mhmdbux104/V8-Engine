@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "493bc304_0e5304ea",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-17T17:53:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a174891b_757c35b5",
+      "range": {
+        "startLine": 439,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 48
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13473e5b_22cad087",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 8
@@ -542,6 +566,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "f3926c92_4ba08973",
+      "range": {
+        "startLine": 709,
+        "startChar": 18,
+        "endLine": 709,
+        "endChar": 51
+      },
+      "revId": "c0c87aff2cb9e7bc7870fd2faf51a3eb153381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbb9dddd_e7e1c5d4",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-17T17:53:59Z",
+      "side": 1,
+      "message": "What I meant is that you don\u0027t need to add a helper in this CL, but the above reinterpret cast has to be replaced with the following:\n\n reinterpret_cast\u003cconst uint16_t*\u003e(icu::toUCharPtr(result.getBuffer()))\n\nSorry that I was not clear.",
+      "parentUuid": "79ac6dd9_ea279687",
       "range": {
         "startLine": 709,
         "startChar": 18,

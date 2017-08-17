@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddde6ee3_0247b039",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-17T17:53:59Z",
+      "side": 1,
+      "message": "The above can be simplified a lot. \n\nstd::string keyword;\nHandle\u003cString\u003e value \u003d factory-\u003eNewStringFromAsciiChecked((categories-\u003etoUTF8String(keyword)).data());",
+      "range": {
+        "startLine": 726,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 71
+      },
+      "revId": "0501683520c84eda942981caca07e0ee7aa41efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
