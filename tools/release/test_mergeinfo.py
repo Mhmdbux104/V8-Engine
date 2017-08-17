@@ -76,6 +76,9 @@ class TestMergeInfo(unittest.TestCase):
   def _get_branches(self, hash):
     return mergeinfo.get_branches_for_commit(self.base_dir, hash)
 
+  def _get_tags(self, hash):
+    return mergeinfo.get_tags_for_commit(self.base_dir, hash)
+
   def _make_empty_commit(self, message):
     self._execute_git(["commit", "--allow-empty", "-m", message])
     self._update_origin()
@@ -161,6 +164,24 @@ class TestMergeInfo(unittest.TestCase):
     # Check for proper return of merges
     self.assertTrue(hash_of_hit in merges)
     self.assertTrue(hash_of_ignored not in merges)
+
+  def testSearchTags(self):
+    self._execute_git(['branch', 'test'])
+    self._execute_git(['checkout', 'master'])
+
+    commit_1 = self._make_empty_commit('commit 1 on master')
+    self._execute_git(['tag', 'tag1'])
+
+    commit_2 = self._make_empty_commit('commit 2 on master')
+    commit_3 = self._make_empty_commit('commit 3 on master')
+    self._execute_git(['tag', 'tag3'])
+    commit_4 = self._make_empty_commit('commit 4 on master')
+    self._execute_git(['tag', 'tag4'])
+
+    self.assertEquals(['tag1', 'tag3', 'tag4'], self._get_tags(commit_1))
+    self.assertEquals(['tag3', 'tag4'], self._get_tags(commit_2))
+    self.assertEquals(['tag3', 'tag4'], self._get_tags(commit_3))
+    self.assertEquals(['tag4'], self._get_tags(commit_4))
 
   def testIsLkgr(self):
     commits = self._get_commits()
