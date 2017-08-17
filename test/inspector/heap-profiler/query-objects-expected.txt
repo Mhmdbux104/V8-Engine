@@ -1,0 +1,29 @@
+Checks HeapProfiler.queryObjects
+
+Running test: testClass
+Creating object with class FooClass..
+Quering objects..
+Dump 'a' property of each objects..
+[
+    [0] : 1
+]
+Adding another object..
+Dump 'a' property of each objects..
+[
+    [0] : 1
+    [1] : 2
+]
+
+Running test: testNewFunction
+Creating object by calling new Foo()..
+Quering objects..
+Dump 'a' property of each objects..
+[
+    [0] : 1
+]
+Adding another object..
+Dump 'a' property of each objects..
+[
+    [0] : 2
+    [1] : 1
+]
