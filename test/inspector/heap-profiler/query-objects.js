@@ -1,0 +1,79 @@
+// Copyright 2017 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --allow-natives-syntax
+
+let {session, contextGroup, Protocol} = InspectorTest.start('');
+
+InspectorTest.runAsyncTestSuite([
+  async function testClass() {
+    let contextGroup = new InspectorTest.ContextGroup();
+    let session = contextGroup.connect();
+    let Protocol = session.Protocol;
+
+    InspectorTest.log('Creating object with class FooClass..');
+    Protocol.Runtime.evaluate({expression: `
+class FooClass{constructor(v) { this.a = v; }};
+objects = [new FooClass(1)];`});
+
+    InspectorTest.log('Quering objects..');
+    let {result:{objects}} = await Protocol.HeapProfiler.queryObjects({
+      constructorName: 'FooClass'
+    });
+    let {result:{result:{value}}} = await Protocol.Runtime.callFunctionOn({
+      objectId: objects.objectId,
+      functionDeclaration: '(function(){ return this.map(o => o.a); })',
+      returnByValue: true});
+    InspectorTest.log('Dump \'a\' property of each objects..');
+    InspectorTest.logMessage(value);
+
+    InspectorTest.log('Adding another object..');
+    Protocol.Runtime.evaluate({expression: 'objects.push(new FooClass(2))'});
+    ({result:{objects}} = await Protocol.HeapProfiler.queryObjects({
+      constructorName: 'FooClass'
+    }));
+    ({result:{result:{value}}} = await Protocol.Runtime.callFunctionOn({
+      objectId: objects.objectId,
+      functionDeclaration: '(function(){ return this.map(o => o.a); })',
+      returnByValue: true}));
+    InspectorTest.log('Dump \'a\' property of each objects..');
+    InspectorTest.logMessage(value);
+    session.disconnect();
+  },
+
+  async function testNewFunction() {
+    let contextGroup = new InspectorTest.ContextGroup();
+    let session = contextGroup.connect();
+    let Protocol = session.Protocol;
+
+    InspectorTest.log('Creating object by calling new Foo()..');
+    Protocol.Runtime.evaluate({expression: `
+function Foo(v) { this.a = v; }
+objects = [new Foo(1)];`});
+
+    InspectorTest.log('Quering objects..');
+    let {result:{objects}} = await Protocol.HeapProfiler.queryObjects({
+      constructorName: 'Foo'
+    });
+    let {result:{result:{value}}} = await Protocol.Runtime.callFunctionOn({
+      objectId: objects.objectId,
+      functionDeclaration: '(function(){ return this.map(o => o.a); })',
+      returnByValue: true});
+    InspectorTest.log('Dump \'a\' property of each objects..');
+    InspectorTest.logMessage(value);
+
+    InspectorTest.log('Adding another object..');
+    Protocol.Runtime.evaluate({expression: 'objects.push(new Foo(2))'});
+    ({result:{objects}} = await Protocol.HeapProfiler.queryObjects({
+      constructorName: 'Foo'
+    }));
+    ({result:{result:{value}}} = await Protocol.Runtime.callFunctionOn({
+      objectId: objects.objectId,
+      functionDeclaration: '(function(){ return this.map(o => o.a); })',
+      returnByValue: true}));
+    InspectorTest.log('Dump \'a\' property of each objects..');
+    InspectorTest.logMessage(value);
+    session.disconnect();
+  }
+]);

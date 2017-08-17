@@ -289,7 +289,6 @@ RUNTIME_FUNCTION(Runtime_DebugGetInternalProperties) {
                            Runtime::GetInternalProperties(isolate, obj));
 }
 
-
 // Get debugger related details for an object property, in the following format:
 // 0: Property value
 // 1: Property details
