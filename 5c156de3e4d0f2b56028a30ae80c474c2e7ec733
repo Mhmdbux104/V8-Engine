@@ -87,6 +87,24 @@
       "revId": "5c156de3e4d0f2b56028a30ae80c474c2e7ec733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54feeeff_92c5e984",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 0,
+      "message": "This class independently checks to see if patching is necessary if the old is not equal to new, for all of the patchable things, so there is no overhead.",
+      "parentUuid": "e1d93c41_4e79a6a1",
+      "revId": "5c156de3e4d0f2b56028a30ae80c474c2e7ec733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

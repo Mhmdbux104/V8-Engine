@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9fb24b52_77faccc3",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 1,
+      "message": "I\u0027ve reworded the documentation here a bit.",
+      "parentUuid": "c5599cb9_5edadbeb",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a0a8edd_71fe832f",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 2
@@ -142,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "53d4c14d_160e50c8",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 1,
+      "message": "The WasmGraphBuilder doesn\u0027t depend on the invariant that you mention, so it\u0027s best not to check it there IMO, since it will work fine without it.\n\nI wanted to avoid having a ModuleEnv ctor because it\u0027s just so noisy.",
+      "parentUuid": "42dd8590_6df432b7",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c1e85e4_5c145117",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 2
@@ -189,6 +225,24 @@
       "side": 1,
       "message": "We have those in WasmModule - or you mean the min/max of the Memory object that we\u0027re specializing for?",
       "parentUuid": "90a43c36_5a5cbfca",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14ab8c0_97fc3de6",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 1,
+      "message": "Ah, you are right. We have to use the most conservative bounds, which would be in the Module itself. Removed the TODO.",
+      "parentUuid": "82281e83_aa0d2ddf",
       "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -336,6 +390,30 @@
     },
     {
       "key": {
+        "uuid": "4b832c7e_407bb4b0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 1,
+      "message": "Maybe. As such I just made a local improvement to the robustness of this function. Since it\u0027s just for stats, I figure it shouldn\u0027t crash if it is handed an incomplete array of function code.",
+      "parentUuid": "29dd30ab_01b8aa0e",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 366,
+        "endChar": 4
+      },
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41f276e9_4637aceb",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -424,6 +502,24 @@
     },
     {
       "key": {
+        "uuid": "e0a21389_8e950b8f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 1,
+      "message": "It was convoluted before, and I hit a failing test when I was passing initial size in an earlier iteration of this CL.\n\nI would propose we do the min/max thing properly in another CL.",
+      "parentUuid": "f93fdf2a_3d27ea48",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b7d1ee5_310879a8",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -477,6 +573,24 @@
     },
     {
       "key": {
+        "uuid": "cc91e82c_188ab8a1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 1,
+      "message": "I considered doing that, but the problem is that when we create a DeferredHandleScope and then .Detach() it, we need to add it to the list of deferred handles, which the helper function does not have access to. I agree it\u0027s a bit uglier to have to do any reopening at all (in fact I tried to get rid of all the reopening altogether, but this is not in keeping with the protocol of deferred handles).\n\n(hit a local minimum in messiness here I believe)",
+      "parentUuid": "8f5677f5_de9f6971",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf2cb386_1d187b98",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -524,6 +638,24 @@
       "side": 1,
       "message": "Should we check if we have an error then, and bail out?",
       "parentUuid": "4e91fb21_fa9d4803",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b7d4855_4021631c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 1,
+      "message": "Fails regression tests.",
+      "parentUuid": "0ebc1304_ff09c199",
       "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -654,6 +786,24 @@
     },
     {
       "key": {
+        "uuid": "ccea3c27_ca15a208",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d28f1ad3_76b418c8",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "020ad201_86f544c6",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 2
@@ -774,6 +924,24 @@
       "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c577bf6_8a94e26a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-17T12:43:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a37b919_8af86f60",
+      "revId": "09ed71a2f322aafcb779874b02ce0c11d3aa5dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
