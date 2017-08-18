@@ -4,6 +4,7 @@
 
 #include "src/compiler/code-generator.h"
 
+#include "src/callable.h"
 #include "src/arm/macro-assembler-arm.h"
 #include "src/assembler-inl.h"
 #include "src/boxed-float.h"
@@ -215,6 +216,24 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
         unwinding_info_writer_(unwinding_info_writer),
         zone_(gen->zone()) {}
 
+  void SaveRegisters(int num, const Register* registers) {
+    DCHECK(num > 0);
+    RegList regs = 0;
+    for (int i = 0; i < num; ++i) {
+      regs |= registers[i].bit();
+    }
+    __ stm(db_w, sp, regs);
+  }
+
+  void RestoreRegisters(int num, const Register* registers) {
+    DCHECK(num > 0);
+    RegList regs = 0;
+    for (int i = 0; i < num; ++i) {
+      regs |= registers[i].bit();
+    }
+    __ ldm(ia_w, sp, regs);
+  }
+
   void Generate() final {
     if (mode_ > RecordWriteMode::kValueIsPointer) {
       __ JumpIfSmi(value_, exit());
@@ -227,6 +246,48 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
                                              : OMIT_REMEMBERED_SET;
     SaveFPRegsMode const save_fp_mode =
         frame()->DidAllocateDoubleRegisters() ? kSaveFPRegs : kDontSaveFPRegs;
+#ifdef V8_CSA_WRITE_BARRIER
+    (void)remembered_set_action;
+    if (index_.is(no_reg)) {
+      __ add(scratch1_, object_, Operand(index_immediate_));
+    } else {
+      DCHECK_EQ(0, index_immediate_);
+      __ add(scratch1_, object_, Operand(index_));
+    }
+    Callable const callable =
+        Builtins::CallableFor(__ isolate(), Builtins::kRecordWrite);
+    int num = callable.descriptor().num_allocatable_general_registers();
+    const Register* registers =
+        callable.descriptor().allocatable_general_registers_array();
+
+    unwinding_info_writer_->MarkLinkRegisterOnTopOfStack(__ pc_offset());
+    SaveRegisters(num, registers);
+    __ Push(lr);
+
+    Register object_parameter(callable.descriptor().GetRegisterParameter(
+        RecordWriteDescriptor::kObject));
+    Register slot_parameter(callable.descriptor().GetRegisterParameter(
+        RecordWriteDescriptor::kSlot));
+    Register isolate_parameter(callable.descriptor().GetRegisterParameter(
+        RecordWriteDescriptor::kIsolate));
+
+    __ Push(object_);
+    __ Push(scratch1_);
+
+    __ Pop(slot_parameter);
+    __ Pop(object_parameter);
+
+    __ Move(isolate_parameter,
+                   Operand(ExternalReference::isolate_address(__ isolate())));
+    __ Call(callable.code(), RelocInfo::CODE_TARGET);
+
+    __ Pop(lr);
+    RestoreRegisters(num, registers);
+    unwinding_info_writer_->MarkPopLinkRegisterFromTopOfStack(__ pc_offset());
+
+    (void) unwinding_info_writer_;
+    (void)save_fp_mode;
+#else
     if (must_save_lr_) {
       // We need to save and restore lr if the frame was elided.
       __ Push(lr);
@@ -245,6 +306,7 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
       __ Pop(lr);
       unwinding_info_writer_->MarkPopLinkRegisterFromTopOfStack(__ pc_offset());
     }
+#endif
   }
 
  private:
@@ -742,6 +804,16 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ PrepareCallCFunction(num_parameters);
       // Frame alignment requires using FP-relative frame addressing.
       frame_access_state()->SetFrameAccessToFP();
+      break;
+    }
+    case kArchSaveCallerRegisters: {
+      // TODO(albertnetymk): save caller registers. Empty for now.
+      __ PushCallerSaved(kSaveFPRegs, r0);
+      break;
+    }
+    case kArchRestoreCallerRegisters: {
+      // TODO(albertnetymk): restore caller registers. Empty for now.
+      __ PopCallerSaved(kSaveFPRegs, r0);
       break;
     }
     case kArchPrepareTailCall:
