@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78fcff9b_c1726d02",
+        "filename": "src/arm/code-stubs-arm.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2501,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T14:05:19Z",
+      "side": 1,
+      "message": "// ----------- S t a t e -------------------------------------\n  //  -- sp[0]                                 : holder\n  //  -- ... \n  //  -- sp[(FCA::kArgsLength - 1) * 4]        : new_target\n  //  -- sp[FCA::kArgsLength * 4]              : last argument\n  //  -- ...\n  //  -- sp[(FCA::kArgsLength + argc - 1) * 4] : first argument\n  //  -- sp[(FCA::kArgsLength + argc) * 4]     : receiver\n  //  -- sp[(FCA::kArgsLength + argc + 1) * 4] : accessor_holder\n  // -----------------------------------------------------------",
+      "revId": "7310887a066fd98a652b9423ca35db8cad725824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a7a8ee_ede33b33",
+        "filename": "src/arm64/code-stubs-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T14:05:19Z",
+      "side": 1,
+      "message": "// ----------- S t a t e -------------------------------------\n  //  -- sp[0]                                 : holder\n  //  -- ... \n  //  -- sp[(FCA::kArgsLength - 1) * 8]        : new_target\n  //  -- sp[FCA::kArgsLength * 8]              : last argument\n  //  -- ...\n  //  -- sp[(FCA::kArgsLength + argc - 1) * 8] : first argument\n  //  -- sp[(FCA::kArgsLength + argc) * 8]     : receiver\n  //  -- sp[(FCA::kArgsLength + argc + 1) * 8] : accessor_holder\n  // -----------------------------------------------------------",
+      "revId": "7310887a066fd98a652b9423ca35db8cad725824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942f1140_861b75aa",
+        "filename": "src/ia32/code-stubs-ia32.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T14:05:19Z",
+      "side": 1,
+      "message": "// ----------- S t a t e -------------------------------------\n  //  -- esp[0]                                 : holder\n  //  -- ... \n  //  -- esp[(FCA::kArgsLength - 1) * 4]        : new_target\n  //  -- esp[FCA::kArgsLength * 4]              : last argument\n  //  -- ...\n  //  -- esp[(FCA::kArgsLength + argc - 1) * 4] : first argument\n  //  -- esp[(FCA::kArgsLength + argc) * 4]     : receiver\n  //  -- esp[(FCA::kArgsLength + argc + 1) * 4] : accessor_holder\n  // -----------------------------------------------------------",
+      "revId": "7310887a066fd98a652b9423ca35db8cad725824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24bab15_631a4951",
+        "filename": "src/mips/code-stubs-mips.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2651,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T14:05:19Z",
+      "side": 1,
+      "message": "// ----------- S t a t e -------------------------------------\n  //  -- sp[0]                                 : holder\n  //  -- ... \n  //  -- sp[(FCA::kArgsLength - 1) * 4]        : new_target\n  //  -- sp[FCA::kArgsLength * 4]              : last argument\n  //  -- ...\n  //  -- sp[(FCA::kArgsLength + argc - 1) * 4] : first argument\n  //  -- sp[(FCA::kArgsLength + argc) * 4]     : receiver\n  //  -- sp[(FCA::kArgsLength + argc + 1) * 4] : accessor_holder\n  // -----------------------------------------------------------",
+      "revId": "7310887a066fd98a652b9423ca35db8cad725824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d580d5f_b45b0188",
+        "filename": "src/mips64/code-stubs-mips64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T14:05:19Z",
+      "side": 1,
+      "message": "While we\u0027re at it: could you move this to the start of the list (on all platforms)? (just confused me more than necessary ;))",
+      "revId": "7310887a066fd98a652b9423ca35db8cad725824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ec6ae5_088a0fc1",
+        "filename": "src/mips64/code-stubs-mips64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2649,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T14:05:19Z",
+      "side": 1,
+      "message": "// ----------- S t a t e -------------------------------------\n  //  -- sp[0]                                 : holder\n  //  -- ... \n  //  -- sp[(FCA::kArgsLength - 1) * 8]        : new_target\n  //  -- sp[FCA::kArgsLength * 8]              : last argument\n  //  -- ...\n  //  -- sp[(FCA::kArgsLength + argc - 1) * 8] : first argument\n  //  -- sp[(FCA::kArgsLength + argc) * 8]     : receiver\n  //  -- sp[(FCA::kArgsLength + argc + 1) * 8] : accessor_holder\n  // -----------------------------------------------------------",
+      "revId": "7310887a066fd98a652b9423ca35db8cad725824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6fda23_8df6d38c",
+        "filename": "src/ppc/code-stubs-ppc.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T14:05:19Z",
+      "side": 1,
+      "message": "// ----------- S t a t e -------------------------------------\n  //  -- sp[0]                                 : holder\n  //  -- ... \n  //  -- sp[(FCA::kArgsLength - 1) * 4]        : new_target\n  //  -- sp[FCA::kArgsLength * 4]              : last argument\n  //  -- ...\n  //  -- sp[(FCA::kArgsLength + argc - 1) * 4] : first argument\n  //  -- sp[(FCA::kArgsLength + argc) * 4]     : receiver\n  //  -- sp[(FCA::kArgsLength + argc + 1) * 4] : accessor_holder\n  // -----------------------------------------------------------",
+      "revId": "7310887a066fd98a652b9423ca35db8cad725824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5a9eea_0c84ec0b",
+        "filename": "src/s390/code-stubs-s390.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2572,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T14:05:19Z",
+      "side": 1,
+      "message": "// ----------- S t a t e -------------------------------------\n  //  -- sp[0]                                 : holder\n  //  -- ... \n  //  -- sp[(FCA::kArgsLength - 1) * 4]        : new_target\n  //  -- sp[FCA::kArgsLength * 4]              : last argument\n  //  -- ...\n  //  -- sp[(FCA::kArgsLength + argc - 1) * 4] : first argument\n  //  -- sp[(FCA::kArgsLength + argc) * 4]     : receiver\n  //  -- sp[(FCA::kArgsLength + argc + 1) * 4] : accessor_holder\n  // -----------------------------------------------------------",
+      "revId": "7310887a066fd98a652b9423ca35db8cad725824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1cb81a7_88b27cb7",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2437,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T14:05:19Z",
+      "side": 1,
+      "message": "// ----------- S t a t e -------------------------------------\n  //  -- rsp[0]                                 : holder\n  //  -- ... \n  //  -- rsp[(FCA::kArgsLength - 1) * 8]        : new_target\n  //  -- rsp[FCA::kArgsLength * 8]              : last argument\n  //  -- ...\n  //  -- rsp[(FCA::kArgsLength + argc - 1) * 8] : first argument\n  //  -- rsp[(FCA::kArgsLength + argc) * 8]     : receiver\n  //  -- rsp[(FCA::kArgsLength + argc + 1) * 8] : accessor_holder\n  // -----------------------------------------------------------",
+      "revId": "7310887a066fd98a652b9423ca35db8cad725824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
