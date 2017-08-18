@@ -30,6 +30,8 @@
 
 #include "src/inspector/v8-runtime-agent-impl.h"
 
+#include <unordered_set>
+
 #include "src/debug/debug-interface.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
@@ -42,6 +44,7 @@
 #include "src/inspector/v8-inspector-impl.h"
 #include "src/inspector/v8-inspector-session-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
+#include "src/inspector/v8-value-utils.h"
 #include "src/tracing/trace-event.h"
 
 #include "include/v8-inspector.h"
@@ -117,6 +120,64 @@ Response ensureContext(V8InspectorImpl* inspector, int contextGroupId,
   }
   return Response::OK();
 }
+
+class QueryObjectPredicate : public v8::debug::QueryObjectPredicate {
+ public:
+  QueryObjectPredicate(v8::Local<v8::Context> context,
+                       const String16& constructorName)
+      : m_context(context), m_constructorName(constructorName) {}
+
+  bool Filter(v8::Local<v8::Object> object) override {
+    if (CheckObject(*object)) return true;
+    std::vector<v8::Object*> prototypeChain;
+    v8::Local<v8::Value> prototype;
+    // Get prototype chain for current object until first visited prototype.
+    for (prototype = object->GetPrototype(); IsUnvisitedPrototype(prototype);
+         prototype = prototype.As<v8::Object>()->GetPrototype()) {
+      prototypeChain.push_back(v8::Object::Cast(*prototype));
+    }
+    // Include first visited prototype if any.
+    if (prototype->IsObject()) {
+      prototypeChain.push_back(v8::Object::Cast(*prototype));
+    }
+    bool hasMatched = false;
+    // Go from last prototype to first one, mark all prototypes as matched after
+    // first matched prototype.
+    for (auto it = prototypeChain.rbegin(); it != prototypeChain.rend(); ++it) {
+      hasMatched = hasMatched || CheckObject(*it);
+      if (hasMatched) m_matchedPrototypes.insert(*it);
+      m_visitedPrototypes.insert(*it);
+    }
+    return hasMatched;
+  }
+
+ private:
+  bool CheckObject(v8::Object* object) {
+    if (m_matchedPrototypes.find(object) != m_matchedPrototypes.end())
+      return true;
+    if (m_visitedPrototypes.find(object) != m_visitedPrototypes.end())
+      return false;
+    v8::Local<v8::Context> objectContext = object->CreationContext();
+    if (objectContext != m_context) return false;
+    if (m_constructorName.isEmpty()) return true;
+    return toProtocolString(object->GetConstructorName()) == m_constructorName;
+  }
+
+  bool IsUnvisitedPrototype(v8::Local<v8::Value> prototypeValue) {
+    if (!prototypeValue->IsObject()) return false;
+    v8::Object* prototypeObject = v8::Object::Cast(*prototypeValue);
+    v8::Local<v8::Context> prototypeContext =
+        prototypeObject->CreationContext();
+    if (prototypeContext != m_context) return false;
+    return m_visitedPrototypes.find(prototypeObject) ==
+           m_visitedPrototypes.end();
+  }
+
+  v8::Local<v8::Context> m_context;
+  String16 m_constructorName;
+  std::unordered_set<v8::Object*> m_visitedPrototypes;
+  std::unordered_set<v8::Object*> m_matchedPrototypes;
+};
 
 }  // namespace
 
@@ -519,6 +580,34 @@ void V8RuntimeAgentImpl::runScript(
       objectGroup.fromMaybe(""), returnByValue.fromMaybe(false),
       generatePreview.fromMaybe(false),
       EvaluateCallbackWrapper<RunScriptCallback>::wrap(std::move(callback)));
+}
+
+Response V8RuntimeAgentImpl::queryObjects(
+    Maybe<int> executionContextId, Maybe<String16> constructorName,
+    Maybe<String16> objectGroup,
+    std::unique_ptr<protocol::Runtime::RemoteObject>* objects) {
+  int contextId;
+  Response response = ensureContext(m_inspector, m_session->contextGroupId(),
+                                    std::move(executionContextId), &contextId);
+  if (!response.isSuccess()) return response;
+  InjectedScript::ContextScope scope(m_session, contextId);
+  response = scope.initialize();
+  if (!response.isSuccess()) return response;
+  v8::PersistentValueVector<v8::Object> v8Objects(m_inspector->isolate());
+  QueryObjectPredicate predicate(scope.context(),
+                                 constructorName.fromMaybe(String16()));
+  v8::debug::QueryObjects(scope.context(), &predicate, &v8Objects);
+
+  v8::MicrotasksScope microtasksScope(m_inspector->isolate(),
+                                      v8::MicrotasksScope::kDoNotRunMicrotasks);
+  v8::Local<v8::Array> resultArray = v8::Array::New(
+      m_inspector->isolate(), static_cast<int>(v8Objects.Size()));
+  for (size_t i = 0; i < v8Objects.Size(); ++i) {
+    createDataProperty(scope.context(), resultArray, static_cast<int>(i),
+                       v8Objects.Get(i));
+  }
+  return scope.injectedScript()->wrapObject(
+      resultArray, objectGroup.fromMaybe(String16()), false, false, objects);
 }
 
 void V8RuntimeAgentImpl::restore() {
