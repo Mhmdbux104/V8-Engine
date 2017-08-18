@@ -16,6 +16,24 @@
       "revId": "66e2e28b0f0e4e3d87c93048447c73dbf75575ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f6bddd7_50184b89",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2017-08-18T12:12:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this is patched any more, so it\u0027s easier to allow the macro assembler to emit the code. Something like:\nPush(lr, fp, cp, x1);\nAdd(fp, jssp, StandardFrameConstants::kFixedFrameSizeFromFp);\n\nThis should give the four instruction sequence.",
+      "parentUuid": "9d191613_7e0f4f84",
+      "revId": "66e2e28b0f0e4e3d87c93048447c73dbf75575ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
