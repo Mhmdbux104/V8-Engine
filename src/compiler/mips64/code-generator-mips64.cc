@@ -641,6 +641,11 @@ void CodeGenerator::AssembleTailCallAfterGap(Instruction* instr,
                                 first_unused_stack_slot);
 }
 
+void CodeGenerator::BailoutIfDeoptimized() {
+  // TODO(juliana): we need to port this from the other architectures.
+  // This function's here as placeholder so it compiles.
+}
+
 // Assembles an instruction after register allocation, producing machine code.
 CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     Instruction* instr) {
