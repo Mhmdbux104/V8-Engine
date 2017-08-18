@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "ba986c64_1f316773",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9996,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-18T08:41:14Z",
+      "side": 1,
+      "message": "The next line is forcing GC anyway, so I\u0027d remove the LowMemoryNotification (which is very slow).",
+      "range": {
+        "startLine": 9996,
+        "startChar": 28,
+        "endLine": 9996,
+        "endChar": 49
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46fcbbbc_4168ef1d",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10005,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-18T08:41:14Z",
+      "side": 1,
+      "message": "For heaps \u003e 1GB this is likely to cause OOM.\n\nHow about keeping this function generic: it goes through the heap, applies the given filter to each object, and appends it to the result array (HeapIterator guarantees that every object is visited once). The prototype chain walk is done by the filter (some filters might not need prototype chain walk). For performance the filter can memoize answers for prototype objects only (there far less prototype objects than heap objects).",
+      "range": {
+        "startLine": 10005,
+        "startChar": 9,
+        "endLine": 10005,
+        "endChar": 22
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bae15632_3efb2234",
         "filename": "src/api.cc",
         "patchSetId": 11
