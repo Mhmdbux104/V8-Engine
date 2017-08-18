@@ -65,6 +65,7 @@
   V(ObjectId)               \
   V(TypedObjectState)       \
   V(Call)                   \
+  V(CallWithCallerRegisters) \
   V(Parameter)              \
   V(OsrValue)               \
   V(LoopExit)               \
