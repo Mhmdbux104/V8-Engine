@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b58920_c7371f65",
+        "filename": "src/counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-18T08:03:26Z",
+      "side": 1,
+      "message": "nit: Maybe add a comment explaining the parameters above the macro.",
+      "range": {
+        "startLine": 993,
+        "startChar": 1,
+        "endLine": 993,
+        "endChar": 7
+      },
+      "revId": "346b9ed4afa88a2e589d94a4fd0fc98d8252e59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
