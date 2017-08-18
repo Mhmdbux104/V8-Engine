@@ -3334,7 +3334,8 @@ MaybeHandle<JSPromise> NewRejectedPromise(Isolate* isolate,
 }  // namespace
 
 MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
-    Handle<String> source_url, Handle<Object> specifier) {
+    Handle<String> source_url, Handle<Object> specifier,
+    Handle<FixedArray> host_defined_options) {
   v8::Local<v8::Context> api_context = v8::Utils::ToLocal(native_context());
 
   if (host_import_module_dynamically_callback_ == nullptr) {
@@ -3358,7 +3359,8 @@ MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
       this, promise,
       host_import_module_dynamically_callback_(
           api_context, v8::Utils::ToLocal(source_url),
-          v8::Utils::ToLocal(specifier_str)),
+          v8::Utils::ToLocal(specifier_str),
+          v8::Utils::ToLocal(host_defined_options)),
       MaybeHandle<JSPromise>());
   return v8::Utils::OpenHandle(*promise);
 }

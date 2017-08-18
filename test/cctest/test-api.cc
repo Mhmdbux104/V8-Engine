@@ -26905,7 +26905,8 @@ TEST(CorrectEnteredContext) {
 }
 
 v8::MaybeLocal<v8::Promise> HostImportModuleDynamicallyCallbackResolve(
-    Local<Context> context, Local<String> referrer, Local<String> specifier) {
+    Local<Context> context, Local<String> referrer, Local<String> specifier,
+    Local<PrimitivesArray> host_defined_options) {
   CHECK(!referrer.IsEmpty());
   String::Utf8Value referrer_utf8(referrer);
   CHECK_EQ(0, strcmp("www.google.com", *referrer_utf8));
