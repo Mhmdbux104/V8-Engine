@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d025e30b_c12a7b36",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9991,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-18T05:50:21Z",
+      "side": 1,
+      "message": "let\u0027s move the logic into heap-profiler.cc",
+      "range": {
+        "startLine": 9991,
+        "startChar": 12,
+        "endLine": 9991,
+        "endChar": 24
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bae15632_3efb2234",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10009,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-18T05:50:21Z",
+      "side": 1,
+      "message": "Would it make sense to extend this to primitives like strings and numbers as well?",
+      "range": {
+        "startLine": 10009,
+        "startChar": 21,
+        "endLine": 10009,
+        "endChar": 31
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d098f845_c446847a",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-18T05:50:21Z",
+      "side": 1,
+      "message": "Is it worth allocating a temporary array just to pass it into wrapObject to turn it into the protocol format?",
+      "range": {
+        "startLine": 556,
+        "startChar": 0,
+        "endLine": 556,
+        "endChar": 52
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
