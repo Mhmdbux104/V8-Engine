@@ -876,7 +876,7 @@ icu::BreakIterator* V8BreakIterator::InitializeBreakIterator(
         CreateICUBreakIterator(isolate, no_extension_locale, options);
 
     if (!break_iterator) {
-      FATAL("Failed to create ICU break iterator, are ICU data files missing?");
+      return nullptr;
     }
 
     // Set resolved settings (locale).
