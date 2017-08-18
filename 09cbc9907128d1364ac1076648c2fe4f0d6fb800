@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7d8f0bc2_cada843a",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9992,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-18T02:40:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c3dc04d_4d1a4c12",
+      "revId": "09cbc9907128d1364ac1076648c2fe4f0d6fb800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "529b1b9f_382960eb",
         "filename": "src/api.cc",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "09cbc9907128d1364ac1076648c2fe4f0d6fb800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61ce559f_5e91a959",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9996,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-18T02:40:25Z",
+      "side": 1,
+      "message": "replaced with the same API call which is used by v8-heap-profiler",
+      "parentUuid": "529b1b9f_382960eb",
+      "revId": "09cbc9907128d1364ac1076648c2fe4f0d6fb800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
