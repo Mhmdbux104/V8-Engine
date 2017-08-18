@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d5ffa5e5_1c6483f3",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T10:25:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe176427_165dd515",
+      "range": {
+        "startLine": 1798,
+        "startChar": 6,
+        "endLine": 1798,
+        "endChar": 37
+      },
+      "revId": "f2a74e749826edd2b35297e099e4d247bf16dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7e70936_f9873fab",
         "filename": "src/transitions.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-17T23:01:29Z",
       "side": 1,
       "message": "\"GetTarget\" extracts the target map if the stored value is a handler. \"GetRawTarget\" returns the handler as-is. Yeah... oops :-)",
+      "range": {
+        "startLine": 203,
+        "startChar": 44,
+        "endLine": 203,
+        "endChar": 56
+      },
+      "revId": "f2a74e749826edd2b35297e099e4d247bf16dac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a793ee66_4fbe85ca",
+        "filename": "src/transitions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-18T10:25:58Z",
+      "side": 1,
+      "message": ":P",
+      "parentUuid": "e7e70936_f9873fab",
       "range": {
         "startLine": 203,
         "startChar": 44,
