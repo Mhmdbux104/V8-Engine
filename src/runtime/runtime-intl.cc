@@ -342,7 +342,7 @@ RUNTIME_FUNCTION(Runtime_InternalDateFormat) {
 
   RETURN_RESULT_OR_FAILURE(
       isolate, isolate->factory()->NewStringFromTwoByte(Vector<const uint16_t>(
-                   reinterpret_cast<const uint16_t*>(result.getBuffer()),
+                       icu::toUCharPtr(result.getBuffer()),
                    result.length())));
 }
 
