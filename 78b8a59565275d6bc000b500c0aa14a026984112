@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbfa6a59_02dfdc94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-18T13:40:46Z",
+      "side": 1,
+      "message": "s/get/the/ ?",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "78b8a59565275d6bc000b500c0aa14a026984112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c99eeb_55a8dd6a",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-18T13:40:46Z",
+      "side": 1,
+      "message": "Just Descriptor here and below (macro magic).",
+      "range": {
+        "startLine": 796,
+        "startChar": 28,
+        "endLine": 796,
+        "endChar": 62
+      },
+      "revId": "78b8a59565275d6bc000b500c0aa14a026984112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31f1bbfc_a73e787a",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-18T13:40:46Z",
+      "side": 1,
+      "message": "Will there be other usages than this one? I\u0027d just inline it here.",
+      "range": {
+        "startLine": 800,
+        "startChar": 17,
+        "endLine": 800,
+        "endChar": 45
+      },
+      "revId": "78b8a59565275d6bc000b500c0aa14a026984112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9947351_7d39b36c",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-18T13:40:46Z",
+      "side": 1,
+      "message": "These parameters are not used by the stub.",
+      "range": {
+        "startLine": 102,
+        "startChar": 32,
+        "endLine": 102,
+        "endChar": 55
+      },
+      "revId": "78b8a59565275d6bc000b500c0aa14a026984112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
