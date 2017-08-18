@@ -273,6 +273,30 @@ InspectorTest.Session = class {
     }
   }
 
+  async logTypeProfile(typeProfile, source) {
+    let results = typeProfile.result.result;
+    let entries = results[0].entries;
+
+    // Sort in reverse order so we can replace entries without invalidating
+    // the other offsets.
+    entries = entries.sort((a, b) => b.offset - a.offset);
+
+    // let source = script.scriptSource;
+    for (let entry of entries) {
+      source = source.slice(0, entry.offset) + typAnnotation(entry.types) + source.slice(entry.offset);
+    }
+    InspectorTest.log(source);
+    return typeProfile;
+
+    function typAnnotation(types) {
+      let s = '/*';
+      let a = types.map(t => t.name);
+      s += a.join(", ");
+      s += '*/';
+      return s;
+    }
+  }
+
   logAsyncStackTrace(asyncStackTrace) {
     while (asyncStackTrace) {
       if (asyncStackTrace.promiseCreationFrame) {
