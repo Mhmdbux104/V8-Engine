@@ -22,6 +22,30 @@
       "revId": "fa15ba5a7b018e72b131ff08f6b6ccc8e7bb7f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e389595f_65a48a7b",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-18T08:22:12Z",
+      "side": 0,
+      "message": "The bytecode aging support is baked into the snapshot (in InterpreterEntryTramploline) so we can\u0027t really control it at runtime.",
+      "parentUuid": "5b9e4250_aa478d09",
+      "range": {
+        "startLine": 606,
+        "startChar": 12,
+        "endLine": 606,
+        "endChar": 20
+      },
+      "revId": "fa15ba5a7b018e72b131ff08f6b6ccc8e7bb7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
