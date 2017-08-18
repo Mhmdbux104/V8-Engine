@@ -1,0 +1,45 @@
+Checks Runtime.queryObjects
+
+Running test: testClass
+Creating object with class FooClass..
+Quering objects..
+Dump '.a' property of each objects..
+[
+    [0] : 1
+]
+Adding another object..
+Dump '.a' property of each objects..
+[
+    [0] : 1
+    [1] : 2
+]
+
+Running test: testDerivedNewClass
+Creating object with class FooClass..
+Quering objects..
+Dump '.constructor.name' property of each objects..
+[
+    [0] : BooClass
+    [1] : FooClass
+]
+Adding another object..
+Dump '.constructor.name' property of each objects..
+[
+    [0] : BooClass
+    [1] : BooClass
+    [2] : FooClass
+]
+
+Running test: testNewFunction
+Creating object by calling new Foo()..
+Quering objects..
+Dump '.a' of each objects..
+[
+    [0] : 1
+]
+Adding another object..
+Dump '.a' of each objects..
+[
+    [0] : 1
+    [1] : 2
+]

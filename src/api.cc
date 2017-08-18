@@ -10,6 +10,7 @@
 #endif  // V8_USE_ADDRESS_SANITIZER
 #include <cmath>  // For isnan.
 #include <limits>
+#include <unordered_set>
 #include <vector>
 #include "include/v8-debug.h"
 #include "include/v8-profiler.h"
@@ -9985,6 +9986,59 @@ v8::Local<debug::GeneratorObject> debug::GeneratorObject::Cast(
     v8::Local<v8::Value> value) {
   CHECK(value->IsGeneratorObject());
   return ToApiHandle<debug::GeneratorObject>(Utils::OpenHandle(*value));
+}
+
+void debug::QueryObjects(v8::Local<v8::Context> v8_context,
+                         QueryObjectPredicate* predicate,
+                         PersistentValueVector<v8::Object>* objects) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_context->GetIsolate());
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
+  v8_context->GetIsolate()->LowMemoryNotification();
+  isolate->heap()->CollectAllGarbage(i::Heap::kMakeHeapIterableMask,
+                                     i::GarbageCollectionReason::kHeapProfiler);
+  {
+    // We traverse heap using prototype chains, if we reach matched object we
+    // put all objects from current prototype chain into output array.
+    i::Handle<i::Context> context = Utils::OpenHandle(*v8_context);
+    i::HeapIterator heap_iterator(isolate->heap(),
+                                  i::HeapIterator::kFilterUnreachable);
+    std::unordered_set<i::HeapObject*> visited;
+    std::unordered_set<i::HeapObject*> matched;
+    i::HeapObject* heap_obj;
+    while ((heap_obj = heap_iterator.next()) != nullptr) {
+      if (!heap_obj->IsJSObject() || heap_obj->IsExternal()) continue;
+
+      std::vector<i::JSObject*> prototype_chain;
+      i::PrototypeIterator it(isolate,
+                              handle(i::JSObject::cast(heap_obj), isolate),
+                              i::kStartAtReceiver);
+      for (; !it.IsAtEnd() && it.HasAccess(); it.Advance()) {
+        heap_obj = *i::PrototypeIterator::GetCurrent<i::HeapObject>(it);
+        auto visited_it = visited.find(heap_obj);
+        bool is_visited = visited_it != visited.end();
+        auto matched_it = matched.find(heap_obj);
+        bool is_matched = matched_it != matched.end();
+        if (is_visited && !is_matched) break;
+
+        visited.insert(visited_it, heap_obj);
+        if (!heap_obj->IsJSObject() || heap_obj->IsExternal()) continue;
+
+        i::JSObject* js_obj = i::JSObject::cast(heap_obj);
+        i::Handle<i::Context> obj_context(js_obj->GetCreationContext());
+        if (obj_context.is_null() || *obj_context != *context) continue;
+
+        if (!is_visited) prototype_chain.push_back(js_obj);
+        if (!is_matched && !predicate->Filter(Utils::ToLocal(handle(js_obj)))) {
+          continue;
+        }
+
+        for (size_t i = 0; i < prototype_chain.size(); ++i) {
+          matched.insert(prototype_chain[i]);
+          objects->Append(Utils::ToLocal(handle(prototype_chain[i], isolate)));
+        }
+      }
+    }
+  }
 }
 
 Local<String> CpuProfileNode::GetFunctionName() const {
