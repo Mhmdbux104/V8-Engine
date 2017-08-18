@@ -16,6 +16,24 @@
       "revId": "1c0f727fd30ccde1824fe66b9d28deb6f776241d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b4fcb0_f1767844",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1185094
+      },
+      "writtenOn": "2017-08-18T14:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4834a175_50e5efb0",
+      "revId": "1c0f727fd30ccde1824fe66b9d28deb6f776241d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
