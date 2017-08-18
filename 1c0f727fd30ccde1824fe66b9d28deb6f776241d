@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4834a175_50e5efb0",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-08-18T13:18:23Z",
+      "side": 1,
+      "message": "Can we add a DCHECK here?\n\nDCHECK_GE(source_length - 1, 0);",
+      "revId": "1c0f727fd30ccde1824fe66b9d28deb6f776241d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
