@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c3dc04d_4d1a4c12",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9992,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-08-18T00:08:10Z",
+      "side": 1,
+      "message": "Use pointer for out parameters",
+      "revId": "09cbc9907128d1364ac1076648c2fe4f0d6fb800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "529b1b9f_382960eb",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9996,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2017-08-18T00:08:10Z",
+      "side": 1,
+      "message": "The reason looks hacky.",
+      "revId": "09cbc9907128d1364ac1076648c2fe4f0d6fb800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
