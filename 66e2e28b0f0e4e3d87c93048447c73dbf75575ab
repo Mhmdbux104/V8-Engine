@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d191613_7e0f4f84",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-18T07:43:02Z",
+      "side": 1,
+      "message": "Arm folks: I left this as I\u0027m not sure what your plan was to simplify the sequence to four instructions.",
+      "revId": "66e2e28b0f0e4e3d87c93048447c73dbf75575ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
