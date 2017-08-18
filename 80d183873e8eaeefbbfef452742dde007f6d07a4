@@ -22,6 +22,30 @@
       "revId": "80d183873e8eaeefbbfef452742dde007f6d07a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8ececf_d65d53ec",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2039,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2017-08-18T01:42:25Z",
+      "side": 1,
+      "message": "Thanks for your comments.\nI added the todo because there is another approach to fix the MachineGraphVerifier failure:\n  Add a flag for the Node class, and set the flag when we swapping the inputs, check the corresponding inputs according to the flag in the verification code.\nI\u0027m not sure which is the best one, what do you think?",
+      "parentUuid": "f87b92a7_d55deea6",
+      "range": {
+        "startLine": 2037,
+        "startChar": 2,
+        "endLine": 2039,
+        "endChar": 71
+      },
+      "revId": "80d183873e8eaeefbbfef452742dde007f6d07a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
