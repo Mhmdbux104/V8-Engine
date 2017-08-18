@@ -2923,8 +2923,6 @@ HeapObject* FreeList::Allocate(size_t size_in_bytes) {
   // candidate.
   DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(new_node));
 
-  const size_t kThreshold = IncrementalMarking::kAllocatedThreshold;
-
   // Memory in the linear allocation area is counted as allocated.  We may free
   // a little of this again immediately - see below.
   owner_->IncreaseAllocatedBytes(new_node_size,
@@ -2936,14 +2934,19 @@ HeapObject* FreeList::Allocate(size_t size_in_bytes) {
     owner_->Free(new_node->address() + size_in_bytes, bytes_left);
     owner_->SetAllocationInfo(new_node->address() + size_in_bytes,
                               new_node->address() + size_in_bytes);
-  } else if (bytes_left > kThreshold &&
-             owner_->heap()->incremental_marking()->IsMarkingIncomplete() &&
-             FLAG_incremental_marking &&
-             !owner_->is_local()) {  // Not needed on CompactionSpaces.
-    size_t linear_size = owner_->RoundSizeDownToObjectAlignment(kThreshold);
-    // We don't want to give too large linear areas to the allocator while
-    // incremental marking is going on, because we won't check again whether
-    // we want to do another increment until the linear area is used up.
+  } else if (owner_->AllocationObserversActive()) {
+    // Allocation observers (e.g. incremental marking) are active. We limit the
+    // size of the linear area to ensure that the next allocation that crosses
+    // the appropriate interval can be observed (by PagedSpace::AllocateRaw.)
+    //
+    // E.g. in the case of incremental marking, this ensures that we don't giv
+    // too large linear areas to the allocator while incremental marking is
+    // going on, because we won't check again whether we want to do another
+    // increment until the linear area is used up.
+    size_t step_size = owner_->RoundSizeDownToObjectAlignment(
+        static_cast<int>(owner_->GetNextInlineAllocationStepSize() - 1));
+    size_t linear_size = Min<size_t>(bytes_left, step_size);
+
     DCHECK_GE(new_node_size, size_in_bytes + linear_size);
     owner_->Free(new_node->address() + size_in_bytes + linear_size,
                  new_node_size - size_in_bytes - linear_size);

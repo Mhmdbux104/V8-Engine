@@ -918,7 +918,14 @@ class Space : public Malloced {
 
   V8_EXPORT_PRIVATE virtual void ResumeAllocationObservers();
 
+  bool AllocationObserversActive() {
+    return !allocation_observers_paused_ &&
+           allocation_observers_->length() != 0;
+  }
+
   void AllocationStep(Address soon_object, int size);
+
+  intptr_t GetNextInlineAllocationStepSize();
 
   // Return the total amount committed memory for this space, i.e., allocatable
   // memory and page headers.
@@ -969,8 +976,6 @@ class Space : public Malloced {
 #endif
 
  protected:
-  intptr_t GetNextInlineAllocationStepSize();
-
   std::unique_ptr<List<AllocationObserver*>> allocation_observers_;
   bool allocation_observers_paused_;
 
