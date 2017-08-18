@@ -343,6 +343,17 @@
                     { "name": "exceptionDetails", "$ref": "ExceptionDetails", "optional": true, "description": "Exception details."}
                 ],
                 "description": "Runs script with given id in a given context."
+            },
+            {
+                "name": "queryObjects",
+                "parameters": [
+                    { "name": "executionContextId", "$ref": "ExecutionContextId", "optional": true, "description": "Specifies in which execution context to perform query objects. If the parameter is omitted the query will be performed in the context of the inspected page." },
+                    { "name": "constructorName", "type": "string", "optional": true, "description": "Constructor name for query. If parameter is omitted or empty then method returns array with all objects." },
+                    { "name": "objectGroup", "type": "string", "optional": true, "description": "Symbolic group name that can be used to release multiple objects." }
+                ],
+                "returns": [
+                    { "name": "objects", "$ref": "RemoteObject", "description": "Array with objects." }
+                ]
             }
         ],
         "events": [

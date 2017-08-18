@@ -9987,6 +9987,31 @@ v8::Local<debug::GeneratorObject> debug::GeneratorObject::Cast(
   return ToApiHandle<debug::GeneratorObject>(Utils::OpenHandle(*value));
 }
 
+void debug::QueryObjects(v8::Local<v8::Context> v8_context,
+                         QueryObjectPredicate* predicate,
+                         PersistentValueVector<v8::Object>* objects) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_context->GetIsolate());
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
+  v8_context->GetIsolate()->LowMemoryNotification();
+  isolate->heap()->CollectAllGarbage(i::Heap::kMakeHeapIterableMask,
+                                     i::GarbageCollectionReason::kHeapProfiler);
+  {
+    i::Handle<i::Context> context = Utils::OpenHandle(*v8_context);
+    i::HeapIterator iterator(isolate->heap(),
+                             i::HeapIterator::kFilterUnreachable);
+    i::HeapObject* heap_obj;
+    while ((heap_obj = iterator.next()) != nullptr) {
+      if (!heap_obj->IsJSObject() || heap_obj->IsExternal()) continue;
+      i::Handle<i::JSObject> object(i::JSObject::cast(heap_obj), isolate);
+      i::Handle<i::Context> object_context(object->GetCreationContext());
+      if (object_context.is_null()) continue;
+      if (*object_context != *context) continue;
+      if (!predicate->Filter(Utils::ToLocal(object))) continue;
+      objects->Append(Utils::ToLocal(object));
+    }
+  }
+}
+
 Local<String> CpuProfileNode::GetFunctionName() const {
   const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
   i::Isolate* isolate = node->isolate();
