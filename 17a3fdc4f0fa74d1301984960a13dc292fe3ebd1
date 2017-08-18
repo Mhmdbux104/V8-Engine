@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c86a533a_36e4ef3f",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9991,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-18T18:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d025e30b_c12a7b36",
+      "range": {
+        "startLine": 9991,
+        "startChar": 12,
+        "endLine": 9991,
+        "endChar": 24
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba986c64_1f316773",
         "filename": "src/api.cc",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead19824_f2d515cc",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9996,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-18T18:39:07Z",
+      "side": 1,
+      "message": "Done.\n\nWill one GC be enough to collect all garbage? It\u0027s important when user only checks amount of available objects with passed constructor name to detect leak-regression by automated test.",
+      "parentUuid": "ba986c64_1f316773",
+      "range": {
+        "startLine": 9996,
+        "startChar": 28,
+        "endLine": 9996,
+        "endChar": 49
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3a995b72_73462fb5",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10005,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-18T18:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46fcbbbc_4168ef1d",
+      "range": {
+        "startLine": 10005,
+        "startChar": 9,
+        "endLine": 10005,
+        "endChar": 22
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bae15632_3efb2234",
         "filename": "src/api.cc",
         "patchSetId": 11
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d9df008f_c659471c",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10009,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-18T18:39:07Z",
+      "side": 1,
+      "message": "I think we can extend it later. Current use case is introducing way to create a unit test which checks that code correctly frees all nodes, or other objects.",
+      "parentUuid": "bae15632_3efb2234",
+      "range": {
+        "startLine": 10009,
+        "startChar": 21,
+        "endLine": 10009,
+        "endChar": 31
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d098f845_c446847a",
         "filename": "src/inspector/v8-runtime-agent-impl.cc",
         "patchSetId": 11
@@ -105,6 +201,30 @@
       "writtenOn": "2017-08-18T05:50:21Z",
       "side": 1,
       "message": "Is it worth allocating a temporary array just to pass it into wrapObject to turn it into the protocol format?",
+      "range": {
+        "startLine": 556,
+        "startChar": 0,
+        "endLine": 556,
+        "endChar": 52
+      },
+      "revId": "17a3fdc4f0fa74d1301984960a13dc292fe3ebd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27041f7c_15acd37d",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-18T18:39:07Z",
+      "side": 1,
+      "message": "wrapObject for array will wrap array by itself and later this array can be passed as argument of Runtime.callFunctionOn function with custom user function.\n\nThe most of the time usage is:\nvar arrayId \u003d await Protocol.Runtime.queryObjects({...});\nvar result \u003d await Protocol.Runtime.callFunctionOn({arrayId, functionDeclaration: \u0027function test() { return this.length; }\u0027);\n\nReturning array of wrapped objects is much slower since we need to wrap each element individually and then user should call backend for each object separately.",
+      "parentUuid": "d098f845_c446847a",
       "range": {
         "startLine": 556,
         "startChar": 0,
