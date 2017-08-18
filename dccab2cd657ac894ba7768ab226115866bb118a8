@@ -16,6 +16,24 @@
       "revId": "dccab2cd657ac894ba7768ab226115866bb118a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38c44600_0eeba277",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2540,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-08-18T11:28:22Z",
+      "side": 1,
+      "message": "You\u0027re right.  Updated to Map::kIsConstructor.",
+      "parentUuid": "0c405a54_9c313ebd",
+      "revId": "dccab2cd657ac894ba7768ab226115866bb118a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
