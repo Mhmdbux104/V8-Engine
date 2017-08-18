@@ -19651,7 +19651,7 @@ void Module::RecordError() {
   switch (status()) {
     case Module::kUninstantiated:
     case Module::kPreInstantiating:
-    case Module::kInstantiating:
+    case Module::kPeriInstantiating:
     case Module::kEvaluating:
       break;
     case Module::kErrored:
@@ -19845,31 +19845,37 @@ bool Module::Instantiate(Handle<Module> module, v8::Local<v8::Context> context,
     return false;
   }
 
-  if (!PrepareInstantiate(module, context, callback)) {
+  if (!PreInstantiate(module, context, callback)) {
     return false;
   }
 
-  Zone zone(isolate->allocator(), ZONE_NAME);
-  ZoneForwardList<Handle<Module>> stack(&zone);
-  unsigned dfs_index = 0;
-  if (!FinishInstantiate(module, &stack, &dfs_index, &zone)) {
-    for (auto& descendant : stack) {
-      descendant->RecordError();
+  {
+    Zone zone(isolate->allocator(), ZONE_NAME);
+    ZoneForwardList<Handle<Module>> stack(&zone);
+    unsigned dfs_index = 0;
+    if (!PeriInstantiate(module, &stack, &dfs_index, &zone)) {
+      for (auto& descendant : stack) {
+        descendant->RecordError();
+      }
+      DCHECK_EQ(module->GetException(), isolate->pending_exception());
+      return false;
     }
-    DCHECK_EQ(module->GetException(), isolate->pending_exception());
-    return false;
+    DCHECK(module->status() == kPostInstantiating ||
+           module->status() == kInstantiated || module->status() == kEvaluated);
+    DCHECK(stack.empty());
   }
-  DCHECK(module->status() == kInstantiated || module->status() == kEvaluated);
-  DCHECK(stack.empty());
+
+  PostInstantiate(module);
   return true;
 }
 
-bool Module::PrepareInstantiate(Handle<Module> module,
-                                v8::Local<v8::Context> context,
-                                v8::Module::ResolveCallback callback) {
+bool Module::PreInstantiate(Handle<Module> module,
+                            v8::Local<v8::Context> context,
+                            v8::Module::ResolveCallback callback) {
   DCHECK_NE(module->status(), kErrored);
   DCHECK_NE(module->status(), kEvaluating);
-  DCHECK_NE(module->status(), kInstantiating);
+  DCHECK_NE(module->status(), kPeriInstantiating);
+  DCHECK_NE(module->status(), kPostInstantiating);
   if (module->status() >= kPreInstantiating) return true;
   module->SetStatus(kPreInstantiating);
 
@@ -19903,7 +19909,7 @@ bool Module::PrepareInstantiate(Handle<Module> module,
   for (int i = 0, length = requested_modules->length(); i < length; ++i) {
     Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
                                     isolate);
-    if (!PrepareInstantiate(requested_module, context, callback)) {
+    if (!PreInstantiate(requested_module, context, callback)) {
       module->RecordError();
       DCHECK_EQ(module->GetException(), requested_module->GetException());
       return false;
@@ -19940,7 +19946,7 @@ bool Module::PrepareInstantiate(Handle<Module> module,
 void Module::MaybeTransitionComponent(Handle<Module> module,
                                       ZoneForwardList<Handle<Module>>* stack,
                                       Status new_status) {
-  DCHECK(new_status == kInstantiated || new_status == kEvaluated);
+  DCHECK(new_status == kPostInstantiating || new_status == kEvaluated);
   SLOW_DCHECK(
       // {module} is on the {stack}.
       std::count_if(stack->begin(), stack->end(),
@@ -19953,18 +19959,18 @@ void Module::MaybeTransitionComponent(Handle<Module> module,
       ancestor = stack->front();
       stack->pop_front();
       DCHECK_EQ(ancestor->status(),
-                new_status == kInstantiated ? kInstantiating : kEvaluating);
+                new_status == kEvaluated ? kEvaluating : kPeriInstantiating);
       ancestor->SetStatus(new_status);
     } while (*ancestor != *module);
   }
 }
 
-bool Module::FinishInstantiate(Handle<Module> module,
-                               ZoneForwardList<Handle<Module>>* stack,
-                               unsigned* dfs_index, Zone* zone) {
+bool Module::PeriInstantiate(Handle<Module> module,
+                             ZoneForwardList<Handle<Module>>* stack,
+                             unsigned* dfs_index, Zone* zone) {
   DCHECK_NE(module->status(), kErrored);
   DCHECK_NE(module->status(), kEvaluating);
-  if (module->status() >= kInstantiating) return true;
+  if (module->status() >= kPeriInstantiating) return true;
   DCHECK_EQ(module->status(), kPreInstantiating);
 
   // Instantiate SharedFunctionInfo and mark module as instantiating for
@@ -19976,7 +19982,7 @@ bool Module::FinishInstantiate(Handle<Module> module,
       isolate->factory()->NewFunctionFromSharedFunctionInfo(
           shared, isolate->native_context());
   module->set_code(*function);
-  module->SetStatus(kInstantiating);
+  module->SetStatus(kPeriInstantiating);
   module->set_dfs_index(*dfs_index);
   module->set_dfs_ancestor_index(*dfs_index);
   stack->push_front(module);
@@ -19987,21 +19993,21 @@ bool Module::FinishInstantiate(Handle<Module> module,
   for (int i = 0, length = requested_modules->length(); i < length; ++i) {
     Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
                                     isolate);
-    if (!FinishInstantiate(requested_module, stack, dfs_index, zone)) {
+    if (!PeriInstantiate(requested_module, stack, dfs_index, zone)) {
       return false;
     }
 
     DCHECK_NE(requested_module->status(), kErrored);
     DCHECK_NE(requested_module->status(), kEvaluating);
-    DCHECK_GE(requested_module->status(), kInstantiating);
+    DCHECK_GE(requested_module->status(), kPeriInstantiating);
     SLOW_DCHECK(
-        // {requested_module} is instantiating iff it's on the {stack}.
-        (requested_module->status() == kInstantiating) ==
+        // {requested_module} is periinstantiating iff it's on the {stack}.
+        (requested_module->status() == kPeriInstantiating) ==
         std::count_if(stack->begin(), stack->end(), [&](Handle<Module> m) {
           return *m == *requested_module;
         }));
 
-    if (requested_module->status() == kInstantiating) {
+    if (requested_module->status() == kPeriInstantiating) {
       module->set_dfs_ancestor_index(
           std::min(module->dfs_ancestor_index(),
                    requested_module->dfs_ancestor_index()));
@@ -20049,8 +20055,40 @@ bool Module::FinishInstantiate(Handle<Module> module,
     }
   }
 
-  MaybeTransitionComponent(module, stack, kInstantiated);
+  MaybeTransitionComponent(module, stack, kPostInstantiating);
   return true;
+}
+
+void Module::PostInstantiate(Handle<Module> module) {
+  DCHECK_NE(module->status(), kErrored);
+  DCHECK_NE(module->status(), kEvaluating);
+  if (module->status() >= kInstantiated) return;
+  DCHECK_EQ(module->status(), kPostInstantiating);
+
+  Isolate* isolate = module->GetIsolate();
+  Handle<JSFunction> function(JSFunction::cast(module->code()), isolate);
+
+  // Initialization.
+  DCHECK_EQ(MODULE_SCOPE, function->shared()->scope_info()->scope_type());
+  Handle<Object> receiver = isolate->factory()->undefined_value();
+  Handle<Object> argv[] = {module};
+  Handle<Object> generator;
+  CHECK(Execution::Call(isolate, function, receiver, arraysize(argv), argv)
+            .ToHandle(&generator));
+  DCHECK_EQ(*function, Handle<JSGeneratorObject>::cast(generator)->function());
+  module->set_code(*generator);
+  module->SetStatus(kInstantiated);
+
+  // Recursion.
+  Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
+  for (int i = 0, length = requested_modules->length(); i < length; ++i) {
+    Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
+                                    isolate);
+    PostInstantiate(requested_module);
+    DCHECK_NE(requested_module->status(), kErrored);
+    DCHECK_NE(module->status(), kEvaluating);
+    DCHECK_GE(requested_module->status(), kInstantiated);
+  }
 }
 
 MaybeHandle<Object> Module::Evaluate(Handle<Module> module) {
@@ -20103,23 +20141,15 @@ MaybeHandle<Object> Module::Evaluate(Handle<Module> module,
   }
   DCHECK_EQ(module->status(), kInstantiated);
 
-  Handle<JSFunction> function(JSFunction::cast(module->code()), isolate);
-  module->set_code(function->shared()->scope_info()->ModuleDescriptorInfo());
+  Handle<JSGeneratorObject> generator(JSGeneratorObject::cast(module->code()),
+                                      isolate);
+  module->set_code(
+      generator->function()->shared()->scope_info()->ModuleDescriptorInfo());
   module->SetStatus(kEvaluating);
   module->set_dfs_index(*dfs_index);
   module->set_dfs_ancestor_index(*dfs_index);
   stack->push_front(module);
   (*dfs_index)++;
-
-  // Initialization.
-  DCHECK_EQ(MODULE_SCOPE, function->shared()->scope_info()->scope_type());
-  Handle<Object> receiver = isolate->factory()->undefined_value();
-  Handle<Object> argv[] = {module};
-  Handle<Object> generator;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, generator,
-      Execution::Call(isolate, function, receiver, arraysize(argv), argv),
-      Object);
 
   // Recursion.
   Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
@@ -20167,7 +20197,7 @@ namespace {
 void FetchStarExports(Handle<Module> module, Zone* zone,
                       UnorderedModuleSet* visited) {
   DCHECK_NE(module->status(), Module::kErrored);
-  DCHECK_GE(module->status(), Module::kInstantiated);
+  DCHECK_GE(module->status(), Module::kPostInstantiating);
 
   bool cycle = !visited->insert(module).second;
   if (cycle) return;

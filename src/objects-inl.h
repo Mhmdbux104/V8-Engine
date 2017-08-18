@@ -4456,13 +4456,30 @@ SMI_ACCESSORS(Module, dfs_ancestor_index, kDfsAncestorIndexOffset)
 SMI_ACCESSORS(Module, hash, kHashOffset)
 
 ModuleInfo* Module::info() const {
-  if (status() >= kEvaluating) {
-    return ModuleInfo::cast(code());
+  switch (status()) {
+    case kUninstantiated:
+    case kPreInstantiating:
+      return SharedFunctionInfo::cast(code())
+          ->scope_info()
+          ->ModuleDescriptorInfo();
+    case kPeriInstantiating:
+    case kPostInstantiating:
+      return JSFunction::cast(code())
+          ->shared()
+          ->scope_info()
+          ->ModuleDescriptorInfo();
+    case kInstantiated:
+      return JSGeneratorObject::cast(code())
+          ->function()
+          ->shared()
+          ->scope_info()
+          ->ModuleDescriptorInfo();
+    case kEvaluating:
+    case kEvaluated:
+    case kErrored:
+      return ModuleInfo::cast(code());
   }
-  ScopeInfo* scope_info = status() >= kInstantiating
-                              ? JSFunction::cast(code())->shared()->scope_info()
-                              : SharedFunctionInfo::cast(code())->scope_info();
-  return scope_info->ModuleDescriptorInfo();
+  UNREACHABLE();
 }
 
 ACCESSORS(AccessorPair, getter, Object, kGetterOffset)

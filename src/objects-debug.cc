@@ -1286,8 +1286,9 @@ void Module::ModuleVerify() {
   VerifySmiField(kHashOffset);
   VerifySmiField(kStatusOffset);
 
-  CHECK((status() < kInstantiating && code()->IsSharedFunctionInfo()) ||
-        (status() < kEvaluating && code()->IsJSFunction()) ||
+  CHECK((status() < kPeriInstantiating && code()->IsSharedFunctionInfo()) ||
+        (status() < kInstantiated && code()->IsJSFunction()) ||
+        (status() < kEvaluating && code()->IsJSGeneratorObject()) ||
         code()->IsModuleInfo());
 
   CHECK_EQ(status() == kErrored, !exception()->IsTheHole(GetIsolate()));
@@ -1295,7 +1296,7 @@ void Module::ModuleVerify() {
   CHECK(module_namespace()->IsUndefined(GetIsolate()) ||
         module_namespace()->IsJSModuleNamespace());
   if (module_namespace()->IsJSModuleNamespace()) {
-    CHECK_LE(kInstantiating, status());
+    CHECK_LE(kPostInstantiating, status());
     CHECK_EQ(JSModuleNamespace::cast(module_namespace())->module(), this);
   }
 

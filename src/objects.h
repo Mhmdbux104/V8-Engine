@@ -4951,7 +4951,8 @@ class Module : public Struct {
     // Order matters!
     kUninstantiated,
     kPreInstantiating,
-    kInstantiating,
+    kPeriInstantiating,
+    kPostInstantiating,
     kInstantiated,
     kEvaluating,
     kEvaluated,
@@ -5046,18 +5047,18 @@ class Module : public Struct {
   static MUST_USE_RESULT MaybeHandle<Cell> ResolveImport(
       Handle<Module> module, Handle<String> name, int module_request,
       MessageLocation loc, bool must_resolve, ResolveSet* resolve_set);
-
-  // Helper for ResolveExport.
   static MUST_USE_RESULT MaybeHandle<Cell> ResolveExportUsingStarExports(
       Handle<Module> module, Handle<String> name, MessageLocation loc,
       bool must_resolve, ResolveSet* resolve_set);
 
-  static MUST_USE_RESULT bool PrepareInstantiate(
+  static MUST_USE_RESULT bool PreInstantiate(
       Handle<Module> module, v8::Local<v8::Context> context,
       v8::Module::ResolveCallback callback);
-  static MUST_USE_RESULT bool FinishInstantiate(
+  static MUST_USE_RESULT bool PeriInstantiate(
       Handle<Module> module, ZoneForwardList<Handle<Module>>* stack,
       unsigned* dfs_index, Zone* zone);
+  static void PostInstantiate(Handle<Module> module);
+
   static MUST_USE_RESULT MaybeHandle<Object> Evaluate(
       Handle<Module> module, ZoneForwardList<Handle<Module>>* stack,
       unsigned* dfs_index);
@@ -5065,7 +5066,6 @@ class Module : public Struct {
   static void MaybeTransitionComponent(Handle<Module> module,
                                        ZoneForwardList<Handle<Module>>* stack,
                                        Status new_status);
-
   // To set status to kErrored, RecordError should be used.
   void SetStatus(Status status);
   void RecordError();
