@@ -152,6 +152,7 @@ RUNTIME_FUNCTION(Runtime_TypedArraySetFromOverlapping) {
   size_t targetElementSize = target->element_size();
 
   uint32_t source_length = source->length_value();
+  if (source_length == 0) return *target;
 
   // Copy left part.
 
