@@ -4,6 +4,8 @@
 
 #include "src/profiler/heap-profiler.h"
 
+#include <unordered_set>
+
 #include "src/api.h"
 #include "src/debug/debug.h"
 #include "src/heap/heap-inl.h"
@@ -207,6 +209,65 @@ void HeapProfiler::ClearHeapObjectMap() {
 
 Heap* HeapProfiler::heap() const { return ids_->heap(); }
 
+void HeapProfiler::QueryObjects(Handle<Context> context,
+                                debug::QueryObjectPredicate* predicate,
+                                PersistentValueVector<v8::Object>* objects) {
+  heap()->CollectAllGarbage(Heap::kMakeHeapIterableMask,
+                            GarbageCollectionReason::kHeapProfiler);
+  {
+    // We traverse heap using prototype chains, if we reach matched object we
+    // put all objects from current prototype chain into output array.
+    HeapIterator heap_iterator(heap(), HeapIterator::kFilterUnreachable);
+    // In visited and matched sets we store only prototype objects.
+    std::unordered_set<HeapObject*> visited;
+    std::unordered_set<HeapObject*> matched;
+
+    HeapObject* heap_obj;
+    while ((heap_obj = heap_iterator.next()) != nullptr) {
+      if (!heap_obj->IsJSObject() || heap_obj->IsExternal()) continue;
+      if (visited.find(heap_obj) != visited.end()) continue;
+
+      std::vector<JSObject*> prototype_chain;
+      PrototypeIterator it(isolate(),
+                           handle(JSObject::cast(heap_obj), isolate()),
+                           kStartAtReceiver);
+      bool is_prototype = false;
+      for (; !it.IsAtEnd() && it.HasAccess();
+           it.Advance(), is_prototype = true) {
+        heap_obj = *PrototypeIterator::GetCurrent<HeapObject>(it);
+
+        bool is_matched = false;
+        bool is_visited = false;
+        if (is_prototype) {
+          auto visited_it = visited.find(heap_obj);
+          is_visited = visited_it != visited.end();
+          is_matched = matched.find(heap_obj) != matched.end();
+          if (is_visited && !is_matched) break;
+          visited.insert(visited_it, heap_obj);
+        }
+
+        if (!heap_obj->IsJSObject() || heap_obj->IsExternal()) continue;
+
+        JSObject* js_obj = JSObject::cast(heap_obj);
+        Handle<Context> obj_context(js_obj->GetCreationContext());
+        if (obj_context.is_null() || *obj_context != *context) continue;
+
+        if (!is_visited) prototype_chain.push_back(js_obj);
+        if (!is_matched && !predicate->Filter(Utils::ToLocal(handle(js_obj)))) {
+          continue;
+        }
+
+        objects->Append(Utils::ToLocal(handle(prototype_chain[0], isolate())));
+        for (size_t i = 1; i < prototype_chain.size(); ++i) {
+          matched.insert(prototype_chain[i]);
+          objects->Append(
+              Utils::ToLocal(handle(prototype_chain[i], isolate())));
+        }
+        break;
+      }
+    }
+  }
+}
 
 }  // namespace internal
 }  // namespace v8
