@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5da68e9_5c60085f",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-18T05:11:34Z",
+      "side": 1,
+      "message": "I noticed *_type arguments weren\u0027t being used and it made implementing GenerateStringIncludesIndexOf slightly easier.",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be3c400_96789226",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-18T05:11:34Z",
+      "side": 1,
+      "message": "Should I have called StringIndexOf TFS builtin instead to reduce the size, but at the cost of speed?",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
