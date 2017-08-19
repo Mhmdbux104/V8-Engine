@@ -23,6 +23,11 @@ void* OS::Allocate(const size_t requested, size_t* allocated,
   return nullptr;
 }
 
+bool OS::Guard(void* address, const size_t size) {
+  CHECK(false);  // TODO(fuchsia): Port, https://crbug.com/731217.
+  return false;
+}
+
 std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
   CHECK(false);  // TODO(scottmg): Port, https://crbug.com/731217.
   return std::vector<SharedLibraryAddress>();
