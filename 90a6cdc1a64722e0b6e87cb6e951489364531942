@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "aa579f80_39340d4b",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3517,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-19T18:00:52Z",
+      "side": 1,
+      "message": "I think this is what you are already implementing, with the slow path using Object::GetProperty. Note that this can trigger any arbitrary side effects through getters, including GC. Handle blocks that you haven\u0027t yet initialized will cause issues when GC visits them.",
+      "parentUuid": "c24a6494_25ece6bb",
+      "range": {
+        "startLine": 3517,
+        "startChar": 15,
+        "endLine": 3517,
+        "endChar": 24
+      },
+      "revId": "90a6cdc1a64722e0b6e87cb6e951489364531942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1431de2d_5c0e6b03",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -191,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "550078b6_4039fd0f",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10186,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-19T18:00:52Z",
+      "side": 1,
+      "message": "Right. I guess as long as the lifetime of the handles are well-managed it\u0027s fine.",
+      "parentUuid": "59c5ccc4_7f931b68",
+      "range": {
+        "startLine": 10186,
+        "startChar": 21,
+        "endLine": 10186,
+        "endChar": 29
+      },
+      "revId": "90a6cdc1a64722e0b6e87cb6e951489364531942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a290b217_9304c634",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -250,6 +298,30 @@
       "side": 1,
       "message": "Yes, what Timothy says.",
       "parentUuid": "b80efcad_eeacc8e1",
+      "range": {
+        "startLine": 10194,
+        "startChar": 51,
+        "endLine": 10194,
+        "endChar": 58
+      },
+      "revId": "90a6cdc1a64722e0b6e87cb6e951489364531942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1bdd48a_7cee67d7",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10194,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-19T18:00:52Z",
+      "side": 1,
+      "message": "I see. Can you add this part to the comments at the declaration?",
+      "parentUuid": "51f1e7e0_d58ebc34",
       "range": {
         "startLine": 10194,
         "startChar": 51,
