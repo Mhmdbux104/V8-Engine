@@ -26,6 +26,10 @@ void* OS::Allocate(const size_t requested, size_t* allocated,
   return mbase;
 }
 
+bool OS::Guard(void* address, const size_t size) {
+  CHECK(false);  // TODO(fuchsia): Port, https://crbug.com/731217.
+}
+
 std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
   CHECK(false);  // TODO(fuchsia): Port, https://crbug.com/731217.
   return std::vector<SharedLibraryAddress>();
@@ -35,27 +39,10 @@ void OS::SignalCodeMovingGC() {
   CHECK(false);  // TODO(fuchsia): Port, https://crbug.com/731217.
 }
 
-VirtualMemory::VirtualMemory() : address_(NULL), size_(0) {}
-
-VirtualMemory::VirtualMemory(size_t size, void* hint)
-    : address_(ReserveRegion(size, hint)), size_(size) {
+VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
+    : address_(NULL), size_(0) {
   CHECK(false);  // TODO(fuchsia): Port, https://crbug.com/731217.
 }
-
-VirtualMemory::VirtualMemory(size_t size, size_t alignment, void* hint)
-    : address_(NULL), size_(0) {}
-
-VirtualMemory::~VirtualMemory() {}
-
-void VirtualMemory::Reset() {}
-
-bool VirtualMemory::Commit(void* address, size_t size, bool is_executable) {
-  return false;
-}
-
-bool VirtualMemory::Uncommit(void* address, size_t size) { return false; }
-
-bool VirtualMemory::Guard(void* address) { return false; }
 
 // static
 void* VirtualMemory::ReserveRegion(size_t size, void* hint) {
