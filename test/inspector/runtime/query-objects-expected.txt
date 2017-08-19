@@ -9,8 +9,21 @@ Dump each object constructor name.
     [0] : Foo
     [1] : Foo
 ]
+Query objects with Foo constructor using API.
+Dump each object constructor name.
+[
+    [0] : Foo
+    [1] : Foo
+]
 Create object with class Foo.
 Query objects with Foo constructor.
+Dump each object constructor name.
+[
+    [0] : Foo
+    [1] : Foo
+    [2] : Foo
+]
+Query objects with Foo constructor using API.
 Dump each object constructor name.
 [
     [0] : Foo
@@ -50,6 +63,20 @@ Dump each object constructor name.
     [3] : Foo
 ]
 Query objects with Boo constructor.
+Dump each object constructor name.
+[
+    [0] : Boo
+    [1] : Boo
+]
+Query objects with Foo constructor using API.
+Dump each object constructor name.
+[
+    [0] : Boo
+    [1] : Boo
+    [2] : Foo
+    [3] : Foo
+]
+Query objects with Boo constructor using API.
 Dump each object constructor name.
 [
     [0] : Boo
