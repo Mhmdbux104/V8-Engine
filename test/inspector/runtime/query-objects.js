@@ -23,6 +23,7 @@ InspectorTest.runAsyncTestSuite([
       InspectorTest.log('Create object with class Foo.');
       Protocol.Runtime.evaluate({expression: 'new Foo()'});
       await queryObjects(session, objectId, 'Foo');
+      await queryObjectsUseCommandLineAPI(session, 'Foo');
     }
 
     session.disconnect();
@@ -58,6 +59,8 @@ InspectorTest.runAsyncTestSuite([
     Protocol.Runtime.evaluate({expression: 'new Boo()'});
     await queryObjects(session, fooConstructorId, 'Foo');
     await queryObjects(session, booConstructorId, 'Boo');
+    await queryObjectsUseCommandLineAPI(session, 'Foo');
+    await queryObjectsUseCommandLineAPI(session, 'Boo');
 
     session.disconnect();
   },
@@ -87,16 +90,28 @@ function() {
   return this.map(o => o.constructor.name).sort();
 }`;
 
-async function queryObjects(sesion, constructorObjectId, name) {
-  let {result:{objects}} = await sesion.Protocol.Runtime.queryObjects({
+async function queryObjectsUseCommandLineAPI(session, name) {
+  InspectorTest.log(`Query objects with ${name} constructor using API.`);
+  let {result:{result:{objectId}}} = await session.Protocol.Runtime.evaluate({
+      expression:`queryObjects(${name})`, includeCommandLineAPI: true
+  });
+  await dumpObjects(session, objectId);
+}
+
+async function queryObjects(session, constructorObjectId, name) {
+  InspectorTest.log(`Query objects with ${name} constructor.`);
+  let {result:{objects:{objectId}}} = await session.Protocol.Runtime.queryObjects({
     constructorObjectId
   });
-  InspectorTest.log(`Query objects with ${name} constructor.`);
-  let {result:{result:{value}}} = await sesion.Protocol.Runtime.callFunctionOn({
-    objectId: objects.objectId,
+  await dumpObjects(session, objectId);
+}
+
+async function dumpObjects(session, objectId) {
+  InspectorTest.log('Dump each object constructor name.');
+  let {result:{result:{value}}} = await session.Protocol.Runtime.callFunctionOn({
+    objectId: objectId,
     functionDeclaration: constructorsNameFunction,
     returnByValue: true
   });
-  InspectorTest.log('Dump each object constructor name.');
   InspectorTest.logMessage(value);
 }
