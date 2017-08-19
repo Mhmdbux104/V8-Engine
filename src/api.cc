@@ -1036,6 +1036,7 @@ void HandleScope::Initialize(Isolate* isolate) {
       "HandleScope::HandleScope",
       "Entering the V8 API without proper locking in place");
   i::HandleScopeData* current = internal_isolate->handle_scope_data();
+  DCHECK(current->next <= current->limit);
   isolate_ = internal_isolate;
   prev_next_ = current->next;
   prev_limit_ = current->limit;
@@ -4558,6 +4559,94 @@ MaybeLocal<Value> v8::Object::Get(Local<Context> context, uint32_t index) {
   RETURN_ESCAPED(Utils::ToLocal(result));
 }
 
+v8::Array::Contents::~Contents() {
+  i::DeleteArray(reinterpret_cast<Object***>(blocks_));
+}
+
+Array::Contents v8::Array::GetContents(Local<Context> context, int max_index) {
+  if (max_index < 0) max_index = 0;
+  uint32_t length = Length();
+  if (static_cast<int>(length) > max_index) length = max_index;
+
+  auto isolate_ = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+
+  Array::Contents result;
+  i::Object*** blocks = i::HandleScope::CreateHandleArray(
+      isolate_, length, isolate_->heap()->the_hole_value());
+  result.blocks_ = blocks;
+  result.stride_ = i::kHandleBlockSize;
+
+  PREPARE_FOR_EXECUTION_WITH_CONTEXT(context, Array, GetContents,
+                                     v8::Array::Contents(), i::HandleScope,
+                                     false);
+  auto array = Utils::OpenHandle(this);
+
+  uint32_t i = 0;
+
+  // Fast paths. Note that FAST_ELEMENTS in particular can bail due to the
+  // structure of the elements changing.
+  switch (array->GetElementsKind()) {
+    case i::PACKED_SMI_ELEMENTS: {
+      i::Handle<i::FixedArray> elements(i::FixedArray::cast(array->elements()),
+                                        isolate);
+      for (; i < length; i++) {
+        blocks[i / result.stride_][i % result.stride_] =
+            *i::FixedArray::get(*elements, i, isolate);
+      }
+      break;
+    }
+    case i::PACKED_DOUBLE_ELEMENTS: {
+      // Elements are empty_fixed_array, not a FixedDoubleArray, if the array
+      // is empty. No elements to encode in this case anyhow.
+      if (length == 0) break;
+      i::Handle<i::FixedDoubleArray> elements(
+          i::FixedDoubleArray::cast(array->elements()), isolate);
+      for (; i < length; i++) {
+        blocks[i / result.stride_][i % result.stride_] =
+            *isolate->factory()->NewNumber(elements->get_scalar(i));
+      }
+      break;
+    }
+    case i::PACKED_ELEMENTS: {
+      i::Handle<i::Object> old_length(array->length(), isolate);
+      for (; i < length; i++) {
+        if (array->length() != *old_length ||
+            array->GetElementsKind() != i::PACKED_ELEMENTS) {
+          // Fall back to slow path.
+          break;
+        }
+        i::Handle<i::Object> element(
+            i::FixedArray::cast(array->elements())->get(i), isolate);
+        blocks[i / result.stride_][i % result.stride_] = *element;
+      }
+      break;
+    }
+    default:
+      break;
+  }
+
+  i::Object* undefined = isolate->heap()->undefined_value();
+  // If there are elements remaining, fetch them slowly.
+  for (; i < length; i++) {
+    // Getting the array's elements can have arbitrary side effects, so we
+    // cannot rely on still having fast elements, even if it did to begin
+    // with.
+    i::Handle<i::Object> element;
+    i::LookupIterator it(isolate, array, i, array, i::LookupIterator::OWN);
+    if (!it.IsFound()) {
+      // This is a hole.
+      blocks[i / result.stride_][i % result.stride_] = undefined;
+      continue;
+    }
+    has_pending_exception = !i::Object::GetProperty(&it).ToHandle(&element);
+    if (has_pending_exception) break;
+    blocks[i / result.stride_][i % result.stride_] = *element;
+  }
+
+  result.length_ = i;
+  EXCEPTION_BAILOUT_CHECK_SCOPED_DO_NOT_USE(isolate, Array::Contents());
+  return result;
+}
 
 Local<Value> v8::Object::Get(uint32_t index) {
   auto context = ContextFromHeapObject(Utils::OpenHandle(this));
