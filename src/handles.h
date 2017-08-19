@@ -272,6 +272,9 @@ class HandleScope {
   // Creates a new handle with the given value.
   V8_INLINE static Object** CreateHandle(Isolate* isolate, Object* value);
 
+  static Object*** CreateHandleArray(Isolate* isolate, int n,
+                                     Object* fill_value);
+
   // Deallocates any extensions used by the current scope.
   V8_EXPORT_PRIVATE static void DeleteExtensions(Isolate* isolate);
 

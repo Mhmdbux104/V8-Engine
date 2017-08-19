@@ -97,6 +97,34 @@ Object** HandleScope::Extend(Isolate* isolate) {
   return result;
 }
 
+Object*** HandleScope::CreateHandleArray(Isolate* isolate, int n,
+                                         Object* fill_value) {
+  if (n == 0) return nullptr;
+  DCHECK(AllowHandleAllocation::IsAllowed());
+  HandleScopeData* data = isolate->handle_scope_data();
+  int count = (n + kHandleBlockSize - 1) / kHandleBlockSize;
+  Object*** result = NewArray<Object**>(count);
+
+  if (n < data->limit - data->next) {
+    *result = data->next;
+    data->next = *result + n;
+    DCHECK(count == 1);
+  } else {
+    HandleScopeImplementer* impl = isolate->handle_scope_implementer();
+    for (int j = 0; j < count; ++j) {
+      result[j] = impl->GetSpareOrNewBlock();
+      impl->blocks()->Add(result[j]);
+    }
+    data->limit = &result[count - 1][kHandleBlockSize];
+    data->next = &result[count - 1][(n - 1) % kHandleBlockSize + 1];
+  }
+
+  for (int i = 0; i < n; ++i) {
+    result[i / kHandleBlockSize][i % kHandleBlockSize] = fill_value;
+  }
+
+  return result;
+}
 
 void HandleScope::DeleteExtensions(Isolate* isolate) {
   HandleScopeData* current = isolate->handle_scope_data();
