@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c24a6494_25ece6bb",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3517,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2017-08-19T14:20:18Z",
+      "side": 1,
+      "message": "\u003e I assume that the local handle would hold the undefined value\n\nYes, updated with “the undefined value”. Also, thanks for the reminder, added a test for it.\n\n\u003e Note that this is not entirely following JS semantics, as we would traverse the prototype chain first to try to find the entry on the prototype.\n\nDoes that mean that you’d have a preference for that behaviour?",
+      "parentUuid": "b38355eb_fe3a840a",
+      "range": {
+        "startLine": 3517,
+        "startChar": 15,
+        "endLine": 3517,
+        "endChar": 24
+      },
+      "revId": "90a6cdc1a64722e0b6e87cb6e951489364531942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1431de2d_5c0e6b03",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "d9a8667f_0a94156c",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3520,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2017-08-19T14:20:18Z",
+      "side": 1,
+      "message": "\u003e Why don\u0027t we simply return an empty handle?\n\nOkay, did that \u0026 added checks for it.",
+      "parentUuid": "05d14545_4e993597",
+      "range": {
+        "startLine": 3519,
+        "startChar": 56,
+        "endLine": 3520,
+        "endChar": 36
+      },
+      "revId": "90a6cdc1a64722e0b6e87cb6e951489364531942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c6c6dc8_f4d7da29",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -107,6 +155,30 @@
       "writtenOn": "2017-08-19T07:54:02Z",
       "side": 1,
       "message": "Do we really want to provide a copy constructor for this? That seems to make things unnecessarily complicated, for example wrt lifetime of the backing blocks.",
+      "range": {
+        "startLine": 10186,
+        "startChar": 21,
+        "endLine": 10186,
+        "endChar": 29
+      },
+      "revId": "90a6cdc1a64722e0b6e87cb6e951489364531942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c5ccc4_7f931b68",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10186,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2017-08-19T14:20:18Z",
+      "side": 1,
+      "message": "It’s not a copy constructor; that one is marked as deleted.\n\nA move constructor seems necessary to have this usable as a return type, though.",
+      "parentUuid": "8c6c6dc8_f4d7da29",
       "range": {
         "startLine": 10186,
         "startChar": 21,
@@ -154,6 +226,30 @@
       "side": 1,
       "message": "I guess the difference is \"empty\" in the Maybe sense (\"an exception occurred\"), and \"empty\" in the list sense (length \u003d\u003d 0).",
       "parentUuid": "a290b217_9304c634",
+      "range": {
+        "startLine": 10194,
+        "startChar": 51,
+        "endLine": 10194,
+        "endChar": 58
+      },
+      "revId": "90a6cdc1a64722e0b6e87cb6e951489364531942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f1e7e0_d58ebc34",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10194,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2017-08-19T14:20:18Z",
+      "side": 1,
+      "message": "Yes, what Timothy says.",
+      "parentUuid": "b80efcad_eeacc8e1",
       "range": {
         "startLine": 10194,
         "startChar": 51,
