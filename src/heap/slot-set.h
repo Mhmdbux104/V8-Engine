@@ -317,7 +317,7 @@ class SlotSet : public Malloced {
   bool SwapInNewBucket(Bucket* bucket, Bucket value) {
     if (access_mode == AccessMode::ATOMIC) {
       return base::AsAtomicPointer::Release_CompareAndSwap(bucket, nullptr,
-                                                           value) == nullptr;
+                                                           value);
     } else {
       DCHECK_NULL(*bucket);
       *bucket = value;

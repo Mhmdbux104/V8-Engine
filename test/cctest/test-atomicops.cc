@@ -112,23 +112,20 @@ static void TestAtomicIncrement() {
 template <class AtomicType>
 static void TestCompareAndSwap() {
   AtomicType value = 0;
-  AtomicType prev = Relaxed_CompareAndSwap(&value, 0, 1);
+  CHECK(Relaxed_CompareAndSwap(&value, 0, 1));
   CHECK_EQU(1, value);
-  CHECK_EQU(0, prev);
 
   // Use a test value that has non-zero bits in both halves, for testing
   // the 64-bit implementation on 32-bit platforms.
   const AtomicType k_test_val =
       (static_cast<AtomicType>(1) << (NUM_BITS(AtomicType) - 2)) + 11;
   value = k_test_val;
-  prev = Relaxed_CompareAndSwap(&value, 0, 5);
+  CHECK(!Relaxed_CompareAndSwap(&value, 0, 5));
   CHECK_EQU(k_test_val, value);
-  CHECK_EQU(k_test_val, prev);
 
   value = k_test_val;
-  prev = Relaxed_CompareAndSwap(&value, k_test_val, 5);
+  CHECK(Relaxed_CompareAndSwap(&value, k_test_val, 5));
   CHECK_EQU(5, value);
-  CHECK_EQU(k_test_val, prev);
 }
 
 

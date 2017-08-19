@@ -23,9 +23,8 @@
 namespace v8 {
 namespace base {
 
-inline AtomicWord Relaxed_CompareAndSwap(volatile AtomicWord* ptr,
-                                         AtomicWord old_value,
-                                         AtomicWord new_value) {
+inline bool Relaxed_CompareAndSwap(volatile AtomicWord* ptr,
+                                   AtomicWord old_value, AtomicWord new_value) {
   return Relaxed_CompareAndSwap(reinterpret_cast<volatile Atomic32*>(ptr),
                                 old_value, new_value);
 }
@@ -48,16 +47,14 @@ inline AtomicWord Barrier_AtomicIncrement(volatile AtomicWord* ptr,
       reinterpret_cast<volatile Atomic32*>(ptr), increment);
 }
 
-inline AtomicWord Acquire_CompareAndSwap(volatile AtomicWord* ptr,
-                                         AtomicWord old_value,
-                                         AtomicWord new_value) {
+inline bool Acquire_CompareAndSwap(volatile AtomicWord* ptr,
+                                   AtomicWord old_value, AtomicWord new_value) {
   return v8::base::Acquire_CompareAndSwap(
       reinterpret_cast<volatile Atomic32*>(ptr), old_value, new_value);
 }
 
-inline AtomicWord Release_CompareAndSwap(volatile AtomicWord* ptr,
-                                         AtomicWord old_value,
-                                         AtomicWord new_value) {
+inline bool Release_CompareAndSwap(volatile AtomicWord* ptr,
+                                   AtomicWord old_value, AtomicWord new_value) {
   return v8::base::Release_CompareAndSwap(
       reinterpret_cast<volatile Atomic32*>(ptr), old_value, new_value);
 }

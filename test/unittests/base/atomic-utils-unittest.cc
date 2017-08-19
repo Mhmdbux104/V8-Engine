@@ -132,12 +132,11 @@ TEST(AsAtomic8, CompareAndSwap_Sequential) {
     bytes[i] = 0xF0 + i;
   }
   for (int i = 0; i < 8; i++) {
-    EXPECT_EQ(0xF0 + i,
-              AsAtomic8::Release_CompareAndSwap(&bytes[i], i, 0xF7 + i));
+    EXPECT_FALSE(AsAtomic8::Release_CompareAndSwap(&bytes[i], i, 0xF7 + i));
   }
   for (int i = 0; i < 8; i++) {
-    EXPECT_EQ(0xF0 + i,
-              AsAtomic8::Release_CompareAndSwap(&bytes[i], 0xF0 + i, 0xF7 + i));
+    EXPECT_TRUE(
+        AsAtomic8::Release_CompareAndSwap(&bytes[i], 0xF0 + i, 0xF7 + i));
   }
   for (int i = 0; i < 8; i++) {
     EXPECT_EQ(0xF7 + i, bytes[i]);
@@ -168,8 +167,7 @@ class ByteIncrementingThread final : public Thread {
     uint8_t byte;
     do {
       byte = AsAtomic8::Relaxed_Load(byte_addr_);
-    } while (AsAtomic8::Release_CompareAndSwap(byte_addr_, byte, byte + 1) !=
-             byte);
+    } while (!AsAtomic8::Release_CompareAndSwap(byte_addr_, byte, byte + 1));
   }
 
  private:

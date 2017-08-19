@@ -13,12 +13,12 @@
 namespace v8 {
 namespace base {
 
-inline Atomic32 Relaxed_CompareAndSwap(volatile Atomic32* ptr,
-                                       Atomic32 old_value, Atomic32 new_value) {
+inline bool Relaxed_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
+                                   Atomic32 new_value) {
   LONG result = InterlockedCompareExchange(
       reinterpret_cast<volatile LONG*>(ptr), static_cast<LONG>(new_value),
       static_cast<LONG>(old_value));
-  return static_cast<Atomic32>(result);
+  return static_cast<Atomic32>(result) == old_value;
 }
 
 inline Atomic32 Relaxed_AtomicExchange(volatile Atomic32* ptr,
@@ -42,15 +42,13 @@ inline Atomic32 Relaxed_AtomicIncrement(volatile Atomic32* ptr,
 
 inline void MemoryFence() { MemoryBarrier(); }
 
-inline Atomic32 Acquire_CompareAndSwap(volatile Atomic32* ptr,
-                                       Atomic32 old_value,
-                                       Atomic32 new_value) {
+inline bool Acquire_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
+                                   Atomic32 new_value) {
   return Relaxed_CompareAndSwap(ptr, old_value, new_value);
 }
 
-inline Atomic32 Release_CompareAndSwap(volatile Atomic32* ptr,
-                                       Atomic32 old_value,
-                                       Atomic32 new_value) {
+inline bool Release_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
+                                   Atomic32 new_value) {
   return Relaxed_CompareAndSwap(ptr, old_value, new_value);
 }
 
@@ -82,12 +80,12 @@ inline Atomic32 Acquire_Load(volatile const Atomic32* ptr) {
 
 static_assert(sizeof(Atomic64) == sizeof(PVOID), "atomic word is atomic");
 
-inline Atomic64 Relaxed_CompareAndSwap(volatile Atomic64* ptr,
-                                       Atomic64 old_value, Atomic64 new_value) {
+inline bool Relaxed_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
+                                   Atomic64 new_value) {
   PVOID result = InterlockedCompareExchangePointer(
     reinterpret_cast<volatile PVOID*>(ptr),
     reinterpret_cast<PVOID>(new_value), reinterpret_cast<PVOID>(old_value));
-  return reinterpret_cast<Atomic64>(result);
+  return reinterpret_cast<Atomic64>(result) == old_value;
 }
 
 inline Atomic64 Relaxed_AtomicExchange(volatile Atomic64* ptr,
@@ -132,15 +130,13 @@ inline Atomic64 Acquire_Load(volatile const Atomic64* ptr) {
   return value;
 }
 
-inline Atomic64 Acquire_CompareAndSwap(volatile Atomic64* ptr,
-                                       Atomic64 old_value,
-                                       Atomic64 new_value) {
+inline bool Acquire_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
+                                   Atomic64 new_value) {
   return Relaxed_CompareAndSwap(ptr, old_value, new_value);
 }
 
-inline Atomic64 Release_CompareAndSwap(volatile Atomic64* ptr,
-                                       Atomic64 old_value,
-                                       Atomic64 new_value) {
+inline bool Release_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
+                                   Atomic64 new_value) {
   return Relaxed_CompareAndSwap(ptr, old_value, new_value);
 }
 

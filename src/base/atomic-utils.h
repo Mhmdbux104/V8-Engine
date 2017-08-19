@@ -69,9 +69,8 @@ class AtomicValue {
 
   V8_INLINE bool TrySetValue(T old_value, T new_value) {
     return base::Release_CompareAndSwap(
-               &value_, cast_helper<T>::to_storage_type(old_value),
-               cast_helper<T>::to_storage_type(new_value)) ==
-           cast_helper<T>::to_storage_type(old_value);
+        &value_, cast_helper<T>::to_storage_type(old_value),
+        cast_helper<T>::to_storage_type(new_value));
   }
 
   V8_INLINE void SetBits(T bits, T mask) {
@@ -149,7 +148,7 @@ class AsAtomic32 {
   }
 
   template <typename T>
-  static T Release_CompareAndSwap(
+  static bool Release_CompareAndSwap(
       T* addr, typename std::remove_reference<T>::type old_value,
       typename std::remove_reference<T>::type new_value) {
     STATIC_ASSERT(sizeof(T) <= sizeof(base::Atomic32));
@@ -170,7 +169,7 @@ class AsAtomic32 {
       old_value = Relaxed_Load(addr);
       if ((old_value & mask) == bits) return false;
       new_value = (old_value & ~mask) | bits;
-    } while (Release_CompareAndSwap(addr, old_value, new_value) != old_value);
+    } while (!Release_CompareAndSwap(addr, old_value, new_value));
     return true;
   }
 
@@ -222,7 +221,7 @@ class AsAtomicWord {
   }
 
   template <typename T>
-  static T Release_CompareAndSwap(
+  static bool Release_CompareAndSwap(
       T* addr, typename std::remove_reference<T>::type old_value,
       typename std::remove_reference<T>::type new_value) {
     STATIC_ASSERT(sizeof(T) <= sizeof(base::AtomicWord));
@@ -243,7 +242,7 @@ class AsAtomicWord {
       old_value = Relaxed_Load(addr);
       if ((old_value & mask) == bits) return false;
       new_value = (old_value & ~mask) | bits;
-    } while (Release_CompareAndSwap(addr, old_value, new_value) != old_value);
+    } while (!Release_CompareAndSwap(addr, old_value, new_value));
     return true;
   }
 
@@ -295,7 +294,7 @@ class AsAtomic8 {
   }
 
   template <typename T>
-  static T Release_CompareAndSwap(
+  static bool Release_CompareAndSwap(
       T* byte_addr, typename std::remove_reference<T>::type old_value,
       typename std::remove_reference<T>::type new_value) {
     STATIC_ASSERT(sizeof(T) <= sizeof(base::Atomic8));
@@ -320,13 +319,12 @@ class AsAtomic8 {
     do {
       actual_word = base::AsAtomicWord::Relaxed_Load(addr);
       actual_byte = to_storage_type((actual_word & byte_mask) >> byte_shift);
-      if (actual_byte != to_storage_type(old_value))
-        return to_return_type<T>(actual_byte);
+      if (actual_byte != to_storage_type(old_value)) return false;
       uintptr_t new_byte = static_cast<uintptr_t>(new_value);
       new_word = (actual_word & ~byte_mask) | (new_byte << byte_shift);
-    } while (base::AsAtomicWord::Release_CompareAndSwap(
-                 addr, actual_word, new_word) != actual_word);
-    return old_value;
+    } while (!base::AsAtomicWord::Release_CompareAndSwap(addr, actual_word,
+                                                         new_word));
+    return true;
   }
 
  private:
@@ -377,7 +375,7 @@ class AsAtomicPointer {
   }
 
   template <typename T>
-  static T Release_CompareAndSwap(
+  static bool Release_CompareAndSwap(
       T* addr, typename std::remove_reference<T>::type old_value,
       typename std::remove_reference<T>::type new_value) {
     STATIC_ASSERT(sizeof(T) <= sizeof(base::AtomicWord));

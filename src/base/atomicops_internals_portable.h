@@ -49,11 +49,12 @@ inline void MemoryFence() {
 #endif
 }
 
-inline Atomic32 Relaxed_CompareAndSwap(volatile Atomic32* ptr,
-                                       Atomic32 old_value, Atomic32 new_value) {
-  __atomic_compare_exchange_n(ptr, &old_value, new_value, false,
+inline bool Relaxed_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
+                                   Atomic32 new_value) {
+  Atomic32 actual_value = old_value;
+  __atomic_compare_exchange_n(ptr, &actual_value, new_value, false,
                               __ATOMIC_RELAXED, __ATOMIC_RELAXED);
-  return old_value;
+  return old_value == actual_value;
 }
 
 inline Atomic32 Relaxed_AtomicExchange(volatile Atomic32* ptr,
@@ -71,18 +72,20 @@ inline Atomic32 Barrier_AtomicIncrement(volatile Atomic32* ptr,
   return increment + __atomic_fetch_add(ptr, increment, __ATOMIC_SEQ_CST);
 }
 
-inline Atomic32 Acquire_CompareAndSwap(volatile Atomic32* ptr,
-                                       Atomic32 old_value, Atomic32 new_value) {
-  __atomic_compare_exchange_n(ptr, &old_value, new_value, false,
+inline bool Acquire_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
+                                   Atomic32 new_value) {
+  Atomic32 actual_value = old_value;
+  __atomic_compare_exchange_n(ptr, &actual_value, new_value, false,
                               __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
-  return old_value;
+  return old_value == actual_value;
 }
 
-inline Atomic32 Release_CompareAndSwap(volatile Atomic32* ptr,
-                                       Atomic32 old_value, Atomic32 new_value) {
-  __atomic_compare_exchange_n(ptr, &old_value, new_value, false,
+inline bool Release_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
+                                   Atomic32 new_value) {
+  Atomic32 actual_value = old_value;
+  __atomic_compare_exchange_n(ptr, &actual_value, new_value, false,
                               __ATOMIC_RELEASE, __ATOMIC_RELAXED);
-  return old_value;
+  return old_value == actual_value;
 }
 
 inline void Relaxed_Store(volatile Atomic8* ptr, Atomic8 value) {
@@ -111,11 +114,12 @@ inline Atomic32 Acquire_Load(volatile const Atomic32* ptr) {
 
 #if defined(V8_HOST_ARCH_64_BIT)
 
-inline Atomic64 Relaxed_CompareAndSwap(volatile Atomic64* ptr,
-                                       Atomic64 old_value, Atomic64 new_value) {
+inline bool Relaxed_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
+                                   Atomic64 new_value) {
+  Atomic64 actual_value = old_value;
   __atomic_compare_exchange_n(ptr, &old_value, new_value, false,
                               __ATOMIC_RELAXED, __ATOMIC_RELAXED);
-  return old_value;
+  return old_value == actual_value;
 }
 
 inline Atomic64 Relaxed_AtomicExchange(volatile Atomic64* ptr,
@@ -133,18 +137,20 @@ inline Atomic64 Barrier_AtomicIncrement(volatile Atomic64* ptr,
   return increment + __atomic_fetch_add(ptr, increment, __ATOMIC_SEQ_CST);
 }
 
-inline Atomic64 Acquire_CompareAndSwap(volatile Atomic64* ptr,
-                                       Atomic64 old_value, Atomic64 new_value) {
-  __atomic_compare_exchange_n(ptr, &old_value, new_value, false,
+inline bool Acquire_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
+                                   Atomic64 new_value) {
+  Atomic64 actual_value = old_value;
+  __atomic_compare_exchange_n(ptr, &actual_value, new_value, false,
                               __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
-  return old_value;
+  return old_value == actual_value;
 }
 
-inline Atomic64 Release_CompareAndSwap(volatile Atomic64* ptr,
-                                       Atomic64 old_value, Atomic64 new_value) {
-  __atomic_compare_exchange_n(ptr, &old_value, new_value, false,
+inline bool Release_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
+                                   Atomic64 new_value) {
+  Atomic64 actual_value = old_value;
+  __atomic_compare_exchange_n(ptr, &actual_value, new_value, false,
                               __ATOMIC_RELEASE, __ATOMIC_RELAXED);
-  return old_value;
+  return old_value == actual_value;
 }
 
 inline void Relaxed_Store(volatile Atomic64* ptr, Atomic64 value) {

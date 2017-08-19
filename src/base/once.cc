@@ -29,9 +29,9 @@ void CallOnceImpl(OnceType* once, PointerArgFunction init_func, void* arg) {
   //
   // First, try to change the state from UNINITIALIZED to EXECUTING_FUNCTION
   // atomically.
-  state = Acquire_CompareAndSwap(
-      once, ONCE_STATE_UNINITIALIZED, ONCE_STATE_EXECUTING_FUNCTION);
-  if (state == ONCE_STATE_UNINITIALIZED) {
+  state = Relaxed_Load(once);
+  if (state == ONCE_STATE_UNINITIALIZED &&
+      Acquire_CompareAndSwap(once, state, ONCE_STATE_EXECUTING_FUNCTION)) {
     // We are the first thread to call this function, so we have to call the
     // function.
     init_func(arg);

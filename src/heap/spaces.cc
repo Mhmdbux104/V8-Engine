@@ -1233,15 +1233,15 @@ template SlotSet* MemoryChunk::AllocateSlotSet<OLD_TO_OLD>();
 
 template <RememberedSetType type>
 SlotSet* MemoryChunk::AllocateSlotSet() {
-  SlotSet* slot_set = AllocateAndInitializeSlotSet(size_, address());
-  SlotSet* old_slot_set = base::AsAtomicPointer::Release_CompareAndSwap(
-      &slot_set_[type], nullptr, slot_set);
-  if (old_slot_set != nullptr) {
-    delete[] slot_set;
-    slot_set = old_slot_set;
+  SlotSet* new_slot_set = AllocateAndInitializeSlotSet(size_, address());
+  if (base::AsAtomicPointer::Release_CompareAndSwap(&slot_set_[type], nullptr,
+                                                    new_slot_set)) {
+    return new_slot_set;
   }
-  DCHECK(slot_set);
-  return slot_set;
+  delete[] new_slot_set;
+  SlotSet* actual_slot_set = slot_set<type, AccessMode::ATOMIC>();
+  DCHECK_NOT_NULL(actual_slot_set);
+  return actual_slot_set;
 }
 
 template void MemoryChunk::ReleaseSlotSet<OLD_TO_NEW>();
@@ -1261,15 +1261,16 @@ template TypedSlotSet* MemoryChunk::AllocateTypedSlotSet<OLD_TO_OLD>();
 
 template <RememberedSetType type>
 TypedSlotSet* MemoryChunk::AllocateTypedSlotSet() {
-  TypedSlotSet* typed_slot_set = new TypedSlotSet(address());
-  TypedSlotSet* old_value = base::AsAtomicPointer::Release_CompareAndSwap(
-      &typed_slot_set_[type], nullptr, typed_slot_set);
-  if (old_value != nullptr) {
-    delete typed_slot_set;
-    typed_slot_set = old_value;
+  TypedSlotSet* new_typed_slot_set = new TypedSlotSet(address());
+  if (base::AsAtomicPointer::Release_CompareAndSwap(
+          &typed_slot_set_[type], nullptr, new_typed_slot_set)) {
+    return new_typed_slot_set;
   }
-  DCHECK(typed_slot_set);
-  return typed_slot_set;
+  delete new_typed_slot_set;
+  TypedSlotSet* actual_typed_slot_set =
+      typed_slot_set<type, AccessMode::ATOMIC>();
+  DCHECK_NULL(actual_typed_slot_set);
+  return actual_typed_slot_set;
 }
 
 template void MemoryChunk::ReleaseTypedSlotSet<OLD_TO_NEW>();

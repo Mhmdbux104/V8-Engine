@@ -53,10 +53,10 @@ bool Scavenger::MigrateObject(Map* map, HeapObject* source, HeapObject* target,
   heap()->CopyBlock(target->address() + kPointerSize,
                     source->address() + kPointerSize, size - kPointerSize);
 
-  HeapObject* old = base::AsAtomicPointer::Release_CompareAndSwap(
+  bool success = base::AsAtomicPointer::Release_CompareAndSwap(
       reinterpret_cast<HeapObject**>(source->address()), map,
       MapWord::FromForwardingAddress(target).ToMap());
-  if (old != map) {
+  if (!success) {
     // Other task migrated the object.
     return false;
   }

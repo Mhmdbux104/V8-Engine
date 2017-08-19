@@ -65,8 +65,8 @@ typedef intptr_t AtomicWord;
 // Always return the old value of "*ptr"
 //
 // This routine implies no memory barriers.
-Atomic32 Relaxed_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
-                                Atomic32 new_value);
+bool Relaxed_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
+                            Atomic32 new_value);
 
 // Atomically store new_value into *ptr, returning the previous value held in
 // *ptr.  This routine implies no memory barriers.
@@ -87,12 +87,10 @@ Atomic32 Barrier_AtomicIncrement(volatile Atomic32* ptr,
 // "Release" operations ensure that no previous memory access can be reordered
 // after the operation.  "Fence" operations have both "Acquire" and "Release"
 // semantics. A MemoryFence() has "Fence" semantics, but does no memory access.
-Atomic32 Acquire_CompareAndSwap(volatile Atomic32* ptr,
-                                Atomic32 old_value,
-                                Atomic32 new_value);
-Atomic32 Release_CompareAndSwap(volatile Atomic32* ptr,
-                                Atomic32 old_value,
-                                Atomic32 new_value);
+bool Acquire_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
+                            Atomic32 new_value);
+bool Release_CompareAndSwap(volatile Atomic32* ptr, Atomic32 old_value,
+                            Atomic32 new_value);
 
 void MemoryFence();
 void Relaxed_Store(volatile Atomic8* ptr, Atomic8 value);
@@ -105,18 +103,16 @@ Atomic32 Acquire_Load(volatile const Atomic32* ptr);
 
 // 64-bit atomic operations (only available on 64-bit processors).
 #ifdef V8_HOST_ARCH_64_BIT
-Atomic64 Relaxed_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
-                                Atomic64 new_value);
+bool Relaxed_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
+                            Atomic64 new_value);
 Atomic64 Relaxed_AtomicExchange(volatile Atomic64* ptr, Atomic64 new_value);
 Atomic64 Relaxed_AtomicIncrement(volatile Atomic64* ptr, Atomic64 increment);
 Atomic64 Barrier_AtomicIncrement(volatile Atomic64* ptr, Atomic64 increment);
 
-Atomic64 Acquire_CompareAndSwap(volatile Atomic64* ptr,
-                                Atomic64 old_value,
-                                Atomic64 new_value);
-Atomic64 Release_CompareAndSwap(volatile Atomic64* ptr,
-                                Atomic64 old_value,
-                                Atomic64 new_value);
+bool Acquire_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
+                            Atomic64 new_value);
+bool Release_CompareAndSwap(volatile Atomic64* ptr, Atomic64 old_value,
+                            Atomic64 new_value);
 void Relaxed_Store(volatile Atomic64* ptr, Atomic64 value);
 void Release_Store(volatile Atomic64* ptr, Atomic64 value);
 Atomic64 Relaxed_Load(volatile const Atomic64* ptr);
