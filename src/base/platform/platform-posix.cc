@@ -101,14 +101,6 @@ intptr_t OS::CommitPageSize() {
   return page_size;
 }
 
-void* OS::Allocate(const size_t requested, size_t* allocated,
-                   bool is_executable, void* hint) {
-  return OS::Allocate(requested, allocated,
-                      is_executable ? OS::MemoryPermission::kReadWriteExecute
-                                    : OS::MemoryPermission::kReadWrite,
-                      hint);
-}
-
 void OS::Free(void* address, const size_t size) {
   // TODO(1240712): munmap has a return value which is ignored here.
   int result = munmap(address, size);
@@ -129,13 +121,14 @@ void OS::ProtectCode(void* address, const size_t size) {
 
 
 // Create guard pages.
-void OS::Guard(void* address, const size_t size) {
+bool OS::Guard(void* address, const size_t size) {
 #if V8_OS_CYGWIN
   DWORD oldprotect;
   VirtualProtect(address, size, PAGE_NOACCESS, &oldprotect);
 #else
   mprotect(address, size, PROT_NONE);
 #endif
+  return true;
 }
 
 // Make a region of memory readable and writable.
