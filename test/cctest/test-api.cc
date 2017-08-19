@@ -26956,3 +26956,68 @@ TEST(GlobalTemplateWithDoubleProperty) {
   CHECK(result->IsNumber());
   CheckDoubleEquals(3.14, result->NumberValue(context).ToChecked());
 }
+
+TEST(ArrayGetContents) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  LocalContext env;
+
+  auto clone_array = [](const v8::FunctionCallbackInfo<Value>& args) {
+    CHECK(args[0]->IsArray());
+
+    Local<Array> arr = args[0].As<Array>();
+    int n = arr->Length();
+    if (args[1]->IsInt32()) {
+      n = args[1].As<v8::Int32>()->Value();
+    }
+
+    v8::Isolate* isolate = args.GetIsolate();
+    Local<Context> context = isolate->GetCurrentContext();
+
+    Array::Contents contents = arr->GetContents(context, n);
+    if (contents.IsEmpty()) return;
+    CHECK(contents[-1].IsEmpty());
+    CHECK(contents[n].IsEmpty());
+    CHECK(contents[n + 1].IsEmpty());
+
+    Local<Array> clone = Array::New(args.GetIsolate(), contents.Length());
+    for (int i = 0; i < contents.Length(); ++i) {
+      clone->Set(context, i, contents[i]).FromJust();
+    }
+    args.GetReturnValue().Set(clone);
+  };
+
+  Local<Function> clone_fn =
+      Function::New(env.local(), clone_array).ToLocalChecked();
+
+  CHECK(env->Global()->Set(env.local(), v8_str("clone"), clone_fn).FromJust());
+  ExpectString("typeof clone", "function");
+  ExpectString("JSON.stringify(clone([]))", "[]");
+  ExpectString("JSON.stringify(clone([1]))", "[1]");
+  ExpectString("JSON.stringify(clone([1, 2]))", "[1,2]");
+  ExpectString("JSON.stringify(clone([1, 2], 1))", "[1]");
+  ExpectString("JSON.stringify(clone([1, 2, 3]))", "[1,2,3]");
+  ExpectString("JSON.stringify(clone([1, 2, 3], 4))", "[1,2,3]");
+  ExpectString("JSON.stringify(clone([1, 2, 3], -1))", "[]");
+  ExpectString("JSON.stringify(clone([1, 2, 3], 0))", "[]");
+  ExpectString("JSON.stringify(clone([1, 2, 3], 1))", "[1]");
+  ExpectTrue("clone([0,,2])[1] === undefined");
+  ExpectTrue("clone(Object.setPrototypeOf([0,,2],{1:42}))[1] === undefined");
+  ExpectString("JSON.stringify(clone([1.5, 2.5, 3.5]))", "[1.5,2.5,3.5]");
+  ExpectString("JSON.stringify(clone([1.5, 2.5, 3.5]))", "[1.5,2.5,3.5]");
+  ExpectString("JSON.stringify(clone([{}, {a:1}, {b:2}]))",
+               "[{},{\"a\":1},{\"b\":2}]");
+  ExpectString("JSON.stringify(clone([{}, {a:1}, {b:2}], 2))",
+               "[{},{\"a\":1}]");
+  ExpectTrue(
+      "(function() {"
+      "  var t = [1, 2, 3];"
+      "  Object.defineProperty(t, 1, { get() { throw 42; } });"
+      "  try {"
+      "    clone(t);"
+      "  } catch (e) {"
+      "    return e === 42;"
+      "  }"
+      "  return false;"
+      "})()");
+}

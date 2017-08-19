@@ -321,6 +321,7 @@ class Local {
   template<class F1, class F2> friend class PersistentValueVector;
   template <class F>
   friend class ReturnValue;
+  friend class Array;
 
   explicit V8_INLINE Local(T* that) : val_(that) {}
   V8_INLINE static Local<T> New(Isolate* isolate, T* that);
@@ -3496,6 +3497,58 @@ class V8_EXPORT Array : public Object {
   uint32_t Length() const;
 
   /**
+   * A structure holding Local handles to all elements in an array, possibly up
+   * to a specified index.
+   */
+  class Contents {
+   public:
+    Contents() {}
+    ~Contents();
+    inline Contents(Contents&&);
+
+    /**
+     * Returns true if any only if this is an uninitialized list.
+     */
+    inline bool IsEmpty() const;
+
+    /**
+     * Returns a Local handle for the i-th element of the array.
+     * If there was no entry (i.e. a hole) at the specified position, this
+     * returns the undefined value.
+     *
+     * Calling this method leads to undefined behaviour if `IsEmpty()` returned
+     * false or `i` is out of bounds.
+     */
+    inline Local<Value> operator[](int i) const;
+
+    /**
+     * Returns the number of handles held by this structure, which corresponds
+     * to the first array index not included in the list.
+     */
+    inline int Length() const;
+
+    Contents(const Contents&) = delete;
+    void operator=(const Contents&) = delete;
+
+   private:
+    internal::Object*** blocks_ = nullptr;
+    int stride_ = 0;
+    int length_ = -1;
+
+    friend class Array;
+  };
+
+  /**
+   * Returns a set of Local handles for all elements of an array,
+   * up to `max_index`. This only includes own properties of the array.
+   *
+   * The user is responsible for calling `Contents::IsEmpty()` on the return
+   * value to check whether the operation succeeded.
+   */
+  V8_WARN_UNUSED_RESULT
+  Contents GetContents(Local<Context> context, int max_index);
+
+  /**
    * Clones an element at index |index|.  Returns an empty
    * handle if cloning fails (for any reason).
    */
@@ -3512,6 +3565,7 @@ class V8_EXPORT Array : public Object {
   static Local<Array> New(Isolate* isolate, int length = 0);
 
   V8_INLINE static Array* Cast(Value* obj);
+
  private:
   Array();
   static void CheckCast(Value* obj);
@@ -10129,6 +10183,23 @@ External* External::Cast(v8::Value* value) {
   return static_cast<External*>(value);
 }
 
+v8::Array::Contents::Contents(Contents&& other) {
+  blocks_ = other.blocks_;
+  stride_ = other.stride_;
+  length_ = other.length_;
+  other.blocks_ = nullptr;
+  other.length_ = 0;
+}
+
+bool v8::Array::Contents::IsEmpty() const { return length_ == -1; }
+
+int v8::Array::Contents::Length() const { return length_; }
+
+v8::Local<v8::Value> v8::Array::Contents::operator[](int i) const {
+  if (V8_UNLIKELY(i < 0 || i >= length_)) return v8::Local<v8::Value>();
+  internal::Object** handle = &blocks_[i / stride_][i % stride_];
+  return v8::Local<v8::Value>(reinterpret_cast<v8::Value*>(handle));
+}
 
 template<typename T>
 Isolate* PropertyCallbackInfo<T>::GetIsolate() const {
