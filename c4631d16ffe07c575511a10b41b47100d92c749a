@@ -16,6 +16,24 @@
       "revId": "c4631d16ffe07c575511a10b41b47100d92c749a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337f3d91_e106c492",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-19T00:30:29Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "347b767f_fad306ed",
+      "revId": "c4631d16ffe07c575511a10b41b47100d92c749a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
