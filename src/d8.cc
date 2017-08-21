@@ -2048,6 +2048,10 @@ static FILE* FOpen(const char* path, const char* mode) {
 }
 
 static char* ReadChars(const char* name, int* size_out) {
+  if (Shell::options.read_from_tcp >= 0) {
+    return Shell::ReadCharsFromTcp(name, size_out);
+  }
+
   FILE* file = FOpen(name, "rb");
   if (file == NULL) return NULL;
 
@@ -2716,6 +2720,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
       argv[i] = NULL;
     } else if (strcmp(argv[i], "--disable-in-process-stack-traces") == 0) {
       options.disable_in_process_stack_traces = true;
+      argv[i] = NULL;
+    } else if (strncmp(argv[i], "--read-from-tcp=", 16) == 0) {
+      options.read_from_tcp = atoi(argv[i] + 16);
       argv[i] = NULL;
     } else if (strcmp(argv[i], "--enable-os-system") == 0) {
       options.enable_os_system = true;
