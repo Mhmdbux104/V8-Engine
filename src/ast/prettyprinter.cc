@@ -314,7 +314,10 @@ void CallPrinter::VisitCall(Call* node) {
     found_ = true;
   }
   Find(node->expression(), true);
-  if (!was_found) Print("(...)");
+  const bool is_tagged_template =
+      node->arguments()->length() &&
+      node->arguments()->at(0)->IsTemplateCallSite();
+  if (!was_found) Print(is_tagged_template ? "`...`" : "(...)");
   FindArguments(node->arguments());
   if (was_found) {
     done_ = true;
@@ -427,6 +430,34 @@ void CallPrinter::VisitImportCallExpression(ImportCallExpression* node) {
   Print("ImportCall(");
   Find(node->argument(), true);
   Print(")");
+}
+
+void CallPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
+  Print("`");
+  PrintLiteral(node->strings().at(0)->value(), false);
+  if (found_) {
+    Print("...`");
+    return;
+  } else if (node->strings().length() < 2) {
+    Print("`");
+    return;
+  }
+
+  for (int i = 0; i < node->substitutions().length(); ++i) {
+    Print("${");
+    Find(node->substitutions().at(i), true);
+    Print("}");
+    if (found_) {
+      Print("...`");
+      return;
+    }
+
+    PrintLiteral(node->strings().at(i + 1)->value(), false);
+  }
+}
+
+void CallPrinter::VisitTemplateCallSite(TemplateCallSite* node) {
+  VisitTemplateLiteral(node->literal());
 }
 
 void CallPrinter::VisitThisFunction(ThisFunction* node) {}
@@ -1264,6 +1295,24 @@ void AstPrinter::VisitGetIterator(GetIterator* node) {
 void AstPrinter::VisitImportCallExpression(ImportCallExpression* node) {
   IndentedScope indent(this, "IMPORT-CALL", node->position());
   Visit(node->argument());
+}
+
+void AstPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
+  IndentedScope indent(this, "TEMPLATE-LITERAL", node->position());
+  PrintLiteralIndented("SPAN", node->strings().at(0)->value(), true);
+  for (int i = 0; i < node->substitutions().length(); ++i) {
+    PrintIndentedVisit("SUBSTITUTION", node->substitutions().at(i));
+    PrintLiteralIndented("SPAN", node->strings().at(i + 1)->value(), true);
+  }
+}
+
+void AstPrinter::VisitTemplateCallSite(TemplateCallSite* node) {
+  TemplateLiteral* literal = node->literal();
+  IndentedScope indent(this, "TAGGED-TEMPLATE", literal->position());
+  PrintLiteralIndented("SPAN", literal->strings().at(0)->value(), true);
+  for (auto string : literal->strings()) {
+    PrintLiteralIndented("SPAN", string->value(), true);
+  }
 }
 
 void AstPrinter::VisitThisFunction(ThisFunction* node) {

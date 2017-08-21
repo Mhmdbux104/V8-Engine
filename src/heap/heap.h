@@ -2098,6 +2098,10 @@ class Heap {
   MUST_USE_RESULT AllocationResult CopyPropertyArrayAndGrow(
       PropertyArray* src, int grow_by, PretenureFlag pretenure);
 
+  MUST_USE_RESULT AllocationResult CopyFixedArraySlice(FixedArray* src,
+                                                       int start, int length,
+                                                       PretenureFlag pretenure);
+
   // Make a copy of src, also grow the copy, and return the copy.
   MUST_USE_RESULT AllocationResult CopyFixedArrayUpTo(FixedArray* src,
                                                       int new_len,

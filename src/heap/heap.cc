@@ -4100,6 +4100,28 @@ template AllocationResult Heap::CopyArrayAndGrow(PropertyArray* src,
                                                  int grow_by,
                                                  PretenureFlag pretenure);
 
+AllocationResult Heap::CopyFixedArraySlice(FixedArray* src, int start, int len,
+                                           PretenureFlag pretenure) {
+  if (len == 0) return empty_fixed_array();
+  DCHECK_GE(start, 0);
+  DCHECK_GE(src->length(), start + len);
+  HeapObject* obj = nullptr;
+  {
+    AllocationResult allocation = AllocateRawFixedArray(len, pretenure);
+    if (!allocation.To(&obj)) return allocation;
+  }
+  obj->set_map_after_allocation(fixed_array_map(), SKIP_WRITE_BARRIER);
+
+  FixedArray* result = FixedArray::cast(obj);
+  result->set_length(len);
+
+  // Copy the content.
+  DisallowHeapAllocation no_gc;
+  WriteBarrierMode mode = result->GetWriteBarrierMode(no_gc);
+  for (int i = 0; i < len; ++i) result->set(i, src->get(start + i), mode);
+  return result;
+}
+
 AllocationResult Heap::CopyFixedArrayUpTo(FixedArray* src, int new_len,
                                           PretenureFlag pretenure) {
   if (new_len == 0) return empty_fixed_array();

@@ -779,6 +779,7 @@ void ArrayLiteral::AssignFeedbackSlots(FeedbackVectorSpec* spec,
 bool MaterializedLiteral::IsSimple() const {
   if (IsArrayLiteral()) return AsArrayLiteral()->is_simple();
   if (IsObjectLiteral()) return AsObjectLiteral()->is_simple();
+  if (IsTemplateCallSite()) return true;
   DCHECK(IsRegExpLiteral());
   return false;
 }
@@ -818,6 +819,9 @@ void MaterializedLiteral::BuildConstants(Isolate* isolate) {
   }
   if (IsObjectLiteral()) {
     return AsObjectLiteral()->BuildConstantProperties(isolate);
+  }
+  if (IsTemplateCallSite()) {
+    return AsTemplateCallSite()->BuildConstantElements(isolate);
   }
   DCHECK(IsRegExpLiteral());
 }
@@ -1043,6 +1047,30 @@ Call::CallType Call::GetCallType() const {
   }
 
   return OTHER_CALL;
+}
+
+void TemplateCallSite::BuildConstantElements(Isolate* isolate) {
+  if (!constant_elements_.is_null()) return;
+
+  Factory* const factory = isolate->factory();
+
+  int constants_length = literal()->strings().length();
+  Handle<FixedArray> constant_elements =
+      factory->NewFixedArray(constants_length * 2);
+
+  for (int i = 0; i < constants_length; ++i) {
+    Handle<Object> string = literal()->strings().at(i)->value();
+    Handle<Object> raw_string = literal()->raw_strings().at(i)->value();
+    if (raw_string->SameValue(*string)) {
+      // Don't retain identical raw string if not needed
+      raw_string = string;
+    }
+
+    constant_elements->set(i, *string);
+    constant_elements->set(i + constants_length, *raw_string);
+  }
+
+  constant_elements_ = constant_elements;
 }
 
 CaseClause::CaseClause(Expression* label, ZoneList<Statement*>* statements,

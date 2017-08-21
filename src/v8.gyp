@@ -2323,7 +2323,6 @@
           'js/typedarray.js',
           'js/weak-collection.js',
           'js/messages.js',
-          'js/templates.js',
           'js/spread.js',
           'js/proxy.js',
           'debug/mirrors.js',

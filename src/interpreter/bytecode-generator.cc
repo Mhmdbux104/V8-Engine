@@ -773,6 +773,7 @@ BytecodeGenerator::BytecodeGenerator(CompilationInfo* info)
       native_function_literals_(0, info->zone()),
       object_literals_(0, info->zone()),
       array_literals_(0, info->zone()),
+      template_callsites_(0, info->zone()),
       execution_control_(nullptr),
       execution_context_(nullptr),
       execution_result_(nullptr),
@@ -862,6 +863,14 @@ void BytecodeGenerator::AllocateDeferredConstants(Isolate* isolate) {
     ArrayLiteral* array_literal = literal.first;
     Handle<ConstantElementsPair> constant_elements =
         array_literal->GetOrBuildConstantElements(isolate);
+    builder()->SetDeferredConstantPoolEntry(literal.second, constant_elements);
+  }
+
+  // Build template callsite objects for tagged templates
+  for (std::pair<TemplateCallSite*, size_t> literal : template_callsites_) {
+    TemplateCallSite* callsite = literal.first;
+    Handle<FixedArray> constant_elements =
+        callsite->GetOrBuildConstantElements(isolate);
     builder()->SetDeferredConstantPoolEntry(literal.second, constant_elements);
   }
 }
@@ -3750,6 +3759,74 @@ void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
   builder()
       ->MoveRegister(Register::function_closure(), args[0])
       .CallRuntime(Runtime::kDynamicImportCall, args);
+}
+
+void BytecodeGenerator::VisitTemplateLiteral(TemplateLiteral* expr) {
+  if (expr->substitutions().length() == 0) {
+    Visit(expr->strings().at(0));
+    return;
+  }
+
+  auto IsEmptyString = [=](Literal* literal) {
+    return literal->IsStringLiteral() &&
+           literal->raw_value()->AsString()->byte_length() == 0;
+  };
+
+  if (expr->substitutions().length() == 1 &&
+      IsEmptyString(expr->strings().at(0)) &&
+      IsEmptyString(expr->strings().at(1))) {
+    VisitForAccumulatorValue(expr->substitutions().at(0));
+    builder()->ToString();
+    return;
+  }
+
+  RegisterAllocationScope register_scope(this);
+  Register result = register_allocator()->NewRegister();
+
+  int start = 0;
+  int feedback_slot_index = feedback_index(expr->AppendFeedbackICSlot());
+  if (!IsEmptyString(expr->strings().at(0))) {
+    VisitForRegisterValue(expr->strings().at(0), result);
+  } else {
+    VisitForAccumulatorValue(expr->substitutions().at(0));
+    builder()->ToString();
+    builder()->StoreAccumulatorInRegister(result);
+
+    if (!IsEmptyString(expr->strings().at(1))) {
+      VisitForAccumulatorValue(expr->strings().at(1));
+      builder()->BinaryOperation(Token::ADD, result, feedback_slot_index);
+      builder()->StoreAccumulatorInRegister(result);
+    }
+
+    start = 1;
+  }
+
+  // TODO(caitp): roll additions into a loop if there are a lot of substitutions
+  for (int i = start; i < expr->substitutions().length(); ++i) {
+    Expression* substitution = expr->substitutions().at(i);
+    VisitForAccumulatorValue(substitution);
+    builder()->ToString();
+    builder()->BinaryOperation(Token::ADD, result, feedback_slot_index);
+    builder()->StoreAccumulatorInRegister(result);
+
+    Literal* tail = expr->strings().at(i + 1);
+    if (!IsEmptyString(tail)) {
+      VisitForAccumulatorValue(tail);
+      builder()->BinaryOperation(Token::ADD, result, feedback_slot_index);
+      builder()->StoreAccumulatorInRegister(result);
+    }
+  }
+
+  builder()->LoadAccumulatorWithRegister(result);
+}
+
+void BytecodeGenerator::VisitTemplateCallSite(TemplateCallSite* expr) {
+  int literal_index = feedback_index(expr->literal_slot());
+
+  size_t entry = builder()->AllocateDeferredConstantPoolEntry();
+  template_callsites_.push_back(std::make_pair(expr, entry));
+
+  builder()->LoadTemplateCallSite(entry, literal_index);
 }
 
 void BytecodeGenerator::BuildGetIterator(Expression* iterable,

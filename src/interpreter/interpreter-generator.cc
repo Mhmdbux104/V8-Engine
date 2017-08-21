@@ -1332,6 +1332,17 @@ IGNITION_HANDLER(ToObject, InterpreterAssembler) {
   Dispatch();
 }
 
+// ToString
+//
+// Convert the object stored in the accumulator into a String
+IGNITION_HANDLER(ToString, InterpreterAssembler) {
+  Node* object = GetAccumulator();
+  Node* context = GetContext();
+  Node* result = ToString(context, object);
+  SetAccumulator(result);
+  Dispatch();
+}
+
 // Inc
 //
 // Increments value in the accumulator by one.
@@ -2659,6 +2670,32 @@ IGNITION_HANDLER(CreateArrayLiteral, InterpreterAssembler) {
     Node* result = CallRuntime(Runtime::kCreateArrayLiteral, context, closure,
                                literal_index, constant_elements, flags);
     SetAccumulator(result);
+    Dispatch();
+  }
+}
+
+IGNITION_HANDLER(LoadTemplateCallSite, InterpreterAssembler) {
+  Node* slot = BytecodeOperandIdxSmi(1);
+  Node* closure = LoadRegister(Register::function_closure());
+
+  const ParameterMode mode = SMI_PARAMETERS;
+  Node* feedback_vector = CodeStubAssembler::LoadFeedbackVector(closure);
+  Node* callsite = LoadFeedbackVectorSlot(feedback_vector, slot, 0, mode);
+
+  Label call_runtime(this);
+  GotoIf(TaggedIsSmi(callsite), &call_runtime);
+
+  SetAccumulator(callsite);
+  Dispatch();
+
+  BIND(&call_runtime);
+  {
+    Node* context = GetContext();
+    Node* index = BytecodeOperandIdx(0);
+    Node* constant_elements = LoadConstantPoolEntry(index);
+    callsite = CallRuntime(Runtime::kCreateTemplateCallSite, context, closure,
+                           slot, constant_elements);
+    SetAccumulator(callsite);
     Dispatch();
   }
 }

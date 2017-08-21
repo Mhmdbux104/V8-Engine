@@ -68,7 +68,8 @@ namespace internal {
 #define LITERAL_NODE_LIST(V) \
   V(RegExpLiteral)           \
   V(ObjectLiteral)           \
-  V(ArrayLiteral)
+  V(ArrayLiteral)            \
+  V(TemplateCallSite)
 
 #define PROPERTY_NODE_LIST(V) \
   V(Assignment)               \
@@ -107,7 +108,8 @@ namespace internal {
   V(GetIterator)                \
   V(DoExpression)               \
   V(RewritableExpression)       \
-  V(ImportCallExpression)
+  V(ImportCallExpression)       \
+  V(TemplateLiteral)
 
 #define AST_NODE_LIST(V)                        \
   DECLARATION_NODE_LIST(V)                      \
@@ -2897,6 +2899,89 @@ class ImportCallExpression final : public Expression {
   Expression* argument_;
 };
 
+class TemplateLiteral final : public Expression {
+ public:
+  const ZoneList<Literal*>& strings() const { return strings_; }
+  ZoneList<Literal*>& strings() { return strings_; }
+  const ZoneList<Literal*>& raw_strings() const { return raw_strings_; }
+  ZoneList<Literal*>& raw_strings() { return raw_strings_; }
+  const ZoneList<Expression*>& substitutions() const { return substitutions_; }
+  ZoneList<Expression*>& substitutions() { return substitutions_; }
+
+  void AddString(Literal* cooked, Zone* zone) {
+    DCHECK_IMPLIES(!cooked->IsStringLiteral(), cooked->IsUndefinedLiteral());
+    strings_.Add(cooked, zone);
+  }
+  void AddRawString(Literal* raw, Zone* zone) {
+    DCHECK_IMPLIES(!raw->IsStringLiteral(), raw->IsUndefinedLiteral());
+    raw_strings_.Add(raw, zone);
+  }
+
+  void AddSubstitution(Expression* expression, Zone* zone) {
+    DCHECK_NOT_NULL(expression);
+    substitutions_.Add(expression, zone);
+  }
+
+  FeedbackSlot AppendFeedbackICSlot() const { return ic_slot_; }
+  void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
+                           FunctionKind kind, FeedbackSlotCache* cache) {
+    ic_slot_ = spec->AddInterpreterBinaryOpICSlot();
+  }
+
+ private:
+  friend class AstNodeFactory;
+
+  TemplateLiteral(Zone* zone, int position)
+      : Expression(position, kTemplateLiteral),
+        strings_(4, zone),
+        raw_strings_(4, zone),
+        substitutions_(3, zone) {}
+
+  FeedbackSlot ic_slot_;
+  ZoneList<Literal*> strings_;
+  ZoneList<Literal*> raw_strings_;
+  ZoneList<Expression*> substitutions_;
+};
+
+// The TemplateCallSite is a frozen JSArray cached within a feedback vector.
+// Subsequent loads to the same TemplateCallSite within the same Context always
+// refer to the same value. It may be collected when the feedback vector is
+// collected.
+class TemplateCallSite final : public MaterializedLiteral {
+ public:
+  TemplateLiteral* literal() const { return literal_; }
+
+  void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
+                           FunctionKind kind, FeedbackSlotCache* cache) {
+    MaterializedLiteral::AssignFeedbackSlots(spec, language_mode, kind, cache);
+  }
+
+  Handle<FixedArray> constant_elements() const { return constant_elements_; }
+
+  // Get the constant properties fixed array, populating it if necessary.
+  Handle<FixedArray> GetOrBuildConstantElements(Isolate* isolate) {
+    if (constant_elements_.is_null()) {
+      BuildConstantElements(isolate);
+    }
+    return constant_elements();
+  }
+
+  // Populate the constant elements fixed array.
+  void BuildConstantElements(Isolate* isolate);
+
+ private:
+  friend class AstNodeFactory;
+
+  TemplateCallSite(TemplateLiteral* literal, int position)
+      : MaterializedLiteral(position, kTemplateCallSite), literal_(literal) {}
+
+  TemplateLiteral* literal_;
+
+  // 0...<length / 2>: cooked strings
+  // <length / 2>...<length>: raw strings
+  Handle<FixedArray> constant_elements_;
+};
+
 // This class is produced when parsing the () in arrow functions without any
 // arguments and is not actually a valid expression.
 class EmptyParentheses final : public Expression {
@@ -3586,6 +3671,15 @@ class AstNodeFactory final BASE_EMBEDDED {
 
   ImportCallExpression* NewImportCallExpression(Expression* args, int pos) {
     return new (zone_) ImportCallExpression(args, pos);
+  }
+
+  TemplateLiteral* NewTemplateLiteral(int position) {
+    return new (zone_) TemplateLiteral(zone_, position);
+  }
+
+  TemplateCallSite* NewTemplateCallSite(TemplateLiteral* literal,
+                                        int position) {
+    return new (zone_) TemplateCallSite(literal, position);
   }
 
   Zone* zone() const { return zone_; }

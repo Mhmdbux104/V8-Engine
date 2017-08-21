@@ -359,6 +359,16 @@ void AstNumberingVisitor::VisitImportCallExpression(
   Visit(node->argument());
 }
 
+void AstNumberingVisitor::VisitTemplateLiteral(TemplateLiteral* node) {
+  for (auto substitution : node->substitutions()) Visit(substitution);
+  ReserveFeedbackSlots(node);
+}
+
+void AstNumberingVisitor::VisitTemplateCallSite(TemplateCallSite* node) {
+  // Substitutions are visited as part of a Call node
+  ReserveFeedbackSlots(node);
+}
+
 void AstNumberingVisitor::VisitForInStatement(ForInStatement* node) {
   node->set_osr_id(ReserveId());
   Visit(node->enumerable());  // Not part of loop.
