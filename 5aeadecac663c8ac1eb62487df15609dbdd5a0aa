@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7298dd8_aeadebb8",
+        "filename": "src/snapshot/object-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-21T11:39:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the instruction cache be flushed for every {Code} object in the loop above? Why was this moved out of the loop?",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "5aeadecac663c8ac1eb62487df15609dbdd5a0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
