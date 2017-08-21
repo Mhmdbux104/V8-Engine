@@ -93,6 +93,30 @@
       "revId": "fa15ba5a7b018e72b131ff08f6b6ccc8e7bb7f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89cb1486_879eb220",
+        "filename": "src/snapshot/object-deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-21T10:19:14Z",
+      "side": 0,
+      "message": "opps - missread the \"if\", thanks. Fixed.",
+      "parentUuid": "025298f4_09b43e7b",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 53
+      },
+      "revId": "fa15ba5a7b018e72b131ff08f6b6ccc8e7bb7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
