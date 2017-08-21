@@ -26905,7 +26905,8 @@ TEST(CorrectEnteredContext) {
 }
 
 v8::MaybeLocal<v8::Promise> HostImportModuleDynamicallyCallbackResolve(
-    Local<Context> context, Local<String> referrer, Local<String> specifier) {
+    Local<Context> context, Local<String> referrer, Local<String> specifier,
+    Local<v8::PrimitivesArray> host_defined_options) {
   CHECK(!referrer.IsEmpty());
   String::Utf8Value referrer_utf8(referrer);
   CHECK_EQ(0, strcmp("www.google.com", *referrer_utf8));
@@ -26935,7 +26936,8 @@ TEST(DynamicImport) {
   i::Handle<i::String> result(v8::Utils::OpenHandle(*v8_str("hello world")));
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::MaybeHandle<i::JSPromise> maybe_promise =
-      i_isolate->RunHostImportModuleDynamicallyCallback(url, specifier);
+      i_isolate->RunHostImportModuleDynamicallyCallback(
+          url, specifier, i_isolate->factory()->empty_fixed_array());
   i::Handle<i::JSPromise> promise = maybe_promise.ToHandleChecked();
   isolate->RunMicrotasks();
   CHECK(result->Equals(i::String::cast(promise->result())));

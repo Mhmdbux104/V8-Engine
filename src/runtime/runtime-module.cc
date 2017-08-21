@@ -29,9 +29,10 @@ RUNTIME_FUNCTION(Runtime_DynamicImportCall) {
   // TODO(gsathya): Check if script name is a string before casting
   // and return undefined if not.
   Handle<String> source_url(String::cast(script->name()));
-  RETURN_RESULT_OR_FAILURE(
-      isolate,
-      isolate->RunHostImportModuleDynamicallyCallback(source_url, specifier));
+  Handle<FixedArray> host_defined_options(script->host_defined_options());
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           isolate->RunHostImportModuleDynamicallyCallback(
+                               source_url, specifier, host_defined_options));
 }
 
 RUNTIME_FUNCTION(Runtime_GetModuleNamespace) {
