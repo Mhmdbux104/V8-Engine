@@ -70,6 +70,29 @@
       "revId": "fa15ba5a7b018e72b131ff08f6b6ccc8e7bb7f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "025298f4_09b43e7b",
+        "filename": "src/snapshot/object-deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T05:09:10Z",
+      "side": 0,
+      "message": "We still need to flush the icache for the code we deserialized.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 53
+      },
+      "revId": "fa15ba5a7b018e72b131ff08f6b6ccc8e7bb7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
