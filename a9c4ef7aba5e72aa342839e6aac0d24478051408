@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4219676a_99da7b59",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-21T23:55:33Z",
+      "side": 1,
+      "message": "didPause(0, v8::Local\u003cv8::Value\u003e(), std::vector\u003cv8::debug::BreakpointId\u003e(), false, false, false, false);",
+      "revId": "a9c4ef7aba5e72aa342839e6aac0d24478051408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
