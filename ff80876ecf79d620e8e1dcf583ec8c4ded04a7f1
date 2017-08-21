@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c257d35_82039d67",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-21T23:16:00Z",
+      "side": 1,
+      "message": "Ended up reverting the CallGetHashRaw and just calling out to it from here and in GetHash.",
+      "parentUuid": "90da1953_1b4d9a0b",
+      "range": {
+        "startLine": 530,
+        "startChar": 2,
+        "endLine": 530,
+        "endChar": 40
+      },
+      "revId": "ff80876ecf79d620e8e1dcf583ec8c4ded04a7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "580d30d0_abd3b818",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ff80876ecf79d620e8e1dcf583ec8c4ded04a7f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200ca6f4_c7d89b56",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-21T23:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580d30d0_abd3b818",
+      "range": {
+        "startLine": 567,
+        "startChar": 18,
+        "endLine": 567,
+        "endChar": 37
+      },
+      "revId": "ff80876ecf79d620e8e1dcf583ec8c4ded04a7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
