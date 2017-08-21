@@ -88,7 +88,7 @@ bool SerializerDeserializer::CanBeDeferred(HeapObject* o) {
 }
 
 void SerializerDeserializer::RestoreExternalReferenceRedirectors(
-    List<AccessorInfo*>* accessor_infos) {
+    std::vector<AccessorInfo*>* accessor_infos) {
   // Restore wiped accessor infos.
   for (AccessorInfo* info : *accessor_infos) {
     Foreign::cast(info->js_getter())
