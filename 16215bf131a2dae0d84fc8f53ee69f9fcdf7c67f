@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "724ba784_64413ac0",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6250,
+      "author": {
+        "id": 1115949
+      },
+      "writtenOn": "2017-08-21T06:15:57Z",
+      "side": 1,
+      "message": "As replied in the doc, Blink will likely simply ignore this (in near future) and would like to just rely on host_defined_options.\n\nIt would be great if HostResolveImportedModuleCallback would also pass in host_defined_options.",
+      "parentUuid": "23b335dc_e7418605",
+      "range": {
+        "startLine": 6250,
+        "startChar": 27,
+        "endLine": 6250,
+        "endChar": 50
+      },
+      "revId": "16215bf131a2dae0d84fc8f53ee69f9fcdf7c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c322d64_e57f540f",
         "filename": "src/api.cc",
         "patchSetId": 4
