@@ -335,6 +335,16 @@ void V8DebuggerAgentImpl::enableImpl() {
 
   m_breakpointsActive = true;
   m_debugger->setBreakpointsActive(true);
+
+  if (isPaused()) {
+    std::unique_ptr<Array<CallFrame>> protocolCallFrames;
+    Response response = currentCallFrames(&protocolCallFrames);
+    if (!response.isSuccess()) protocolCallFrames = Array<CallFrame>::create();
+    m_frontend.paused(std::move(protocolCallFrames),
+                      protocol::Debugger::Paused::ReasonEnum::Other,
+                      Maybe<protocol::DictionaryValue>(),
+                      Array<String16>::create(), currentAsyncStackTrace());
+  }
 }
 
 Response V8DebuggerAgentImpl::enable() {
