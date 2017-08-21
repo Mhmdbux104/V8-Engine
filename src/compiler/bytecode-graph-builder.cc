@@ -1546,6 +1546,26 @@ void BytecodeGraphBuilder::VisitCreateEmptyObjectLiteral() {
   environment()->BindAccumulator(literal);
 }
 
+void BytecodeGraphBuilder::VisitLoadTemplateCallSite() {
+  int const slot_id = bytecode_iterator().GetIndexOperand(1);
+  Object* literal = feedback_vector()->Get(feedback_vector()->ToSlot(slot_id));
+
+  if (literal->IsJSArray()) {
+    // Fast case: Just use heap constant of already cached value
+    JSArray* callsite = JSArray::cast(literal);
+    environment()->BindAccumulator(jsgraph()->Constant(handle(callsite)));
+  } else {
+    // Slow case: Always call runtime if the literal hasn't been produced yet.
+    Handle<FixedArray> constant_elements = Handle<FixedArray>::cast(
+        bytecode_iterator().GetConstantForIndexOperand(0));
+    Node* result =
+        NewNode(javascript()->CallRuntime(Runtime::kCreateTemplateCallSite),
+                GetFunctionClosure(), jsgraph()->SmiConstant(slot_id),
+                jsgraph()->Constant(constant_elements));
+    environment()->BindAccumulator(result);
+  }
+}
+
 Node* const* BytecodeGraphBuilder::GetCallArgumentsFromRegister(
     Node* callee, Node* receiver, interpreter::Register first_arg,
     int arg_count) {
@@ -2380,6 +2400,14 @@ void BytecodeGraphBuilder::VisitToNumber() {
 
   environment()->BindRegister(bytecode_iterator().GetRegisterOperand(0), node,
                               Environment::kAttachFrameState);
+}
+
+void BytecodeGraphBuilder::VisitToString() {
+  PrepareEagerCheckpoint();
+  Node* object = environment()->LookupAccumulator();
+  Node* result = NewNode(javascript()->ToString(), object);
+
+  environment()->BindAccumulator(result, Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::VisitJump() { BuildJump(); }

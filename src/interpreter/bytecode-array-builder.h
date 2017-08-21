@@ -226,6 +226,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
                                             int literal_index, int flags,
                                             Register output);
   BytecodeArrayBuilder& CreateEmptyObjectLiteral(int literal_index);
+  BytecodeArrayBuilder& LoadTemplateCallSite(size_t constant_elements_entry,
+                                             int literal_index);
 
   // Push the context in accumulator as the new context, and store in register
   // |context|.
@@ -352,6 +354,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final
   BytecodeArrayBuilder& ToObject(Register out);
   BytecodeArrayBuilder& ToName(Register out);
   BytecodeArrayBuilder& ToNumber(Register out, int feedback_slot);
+  BytecodeArrayBuilder& ToString();
 
   // Flow Control.
   BytecodeArrayBuilder& Bind(BytecodeLabel* label);

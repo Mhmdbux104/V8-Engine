@@ -436,6 +436,9 @@ class V8_EXPORT_PRIVATE Factory final {
       Handle<PropertyArray> array, int grow_by,
       PretenureFlag pretenure = NOT_TENURED);
 
+  Handle<FixedArray> CopyFixedArraySlice(Handle<FixedArray> array, int start,
+                                         int length,
+                                         PretenureFlag pretenure = NOT_TENURED);
   Handle<FixedArray> CopyFixedArrayUpTo(Handle<FixedArray> array, int new_len,
                                         PretenureFlag pretenure = NOT_TENURED);
 

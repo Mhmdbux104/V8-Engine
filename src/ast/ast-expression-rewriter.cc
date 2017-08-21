@@ -394,6 +394,16 @@ void AstExpressionRewriter::VisitImportCallExpression(
   AST_REWRITE_PROPERTY(Expression, node, argument);
 }
 
+void AstExpressionRewriter::VisitTemplateLiteral(TemplateLiteral* node) {
+  REWRITE_THIS(node);
+  VisitExpressions(&node->substitutions());
+}
+
+void AstExpressionRewriter::VisitTemplateCallSite(TemplateCallSite* node) {
+  REWRITE_THIS(node);
+  NOTHING();
+}
+
 void AstExpressionRewriter::VisitDoExpression(DoExpression* node) {
   REWRITE_THIS(node);
   AST_REWRITE_PROPERTY(Block, node, block);

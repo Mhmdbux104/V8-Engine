@@ -234,6 +234,7 @@ class ParserBase {
   typedef typename Types::ObjectLiteralProperty ObjectLiteralPropertyT;
   typedef typename Types::ClassLiteralProperty ClassLiteralPropertyT;
   typedef typename Types::Suspend SuspendExpressionT;
+  typedef typename Types::TemplateLiteral TemplateLiteralT;
   typedef typename Types::ExpressionList ExpressionListT;
   typedef typename Types::FormalParameters FormalParametersT;
   typedef typename Types::Statement StatementT;
@@ -4520,23 +4521,22 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseTemplateLiteral(
 
   bool forbid_illegal_escapes = !allow_harmony_template_escapes() || !tagged;
 
+  TemplateLiteralT literal = factory()->NewTemplateLiteral(start);
+
   // If we reach a TEMPLATE_TAIL first, we are parsing a NoSubstitutionTemplate.
   // In this case we may simply consume the token and build a template with a
   // single TEMPLATE_SPAN and no expressions.
   if (peek() == Token::TEMPLATE_TAIL) {
     Consume(Token::TEMPLATE_TAIL);
-    int pos = position();
-    typename Impl::TemplateLiteralState ts = impl()->OpenTemplateLiteral(pos);
     bool is_valid = CheckTemplateEscapes(forbid_illegal_escapes, CHECK_OK);
-    impl()->AddTemplateSpan(&ts, is_valid, true);
-    return impl()->CloseTemplateLiteral(&ts, start, tag);
+    impl()->AddTemplateSpan(literal, is_valid, true);
+    return impl()->CloseTemplateLiteral(literal, tag);
   }
 
   Consume(Token::TEMPLATE_SPAN);
   int pos = position();
-  typename Impl::TemplateLiteralState ts = impl()->OpenTemplateLiteral(pos);
   bool is_valid = CheckTemplateEscapes(forbid_illegal_escapes, CHECK_OK);
-  impl()->AddTemplateSpan(&ts, is_valid, false);
+  impl()->AddTemplateSpan(literal, is_valid, false);
   Token::Value next;
 
   // If we open with a TEMPLATE_SPAN, we must scan the subsequent expression,
@@ -4561,7 +4561,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseTemplateLiteral(
     int expr_pos = peek_position();
     ExpressionT expression = ParseExpressionCoverGrammar(true, CHECK_OK);
     impl()->RewriteNonPattern(CHECK_OK);
-    impl()->AddTemplateExpression(&ts, expression);
+    literal->AddSubstitution(expression, zone());
 
     if (peek() != Token::RBRACE) {
       impl()->ReportMessageAt(Scanner::Location(expr_pos, peek_position()),
@@ -4590,12 +4590,12 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseTemplateLiteral(
     }
 
     bool is_valid = CheckTemplateEscapes(forbid_illegal_escapes, CHECK_OK);
-    impl()->AddTemplateSpan(&ts, is_valid, next == Token::TEMPLATE_TAIL);
+    impl()->AddTemplateSpan(literal, is_valid, next == Token::TEMPLATE_TAIL);
   } while (next == Token::TEMPLATE_SPAN);
 
   DCHECK_EQ(next, Token::TEMPLATE_TAIL);
   // Once we've reached a TEMPLATE_TAIL, we can close the TemplateLiteral.
-  return impl()->CloseTemplateLiteral(&ts, start, tag);
+  return impl()->CloseTemplateLiteral(literal, tag);
 }
 
 template <typename Impl>
