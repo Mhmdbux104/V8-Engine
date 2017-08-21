@@ -19,6 +19,142 @@
     },
     {
       "key": {
+        "uuid": "ab3362bc_0c789b60",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "Nit: consistency with surrounding comments, e.g. for indexOf.",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ddc938_d584be63",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "Nit: consistency with constness of surrounding code. IMHO we could also just inline UndefinedConstant / SmiConstant(0) / IntPtrConstant(1) at use-sites.",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "182f07dd_3439a962",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "Nit: search_string",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af3151ba_fb9ee4d5",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "Feel free to make call_runtime Label::kDeferred.",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c68c6399_175ef81f",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "Just as a sanity-check, please CSA_ASSERT(this, TaggedIsSmi(result)).",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1451de8b_46eba612",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "Let\u0027s move the 0-arg case into a block scope.\n\n  {\n    Comment(\"0...\");\n    CSA_ASSERT(this, IntPtrEqual(argc, IntPtrConstant(0)))\n    Node* const undefined \u003d UndefinedConstant();\n    /* ... */\n  }",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e1d572_9c9868d9",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "I\u0027d suggest refactoring this as follows:\n\nRemove the two branches, just keep\n\n  GotoIfNot(IsString(receiver), \u0026call_runtime);\n  GotoIfNot(IsString(search), \u0026call_runtime);\n  StringIndexOf(receiver, search, var_position.value(), f_result);\n\nHandle null/undefined/regexp receiver cases in Runtime::kStringIncludes.\n\nMove the definition of f_result into the fast_path block, and just return the correct thing from Runtime::kStringIncludes.\n\nRemove var_receiver as it won\u0027t be needed anymore.\n\nIt\u0027d be interesting to see the trade-offs involved with calling the TFS StringIndexOf stub vs. inlining. But I\u0027m also fine with inlining a StringIndexOf once.",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c5660e_106802a2",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "FYI: The result of ToString is guaranteed to be a string.",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5be3c400_96789226",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 3
@@ -30,6 +166,58 @@
       "writtenOn": "2017-08-18T05:11:34Z",
       "side": 1,
       "message": "Should I have called StringIndexOf TFS builtin instead to reduce the size, but at the cost of speed?",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d6ae6a_a4218a99",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "See the previous comment. I wonder how much the builtin call vs. inlining affects performance.",
+      "parentUuid": "5be3c400_96789226",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd274a48_9ad2133b",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "This isn\u0027t completely correct because Runtime::kStringIndexOf throws if receiver is null/undefined, and assumes a method name of \u0027S.p.indexOf\u0027.\n\nI\u0027d suggest adding Runtime::kStringIncludes, refactoring null/undefined handling into the runtime methods, and asserting receiver !\u003d null/undefined in String::IndexOf.\n\nPlease add a test case to cover this.",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f01ff906_52145147",
+        "filename": "src/builtins/builtins-string-gen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 1,
+      "message": "I like this approach. We could go one step further, and extract includes/indexof functionality into a StringBuiltinsAssembler subclass, as in ArrayIncludesIndexofAssembler. Then naming could be simplified to SearchVariant / Generate.",
       "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

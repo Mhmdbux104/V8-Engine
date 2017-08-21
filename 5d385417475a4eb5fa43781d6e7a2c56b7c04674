@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67b95f89_9cd2ff0f",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-21T09:09:35Z",
+      "side": 0,
+      "message": "Please keep this TODO.",
+      "revId": "5d385417475a4eb5fa43781d6e7a2c56b7c04674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
