@@ -433,11 +433,12 @@ TF_BUILTIN(SetConstructor, CollectionsBuiltinsAssembler) {
 Node* CollectionsBuiltinsAssembler::GetHash(Node* const key) {
   VARIABLE(var_result, MachineType::PointerRepresentation());
   Label if_jsobject(this), other(this), done(this);
-  Branch(IsJSObject(key), &if_jsobject, &other);
+  Node* instance_type = LoadMapInstanceType(LoadMap(key));
+  Branch(IsJSObjectInstanceType(instance_type), &if_jsobject, &other);
 
   BIND(&if_jsobject);
   {
-    Node* hash = LoadHashForJSObject(key);
+    Node* hash = LoadHashForJSObject(key, instance_type);
     // TODO(gsathya): Change all uses of -1 to PropertyArray::kNoHashSentinel.
     var_result.Bind(SelectConstant(
         Word32Equal(hash, Int32Constant(PropertyArray::kNoHashSentinel)),
