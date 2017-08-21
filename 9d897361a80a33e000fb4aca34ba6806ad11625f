@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "717b4b9d_8f0f4366",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20077,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-21T08:44:04Z",
+      "side": 1,
+      "message": "I\u0027m making explicit here the assumption that the initialization code never throws. This assumption was somewhat implicit before: Evaluate would have thrown in that case, but it would also have left the module in an inconsistent state.",
+      "revId": "9d897361a80a33e000fb4aca34ba6806ad11625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
