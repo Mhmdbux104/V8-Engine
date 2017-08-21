@@ -862,6 +862,9 @@ class TurboAssembler : public Assembler {
   void Call(Register target);
   void Call(Label* target);
   void Call(Address target, RelocInfo::Mode rmode);
+  void call(Address target, RelocInfo::Mode rmode) {
+    return Call(target, rmode);
+  }
   void Call(Handle<Code> code, RelocInfo::Mode rmode = RelocInfo::CODE_TARGET);
 
   // For every Call variant, there is a matching CallSize function that returns
