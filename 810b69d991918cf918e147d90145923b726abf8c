@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ca7c391_6a13dadc",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-21T07:42:23Z",
+      "side": 1,
+      "message": "I have to rename this because \"MemoryFence\" seems to have special meaning in windows clang without window headers (see win64 compile error in patch set 2).",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 23
+      },
+      "revId": "810b69d991918cf918e147d90145923b726abf8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22edd030_1c11264e",
+        "filename": "src/base/atomicops_internals_std.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-21T07:42:23Z",
+      "side": 1,
+      "message": "This file is a straightforward port of the atomicops_internals_portable.h to std::atomic.",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "810b69d991918cf918e147d90145923b726abf8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
