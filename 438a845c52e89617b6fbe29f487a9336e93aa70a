@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16744e9a_54d82576",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25406,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-21T12:03:12Z",
+      "side": 0,
+      "message": "Note that WebAssembly still relies on the non-neuterability, hence this test still applies even when validates as asm.js and translated to WebAssembly. I\u0027ll bring the test back as part of the following CL:\n\nhttps://chromium-review.googlesource.com/c/612174",
+      "range": {
+        "startLine": 25406,
+        "startChar": 5,
+        "endLine": 25406,
+        "endChar": 27
+      },
+      "revId": "438a845c52e89617b6fbe29f487a9336e93aa70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
