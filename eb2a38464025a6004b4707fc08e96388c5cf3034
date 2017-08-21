@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cbf8825_958fe068",
+        "filename": "src/arm/macro-assembler-arm.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-08-21T14:24:40Z",
+      "side": 1,
+      "message": "I am not too happy about having method names that only differ in letter casing. Could we have a method with a more descriptive name here (and in other architectures, too)?",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 50
+      },
+      "revId": "eb2a38464025a6004b4707fc08e96388c5cf3034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
