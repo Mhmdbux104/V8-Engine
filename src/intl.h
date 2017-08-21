@@ -36,6 +36,22 @@ MUST_USE_RESULT Object* ConvertOneByteToLower(String* src, String* dst,
 
 const uint8_t* ToLatin1LowerTable();
 
+// When Source and Dest are distinct type of the same size, let Source type
+// array can be cast safely to Dest type array avoiding undefined behaviors
+// due to a potential anti-aliasing optimization by Clang/GCC.
+template <class Dest, class Source>
+inline const Dest* aliasing_cast(const Source* source) {
+  static_assert(
+      sizeof(Dest) == sizeof(Source),
+      "aliasing_cast requires source and destination to be the same size");
+#if (defined(__clang__) || defined(__GNUC__))
+  // An aliasing barrier to prevent GCC/Clang from taking advantage of aliasing
+  // rules for distinct types.
+  asm volatile("" : : "rm"(source) : "memory");
+#endif
+  return reinterpret_cast<const Dest*>(source);
+}
+
 // ICUTimezoneCache calls out to ICU for TimezoneCache
 // functionality in a straightforward way.
 class ICUTimezoneCache : public base::TimezoneCache {

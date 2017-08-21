@@ -101,9 +101,9 @@ BUILTIN(StringPrototypeNormalizeIntl) {
   }
 
   RETURN_RESULT_OR_FAILURE(
-      isolate, isolate->factory()->NewStringFromTwoByte(Vector<const uint16_t>(
-                   reinterpret_cast<const uint16_t*>(result.getBuffer()),
-                   result.length())));
+      isolate,
+      isolate->factory()->NewStringFromTwoByte(Vector<const uint16_t>(
+          aliasing_cast<uint16_t>(result.getBuffer()), result.length())));
 }
 
 namespace {
@@ -167,8 +167,7 @@ bool AddElement(Handle<JSArray> array, int index,
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, value,
       factory->NewStringFromTwoByte(Vector<const uint16_t>(
-          reinterpret_cast<const uint16_t*>(field.getBuffer()),
-          field.length())),
+          aliasing_cast<uint16_t>(field.getBuffer()), field.length())),
       false);
 
   JSObject::AddProperty(element, factory->value_string(), value, NONE);
