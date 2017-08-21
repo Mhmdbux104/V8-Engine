@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "691c945b_b16eba9c",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-21T12:53:46Z",
+      "side": 1,
+      "message": "Michi: This is the one remaining use of heap allocation for off-thread asm.js parsing as discussed in the meeting this morning.",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 47
+      },
+      "revId": "e2d7e109626d751606b46672ebc6437a57ce3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
