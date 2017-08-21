@@ -346,11 +346,19 @@ class TurboAssembler : public Assembler {
   void Call(Address target, RelocInfo::Mode rmode, Condition cond = al,
             TargetAddressStorageMode mode = CAN_INLINE_TARGET_ADDRESS,
             bool check_constant_pool = true);
+
   void Call(Handle<Code> code, RelocInfo::Mode rmode = RelocInfo::CODE_TARGET,
             Condition cond = al,
             TargetAddressStorageMode mode = CAN_INLINE_TARGET_ADDRESS,
             bool check_constant_pool = true);
   void Call(Label* target);
+
+  // This should only be used when assembling a deoptimizer call because of
+  // the CheckConstPool invocation, which is only needed for deoptimization.
+  void call(Address target, RelocInfo::Mode rmode) {
+    Call(target, rmode);
+    CheckConstPool(false, false);
+  }
 
   // Emit code to discard a non-negative number of pointer-sized elements
   // from the stack, clobbering only the sp register.
