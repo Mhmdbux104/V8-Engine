@@ -1155,6 +1155,51 @@ Node* CodeStubAssembler::TaggedDoesntHaveInstanceType(Node* any_tagged,
                 MachineRepresentation::kBit);
 }
 
+TNode<Int32T> CodeStubAssembler::LoadHashForJSObject(
+    SloppyTNode<JSObject> object) {
+  Label if_smi(this), if_property_array(this), if_property_dictionary(this),
+      done(this);
+  VARIABLE(var_hash, MachineRepresentation::kWord32);
+
+  Node* properties_or_hash =
+      LoadObjectField(object, JSObject::kPropertiesOrHashOffset);
+  GotoIf(TaggedIsSmi(properties_or_hash), &if_smi);
+
+  Node* type = LoadInstanceType(properties_or_hash);
+  GotoIf(Word32Equal(type, Int32Constant(PROPERTY_ARRAY_TYPE)),
+         &if_property_array);
+  GotoIf(Word32Equal(type, Int32Constant(HASH_TABLE_TYPE)),
+         &if_property_dictionary);
+
+  var_hash.Bind(Int32Constant(PropertyArray::kNoHashSentinel));
+  Goto(&done);
+
+  BIND(&if_smi);
+  {
+    var_hash.Bind(SmiToWord32(properties_or_hash));
+    Goto(&done);
+  }
+
+  BIND(&if_property_array);
+  {
+    Node* length_and_hash_int32 = LoadAndUntagToWord32ObjectField(
+        properties_or_hash, PropertyArray::kLengthOffset);
+    var_hash.Bind(Word32And(length_and_hash_int32,
+                            Int32Constant(PropertyArray::kHashMask)));
+    Goto(&done);
+  }
+
+  BIND(&if_property_dictionary);
+  {
+    var_hash.Bind(SmiToWord32(LoadFixedArrayElement(
+        properties_or_hash, NameDictionary::kObjectHashIndex)));
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return UncheckedCast<Int32T>(var_hash.value());
+}
+
 TNode<HeapObject> CodeStubAssembler::LoadFastProperties(
     SloppyTNode<JSObject> object) {
   CSA_SLOW_ASSERT(this, Word32Not(IsDictionaryMap(LoadMap(object))));
