@@ -271,6 +271,9 @@ class TurboAssembler : public Assembler {
   void Call(Register target, Register base, int16_t offset = 0, COND_ARGS);
   static int CallSize(Address target, RelocInfo::Mode rmode, COND_ARGS);
   void Call(Address target, RelocInfo::Mode rmode, COND_ARGS);
+  void call(Address target, RelocInfo::Mode rmode) {
+    return Call(target, rmode);
+  }
   int CallSize(Handle<Code> code,
                RelocInfo::Mode rmode = RelocInfo::CODE_TARGET,
                COND_ARGS);
