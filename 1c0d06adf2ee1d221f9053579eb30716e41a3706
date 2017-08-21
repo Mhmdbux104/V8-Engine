@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c68d988_804cb56b",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-21T08:04:35Z",
+      "side": 1,
+      "message": "Can you do that in this CL please?",
+      "range": {
+        "startLine": 991,
+        "startChar": 37,
+        "endLine": 991,
+        "endChar": 0
+      },
+      "revId": "1c0d06adf2ee1d221f9053579eb30716e41a3706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a66ab255_4839375f",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6237,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-21T08:04:35Z",
+      "side": 1,
+      "message": "host_defined_options",
+      "range": {
+        "startLine": 6237,
+        "startChar": 3,
+        "endLine": 6237,
+        "endChar": 21
+      },
+      "revId": "1c0d06adf2ee1d221f9053579eb30716e41a3706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c76610f_a7360fa9",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-21T08:04:35Z",
+      "side": 1,
+      "message": "Do we really need these three lines?",
+      "revId": "1c0d06adf2ee1d221f9053579eb30716e41a3706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd278c20_8062dfd0",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2123,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-21T08:04:35Z",
+      "side": 1,
+      "message": "Same here and below.",
+      "revId": "1c0d06adf2ee1d221f9053579eb30716e41a3706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
