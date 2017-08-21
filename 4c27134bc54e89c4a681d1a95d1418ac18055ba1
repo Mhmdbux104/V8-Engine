@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cef8cb3_4711b144",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4563,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-21T15:03:54Z",
+      "side": 1,
+      "message": "While you are here: Can you pass \"large_objects\" and \"maps\" as const ref?",
+      "range": {
+        "startLine": 4563,
+        "startChar": 57,
+        "endLine": 4563,
+        "endChar": 70
+      },
+      "revId": "4c27134bc54e89c4a681d1a95d1418ac18055ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd37d48_1bd68e84",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-21T15:03:54Z",
+      "side": 1,
+      "message": "fyi: I realize this was there but our (chromium and I think also Google) coding style discourages mutable refs.",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 13
+      },
+      "revId": "4c27134bc54e89c4a681d1a95d1418ac18055ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
