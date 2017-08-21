@@ -342,8 +342,7 @@ RUNTIME_FUNCTION(Runtime_InternalDateFormat) {
 
   RETURN_RESULT_OR_FAILURE(
       isolate, isolate->factory()->NewStringFromTwoByte(Vector<const uint16_t>(
-                   reinterpret_cast<const uint16_t*>(result.getBuffer()),
-                   result.length())));
+                   toUInt16Ptr(result.getBuffer()), result.length())));
 }
 
 namespace {
@@ -411,8 +410,7 @@ bool AddElement(Handle<JSArray> array, int index, int32_t field_id,
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, value,
       factory->NewStringFromTwoByte(Vector<const uint16_t>(
-          reinterpret_cast<const uint16_t*>(field.getBuffer()),
-          field.length())),
+          toUInt16Ptr(field.getBuffer()), field.length())),
       false);
 
   JSObject::AddProperty(element, factory->value_string(), value, NONE);
@@ -531,8 +529,7 @@ RUNTIME_FUNCTION(Runtime_InternalNumberFormat) {
 
   RETURN_RESULT_OR_FAILURE(
       isolate, isolate->factory()->NewStringFromTwoByte(Vector<const uint16_t>(
-                   reinterpret_cast<const uint16_t*>(result.getBuffer()),
-                   result.length())));
+                   toUInt16Ptr(result.getBuffer()), result.length())));
 }
 
 RUNTIME_FUNCTION(Runtime_CurrencyDigits) {

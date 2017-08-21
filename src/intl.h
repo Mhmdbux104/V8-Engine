@@ -9,6 +9,8 @@
 #ifndef V8_INTL_H_
 #define V8_INTL_H_
 
+#include <cstdint>
+
 #include "src/base/timezone-cache.h"
 #include "src/objects.h"
 #include "src/objects/string.h"
@@ -35,6 +37,15 @@ MUST_USE_RESULT Object* ConvertOneByteToLower(String* src, String* dst,
                                               Isolate* isolate);
 
 const uint8_t* ToLatin1LowerTable();
+
+inline const uint16_t* toUInt16Ptr(const char16_t* p) {
+#if (defined(__clang__) || defined(__GNUC__))
+  // An aliasing barrier to prevent GCC/Clang from taking advantage of aliasing
+  // rules for distinct types.
+  asm volatile("" : : "rm"(p) : "memory");
+#endif
+  return reinterpret_cast<const uint16_t*>(p);
+}
 
 // ICUTimezoneCache calls out to ICU for TimezoneCache
 // functionality in a straightforward way.
