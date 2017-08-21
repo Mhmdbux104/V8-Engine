@@ -10,6 +10,10 @@ namespace v8 {
 
 void Shell::AddOSMethods(Isolate* isolate, Local<ObjectTemplate> os_templ) {}
 
+char* Shell::ReadCharsFromTcp(const char* name, int* size_out) {
+  return nullptr;
+}
+
 void Shell::Exit(int exit_code) {
   // Use TerminateProcess avoid races between isolate threads and
   // static destructors.
