@@ -6072,8 +6072,14 @@ void Heap::RegisterExternallyReferencedObject(Object** object) {
   if (!(*object)->IsHeapObject()) return;
   HeapObject* heap_object = HeapObject::cast(*object);
   DCHECK(Contains(heap_object));
-  if (FLAG_incremental_marking_wrappers && incremental_marking()->IsMarking()) {
-    incremental_marking()->WhiteToGreyAndPush(heap_object);
+  if (incremental_marking()->IsMarking()) {
+    if (FLAG_incremental_marking_wrappers) {
+      // Conservative barriers might eagerly call into V8 when assigning
+      // objects. Only mark if the flag is actually enabled, otherwise ignore
+      // the object as it might still be reached when processing in the atomic
+      // pause.
+      incremental_marking()->WhiteToGreyAndPush(heap_object);
+    }
   } else {
     DCHECK(mark_compact_collector()->in_use());
     mark_compact_collector()->MarkExternallyReferencedObject(heap_object);
