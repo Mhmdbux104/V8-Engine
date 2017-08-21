@@ -9,6 +9,8 @@
 #ifndef V8_INTL_H_
 #define V8_INTL_H_
 
+#include <cstdint>
+
 #include "src/base/timezone-cache.h"
 #include "src/objects.h"
 #include "src/objects/string.h"
@@ -63,6 +65,20 @@ class ICUTimezoneCache : public base::TimezoneCache {
   char timezone_name_[kMaxTimezoneChars];
   char dst_timezone_name_[kMaxTimezoneChars];
 };
+
+// © 2017 and later: Unicode, Inc. and others.
+// License & terms of use: http://www.unicode.org/copyright.html
+// This can be generalized to
+//    template <class Dst, class Src> const Dst* aliasing_cast(const Src* src)
+// if other pairs of type need this treatment.
+inline const uint16_t* toUInt16Ptr(const char16_t* p) {
+#if (defined(__clang__) || defined(__GNUC__))
+  // An aliasing barrier to prevent GCC/Clang from taking advantage of aliasing
+  // rules for pointers of distinct types (pointer anti-aliasing optimization).
+  asm volatile("" : : "rm"(p) : "memory");
+#endif
+  return reinterpret_cast<const uint16_t*>(p);
+}
 
 }  // namespace internal
 }  // namespace v8

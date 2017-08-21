@@ -12,6 +12,7 @@
 
 #include "src/api.h"
 #include "src/factory.h"
+#include "src/intl.h"
 #include "src/isolate.h"
 #include "src/objects-inl.h"
 #include "src/property-descriptor.h"
@@ -152,8 +153,7 @@ void SetResolvedDateSettings(Isolate* isolate, const icu::Locale& icu_locale,
       resolved, factory->intl_pattern_symbol(),
       factory
           ->NewStringFromTwoByte(Vector<const uint16_t>(
-              reinterpret_cast<const uint16_t*>(pattern.getBuffer()),
-              pattern.length()))
+              toUInt16Ptr(pattern.getBuffer()), pattern.length()))
           .ToHandleChecked(),
       SLOPPY)
       .Assert();
@@ -190,15 +190,14 @@ void SetResolvedDateSettings(Isolate* isolate, const icu::Locale& icu_locale,
                             factory->NewStringFromStaticChars("UTC"), SLOPPY)
           .Assert();
     } else {
-      JSObject::SetProperty(resolved,
-                            factory->NewStringFromStaticChars("timeZone"),
-                            factory
-                                ->NewStringFromTwoByte(Vector<const uint16_t>(
-                                    reinterpret_cast<const uint16_t*>(
-                                        canonical_time_zone.getBuffer()),
-                                    canonical_time_zone.length()))
-                                .ToHandleChecked(),
-                            SLOPPY)
+      JSObject::SetProperty(
+          resolved, factory->NewStringFromStaticChars("timeZone"),
+          factory
+              ->NewStringFromTwoByte(Vector<const uint16_t>(
+                  toUInt16Ptr(canonical_time_zone.getBuffer()),
+                  canonical_time_zone.length()))
+              .ToHandleChecked(),
+          SLOPPY)
           .Assert();
     }
   }
@@ -429,8 +428,7 @@ void SetResolvedNumberSettings(Isolate* isolate, const icu::Locale& icu_locale,
         resolved, factory->NewStringFromStaticChars("currency"),
         factory
             ->NewStringFromTwoByte(Vector<const uint16_t>(
-                reinterpret_cast<const uint16_t*>(currency.getBuffer()),
-                currency.length()))
+                toUInt16Ptr(currency.getBuffer()), currency.length()))
             .ToHandleChecked(),
         SLOPPY)
         .Assert();
