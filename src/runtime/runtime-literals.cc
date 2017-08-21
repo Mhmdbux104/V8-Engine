@@ -568,5 +568,50 @@ RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
   return *JSRegExp::Copy(Handle<JSRegExp>::cast(boilerplate));
 }
 
+RUNTIME_FUNCTION(Runtime_CreateTemplateCallSite) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSFunction, closure, 0);
+  CONVERT_SMI_ARG_CHECKED(index, 1);
+  CONVERT_ARG_HANDLE_CHECKED(FixedArray, elements, 2);
+
+  Handle<FeedbackVector> vector(closure->feedback_vector(), isolate);
+  FeedbackSlot literal_slot(FeedbackVector::ToSlot(index));
+  Handle<Object> literal_site(vector->Get(literal_slot), isolate);
+
+  if (literal_site->IsJSArray()) return *literal_site;
+
+  Factory* const factory = isolate->factory();
+  int length = elements->length() / 2;
+  Handle<FixedArray> strings = factory->CopyFixedArrayUpTo(elements, length);
+  Handle<FixedArray> raw_strings =
+      factory->CopyFixedArraySlice(elements, length, length);
+
+  Handle<JSArray> callsite =
+      factory->NewJSArrayWithElements(strings, PACKED_ELEMENTS, length);
+  Handle<JSArray> raw_site =
+      factory->NewJSArrayWithElements(raw_strings, PACKED_ELEMENTS, length);
+
+  // Add "raw" property to callsite
+  auto maybe_raw = JSArray::SetOwnPropertyIgnoreAttributes(
+      callsite, factory->raw_string(), raw_site,
+      static_cast<PropertyAttributes>(FROZEN | DONT_ENUM));
+  USE(maybe_raw);
+
+  auto maybe_result =
+      JSReceiver::SetIntegrityLevel(raw_site, FROZEN, Object::DONT_THROW);
+  DCHECK(maybe_result.FromJust());
+  USE(maybe_result);
+
+  maybe_result =
+      JSReceiver::SetIntegrityLevel(callsite, FROZEN, Object::DONT_THROW);
+  DCHECK(maybe_result.FromJust());
+  USE(maybe_result);
+
+  vector->Set(literal_slot, *callsite);
+
+  return *callsite;
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -329,6 +329,8 @@ class PreParserExpression {
            ExpressionTypeField::decode(code_) == kNoTemplateTagExpression;
   }
 
+  void AddSubstitution(PreParserExpression expression, Zone* zone) {}
+
   bool IsSpread() const {
     return TypeField::decode(code_) == kSpreadExpression;
   }
@@ -808,6 +810,10 @@ class PreParserFactory {
     return PreParserExpression::Default();
   }
 
+  PreParserExpression NewTemplateLiteral(int pos) {
+    return PreParserExpression::Default();
+  }
+
   // Return the object itself as AstVisitor and implement the needed
   // dummy method right in this class.
   PreParserFactory* visitor() { return this; }
@@ -867,6 +873,7 @@ struct ParserTypes<PreParser> {
   typedef PreParserExpression ObjectLiteralProperty;
   typedef PreParserExpression ClassLiteralProperty;
   typedef PreParserExpression Suspend;
+  typedef PreParserExpression TemplateLiteral;
   typedef PreParserExpressionList ExpressionList;
   typedef PreParserExpressionList ObjectPropertyList;
   typedef PreParserExpressionList ClassPropertyList;
@@ -992,17 +999,10 @@ class PreParser : public ParserBase<PreParser> {
   LazyParsingResult ParseStatementListAndLogFunction(
       PreParserFormalParameters* formals, bool maybe_abort, bool* ok);
 
-  struct TemplateLiteralState {};
-
-  V8_INLINE TemplateLiteralState OpenTemplateLiteral(int pos) {
-    return TemplateLiteralState();
-  }
-  V8_INLINE void AddTemplateExpression(TemplateLiteralState* state,
-                                       PreParserExpression expression) {}
-  V8_INLINE void AddTemplateSpan(TemplateLiteralState* state, bool should_cook,
+  V8_INLINE void AddTemplateSpan(PreParserExpression literal, bool should_cook,
                                  bool tail) {}
-  V8_INLINE PreParserExpression CloseTemplateLiteral(
-      TemplateLiteralState* state, int start, PreParserExpression tag) {
+  V8_INLINE PreParserExpression
+  CloseTemplateLiteral(PreParserExpression literal, PreParserExpression tag) {
     return PreParserExpression::Default();
   }
   V8_INLINE void CheckConflictingVarDeclarations(Scope* scope, bool* ok) {}

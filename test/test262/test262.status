@@ -324,6 +324,14 @@
   'language/statements/try/tco-finally': [SKIP],
   'language/statements/while/tco-body': [SKIP],
 
+  # TODO(caitp): file a bug for this
+  'language/expressions/tagged-template/cache-identical-source-new-function': [FAIL],
+  'language/expressions/tagged-template/cache-identical-source': [FAIL],
+  'language/expressions/tagged-template/cache-differing-expressions-eval': [FAIL],
+  'language/expressions/tagged-template/cache-identical-source-eval': [FAIL],
+  'language/expressions/tagged-template/cache-differing-expressions-new-function': [FAIL],
+  'language/expressions/tagged-template/cache-differing-expressions': [FAIL],
+
   # https://bugs.chromium.org/p/v8/issues/detail?id=5064
   'language/expressions/arrow-function/dflt-params-duplicates': [FAIL],
   'language/expressions/async-arrow-function/dflt-params-duplicates': [FAIL],

@@ -1315,6 +1315,15 @@ Handle<PropertyArray> Factory::CopyPropertyArrayAndGrow(
       PropertyArray);
 }
 
+Handle<FixedArray> Factory::CopyFixedArraySlice(Handle<FixedArray> array,
+                                                int start, int length,
+                                                PretenureFlag pretenure) {
+  CALL_HEAP_FUNCTION(
+      isolate(),
+      isolate()->heap()->CopyFixedArraySlice(*array, start, length, pretenure),
+      FixedArray);
+}
+
 Handle<FixedArray> Factory::CopyFixedArrayUpTo(Handle<FixedArray> array,
                                                int new_len,
                                                PretenureFlag pretenure) {
