@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49f8cf69_46210740",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "I think we should at some point move this logic into src/snapshot.",
+      "range": {
+        "startLine": 637,
+        "startChar": 29,
+        "endLine": 637,
+        "endChar": 39
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d45fa81_4469f34b",
+        "filename": "src/snapshot/builtin-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "I wonder how many non-builtin code objects are around, e.g code stubs. If there are many, we may want to deserialize them lazily too? I wonder how complicated this is, given that they are all listed in the code stub dictionary.",
+      "range": {
+        "startLine": 71,
+        "startChar": 17,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a92a009_acbb902e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "How much time does this take?",
+      "range": {
+        "startLine": 156,
+        "startChar": 19,
+        "endLine": 156,
+        "endChar": 55
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32952819_e512cd4b",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "We can only have the combinations\nkInnerPointer x kFromCode\nkStartOfObject x kFromCode\nkStartOfObject x kPlain\n\nIt might be nicer (faster, less memory) to simply have three lists. Only for the lists for kFromCode you would need the target address.",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 31
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e986dbc0_a20c59d3",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "I don\u0027t think the content actually matters, since you are actually just taking the address of the static variable. This function would be more suitably called \"MagicAddress\".\n\nI think you could just safely use nullptr for this purpose, since nullptr would be a Smi, and we serialize Smis as raw values, not as objects.",
+      "range": {
+        "startLine": 707,
+        "startChar": 26,
+        "endLine": 707,
+        "endChar": 44
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75780e1_32454107",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "I guess the long-term goal is to replace this with some encoding on the heap?",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 33
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e94a51_d965ecff",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "We should gate this by whether we want to clear function code. If we don\u0027t, we unnecessarily add a bailout to runtime.",
+      "range": {
+        "startLine": 61,
+        "startChar": 32,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a50846_52787f65",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "Can we simply compare builtin_index to Builtins::kInterpreterEntryTrampoline?",
+      "range": {
+        "startLine": 235,
+        "startChar": 12,
+        "endLine": 235,
+        "endChar": 45
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f06cb45_acc02f9d",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "ReserveSpace reserves space from the heap by asking for chunks in different spaces. If it doesn\u0027t succeed at first, we GC, until we do.\n\nThis means that if GC happens here, the previous result of ReserveSpace is no longer valid.\n\nI don\u0027t think this actually can happen, because we are initializing a whole new Isolate. But it would be great if we can make sure this doesn\u0027t. Maybe put this into a no-GC scope or something? This is more relevant for the context snapshot.\n\nCleaner would be to bundle the reservations for startup and builtins. But I assume that this is just an interim solution, and with lazy deserialization we don\u0027t have this issue?",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204709b4_b56d184b",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "Time to clean this up. We don\u0027t have code with Code::FUNCTION as kind anymore.",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8790e3fc_071038f3",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-21T07:25:31Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the logic around serializing_builtins_ anymore. The reason I introduced this was: we want to replace all instances of the InterpreterEntryTrampoline with CompileLazy. But not when we are serializing builtins, because if we did that, we would be replacing the InterpreterEntryTrampoline in the builtins list with CompileLazy.\n\nNow that we are serializing builtins in a second pass anyways, this is not necessary anymore.\n\nHow about we make the logic of whether to replace InterpreterEntryTrampoline with CompileLazy part of SerializeBuiltinReference, based on clear_function_code_?",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
