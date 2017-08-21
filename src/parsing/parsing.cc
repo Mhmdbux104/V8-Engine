@@ -46,6 +46,7 @@ bool ParseProgram(ParseInfo* info, Isolate* isolate) {
     info->set_language_mode(info->literal()->language_mode());
   }
   parser.UpdateStatistics(isolate, info->script());
+
   return (result != nullptr);
 }
 
