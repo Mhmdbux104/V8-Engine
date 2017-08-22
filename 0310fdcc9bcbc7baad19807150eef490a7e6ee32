@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bfdcb1b_a1f1ed7e",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:41:59Z",
+      "side": 1,
+      "message": "Could you add a comment header describing what this does and how to use it.",
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa9b39c_178351ac",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:41:59Z",
+      "side": 1,
+      "message": "Could you make this python code a separate file please.",
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e02a348_80ddd8cc",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:41:59Z",
+      "side": 1,
+      "message": "Put this in a \"if (verbose)\" and add a verbose flag?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e00b522_efe150a4",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:41:59Z",
+      "side": 1,
+      "message": "Ditto ?",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 48
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621813cc_91dedfba",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:41:59Z",
+      "side": 1,
+      "message": "Should you send a negative value here to signal error?",
+      "range": {
+        "startLine": 87,
+        "startChar": 50,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "327a01bf_6c7d47d5",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:41:59Z",
+      "side": 1,
+      "message": "if (verbose) (and similarly below)",
+      "range": {
+        "startLine": 98,
+        "startChar": 20,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e0ea70_9523e46d",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:41:59Z",
+      "side": 1,
+      "message": "Persumably there can be errors starting the server. Could you print the errors in that case?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 7
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "865efb22_29a5657a",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:41:59Z",
+      "side": 1,
+      "message": "Can you put this in a main() function please",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9c37622_97727646",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:41:59Z",
+      "side": 1,
+      "message": "Comment on what this is doing please",
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
