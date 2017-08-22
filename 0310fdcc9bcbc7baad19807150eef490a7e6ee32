@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e3376af_aeee6de6",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T11:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bfdcb1b_a1f1ed7e",
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfa9b39c_178351ac",
         "filename": "tools/adb-d8.sh",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "46da3952_66aaf859",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T11:52:10Z",
+      "side": 1,
+      "message": "Done and more.",
+      "parentUuid": "bfa9b39c_178351ac",
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e02a348_80ddd8cc",
         "filename": "tools/adb-d8.sh",
         "patchSetId": 3
@@ -47,6 +83,30 @@
       "writtenOn": "2017-08-22T10:41:59Z",
       "side": 1,
       "message": "Put this in a \"if (verbose)\" and add a verbose flag?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd5cb8a_c36bec91",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T11:52:10Z",
+      "side": 1,
+      "message": "I was avoiding adding flags because I didn\u0027t want to get them confused with adb flags. WDYT, maybe add flags before build_dir?",
+      "parentUuid": "8e02a348_80ddd8cc",
       "range": {
         "startLine": 69,
         "startChar": 8,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "e341f176_389dab2d",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T11:52:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e00b522_efe150a4",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 48
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "621813cc_91dedfba",
         "filename": "tools/adb-d8.sh",
         "patchSetId": 3
@@ -102,6 +186,30 @@
       "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c59212a_ba191f90",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T11:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "621813cc_91dedfba",
+      "range": {
+        "startLine": 87,
+        "startChar": 50,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "09ba77fa_cdc85bc6",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T11:52:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "327a01bf_6c7d47d5",
+      "range": {
+        "startLine": 98,
+        "startChar": 20,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89e0ea70_9523e46d",
         "filename": "tools/adb-d8.sh",
         "patchSetId": 3
@@ -148,6 +280,30 @@
       "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17815d3f_514709d3",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T11:52:10Z",
+      "side": 1,
+      "message": "After the move to python, I\u0027m hoping the exception stack trace will take care of this.",
+      "parentUuid": "89e0ea70_9523e46d",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 7
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "2b82a96c_ac673957",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T11:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "865efb22_29a5657a",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9c37622_97727646",
         "filename": "tools/adb-d8.sh",
         "patchSetId": 3
@@ -188,6 +368,24 @@
       "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25895465_deda7abd",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T11:52:10Z",
+      "side": 1,
+      "message": "Out of date.",
+      "parentUuid": "e9c37622_97727646",
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
