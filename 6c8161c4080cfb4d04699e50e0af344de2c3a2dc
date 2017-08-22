@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9178b91_9251252b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1961,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "Instead of comparing with 0 can you please add helper predicate call_descriptor-\u003eHasRestrictedAllocatableRegisters(), which does the comparison with 0 internally.",
+      "range": {
+        "startLine": 1961,
+        "startChar": 8,
+        "endLine": 1961,
+        "endChar": 22
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7d14c3b_c0118236",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "1 \u003c\u003c i can overflow on x64 bit.\n\nLet\u0027s use (registers \u003e\u003e i) \u0026 1u instead.",
+      "range": {
+        "startLine": 248,
+        "startChar": 21,
+        "endLine": 248,
+        "endChar": 28
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb8f39b_c7ff3175",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "The same as above.",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 28
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e948ee_6c3694eb",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "Please move this in the #else branch below and remove (void) statements in line 278 and 304.",
+      "range": {
+        "startLine": 270,
+        "startChar": 1,
+        "endLine": 274,
+        "endChar": 78
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a7033b_4de3a369",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "As discussed offline: let\u0027s remove this function and define RecordWriteDescriptor::InitializePlatformSpecific directly in platform specific files.",
+      "range": {
+        "startLine": 237,
+        "startChar": 14,
+        "endLine": 237,
+        "endChar": 51
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7eab95_fcbcbcf1",
+        "filename": "src/register-configuration.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "Nit: start the name with upper-case\n\nNo need for inline. Would it be better to make this helper a part of CustomRegisterConfiguration?",
+      "range": {
+        "startLine": 148,
+        "startChar": 19,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "135a1e15_f96585e0",
+        "filename": "src/register-configuration.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "Can we just use RegisterConfiguraion::IsAllocatableGeneralRegister(kReturnRegister0.code())?",
+      "range": {
+        "startLine": 157,
+        "startChar": 19,
+        "endLine": 157,
+        "endChar": 64
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d71c23b_1875e190",
+        "filename": "src/register-configuration.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "This assert should be in the call instruction.",
+      "range": {
+        "startLine": 186,
+        "startChar": 11,
+        "endLine": 186,
+        "endChar": 56
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762a6bcc_27eacca3",
+        "filename": "src/register-configuration.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "Please use unique_ptr member to make deletion automatic.",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 12
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a09b4c1_d1d45269",
+        "filename": "src/register-configuration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "Can we name it IsAllocatableGeneralRegister?\nNote that there already exists IsAllocatableGeneralCode predicate.",
+      "range": {
+        "startLine": 138,
+        "startChar": 7,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0808b32c_91e130dc",
+        "filename": "src/x64/interface-descriptors-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-22T12:04:38Z",
+      "side": 1,
+      "message": "Can we name this default_stub_registers directly?",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "6c8161c4080cfb4d04699e50e0af344de2c3a2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
