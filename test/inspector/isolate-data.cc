@@ -332,6 +332,17 @@ bool IsolateData::formatAccessorsAsProperties(v8::Local<v8::Value> object) {
       .FromMaybe(false);
 }
 
+bool IsolateData::isInspectableHeapObject(v8::Local<v8::Object> object) {
+  v8::Isolate* isolate = v8::Isolate::GetCurrent();
+  v8::Local<v8::Context> context = isolate->GetCurrentContext();
+  v8::Local<v8::Private> shouldFormatAccessorsPrivate = v8::Private::ForApi(
+      isolate, v8::String::NewFromUtf8(isolate, "notInspectable",
+                                       v8::NewStringType::kNormal)
+                   .ToLocalChecked());
+  return !object->HasPrivate(context, shouldFormatAccessorsPrivate)
+              .FromMaybe(false);
+}
+
 v8::Local<v8::Context> IsolateData::ensureDefaultContextInGroup(
     int context_group_id) {
   return GetContext(context_group_id);
