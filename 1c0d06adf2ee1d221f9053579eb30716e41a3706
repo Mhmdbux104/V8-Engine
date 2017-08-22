@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "4c13bce1_30b1f2e2",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-22T08:36:20Z",
+      "side": 1,
+      "message": "You certainly don\u0027t need a HandleScope. I\u0027m not sure about ENTER_V8_..., its VMState thing has to do with logging/profiling. Maybe Adam knows where this is expected and where not? Some of the functions above and below don\u0027t use it.",
+      "parentUuid": "77ae6110_b0a0d4b9",
+      "revId": "1c0d06adf2ee1d221f9053579eb30716e41a3706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd278c20_8062dfd0",
         "filename": "src/api.cc",
         "patchSetId": 5
