@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0b37a8d9_09218a7b",
+        "filename": "src/d8-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T09:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "653740f8_cdda410e",
+      "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "976f17bd_3e7ab802",
         "filename": "src/d8-posix.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d21950f_dcf42de7",
+        "filename": "src/d8-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T09:52:59Z",
+      "side": 1,
+      "message": "Oh, I like that, I can even make it a uint32_t directly. Seems obvious in retrospect.\n\nIn fact, I\u0027ve simplified this entire loop since I can write into chars directly rather than into an intermediate buffer. Too much use of muscle memory when writing a recv loop, not enough brain.",
+      "parentUuid": "976f17bd_3e7ab802",
+      "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +115,54 @@
       "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08b9da5e_7d2ac87b",
+        "filename": "src/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2724,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T09:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "181e3c58_af8b0ab4",
+      "range": {
+        "startLine": 2724,
+        "startChar": 35,
+        "endLine": 2724,
+        "endChar": 48
+      },
+      "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3917a657_40ce89cc",
+        "filename": "src/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2724,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T09:52:59Z",
+      "side": 1,
+      "message": "Done, though I added a TODO for myself that this could be implemented on windows too.",
+      "parentUuid": "338e2801_e4395d37",
+      "range": {
+        "startLine": 2724,
+        "startChar": 3,
+        "endLine": 2724,
+        "endChar": 9
+      },
+      "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
