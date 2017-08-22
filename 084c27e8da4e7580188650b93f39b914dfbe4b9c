@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1671b6b1_cea99d3c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-22T09:41:25Z",
+      "side": 1,
+      "message": "None of these stores require a write barrier, even if the allocation happens to be in lo-space.",
+      "revId": "084c27e8da4e7580188650b93f39b914dfbe4b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
