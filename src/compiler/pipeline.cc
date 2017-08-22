@@ -1956,8 +1956,19 @@ bool PipelineImpl::ScheduleAndSelectInstructions(Linkage* linkage,
   bool run_verifier = FLAG_turbo_verify_allocation;
 
   // Allocate registers.
-  AllocateRegisters(RegisterConfiguration::Default(), call_descriptor,
-                    run_verifier);
+  {
+    auto registers = call_descriptor->AllocatableRegisters();
+    if (registers != 0) {
+      DCHECK(NumRegs(registers) > 0);
+      std::unique_ptr<const RegisterConfiguration> config;
+      config.reset(RegisterConfiguration::CustomGeneralRegisters(registers));
+      AllocateRegisters(config.get(), call_descriptor, run_verifier);
+    } else {
+      AllocateRegisters(RegisterConfiguration::Default(), call_descriptor,
+                        run_verifier);
+    }
+  }
+
   Run<FrameElisionPhase>();
   if (data->compilation_failed()) {
     info()->AbortOptimization(kNotEnoughVirtualRegistersRegalloc);
