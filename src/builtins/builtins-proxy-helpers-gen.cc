@@ -47,8 +47,8 @@ TF_BUILTIN(ProxyGetProperty, ProxyAssembler) {
                              handler, target, name, receiver);
   // 9. Let targetDesc be ? target.[[GetOwnProperty]](P).
   Label return_result(this);
-  CheckGetTrapResult(context, target, proxy, name, trap_result, &return_result,
-                     &no_target_desc);
+  CheckGetSetTrapResult(context, target, proxy, name, trap_result,
+                        &return_result, &no_target_desc);
 
   BIND(&return_result);
   {
@@ -59,7 +59,7 @@ TF_BUILTIN(ProxyGetProperty, ProxyAssembler) {
   BIND(&no_target_desc);
   {
     CSA_ASSERT(this, IsJSReceiver(target));
-    CallRuntime(Runtime::kCheckProxyGetTrapResult, context, name, target,
+    CallRuntime(Runtime::kCheckProxyGetSetTrapResult, context, name, target,
                 trap_result);
     Return(trap_result);
   }
@@ -67,6 +67,7 @@ TF_BUILTIN(ProxyGetProperty, ProxyAssembler) {
   BIND(&trap_undefined);
   {
     // 7.a. Return ? target.[[Get]](P, Receiver).
+    // TODO(mslekova): Introduce GetPropertyWithReceiver stub
     Return(CallRuntime(Runtime::kGetPropertyWithReceiver, context, target, name,
                        receiver));
   }
@@ -81,10 +82,109 @@ TF_BUILTIN(ProxyGetProperty, ProxyAssembler) {
   }
 }
 
-void ProxyAssembler::CheckGetTrapResult(Node* context, Node* target,
-                                        Node* proxy, Node* name,
-                                        Node* trap_result, Label* check_passed,
-                                        Label* if_bailout) {
+TF_BUILTIN(ProxySetProperty, ProxyAssembler) {
+  Node* context = Parameter(Descriptor::kContext);
+  Node* proxy = Parameter(Descriptor::kProxy);
+  Node* name = Parameter(Descriptor::kName);
+  Node* value = Parameter(Descriptor::kValue);
+  Node* receiver = Parameter(Descriptor::kReceiverValue);
+  Node* language_mode = Parameter(Descriptor::kLanguageMode);
+
+  CSA_ASSERT(this, IsJSProxy(proxy));
+
+  // 1. Assert: IsPropertyKey(P) is true.
+  CSA_ASSERT(this, IsName(name));
+
+  Label throw_proxy_handler_revoked(this, Label::kDeferred),
+      trap_undefined(this), no_target_desc(this, Label::kDeferred),
+      trap_not_callable(this, Label::kDeferred),
+      return_false(this, Label::kDeferred), continue_checks(this),
+      return_true(this);
+
+  // 2. Let handler be O.[[ProxyHandler]].
+  Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
+
+  // 3. If handler is null, throw a TypeError exception.
+  GotoIf(IsNull(handler), &throw_proxy_handler_revoked);
+
+  // 4. Assert: Type(handler) is Object.
+  CSA_ASSERT(this, IsJSReceiver(handler));
+
+  // 5. Let target be O.[[ProxyTarget]].
+  Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
+
+  // 6. Let trap be ? GetMethod(handler, "set").
+  // 7. If trap is undefined, then (see 7.a below).
+  Handle<Name> trap_name = factory()->set_string();
+  Node* trap = GetMethod(context, handler, trap_name, &trap_undefined);
+
+  GotoIf(TaggedIsSmi(trap), &trap_not_callable);
+  GotoIfNot(IsCallable(trap), &trap_not_callable);
+
+  // 8. Let booleanTrapResult be ToBoolean(? Call(trap, handler,
+  // « target, P, V, Receiver »)).
+  // 9. If booleanTrapResult is false, return false.
+  BranchIfToBooleanIsTrue(CallJS(CodeFactory::Call(isolate()), context, trap,
+                                 handler, target, name, value, receiver),
+                          &continue_checks, &return_false);
+
+  BIND(&continue_checks);
+  {
+    // 9. Let targetDesc be ? target.[[GetOwnProperty]](P).
+    Label return_result(this);
+    CheckGetSetTrapResult(context, target, proxy, name, value, &return_true,
+                          &no_target_desc);
+  }
+
+  BIND(&return_false);
+  {
+    Label if_return(this), if_throw(this, Label::kDeferred);
+    Branch(SmiEqual(language_mode, SmiConstant(1)), &if_throw, &if_return);
+
+    BIND(&if_throw);
+    ThrowTypeError(context, MessageTemplate::kProxyTrapReturnedFalsishFor,
+                   StringConstant("set"), name);
+
+    BIND(&if_return);
+    Return(FalseConstant());
+  }
+
+  // 12. Return true.
+  BIND(&return_true);
+  Return(TrueConstant());
+
+  BIND(&no_target_desc);
+  {
+    CSA_ASSERT(this, IsJSReceiver(target));
+    CallRuntime(Runtime::kCheckProxyGetSetTrapResult, context, name, target,
+                value);
+    Return(TrueConstant());
+  }
+
+  BIND(&trap_undefined);
+  {
+    // 7.a. Return ? target.[[Set]](P, V, Receiver).
+    // TODO(mslekova): Introduce SetPropertyWithReceiver stub
+    CallRuntime(Runtime::kSetPropertyWithReceiver, context, target, name, value,
+                receiver, language_mode);
+    Return(value);
+  }
+
+  BIND(&throw_proxy_handler_revoked);
+  { ThrowTypeError(context, MessageTemplate::kProxyRevoked, "set"); }
+
+  BIND(&trap_not_callable);
+  {
+    ThrowTypeError(context, MessageTemplate::kPropertyNotFunction, trap,
+                   StringConstant("set"), receiver);
+  }
+}
+
+void ProxyAssembler::CheckGetSetTrapResult(Node* context, Node* target,
+                                           Node* proxy, Node* name,
+                                           Node* trap_result,
+                                           Label* check_passed,
+                                           Label* if_bailout) {
   Node* map = LoadMap(target);
   VARIABLE(var_value, MachineRepresentation::kTagged);
   VARIABLE(var_details, MachineRepresentation::kWord32);

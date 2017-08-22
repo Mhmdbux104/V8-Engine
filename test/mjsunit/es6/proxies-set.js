@@ -308,3 +308,23 @@ TestTrapReceiverArgument(strictReflectSet);
     }
   }
 })();
+
+
+function TestRecursiveProxy(mySet) {
+  var q = new Proxy({}, {});
+  var proxy = new Proxy(q, {
+    set: function(t, k, v) {
+      return Reflect.set(t, k, v);
+    }
+  });
+
+  for (var p of properties) {
+    assertTrueIf(mySet.returnsBool, mySet(proxy, p, 42));
+    assertSame(42, q[p]);
+  }
+};
+
+TestRecursiveProxy(sloppyDefaultSet);
+TestRecursiveProxy(sloppyReflectSet);
+TestRecursiveProxy(strictDefaultSet);
+TestRecursiveProxy(strictReflectSet);
