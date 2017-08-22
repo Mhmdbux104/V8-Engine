@@ -45,6 +45,30 @@
       "revId": "4c27134bc54e89c4a681d1a95d1418ac18055ba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e015d34_ed0ac6c2",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-22T05:41:42Z",
+      "side": 1,
+      "message": "Yup. Let\u0027s make this consistent with the ones above, and return pointers.",
+      "parentUuid": "1dd37d48_1bd68e84",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 13
+      },
+      "revId": "4c27134bc54e89c4a681d1a95d1418ac18055ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
