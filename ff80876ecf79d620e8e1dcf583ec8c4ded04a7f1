@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8bbcc00a_6bea7ec8",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-08-22T03:35:26Z",
+      "side": 1,
+      "message": "Awesome, that\u0027s what I hoped you would do.",
+      "parentUuid": "2c257d35_82039d67",
+      "range": {
+        "startLine": 530,
+        "startChar": 2,
+        "endLine": 530,
+        "endChar": 40
+      },
+      "revId": "ff80876ecf79d620e8e1dcf583ec8c4ded04a7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "580d30d0_abd3b818",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 1
