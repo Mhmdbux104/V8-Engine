@@ -98,12 +98,12 @@ class ExpressionClassifier {
         previous_(base->classifier_),
         zone_(base->impl()->zone()),
         non_patterns_to_rewrite_(base->impl()->GetNonPatternList()),
-        reported_errors_(base->impl()->GetReportedErrorList()),
+        // reported_errors_(base->impl()->GetReportedErrorList()),
         duplicate_finder_(duplicate_finder),
         invalid_productions_(0),
         function_properties_(0) {
     base->classifier_ = this;
-    reported_errors_begin_ = reported_errors_end_ = reported_errors_->length();
+    // reported_errors_begin_ = reported_errors_end_ = reported_errors_->length();
     non_pattern_begin_ = non_patterns_to_rewrite_->length();
   }
 
@@ -293,9 +293,9 @@ class ExpressionClassifier {
 
   void Accumulate(ExpressionClassifier* inner, unsigned productions,
                   bool merge_non_patterns = true) {
-    DCHECK_EQ(inner->reported_errors_, reported_errors_);
-    DCHECK_EQ(inner->reported_errors_begin_, reported_errors_end_);
-    DCHECK_EQ(inner->reported_errors_end_, reported_errors_->length());
+    // DCHECK_EQ(inner->reported_errors_, reported_errors_);
+    // DCHECK_EQ(inner->reported_errors_begin_, reported_errors_end_);
+    // DCHECK_EQ(inner->reported_errors_end_, reported_errors_->length());
     DCHECK_EQ(inner->non_patterns_to_rewrite_, non_patterns_to_rewrite_);
     DCHECK_LE(non_pattern_begin_, inner->non_pattern_begin_);
     DCHECK_LE(inner->non_pattern_begin_, non_patterns_to_rewrite_->length());
@@ -328,54 +328,54 @@ class ExpressionClassifier {
       // to copy what's necessary.
       if (errors != 0 || copy_BP_to_AFP) {
         invalid_productions_ |= errors;
-        int binding_pattern_index = inner->reported_errors_end_;
-        for (int i = inner->reported_errors_begin_;
-             i < inner->reported_errors_end_; i++) {
-          int k = reported_errors_->at(i).kind;
-          if (errors & (1 << k)) Copy(i);
-          // Check if it's a BP error that has to be copied to an AFP error.
-          if (k == kBindingPatternProduction && copy_BP_to_AFP) {
-            if (reported_errors_end_ <= i) {
-              // If the BP error itself has not already been copied,
-              // copy it now and change it to an AFP error.
-              Copy(i);
-              reported_errors_->at(reported_errors_end_-1).kind =
-                  kArrowFormalParametersProduction;
-            } else {
-              // Otherwise, if the BP error was already copied, keep its
-              // position and wait until the end of the traversal.
-              DCHECK_EQ(reported_errors_end_, i+1);
-              binding_pattern_index = i;
-            }
-          }
-        }
-        // Do we still have to copy the BP error to an AFP error?
-        if (binding_pattern_index < inner->reported_errors_end_) {
-          // If there's still unused space in the list of the inner
-          // classifier, copy it there, otherwise add it to the end
-          // of the list.
-          if (reported_errors_end_ < inner->reported_errors_end_)
-            Copy(binding_pattern_index);
-          else
-            Add(reported_errors_->at(binding_pattern_index));
-          reported_errors_->at(reported_errors_end_-1).kind =
-              kArrowFormalParametersProduction;
-        }
+        // int binding_pattern_index = inner->reported_errors_end_;
+        // for (int i = inner->reported_errors_begin_;
+        //      i < inner->reported_errors_end_; i++) {
+        //   int k = reported_errors_->at(i).kind;
+        //   if (errors & (1 << k)) Copy(i);
+        //   // Check if it's a BP error that has to be copied to an AFP error.
+        //   if (k == kBindingPatternProduction && copy_BP_to_AFP) {
+        //     if (reported_errors_end_ <= i) {
+        //       // If the BP error itself has not already been copied,
+        //       // copy it now and change it to an AFP error.
+        //       Copy(i);
+        //       reported_errors_->at(reported_errors_end_-1).kind =
+        //           kArrowFormalParametersProduction;
+        //     } else {
+        //       // Otherwise, if the BP error was already copied, keep its
+        //       // position and wait until the end of the traversal.
+        //       DCHECK_EQ(reported_errors_end_, i+1);
+        //       binding_pattern_index = i;
+        //     }
+        //   }
+        // }
+        // // Do we still have to copy the BP error to an AFP error?
+        // if (binding_pattern_index < inner->reported_errors_end_) {
+        //   // If there's still unused space in the list of the inner
+        //   // classifier, copy it there, otherwise add it to the end
+        //   // of the list.
+        //   if (reported_errors_end_ < inner->reported_errors_end_)
+        //     Copy(binding_pattern_index);
+        //   else
+        //     Add(reported_errors_->at(binding_pattern_index));
+        //   reported_errors_->at(reported_errors_end_-1).kind =
+        //       kArrowFormalParametersProduction;
+        // }
       }
     }
-    reported_errors_->Rewind(reported_errors_end_);
-    inner->reported_errors_begin_ = inner->reported_errors_end_ =
-        reported_errors_end_;
+    // reported_errors_->Rewind(reported_errors_end_);
+    // inner->reported_errors_begin_ = inner->reported_errors_end_ =
+    //     reported_errors_end_;
   }
 
   V8_INLINE int GetNonPatternBegin() const { return non_pattern_begin_; }
 
   V8_INLINE void Discard() {
-    if (reported_errors_end_ == reported_errors_->length()) {
-      reported_errors_->Rewind(reported_errors_begin_);
-      reported_errors_end_ = reported_errors_begin_;
-    }
-    DCHECK_EQ(reported_errors_begin_, reported_errors_end_);
+    // if (reported_errors_end_ == reported_errors_->length()) {
+    //   reported_errors_->Rewind(reported_errors_begin_);
+    //   reported_errors_end_ = reported_errors_begin_;
+    // }
+    // DCHECK_EQ(reported_errors_begin_, reported_errors_end_);
     DCHECK_LE(non_pattern_begin_, non_patterns_to_rewrite_->length());
     non_patterns_to_rewrite_->Rewind(non_pattern_begin_);
   }
@@ -384,13 +384,13 @@ class ExpressionClassifier {
 
  private:
   V8_INLINE const Error& reported_error(ErrorKind kind) const {
-    if (invalid_productions_ & (1 << kind)) {
-      for (int i = reported_errors_begin_; i < reported_errors_end_; i++) {
-        if (reported_errors_->at(i).kind == kind)
-          return reported_errors_->at(i);
-      }
-      UNREACHABLE();
-    }
+    // if (invalid_productions_ & (1 << kind)) {
+    //   for (int i = reported_errors_begin_; i < reported_errors_end_; i++) {
+    //     if (reported_errors_->at(i).kind == kind)
+    //       return reported_errors_->at(i);
+    //   }
+    //   UNREACHABLE();
+    // }
     // We should only be looking for an error when we know that one has
     // been reported.  But we're not...  So this is to make sure we have
     // the same behaviour.
@@ -404,9 +404,9 @@ class ExpressionClassifier {
   // Adds e to the end of the list of reported errors for this classifier.
   // It is expected that this classifier is the last one in the stack.
   V8_INLINE void Add(const Error& e) {
-    DCHECK_EQ(reported_errors_end_, reported_errors_->length());
-    reported_errors_->Add(e, zone_);
-    reported_errors_end_++;
+    // DCHECK_EQ(reported_errors_end_, reported_errors_->length());
+    // reported_errors_->Add(e, zone_);
+    // reported_errors_end_++;
   }
 
   // Copies the error at position i of the list of reported errors, so that
@@ -415,17 +415,17 @@ class ExpressionClassifier {
   // in an inner classifier) or it could be an existing error (in case a
   // copy is needed).
   V8_INLINE void Copy(int i) {
-    DCHECK_LT(i, reported_errors_->length());
-    if (reported_errors_end_ != i)
-      reported_errors_->at(reported_errors_end_) = reported_errors_->at(i);
-    reported_errors_end_++;
+    // DCHECK_LT(i, reported_errors_->length());
+    // if (reported_errors_end_ != i)
+    //   reported_errors_->at(reported_errors_end_) = reported_errors_->at(i);
+    // reported_errors_end_++;
   }
 
   typename Types::Base* base_;
   ExpressionClassifier* previous_;
   Zone* zone_;
   ZoneList<typename Types::Expression>* non_patterns_to_rewrite_;
-  ZoneList<Error>* reported_errors_;
+  // ZoneList<Error>* reported_errors_;
   DuplicateFinder* duplicate_finder_;
   // The uint16_t for non_pattern_begin_ will not be enough in the case,
   // e.g., of an array literal containing more than 64K inner array
@@ -443,8 +443,8 @@ class ExpressionClassifier {
   // var N=65536; eval("var x;" + "x=".repeat(N) + "42");
   // This should not be a problem, as such things currently fail with a
   // stack overflow while parsing.
-  uint16_t reported_errors_begin_;
-  uint16_t reported_errors_end_;
+  // uint16_t reported_errors_begin_;
+  // uint16_t reported_errors_end_;
 
   DISALLOW_COPY_AND_ASSIGN(ExpressionClassifier);
 };
