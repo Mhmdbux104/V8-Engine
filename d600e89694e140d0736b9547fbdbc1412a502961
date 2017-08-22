@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "653740f8_cdda410e",
+        "filename": "src/d8-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T09:25:01Z",
+      "side": 1,
+      "message": "Print the negative length (then we can use it as error codes)?",
+      "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976f17bd_3e7ab802",
+        "filename": "src/d8-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T09:25:01Z",
+      "side": 1,
+      "message": "Any reason to not just have a 4byte buffer for the file length, then receive the rest directly into chars?",
+      "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "181e3c58_af8b0ab4",
+        "filename": "src/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2724,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T09:25:01Z",
+      "side": 1,
+      "message": "nit - read-from-tcp-port\u003d and the same for the variables.",
+      "range": {
+        "startLine": 2724,
+        "startChar": 35,
+        "endLine": 2724,
+        "endChar": 48
+      },
+      "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "338e2801_e4395d37",
+        "filename": "src/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2724,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T09:25:01Z",
+      "side": 1,
+      "message": "Could you ifdef this for posix only",
+      "range": {
+        "startLine": 2724,
+        "startChar": 3,
+        "endLine": 2724,
+        "endChar": 9
+      },
+      "revId": "d600e89694e140d0736b9547fbdbc1412a502961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
