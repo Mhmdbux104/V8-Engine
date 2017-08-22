@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --icu-timezone-data
 // Environment Variables: TZ=Australia/Lord_Howe LC_ALL=en
 
 assertEquals(
