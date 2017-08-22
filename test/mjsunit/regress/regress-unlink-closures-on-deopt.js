@@ -25,7 +25,6 @@ g2({ f : 2});
 g1({ f : 1});
 g2({ f : 2});
 g1({});
-
 assertUnoptimized(g1);
 
 // Deoptimization of g1 should also deoptimize g2 because they should share
