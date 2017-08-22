@@ -41,8 +41,9 @@ class MetadataLock {
   void operator=(const MetadataLock&) = delete;
 };
 
-#if V8_TRAP_HANDLER_SUPPORTED
+#if V8_OS_LINUX
 void HandleSignal(int signum, siginfo_t* info, void* context);
+bool RegisterDefaultSignalHandler();
 #endif
 
 // To enable constant time registration of handler data, we keep a free list of
