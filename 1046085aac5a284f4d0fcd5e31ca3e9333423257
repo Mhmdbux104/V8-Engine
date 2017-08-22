@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ff66758_ccc699c6",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5da68e9_5c60085f",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab3362bc_0c789b60",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261e35a6_cc2c8eca",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab3362bc_0c789b60",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "73ae112e_5679b06f",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "Done, inlined Smi and IntPtr constants.  Undefined ended up in 0 arguments case block.",
+      "parentUuid": "f4ddc938_d584be63",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "182f07dd_3439a962",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574a823f_f9b15130",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "182f07dd_3439a962",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "43ddd0ec_5014042e",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af3151ba_fb9ee4d5",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c68c6399_175ef81f",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3dc060a_6d0b656e",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c68c6399_175ef81f",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "b822fb3f_07416378",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1451de8b_46eba612",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24e1d572_9c9868d9",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 3
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "2cd20224_270ea18f",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "This cleaned things up quite nicely!  I separated the changes into 2 commits.  Patch set #4 adds the new Runtime::kStringIncludes, Patch set #5 changes CSA builtin to use the new runtime.\n\nAs for the trade-off of stub vs inlining, I haven\u0027t checked after my recent changes, but I think it was around 5-8% speed difference (with my limited perf script mentioned in the description)",
+      "parentUuid": "24e1d572_9c9868d9",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2c5660e_106802a2",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 3
@@ -152,6 +296,24 @@
       "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c83b5bf_404c5c55",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2c5660e_106802a2",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "48c2800d_b4c5158e",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "\u003e See the previous comment. I wonder how much the builtin call vs. inlining affects performance.\n\nI need to recheck, but was 5-8% before latest changes.",
+      "parentUuid": "03d6ae6a_a4218a99",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd274a48_9ad2133b",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 3
@@ -201,6 +381,24 @@
       "writtenOn": "2017-08-21T09:09:35Z",
       "side": 1,
       "message": "This isn\u0027t completely correct because Runtime::kStringIndexOf throws if receiver is null/undefined, and assumes a method name of \u0027S.p.indexOf\u0027.\n\nI\u0027d suggest adding Runtime::kStringIncludes, refactoring null/undefined handling into the runtime methods, and asserting receiver !\u003d null/undefined in String::IndexOf.\n\nPlease add a test case to cover this.",
+      "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "307eb5c1_e9618258",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-08-22T14:41:38Z",
+      "side": 1,
+      "message": "Yup, see patch set #4 for the new runtime (essentially copy/pasted from previous CPP builtin).\n\nShould these test cases live in test-run-intrinsics.cc?",
+      "parentUuid": "dd274a48_9ad2133b",
       "revId": "1046085aac5a284f4d0fcd5e31ca3e9333423257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
