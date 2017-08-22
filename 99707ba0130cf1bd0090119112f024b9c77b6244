@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00788a4f_b96a6f62",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6354,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-22T20:41:02Z",
+      "side": 1,
+      "message": "This is already a mask argument, could you just pass JSReceiver::kHashMask here? And if you do that, I don\u0027t think you even need the loop, since there\u0027s one like it inside GenerateIdentityHash().",
+      "range": {
+        "startLine": 6354,
+        "startChar": 41,
+        "endLine": 6354,
+        "endChar": 55
+      },
+      "revId": "99707ba0130cf1bd0090119112f024b9c77b6244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
