@@ -16,6 +16,24 @@
       "revId": "a9c4ef7aba5e72aa342839e6aac0d24478051408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd52b3f_b063b88b",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-08-22T20:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4219676a_99da7b59",
+      "revId": "a9c4ef7aba5e72aa342839e6aac0d24478051408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
