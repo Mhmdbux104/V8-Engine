@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "7b2a0cae_a75926c6",
+        "filename": "tools/adb-d8.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T14:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b61750_2a11157b",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "revId": "0310fdcc9bcbc7baad19807150eef490a7e6ee32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e00b522_efe150a4",
         "filename": "tools/adb-d8.sh",
         "patchSetId": 3

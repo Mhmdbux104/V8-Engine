@@ -22,6 +22,30 @@
       "revId": "42dc5784f6b86ec5c6d2754d3b32041a359f75a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6542d23b_0cd6ab3e",
+        "filename": "tools/adb-d8.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-22T14:27:05Z",
+      "side": 1,
+      "message": "Not yet, because it simply reassigns the port, but it would cause errors if you ran two of these in parallel.",
+      "parentUuid": "e0ade742_c4bda27b",
+      "range": {
+        "startLine": 147,
+        "startChar": 21,
+        "endLine": 147,
+        "endChar": 56
+      },
+      "revId": "42dc5784f6b86ec5c6d2754d3b32041a359f75a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
