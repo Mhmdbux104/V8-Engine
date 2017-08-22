@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdb926d3_22efd9aa",
+        "filename": "src/snapshot/natives-external.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-22T10:20:58Z",
+      "side": 1,
+      "message": "This would be a nice spot for in-place construction / emplace_back :) Doesn\u0027t matter much though, up to you.",
+      "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4101104_89037887",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-22T10:20:58Z",
+      "side": 1,
+      "message": "Another tiny nit here and below: std::vector has empty().",
+      "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f6485f4_54ebfea1",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-22T10:20:58Z",
+      "side": 1,
+      "message": "Nit: same here.",
+      "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ad958b_71e7491d",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-22T10:20:58Z",
+      "side": 1,
+      "message": "Interesting, I didn\u0027t know that clear keeps the backing store.",
+      "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
