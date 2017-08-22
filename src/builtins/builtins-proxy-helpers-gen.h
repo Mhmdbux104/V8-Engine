@@ -26,10 +26,14 @@ class ProxyAssembler : public CodeStubAssembler {
   Node* ProxyGetProperty(Node* context, Node* proxy, Node* name,
                          Node* receiver);
 
+  // ES6 section 9.5.9[[Set]] ( P, V, Receiver )
+  Node* ProxySetProperty(Node* context, Node* proxy, Node* name, Node* value,
+                         Node* receiver);
+
  protected:
-  void CheckGetTrapResult(Node* context, Node* target, Node* proxy, Node* name,
-                          Node* trap_result, Label* if_not_found,
-                          Label* if_bailout);
+  void CheckGetSetTrapResult(Node* context, Node* target, Node* proxy,
+                             Node* name, Node* trap_result, Label* if_not_found,
+                             Label* if_bailout);
 };
 
 }  // namespace internal

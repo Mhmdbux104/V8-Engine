@@ -115,6 +115,9 @@ class AccessorAssembler : public CodeStubAssembler {
   void StoreIC(const StoreICParameters* p, LanguageMode language_mode);
   void KeyedStoreIC(const StoreICParameters* p, LanguageMode language_mode);
 
+  void HandlePrivateSymbolStore(const StoreICParameters* p,
+                                LanguageMode language_mode);
+
   // IC dispatcher behavior.
 
   // Checks monomorphic case. Returns {feedback} entry of the vector.
