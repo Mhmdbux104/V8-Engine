@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97903869_3fa66b2b",
+        "filename": "src/asmjs/asm-scanner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd37933_3dd03d4d",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "c2d068558dc6c5d9fc72d0d8908d9af76f763d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce46bc90_8f9d20d2",
         "filename": "src/asmjs/asm-scanner.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-22T08:08:30Z",
       "side": 1,
       "message": "nit: Probably should be marked \"explicit\", I wonder why the presubmit checks didn\u0027t catch this. Any idea?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "c2d068558dc6c5d9fc72d0d8908d9af76f763d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0767728_4e4f3f21",
+        "filename": "src/asmjs/asm-scanner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-22T10:54:16Z",
+      "side": 1,
+      "message": "No idea why this didn\u0027t get caught, weird. I tried removing explicit from other constructors (e.g., Interpreter(...), and those do get caught. Very strange. Done now.",
+      "parentUuid": "ce46bc90_8f9d20d2",
       "range": {
         "startLine": 34,
         "startChar": 2,
