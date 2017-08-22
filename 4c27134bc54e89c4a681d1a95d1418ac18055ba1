@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec74e5b4_048ada8c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4563,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-22T08:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cef8cb3_4711b144",
+      "range": {
+        "startLine": 4563,
+        "startChar": 57,
+        "endLine": 4563,
+        "endChar": 70
+      },
+      "revId": "4c27134bc54e89c4a681d1a95d1418ac18055ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dd37d48_1bd68e84",
         "filename": "src/snapshot/deserializer.h",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "4c27134bc54e89c4a681d1a95d1418ac18055ba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77fd5d1_d0314cf6",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-22T08:08:57Z",
+      "side": 1,
+      "message": "Let\u0027s make them return const refs then. And mark them const also. Consts for everybody!!",
+      "parentUuid": "4e015d34_ed0ac6c2",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 13
+      },
+      "revId": "4c27134bc54e89c4a681d1a95d1418ac18055ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
