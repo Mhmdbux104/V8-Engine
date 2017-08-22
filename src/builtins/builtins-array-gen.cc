@@ -543,7 +543,16 @@ class ArrayBuiltinCodeStubAssembler : public CodeStubAssembler {
 
       Label done_element(this, &to_);
       // a. Let Pk be ToString(k).
-      Node* p_k = ToString(context(), k());
+      // We never have to perform a ToString conversion for Smi keys has they
+      // are guaranteed to be stored as elements. We easily hit this case when
+      // using any iteration builtin on a dictionary elements Array.
+      VARIABLE(p_k, MachineRepresentation::kTagged, k());
+      {
+        Label continue_with_key(this);
+        GotoIf(TaggedIsSmi(p_k.value()), &continue_with_key);
+        p_k.Bind(ToString(context(), p_k.value()));
+        BIND(&continue_with_key);
+      }
 
       // b. Let kPresent be HasProperty(O, Pk).
       // c. ReturnIfAbrupt(kPresent).
