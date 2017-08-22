@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dd37933_3dd03d4d",
+        "filename": "src/asmjs/asm-scanner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-22T08:08:30Z",
+      "side": 1,
+      "message": "This no longer applies, I think we can completely drop the destructor now (both this definition and the declaration in the header).",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "c2d068558dc6c5d9fc72d0d8908d9af76f763d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce46bc90_8f9d20d2",
+        "filename": "src/asmjs/asm-scanner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-22T08:08:30Z",
+      "side": 1,
+      "message": "nit: Probably should be marked \"explicit\", I wonder why the presubmit checks didn\u0027t catch this. Any idea?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "c2d068558dc6c5d9fc72d0d8908d9af76f763d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
