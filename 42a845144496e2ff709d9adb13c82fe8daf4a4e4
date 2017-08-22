@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74b91b0a_ade9f8f7",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2017-08-22T11:33:11Z",
+      "side": 1,
+      "message": "Why does this hold? Don\u0027t these two numbers come from different ICs?",
+      "revId": "42a845144496e2ff709d9adb13c82fe8daf4a4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
