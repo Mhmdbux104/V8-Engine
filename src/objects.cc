@@ -6349,12 +6349,11 @@ Smi* JSObject::GetOrCreateIdentityHash(Isolate* isolate) {
     return Smi::cast(hash_obj);
   }
 
-  int hash;
+  int masked_hash;
   do {
-    hash = isolate->GenerateIdentityHash(Smi::kMaxValue);
-  } while (hash == PropertyArray::kNoHashSentinel);
+    masked_hash = isolate->GenerateIdentityHash(JSReceiver::kHashMask);
+  } while (masked_hash == PropertyArray::kNoHashSentinel);
 
-  int masked_hash = hash & JSReceiver::kHashMask;
   SetIdentityHash(masked_hash);
   return Smi::FromInt(masked_hash);
 }
