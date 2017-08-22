@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fecb128_2eed2b5f",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-22T15:10:51Z",
+      "side": 1,
+      "message": "Nit: comment seems incomplete?",
+      "revId": "d3aec2856b65038e8ef77eac41825e01725105da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6919a748_6dbe3b8b",
+        "filename": "src/builtins/builtins-string-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-22T15:10:51Z",
+      "side": 1,
+      "message": "Nit: Just SearchVariant, and these could be protected (vs. public).",
+      "revId": "d3aec2856b65038e8ef77eac41825e01725105da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
