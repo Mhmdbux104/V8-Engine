@@ -599,7 +599,7 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
   Handle<FixedArray> code_table =
       factory->NewFixedArray(static_cast<int>(code_table_size), TENURED);
   // Initialize the code table.
-  for (int i = 0, e = code_table->length(); i < e; ++i) {
+  for (int i = 0, e = module_->num_imported_functions; i < e; ++i) {
     code_table->set(i, *init_builtin);
   }
 
@@ -2101,7 +2101,9 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
     int code_table_size = static_cast<int>(module_->functions.size() +
                                            module_->num_exported_functions);
     job_->code_table_ = factory->NewFixedArray(code_table_size, TENURED);
-
+    for (int i = 0, e = module_->num_imported_functions; i < e; ++i) {
+      job_->code_table_->set(i, *illegal_builtin);
+    }
     // Transfer ownership of the {WasmModule} to the {ModuleCompiler}, but
     // keep a pointer.
     WasmModule* module = module_.get();
@@ -2262,11 +2264,13 @@ class AsyncCompileJob::FinishCompile : public CompileStep {
     TRACE_COMPILE("(5b) Finish compile...\n");
     HandleScope scope(job_->isolate_);
     // At this point, compilation has completed. Update the code table.
-    for (int i = FLAG_skip_compiling_wasm_funcs,
-             e = job_->code_table_->length();
+    for (int i = FLAG_skip_compiling_wasm_funcs +
+                 job_->module_env_->module->num_imported_functions,
+             e = job_->code_table_->length() -
+                 job_->module_env_->module->num_exported_functions;
          i < e; ++i) {
       Object* val = job_->code_table_->get(i);
-      if (val->IsCode()) RecordStats(Code::cast(val), job_->counters());
+      RecordStats(Code::cast(val), job_->counters());
     }
 
     // Create heap objects for script and module bytes to be stored in the
