@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "205cbe9e_75a4a6a5",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-23T09:13:04Z",
+      "side": 1,
+      "message": "Good that we still have 7 different versions left, so it won\u0027t get boring :)",
+      "range": {
+        "startLine": 235,
+        "startChar": 7,
+        "endLine": 235,
+        "endChar": 30
+      },
+      "revId": "5746c54802dd2146443360f32500df6f01b045fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
