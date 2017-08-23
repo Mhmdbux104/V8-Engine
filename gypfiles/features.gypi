@@ -76,6 +76,15 @@
 
     # Temporary flag to allow embedders to update their microtasks scopes.
     'v8_check_microtasks_scopes_consistency%': 'false',
+
+    # Enable concurrent marking.
+    'conditions': [
+      ['v8_target_arch=="x64" or v8_target_arch=="ia32"', {
+        'v8_enable_concurrent_marking%': 1,
+      },{
+        'v8_enable_concurrent_marking%': 0,
+      }]
+    ],
   },
   'target_defaults': {
     'conditions': [
@@ -123,6 +132,9 @@
       }],
       ['v8_check_microtasks_scopes_consistency=="true"', {
         'defines': ['V8_CHECK_MICROTASKS_SCOPES_CONSISTENCY',],
+      }],
+      ['v8_enable_concurrent_marking==1', {
+        'defines': ['V8_CONCURRENT_MARKING',],
       }],
     ],  # conditions
     'configurations': {
