@@ -308,3 +308,40 @@ TestTrapReceiverArgument(strictReflectSet);
     }
   }
 })();
+
+
+function TestTargetProxy(mySet) {
+  var q = new Proxy({}, {});
+  var proxy = new Proxy(q, {
+    set: function(t, k, v) {
+      return Reflect.set(t, k, v);
+    }
+  });
+
+  for (var p of properties) {
+    assertTrueIf(mySet.returnsBool, mySet(proxy, p, 42));
+    assertSame(42, q[p]);
+  }
+};
+
+TestTargetProxy(sloppyDefaultSet);
+TestTargetProxy(sloppyReflectSet);
+TestTargetProxy(strictDefaultSet);
+TestTargetProxy(strictReflectSet);
+
+
+(function TestAccessorNoSet() {
+  var target = {
+  };
+  Object.defineProperty(target, 'prop', {
+    get: function() {
+      return 42;
+    },
+    configurable: false
+  })
+  var handler = {
+    set: function() { return true; }
+  }
+  var proxy = new Proxy(target, handler);
+  assertThrows(function() { proxy.prop = 0; }, TypeError);
+})();

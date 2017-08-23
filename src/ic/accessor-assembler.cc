@@ -2196,10 +2196,14 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p,
   VARIABLE(var_handler, MachineRepresentation::kTagged);
   Label if_handler(this, &var_handler), try_polymorphic(this, Label::kDeferred),
       try_megamorphic(this, Label::kDeferred),
-      try_uninitialized(this, Label::kDeferred), miss(this, Label::kDeferred);
+      try_uninitialized(this, Label::kDeferred), miss(this, Label::kDeferred),
+      if_proxy(this, Label::kDeferred);
 
   Node* receiver_map = LoadReceiverMap(p->receiver);
   GotoIf(IsDeprecatedMap(receiver_map), &miss);
+
+  Node* instance_type = LoadMapInstanceType(receiver_map);
+  GotoIf(Word32Equal(instance_type, Int32Constant(JS_PROXY_TYPE)), &if_proxy);
 
   // Check monomorphic case.
   Node* feedback =
@@ -2241,6 +2245,15 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p,
                  p->context, p->receiver, p->name, p->value, p->slot,
                  p->vector);
   }
+  BIND(&if_proxy);
+  {
+    Node* key = ToName(p->context, p->name);
+
+    TailCallBuiltin(
+        Builtins::kProxySetProperty, p->context, p->receiver, key, p->value,
+        p->receiver,
+        Word32ToParameter(Int32Constant(language_mode), SMI_PARAMETERS));
+  }
   BIND(&miss);
   {
     TailCallRuntime(Runtime::kStoreIC_Miss, p->context, p->value, p->slot,
@@ -2250,7 +2263,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p,
 
 void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p,
                                      LanguageMode language_mode) {
-  Label miss(this, Label::kDeferred);
+  Label miss(this, Label::kDeferred), if_proxy(this, Label::kDeferred);
   {
     VARIABLE(var_handler, MachineRepresentation::kTagged);
 
@@ -2261,6 +2274,9 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p,
 
     Node* receiver_map = LoadReceiverMap(p->receiver);
     GotoIf(IsDeprecatedMap(receiver_map), &miss);
+
+    Node* instance_type = LoadMapInstanceType(receiver_map);
+    GotoIf(Word32Equal(instance_type, Int32Constant(JS_PROXY_TYPE)), &if_proxy);
 
     // Check monomorphic case.
     Node* feedback =
@@ -2307,6 +2323,28 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p,
       HandlePolymorphicCase(receiver_map, array, &if_handler, &var_handler,
                             &miss, 1);
     }
+  }
+  BIND(&if_proxy);
+  {
+    VARIABLE(var_index, MachineType::PointerRepresentation());
+    VARIABLE(var_unique, MachineRepresentation::kTagged);
+
+    Label if_index(this), if_unique_name(this), if_notunique_name(this);
+
+    TryToName(p->name, &if_index, &var_index, &if_unique_name, &var_unique,
+              &miss);
+
+    BIND(&if_unique_name);
+    TailCallBuiltin(
+        Builtins::kProxySetProperty, p->context, p->receiver,
+        var_unique.value(), p->value, p->receiver,
+        Word32ToParameter(Int32Constant(language_mode), SMI_PARAMETERS));
+
+    BIND(&if_index);
+    TailCallRuntime(
+        Runtime::kSetProperty, p->context, p->receiver,
+        WordToParameter(var_index.value(), SMI_PARAMETERS), p->value,
+        Word32ToParameter(Int32Constant(language_mode), SMI_PARAMETERS));
   }
   BIND(&miss);
   {

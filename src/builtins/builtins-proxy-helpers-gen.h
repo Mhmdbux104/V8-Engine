@@ -23,13 +23,21 @@ class ProxyAssembler : public CodeStubAssembler {
   }
 
   // ES6 section 9.5.8 [[Get]] ( P, Receiver )
+  // name should not be an index.
   Node* ProxyGetProperty(Node* context, Node* proxy, Node* name,
                          Node* receiver);
 
+  // ES6 section 9.5.9 [[Set]] ( P, V, Receiver )
+  // name should not be an index.
+  Node* ProxySetProperty(Node* context, Node* proxy, Node* name, Node* value,
+                         Node* receiver);
+
  protected:
-  void CheckGetTrapResult(Node* context, Node* target, Node* proxy, Node* name,
-                          Node* trap_result, Label* if_not_found,
-                          Label* if_bailout);
+  void CheckGetSetTrapResult(Node* context, Node* target, Node* proxy,
+                             Node* name, Node* trap_result, Label* if_not_found,
+                             Label* if_bailout, bool get_or_set);
+
+  void HandlePrivateSymbolStore(Node* context, Node* language_mode);
 };
 
 }  // namespace internal
