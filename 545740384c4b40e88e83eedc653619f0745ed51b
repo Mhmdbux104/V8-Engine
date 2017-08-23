@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c36c5774_3170ea13",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4647,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-23T14:52:16Z",
+      "side": 1,
+      "message": "I find this predicate confusing now -- previously it was just \"is the code on this function an optimized code object\", but now it\u0027s halfway to \"will this optimized code run\", which is encroaching on HasOptimizedCode\u0027s territory (which is \"is optimized or will self-heal to optimized\"). Could we get rid of it entirely, and only use HasOptimizedCode (maybe rename to RunsOptimizedCode or similar)?",
+      "range": {
+        "startLine": 4647,
+        "startChar": 17,
+        "endLine": 4647,
+        "endChar": 28
+      },
+      "revId": "545740384c4b40e88e83eedc653619f0745ed51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb90088_620c70cb",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4654,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-23T14:52:16Z",
+      "side": 1,
+      "message": "might it be worth adding the same marked_for_deoptimization check to this predicate?",
+      "range": {
+        "startLine": 4654,
+        "startChar": 54,
+        "endLine": 4654,
+        "endChar": 72
+      },
+      "revId": "545740384c4b40e88e83eedc653619f0745ed51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
