@@ -626,7 +626,6 @@ RUNTIME_FUNCTION(Runtime_DebugPrint) {
   os << Brief(args[0]);
 #endif
   os << std::endl;
-
   return args[0];  // return TOS
 }
 
