@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80eeb4c8_cf587e31",
+        "filename": "src/builtins/builtins-proxy-helpers-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T09:04:20Z",
+      "side": 1,
+      "message": "Please introduce an \"enum AccessKind { kGet, kSet }\" (or something like that) instead of bool for better readability.\nWith such a parameter you can even rename the function to CheckTrapResult.",
+      "revId": "8d916585aa0263d0afedfe56f150ac1951319ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
