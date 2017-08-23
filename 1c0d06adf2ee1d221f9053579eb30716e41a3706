@@ -167,6 +167,24 @@
     },
     {
       "key": {
+        "uuid": "35c8a2bd_fa77b4d8",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-23T19:39:23Z",
+      "side": 1,
+      "message": "Asked Jochen for some guidance here, and he thinks it makes sense to keep using ENTER_V8_NO_SCRIPT_NO_EXCEPTION. At the least it\u0027ll cause a DCHECK failure if this function gets more complicated.",
+      "parentUuid": "c6f19735_b0128295",
+      "revId": "1c0d06adf2ee1d221f9053579eb30716e41a3706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd278c20_8062dfd0",
         "filename": "src/api.cc",
         "patchSetId": 5
