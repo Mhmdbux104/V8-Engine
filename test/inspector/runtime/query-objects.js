@@ -79,6 +79,26 @@ InspectorTest.runAsyncTestSuite([
       await queryObjects(session, objectId, 'Foo');
     }
     session.disconnect();
+  },
+
+  async function testNonInspectable() {
+    let contextGroup = new InspectorTest.ContextGroup();
+    let session = contextGroup.connect();
+    let Protocol = session.Protocol;
+
+    InspectorTest.log('Declare Foo & store it.');
+    Protocol.Runtime.evaluate({expression: 'function Foo(){}'});
+    let {result:{result:{objectId}}} = await Protocol.Runtime.evaluate({
+      expression: 'Foo'
+    });
+
+    InspectorTest.log('Create object using Foo.');
+    Protocol.Runtime.evaluate({expression: 'a = new Foo()'});
+    await queryObjects(session, objectId, 'Foo');
+    InspectorTest.log('Mark object as not inspectable.')
+    Protocol.Runtime.evaluate({expression: 'inspector.markObjectAsNotInspectable(a)'});
+    await queryObjects(session, objectId, 'Foo');
+    session.disconnect();
   }
 ]);
 
