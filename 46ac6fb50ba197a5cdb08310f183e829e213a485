@@ -577,6 +577,23 @@
     },
     {
       "key": {
+        "uuid": "d7d094c3_ef0272fc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T08:57:47Z",
+      "side": 1,
+      "message": "This check should not be here. Instead, the \"proxy\" case must be a encoded in data handler and the whole if_proxy block must be somewhere inside HandleStoreICHandlerCase. Just like you added a LoadHandler::kProxy.",
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32ef5adf_82c57596",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -606,6 +623,23 @@
       "side": 1,
       "message": "p-\u003ereceiver points to the JSObject",
       "parentUuid": "32ef5adf_82c57596",
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb48c4ce_eefb3835",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T08:57:47Z",
+      "side": 1,
+      "message": "Just SmiConstant(language_mode)",
       "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -644,6 +678,109 @@
       "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57d080bb_2a82aac0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T08:57:47Z",
+      "side": 1,
+      "message": "+1\n\nAnd please remove blocks around one liners given that git-cl-formatting removes extra line breaks.",
+      "parentUuid": "6c821371_9bd52487",
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f896c23f_1e7cc64a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T08:57:47Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a24fc2a_d5c3ef32",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T08:57:47Z",
+      "side": 1,
+      "message": "HandleStoreICHandlerCase has \"support_elements\" parameter depending on which you can generate proper code for if_proxy case inside StoreIC/KeyedStoreIC.\nSo this whole block must be a part of HandleStoreICHandlerCase.",
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c424d32f_351a3b3b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T08:57:47Z",
+      "side": 1,
+      "message": "SmiConstant(language_mode)",
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc41bcd_4016f273",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2353,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T08:57:47Z",
+      "side": 1,
+      "message": "SmiTag(var_index.value())",
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d8dd47_73cb7f73",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T08:57:47Z",
+      "side": 1,
+      "message": "SmiConstant(language_mode)",
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -691,6 +828,30 @@
       "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7f7f25c_16689a6b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-23T08:57:47Z",
+      "side": 1,
+      "message": "This should not be a run-time check, given that language_mode is a compile-time value.\n\nHowever, once you move this code to ProxySetProperty builtin it will remain a dynamic check unless you decide to generate two copies of this builtin - sloppy and strict. BTW, note that we already have two copies of store dispatchers: StoreIC/StoreICStrict and KeyedStoreIC/KeyedStoreICStrict. So I think at some point we will inline your stub to the dispatchers.",
+      "parentUuid": "bfef5b31_1bcf5c29",
+      "range": {
+        "startLine": 2371,
+        "startChar": 58,
+        "endLine": 2371,
+        "endChar": 59
+      },
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
