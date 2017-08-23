@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "953c7a75_b9df4c73",
+        "filename": "src/builtins/builtins-proxy-helpers-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-23T09:18:35Z",
+      "side": 1,
+      "message": "You\u0027re doing a TailCall to your ProxySetProperty in StoreIC. Hence ProxySetProperty should behave the same as other parts of StoreIC concerning return values. From what I can tell, StoreIC returns the stored value if it doesn\u0027t throw. So you can either change your ProxySetProperty as I suggested above or you can keep it as is and instead change the way it\u0027s used.\n\n(Whether or not it even matters which value is returned is a different question. It looks to me like Ignition doesn\u0027t care about the return value of StoreIC.)",
+      "parentUuid": "832e21f6_e65708af",
+      "range": {
+        "startLine": 149,
+        "startChar": 11,
+        "endLine": 149,
+        "endChar": 24
+      },
+      "revId": "46ac6fb50ba197a5cdb08310f183e829e213a485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17113b6c_d5240591",
         "filename": "src/builtins/builtins-proxy-helpers-gen.cc",
         "patchSetId": 2
