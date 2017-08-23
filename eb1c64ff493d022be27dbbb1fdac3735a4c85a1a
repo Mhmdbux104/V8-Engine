@@ -22,6 +22,30 @@
       "revId": "eb1c64ff493d022be27dbbb1fdac3735a4c85a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4df24e_008aaa94",
+        "filename": "src/register-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-08-23T09:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d2a0ca0_451a09ec",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 35
+      },
+      "revId": "eb1c64ff493d022be27dbbb1fdac3735a4c85a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
