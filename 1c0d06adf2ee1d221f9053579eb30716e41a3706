@@ -149,6 +149,24 @@
     },
     {
       "key": {
+        "uuid": "c6f19735_b0128295",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-23T17:25:21Z",
+      "side": 1,
+      "message": "I think we might as well leave out the ENTER_V8 as well: even if it\u0027s trying to trace timing, the overhead of the tracing is going to dwarf the actual work done.\n\nAnd as Georg says, you can definitely drop the HandleScope.",
+      "parentUuid": "4c13bce1_30b1f2e2",
+      "revId": "1c0d06adf2ee1d221f9053579eb30716e41a3706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd278c20_8062dfd0",
         "filename": "src/api.cc",
         "patchSetId": 5
