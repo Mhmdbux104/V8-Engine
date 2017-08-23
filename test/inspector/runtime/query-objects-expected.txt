@@ -7,7 +7,6 @@ Query objects with Foo constructor.
 Dump each object constructor name.
 [
     [0] : Foo
-    [1] : Foo
 ]
 Create object with class Foo.
 Query objects with Foo constructor.
@@ -15,7 +14,6 @@ Dump each object constructor name.
 [
     [0] : Foo
     [1] : Foo
-    [2] : Foo
 ]
 
 Running test: testDerivedNewClass
@@ -25,12 +23,10 @@ Query objects with Foo constructor.
 Dump each object constructor name.
 [
     [0] : Boo
-    [1] : Foo
 ]
 Query objects with Boo constructor.
 Dump each object constructor name.
 [
-    [0] : Boo
 ]
 Create object with class Foo
 Query objects with Foo constructor.
@@ -38,7 +34,6 @@ Dump each object constructor name.
 [
     [0] : Boo
     [1] : Foo
-    [2] : Foo
 ]
 Create object with class Boo
 Query objects with Foo constructor.
@@ -47,13 +42,11 @@ Dump each object constructor name.
     [0] : Boo
     [1] : Boo
     [2] : Foo
-    [3] : Foo
 ]
 Query objects with Boo constructor.
 Dump each object constructor name.
 [
     [0] : Boo
-    [1] : Boo
 ]
 
 Running test: testNewFunction
@@ -70,4 +63,18 @@ Dump each object constructor name.
 [
     [0] : Foo
     [1] : Foo
+]
+
+Running test: testNonInspectable
+Declare Foo & store it.
+Create object using Foo.
+Query objects with Foo constructor.
+Dump each object constructor name.
+[
+    [0] : Foo
+]
+Mark object as not inspectable.
+Query objects with Foo constructor.
+Dump each object constructor name.
+[
 ]
