@@ -545,6 +545,9 @@ void Coverage::SelectMode(Isolate* isolate, debug::Coverage::Mode mode) {
             SharedFunctionInfo* shared = vector->shared_function_info();
             if (!shared->IsSubjectToDebugging()) continue;
             vectors.emplace_back(vector, isolate);
+          } else if (current_obj->IsJSFunction()) {
+            JSFunction* function = JSFunction::cast(current_obj);
+            function->set_code(function->shared()->code());
           }
         }
       }
