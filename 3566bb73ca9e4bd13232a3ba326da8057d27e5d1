@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5a83924_9b348518",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-23T09:11:11Z",
+      "side": 1,
+      "message": "Hmmm... I\u0027m not sure if this is correct in the case of:\n\nnew new.target().foo\n\nwhich should be parsed as\n\n(new new.target()).foo\n\n, right?\n\n(new.target is a MemberExpression, then we follow the MemberExpression : new MemberExpression Arguments production, so \"new new.target()\" is also a MemberExpression, and then we follow the MemberExpression : MemberExpression . IdentifierName production.)\n\nWould this code result in that parsed as new (new.target().foo)? Can you add cases which verify that it\u0027s parsed correctly?\n\nI.e., should we \"return result\" inside the if (LPAREN) branch?",
+      "range": {
+        "startLine": 3381,
+        "startChar": 13,
+        "endLine": 3381,
+        "endChar": 46
+      },
+      "revId": "3566bb73ca9e4bd13232a3ba326da8057d27e5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
