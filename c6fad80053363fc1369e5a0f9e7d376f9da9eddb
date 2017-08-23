@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ad657a7_4f8dfb89",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-08-23T23:41:30Z",
+      "side": 1,
+      "message": "\u0026\u0026 prototype-\u003eIsObject() \u0026\u0026 !prototype-\u003eIsUndefined()",
+      "revId": "c6fad80053363fc1369e5a0f9e7d376f9da9eddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ddba800_4e7d4184",
+        "filename": "test/inspector/runtime/command-line-api.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-08-23T23:41:30Z",
+      "side": 1,
+      "message": "Let\u0027s check:\n\nvar p \u003d {a:1};\nvar q \u003d Object.create(p);\nqueryObjects(p)",
+      "revId": "c6fad80053363fc1369e5a0f9e7d376f9da9eddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
