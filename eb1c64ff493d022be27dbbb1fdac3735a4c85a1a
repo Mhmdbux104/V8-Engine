@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d2a0ca0_451a09ec",
+        "filename": "src/register-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-23T09:28:55Z",
+      "side": 1,
+      "message": "Can you please add a comment describing how this configuration is different from the default one?\n\nNit: how about calling it RestrictedRegisterConfiguration (i.e. Restrict -\u003e Restricted) ?",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 35
+      },
+      "revId": "eb1c64ff493d022be27dbbb1fdac3735a4c85a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
