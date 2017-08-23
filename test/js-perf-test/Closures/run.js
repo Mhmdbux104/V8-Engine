@@ -5,6 +5,7 @@
 
 load('../base.js');
 load('closures.js');
+load('create-many-closures.js');
 
 var success = true;
 
