@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "fb467f18_513d359b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-23T10:56:45Z",
+      "side": 1,
+      "message": "This store needs a write barrier (i.e. call to \"RecordWriteField\"). Applies here and to all other architectures.",
+      "range": {
+        "startLine": 1455,
+        "startChar": 2,
+        "endLine": 1455,
+        "endChar": 59
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f8d8e5_fb973d07",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-23T10:56:45Z",
+      "side": 1,
+      "message": "nit: Please capitalize and punctuate comments.",
+      "range": {
+        "startLine": 1456,
+        "startChar": 5,
+        "endLine": 1456,
+        "endChar": 25
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cab0d03c_9ca5d64f",
         "filename": "src/compiler/arm/code-generator-arm.cc",
         "patchSetId": 18
@@ -25,6 +71,52 @@
     },
     {
       "key": {
+        "uuid": "a27ed263_60da45a8",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-23T10:56:45Z",
+      "side": 1,
+      "message": "nit: No need to be \"static\" since it is already in an anonymous namespace.",
+      "range": {
+        "startLine": 809,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 6
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1389e0d_7beb0959",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-23T10:56:45Z",
+      "side": 1,
+      "message": "Both of these cases should not happen (the {table-\u003eSharedFunctionInfo()} access above would already fail). Lets drop them or convert them into DCHECKs.",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 816,
+        "endChar": 41
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34f70adc_cbbe8b9d",
         "filename": "src/deoptimizer.cc",
         "patchSetId": 18
@@ -41,6 +133,98 @@
         "startChar": 2,
         "endLine": 195,
         "endChar": 30
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7dd774_20c494a1",
+        "filename": "src/log.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-23T10:56:45Z",
+      "side": 1,
+      "message": "We should only call this if the function actually has optimized code.",
+      "range": {
+        "startLine": 1580,
+        "startChar": 6,
+        "endLine": 1582,
+        "endChar": 29
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "927adb91_c66e9643",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 4757,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-23T10:56:45Z",
+      "side": 1,
+      "message": "nit: Lets leave a TODO here that we should get rid of {JSFunction::ReplaceCode} and instead use {set_code} directly everywhere.",
+      "range": {
+        "startLine": 4757,
+        "startChar": 5,
+        "endLine": 4757,
+        "endChar": 28
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3824715_f0dcc666",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-23T10:56:45Z",
+      "side": 1,
+      "message": "Since \"it\" is no longer used below, we should be able to completely get rid of it now. The {Deoptimizer::MaterializeHeapObjects} itself doesn\u0027t actually need it.",
+      "range": {
+        "startLine": 182,
+        "startChar": 38,
+        "endLine": 182,
+        "endChar": 41
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4561c44c_df681a8c",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-23T10:56:45Z",
+      "side": 1,
+      "message": "nit: Stray edit?",
+      "range": {
+        "startLine": 628,
+        "startChar": 17,
+        "endLine": 629,
+        "endChar": 2
       },
       "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
