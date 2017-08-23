@@ -134,11 +134,15 @@ void cleanupExpiredWeakPointers(Map& map) {
 
 class QueryObjectPredicate : public v8::debug::QueryObjectPredicate {
  public:
-  QueryObjectPredicate(v8::Local<v8::Context> context,
+  QueryObjectPredicate(V8InspectorImpl* inspector,
+                       v8::Local<v8::Context> context,
                        v8::Local<v8::Function> constructor)
-      : m_context(context), m_constructor(constructor) {}
+      : m_inspector(inspector),
+        m_context(context),
+        m_constructor(constructor) {}
 
   bool Filter(v8::Local<v8::Object> object) override {
+    if (!m_inspector->client()->isInspectableHeapObject(object)) return false;
     if (CheckObject(*object)) return true;
     std::vector<v8::Object*> prototypeChain;
     v8::Local<v8::Value> prototype;
@@ -185,6 +189,7 @@ class QueryObjectPredicate : public v8::debug::QueryObjectPredicate {
            m_visitedPrototypes.end();
   }
 
+  V8InspectorImpl* m_inspector;
   v8::Local<v8::Context> m_context;
   v8::Local<v8::Function> m_constructor;
   std::unordered_set<v8::Object*> m_visitedPrototypes;
@@ -726,7 +731,7 @@ v8::Local<v8::Array> V8Debugger::queryObjects(
     v8::Local<v8::Context> context, v8::Local<v8::Function> constructor) {
   v8::Isolate* isolate = context->GetIsolate();
   v8::PersistentValueVector<v8::Object> v8Objects(isolate);
-  QueryObjectPredicate predicate(context, constructor);
+  QueryObjectPredicate predicate(m_inspector, context, constructor);
   v8::debug::QueryObjects(context, &predicate, &v8Objects);
 
   v8::MicrotasksScope microtasksScope(isolate,
