@@ -22,6 +22,30 @@
       "revId": "3566bb73ca9e4bd13232a3ba326da8057d27e5d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7f3aaa_1856fec8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-08-23T14:12:24Z",
+      "side": 1,
+      "message": "Looks like you\u0027re right.\n\nSince ParseLeftHandSideExpression() handles the LPAREN case it looks safe to unconditionally return ParseMemberExpressionContinuation();",
+      "parentUuid": "e5a83924_9b348518",
+      "range": {
+        "startLine": 3381,
+        "startChar": 13,
+        "endLine": 3381,
+        "endChar": 46
+      },
+      "revId": "3566bb73ca9e4bd13232a3ba326da8057d27e5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
