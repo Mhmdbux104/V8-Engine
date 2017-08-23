@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "98d5c87b_f07c1eec",
+        "filename": "src/snapshot/natives-external.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-23T08:04:06Z",
+      "side": 1,
+      "message": "Oooh yes I like that.",
+      "parentUuid": "fdb926d3_22efd9aa",
+      "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4101104_89037887",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa4ccb0_911691f6",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-23T08:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4101104_89037887",
+      "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cd8579a7_78c46655",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-23T08:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6485f4_54ebfea1",
+      "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12ad958b_71e7491d",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa1b7167_06bd2ce6",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-23T08:04:06Z",
+      "side": 1,
+      "message": "Yes I had to look that one up too \u003d]",
+      "parentUuid": "12ad958b_71e7491d",
+      "revId": "9ffb2ffd030d84b6e61ca1914386332143050d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
