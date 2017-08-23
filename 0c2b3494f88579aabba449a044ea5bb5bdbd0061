@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cab0d03c_9ca5d64f",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-08-23T09:34:59Z",
+      "side": 1,
+      "message": "Nit: Perhaps you could add some comment explaining that we do this little dance to get to the marked_for_deoptimization flag?",
+      "range": {
+        "startLine": 663,
+        "startChar": 1,
+        "endLine": 663,
+        "endChar": 33
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f70adc_cbbe8b9d",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-08-23T09:34:59Z",
+      "side": 1,
+      "message": "std::set?",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 30
+      },
+      "revId": "0c2b3494f88579aabba449a044ea5bb5bdbd0061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
