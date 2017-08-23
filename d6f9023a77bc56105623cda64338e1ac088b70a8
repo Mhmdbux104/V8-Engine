@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ae0c63f_59f45413",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-23T12:55:06Z",
+      "side": 1,
+      "message": "I wonder if we could just CHECK_NOT_NULL(message) here.. Unrelated to this CL though.",
+      "revId": "d6f9023a77bc56105623cda64338e1ac088b70a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
