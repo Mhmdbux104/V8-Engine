@@ -41,8 +41,13 @@ class MetadataLock {
   void operator=(const MetadataLock&) = delete;
 };
 
-#if V8_TRAP_HANDLER_SUPPORTED
+#if V8_OS_LINUX
 void HandleSignal(int signum, siginfo_t* info, void* context);
+V8_EXPORT_PRIVATE bool RegisterDefaultSignalHandler();
+#endif
+
+#if V8_OS_WIN
+V8_EXPORT_PRIVATE bool RegisterDefaultExceptionHandler();
 #endif
 
 // To enable constant time registration of handler data, we keep a free list of
@@ -59,6 +64,12 @@ struct CodeProtectionInfoListEntry {
 
 extern size_t gNumCodeObjects;
 extern CodeProtectionInfoListEntry* gCodeObjects;
+
+// Searches the fault location table for an entry matching fault_addr. If found,
+// returns true and sets landing_pad to the address of a fragment of code that
+// can recover from this fault. Otherwise, returns false and leaves offset
+// unchanged.
+bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t& landing_pad);
 
 }  // namespace trap_handler
 }  // namespace internal
