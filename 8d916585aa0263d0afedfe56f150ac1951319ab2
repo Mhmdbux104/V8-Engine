@@ -16,6 +16,24 @@
       "revId": "8d916585aa0263d0afedfe56f150ac1951319ab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3cf8d6_d6f03f20",
+        "filename": "src/builtins/builtins-proxy-helpers-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-23T10:08:46Z",
+      "side": 1,
+      "message": "Introduced the enum. Will not rename, because we already have CheckHasTrapResult and later we\u0027ll have more of these with different behaviour.",
+      "parentUuid": "80eeb4c8_cf587e31",
+      "revId": "8d916585aa0263d0afedfe56f150ac1951319ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
