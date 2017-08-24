@@ -16,6 +16,24 @@
       "revId": "3d1bd329bd1d2970f3e92a05ab66e21a0721602a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f82a12b_ffc3d5ab",
+        "filename": "src/js/weak-collection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-24T22:58:03Z",
+      "side": 1,
+      "message": "This isn\u0027t any more calls than we were doing before, at least.\n\nAnd this code should all go away soon, as jarin@ has a CSA port ready to go.",
+      "parentUuid": "d00e2431_a5385e6c",
+      "revId": "3d1bd329bd1d2970f3e92a05ab66e21a0721602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
