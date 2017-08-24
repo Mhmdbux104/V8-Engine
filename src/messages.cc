@@ -341,11 +341,11 @@ Handle<Object> JSStackFrame::GetFunctionName() {
 
 namespace {
 
-bool CheckMethodName(Isolate* isolate, Handle<JSObject> obj, Handle<Name> name,
-                     Handle<JSFunction> fun,
+bool CheckMethodName(Isolate* isolate, Handle<JSReceiver> receiver,
+                     Handle<Name> name, Handle<JSFunction> fun,
                      LookupIterator::Configuration config) {
   LookupIterator iter =
-      LookupIterator::PropertyOrElement(isolate, obj, name, config);
+      LookupIterator::PropertyOrElement(isolate, receiver, name, config);
   if (iter.state() == LookupIterator::DATA) {
     return iter.GetDataValue().is_identical_to(fun);
   } else if (iter.state() == LookupIterator::ACCESSOR) {
@@ -372,33 +372,27 @@ Handle<Object> JSStackFrame::GetScriptNameOrSourceUrl() {
 }
 
 Handle<Object> JSStackFrame::GetMethodName() {
-  if (receiver_->IsNullOrUndefined(isolate_)) {
-    return isolate_->factory()->null_value();
-  }
+  Factory* factory = isolate_->factory();
 
-  Handle<JSReceiver> receiver =
-      Object::ToObject(isolate_, receiver_).ToHandleChecked();
-  if (!receiver->IsJSObject()) {
-    return isolate_->factory()->null_value();
-  }
+  if (!receiver_->IsJSReceiver()) return factory->null_value();
 
-  Handle<JSObject> obj = Handle<JSObject>::cast(receiver);
+  Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(receiver_);
   Handle<String> name(function_->shared()->name(), isolate_);
   // ES2015 gives getters and setters name prefixes which must
   // be stripped to find the property name.
   if (name->IsUtf8EqualTo(CStrVector("get "), true) ||
       name->IsUtf8EqualTo(CStrVector("set "), true)) {
-    name = isolate_->factory()->NewProperSubString(name, 4, name->length());
+    name = factory->NewProperSubString(name, 4, name->length());
   }
-  if (CheckMethodName(isolate_, obj, name, function_,
+  if (CheckMethodName(isolate_, receiver, name, function_,
                       LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR)) {
     return name;
   }
 
   HandleScope outer_scope(isolate_);
   Handle<Object> result;
-  for (PrototypeIterator iter(isolate_, obj, kStartAtReceiver); !iter.IsAtEnd();
-       iter.Advance()) {
+  for (PrototypeIterator iter(isolate_, receiver, kStartAtReceiver);
+       !iter.IsAtEnd(); iter.Advance()) {
     Handle<Object> current = PrototypeIterator::GetCurrent(iter);
     if (!current->IsJSObject()) break;
     Handle<JSObject> current_obj = Handle<JSObject>::cast(current);
@@ -413,7 +407,7 @@ Handle<Object> JSStackFrame::GetMethodName() {
                            LookupIterator::OWN_SKIP_INTERCEPTOR))
         continue;
       // Return null in case of duplicates to avoid confusion.
-      if (!result.is_null()) return isolate_->factory()->null_value();
+      if (!result.is_null()) return factory->null_value();
       result = inner_scope.CloseAndEscape(name_key);
     }
   }
@@ -426,14 +420,22 @@ Handle<Object> JSStackFrame::GetTypeName() {
   // TODO(jgruber): Check for strict/constructor here as in
   // CallSitePrototypeGetThis.
 
-  if (receiver_->IsNullOrUndefined(isolate_))
-    return isolate_->factory()->null_value();
+  Factory* factory = isolate_->factory();
 
-  if (receiver_->IsJSProxy()) return isolate_->factory()->Proxy_string();
+  if (receiver_->IsJSReceiver()) {
+    return JSReceiver::GetConstructorName(Handle<JSReceiver>::cast(receiver_));
+  } else if (receiver_->IsJSProxy()) {
+    return factory->Proxy_string();
+  } else if (receiver_->IsSmi()) {
+    return factory->Number_string();
+  } else if (receiver_->IsString()) {
+    return factory->String_string();
+  } else if (receiver_->IsBoolean()) {
+    return factory->Boolean_string();
+  }
 
-  Handle<JSReceiver> receiver_object =
-      Object::ToObject(isolate_, receiver_).ToHandleChecked();
-  return JSReceiver::GetConstructorName(receiver_object);
+  // TODO(jgruber): Clean up all these messy null returns.
+  return factory->null_value();
 }
 
 int JSStackFrame::GetLineNumber() {
@@ -570,8 +572,10 @@ void AppendMethodCall(Isolate* isolate, JSStackFrame* call_site,
       }
     }
   } else {
-    builder->AppendString(Handle<String>::cast(type_name));
-    builder->AppendCharacter('.');
+    if (IsNonEmptyString(type_name)) {
+      builder->AppendString(Handle<String>::cast(type_name));
+      builder->AppendCharacter('.');
+    }
     if (IsNonEmptyString(method_name)) {
       builder->AppendString(Handle<String>::cast(method_name));
     } else {
