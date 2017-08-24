@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef62cd41_dfa8a56f",
+        "filename": "tools/adb-d8.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-24T11:38:47Z",
+      "side": 1,
+      "message": "Add --device-dir and --allow to help text",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 13
+      },
+      "revId": "eb877e0549949a3be47d90f3aaa9adfd3e0547f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcd59e99_7f48eea5",
+        "filename": "tools/adb-d8.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-24T11:38:47Z",
+      "side": 1,
+      "message": "Not sure what --allow means? Is this the set of directories we pull from. Could you make it --extra-host-dir or similar?",
+      "range": {
+        "startLine": 184,
+        "startChar": 19,
+        "endLine": 184,
+        "endChar": 24
+      },
+      "revId": "eb877e0549949a3be47d90f3aaa9adfd3e0547f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
