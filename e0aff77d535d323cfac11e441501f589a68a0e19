@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86189e7e_26d30f66",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T07:57:03Z",
+      "side": 1,
+      "message": "Just to be safe, a static_cast\u003cuint32_t\u003e here? I guess otherwise it\u0027d pick int..",
+      "revId": "e0aff77d535d323cfac11e441501f589a68a0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
