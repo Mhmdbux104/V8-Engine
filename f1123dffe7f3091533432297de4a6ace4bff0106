@@ -16,6 +16,24 @@
       "revId": "f1123dffe7f3091533432297de4a6ace4bff0106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af83cf9_488f447d",
+        "filename": "src/compiler/graph-visualizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-08-24T03:59:26Z",
+      "side": 1,
+      "message": "I copied it from crankshaft, I think it was required by the C1 visualizer file format. I do not think anyone really cares about that field here.",
+      "parentUuid": "94db318c_4c17cc9c",
+      "revId": "f1123dffe7f3091533432297de4a6ace4bff0106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
