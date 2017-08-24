@@ -43,17 +43,6 @@ class NativesStore {
 
   Vector<const char> GetScriptName(int index) { return native_names_[index]; }
 
-  int GetIndex(const char* id) {
-    for (int i = 0; i < static_cast<int>(native_ids_.size()); ++i) {
-      int native_id_length = native_ids_[i].length();
-      if ((static_cast<int>(strlen(id)) == native_id_length) &&
-          (strncmp(id, native_ids_[i].start(), native_id_length) == 0)) {
-        return i;
-      }
-    }
-    UNREACHABLE();
-  }
-
   Vector<const char> GetScriptsSource() {
     UNREACHABLE();  // Not implemented.
   }

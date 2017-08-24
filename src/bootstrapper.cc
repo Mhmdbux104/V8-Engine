@@ -4408,7 +4408,8 @@ bool Genesis::InstallNatives(GlobalContextType context_type) {
 
   int builtin_index = Natives::GetDebuggerCount();
   // Only run prologue.js at this point.
-  DCHECK_EQ(builtin_index, Natives::GetIndex("prologue"));
+  DCHECK_EQ(
+      0, strncmp("prologue", Natives::GetScriptName(builtin_index).start(), 8));
   if (!Bootstrapper::CompileBuiltin(isolate(), builtin_index++)) return false;
 
   {
