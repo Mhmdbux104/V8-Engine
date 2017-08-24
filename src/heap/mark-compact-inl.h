@@ -14,9 +14,7 @@ namespace internal {
 
 void MarkCompactCollector::PushBlack(HeapObject* obj) {
   DCHECK(non_atomic_marking_state()->IsBlack(obj));
-  if (!marking_worklist()->Push(obj)) {
-    non_atomic_marking_state()->BlackToGrey(obj);
-  }
+  marking_worklist()->Push(obj);
 }
 
 void MarkCompactCollector::MarkObject(HeapObject* host, HeapObject* obj) {
