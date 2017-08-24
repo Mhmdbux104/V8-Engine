@@ -210,11 +210,13 @@ int DebugFrameHelper::FindIndexedNonNativeFrame(StackTraceFrameIterator* it,
                                                 int index) {
   int count = -1;
   for (; !it->done(); it->Advance()) {
-    List<FrameSummary> frames(FLAG_max_inlining_levels + 1);
+    std::vector<FrameSummary> frames;
+    frames.reserve(FLAG_max_inlining_levels + 1);
     it->frame()->Summarize(&frames);
-    for (int i = frames.length() - 1; i >= 0; i--) {
+    int i = static_cast<int>(frames.size() - 1);
+    for (auto rit = frames.rbegin(); rit != frames.rend(); ++rit, --i) {
       // Omit functions from native and extension scripts.
-      if (!frames[i].is_subject_to_debugging()) continue;
+      if (!rit->is_subject_to_debugging()) continue;
       if (++count == index) return i;
     }
   }
