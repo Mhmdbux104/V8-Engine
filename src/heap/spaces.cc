@@ -1345,12 +1345,14 @@ STATIC_ASSERT(static_cast<ObjectSpace>(1 << AllocationSpace::MAP_SPACE) ==
 
 void Space::AddAllocationObserver(AllocationObserver* observer) {
   allocation_observers_->Add(observer);
+  StartNextInlineAllocationStep();
 }
 
 void Space::RemoveAllocationObserver(AllocationObserver* observer) {
   bool removed = allocation_observers_->RemoveElement(observer);
   USE(removed);
   DCHECK(removed);
+  StartNextInlineAllocationStep();
 }
 
 void Space::PauseAllocationObservers() { allocation_observers_paused_ = true; }
@@ -1359,12 +1361,13 @@ void Space::ResumeAllocationObservers() {
   allocation_observers_paused_ = false;
 }
 
-void Space::AllocationStep(Address soon_object, int size) {
+void Space::AllocationStep(int bytes_since_last, Address soon_object,
+                           int size) {
   if (!allocation_observers_paused_) {
     heap()->CreateFillerObjectAt(soon_object, size, ClearRecordedSlots::kNo);
     for (int i = 0; i < allocation_observers_->length(); ++i) {
       AllocationObserver* o = (*allocation_observers_)[i];
-      o->AllocationStep(size, soon_object, size);
+      o->AllocationStep(bytes_since_last, soon_object, size);
     }
   }
 }
@@ -1382,7 +1385,10 @@ intptr_t Space::GetNextInlineAllocationStepSize() {
 
 PagedSpace::PagedSpace(Heap* heap, AllocationSpace space,
                        Executability executable)
-    : Space(heap, space, executable), anchor_(this), free_list_(this) {
+    : Space(heap, space, executable),
+      anchor_(this),
+      free_list_(this),
+      top_on_previous_step_(0) {
   area_size_ = MemoryAllocator::PageAreaSize(space);
   accounting_stats_.Clear();
 
@@ -1608,6 +1614,39 @@ void PagedSpace::SetAllocationInfo(Address top, Address limit) {
   if (top != nullptr && top != limit &&
       heap()->incremental_marking()->black_allocation()) {
     Page::FromAllocationAreaAddress(top)->CreateBlackArea(top, limit);
+  }
+}
+
+void PagedSpace::UpdateAllocationInfo(Address top, Address limit) {
+  if (heap()->inline_allocation_disabled()) {
+    // Keep the linear allocation area empty if requested to do so, just
+    // return area back to the free list instead.
+    Free(top, limit - top);
+    SetAllocationInfo(top, top);
+  } else if (!allocation_observers_paused_ &&
+             allocation_observers_->length() != 0) {
+    DCHECK(identity() == OLD_SPACE);
+    DCHECK(!is_local());
+
+    size_t step =
+        RoundSizeDownToObjectAlignment(GetNextInlineAllocationStepSize());
+    Address new_limit = Min(top + step, limit);
+    if (new_limit < limit) {
+      // Free the remaining space.
+      Free(new_limit, limit - new_limit);
+    }
+    SetAllocationInfo(top, new_limit);
+  } else {
+    // Normally we give the rest of the node to the allocator as its new
+    // linear allocation area.
+    SetAllocationInfo(top, limit);
+  }
+}
+
+void PagedSpace::StartNextInlineAllocationStep() {
+  if (!allocation_observers_paused_ && identity() == OLD_SPACE) {
+    top_on_previous_step_ = allocation_observers_->length() ? top() : 0;
+    UpdateAllocationInfo(top(), limit());
   }
 }
 
@@ -2096,16 +2135,6 @@ void NewSpace::StartNextInlineAllocationStep() {
         allocation_observers_->length() ? allocation_info_.top() : 0;
     UpdateInlineAllocationLimit(0);
   }
-}
-
-void NewSpace::AddAllocationObserver(AllocationObserver* observer) {
-  Space::AddAllocationObserver(observer);
-  StartNextInlineAllocationStep();
-}
-
-void NewSpace::RemoveAllocationObserver(AllocationObserver* observer) {
-  Space::RemoveAllocationObserver(observer);
-  StartNextInlineAllocationStep();
 }
 
 void NewSpace::PauseAllocationObservers() {
@@ -2899,7 +2928,6 @@ HeapObject* FreeList::Allocate(size_t size_in_bytes) {
   if (new_node == nullptr) return nullptr;
 
   DCHECK_GE(new_node_size, size_in_bytes);
-  size_t bytes_left = new_node_size - size_in_bytes;
 
 #ifdef DEBUG
   for (size_t i = 0; i < size_in_bytes / kPointerSize; i++) {
@@ -2913,39 +2941,13 @@ HeapObject* FreeList::Allocate(size_t size_in_bytes) {
   // candidate.
   DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(new_node));
 
-  const size_t kThreshold = IncrementalMarking::kAllocatedThreshold;
-
   // Memory in the linear allocation area is counted as allocated.  We may free
-  // a little of this again immediately - see below.
+  // a little of this again immediately in UpdateAllocationInfo.
   owner_->IncreaseAllocatedBytes(new_node_size,
                                  Page::FromAddress(new_node->address()));
 
-  if (owner_->heap()->inline_allocation_disabled()) {
-    // Keep the linear allocation area empty if requested to do so, just
-    // return area back to the free list instead.
-    owner_->Free(new_node->address() + size_in_bytes, bytes_left);
-    owner_->SetAllocationInfo(new_node->address() + size_in_bytes,
-                              new_node->address() + size_in_bytes);
-  } else if (bytes_left > kThreshold &&
-             owner_->heap()->incremental_marking()->IsMarkingIncomplete() &&
-             FLAG_incremental_marking &&
-             !owner_->is_local()) {  // Not needed on CompactionSpaces.
-    size_t linear_size = owner_->RoundSizeDownToObjectAlignment(kThreshold);
-    // We don't want to give too large linear areas to the allocator while
-    // incremental marking is going on, because we won't check again whether
-    // we want to do another increment until the linear area is used up.
-    DCHECK_GE(new_node_size, size_in_bytes + linear_size);
-    owner_->Free(new_node->address() + size_in_bytes + linear_size,
-                 new_node_size - size_in_bytes - linear_size);
-    owner_->SetAllocationInfo(
-        new_node->address() + size_in_bytes,
-        new_node->address() + size_in_bytes + linear_size);
-  } else {
-    // Normally we give the rest of the node to the allocator as its new
-    // linear allocation area.
-    owner_->SetAllocationInfo(new_node->address() + size_in_bytes,
-                              new_node->address() + new_node_size);
-  }
+  owner_->UpdateAllocationInfo(new_node->address() + size_in_bytes,
+                               new_node->address() + new_node_size);
 
   return new_node;
 }
@@ -3334,7 +3336,7 @@ AllocationResult LargeObjectSpace::AllocateRaw(int object_size,
 
   heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
       Heap::kNoGCFlags, kGCCallbackScheduleIdleGarbageCollection);
-  AllocationStep(object->address(), object_size);
+  AllocationStep(object_size, object->address(), object_size);
 
   heap()->CreateFillerObjectAt(object->address(), object_size,
                                ClearRecordedSlots::kNo);
