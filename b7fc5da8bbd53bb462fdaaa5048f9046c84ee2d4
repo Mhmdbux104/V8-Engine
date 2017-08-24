@@ -492,6 +492,30 @@
       "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e11c12_00e6fa3e",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T11:16:31Z",
+      "side": 1,
+      "message": "Ah, forgot to reply to this one. That\u0027s what I assumed as well but things break when removing this. No in-depth investigation yet as to why. Let\u0027s push this to a follow-up?",
+      "parentUuid": "8790e3fc_071038f3",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
