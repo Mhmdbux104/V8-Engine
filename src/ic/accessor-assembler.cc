@@ -583,11 +583,11 @@ void AccessorAssembler::JumpIfDataProperty(Node* details, Label* writable,
 }
 
 void AccessorAssembler::HandleStoreICHandlerCase(
-    const StoreICParameters* p, Node* handler, Label* miss,
+    const StoreICParameters* p, Node* handler, Label* miss, Node* language_mode,
     ElementSupport support_elements) {
   Label if_smi_handler(this), if_nonsmi_handler(this);
   Label if_proto_handler(this), if_element_handler(this), call_handler(this),
-      store_global(this);
+      store_global(this), if_proxy(this, Label::kDeferred);
 
   Branch(TaggedIsSmi(handler), &if_smi_handler, &if_nonsmi_handler);
 
@@ -599,6 +599,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     Node* handler_word = SmiUntag(handler);
 
     Label if_fast_smi(this), slow(this);
+    GotoIf(WordEqual(handler_word, IntPtrConstant(StoreHandler::kProxy)),
+           &if_proxy);
     GotoIfNot(
         WordEqual(handler_word, IntPtrConstant(StoreHandler::kStoreNormal)),
         &if_fast_smi);
@@ -627,6 +629,11 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     BIND(&if_fast_smi);
     // Handle non-transitioning field stores.
     HandleStoreICSmiHandlerCase(handler_word, holder, p->value, nullptr, miss);
+
+    BIND(&if_proxy);
+    {
+      HandleStoreToProxy(p, p->receiver, miss, support_elements, language_mode);
+    }
   }
 
   BIND(&if_nonsmi_handler);
@@ -645,7 +652,10 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   }
 
   BIND(&if_proto_handler);
-  { HandleStoreICProtoHandler(p, handler, miss, support_elements); }
+  {
+    HandleStoreICProtoHandler(p, handler, miss, support_elements,
+                              language_mode);
+  }
 
   // |handler| is a heap object. Must be code, call it.
   BIND(&call_handler);
@@ -734,7 +744,7 @@ void AccessorAssembler::HandleStoreICElementHandlerCase(
 
 void AccessorAssembler::HandleStoreICProtoHandler(
     const StoreICParameters* p, Node* handler, Label* miss,
-    ElementSupport support_elements) {
+    ElementSupport support_elements, Node* language_mode) {
   // IC dispatchers rely on these assumptions to be held.
   STATIC_ASSERT(FixedArray::kLengthOffset ==
                 StoreHandler::kTransitionCellOffset);
@@ -744,7 +754,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
             StoreHandler::kValidityCellOffset);
 
   // Both FixedArray and Tuple3 handlers have validity cell at the same offset.
-  Label validity_cell_check_done(this);
+  Label validity_cell_check_done(this),
+      if_proxy_in_prototype(this, Label::kDeferred);
   Node* validity_cell =
       LoadObjectField(handler, StoreHandler::kValidityCellOffset);
   GotoIf(WordEqual(validity_cell, IntPtrConstant(0)),
@@ -756,6 +767,9 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
   BIND(&validity_cell_check_done);
   Node* smi_or_code = LoadObjectField(handler, StoreHandler::kSmiHandlerOffset);
+
+  GotoIf(SmiEqual(smi_or_code, SmiConstant(StoreHandler::kProxy)),
+         &if_proxy_in_prototype);
 
   Node* maybe_transition_cell =
       LoadObjectField(handler, StoreHandler::kTransitionCellOffset);
@@ -788,6 +802,40 @@ void AccessorAssembler::HandleStoreICProtoHandler(
     Node* transition = LoadWeakCellValue(maybe_transition_cell, miss);
     var_transition.Bind(transition);
     Goto(&if_transition);
+  }
+
+  BIND(&if_proxy_in_prototype);
+  {
+    Node* handler_map = LoadMap(handler);
+
+    Label tuple3(this), fixedarray(this);
+    GotoIf(WordEqual(handler_map, Tuple3MapConstant()), &tuple3);
+    GotoIf(WordEqual(handler_map, FixedArrayMapConstant()), &fixedarray);
+
+    // TODO(jkummerow): Consider implementing TransitionArray search.
+    Goto(miss);
+
+    VARIABLE(var_holder, MachineRepresentation::kTagged);
+    Label call_set_property(this, &var_holder);
+    BIND(&tuple3);
+    {
+      var_holder.Bind(
+          LoadObjectField(handler, StoreHandler::kTransitionCellOffset));
+      Goto(&call_set_property);
+    }
+
+    BIND(&fixedarray);
+    {
+      var_holder.Bind(
+          LoadFixedArrayElement(handler, StoreHandler::kTransitionCellIndex));
+      Goto(&call_set_property);
+    }
+
+    BIND(&call_set_property);
+    {
+      Node* holder = LoadWeakCellValueUnchecked(var_holder.value());
+      HandleStoreToProxy(p, holder, miss, support_elements, language_mode);
+    }
   }
 
   BIND(&if_transition);
@@ -884,6 +932,34 @@ void AccessorAssembler::HandleStoreICProtoHandler(
                         p->receiver, p->name, p->value);
       }
     }
+  }
+}
+
+void AccessorAssembler::HandleStoreToProxy(const StoreICParameters* p,
+                                           Node* holder, Label* miss,
+                                           ElementSupport support_elements,
+                                           Node* language_mode) {
+  VARIABLE(var_index, MachineType::PointerRepresentation());
+  VARIABLE(var_unique, MachineRepresentation::kTagged);
+
+  Label if_index(this), if_unique_name(this), if_notunique_name(this);
+
+  if (support_elements == kSupportElements) {
+    TryToName(p->name, &if_index, &var_index, &if_unique_name, &var_unique,
+              miss);
+
+    BIND(&if_unique_name);
+    CallBuiltin(Builtins::kProxySetProperty, p->context, holder,
+                var_unique.value(), p->value, p->receiver, language_mode);
+    Return(p->value);
+
+    BIND(&if_index);
+    TailCallRuntime(Runtime::kSetProperty, p->context, p->receiver,
+                    SmiTag(var_index.value()), p->value, language_mode);
+  } else {
+    Node* name = ToName(p->context, p->name);
+    TailCallBuiltin(Builtins::kProxySetProperty, p->context, holder, name,
+                    p->value, p->receiver, language_mode);
   }
 }
 
@@ -2208,7 +2284,8 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p,
   BIND(&if_handler);
   {
     Comment("StoreIC_if_handler");
-    HandleStoreICHandlerCase(p, var_handler.value(), &miss);
+    HandleStoreICHandlerCase(p, var_handler.value(), &miss,
+                             SmiConstant(language_mode));
   }
 
   BIND(&try_polymorphic);
@@ -2269,7 +2346,8 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p,
     BIND(&if_handler);
     {
       Comment("KeyedStoreIC_if_handler");
-      HandleStoreICHandlerCase(p, var_handler.value(), &miss, kSupportElements);
+      HandleStoreICHandlerCase(p, var_handler.value(), &miss,
+                               SmiConstant(language_mode), kSupportElements);
     }
 
     BIND(&try_polymorphic);
