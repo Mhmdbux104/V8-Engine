@@ -16,6 +16,24 @@
       "revId": "e0aff77d535d323cfac11e441501f589a68a0e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0147b13_c1329cef",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-24T08:08:02Z",
+      "side": 1,
+      "message": "Good point. I added a helper for this.",
+      "parentUuid": "86189e7e_26d30f66",
+      "revId": "e0aff77d535d323cfac11e441501f589a68a0e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
