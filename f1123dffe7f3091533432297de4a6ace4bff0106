@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94db318c_4c17cc9c",
+        "filename": "src/compiler/graph-visualizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-08-24T00:22:25Z",
+      "side": 1,
+      "message": "I think the point of printing the date here is just for human consumption - telling apart different logs. I\u0027m not sure using the virtual platform\u0027s view of time is desirable. Added @jarin, who authored this originally.",
+      "revId": "f1123dffe7f3091533432297de4a6ace4bff0106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
