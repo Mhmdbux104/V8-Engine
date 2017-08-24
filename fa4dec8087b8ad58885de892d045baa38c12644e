@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a465c77_10778514",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-24T11:37:13Z",
+      "side": 1,
+      "message": "nit: isolate-\u003eheap()-\u003eempty_fixed_array(), easier to read and makes it clear that this is unhandlified code.",
+      "range": {
+        "startLine": 257,
+        "startChar": 34,
+        "endLine": 257,
+        "endChar": 76
+      },
+      "revId": "fa4dec8087b8ad58885de892d045baa38c12644e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
