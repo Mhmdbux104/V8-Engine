@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6484ac6a_15a69931",
+        "filename": "src/heap/worklist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-24T17:33:06Z",
+      "side": 1,
+      "message": "Having this could be useful for querying crash dumps.",
+      "range": {
+        "startLine": 350,
+        "startChar": 21,
+        "endLine": 350,
+        "endChar": 31
+      },
+      "revId": "51e513fbcb5d239ffb660cc6668d9874dd386f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
