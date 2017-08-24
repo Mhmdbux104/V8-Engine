@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a14b872_7c87d87f",
+        "filename": "test/js-perf-test/ManyClosures/create-many-closures.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-24T11:01:11Z",
+      "side": 1,
+      "message": "Since natives syntax is enabled you could just do\n  gc(true);\n\n(or gc(false); one of them is the Scavenger and the other one is the full collector.)",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "9abff53df1ed07d237d553d5a62b55d907d7992e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
