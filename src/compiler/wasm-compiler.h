@@ -210,9 +210,15 @@ class WasmGraphBuilder {
   Node* Unop(wasm::WasmOpcode opcode, Node* input,
              wasm::WasmCodePosition position = wasm::kNoCodePosition);
   Node* GrowMemory(Node* input);
-  Node* Throw(Node* input);
+  Node* Throw(uint32_t tag, const wasm::WasmException* exception, Node** args,
+              wasm::WasmCodePosition position = wasm::kNoCodePosition);
   Node* Rethrow();
   Node* Catch(Node* input, wasm::WasmCodePosition position);
+  Node* GetExceptionTag(uint32_t index);
+  Node* GetExceptionTag(Node* exception, wasm::WasmCodePosition position);
+  Node** GetExceptionValues(
+      const wasm::WasmException* except_decl, Node* exception,
+      wasm::WasmCodePosition position = wasm::kNoCodePosition);
   unsigned InputCount(Node* node);
   bool IsPhiWithMerge(Node* phi, Node* merge);
   bool ThrowsException(Node* node, Node** if_success, Node** if_exception);
@@ -468,6 +474,11 @@ class WasmGraphBuilder {
   Node* BuildI32AsmjsRemU(Node* left, Node* right);
   Node* BuildAsmjsLoadMem(MachineType type, Node* index);
   Node* BuildAsmjsStoreMem(MachineType type, Node* index, Node* val);
+
+  uint32_t GetExceptionEncodedSize(const wasm::WasmException* exception);
+  Node* BuildEncodeExceptionValue(Node* except, uint32_t index, Node* value);
+  Node* BuildDecodeExceptionValue(Node** values, uint32_t values_size,
+                                  uint32_t* index);
 
   Node** Realloc(Node** buffer, size_t old_count, size_t new_count) {
     Node** buf = Buffer(new_count);

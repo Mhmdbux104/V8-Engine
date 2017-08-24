@@ -764,12 +764,14 @@ class WasmFullDecoder : public WasmDecoder {
     return module_->has_memory;
   }
 
+#if 0
   template <bool check>
   inline TFNode* GetExceptionTag(ExceptionIndexOperand<check>& operand) {
     // TODO(kschimpf): Need to get runtime exception tag values. This
     // code only handles non-imported/exported exceptions.
     return BUILD(Int32Constant, operand.index);
   }
+#endif
 
   // Decodes the body of a function.
   void DecodeFunctionBody() {
@@ -835,12 +837,10 @@ class WasmFullDecoder : public WasmDecoder {
             ExceptionIndexOperand<true> operand(this, pc_);
             len = 1 + operand.length;
             if (!Validate(pc_, operand)) break;
-            if (operand.exception->sig->parameter_count() > 0) {
-              // TODO(kschimpf): Fix to pull values off stack and build throw.
-              OPCODE_ERROR(opcode, "can't handle exceptions with values yet");
-              break;
-            }
-            BUILD(Throw, GetExceptionTag(operand));
+            TFNode** args = PopArgs(operand.exception->toFunctionSig());
+            // Skip nullptr placeholder for opcode in args!
+            ++args;
+            BUILD(Throw, operand.index, operand.exception, args, position());
             // TODO(titzer): Throw should end control, but currently we build a
             // (reachable) runtime call instead of connecting it directly to
             // end.
@@ -895,11 +895,12 @@ class WasmFullDecoder : public WasmDecoder {
             current_catch_ = c->previous_catch;
 
             // Get the exception and see if wanted exception.
-            TFNode* exception_as_i32 =
+            TFNode* exception =
                 BUILD(Catch, c->try_info->exception, position());
-            TFNode* exception_tag = GetExceptionTag(operand);
-            TFNode* compare_i32 = BUILD(Binop, kExprI32Eq, exception_as_i32,
-                                        exception_tag, position());
+            TFNode* caught_tag = BUILD(GetExceptionTag, exception, position());
+            TFNode* exception_tag = BUILD(GetExceptionTag, operand.index);
+            TFNode* compare_i32 =
+                BUILD(Binop, kExprI32Eq, caught_tag, exception_tag, position());
             TFNode* if_true = nullptr;
             TFNode* if_false = nullptr;
             BUILD(BranchNoHint, compare_i32, &if_true, &if_false);
@@ -910,8 +911,16 @@ class WasmFullDecoder : public WasmDecoder {
             true_env->control = if_true;
             c->try_info->catch_env = false_env;
             SetEnv("Try:catch", true_env);
-            len = 1 + operand.length;
-            // TODO(kschimpf): Add code to pop caught exception from isolate.
+
+            const WasmExceptionSig* sig = operand.exception->sig;
+            size_t values_size = sig->parameter_count();
+            // TODO(kschimpf): Need to fix addition of landing pads, which is
+            // broken (see v8 bug 6750).
+            TFNode** values =
+                builder_->GetExceptionValues(operand.exception, exception);
+            for (size_t i = 0; i < values_size; ++i) {
+              Push(sig->GetParam(i), values[i]);
+            }
             break;
           }
           case kExprCatchAll: {
@@ -1010,13 +1019,13 @@ class WasmFullDecoder : public WasmDecoder {
                 error(pc_, "missing catch in try");
                 break;
               }
-              SsaEnv* fallthru_ssa_env = ssa_env_;
               DCHECK_NOT_NULL(c->try_info->catch_env);
+              FallThruTo(c);
+
               SetEnv("Catch fail", c->try_info->catch_env);
               BUILD0(Rethrow);
               // TODO(karlschimpf): Why not use EndControl ()? (currently fails)
-              FallThruTo(c);
-              SetEnv("Catch fallthru", fallthru_ssa_env);
+              c->unreachable = true;
             }
             FallThruTo(c);
             SetEnv(name, c->end_env);
