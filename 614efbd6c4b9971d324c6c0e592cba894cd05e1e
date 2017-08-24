@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02e6d945_135585b7",
+        "filename": "test/mjsunit/icu-date-to-string.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2017-08-24T12:57:25Z",
+      "side": 0,
+      "message": "Nit: I think you could leave these flags in the test until we go and remove the flag later. This will make a potential revert more minimal.",
+      "revId": "614efbd6c4b9971d324c6c0e592cba894cd05e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
