@@ -12,6 +12,10 @@
 
 #include <atomic>
 
+#if V8_OS_WIN
+#include <Windows.h>
+#endif
+
 namespace v8 {
 namespace internal {
 namespace trap_handler {
@@ -48,6 +52,7 @@ V8_EXPORT_PRIVATE bool RegisterDefaultSignalHandler();
 
 #if V8_OS_WIN
 V8_EXPORT_PRIVATE bool RegisterDefaultExceptionHandler();
+LONG UnhandledExceptionFilter(LPEXCEPTION_POINTERS exception);
 #endif
 
 // To enable constant time registration of handler data, we keep a free list of
@@ -70,6 +75,19 @@ extern CodeProtectionInfoListEntry* gCodeObjects;
 // can recover from this fault. Otherwise, returns false and leaves offset
 // unchanged.
 bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t& landing_pad);
+
+// An RAII class that clears the g_thread_in_wasm_flag if it was set and
+// restores it in the destructor.
+class LeaveWasmScope {
+ public:
+  LeaveWasmScope();
+  ~LeaveWasmScope();
+
+  bool WasThreadInWasm() const;
+
+ private:
+  bool original_flag_;
+};
 
 }  // namespace trap_handler
 }  // namespace internal
