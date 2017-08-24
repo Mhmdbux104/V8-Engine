@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d00ab7fb_8cf20b23",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-24T09:27:58Z",
+      "side": 1,
+      "message": "s/has/because/",
+      "range": {
+        "startLine": 546,
+        "startChar": 69,
+        "endLine": 546,
+        "endChar": 72
+      },
+      "revId": "64be8867811df29fa8aaa6d72b1ed5bf398a752e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
