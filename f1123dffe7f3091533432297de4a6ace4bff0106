@@ -34,6 +34,24 @@
       "revId": "f1123dffe7f3091533432297de4a6ace4bff0106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638ec223_a6b08528",
+        "filename": "src/compiler/graph-visualizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1237241
+      },
+      "writtenOn": "2017-08-24T05:39:09Z",
+      "side": 1,
+      "message": "As nobody expects particular behavior from these log traces I\u0027d go with consistency and replace all occurrences.",
+      "parentUuid": "9af83cf9_488f447d",
+      "revId": "f1123dffe7f3091533432297de4a6ace4bff0106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
