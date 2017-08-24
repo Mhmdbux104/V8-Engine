@@ -843,9 +843,15 @@ Handle<JSModuleNamespace> Module::GetModuleNamespace(Handle<Module> module) {
   // Create the properties in the namespace object.
   PropertyAttributes attr = DONT_DELETE;
   for (const auto& name : names) {
-    JSObject::SetAccessor(
-        ns, Accessors::ModuleNamespaceEntryInfo(isolate, name, attr))
-        .Check();
+    int entry = exports->FindEntry(isolate, name, name->GetHash());
+    const int kValueOffset = 1;
+    int index = ObjectHashTable::EntryToValueIndex(entry);
+    Handle<Smi> handler = LoadHandler::LoadModuleExport(isolate, index);
+    JSObject::AddProperty(ns, name, handler, attr);
+
+    //JSObject::SetAccessor(
+    //    ns, Accessors::ModuleNamespaceEntryInfo(isolate, name, attr))
+    //    .Check();
   }
   JSObject::PreventExtensions(ns, THROW_ON_ERROR).ToChecked();
 
