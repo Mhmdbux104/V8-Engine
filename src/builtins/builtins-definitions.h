@@ -119,6 +119,7 @@ namespace internal {
                                                                                \
   /* Code life-cycle */                                                        \
   ASM(CompileLazy)                                                             \
+  ASM(CompileLazyDeoptimizedCode)                                              \
   ASM(CheckOptimizationMarker)                                                 \
   ASM(InstantiateAsmJs)                                                        \
   ASM(NotifyDeoptimized)                                                       \
