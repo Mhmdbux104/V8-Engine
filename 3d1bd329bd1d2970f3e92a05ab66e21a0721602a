@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d00e2431_a5385e6c",
+        "filename": "src/js/weak-collection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-08-24T22:54:47Z",
+      "side": 1,
+      "message": "kinda sad that we\u0027re doing two runtime calls here",
+      "revId": "3d1bd329bd1d2970f3e92a05ab66e21a0721602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
