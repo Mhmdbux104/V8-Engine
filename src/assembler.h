@@ -848,6 +848,7 @@ class ExternalReference BASE_EMBEDDED {
 
   static ExternalReference interpreter_dispatch_table_address(Isolate* isolate);
   static ExternalReference interpreter_dispatch_counters(Isolate* isolate);
+  static ExternalReference bytecode_size_table_address(Isolate* isolate);
 
   static ExternalReference incremental_marking_record_write_function(
       Isolate* isolate);
