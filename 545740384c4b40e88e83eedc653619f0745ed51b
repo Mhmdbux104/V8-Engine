@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cfa2f285_2f887012",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4647,
+      "author": {
+        "id": 1228275
+      },
+      "writtenOn": "2017-08-24T10:53:54Z",
+      "side": 1,
+      "message": "Left it as a TODO for now because this function is used in many places. \nIf the CL lands and we don\u0027t need to revert it due to regressions or failures, then I will take care of it.",
+      "parentUuid": "c36c5774_3170ea13",
+      "range": {
+        "startLine": 4647,
+        "startChar": 17,
+        "endLine": 4647,
+        "endChar": 28
+      },
+      "revId": "545740384c4b40e88e83eedc653619f0745ed51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcb90088_620c70cb",
         "filename": "src/objects-inl.h",
         "patchSetId": 19
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-23T14:52:16Z",
       "side": 1,
       "message": "might it be worth adding the same marked_for_deoptimization check to this predicate?",
+      "range": {
+        "startLine": 4654,
+        "startChar": 54,
+        "endLine": 4654,
+        "endChar": 72
+      },
+      "revId": "545740384c4b40e88e83eedc653619f0745ed51b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fca520d_32d27324",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 4654,
+      "author": {
+        "id": 1228275
+      },
+      "writtenOn": "2017-08-24T10:53:54Z",
+      "side": 1,
+      "message": "Done. Added {feedback_vector()-\u003eoptimized_code()-\u003emarked_for_deoptimization()}.",
+      "parentUuid": "dcb90088_620c70cb",
       "range": {
         "startLine": 4654,
         "startChar": 54,
