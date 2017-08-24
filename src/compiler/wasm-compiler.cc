@@ -2087,15 +2087,17 @@ Node* WasmGraphBuilder::BuildWasmCall(wasm::FunctionSig* sig, Node** args,
                                       wasm::WasmCodePosition position) {
   SetNeedsStackCheck();
   const size_t params = sig->parameter_count();
-  const size_t extra = 2;  // effect and control inputs.
+  const size_t extra = 3;  // context object, effect, and control inputs.
   const size_t count = 1 + params + extra;
 
   // Reallocate the buffer to make space for extra inputs.
   args = Realloc(args, 1 + params, count);
 
   // Add effect and control inputs.
-  args[params + 1] = *effect_;
-  args[params + 2] = *control_;
+  DCHECK_NOT_NULL(context_address_);
+  args[params + 1] = context_address_;
+  args[params + 2] = *effect_;
+  args[params + 3] = *control_;
 
   CallDescriptor* descriptor = GetWasmCallDescriptor(jsgraph()->zone(), sig);
   const Operator* op = jsgraph()->common()->Call(descriptor);
@@ -2525,7 +2527,7 @@ Node* WasmGraphBuilder::BuildHeapNumberValueIndexConstant() {
 void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
                                             wasm::FunctionSig* sig) {
   int wasm_count = static_cast<int>(sig->parameter_count());
-  int count = wasm_count + 3;
+  int count = wasm_count + 4;  // wasm_code, wasm_context, effect, and control.
   Node** args = Buffer(count);
 
   // Build the start and the JS parameter nodes.
@@ -2538,6 +2540,14 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
       jsgraph()->common()->Parameter(
           Linkage::GetJSCallContextParamIndex(wasm_count + 1), "%context"),
       graph()->start());
+
+  // In cctests, patching is not supported, in that case it is necessary to
+  // emit the correct wasm_context_address in the first place.
+  uintptr_t address = reinterpret_cast<uintptr_t>(
+      module_->instance ? module_->instance->wasm_context_address : nullptr);
+  DCHECK_NULL(context_address_);
+  context_address_ = jsgraph()->RelocatableIntPtrConstant(
+      static_cast<uintptr_t>(address), RelocInfo::WASM_CONTEXT_REFERENCE);
 
   // Set the ThreadInWasm flag before we do the actual call.
   BuildModifyThreadInWasmFlag(true);
@@ -2554,6 +2564,7 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
     // the wasm function could not be re-imported into another wasm module.
     int pos = 0;
     args[pos++] = HeapConstant(wasm_code);
+    args[pos++] = context_address_;
     args[pos++] = *effect_;
     args[pos++] = *control_;
 
@@ -2576,6 +2587,7 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
     args[pos++] = wasm_param;
   }
 
+  args[pos++] = context_address_;
   args[pos++] = *effect_;
   args[pos++] = *control_;
 
@@ -2813,20 +2825,11 @@ void WasmGraphBuilder::BuildWasmInterpreterEntry(
 
 Node* WasmGraphBuilder::MemBuffer(uint32_t offset) {
   // Load mem_start from the memory_context location at runtime.
-  if (!mem_start_ptr_) {
-    // In cctests, patching is not supported, in that case it is necessary to
-    // emit the correct wasm_context_address in the first place.
-    uintptr_t wasm_context_address = reinterpret_cast<uintptr_t>(
-        module_->instance ? module_->instance->wasm_context_address : nullptr);
-    mem_start_ptr_ = jsgraph()->RelocatableIntPtrConstant(
-        static_cast<uintptr_t>(wasm_context_address +
-                               offsetof(WasmContext, mem_start)),
-        RelocInfo::WASM_CONTEXT_REFERENCE);
-  }
-
+  DCHECK_NOT_NULL(context_address_);
   Node* mem_buffer = graph()->NewNode(
-      jsgraph()->machine()->Load(MachineType::UintPtr()), mem_start_ptr_,
-      jsgraph()->Int32Constant(0), *effect_, *control_);
+      jsgraph()->machine()->Load(MachineType::UintPtr()), context_address_,
+      jsgraph()->Int32Constant(offsetof(WasmContext, mem_start)), *effect_,
+      *control_);
   *effect_ = mem_buffer;
 
   if (offset == 0) return mem_buffer;
@@ -2848,20 +2851,10 @@ Node* WasmGraphBuilder::CurrentMemoryPages() {
 
 Node* WasmGraphBuilder::MemSize() {
   // Load mem_size from the memory_context location at runtime.
-  if (!mem_size_ptr_) {
-    // In cctests, patching is not supported, in that case it is necessary to
-    // emit the correct wasm_context_address in the first place.
-    uintptr_t wasm_context_address = reinterpret_cast<uintptr_t>(
-        module_->instance ? module_->instance->wasm_context_address : nullptr);
-    mem_size_ptr_ = jsgraph()->RelocatableIntPtrConstant(
-        static_cast<uintptr_t>(wasm_context_address +
-                               offsetof(WasmContext, mem_size)),
-        RelocInfo::WASM_CONTEXT_REFERENCE);
-  }
-
   Node* mem_size = graph()->NewNode(
-      jsgraph()->machine()->Load(MachineType::Uint32()), mem_size_ptr_,
-      jsgraph()->Int32Constant(0), *effect_, *control_);
+      jsgraph()->machine()->Load(MachineType::Uint32()), context_address_,
+      jsgraph()->Int32Constant(offsetof(WasmContext, mem_size)), *effect_,
+      *control_);
   *effect_ = mem_size;
   return mem_size;
 }

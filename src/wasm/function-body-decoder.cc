@@ -702,13 +702,18 @@ class WasmFullDecoder : public WasmDecoder {
         size > 0 ? reinterpret_cast<TFNode**>(zone_->New(size)) : nullptr;
 
     if (builder_) {
-      start = builder_->Start(static_cast<int>(sig_->parameter_count() + 1));
+      // The first + 1 is needed by TF Start node, the second + 1 is for the
+      // context address.
+      start =
+          builder_->Start(static_cast<int>(sig_->parameter_count() + 1 + 1));
       // Initialize local variables.
       uint32_t index = 0;
       while (index < sig_->parameter_count()) {
         ssa_env->locals[index] = builder_->Param(index);
         index++;
       }
+      builder_->set_context_address(
+          builder_->Param(static_cast<int>(sig_->parameter_count())));
       while (index < local_type_vec_.size()) {
         ValueType type = local_type_vec_[index];
         TFNode* node = DefaultValue(type);

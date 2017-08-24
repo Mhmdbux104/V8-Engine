@@ -186,10 +186,9 @@ class ModuleCompiler {
 
 class JSToWasmWrapperCache {
  public:
-  Handle<Code> CloneOrCompileJSToWasmWrapper(Isolate* isolate,
-                                             const wasm::WasmModule* module,
-                                             Handle<Code> wasm_code,
-                                             uint32_t index);
+  Handle<Code> CloneOrCompileJSToWasmWrapper(
+      Isolate* isolate, const wasm::WasmModule* module, Handle<Code> wasm_code,
+      uint32_t index, Address new_wasm_context_address = nullptr);
 
  private:
   // sig_map_ maps signatures to an index in code_cache_.
