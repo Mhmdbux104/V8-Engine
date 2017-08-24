@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3ff2ea9_dd3de2aa",
+        "filename": "src/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49f8cf69_46210740",
+      "range": {
+        "startLine": 637,
+        "startChar": 29,
+        "endLine": 637,
+        "endChar": 39
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d45fa81_4469f34b",
         "filename": "src/snapshot/builtin-serializer.cc",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72690bda_c26e2171",
+        "filename": "src/snapshot/builtin-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "Hmm yeah. I\u0027ll investigate when I have time.",
+      "parentUuid": "7d45fa81_4469f34b",
+      "range": {
+        "startLine": 71,
+        "startChar": 17,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "85a98a90_f3a833f1",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "Looking at --profile-deserialization:\n\nBefore this CL, 250 runs, in ms:\n\nMean: 1.72234 +- 0.106762\nMin: 1.551\nMax: 2.316\n\nAfter this CL:\n\nMean: 1.66496 +- 0.106194\nMin: 1.489\nMax: 2.199\n\nSo it\u0027s still within noise. The mean (including the entire builtin deserialization pass \u0026 this post-processing) is ~0.06ms higher.\n\nNote also that this will improve once we switch on lazy deserialization.",
+      "parentUuid": "3a92a009_acbb902e",
+      "range": {
+        "startLine": 156,
+        "startChar": 19,
+        "endLine": 156,
+        "endChar": 55
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32952819_e512cd4b",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3307d15a_7c163439",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "Do you mean ref.current_object? Because ref.target_addr is also used for `how \u003d\u003d kPlain`. TBH I\u0027d be surprised if one less pointer in the struct makes a relevant difference, especially given the results above. I\u0027ll add a TODO for possible future work.",
+      "parentUuid": "32952819_e512cd4b",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 31
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "968a234b_c094ac15",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "Just to clear up possible confusion, this happens only during deserialization.\n\nRenamed to MagicPointer, as you suggested. I think the value could still be useful for debugging.",
+      "parentUuid": "e986dbc0_a20c59d3",
+      "range": {
+        "startLine": 707,
+        "startChar": 26,
+        "endLine": 707,
+        "endChar": 44
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e75780e1_32454107",
         "filename": "src/snapshot/deserializer.h",
         "patchSetId": 9
@@ -128,6 +248,30 @@
       "writtenOn": "2017-08-21T07:25:31Z",
       "side": 1,
       "message": "I guess the long-term goal is to replace this with some encoding on the heap?",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 33
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab57b70_f448f648",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure what you mean. There\u0027s no plans to replace this struct, as it\u0027s used to make builtin deserialization order-independent. After builtins are deserialized, we traverse and fill in all relevant references. Does that answer your question?\n\nSee also the later comment: If we\u0027d allocate builtin handles first, we could completely skip post-processing. Saving this for a follow-up though.",
+      "parentUuid": "e75780e1_32454107",
       "range": {
         "startLine": 113,
         "startChar": 9,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "14b02b3a_b5449a16",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e94a51_d965ecff",
+      "range": {
+        "startLine": 61,
+        "startChar": 32,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55a50846_52787f65",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 9
@@ -183,6 +351,30 @@
       "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e4275f3_6a6eb434",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "Unfortunately, no: https://cs.chromium.org/chromium/src/v8/src/objects-inl.h?l\u003d3744\u0026rcl\u003d20961d2635086f3c5bee27f2c72ccf0975003d96",
+      "parentUuid": "55a50846_52787f65",
+      "range": {
+        "startLine": 235,
+        "startChar": 12,
+        "endLine": 235,
+        "endChar": 45
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "6aae0b3d_d8c00954",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "Right, good catch.\n\nIt\u0027s not interim since we\u0027ll still eagerly deserialize some builtins, e.g. DeserializeLazy. Mircea also mentioned some wasm builtins that need to stay immovable, which we can only guarantee at bootstrap-time.\n\nI went with combined reservations for startup/builtin deserializers for now. At some point we should move to advance allocations of all required code objects, then we also wouldn\u0027t need to post-process builtin references. But, we\u0027d need to know the code object size in advance.",
+      "parentUuid": "7f06cb45_acc02f9d",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "204709b4_b56d184b",
         "filename": "src/snapshot/startup-serializer.cc",
         "patchSetId": 9
@@ -229,6 +445,30 @@
       "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ed1a53_337d9916",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T09:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "204709b4_b56d184b",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
