@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3add8795_84dc8f27",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T14:03:55Z",
+      "side": 0,
+      "message": "Nice one :)",
+      "revId": "06c3f2b71de3150b9f99254b3eef8a975c7f4c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

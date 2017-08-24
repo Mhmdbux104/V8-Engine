@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6905264_0bc7e088",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T14:03:55Z",
+      "side": 1,
+      "message": "Two suggestions:\n\n  v.clear(); v.shrink_to_fit();\nor \n  v \u003d {};\n\nwdyt?",
+      "revId": "dd20cdf2400a4cf4a99895bd071c52b8abe1522e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d60263c_448d8f92",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-24T14:03:55Z",
+      "side": 1,
+      "message": "Nit: the static_cast just around functions.size(). It\u0027s fine now but it\u0027d break if functions.size() \u003e 0 is no longer true :)",
+      "revId": "dd20cdf2400a4cf4a99895bd071c52b8abe1522e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
