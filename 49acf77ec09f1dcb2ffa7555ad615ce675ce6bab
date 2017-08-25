@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7cf72a1a_c50321f8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T09:55:08Z",
+      "side": 1,
+      "message": "I don\u0027t think so - they would be more complicated, and for the trampoline\u0027s call to this AdvanceBytecodeOffset we want the bytecode offset as a non-smi for the dispatch operation anyway (the other call to AdvanceBytecodeOffset from InterpreterEnterBytecodeAdvance is a slow-path on deopt).",
+      "parentUuid": "b3ec3ac1_09a437b4",
+      "range": {
+        "startLine": 842,
+        "startChar": 5,
+        "endLine": 842,
+        "endChar": 12
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f97ccab4_de662ebf",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3709c8ec_08215542",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T09:55:08Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "f97ccab4_de662ebf",
+      "range": {
+        "startLine": 848,
+        "startChar": 5,
+        "endLine": 848,
+        "endChar": 10
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d3ae4cc6_cd7db17c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T09:55:08Z",
+      "side": 1,
+      "message": "N/A with above.",
+      "parentUuid": "002f2d5f_813dbb4d",
+      "range": {
+        "startLine": 851,
+        "startChar": 5,
+        "endLine": 851,
+        "endChar": 10
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6da68c15_4cec7e9b",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a5d11a_21784ce0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T09:55:08Z",
+      "side": 1,
+      "message": "The bytecode sizes table is used elsewhere (e.g., Bytecodes::GetOperandOffset()) so I would prefer not to change how wide/extra-wide size are represented there. Changed this to an inc though.",
+      "parentUuid": "6da68c15_4cec7e9b",
+      "range": {
+        "startLine": 855,
+        "startChar": 5,
+        "endLine": 855,
+        "endChar": 9
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "30c8f3d5_8ef951ca",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T09:55:08Z",
+      "side": 1,
+      "message": "We don\u0027t read the bytecode size table on the CSA side, but load the bytecode size as an immediate. The bytecode table is int sized, so we need to use addl here for the memory read to be correct, and bytecode_offset always needs to be less than 32 bytes, so this is safe. (The IntPtrAdd on CSA is more to keep the CSA verifier happy).",
+      "parentUuid": "7385197b_6620a8e4",
+      "range": {
+        "startLine": 871,
+        "startChar": 5,
+        "endLine": 871,
+        "endChar": 9
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efce1608_857e78e1",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f23ebdf4_038a4562",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T09:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efce1608_857e78e1",
+      "range": {
+        "startLine": 991,
+        "startChar": 5,
+        "endLine": 991,
+        "endChar": 13
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a538cb82_086a16e7",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -154,6 +298,24 @@
       "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7344d344_39f3030f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T09:55:08Z",
+      "side": 1,
+      "message": "Thanks :).",
+      "parentUuid": "a538cb82_086a16e7",
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "84b1e534_e559abf0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T09:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8173c4e5_f8f8bfc7",
+      "range": {
+        "startLine": 1119,
+        "startChar": 71,
+        "endLine": 1119,
+        "endChar": 72
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b4fa608_b83c1347",
         "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
         "patchSetId": 2
@@ -200,6 +386,30 @@
       "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b45766_8f58c472",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T09:55:08Z",
+      "side": 1,
+      "message": "The CSA already knows the block is dead due to the tail call. In fact that\u0027s why I had to make the changes to return nullptr here, since if you add any other nodes without starting a new basic block, the CSA blows up.",
+      "parentUuid": "5b4fa608_b83c1347",
+      "range": {
+        "startLine": 344,
+        "startChar": 9,
+        "endLine": 344,
+        "endChar": 16
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
