@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97ac3d85_739f2243",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-25T15:38:29Z",
+      "side": 1,
+      "message": "Fixed this, and the ones below that I had missed.",
+      "parentUuid": "32f8ba1f_69b11efd",
+      "revId": "339d83a74ca7e34bae775e8c7301d5b6cdb1d4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4306eced_c2492b85",
         "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7c1ea535_dbaa34ac",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-25T15:38:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4306eced_c2492b85",
+      "revId": "339d83a74ca7e34bae775e8c7301d5b6cdb1d4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e59dcc91_ab1e90e3",
         "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2017-08-24T19:40:11Z",
       "side": 1,
       "message": "Is it worth making a CompareExchange function for this?",
+      "revId": "339d83a74ca7e34bae775e8c7301d5b6cdb1d4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57eb0461_6e6f277c",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-25T15:38:29Z",
+      "side": 1,
+      "message": "On the fence because it was just the one conditional, added now for consistency.",
+      "parentUuid": "e59dcc91_ab1e90e3",
       "revId": "339d83a74ca7e34bae775e8c7301d5b6cdb1d4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "e608402a_0b85b6de",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-25T15:38:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d49168ca_fe2a77ff",
+      "revId": "339d83a74ca7e34bae775e8c7301d5b6cdb1d4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dae7763_f75a3e80",
         "filename": "test/mjsunit/wasm/atomics.js",
         "patchSetId": 4
@@ -84,6 +156,24 @@
       "revId": "339d83a74ca7e34bae775e8c7301d5b6cdb1d4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b3a083_99709f7b",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-25T15:38:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dae7763_f75a3e80",
+      "revId": "339d83a74ca7e34bae775e8c7301d5b6cdb1d4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
