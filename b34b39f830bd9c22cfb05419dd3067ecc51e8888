@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "564ec818_0e188a23",
+        "filename": "src/messages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-25T05:53:24Z",
+      "side": 1,
+      "message": "this branch will never be taken since a JSProxy is also a JSReceiver.",
+      "range": {
+        "startLine": 427,
+        "startChar": 24,
+        "endLine": 427,
+        "endChar": 33
+      },
+      "revId": "b34b39f830bd9c22cfb05419dd3067ecc51e8888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "020400ee_170f947e",
         "filename": "src/messages.cc",
         "patchSetId": 1
