@@ -16,6 +16,24 @@
       "revId": "64b8817b79f17c81f066284c26dc03cd6ecb2e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "430ba765_29de1d20",
+        "filename": "test/mjsunit/wasm/trap-location.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-25T09:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1835b41a_0822f24e",
+      "revId": "64b8817b79f17c81f066284c26dc03cd6ecb2e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
