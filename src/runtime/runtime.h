@@ -640,18 +640,21 @@ namespace internal {
   F(ThrowWasmErrorFromTrapIf, 1, 1)    \
   F(ThrowWasmStackOverflow, 0, 1)      \
   F(WasmThrowTypeError, 0, 1)          \
+  F(WasmThrowCreate, 2, 1)             \
+  F(WasmThrowValue, 4, 1)              \
   F(WasmThrow, 1, 1)                   \
   F(WasmRethrow, 0, 1)                 \
   F(WasmGetExceptionTag, 1, 1)         \
+  F(WasmGetExceptionValues, 1, 1)      \
   F(WasmSetCaughtExceptionValue, 1, 1) \
+  F(WasmExceptionValue, 2, 1)          \
   F(WasmRunInterpreter, 3, 1)          \
   F(WasmStackGuard, 0, 1)              \
   F(SetThreadInWasm, 0, 1)             \
   F(ClearThreadInWasm, 0, 1)           \
   F(WasmCompileLazy, 0, 1)
 
-#define FOR_EACH_INTRINSIC_RETURN_PAIR(F) \
-  F(LoadLookupSlotForCall, 1, 2)
+#define FOR_EACH_INTRINSIC_RETURN_PAIR(F) F(LoadLookupSlotForCall, 1, 2)
 
 #define FOR_EACH_INTRINSIC_RETURN_TRIPLE(F) \
   F(ForInPrepare, 1, 3)

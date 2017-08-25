@@ -55,6 +55,8 @@ namespace compiler {
 
 namespace {
 
+constexpr uint32_t bytes_per_encoded_exception_value = 2;
+
 void MergeControlToEnd(JSGraph* jsgraph, Node* node) {
   Graph* g = jsgraph->graph();
   if (g->end()) {
@@ -1806,11 +1808,96 @@ Node* WasmGraphBuilder::GrowMemory(Node* input) {
   return result;
 }
 
-Node* WasmGraphBuilder::Throw(Node* input) {
+uint32_t WasmGraphBuilder::GetExceptionEncodedSize(
+    const wasm::WasmException* exception) {
+  const wasm::WasmExceptionSig* sig = exception->sig;
+  uint32_t encoded_size = 0;
+  for (size_t i = 0; i < sig->parameter_count(); ++i) {
+    size_t byte_size = size_t(1) << ElementSizeLog2Of(sig->GetParam(i));
+    DCHECK_EQ(byte_size % bytes_per_encoded_exception_value, 0);
+    DCHECK_LE(1, byte_size / bytes_per_encoded_exception_value);
+    encoded_size += byte_size / bytes_per_encoded_exception_value;
+  }
+  return encoded_size;
+}
+
+Node* WasmGraphBuilder::Throw(uint32_t tag,
+                              const wasm::WasmException* exception,
+                              Node** values, wasm::WasmCodePosition position) {
   SetNeedsStackCheck();
-  Node* parameters[] = {BuildChangeInt32ToSmi(input)};
-  return BuildCallToRuntime(Runtime::kWasmThrow, parameters,
+  uint32_t encoded_size = GetExceptionEncodedSize(exception);
+  Node* create_parameters[] = {
+      BuildChangeUint32ToSmi(GetExceptionTag(tag)),
+      BuildChangeUint32ToSmi(Uint32Constant(encoded_size))};
+  Node* except =
+      BuildCallToRuntime(Runtime::kWasmThrowCreate, create_parameters,
+                         arraysize(create_parameters));
+  uint32_t index = 0;
+  const wasm::WasmExceptionSig* sig = exception->sig;
+  MachineOperatorBuilder* m = jsgraph()->machine();
+  for (size_t i = 0; i < sig->parameter_count(); ++i) {
+    // Use 16-bit values so that smi (non-heap allocated) values are used.
+    Node* value = values[i];
+    switch (sig->GetParam(i)) {
+      case wasm::kWasmF32:
+        value = graph()->NewNode(m->BitcastFloat32ToInt32(), value);
+      // Intentionally fall to next case.
+      case wasm::kWasmI32: {
+        except = BuildEncodeExceptionValue(except, index, value);
+        index += bytes_per_encoded_exception_value;
+        break;
+      }
+      case wasm::kWasmF64:
+        value = graph()->NewNode(m->BitcastFloat64ToInt64(), value);
+      // Intentionally fall to next casel
+      case wasm::kWasmI64: {
+        Node* upper32 = graph()->NewNode(
+            m->TruncateInt64ToInt32(),
+            Binop(wasm::kExprI64ShrU, value, Int32Constant(32)));
+        except = BuildEncodeExceptionValue(except, index, upper32);
+        index += bytes_per_encoded_exception_value;
+        Node* lower32 = Unop(
+            wasm::kExprI32ConvertI64,
+            Binop(wasm::kExprI64And, value, Int32Constant(0xFFFF), position));
+        except = BuildEncodeExceptionValue(except, index, lower32);
+        index += bytes_per_encoded_exception_value;
+        break;
+      }
+      default:
+        CHECK(false);
+        break;
+    }
+  }
+  Node* throw_parameters[] = {except};
+  return BuildCallToRuntime(Runtime::kWasmThrow, throw_parameters,
+                            arraysize(throw_parameters));
+}
+
+Node* WasmGraphBuilder::BuildEncodeExceptionValue(Node* except, uint32_t index,
+                                                  Node* value) {
+  MachineOperatorBuilder* machine = jsgraph()->machine();
+  Node* parameters[] = {
+      except, BuildChangeUint32ToSmi(Int32Constant(index)),
+      BuildChangeUint32ToSmi(
+          graph()->NewNode(machine->Word32Shr(), value, Int32Constant(16))),
+      BuildChangeUint32ToSmi(graph()->NewNode(machine->Word32And(), value,
+                                              Int32Constant(0xFFFFu)))};
+  return BuildCallToRuntime(Runtime::kWasmThrowValue, parameters,
                             arraysize(parameters));
+}
+
+Node* WasmGraphBuilder::BuildDecodeExceptionValue(Node** values,
+                                                  uint32_t values_size,
+                                                  uint32_t* index) {
+  DCHECK_LE(*index + bytes_per_encoded_exception_value, values_size);
+  MachineOperatorBuilder* machine = jsgraph()->machine();
+  Node* upper = BuildChangeSmiToInt32(values[*index]);
+  (*index)++;
+  upper = graph()->NewNode(machine->Word32Shl(), upper, Int32Constant(16));
+  Node* lower = BuildChangeSmiToInt32(values[*index]);
+  (*index)++;
+  Node* value = graph()->NewNode(machine->Word32Or(), upper, lower);
+  return value;
 }
 
 Node* WasmGraphBuilder::Rethrow() {
@@ -1821,13 +1908,78 @@ Node* WasmGraphBuilder::Rethrow() {
 
 Node* WasmGraphBuilder::Catch(Node* input, wasm::WasmCodePosition position) {
   SetNeedsStackCheck();
-  Node* parameters[] = {input};  // caught value
-  Node* value = BuildCallToRuntime(Runtime::kWasmSetCaughtExceptionValue,
-                                   parameters, arraysize(parameters));
-  parameters[0] = value;
-  value = BuildCallToRuntime(Runtime::kWasmGetExceptionTag, parameters,
-                             arraysize(parameters));
-  return BuildChangeSmiToInt32(value);
+  Node* parameters[] = {input};
+  return BuildCallToRuntime(Runtime::kWasmSetCaughtExceptionValue, parameters,
+                            arraysize(parameters));
+}
+
+Node* WasmGraphBuilder::GetExceptionTag(uint32_t index) {
+  // TODO(kschimpf): Handle exceptions from different modules.
+  return Uint32Constant(index);
+}
+
+Node* WasmGraphBuilder::GetExceptionTag(Node* exception,
+                                        wasm::WasmCodePosition position) {
+  SetNeedsStackCheck();
+  Node* parameters[] = {exception};
+  return BuildChangeSmiToInt32(BuildCallToRuntime(
+      Runtime::kWasmGetExceptionTag, parameters, arraysize(parameters)));
+}
+
+Node** WasmGraphBuilder::GetExceptionValues(
+    const wasm::WasmException* except_decl, Node* exception,
+    wasm::WasmCodePosition position) {
+  // TODO(kschimpf): We need to move this code to the function-body-decoder.cc
+  // in order to build landing-pad (exception) edges in call the runtime
+  // call causes an exception.
+
+  // Start by getting the encoded values from the exception.
+  Node* parameters[] = {exception};
+  Node* enc_values = BuildCallToRuntime(Runtime::kWasmGetExceptionValues,
+                                        parameters, arraysize(parameters));
+  uint32_t encoded_size = GetExceptionEncodedSize(except_decl);
+  Node** values = Buffer(encoded_size);
+  for (uint32_t i = 0; i < encoded_size; ++i) {
+    Node* parameters[] = {enc_values,
+                          BuildChangeUint32ToSmi(Uint32Constant(i))};
+    values[i] = BuildCallToRuntime(Runtime::kWasmExceptionValue, parameters,
+                                   arraysize(parameters));
+  }
+
+  // Now convert the leading entries to the corresponding parameter values.
+  uint32_t index = 0;
+  const wasm::WasmExceptionSig* sig = except_decl->sig;
+  for (size_t i = 0; i < sig->parameter_count(); ++i) {
+    Node* value = BuildDecodeExceptionValue(values, encoded_size, &index);
+    switch (wasm::ValueType type = sig->GetParam(i)) {
+      case wasm::kWasmF32: {
+        value = Unop(wasm::kExprF32ReinterpretI32, value);
+        break;
+      }
+      case wasm::kWasmI32:
+        break;
+      case wasm::kWasmF64:
+      case wasm::kWasmI64: {
+        Node* upper = Binop(wasm::kExprI64Shl,
+                            Unop(wasm::kExprI64UConvertI32, value, position),
+                            Int64Constant(32), position);
+        Node* lower = Unop(
+            wasm::kExprI64UConvertI32,
+            BuildDecodeExceptionValue(values, encoded_size, &index), position);
+        value = Binop(wasm::kExprI64Ior, upper, lower);
+        if (type == wasm::kWasmF64) {
+          value = Unop(wasm::kExprF64ReinterpretI64, value);
+        }
+        break;
+      }
+      default:
+        CHECK(false);
+        break;
+    }
+    values[i] = value;
+  }
+  DCHECK_EQ(index, encoded_size);
+  return values;
 }
 
 Node* WasmGraphBuilder::BuildI32DivS(Node* left, Node* right,
@@ -3065,9 +3217,9 @@ Node* WasmGraphBuilder::BuildCallToRuntimeWithContext(Runtime::FunctionId f,
   // CEntryStubConstant nodes have to be created and cached in the main
   // thread. At the moment this is only done for CEntryStubConstant(1).
   DCHECK_EQ(1, fun->result_size);
-  // At the moment we only allow 3 parameters. If more parameters are needed,
-  // increase this constant accordingly.
-  static const int kMaxParams = 3;
+  // Note: If more parameters are needed, increase this constant accordingly.
+  static const int kMaxParams = 4;
+
   DCHECK_GE(kMaxParams, parameter_count);
   Node* inputs[kMaxParams + 6];
   int count = 0;
