@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "78a04780_22839240",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T08:25:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b35b9c7_0db58c01",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 31
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e986dbc0_a20c59d3",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 9
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "I don\u0027t have a strong opinion on this, but I don\u0027t think you\u0027d ever see the actual values 0xfefe... when debugging. You\u0027d see the address where it is stored.",
       "parentUuid": "968a234b_c094ac15",
+      "range": {
+        "startLine": 707,
+        "startChar": 26,
+        "endLine": 707,
+        "endChar": 44
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90186b60_fb480f87",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T08:25:02Z",
+      "side": 1,
+      "message": "Well, you would when dereferencing the address (unless it\u0027s mangled by adding the offset to instruction_start). Just a minor point though, and I\u0027m also fine with either way. Both nullptr and MagicPointer will be a pain to debug if something goes wrong :)",
+      "parentUuid": "fc594590_a8171cc2",
       "range": {
         "startLine": 707,
         "startChar": 26,
