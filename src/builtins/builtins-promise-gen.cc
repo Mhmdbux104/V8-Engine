@@ -28,8 +28,6 @@ Node* PromiseBuiltinsAssembler::AllocateJSPromise(Node* context) {
 }
 
 void PromiseBuiltinsAssembler::PromiseInit(Node* promise) {
-  StoreObjectFieldNoWriteBarrier(promise, JSPromise::kStatusOffset,
-                                 SmiConstant(v8::Promise::kPending));
   StoreObjectFieldNoWriteBarrier(promise, JSPromise::kFlagsOffset,
                                  SmiConstant(0));
   for (int i = 0; i < v8::Promise::kEmbedderFieldCount; i++) {
@@ -56,17 +54,14 @@ Node* PromiseBuiltinsAssembler::AllocateAndInitJSPromise(Node* context,
   return instance;
 }
 
-Node* PromiseBuiltinsAssembler::AllocateAndSetJSPromise(Node* context,
-                                                        Node* status,
-                                                        Node* result) {
-  CSA_ASSERT(this, TaggedIsSmi(status));
-
+Node* PromiseBuiltinsAssembler::AllocateAndSetJSPromise(
+    Node* context, v8::Promise::PromiseState status, Node* result) {
   Node* const instance = AllocateJSPromise(context);
 
-  StoreObjectFieldNoWriteBarrier(instance, JSPromise::kStatusOffset, status);
   StoreObjectFieldNoWriteBarrier(instance, JSPromise::kResultOffset, result);
   StoreObjectFieldNoWriteBarrier(instance, JSPromise::kFlagsOffset,
                                  SmiConstant(0));
+  PromiseSetStatus(instance, status);
   for (int i = 0; i < v8::Promise::kEmbedderFieldCount; i++) {
     int offset = JSPromise::kSize + i * kPointerSize;
     StoreObjectFieldNoWriteBarrier(instance, offset, SmiConstant(0));
@@ -281,6 +276,68 @@ void PromiseBuiltinsAssembler::PromiseSetHasHandler(Node* promise) {
   StoreObjectFieldNoWriteBarrier(promise, JSPromise::kFlagsOffset, new_flags);
 }
 
+// TODO(gsathya): Another optimization to consider would be to just
+// return the v8::Promise::PromiseState enum to have the same values
+// as JSPromise::kStatus{Pending, Fulfilled, Rejected,}Value to
+// prevent all these conversions.
+Node* PromiseBuiltinsAssembler::PromiseStatus(Node* promise) {
+  Node* const flags = LoadObjectField(promise, JSPromise::kFlagsOffset);
+  Node* const value = DecodeWord32(SmiToWord32(flags), JSPromise::kStatusBit,
+                                   JSPromise::kStatusMask);
+
+  Label done(this), rejected(this), fulfilled(this);
+  VARIABLE(var_status, MachineRepresentation::kWord32,
+           Int32Constant(v8::Promise::kPending));
+  GotoIf(Word32Equal(value, Int32Constant(JSPromise::kStatusRejectedValue)),
+         &rejected);
+  GotoIf(Word32Equal(value, Int32Constant(JSPromise::kStatusFulfilledValue)),
+         &fulfilled);
+
+  CSA_ASSERT(this,
+             Word32Equal(value, Int32Constant(JSPromise::kStatusPendingValue)));
+  Goto(&done);
+
+  BIND(&fulfilled);
+  {
+    var_status.Bind(Int32Constant(v8::Promise::kFulfilled));
+    Goto(&done);
+  }
+
+  BIND(&rejected);
+  {
+    var_status.Bind(Int32Constant(v8::Promise::kRejected));
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return var_status.value();
+}
+
+void PromiseBuiltinsAssembler::PromiseSetStatus(
+    Node* promise, v8::Promise::PromiseState status) {
+  Node* mask;
+  switch (status) {
+    case v8::Promise::kFulfilled:
+      // A promise never changes from rejected to fulfilled, so
+      // there's no need to unset the kStatusResolvedBit.
+      mask = SmiConstant(JSPromise::kStatusFulfilledValue
+                         << JSPromise::kStatusBit);
+      break;
+    case v8::Promise::kRejected:
+      mask =
+          SmiConstant(JSPromise::kStatusRejectedValue << JSPromise::kStatusBit);
+      break;
+    case v8::Promise::kPending:
+      // This is the default state. The promise should never be switched
+      // back to a pending state.
+      UNREACHABLE();
+  }
+
+  Node* const flags = LoadObjectField(promise, JSPromise::kFlagsOffset);
+  StoreObjectFieldNoWriteBarrier(promise, JSPromise::kFlagsOffset,
+                                 SmiOr(flags, mask));
+}
+
 void PromiseBuiltinsAssembler::PromiseSetHandledHint(Node* promise) {
   Node* const flags = LoadObjectField(promise, JSPromise::kFlagsOffset);
   Node* const new_flags =
@@ -461,8 +518,8 @@ Node* PromiseBuiltinsAssembler::InternalPerformPromiseThen(
   BIND(&append_callbacks);
   {
     Label fulfilled_check(this);
-    Node* const status = LoadObjectField(promise, JSPromise::kStatusOffset);
-    GotoIfNot(SmiEqual(status, SmiConstant(v8::Promise::kPending)),
+    Node* const status = PromiseStatus(promise);
+    GotoIfNot(Word32Equal(status, Int32Constant(v8::Promise::kPending)),
               &fulfilled_check);
 
     Node* const existing_deferred_promise =
@@ -566,7 +623,7 @@ Node* PromiseBuiltinsAssembler::InternalPerformPromiseThen(
     {
       Label reject(this);
       Node* const result = LoadObjectField(promise, JSPromise::kResultOffset);
-      GotoIfNot(WordEqual(status, SmiConstant(v8::Promise::kFulfilled)),
+      GotoIfNot(Word32Equal(status, Int32Constant(v8::Promise::kFulfilled)),
                 &reject);
 
       Node* info = AllocatePromiseReactionJobInfo(
@@ -578,6 +635,8 @@ Node* PromiseBuiltinsAssembler::InternalPerformPromiseThen(
 
       BIND(&reject);
       {
+        CSA_ASSERT(this,
+                   Word32Equal(status, Int32Constant(v8::Promise::kRejected)));
         Node* const has_handler = PromiseHasHandler(promise);
         Label enqueue(this);
 
@@ -700,14 +759,14 @@ void PromiseBuiltinsAssembler::InternalResolvePromise(Node* context,
   // reusing the value from the promise.
   BIND(&if_nativepromise);
   {
-    Node* const thenable_status =
-        LoadObjectField(result, JSPromise::kStatusOffset);
+    Node* const thenable_status = PromiseStatus(result);
     Node* const thenable_value =
         LoadObjectField(result, JSPromise::kResultOffset);
 
     Label if_isnotpending(this);
-    GotoIfNot(SmiEqual(SmiConstant(v8::Promise::kPending), thenable_status),
-              &if_isnotpending);
+    GotoIfNot(
+        Word32Equal(Int32Constant(v8::Promise::kPending), thenable_status),
+        &if_isnotpending);
 
     // TODO(gsathya): Use a marker here instead of the actual then
     // callback, and check for the marker in PromiseResolveThenableJob
@@ -720,8 +779,9 @@ void PromiseBuiltinsAssembler::InternalResolvePromise(Node* context,
     BIND(&if_isnotpending);
     {
       Label if_fulfilled(this), if_rejected(this);
-      Branch(SmiEqual(SmiConstant(v8::Promise::kFulfilled), thenable_status),
-             &if_fulfilled, &if_rejected);
+      Branch(
+          Word32Equal(Int32Constant(v8::Promise::kFulfilled), thenable_status),
+          &if_fulfilled, &if_rejected);
 
       BIND(&if_fulfilled);
       {
@@ -837,7 +897,6 @@ void PromiseBuiltinsAssembler::PromiseFulfill(
     v8::Promise::PromiseState status) {
   Label do_promisereset(this), debug_async_event_enqueue_recurring(this);
 
-  Node* const status_smi = SmiConstant(static_cast<int>(status));
   Node* const deferred_promise =
       LoadObjectField(promise, JSPromise::kDeferredPromiseOffset);
 
@@ -864,13 +923,13 @@ void PromiseBuiltinsAssembler::PromiseFulfill(
   {
     GotoIfNot(IsDebugActive(), &do_promisereset);
     CallRuntime(Runtime::kDebugAsyncEventEnqueueRecurring, context, promise,
-                status_smi);
+                SmiConstant(status));
     Goto(&do_promisereset);
   }
 
   BIND(&do_promisereset);
   {
-    StoreObjectField(promise, JSPromise::kStatusOffset, status_smi);
+    PromiseSetStatus(promise, status);
     StoreObjectField(promise, JSPromise::kResultOffset, result);
     StoreObjectFieldRoot(promise, JSPromise::kDeferredPromiseOffset,
                          Heap::kUndefinedValueRootIndex);
@@ -1517,8 +1576,8 @@ TF_BUILTIN(PromiseReject, PromiseBuiltinsAssembler) {
 
   BIND(&if_nativepromise);
   {
-    Node* const promise = AllocateAndSetJSPromise(
-        context, SmiConstant(v8::Promise::kRejected), reason);
+    Node* const promise =
+        AllocateAndSetJSPromise(context, v8::Promise::kRejected, reason);
     CallRuntime(Runtime::kPromiseRejectEventFromStack, context, promise,
                 reason);
     Return(promise);

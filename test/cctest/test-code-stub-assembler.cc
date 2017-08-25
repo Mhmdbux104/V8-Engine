@@ -1972,7 +1972,7 @@ TEST(AllocateAndSetJSPromise) {
 
   Node* const context = m.Parameter(kNumParams + 2);
   Node* const promise = m.AllocateAndSetJSPromise(
-      context, m.SmiConstant(v8::Promise::kPending), m.SmiConstant(1));
+      context, v8::Promise::kPending, m.SmiConstant(1));
   m.Return(promise);
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
