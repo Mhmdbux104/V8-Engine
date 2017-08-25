@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd09daef_138e43f2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6666,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-25T12:03:01Z",
+      "side": 0,
+      "message": "We don\u0027t really have Trim on vectors. Vector should properly resize itself though.",
+      "range": {
+        "startLine": 6666,
+        "startChar": 21,
+        "endLine": 6666,
+        "endChar": 25
+      },
+      "revId": "8974b75bce037555cb93c4d501176986dd0dc935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

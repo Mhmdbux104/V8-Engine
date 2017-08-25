@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aaabee0_d3c13928",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-25T12:03:01Z",
+      "side": 1,
+      "message": "I inlined the ShinkNewStrings method as it was only used once.",
+      "range": {
+        "startLine": 2081,
+        "startChar": 21,
+        "endLine": 2081,
+        "endChar": 27
+      },
+      "revId": "7cfde9b489cd7781c196a175d6752e70714d4bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
