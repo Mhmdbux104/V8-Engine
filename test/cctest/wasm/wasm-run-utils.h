@@ -239,6 +239,13 @@ class TestingModule : public ModuleEnv {
     Handle<Code> code = instance->function_code[index];
     Handle<Code> ret_code =
         compiler::CompileJSToWasmWrapper(isolate_, &module_, code, index);
+    // Patch the context address into the code.
+    int reloc_mode = RelocInfo::ModeMask(RelocInfo::WASM_CONTEXT_REFERENCE);
+    for (RelocIterator it(*ret_code, reloc_mode); !it.done(); it.next()) {
+      it.rinfo()->set_wasm_context_reference(ret_code->GetIsolate(),
+                                             instance->wasm_context_address,
+                                             SKIP_ICACHE_FLUSH);
+    }
     Handle<JSFunction> ret = WasmExportedFunction::New(
         isolate_, instance_object(), MaybeHandle<String>(),
         static_cast<int>(index),
@@ -398,7 +405,10 @@ inline void TestBuildingGraph(Zone* zone, JSGraph* jsgraph, ModuleEnv* module,
 class WasmFunctionWrapper : private GraphAndBuilders {
  public:
   explicit WasmFunctionWrapper(Zone* zone, int num_params)
-      : GraphAndBuilders(zone), inner_code_node_(nullptr), signature_(nullptr) {
+      : GraphAndBuilders(zone),
+        inner_code_node_(nullptr),
+        context_address_(nullptr),
+        signature_(nullptr) {
     // One additional parameter for the pointer to the return value memory.
     Signature<MachineType>::Builder sig_builder(zone, 1, num_params + 1);
 
@@ -416,9 +426,9 @@ class WasmFunctionWrapper : private GraphAndBuilders {
 
     // Create the TF graph for the wrapper.
 
-    // Function, effect, and control.
-    Node** parameters = zone()->NewArray<Node*>(param_types.length() + 3);
-    graph()->SetStart(graph()->NewNode(common()->Start(6)));
+    // Function, context address, effect, and control.
+    Node** parameters = zone()->NewArray<Node*>(param_types.length() + 4);
+    graph()->SetStart(graph()->NewNode(common()->Start(7)));
     Node* effect = graph()->start();
     int parameter_count = 0;
 
@@ -436,6 +446,10 @@ class WasmFunctionWrapper : private GraphAndBuilders {
           graph()->start());
       effect = parameters[parameter_count++];
     }
+
+    // Dummy node that gets replaced in SetContextAddress.
+    context_address_ = graph()->NewNode(IntPtrConstant(0));
+    parameters[parameter_count++] = context_address_;
 
     parameters[parameter_count++] = effect;
     parameters[parameter_count++] = graph()->start();
@@ -471,6 +485,17 @@ class WasmFunctionWrapper : private GraphAndBuilders {
   void SetInnerCode(Handle<Code> code_handle) {
     NodeProperties::ChangeOp(inner_code_node_,
                              common()->HeapConstant(code_handle));
+  }
+
+  const Operator* IntPtrConstant(intptr_t value) {
+    return machine()->Is32()
+               ? common()->Int32Constant(static_cast<int32_t>(value))
+               : common()->Int64Constant(static_cast<int64_t>(value));
+  }
+
+  void SetContextAddress(Address value) {
+    NodeProperties::ChangeOp(
+        context_address_, IntPtrConstant(reinterpret_cast<uintptr_t>(value)));
   }
 
   Handle<Code> GetWrapperCode() {
@@ -515,6 +540,7 @@ class WasmFunctionWrapper : private GraphAndBuilders {
 
  private:
   Node* inner_code_node_;
+  Node* context_address_;
   Handle<Code> code_;
   Signature<MachineType>* signature_;
 };
@@ -799,6 +825,7 @@ class WasmRunner : public WasmRunnerBase {
 
     wrapper_.SetInnerCode(
         module_.GetFunctionCode(functions_[0]->function_index()));
+    wrapper_.SetContextAddress(module_.instance->wasm_context_address);
     CodeRunner<int32_t> runner(CcTest::InitIsolateOnce(),
                                wrapper_.GetWrapperCode(), wrapper_.signature());
     int32_t result = runner.Call(static_cast<void*>(&p)...,

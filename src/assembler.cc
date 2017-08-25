@@ -316,6 +316,14 @@ void RelocInfo::update_wasm_context_reference(
                                           icache_flush_mode);
 }
 
+void RelocInfo::set_wasm_context_reference(Isolate* isolate, Address new_base,
+                                           ICacheFlushMode icache_flush_mode) {
+  DCHECK(IsWasmContextReference(rmode_));
+  // The reference is not checked here but at runtime. Validity of references
+  // may change over time.
+  unchecked_update_wasm_context_reference(isolate, new_base, icache_flush_mode);
+}
+
 void RelocInfo::update_wasm_global_reference(
     Isolate* isolate, Address old_base, Address new_base,
     ICacheFlushMode icache_flush_mode) {
