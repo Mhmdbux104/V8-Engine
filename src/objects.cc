@@ -15914,6 +15914,25 @@ class StringSharedKey : public HashTableKey {
   int position_;
 };
 
+int JSPromise::status() const {
+  int value = flags();
+  value &= kStatusMask;
+  value >>= kStatusBit;
+
+  switch (value) {
+    case kStatusPendingValue:
+      return v8::Promise::kPending;
+    case kStatusFulfilledValue:
+      return v8::Promise::kFulfilled;
+    case kStatusRejectedValue:
+      return v8::Promise::kRejected;
+    default:
+      UNREACHABLE();
+  }
+
+  UNREACHABLE();
+}
+
 // static
 const char* JSPromise::Status(int status) {
   switch (status) {
