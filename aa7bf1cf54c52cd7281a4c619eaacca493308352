@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb9db28a_06cb6269",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 0,
+      "message": "Please don\u0027t remove this alias. It makes it clear when we use receiver as a \"holder\" of a property.",
+      "revId": "aa7bf1cf54c52cd7281a4c619eaacca493308352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

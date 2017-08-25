@@ -1,0 +1,250 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b8b030_c3901dc7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "We already have separate IC dispatchers for strict and sloppy stores. So |language_mode| must stay a compile-time parameter.",
+      "range": {
+        "startLine": 586,
+        "startChar": 60,
+        "endLine": 586,
+        "endChar": 65
+      },
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "545bd188_45a58e09",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "I don\u0027t think deferred is necessary here.",
+      "range": {
+        "startLine": 600,
+        "startChar": 44,
+        "endLine": 600,
+        "endChar": 60
+      },
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb8e656_ec12ac7f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "I\u0027d suggest to reorder handler kinds in the enum and make the checks like this:\n\n  if (handler_word \u003c kStoreNormal) goto if_fast_smi;\n  if (handler_word \u003d\u003d kProxy) goto if_proxy;\n  // handle kStoreNormal case.\n\nAnd add \n  STATIC_ASSERT(kStoreNormal + 1 \u003d\u003d kProxy);\n  STATIC_ASSERT(kProxy + 1 \u003d\u003d kKindsNumber);\nhere to ensure that further modifications of the enum will not silently break our code.\n\nThis change will remove proxy check from hot path of the ICs (storing to a fast field or to an element).",
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9e6311_ff05031b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "Same here - it\u0027s a compile-time parameter.",
+      "range": {
+        "startLine": 747,
+        "startChar": 37,
+        "endLine": 747,
+        "endChar": 42
+      },
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a028aa0_a0e24a6b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "Just if_proxy (this whole HandleStoreICProtoHandler function handles the \"prototype\" case).\nAnd please make it non-deferred.",
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80455cc7_ab0e6a03",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "Too early, this must go to |if_transition| block, otherwise you will have to duplicate all the checks that has to be done before we can to the actual store.",
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d83265e_d255708b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "Please introduce intermediate block \"do_store\" in which you will branch to if_proxy or to if_transition case depending on the handler kind.",
+      "range": {
+        "startLine": 804,
+        "startChar": 10,
+        "endLine": 804,
+        "endChar": 23
+      },
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e0d93c_e414cc58",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "This will be just a \n  Node* proxy \u003d var_transition.value();\n  HandleStoreToProxy(p, proxy, miss, support_elements, language_mode);",
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43493d1_54500b3c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "Just \"proxy\".",
+      "range": {
+        "startLine": 939,
+        "startChar": 49,
+        "endLine": 939,
+        "endChar": 55
+      },
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c942ebb_98e65920",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "Compile-time value.",
+      "range": {
+        "startLine": 941,
+        "startChar": 43,
+        "endLine": 941,
+        "endChar": 49
+      },
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f9062c_b139fdaa",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "Instead of modifying |receiver|\u0027s type we can just add this here:\n  if (object-\u003eIsJSProxy()) return true;",
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c268b28_06b3ec70",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1775,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T11:18:45Z",
+      "side": 1,
+      "message": "To make it even more clear: \n  if (receiver.is_identical_to(holder))",
+      "range": {
+        "startLine": 1775,
+        "startChar": 2,
+        "endLine": 1775,
+        "endChar": 28
+      },
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
