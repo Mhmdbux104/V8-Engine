@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ecb969e_318ba00a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "This should probably be named kBytesPerEncodedExceptionValue.",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c310abe1_b887a31f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "nit: case., not casel",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48556e40_a3d41c2f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "I think this should be 0xFFFFFFFF.",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64f730b6_a0caa9ea",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "It looks to me like this function takes a 32-bit value, splits it into two 16-bit values and then uses a runtime call to put these in a typed array. If that\u0027s the case, it seems like kBytesPerEncodedExceptionValue should be 4 instead of two, since you\u0027re writing two bytes. Alternatively, 2 might be correct if you\u0027re talking about array indices, but if so then kBytesPerEncodedExceptionValue should be called something different.",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b882ef90_1a2d5d9f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "Should this be \"in case the runtime\"?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "470e53f5_8b646b8b",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "nit: I think you can make do `Node* const* args` to emphasize that Throw won\u0027t change the argument list.",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d57c3b13_c1d99637",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "The parameters make me think that these functions are probably different enough to warrant different names. Is that true?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92cfad07_c40035ef",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "Can this method be const? i.e.\n\nuint32_t GetExceptionEncodedSize(const wasm::WasmException* exception) const;",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "550c7d5c_375e0760",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "nit: Node* const*\n\n(I\u0027m a fan of making things as const as possible, but this case looks pretty ugly so I won\u0027t fight hard for it)",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75f2cc3_ef4c17dc",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "What does TurboFan do for other TypedArray access? Does it call out to the runtime each time, or is it able to directly generate code to access the properties?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4526fe_93c8530b",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "Maybe WasmThrowSetValue?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7336682_9a9f9dfa",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "WasmExceptionGetValue?\n\nThe name here is really similar to WasmGetExceptionValues, but I suspect they have rather different meanings.",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dba3c0e_9bb5a40d",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "Why did this change?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd13afd0_080891ba",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "What\u0027s an example of when this case happens? What would the Wasm code look like?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b98485_863113bf",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "Does NOTREACHED() work here?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef9a92f_7fe525e7",
+        "filename": "test/mjsunit/wasm/wasm-constants.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-25T22:49:16Z",
+      "side": 1,
+      "message": "Should this also check that the tag is correct?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
