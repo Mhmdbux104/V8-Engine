@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "371daa4e_2d4edc8a",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6763,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-25T10:34:44Z",
+      "side": 1,
+      "message": "... in case component is not set.",
+      "revId": "9d941f7c9d128f0131cfb0fd208e23e4d301932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
