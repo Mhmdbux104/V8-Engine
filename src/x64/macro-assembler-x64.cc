@@ -213,20 +213,14 @@ void MacroAssembler::RememberedSetHelper(Register object,  // For debug tests.
   Label done;
   // Check for end of buffer.
   testp(scratch, Immediate(StoreBuffer::kStoreBufferMask));
+  StoreBufferOverflowStub store_buffer_overflow(isolate(), save_fp);
   if (and_then == kReturnAtEnd) {
-    Label buffer_overflowed;
-    j(equal, &buffer_overflowed, Label::kNear);
+    j(equal, store_buffer_overflow.GetCode(), RelocInfo::CODE_TARGET);
     ret(0);
-    bind(&buffer_overflowed);
   } else {
     DCHECK(and_then == kFallThroughAtEnd);
     j(not_equal, &done, Label::kNear);
-  }
-  StoreBufferOverflowStub store_buffer_overflow(isolate(), save_fp);
-  CallStub(&store_buffer_overflow);
-  if (and_then == kReturnAtEnd) {
-    ret(0);
-  } else {
+    CallStub(&store_buffer_overflow);
     DCHECK(and_then == kFallThroughAtEnd);
     bind(&done);
   }
