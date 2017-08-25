@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "2c577c59_c4481aab",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T15:12:08Z",
+      "side": 1,
+      "message": "technically, if you made this \"above_equal\", it would only test CF, so you could move the __ incl to above this jump. Might be a bit incomprehensible though :)",
+      "range": {
+        "startLine": 850,
+        "startChar": 7,
+        "endLine": 850,
+        "endChar": 12
+      },
+      "revId": "9e84c94684ad3a0ab6f6f13230c119b160f77b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad37f926_53b41fb7",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 4
