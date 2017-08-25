@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fa8ab13_e1101eb3",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T06:44:16Z",
+      "side": 1,
+      "message": "Suggestion: STATIC_ASSERT(kPending \u003d\u003d 0) just to ensure this init is valid.",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5368094e_794b5293",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T06:44:16Z",
+      "side": 1,
+      "message": "We\u0027re already setting flags above, couldn\u0027t we pack in the status there?",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "837c08c1_0bfe68ca",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T06:44:16Z",
+      "side": 1,
+      "message": "I like this, together with STATIC_ASSERTs somewhere to ensure they\u0027re 0,1,2. WDYT about doing that in this commit to simplify the code?",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ceecd34_e43a9b09",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T06:44:16Z",
+      "side": 1,
+      "message": "Another option would be to just return the decoded value and use JSPromise::kStatus... values at call-sites.",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c780dd4_d5f8a5d0",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T06:44:16Z",
+      "side": 1,
+      "message": "Just CHECK(status !\u003d kPending). Or actually the UNREACHABLE below works as well, no need for this CSA_ASSERT.",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340ed446_4b462589",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T06:44:16Z",
+      "side": 1,
+      "message": "We could CSA_ASSERT that :)",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d66a5200_18a58b9a",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T06:44:16Z",
+      "side": 1,
+      "message": "A HasStatus helper seems like it would clean things up nicely.",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6cc144_5afd7961",
+        "filename": "src/objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5419,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-25T06:44:16Z",
+      "side": 1,
+      "message": "IMO this would be much simpler without splitting the Pending/Fulfilled/Rejected distinction into two artificial bits.\n\nWhat about: \n\n  kStatusShift \u003d 2;\n  kStatusBits \u003d 2;\n  kStatusMask \u003d 0x3 \u003c\u003c kStatusShift;\n\n  enum {\n    Pending \u003d v8::JSPromise::kPending,\n    ...\n  };\n\n  Status GetStatus() const;\n  const char* GetStatusString() const;\n\nNote also that if you instead pack status before handler/handled_hint bits at offset 0, then we won\u0027t even need to shift.",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
