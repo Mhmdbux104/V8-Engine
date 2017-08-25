@@ -5357,7 +5357,6 @@ class JSPromiseCapability : public JSObject {
 
 class JSPromise : public JSObject {
  public:
-  DECL_INT_ACCESSORS(status)
   DECL_ACCESSORS(result, Object)
 
   // There are 3 possible states for these fields --
@@ -5389,6 +5388,7 @@ class JSPromise : public JSObject {
   DECL_BOOLEAN_ACCESSORS(handled_hint)
 
   static const char* Status(int status);
+  int status() const;
 
   DECL_CAST(JSPromise)
 
@@ -5397,8 +5397,7 @@ class JSPromise : public JSObject {
   DECL_VERIFIER(JSPromise)
 
   // Layout description.
-  static const int kStatusOffset = JSObject::kHeaderSize;
-  static const int kResultOffset = kStatusOffset + kPointerSize;
+  static const int kResultOffset = JSObject::kHeaderSize;
   static const int kDeferredPromiseOffset = kResultOffset + kPointerSize;
   static const int kDeferredOnResolveOffset =
       kDeferredPromiseOffset + kPointerSize;
@@ -5416,6 +5415,21 @@ class JSPromise : public JSObject {
   // Flags layout.
   static const int kHasHandlerBit = 0;
   static const int kHandledHintBit = 1;
+
+  // The following two bits are used in conjunction, to represent the
+  // three different states of a promise.
+  //   kStatusResolvedBit kStatusBit   Status
+  //            0              0              Pending
+  //            0              1              Fulfilled
+  //            1              1              Rejected
+  static const int kStatusBit = 2;
+  static const int kStatusResolvedBit = 3;
+
+  static const int kStatusMask = 0x3 << 0x2;
+
+  static const int kStatusPendingValue = 0x0;
+  static const int kStatusFulfilledValue = 0x1;
+  static const int kStatusRejectedValue = 0x3;
 };
 
 // Regular expressions
