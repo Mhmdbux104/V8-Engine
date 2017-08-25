@@ -691,6 +691,16 @@ struct SimplifiedOperatorGlobalCache final {
   CheckedTruncateTaggedToWord32Operator<CheckTaggedInputMode::kNumberOrOddball>
       kCheckedTruncateTaggedToWord32NumberOrOddballOperator;
 
+  struct CheckMapValueOperator final : public Operator {
+    CheckMapValueOperator()
+        : Operator(                                     // --
+              IrOpcode::kCheckMapValue,                 // opcode
+              Operator::kNoThrow | Operator::kNoWrite,  // flags
+              "CheckMapValue",                          // name
+              2, 1, 1, 0, 1, 0) {}                      // counts
+  };
+  CheckMapValueOperator kCheckMapValue;
+
   template <CheckFloat64HoleMode kMode>
   struct CheckFloat64HoleNaNOperator final
       : public Operator1<CheckFloat64HoleMode> {
@@ -704,6 +714,16 @@ struct SimplifiedOperatorGlobalCache final {
       kCheckFloat64HoleAllowReturnHoleOperator;
   CheckFloat64HoleNaNOperator<CheckFloat64HoleMode::kNeverReturnHole>
       kCheckFloat64HoleNeverReturnHoleOperator;
+
+  struct LoadFieldByIndexOperator final : public Operator {
+    LoadFieldByIndexOperator()
+        : Operator(                         // --
+              IrOpcode::kLoadFieldByIndex,  // opcode
+              Operator::kEliminatable,      // flags,
+              "LoadFieldByIndex",           // name
+              2, 1, 1, 1, 1, 0) {}          // counts;
+  };
+  LoadFieldByIndexOperator kLoadFieldByIndex;
 
   struct EnsureWritableFastElementsOperator final : public Operator {
     EnsureWritableFastElementsOperator()
@@ -769,6 +789,8 @@ GET_FROM_CACHE(ArrayBufferWasNeutered)
 GET_FROM_CACHE(ArgumentsFrame)
 GET_FROM_CACHE(LookupHashStorageIndex)
 GET_FROM_CACHE(LoadHashMapValue)
+GET_FROM_CACHE(CheckMapValue)
+GET_FROM_CACHE(LoadFieldByIndex)
 GET_FROM_CACHE(NewUnmappedArgumentsElements)
 #undef GET_FROM_CACHE
 
@@ -899,6 +921,25 @@ const Operator* SimplifiedOperatorBuilder::TransitionElementsKind(
       "TransitionElementsKind",                       // name
       1, 1, 1, 0, 1, 0,                               // counts
       transition);                                    // parameter
+}
+
+const Operator* SimplifiedOperatorBuilder::FastForInKey() {
+  return new (zone()) Operator(  // --
+      IrOpcode::kFastForInKey,   // opcode
+      Operator::kEliminatable,   // flags
+      "FastForInKey",            // name
+      3, 1, 1, 1, 1, 0);         // counts
+}
+
+const Operator* SimplifiedOperatorBuilder::FastForInValue() {
+  // TODO(turbofan): Make this kEliminatable once the constant field tracking
+  // is on and shipping, since then we will always have a proper enum indices
+  // cache.
+  return new (zone()) Operator(                 // --
+      IrOpcode::kFastForInValue,                // opcode
+      Operator::kNoWrite | Operator::kNoThrow,  // flags
+      "FastForInValue",                         // name
+      3, 1, 1, 1, 1, 0);                        // counts
 }
 
 namespace {

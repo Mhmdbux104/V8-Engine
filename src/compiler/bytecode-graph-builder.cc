@@ -2550,9 +2550,19 @@ void BytecodeGraphBuilder::VisitForInNext() {
   Node* cache_array = environment()->LookupRegister(
       interpreter::Register(catch_reg_pair_index + 1));
 
-  Node* value = NewNode(javascript()->ForInNext(), receiver, cache_array,
-                        cache_type, index);
-  environment()->BindAccumulator(value, Environment::kAttachFrameState);
+  Node* node = nullptr;
+  FeedbackSlot slot =
+      feedback_vector()->ToSlot(bytecode_iterator().GetIndexOperand(3));
+  if (Node* simplified =
+          TryBuildSimplifiedForInNext(receiver, cache_type, index, slot)) {
+    if (environment() == nullptr) return;
+    node = simplified;
+  } else {
+    node = NewNode(javascript()->ForInNext(), receiver, cache_array, cache_type,
+                   index);
+  }
+
+  environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::VisitForInStep() {
@@ -2821,6 +2831,21 @@ Node* BytecodeGraphBuilder::TryBuildSimplifiedBinaryOp(const Operator* op,
   Node* control = environment()->GetControlDependency();
   Reduction early_reduction = type_hint_lowering().ReduceBinaryOperation(
       op, left, right, effect, control, slot);
+  if (early_reduction.Changed()) {
+    ApplyEarlyReduction(early_reduction);
+    return early_reduction.replacement();
+  }
+  return nullptr;
+}
+
+Node* BytecodeGraphBuilder::TryBuildSimplifiedForInNext(Node* receiver,
+                                                        Node* receiver_map,
+                                                        Node* index,
+                                                        FeedbackSlot slot) {
+  Node* effect = environment()->GetEffectDependency();
+  Node* control = environment()->GetControlDependency();
+  Reduction early_reduction = type_hint_lowering().ReduceForInNextOperation(
+      receiver, receiver_map, index, effect, control, slot);
   if (early_reduction.Changed()) {
     ApplyEarlyReduction(early_reduction);
     return early_reduction.replacement();

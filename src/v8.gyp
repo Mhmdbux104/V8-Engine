@@ -727,6 +727,8 @@
         'compiler/escape-analysis.h',
         'compiler/escape-analysis-reducer.cc',
         'compiler/escape-analysis-reducer.h',
+        'compiler/fast-for-in-lowering.cc',
+        'compiler/fast-for-in-lowering.h',
         'compiler/frame.cc',
         'compiler/frame.h',
         'compiler/frame-elider.cc',

@@ -55,6 +55,11 @@ class JSTypeHintLowering {
                                   Node* effect, Node* control,
                                   FeedbackSlot slot) const;
 
+  // Potential reduction to ForInNext operations
+  Reduction ReduceForInNextOperation(Node* receiver, Node* receiver_map,
+                                     Node* index, Node* effect, Node* control,
+                                     FeedbackSlot slot) const;
+
   // Potential reduction to ToNumber operations
   Reduction ReduceToNumberOperation(Node* value, Node* effect, Node* control,
                                     FeedbackSlot slot) const;

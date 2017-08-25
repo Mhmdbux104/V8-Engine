@@ -1341,6 +1341,8 @@ v8_source_set("v8_base") {
     "src/compiler/escape-analysis-reducer.h",
     "src/compiler/escape-analysis.cc",
     "src/compiler/escape-analysis.h",
+    "src/compiler/fast-for-in-lowering.cc",
+    "src/compiler/fast-for-in-lowering.h",
     "src/compiler/frame-elider.cc",
     "src/compiler/frame-elider.h",
     "src/compiler/frame-states.cc",

@@ -1403,15 +1403,72 @@ Reduction JSNativeContextSpecialization::ReduceSoftDeoptimize(
 Reduction JSNativeContextSpecialization::ReduceJSLoadProperty(Node* node) {
   DCHECK_EQ(IrOpcode::kJSLoadProperty, node->opcode());
   PropertyAccess const& p = PropertyAccessOf(node->op());
-  Node* const index = NodeProperties::GetValueInput(node, 1);
-  Node* const value = jsgraph()->Dead();
+  Node* receiver = NodeProperties::GetValueInput(node, 0);
+  Node* name = NodeProperties::GetValueInput(node, 1);
+  Node* value = jsgraph()->Dead();
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  // We can optimize a property load if it's being used inside a for..in,
+  // so for code like this:
+  //
+  //   for (name in receiver) {
+  //     value = receiver[name];
+  //     ...
+  //   }
+  //
+  // If the for..in is in fast-mode, we know that the {receiver} has {name}
+  // as own property, otherwise the enumeration wouldn't include it. The graph
+  // constructed by the BytecodeGraphBuilder in this case looks like this:
+
+  // receiver
+  //  ^    ^
+  //  |    |
+  //  |    +-+
+  //  |      |
+  //  |   JSToObject
+  //  |      ^
+  //  |      |
+  //  |      |
+  //  |  FastForInKey
+  //  |      ^   ^
+  //  |      |   :
+  //  |      |   :
+  //  |      |
+  //  |      |  ...
+  //  +----+ |
+  //       | |   :
+  //       | |   :
+  //   JSLoadProperty
+
+  // We can just replace that with a {FastForInValue} node in this case.
+  // We know that the {receiver} map didn't change, since we check that
+  // there's no observable side-effect in the effect chain between {node}
+  // and the {FastForInKey} node.
+  //
+  // Also note that it's safe to look through the {JSToObject}, since the
+  // [[Get]] operation does an implicit ToObject anyway, and these operations
+  // are not observable.
+  if (name->opcode() == IrOpcode::kFastForInKey &&
+      NodeProperties::NoObservableSideEffectBetween(effect, name)) {
+    Node* object = NodeProperties::GetValueInput(name, 0);
+    Node* object_map = NodeProperties::GetValueInput(name, 1);
+    Node* index = NodeProperties::GetValueInput(name, 2);
+    if (object->opcode() == IrOpcode::kJSToObject &&
+        NodeProperties::GetValueInput(object, 0) == receiver) {
+      value = effect = graph()->NewNode(simplified()->FastForInValue(), object,
+                                        object_map, index, effect, control);
+      ReplaceWithValue(node, value, effect, control);
+      return Replace(value);
+    }
+  }
 
   // Extract receiver maps from the KEYED_LOAD_IC using the KeyedLoadICNexus.
   if (!p.feedback().IsValid()) return NoChange();
   KeyedLoadICNexus nexus(p.feedback().vector(), p.feedback().slot());
 
   // Try to lower the keyed access based on the {nexus}.
-  return ReduceKeyedAccess(node, index, value, nexus, AccessMode::kLoad,
+  return ReduceKeyedAccess(node, name, value, nexus, AccessMode::kLoad,
                            p.language_mode(), STANDARD_STORE);
 }
 

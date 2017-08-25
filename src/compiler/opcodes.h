@@ -328,6 +328,7 @@
   V(CheckBounds)                    \
   V(CheckIf)                        \
   V(CheckMaps)                      \
+  V(CheckMapValue)                  \
   V(CheckNumber)                    \
   V(CheckInternalizedString)        \
   V(CheckReceiver)                  \
@@ -340,6 +341,7 @@
   V(CheckNotTaggedHole)             \
   V(ConvertTaggedHoleToUndefined)   \
   V(Allocate)                       \
+  V(LoadFieldByIndex)               \
   V(LoadField)                      \
   V(LoadElement)                    \
   V(LoadTypedElement)               \
@@ -365,7 +367,9 @@
   V(MaybeGrowFastElements)          \
   V(TransitionElementsKind)         \
   V(LookupHashStorageIndex)         \
-  V(LoadHashMapValue)
+  V(LoadHashMapValue)               \
+  V(FastForInKey)                   \
+  V(FastForInValue)
 
 #define SIMPLIFIED_OP_LIST(V)                 \
   SIMPLIFIED_CHANGE_OP_LIST(V)                \

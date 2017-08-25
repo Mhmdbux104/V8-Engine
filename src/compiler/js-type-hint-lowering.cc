@@ -240,6 +240,28 @@ Reduction JSTypeHintLowering::ReduceBinaryOperation(const Operator* op,
   return Reduction();
 }
 
+Reduction JSTypeHintLowering::ReduceForInNextOperation(
+    Node* receiver, Node* receiver_map, Node* index, Node* effect,
+    Node* control, FeedbackSlot slot) const {
+  DCHECK(!slot.IsInvalid());
+  ForInICNexus nexus(feedback_vector(), slot);
+  if (Node* node = TryBuildSoftDeopt(
+          nexus, effect, control,
+          DeoptimizeReason::kInsufficientTypeFeedbackForForIn)) {
+    return Reduction(node);
+  }
+  if (!nexus.IsGeneric()) {
+    effect =
+        jsgraph()->graph()->NewNode(jsgraph()->simplified()->CheckMapValue(),
+                                    receiver, receiver_map, effect, control);
+    Node* node = jsgraph()->graph()->NewNode(
+        jsgraph()->simplified()->FastForInKey(), receiver, receiver_map, index,
+        effect, control);
+    return Reduction(node);
+  }
+  return Reduction();
+}
+
 Reduction JSTypeHintLowering::ReduceToNumberOperation(Node* input, Node* effect,
                                                       Node* control,
                                                       FeedbackSlot slot) const {

@@ -809,6 +809,14 @@ Type* Typer::Visitor::TypeTransitionElementsKind(Node* node) {
   UNREACHABLE();
 }
 
+Type* Typer::Visitor::TypeFastForInKey(Node* node) {
+  return Type::InternalizedString();
+}
+
+Type* Typer::Visitor::TypeFastForInValue(Node* node) {
+  return Type::NonInternal();
+}
+
 Type* Typer::Visitor::TypeCheckpoint(Node* node) {
   UNREACHABLE();
 }
@@ -1862,6 +1870,11 @@ Type* Typer::Visitor::TypeCheckMaps(Node* node) {
   UNREACHABLE();
 }
 
+Type* Typer::Visitor::TypeCheckMapValue(Node* node) {
+  UNREACHABLE();
+  return nullptr;
+}
+
 Type* Typer::Visitor::TypeCheckNumber(Node* node) {
   return typer_->operation_typer_.CheckNumber(Operand(node, 0));
 }
@@ -1913,6 +1926,10 @@ Type* Typer::Visitor::TypeConvertTaggedHoleToUndefined(Node* node) {
 
 Type* Typer::Visitor::TypeAllocate(Node* node) {
   return AllocateTypeOf(node->op());
+}
+
+Type* Typer::Visitor::TypeLoadFieldByIndex(Node* node) {
+  return Type::NonInternal();
 }
 
 Type* Typer::Visitor::TypeLoadField(Node* node) {

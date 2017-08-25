@@ -174,6 +174,7 @@ class V8_EXPORT_PRIVATE AccessBuilder final
 
   // Provides access to DescriptorArray::enum_cache_bridge_cache() field.
   static FieldAccess ForDescriptorArrayEnumCacheBridgeCache();
+  static FieldAccess ForDescriptorArrayEnumCacheBridgeIndicesCache();
 
   // Provides access to Map::bit_field() byte.
   static FieldAccess ForMapBitField();
@@ -284,6 +285,10 @@ class V8_EXPORT_PRIVATE AccessBuilder final
 
   // Provides access to FixedDoubleArray elements.
   static ElementAccess ForFixedDoubleArrayElement();
+
+  // Provides access to EnumCache elements.
+  static ElementAccess ForDescriptorArrayEnumCacheBridgeCacheElement();
+  static ElementAccess ForDescriptorArrayEnumCacheBridgeIndicesCacheElement();
 
   // Provides access to Fixed{type}TypedArray and External{type}Array elements.
   static ElementAccess ForTypedArrayElement(ExternalArrayType type,

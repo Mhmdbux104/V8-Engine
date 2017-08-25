@@ -25,6 +25,7 @@
 #include "src/compiler/effect-control-linearizer.h"
 #include "src/compiler/escape-analysis-reducer.h"
 #include "src/compiler/escape-analysis.h"
+#include "src/compiler/fast-for-in-lowering.h"
 #include "src/compiler/frame-elider.h"
 #include "src/compiler/graph-trimmer.h"
 #include "src/compiler/graph-visualizer.h"
@@ -1035,6 +1036,7 @@ struct TypedLoweringPhase {
         feedback_vector, data->native_context(), temp_zone);
     JSTypedLowering typed_lowering(&graph_reducer, data->info()->dependencies(),
                                    data->jsgraph(), temp_zone);
+    FastForInLowering fast_for_in_lowering(&graph_reducer, data->jsgraph());
     TypedOptimization typed_optimization(
         &graph_reducer, data->info()->dependencies(), data->jsgraph());
     SimplifiedOperatorReducer simple_reducer(&graph_reducer, data->jsgraph());
@@ -1044,6 +1046,7 @@ struct TypedLoweringPhase {
     AddReducer(data, &graph_reducer, &dead_code_elimination);
     AddReducer(data, &graph_reducer, &builtin_reducer);
     AddReducer(data, &graph_reducer, &create_lowering);
+    AddReducer(data, &graph_reducer, &fast_for_in_lowering);
     AddReducer(data, &graph_reducer, &typed_optimization);
     AddReducer(data, &graph_reducer, &typed_lowering);
     AddReducer(data, &graph_reducer, &simple_reducer);

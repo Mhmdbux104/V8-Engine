@@ -138,6 +138,8 @@ class DescriptorArray : public FixedArray {
 
   // Layout description for the bridge array.
   static const int kEnumCacheBridgeCacheOffset = FixedArray::kHeaderSize;
+  static const int kEnumCacheBridgeIndicesCacheOffset =
+      kEnumCacheBridgeCacheOffset + kPointerSize;
 
   // Layout of descriptor.
   // Naming is consistent with Dictionary classes for easy templating.

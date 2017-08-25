@@ -529,6 +529,19 @@ FieldAccess AccessBuilder::ForDescriptorArrayEnumCacheBridgeCache() {
   return access;
 }
 
+// static
+FieldAccess AccessBuilder::ForDescriptorArrayEnumCacheBridgeIndicesCache() {
+  // TODO(turbofan): Change this to Type::OtherInternal() and
+  // MachineType::TaggedPointer() once the constant field tracking
+  // is on and shipping, as then the indices cache is always available
+  // in fast for-in mode.
+  FieldAccess access = {
+      kTaggedBase,      DescriptorArray::kEnumCacheBridgeIndicesCacheOffset,
+      Handle<Name>(),   MaybeHandle<Map>(),
+      Type::Any(),      MachineType::AnyTagged(),
+      kFullWriteBarrier};
+  return access;
+}
 
 // static
 FieldAccess AccessBuilder::ForMapBitField() {
@@ -940,6 +953,22 @@ ElementAccess AccessBuilder::ForFixedDoubleArrayElement() {
   return access;
 }
 
+// static
+ElementAccess AccessBuilder::ForDescriptorArrayEnumCacheBridgeCacheElement() {
+  ElementAccess access = {kTaggedBase, FixedArray::kHeaderSize,
+                          Type::InternalizedString(),
+                          MachineType::TaggedPointer(), kPointerWriteBarrier};
+  return access;
+}
+
+// static
+ElementAccess
+AccessBuilder::ForDescriptorArrayEnumCacheBridgeIndicesCacheElement() {
+  ElementAccess access = {kTaggedBase, FixedArray::kHeaderSize,
+                          Type::SignedSmall(), MachineType::TaggedSigned(),
+                          kNoWriteBarrier};
+  return access;
+}
 
 // static
 ElementAccess AccessBuilder::ForTypedArrayElement(ExternalArrayType type,
