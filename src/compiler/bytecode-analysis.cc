@@ -276,8 +276,7 @@ void BytecodeAnalysis::Analyze(BailoutId osr_bailout_id) {
         osr_entry_point_ = loop_header;
       } else if (current_offset < osr_loop_end_offset) {
         // Check we've found the osr_entry_point if we've gone past the
-        // osr_loop_end_offset. Note, we are iterating the bytecode in reverse,
-        // so the less than in the check is correct.
+        // osr_loop_end_offset.
         DCHECK_NE(-1, osr_entry_point_);
       }
 
