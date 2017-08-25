@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "8b35b9c7_0db58c01",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-25T06:39:41Z",
+      "side": 1,
+      "message": "Yes. I meant current_object. This would just be some thing to keep in mind I guess. Though I don\u0027t think this makes much of a difference. V8\u0027s memory use during initialization doesn\u0027t matter too much, I suppose.",
+      "parentUuid": "3307d15a_7c163439",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 31
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e986dbc0_a20c59d3",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 9
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Just to clear up possible confusion, this happens only during deserialization.\n\nRenamed to MagicPointer, as you suggested. I think the value could still be useful for debugging.",
       "parentUuid": "e986dbc0_a20c59d3",
+      "range": {
+        "startLine": 707,
+        "startChar": 26,
+        "endLine": 707,
+        "endChar": 44
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc594590_a8171cc2",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-25T06:39:41Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion on this, but I don\u0027t think you\u0027d ever see the actual values 0xfefe... when debugging. You\u0027d see the address where it is stored.",
+      "parentUuid": "968a234b_c094ac15",
       "range": {
         "startLine": 707,
         "startChar": 26,
@@ -516,6 +564,30 @@
       "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15bf05c_06dd69e4",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-25T06:39:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98e11c12_00e6fa3e",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "b7fc5da8bbd53bb462fdaaa5048f9046c84ee2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
