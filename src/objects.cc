@@ -15914,6 +15914,8 @@ class StringSharedKey : public HashTableKey {
   int position_;
 };
 
+int JSPromise::status() const { return flags() & kStatusMask; }
+
 // static
 const char* JSPromise::Status(int status) {
   switch (status) {
