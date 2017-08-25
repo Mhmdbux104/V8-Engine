@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a479d75_15d2077e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T21:28:51Z",
+      "side": 1,
+      "message": "Good catch, this was why the bots were red (and explains why it used to pass the tests before I made this change). Fixed.",
+      "parentUuid": "0bb36a65_21d50f89",
+      "range": {
+        "startLine": 849,
+        "startChar": 7,
+        "endLine": 849,
+        "endChar": 14
+      },
+      "revId": "9e84c94684ad3a0ab6f6f13230c119b160f77b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c577c59_c4481aab",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2ba2bb91_d658961b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T21:28:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c577c59_c4481aab",
+      "range": {
+        "startLine": 850,
+        "startChar": 7,
+        "endLine": 850,
+        "endChar": 12
+      },
+      "revId": "9e84c94684ad3a0ab6f6f13230c119b160f77b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad37f926_53b41fb7",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "9e84c94684ad3a0ab6f6f13230c119b160f77b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73efe28f_7f24099d",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T21:28:51Z",
+      "side": 1,
+      "message": "Ahh missed this, thanks. I thought presumbit rejected FIXME\u0027s in CLs :/. Fixed.",
+      "parentUuid": "ad37f926_53b41fb7",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "9e84c94684ad3a0ab6f6f13230c119b160f77b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

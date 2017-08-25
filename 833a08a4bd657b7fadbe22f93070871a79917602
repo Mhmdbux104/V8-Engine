@@ -22,6 +22,30 @@
       "revId": "833a08a4bd657b7fadbe22f93070871a79917602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c19a44c_3ea5814c",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-08-25T21:28:51Z",
+      "side": 0,
+      "message": "Ohh weird, yup fixed.",
+      "parentUuid": "0c6d44f7_b2deedd3",
+      "range": {
+        "startLine": 279,
+        "startChar": 32,
+        "endLine": 280,
+        "endChar": 52
+      },
+      "revId": "833a08a4bd657b7fadbe22f93070871a79917602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
