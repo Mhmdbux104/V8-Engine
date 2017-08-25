@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bb36a65_21d50f89",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T14:51:03Z",
+      "side": 1,
+      "message": "I think this should be \"above\" for unsigned comparison?",
+      "range": {
+        "startLine": 849,
+        "startChar": 7,
+        "endLine": 849,
+        "endChar": 14
+      },
+      "revId": "9e84c94684ad3a0ab6f6f13230c119b160f77b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
