@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "901b55f8_824b4590",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-25T22:25:36Z",
+      "side": 1,
+      "message": "nullify prototype! otherwise someone can define custom setter.",
+      "revId": "4a86214b694746a82208e3acb4d635fbeec03181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f61694_b6bf3bf2",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-25T22:25:36Z",
+      "side": 1,
+      "message": "nullify prototype!",
+      "revId": "4a86214b694746a82208e3acb4d635fbeec03181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8783e45_8b316a75",
         "filename": "src/inspector/injected-script-source.js",
         "patchSetId": 3
