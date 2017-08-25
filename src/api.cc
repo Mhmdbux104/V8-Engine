@@ -4772,18 +4772,39 @@ Maybe<bool> v8::Object::Delete(Local<Context> context, Local<Value> key) {
   return result;
 }
 
-
 bool v8::Object::Delete(v8::Local<Value> key) {
   auto context = ContextFromHeapObject(Utils::OpenHandle(this));
   return Delete(context, key).FromMaybe(false);
 }
 
+Maybe<bool> v8::Object::DeleteOwnProperty(Local<Context> context,
+                                          Local<Value> key) {
+  auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+  ENTER_V8_NO_SCRIPT(isolate, context, Object, Delete, Nothing<bool>(),
+                     i::HandleScope);
+  auto self = Utils::OpenHandle(this);
+  if (self->IsJSProxy()) {
+    // JSProxy may run a script, so this function does not accept a JSProxy.
+    isolate->Throw(*isolate->factory()->NewTypeError(
+        i::MessageTemplate::kCalledOnNonObject,
+        isolate->factory()->NewStringFromAsciiChecked("Object.[[Delete]]")));
+    has_pending_exception = true;
+    RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool);
+  }
+  // Otherwise, Runtime::DeleteObjectProperty should never run a script.
+  auto key_obj = Utils::OpenHandle(*key);
+  Maybe<bool> result =
+      i::Runtime::DeleteObjectProperty(isolate, self, key_obj, i::SLOPPY);
+  has_pending_exception = result.IsNothing();
+  RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool);
+  return result;
+}
 
 Maybe<bool> v8::Object::DeletePrivate(Local<Context> context,
                                       Local<Private> key) {
-  return Delete(context, Local<Value>(reinterpret_cast<Value*>(*key)));
+  return DeleteOwnProperty(context,
+                           Local<Value>(reinterpret_cast<Value*>(*key)));
 }
-
 
 Maybe<bool> v8::Object::Has(Local<Context> context, Local<Value> key) {
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
