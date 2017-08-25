@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3ec3ac1_09a437b4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T09:09:34Z",
+      "side": 1,
+      "message": "would it be worth it to do these operations on Smi bytecode_offset directly, with appropriate multiplier fiddling?",
+      "range": {
+        "startLine": 842,
+        "startChar": 5,
+        "endLine": 842,
+        "endChar": 12
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97ccab4_de662ebf",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T09:09:34Z",
+      "side": 1,
+      "message": "not sure if it makes much difference, but if you cmp against 1 you can check for both greater and equal, and avoid the second test.",
+      "range": {
+        "startLine": 848,
+        "startChar": 5,
+        "endLine": 848,
+        "endChar": 10
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002f2d5f_813dbb4d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T09:09:34Z",
+      "side": 1,
+      "message": "testb?",
+      "range": {
+        "startLine": 851,
+        "startChar": 5,
+        "endLine": 851,
+        "endChar": 10
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da68c15_4cec7e9b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T09:09:34Z",
+      "side": 1,
+      "message": "Could we skip this add, add a 1 offset to the below mov, and increase the bytecode sizes in the wide/extra-wide tables by 1?\n\nIf not, then maybe use inc?",
+      "range": {
+        "startLine": 855,
+        "startChar": 5,
+        "endLine": 855,
+        "endChar": 9
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7385197b_6620a8e4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T09:09:34Z",
+      "side": 1,
+      "message": "addp? We use IntPtrAdd on the CSA side.",
+      "range": {
+        "startLine": 871,
+        "startChar": 5,
+        "endLine": 871,
+        "endChar": 9
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efce1608_857e78e1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T09:09:34Z",
+      "side": 1,
+      "message": "nit: \"Load the dispatch table into a register and ...\"",
+      "range": {
+        "startLine": 991,
+        "startChar": 5,
+        "endLine": 991,
+        "endChar": 13
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a538cb82_086a16e7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T09:09:34Z",
+      "side": 1,
+      "message": "https://www.youtube.com/watch?v\u003djZfdEth-uHg",
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8173c4e5_f8f8bfc7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T09:09:34Z",
+      "side": 1,
+      "message": "revert?",
+      "range": {
+        "startLine": 1119,
+        "startChar": 71,
+        "endLine": 1119,
+        "endChar": 72
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b4fa608_b83c1347",
+        "filename": "src/interpreter/interpreter-intrinsics-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-25T09:09:34Z",
+      "side": 1,
+      "message": "can we somehow mark this unreachable? could it e.g. help CSA codegen to know that this basic block is dead?",
+      "range": {
+        "startLine": 344,
+        "startChar": 9,
+        "endLine": 344,
+        "endChar": 16
+      },
+      "revId": "49acf77ec09f1dcb2ffa7555ad615ce675ce6bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
