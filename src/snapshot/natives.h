@@ -43,7 +43,6 @@ class V8_EXPORT_PRIVATE NativesCollection {
   // scripts have an index in the interval [0, GetDebuggerCount()).  The
   // non-debugger scripts have an index in the interval [GetDebuggerCount(),
   // GetNativesCount()).
-  static int GetIndex(const char* name);
   static Vector<const char> GetScriptSource(int index);
   static Vector<const char> GetScriptName(int index);
   static Vector<const char> GetScriptsSource();
