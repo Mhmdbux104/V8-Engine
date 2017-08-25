@@ -219,6 +219,14 @@ class WasmDecoder : public Decoder {
       }
       type_list->insert(type_list->end(), count, type);
     }
+
+    // Register mem_size and mem_start types in type_list. These types
+    // are necessary later to merge ssa environments.
+    type_list->insert(type_list->end(), 1,
+                      MachineRepresentation::kWord32);  // mem_size
+    type_list->insert(type_list->end(), 1,
+                      MachineType::PointerRepresentation());  // mem_start
+
     DCHECK(decoder->ok());
     return true;
   }
@@ -253,6 +261,14 @@ class WasmDecoder : public Decoder {
           length = 1 + operand.length;
           break;
         }
+        case kExprGrowMemory:
+        case kExprCallFunction:
+        case kExprCallIndirect:
+          // Add mem_size and mem_start to the assigned set.
+          assigned->Add(locals_count - 1);
+          assigned->Add(locals_count - 2);
+          length = OpcodeLength(decoder, pc);
+          break;
         case kExprEnd:
           depth--;
           break;
@@ -267,7 +283,9 @@ class WasmDecoder : public Decoder {
   }
 
   inline bool Validate(const byte* pc, LocalIndexOperand<true>& operand) {
-    if (operand.index < total_locals()) {
+    // The - 2 here is to prevent user code to access the last two locals
+    // variables, which are used to store mem_size and mem_start nodes.
+    if (operand.index < total_locals() - 2) {
       if (local_types_) {
         operand.type = local_types_->at(operand.index);
       } else {
@@ -694,7 +712,6 @@ class WasmFullDecoder : public WasmDecoder {
   inline bool build() { return builder_ && ssa_env_->go(); }
 
   void InitSsaEnv() {
-    TFNode* start = nullptr;
     SsaEnv* ssa_env = reinterpret_cast<SsaEnv*>(zone_->New(sizeof(SsaEnv)));
     size_t size = sizeof(TFNode*) * EnvironmentCount();
     ssa_env->state = SsaEnv::kReached;
@@ -704,7 +721,7 @@ class WasmFullDecoder : public WasmDecoder {
     if (builder_) {
       // The first + 1 is needed by TF Start node, the second + 1 is for the
       // context address.
-      start =
+      TFNode* start =
           builder_->Start(static_cast<int>(sig_->parameter_count() + 1 + 1));
       // Initialize local variables.
       uint32_t index = 0;
@@ -712,20 +729,30 @@ class WasmFullDecoder : public WasmDecoder {
         ssa_env->locals[index] = builder_->Param(index);
         index++;
       }
+      // Initialize the context address.
       builder_->set_context_address(
           builder_->Param(static_cast<int>(sig_->parameter_count())));
-      while (index < local_type_vec_.size()) {
+      // Do not initialize mem_size and mem_start with wasm default values.
+      size_t locals_count = local_type_vec_.size() - 2;
+      while (index < locals_count) {
         ValueType type = local_type_vec_[index];
         TFNode* node = DefaultValue(type);
-        while (index < local_type_vec_.size() &&
-               local_type_vec_[index] == type) {
+        while (index < locals_count && local_type_vec_[index] == type) {
           // Do a whole run of like-typed locals at a time.
           ssa_env->locals[index++] = node;
         }
       }
+      ssa_env->effect = start;
+      ssa_env->control = start;
+      // Initialize effect and control before loading the context.
+      builder_->set_effect_ptr(&ssa_env->effect);
+      builder_->set_control_ptr(&ssa_env->control);
+      // Always load mem_size and mem_start from the WasmContext into the ssa.
+      LoadContextIntoSsa(ssa_env);
+    } else {
+      ssa_env->control = nullptr;
+      ssa_env->effect = nullptr;
     }
-    ssa_env->control = start;
-    ssa_env->effect = start;
     SetEnv("initial", ssa_env);
   }
 
@@ -751,6 +778,18 @@ class WasmFullDecoder : public WasmDecoder {
       error(pc_ - 1, "memory instruction with no memory");
     }
     return module_->has_memory;
+  }
+
+  // Reload the wasm context variables from the WasmContext structure attached
+  // to the memory object into the Ssa Environment. This does not automatically
+  // set the mem_size_ and mem_start_ pointers in WasmGraphBuilder.
+  void LoadContextIntoSsa(SsaEnv* ssa_env) {
+    if (builder_ && ssa_env->locals) {
+      DCHECK_NOT_NULL(builder_->Effect());
+      DCHECK_NOT_NULL(builder_->Control());
+      ssa_env->locals[LocalMemSizeIndex()] = builder_->LoadMemSize();
+      ssa_env->locals[LocalMemStartIndex()] = builder_->LoadMemStart();
+    }
   }
 
   // Decodes the body of a function.
@@ -1263,6 +1302,8 @@ class WasmFullDecoder : public WasmDecoder {
               error("grow_memory is not supported for asmjs modules");
             }
             len = 1 + operand.length;
+            // Reload mem_size and mem_start after growing memory.
+            LoadContextIntoSsa(ssa_env_);
             break;
           }
           case kExprMemorySize: {
@@ -1279,6 +1320,9 @@ class WasmFullDecoder : public WasmDecoder {
               TFNode** rets = nullptr;
               BUILD(CallDirect, operand.index, buffer, &rets, position());
               PushReturns(operand.sig, rets);
+              // The invoked function could have used grow_memory, so we need to
+              // reload mem_size and mem_start
+              LoadContextIntoSsa(ssa_env_);
             }
             len = 1 + operand.length;
             break;
@@ -1292,6 +1336,9 @@ class WasmFullDecoder : public WasmDecoder {
               TFNode** rets = nullptr;
               BUILD(CallIndirect, operand.index, buffer, &rets, position());
               PushReturns(operand.sig, rets);
+              // The invoked function could have used grow_memory, so we need to
+              // reload mem_size and mem_start
+              LoadContextIntoSsa(ssa_env_);
             }
             len = 1 + operand.length;
             break;
@@ -1827,6 +1874,8 @@ class WasmFullDecoder : public WasmDecoder {
     if (builder_) {
       builder_->set_control_ptr(&env->control);
       builder_->set_effect_ptr(&env->effect);
+      builder_->set_mem_size(&env->locals[LocalMemSizeIndex()]);
+      builder_->set_mem_start(&env->locals[LocalMemStartIndex()]);
     }
   }
 
@@ -2044,6 +2093,14 @@ class WasmFullDecoder : public WasmDecoder {
   int EnvironmentCount() {
     if (builder_) return static_cast<int>(local_type_vec_.size());
     return 0;  // if we aren't building a graph, don't bother with SSA renaming.
+  }
+
+  inline int LocalMemSizeIndex() {
+    return EnvironmentCount() - 2;  // mem_size is the second last local.
+  }
+
+  inline int LocalMemStartIndex() {
+    return EnvironmentCount() - 1;  // mem_start is the last local.
   }
 
   virtual void onFirstError() {

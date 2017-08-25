@@ -1015,17 +1015,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     instance->wasm_context()->mem_start = mem_start;
     instance->wasm_context()->mem_size = mem_size;
 
-    // We might get instantiated again with the same context address. No
-    // patching needed in this case.
-    Address old_wasm_context_address =
-        compiled_module_->GetEmbeddedContextOrNull();
-    Address new_wasm_context_address =
-        reinterpret_cast<Address>(instance->wasm_context());
-    if (old_wasm_context_address != new_wasm_context_address) {
-      code_specialization.RelocateWasmContextReferences(
-          old_wasm_context_address, new_wasm_context_address);
-    }
-
+    code_specialization.RelocateWasmContextReferences(
+        nullptr, reinterpret_cast<Address>(instance->wasm_context()));
     WasmCompiledModule::SetSpecializationWasmContextInfo(
         factory, compiled_module_, instance->wasm_context());
   }
