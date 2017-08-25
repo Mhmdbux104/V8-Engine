@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c6d44f7_b2deedd3",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-25T15:09:26Z",
+      "side": 0,
+      "message": "nit: Seems to be an accidental deletion due to rebase?",
+      "range": {
+        "startLine": 279,
+        "startChar": 32,
+        "endLine": 280,
+        "endChar": 52
+      },
+      "revId": "833a08a4bd657b7fadbe22f93070871a79917602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
