@@ -376,9 +376,11 @@ Handle<Object> JSStackFrame::GetMethodName() {
     return isolate_->factory()->null_value();
   }
 
-  Handle<JSReceiver> receiver =
-      Object::ToObject(isolate_, receiver_).ToHandleChecked();
-  if (!receiver->IsJSObject()) {
+  Handle<JSReceiver> receiver;
+  if (!Object::ToObject(isolate_, receiver_).ToHandle(&receiver)) {
+    DCHECK(isolate_->has_pending_exception());
+    isolate_->clear_pending_exception();
+    isolate_->set_external_caught_exception(false);
     return isolate_->factory()->null_value();
   }
 
@@ -426,14 +428,22 @@ Handle<Object> JSStackFrame::GetTypeName() {
   // TODO(jgruber): Check for strict/constructor here as in
   // CallSitePrototypeGetThis.
 
-  if (receiver_->IsNullOrUndefined(isolate_))
-    return isolate_->factory()->null_value();
+  Factory* factory = isolate_->factory();
 
-  if (receiver_->IsJSProxy()) return isolate_->factory()->Proxy_string();
+  if (receiver_->IsJSProxy()) {
+    return factory->Proxy_string();
+  } else if (receiver_->IsJSReceiver()) {
+    return JSReceiver::GetConstructorName(Handle<JSReceiver>::cast(receiver_));
+  } else if (receiver_->IsSmi()) {
+    return factory->Number_string();
+  } else if (receiver_->IsString()) {
+    return factory->String_string();
+  } else if (receiver_->IsBoolean()) {
+    return factory->Boolean_string();
+  }
 
-  Handle<JSReceiver> receiver_object =
-      Object::ToObject(isolate_, receiver_).ToHandleChecked();
-  return JSReceiver::GetConstructorName(receiver_object);
+  // TODO(jgruber): Clean up all these messy null returns.
+  return factory->null_value();
 }
 
 int JSStackFrame::GetLineNumber() {
@@ -570,8 +580,10 @@ void AppendMethodCall(Isolate* isolate, JSStackFrame* call_site,
       }
     }
   } else {
-    builder->AppendString(Handle<String>::cast(type_name));
-    builder->AppendCharacter('.');
+    if (IsNonEmptyString(type_name)) {
+      builder->AppendString(Handle<String>::cast(type_name));
+      builder->AppendCharacter('.');
+    }
     if (IsNonEmptyString(method_name)) {
       builder->AppendString(Handle<String>::cast(method_name));
     } else {
