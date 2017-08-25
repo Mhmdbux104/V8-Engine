@@ -1,0 +1,255 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebb4e60b_798ae6b7",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "If this is the only use of HandlePrivateSymbolStore, then I\u0027d prefer you inline it here and remove the function.",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f85441e8_54e790fe",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "Better remove the numbers since they are different in the [[Set]] case.",
+      "range": {
+        "startLine": 521,
+        "startChar": 7,
+        "endLine": 521,
+        "endChar": 9
+      },
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19dab96d_698df39f",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "The [[Get]] check only applies to the kGet case, so you should move that part of the comment into that branch.",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56e5cdf_65671bf3",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "Move this into the kGet branch.",
+      "range": {
+        "startLine": 550,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 70
+      },
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b957cde_ddd8714c",
+        "filename": "src/builtins/builtins-proxy-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "These refactorings belong in a separate CL. Having them here makes reviewing the real changes harder and also leads to confusion when doing code archeology using \"git blame\" etc. later.\n\nSorry that I didn\u0027t mention that earlier. If you think it would take you too much time now to separate this, then it\u0027s okay with me to land it all together, but keep it in mind for the next CLs.",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e1d9882_84588db5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "Is there a good reason why you want this to be deferred?",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca593ce2_a8cbd6da",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "Nit: Declare the if_proxy label here rather than at the top of the function.\nWhile you\u0027re at it, you can also remove the slow label.",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ede83b4_7eab3e4b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "Nit: Use the holder variable here like the in the preceding case, or even better remove the holder variable.",
+      "range": {
+        "startLine": 635,
+        "startChar": 28,
+        "endLine": 635,
+        "endChar": 39
+      },
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3a2a94a_7181d2f9",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "It looks wrong that the holder is ignored here.",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21d000d_45f85c54",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "Nit: Add an empty line.",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb9c9e2_f2b5bfcb",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "It would be awesome if you could add a few lines of comment somewhere that explains (roughly) how the ICs deals with proxies.",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc87540_fabe3e51",
+        "filename": "src/runtime/runtime-proxy.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "This should also have a \"Result\" suffix.  (Can be done in a different CL).",
+      "range": {
+        "startLine": 93,
+        "startChar": 42,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a039d42_64f1cade",
+        "filename": "src/runtime/runtime-proxy.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-25T07:54:57Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 101,
+        "startChar": 36,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
