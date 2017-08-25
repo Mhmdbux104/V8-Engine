@@ -879,9 +879,10 @@ InjectedScript.RemoteObject.prototype = {
             __proto__: null
         };
         var subtype = this.subtype;
+        var primitiveString;
 
         try {
-            var descriptors = injectedScript._propertyDescriptors(object, addPropertyIfNeeded, false /* ownProperties */, undefined /* accessorPropertiesOnly */, firstLevelKeys);
+            var descriptors = [];
 
             // Add internal properties to preview.
             var rawInternalProperties = InjectedScriptHost.getInternalProperties(object) || [];
@@ -892,6 +893,8 @@ InjectedScript.RemoteObject.prototype = {
                     entries = /** @type {!Array<*>} */(rawInternalProperties[i + 1]);
                     continue;
                 }
+                if (rawInternalProperties[i] === "[[PrimitiveValue]]" && typeof rawInternalProperties[i + 1] === 'string')
+                    primitiveString = rawInternalProperties[i + 1];
                 var internalPropertyDescriptor = {
                     name: rawInternalProperties[i],
                     value: rawInternalProperties[i + 1],
@@ -899,9 +902,12 @@ InjectedScript.RemoteObject.prototype = {
                     enumerable: true,
                     __proto__: null
                 };
-                if (!addPropertyIfNeeded(descriptors, internalPropertyDescriptor))
-                    break;
+                push(descriptors, internalPropertyDescriptor);
             }
+            var naturalDescriptors = injectedScript._propertyDescriptors(object, addPropertyIfNeeded, false /* ownProperties */, undefined /* accessorPropertiesOnly */, firstLevelKeys);
+            for (var i = 0; i < naturalDescriptors.length; i++)
+                push(descriptors, naturalDescriptors[i]);
+
             this._appendPropertyPreviewDescriptors(preview, descriptors, secondLevelKeys, isTable);
 
             if (subtype === "map" || subtype === "set" || subtype === "weakmap" || subtype === "weakset" || subtype === "iterator")
@@ -938,6 +944,10 @@ InjectedScript.RemoteObject.prototype = {
 
             // Ignore computed properties unless they have getters.
             if (!("value" in descriptor) && !descriptor.get)
+                return true;
+
+            // Ignore index properties when there is a primitive value.
+            if (primitiveString && primitiveString[descriptor.name] === descriptor.value)
                 return true;
 
             if (toString(descriptor.name >>> 0) === descriptor.name)
