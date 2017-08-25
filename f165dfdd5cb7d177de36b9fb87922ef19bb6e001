@@ -22,6 +22,30 @@
       "revId": "f165dfdd5cb7d177de36b9fb87922ef19bb6e001",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c51481a_0de31565",
+        "filename": "src/snapshot/natives-external.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-25T05:35:30Z",
+      "side": 0,
+      "message": "You are right. Done.",
+      "parentUuid": "32c903c8_55bd3a2d",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "f165dfdd5cb7d177de36b9fb87922ef19bb6e001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
