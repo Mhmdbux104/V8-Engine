@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0f2bb56_a859487d",
+        "filename": "src/inspector/injected-script-source.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2017-08-25T02:20:31Z",
+      "side": 1,
+      "message": "By directly pushing, internal properties won\u0027t count towards the cutoff thresholds.",
+      "range": {
+        "startLine": 905,
+        "startChar": 16,
+        "endLine": 905,
+        "endChar": 20
+      },
+      "revId": "362163389d5a433d4cf025d1e14b9485c1ea31a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
