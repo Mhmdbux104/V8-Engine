@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "44c56518_f5e3579f",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-26T06:37:09Z",
+      "side": 1,
+      "message": "I meant an additional static assert here at the use-site, just to make it clear that it\u0027s valid to initialize to 0.",
+      "parentUuid": "ebcd0176_8a5d0426",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5368094e_794b5293",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 7
@@ -69,6 +87,24 @@
       "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "062f25fd_abb01921",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-26T06:37:09Z",
+      "side": 1,
+      "message": "And here, please STATIC_ASSERT(kStatusShift \u003d\u003d 0).",
+      "parentUuid": "6fcc34c2_182a806c",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -276,6 +312,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "cd6cc144_5afd7961",
+      "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f6e40e1_18af7126",
+        "filename": "src/objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5419,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-26T06:37:09Z",
+      "side": 1,
+      "message": "Please also add kStatusShift \u003d 0 to make the layout clearer and to have something we can STATIC_ASSERT at use-sites.",
+      "parentUuid": "07eae2be_604c3be1",
       "revId": "58dd0b733e8437f2c3a371560d51db9e1e25094f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

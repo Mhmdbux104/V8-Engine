@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9df67a41_32ccd6c0",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-26T06:37:09Z",
+      "side": 1,
+      "message": "Likewise here please STATIC_ASSERT(kStatusShift \u003d\u003d 0).",
+      "revId": "c90f39d22cdce02d79251398322f919d9d1093d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3100f118_54ee4a5d",
+        "filename": "src/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 15917,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-26T06:37:09Z",
+      "side": 1,
+      "message": "Could we assert the value is in range? Also a typed return may be nice, but up to you.",
+      "revId": "c90f39d22cdce02d79251398322f919d9d1093d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
