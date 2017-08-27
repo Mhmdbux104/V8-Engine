@@ -297,4 +297,9 @@ Platform::StackTracePrinter DefaultPlatform::GetStackTracePrinter() {
 }
 
 }  // namespace platform
+
+// static
+double Platform::SystemClockTimeMillis() {
+  return base::OS::TimeCurrentMillis();
+}
 }  // namespace v8
