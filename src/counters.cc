@@ -476,6 +476,7 @@ const int RuntimeCallStats::counters_count =
 // static
 void RuntimeCallStats::Enter(RuntimeCallStats* stats, RuntimeCallTimer* timer,
                              CounterId counter_id) {
+//  CHECK(ThreadId::Current().Equals(info->isolate()->thread_id()));
   RuntimeCallCounter* counter = &(stats->*counter_id);
   DCHECK(counter->name() != nullptr);
   timer->Start(counter, stats->current_timer_.Value());
@@ -485,7 +486,11 @@ void RuntimeCallStats::Enter(RuntimeCallStats* stats, RuntimeCallTimer* timer,
 
 // static
 void RuntimeCallStats::Leave(RuntimeCallStats* stats, RuntimeCallTimer* timer) {
-  CHECK(stats->current_timer_.Value() == timer);
+  if (stats->current_timer_.Value() != timer) {
+    i::PrintF(stderr, "Expected: %p  Got %p\n", stats->current_timer_.Value(), timer);
+    i::PrintF(stderr, "Expected: %s  Got %s\n", stats->current_timer_.Value()->name(), timer->name());
+    CHECK(false);
+  }
   stats->current_timer_.SetValue(timer->Stop());
   RuntimeCallTimer* cur_timer = stats->current_timer_.Value();
   stats->current_counter_.SetValue(cur_timer ? cur_timer->counter() : nullptr);
