@@ -485,7 +485,11 @@ void RuntimeCallStats::Enter(RuntimeCallStats* stats, RuntimeCallTimer* timer,
 
 // static
 void RuntimeCallStats::Leave(RuntimeCallStats* stats, RuntimeCallTimer* timer) {
-  CHECK(stats->current_timer_.Value() == timer);
+  if (stats->current_timer_.Value() != timer) {
+    i::PrintF("Expected: %p  Got %p\n", stats->current_timer_.Value(), timer);
+    i::PrintF("Expected: %s  Got %s\n", stats->current_timer_.Value()->name(), timer->name());
+    CHECK(false);
+  }
   stats->current_timer_.SetValue(timer->Stop());
   RuntimeCallTimer* cur_timer = stats->current_timer_.Value();
   stats->current_counter_.SetValue(cur_timer ? cur_timer->counter() : nullptr);
