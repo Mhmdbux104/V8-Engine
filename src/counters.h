@@ -6,6 +6,7 @@
 #define V8_COUNTERS_H_
 
 #include "include/v8.h"
+#include "src/base/debug/stack_trace.h"
 #include "src/allocation.h"
 #include "src/base/atomic-utils.h"
 #include "src/base/platform/elapsed-timer.h"
@@ -589,6 +590,8 @@ class RuntimeCallTimer final {
   inline void Start(RuntimeCallCounter* counter, RuntimeCallTimer* parent);
   void Snapshot();
   inline RuntimeCallTimer* Stop();
+
+  base::debug::StackTrace stack;
 
  private:
   inline void Pause(base::TimeTicks now);

@@ -44,7 +44,7 @@ class InterpreterCompilationJob final : public CompilationJob {
 
     explicit TimerScope(RuntimeCallCounter* counter)
         : stats_(nullptr), runtime_stats_enabled_(FLAG_runtime_stats) {
-      if (V8_UNLIKELY(runtime_stats_enabled_)) {
+      if (V8_UNLIKELY(runtime_stats_enabled_ && counter != nullptr)) {
         timer_.Start(counter, nullptr);
       }
     }
@@ -187,8 +187,11 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::FinalizeJobImpl() {
         &background_execute_counter_);
   }
 
-  RuntimeCallTimerScope runtimeTimer(
-      runtime_call_stats_, &RuntimeCallStats::CompileIgnitionFinalization);
+  TimerScope runtimeTimer =
+      executed_on_background_thread()
+          ? TimerScope(nullptr)
+          : TimerScope(runtime_call_stats_,
+                       &RuntimeCallStats::CompileIgnitionFinalization);
 
   Handle<BytecodeArray> bytecodes = generator()->FinalizeBytecode(isolate());
   if (generator()->HasStackOverflow()) {
