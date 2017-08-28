@@ -211,10 +211,12 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
     ExitPoint* exit_point, bool throw_reference_error_if_nonexistent,
     ElementSupport support_elements) {
   VARIABLE(var_double_value, MachineRepresentation::kFloat64);
-  Label rebox_double(this, &var_double_value);
+  Label rebox_double(this, &var_double_value), proxy(this, Label::kDeferred);
 
   Node* handler_word = SmiUntag(smi_handler);
   Node* handler_kind = DecodeWord<LoadHandler::KindBits>(handler_word);
+  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kProxy)), &proxy);
+
   if (support_elements == kSupportElements) {
     Label property(this);
     GotoIfNot(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kElement)),
@@ -261,8 +263,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
 
   Label constant(this), field(this), normal(this, Label::kDeferred),
       interceptor(this, Label::kDeferred), nonexistent(this),
-      accessor(this, Label::kDeferred), proxy(this, Label::kDeferred),
-      global(this, Label::kDeferred), module_export(this, Label::kDeferred);
+      accessor(this, Label::kDeferred), global(this, Label::kDeferred),
+      module_export(this, Label::kDeferred);
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)), &field);
 
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kConstant)),
@@ -279,8 +281,6 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
 
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kGlobal)),
          &global);
-
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kProxy)), &proxy);
 
   Branch(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kModuleExport)),
          &module_export, &interceptor);
@@ -370,9 +370,30 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
 
   BIND(&proxy);
   {
-    exit_point->ReturnCallStub(
-        Builtins::CallableFor(isolate(), Builtins::kProxyGetProperty),
-        p->context, holder, p->name, p->receiver);
+    VARIABLE(var_index, MachineType::PointerRepresentation());
+    VARIABLE(var_unique, MachineRepresentation::kTagged);
+
+    Label if_index(this), if_unique_name(this);
+
+    if (support_elements == kSupportElements) {
+      TryToName(p->name, &if_index, &var_index, &if_unique_name, &var_unique,
+                miss);
+
+      BIND(&if_unique_name);
+      exit_point->ReturnCallStub(
+          Builtins::CallableFor(isolate(), Builtins::kProxyGetProperty),
+          p->context, holder, var_unique.value(), p->receiver);
+
+      BIND(&if_index);
+      exit_point->ReturnCallRuntime(Runtime::kGetPropertyWithReceiver,
+                                    p->context, p->receiver,
+                                    SmiTag(var_index.value()), p->receiver);
+    } else {
+      Node* name = ToName(p->context, p->name);
+      exit_point->ReturnCallStub(
+          Builtins::CallableFor(isolate(), Builtins::kProxyGetProperty),
+          p->context, holder, name, p->receiver);
+    }
   }
 
   BIND(&global);
@@ -612,7 +633,7 @@ void AccessorAssembler::JumpIfDataProperty(Node* details, Label* writable,
 
 void AccessorAssembler::HandleStoreICHandlerCase(
     const StoreICParameters* p, Node* handler, Label* miss,
-    ElementSupport support_elements) {
+    LanguageMode language_mode, ElementSupport support_elements) {
   Label if_smi_handler(this), if_nonsmi_handler(this);
   Label if_proto_handler(this), if_element_handler(this), call_handler(this),
       store_global(this);
@@ -626,10 +647,17 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     Node* holder = p->receiver;
     Node* handler_word = SmiUntag(handler);
 
-    Label if_fast_smi(this), slow(this);
-    GotoIfNot(
-        WordEqual(handler_word, IntPtrConstant(StoreHandler::kStoreNormal)),
-        &if_fast_smi);
+    Label if_fast_smi(this), if_proxy(this);
+
+    Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
+    GotoIfNot(IntPtrGreaterThanOrEqual(
+                  handler_kind, IntPtrConstant(StoreHandler::kStoreNormal)),
+              &if_fast_smi);
+    GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kProxy)),
+           &if_proxy);
+
+    STATIC_ASSERT(StoreHandler::kStoreNormal + 1 == StoreHandler::kProxy);
+    STATIC_ASSERT(StoreHandler::kProxy + 1 == StoreHandler::kKindsNumber);
 
     Node* properties = LoadSlowProperties(holder);
 
@@ -655,6 +683,9 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     BIND(&if_fast_smi);
     // Handle non-transitioning field stores.
     HandleStoreICSmiHandlerCase(handler_word, holder, p->value, nullptr, miss);
+
+    BIND(&if_proxy);
+    { HandleStoreToProxy(p, holder, miss, support_elements, language_mode); }
   }
 
   BIND(&if_nonsmi_handler);
@@ -673,7 +704,10 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   }
 
   BIND(&if_proto_handler);
-  { HandleStoreICProtoHandler(p, handler, miss, support_elements); }
+  {
+    HandleStoreICProtoHandler(p, handler, miss, support_elements,
+                              language_mode);
+  }
 
   // |handler| is a heap object. Must be code, call it.
   BIND(&call_handler);
@@ -762,7 +796,7 @@ void AccessorAssembler::HandleStoreICElementHandlerCase(
 
 void AccessorAssembler::HandleStoreICProtoHandler(
     const StoreICParameters* p, Node* handler, Label* miss,
-    ElementSupport support_elements) {
+    ElementSupport support_elements, LanguageMode language_mode) {
   // IC dispatchers rely on these assumptions to be held.
   STATIC_ASSERT(FixedArray::kLengthOffset ==
                 StoreHandler::kTransitionCellOffset);
@@ -792,12 +826,12 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
   VARIABLE(var_transition, MachineRepresentation::kTagged);
   Label if_transition(this), if_transition_to_constant(this),
-      if_store_normal(this);
+      if_store_normal(this), if_proxy(this), do_store(this);
   BIND(&tuple_handler);
   {
     Node* transition = LoadWeakCellValue(maybe_transition_cell, miss);
     var_transition.Bind(transition);
-    Goto(&if_transition);
+    Goto(&do_store);
   }
 
   BIND(&array_handler);
@@ -815,103 +849,144 @@ void AccessorAssembler::HandleStoreICProtoHandler(
         LoadFixedArrayElement(handler, StoreHandler::kTransitionCellIndex);
     Node* transition = LoadWeakCellValue(maybe_transition_cell, miss);
     var_transition.Bind(transition);
-    Goto(&if_transition);
+    Goto(&do_store);
   }
 
-  BIND(&if_transition);
+  BIND(&do_store);
   {
-    Node* holder = p->receiver;
-    Node* transition = var_transition.value();
+    Branch(SmiEqual(smi_or_code, SmiConstant(StoreHandler::kProxy)), &if_proxy,
+           &if_transition);
 
-    GotoIf(IsDeprecatedMap(transition), miss);
-
-    if (support_elements == kSupportElements) {
-      Label if_smi_handler(this);
-
-      GotoIf(TaggedIsSmi(smi_or_code), &if_smi_handler);
-      Node* code_handler = smi_or_code;
-      CSA_ASSERT(this, IsCodeMap(LoadMap(code_handler)));
-
-      StoreTransitionDescriptor descriptor(isolate());
-      TailCallStub(descriptor, code_handler, p->context, p->receiver, p->name,
-                   transition, p->value, p->slot, p->vector);
-
-      BIND(&if_smi_handler);
+    BIND(&if_proxy);
+    {
+      Node* proxy = var_transition.value();
+      HandleStoreToProxy(p, proxy, miss, support_elements, language_mode);
     }
 
-    Node* smi_handler = smi_or_code;
-    CSA_ASSERT(this, TaggedIsSmi(smi_handler));
-    Node* handler_word = SmiUntag(smi_handler);
-
-    Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
-    GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kStoreNormal)),
-           &if_store_normal);
-    GotoIf(WordEqual(handler_kind,
-                     IntPtrConstant(StoreHandler::kTransitionToConstant)),
-           &if_transition_to_constant);
-
-    // Handle transitioning field stores.
-    HandleStoreICSmiHandlerCase(handler_word, holder, p->value, transition,
-                                miss);
-
-    BIND(&if_transition_to_constant);
+    BIND(&if_transition);
     {
-      // Check that constant matches value.
-      Node* descriptor = DecodeWord<StoreHandler::DescriptorBits>(handler_word);
-      Node* scaled_descriptor =
-          IntPtrMul(descriptor, IntPtrConstant(DescriptorArray::kEntrySize));
-      Node* value_index =
-          IntPtrAdd(scaled_descriptor,
-                    IntPtrConstant(DescriptorArray::kFirstIndex +
-                                   DescriptorArray::kEntryValueIndex));
-      Node* descriptors = LoadMapDescriptors(transition);
-      CSA_ASSERT(
-          this,
-          UintPtrLessThan(descriptor,
-                          LoadAndUntagFixedArrayBaseLength(descriptors)));
+      Node* holder = p->receiver;
+      Node* transition = var_transition.value();
 
-      Node* constant = LoadFixedArrayElement(descriptors, value_index);
-      GotoIf(WordNotEqual(p->value, constant), miss);
+      GotoIf(IsDeprecatedMap(transition), miss);
 
-      StoreMap(p->receiver, transition);
-      Return(p->value);
-    }
+      if (support_elements == kSupportElements) {
+        Label if_smi_handler(this);
 
-    BIND(&if_store_normal);
-    {
-      Node* properties = LoadSlowProperties(p->receiver);
+        GotoIf(TaggedIsSmi(smi_or_code), &if_smi_handler);
+        Node* code_handler = smi_or_code;
+        CSA_ASSERT(this, IsCodeMap(LoadMap(code_handler)));
 
-      VARIABLE(var_name_index, MachineType::PointerRepresentation());
-      Label found(this, &var_name_index), not_found(this);
-      NameDictionaryLookup<NameDictionary>(properties, p->name, &found,
-                                           &var_name_index, &not_found);
-      BIND(&found);
+        StoreTransitionDescriptor descriptor(isolate());
+        TailCallStub(descriptor, code_handler, p->context, p->receiver, p->name,
+                     transition, p->value, p->slot, p->vector);
+
+        BIND(&if_smi_handler);
+      }
+
+      Node* smi_handler = smi_or_code;
+      CSA_ASSERT(this, TaggedIsSmi(smi_handler));
+      Node* handler_word = SmiUntag(smi_handler);
+
+      Node* handler_kind = DecodeWord<StoreHandler::KindBits>(handler_word);
+      GotoIf(
+          WordEqual(handler_kind, IntPtrConstant(StoreHandler::kStoreNormal)),
+          &if_store_normal);
+      GotoIf(WordEqual(handler_kind,
+                       IntPtrConstant(StoreHandler::kTransitionToConstant)),
+             &if_transition_to_constant);
+
+      // Handle transitioning field stores.
+      HandleStoreICSmiHandlerCase(handler_word, holder, p->value, transition,
+                                  miss);
+
+      BIND(&if_transition_to_constant);
       {
-        Node* details = LoadDetailsByKeyIndex<NameDictionary>(
-            properties, var_name_index.value());
-        // Check that the property is a writable data property (no accessor).
-        const int kTypeAndReadOnlyMask =
-            PropertyDetails::KindField::kMask |
-            PropertyDetails::kAttributesReadOnlyMask;
-        STATIC_ASSERT(kData == 0);
-        GotoIf(IsSetWord32(details, kTypeAndReadOnlyMask), miss);
+        // Check that constant matches value.
+        Node* descriptor =
+            DecodeWord<StoreHandler::DescriptorBits>(handler_word);
+        Node* scaled_descriptor =
+            IntPtrMul(descriptor, IntPtrConstant(DescriptorArray::kEntrySize));
+        Node* value_index =
+            IntPtrAdd(scaled_descriptor,
+                      IntPtrConstant(DescriptorArray::kFirstIndex +
+                                     DescriptorArray::kEntryValueIndex));
+        Node* descriptors = LoadMapDescriptors(transition);
+        CSA_ASSERT(this, UintPtrLessThan(
+                             descriptor,
+                             LoadAndUntagFixedArrayBaseLength(descriptors)));
 
-        StoreValueByKeyIndex<NameDictionary>(properties, var_name_index.value(),
-                                             p->value);
+        Node* constant = LoadFixedArrayElement(descriptors, value_index);
+        GotoIf(WordNotEqual(p->value, constant), miss);
+
+        StoreMap(p->receiver, transition);
         Return(p->value);
       }
 
-      BIND(&not_found);
+      BIND(&if_store_normal);
       {
-        Label slow(this);
-        Add<NameDictionary>(properties, p->name, p->value, &slow);
-        Return(p->value);
+        Node* properties = LoadSlowProperties(p->receiver);
 
-        BIND(&slow);
-        TailCallRuntime(Runtime::kAddDictionaryProperty, p->context,
-                        p->receiver, p->name, p->value);
+        VARIABLE(var_name_index, MachineType::PointerRepresentation());
+        Label found(this, &var_name_index), not_found(this);
+        NameDictionaryLookup<NameDictionary>(properties, p->name, &found,
+                                             &var_name_index, &not_found);
+        BIND(&found);
+        {
+          Node* details = LoadDetailsByKeyIndex<NameDictionary>(
+              properties, var_name_index.value());
+          // Check that the property is a writable data property (no accessor).
+          const int kTypeAndReadOnlyMask =
+              PropertyDetails::KindField::kMask |
+              PropertyDetails::kAttributesReadOnlyMask;
+          STATIC_ASSERT(kData == 0);
+          GotoIf(IsSetWord32(details, kTypeAndReadOnlyMask), miss);
+
+          StoreValueByKeyIndex<NameDictionary>(
+              properties, var_name_index.value(), p->value);
+          Return(p->value);
+        }
+
+        BIND(&not_found);
+        {
+          Label slow(this);
+          Add<NameDictionary>(properties, p->name, p->value, &slow);
+          Return(p->value);
+
+          BIND(&slow);
+          TailCallRuntime(Runtime::kAddDictionaryProperty, p->context,
+                          p->receiver, p->name, p->value);
+        }
       }
     }
+  }
+}
+
+void AccessorAssembler::HandleStoreToProxy(const StoreICParameters* p,
+                                           Node* proxy, Label* miss,
+                                           ElementSupport support_elements,
+                                           LanguageMode language_mode) {
+  VARIABLE(var_index, MachineType::PointerRepresentation());
+  VARIABLE(var_unique, MachineRepresentation::kTagged);
+
+  Label if_index(this), if_unique_name(this);
+
+  if (support_elements == kSupportElements) {
+    TryToName(p->name, &if_index, &var_index, &if_unique_name, &var_unique,
+              miss);
+
+    BIND(&if_unique_name);
+    CallBuiltin(Builtins::kProxySetProperty, p->context, proxy,
+                var_unique.value(), p->value, p->receiver,
+                SmiConstant(language_mode));
+    Return(p->value);
+
+    BIND(&if_index);
+    Unreachable();
+  } else {
+    Node* name = ToName(p->context, p->name);
+    TailCallBuiltin(Builtins::kProxySetProperty, p->context, proxy, name,
+                    p->value, p->receiver, SmiConstant(language_mode));
   }
 }
 
@@ -2237,7 +2312,7 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p,
   BIND(&if_handler);
   {
     Comment("StoreIC_if_handler");
-    HandleStoreICHandlerCase(p, var_handler.value(), &miss);
+    HandleStoreICHandlerCase(p, var_handler.value(), &miss, language_mode);
   }
 
   BIND(&try_polymorphic);
@@ -2298,7 +2373,8 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p,
     BIND(&if_handler);
     {
       Comment("KeyedStoreIC_if_handler");
-      HandleStoreICHandlerCase(p, var_handler.value(), &miss, kSupportElements);
+      HandleStoreICHandlerCase(p, var_handler.value(), &miss, language_mode,
+                               kSupportElements);
     }
 
     BIND(&try_polymorphic);
