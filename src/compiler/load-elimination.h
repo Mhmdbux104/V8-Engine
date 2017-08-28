@@ -24,6 +24,7 @@ class CommonOperatorBuilder;
 struct FieldAccess;
 class Graph;
 class JSGraph;
+class SimplifiedOperatorBuilder;
 
 class V8_EXPORT_PRIVATE LoadElimination final
     : public NON_EXPORTED_BASE(AdvancedReducer) {
@@ -296,6 +297,7 @@ class V8_EXPORT_PRIVATE LoadElimination final
   Factory* factory() const;
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
+  SimplifiedOperatorBuilder* simplified() const;
   Zone* zone() const { return node_states_.zone(); }
 
   AbstractState const empty_state_;
