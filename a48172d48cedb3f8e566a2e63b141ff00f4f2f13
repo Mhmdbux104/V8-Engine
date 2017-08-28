@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09d7b706_f50cd979",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-08-28T15:16:56Z",
+      "side": 1,
+      "message": "The return value of this function is still inconsistent. Either you should always return the set value (or throw), or always return true or false (or throw).",
+      "revId": "a48172d48cedb3f8e566a2e63b141ff00f4f2f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
