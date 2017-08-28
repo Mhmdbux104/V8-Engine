@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11df4fa7_f15d7b10",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4455,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-28T14:06:46Z",
+      "side": 1,
+      "message": "Nit: This",
+      "range": {
+        "startLine": 4455,
+        "startChar": 11,
+        "endLine": 4455,
+        "endChar": 12
+      },
+      "revId": "1f12c65dd1bdbd55873cb4bf52a9849af49e6288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c662d20a_7a564134",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-28T14:06:46Z",
+      "side": 1,
+      "message": "Can\u0027t we just use the identity() of the sweeper?",
+      "range": {
+        "startLine": 3176,
+        "startChar": 45,
+        "endLine": 3176,
+        "endChar": 78
+      },
+      "revId": "1f12c65dd1bdbd55873cb4bf52a9849af49e6288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
