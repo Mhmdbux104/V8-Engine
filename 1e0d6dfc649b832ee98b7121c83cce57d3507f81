@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7b7d4c8_1d051a6c",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-28T17:10:02Z",
+      "side": 1,
+      "message": "You can use the ConvertReceiverMode::kNotNullOrUndefined here for the Call builtin, since we know from the checks above that handler is definitely a JSReceiver (and thus definitely not null or undefined).",
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e91ac04_7520352b",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-28T17:10:02Z",
+      "side": 1,
+      "message": "Nit: empty line above.",
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc586a1f_268eb100",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-28T17:10:02Z",
+      "side": 1,
+      "message": "Same as above, we can pass ConvertReceiverMode::kNotNullOrUndefined here.",
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4dbd61_1ced4fbc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-28T17:10:02Z",
+      "side": 1,
+      "message": "Why don\u0027t we use kProxyGetProperty here?",
+      "range": {
+        "startLine": 388,
+        "startChar": 18,
+        "endLine": 388,
+        "endChar": 35
+      },
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c292f64_cd8ae1e8",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-28T17:10:02Z",
+      "side": 1,
+      "message": "how come this is unreachable? Can you add some comments to document these conditions?",
+      "range": {
+        "startLine": 985,
+        "startChar": 4,
+        "endLine": 985,
+        "endChar": 15
+      },
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
