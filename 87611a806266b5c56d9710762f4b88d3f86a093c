@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a147edf_eb78e1c1",
+        "filename": "src/compiler/register-allocator-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-28T22:18:23Z",
+      "side": 1,
+      "message": "Could you fix this formatting while you\u0027re here?",
+      "range": {
+        "startLine": 377,
+        "startChar": 5,
+        "endLine": 377,
+        "endChar": 16
+      },
+      "revId": "87611a806266b5c56d9710762f4b88d3f86a093c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08f884e_5abb6078",
+        "filename": "src/compiler/register-allocator-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-08-28T22:18:23Z",
+      "side": 1,
+      "message": "Fix.",
+      "range": {
+        "startLine": 452,
+        "startChar": 13,
+        "endLine": 452,
+        "endChar": 19
+      },
+      "revId": "87611a806266b5c56d9710762f4b88d3f86a093c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
