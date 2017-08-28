@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e5aee98_a543f779",
+        "filename": "src/accessors.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-28T11:02:10Z",
+      "side": 1,
+      "message": "Why not just use {i} directly to index, since you need to return {i} as before?",
+      "revId": "bfd1826413cc4d9cd003a7b6ad3c5478f9c2b20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89e4bd0_78314c09",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-28T11:02:10Z",
+      "side": 1,
+      "message": "I think this would be cleaner just counting down as before (i.e. no reverse iterator).",
+      "revId": "bfd1826413cc4d9cd003a7b6ad3c5478f9c2b20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
