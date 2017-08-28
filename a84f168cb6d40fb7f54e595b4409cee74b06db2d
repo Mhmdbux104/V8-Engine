@@ -218,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "6e0d8836_1ca84b83",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-28T14:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e1d9882_84588db5",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca593ce2_a8cbd6da",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 6
@@ -332,6 +350,24 @@
       "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93ded41d_84ec0ac0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-28T14:37:10Z",
+      "side": 1,
+      "message": "This is still not fixed, trying to come up with a test that breaks it.",
+      "parentUuid": "66c11677_bfd94b28",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
