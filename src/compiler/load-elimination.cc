@@ -674,15 +674,27 @@ Reduction LoadElimination::ReduceMapGuard(Node* node) {
   ZoneHandleSet<Map> object_maps;
   if (state->LookupMaps(object, &object_maps)) {
     if (maps.contains(object_maps)) return Replace(effect);
-    state = state->KillMaps(object, zone());
-    // TODO(turbofan): Compute the intersection.
+    // Compute the intersection of the maps.
+    ZoneHandleSet<Map> new_maps = maps;
+    new_maps.intersect(object_maps, zone());
+    // TODO(tebbi): If the intersection is empty, then we deoptimize
+    // unconditionally here. Handle this properly once the DeadEffect
+    // operator is there.
+    if (!new_maps.is_empty() && new_maps != maps) {
+      NodeProperties::ChangeOp(node, common()->MapGuard(new_maps));
+    }
+    if (new_maps != object_maps) {
+      state = state->KillMaps(object, zone());
+      state = state->AddMaps(object, new_maps, zone());
+    }
   }
   state = state->AddMaps(object, maps, zone());
   return UpdateState(node, state);
 }
 
 Reduction LoadElimination::ReduceCheckMaps(Node* node) {
-  ZoneHandleSet<Map> const maps = CheckMapsParametersOf(node->op()).maps();
+  CheckMapsParameters const& p = CheckMapsParametersOf(node->op());
+  ZoneHandleSet<Map> const maps = p.maps();
   Node* const object = NodeProperties::GetValueInput(node, 0);
   Node* const effect = NodeProperties::GetEffectInput(node);
   AbstractState const* state = node_states_.Get(effect);
@@ -690,10 +702,23 @@ Reduction LoadElimination::ReduceCheckMaps(Node* node) {
   ZoneHandleSet<Map> object_maps;
   if (state->LookupMaps(object, &object_maps)) {
     if (maps.contains(object_maps)) return Replace(effect);
-    state = state->KillMaps(object, zone());
-    // TODO(turbofan): Compute the intersection.
+    // Compute the intersection of the maps.
+    ZoneHandleSet<Map> new_maps = maps;
+    new_maps.intersect(object_maps, zone());
+    // TODO(tebbi): If the intersection is empty, then we deoptimize
+    // unconditionally here. Handle this properly once the DeadEffect
+    // operator is there.
+    if (!new_maps.is_empty() && new_maps != maps) {
+      NodeProperties::ChangeOp(node,
+                               simplified()->CheckMaps(p.flags(), new_maps));
+    }
+    if (new_maps != object_maps) {
+      state = state->KillMaps(object, zone());
+      state = state->AddMaps(object, new_maps, zone());
+    }
+  } else {
+    state = state->AddMaps(object, maps, zone());
   }
-  state = state->AddMaps(object, maps, zone());
   return UpdateState(node, state);
 }
 
@@ -710,7 +735,18 @@ Reduction LoadElimination::ReduceCompareMaps(Node* node) {
       ReplaceWithValue(node, value, effect);
       return Replace(value);
     }
-    // TODO(turbofan): Compute the intersection.
+    // Compute the intersection of the maps.
+    ZoneHandleSet<Map> new_maps = maps;
+    new_maps.intersect(object_maps, zone());
+    if (new_maps.is_empty()) {
+      // This comparison cannot be true ever.
+      Node* value = jsgraph()->FalseConstant();
+      ReplaceWithValue(node, value, effect);
+      return Replace(value);
+    }
+    if (new_maps != maps) {
+      NodeProperties::ChangeOp(node, simplified()->CompareMaps(new_maps));
+    }
   }
   return UpdateState(node, state);
 }
@@ -1266,6 +1302,10 @@ CommonOperatorBuilder* LoadElimination::common() const {
 Graph* LoadElimination::graph() const { return jsgraph()->graph(); }
 
 Factory* LoadElimination::factory() const { return jsgraph()->factory(); }
+
+SimplifiedOperatorBuilder* LoadElimination::simplified() const {
+  return jsgraph()->simplified();
+}
 
 }  // namespace compiler
 }  // namespace internal

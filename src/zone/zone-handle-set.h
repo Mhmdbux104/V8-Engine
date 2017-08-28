@@ -79,6 +79,38 @@ class ZoneHandleSet final {
     }
   }
 
+  void intersect(ZoneHandleSet<T> const& other, Zone* zone) {
+    if (data_ == other.data_) return;
+    if ((data_ & kTagMask) == kEmptyTag) return;
+    if ((data_ & kTagMask) == kSingletonTag) {
+      if (!other.contains(singleton())) data_ = kEmptyTag;
+      return;
+    }
+    if ((other.data_ & kTagMask) == kEmptyTag) {
+      data_ = kEmptyTag;
+      return;
+    }
+    if ((other.data_ & kTagMask) == kSingletonTag) {
+      if (contains(other.singleton())) {
+        data_ = other.data_;
+        return;
+      }
+      data_ = kEmptyTag;
+      return;
+    }
+    // TODO(bmeurer): Optimize this case.
+    ZoneHandleSet<T> temp;
+    for (size_t i = 0; i < size(); ++i) {
+      Handle<T> handle = at(i);
+      if (other.contains(handle)) temp.insert(handle, zone);
+    }
+    data_ = temp.data_;
+  }
+
+  bool contains(Handle<T> handle) const {
+    return contains(bit_cast<T**>(handle.address()));
+  }
+
   bool contains(ZoneHandleSet<T> const& other) const {
     if (data_ == other.data_) return true;
     if (data_ == kEmptyTag) return false;
@@ -149,6 +181,15 @@ class ZoneHandleSet final {
   T** singleton() const {
     DCHECK_EQ(kSingletonTag, data_ & kTagMask);
     return bit_cast<T**>(data_ - kSingletonTag);
+  }
+
+  bool contains(T** const value) const {
+    if ((data_ & kTagMask) == kEmptyTag) return false;
+    if ((data_ & kTagMask) == kSingletonTag) {
+      return value == singleton();
+    }
+    DCHECK_EQ(kListTag, data_ & kTagMask);
+    return list()->Contains(value);
   }
 
   enum Tag : intptr_t {
