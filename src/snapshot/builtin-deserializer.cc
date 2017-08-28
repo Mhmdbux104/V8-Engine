@@ -9,6 +9,13 @@
 namespace v8 {
 namespace internal {
 
+BuiltinDeserializer::BuiltinDeserializer(const BuiltinSnapshotData* data)
+    : Deserializer(data, false) {
+  builtin_offsets_ = data->BuiltinOffsets();
+  DCHECK(std::is_sorted(&builtin_offsets_[0],
+                        &builtin_offsets_[Builtins::builtin_count]));
+}
+
 void BuiltinDeserializer::DeserializeAllBuiltins() {
   DCHECK(!AllowHeapAllocation::IsAllowed());
 
