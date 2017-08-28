@@ -16,6 +16,24 @@
       "revId": "aa7bf1cf54c52cd7281a4c619eaacca493308352",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34bfbc67_1c071f66",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-28T07:38:40Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "fb9db28a_06cb6269",
+      "revId": "aa7bf1cf54c52cd7281a4c619eaacca493308352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
