@@ -132,7 +132,7 @@ static StartupBlobs Serialize(v8::Isolate* isolate) {
 
   ser.SerializeWeakReferencesAndDeferred();
   SnapshotData startup_snapshot(&ser);
-  SnapshotData builtin_snapshot(&builtin_serializer);
+  BuiltinsSnapshotData builtin_snapshot(&builtin_serializer);
   return {WritePayload(startup_snapshot.RawData()),
           WritePayload(builtin_snapshot.RawData())};
 }
@@ -372,7 +372,7 @@ static void PartiallySerializeContext(Vector<const byte>* startup_blob_out,
     startup_serializer.SerializeWeakReferencesAndDeferred();
 
     SnapshotData startup_snapshot(&startup_serializer);
-    SnapshotData builtin_snapshot(&builtin_serializer);
+    BuiltinsSnapshotData builtin_snapshot(&builtin_serializer);
     SnapshotData partial_snapshot(&partial_serializer);
 
     *partial_blob_out = WritePayload(partial_snapshot.RawData());
@@ -496,7 +496,7 @@ static void PartiallySerializeCustomContext(
     startup_serializer.SerializeWeakReferencesAndDeferred();
 
     SnapshotData startup_snapshot(&startup_serializer);
-    SnapshotData builtin_snapshot(&builtin_serializer);
+    BuiltinsSnapshotData builtin_snapshot(&builtin_serializer);
     SnapshotData partial_snapshot(&partial_serializer);
 
     *partial_blob_out = WritePayload(partial_snapshot.RawData());
