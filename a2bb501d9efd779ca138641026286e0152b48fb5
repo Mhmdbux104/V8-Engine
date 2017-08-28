@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b3b28e3_84f9ea24",
+        "filename": "src/snapshot/serializer-common.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-28T14:23:56Z",
+      "side": 1,
+      "message": "api_references_ is (possibly) a pointer to an array of intptr_t, hence nullptr if not.\nThe array is terminated by a (intptr_t) 0 value. Hence comparing with 0.",
+      "parentUuid": "bab80e05_f2c3d97e",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a296960_45c8ef6c",
         "filename": "src/snapshot/serializer-common.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-28T08:22:55Z",
       "side": 1,
       "message": "Isn\u0027t this just 0?",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad1cba7_aeed9820",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-28T14:23:56Z",
+      "side": 1,
+      "message": "Right. This is supposed to just be table-\u003esize(). We expect the external reference table to be the same, and a quick check is to at least ensure the size is the same.",
+      "parentUuid": "1a296960_45c8ef6c",
       "range": {
         "startLine": 285,
         "startChar": 29,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "12dd1958_f0a9c01f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-28T14:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c75869_6be78db9",
+      "range": {
+        "startLine": 730,
+        "startChar": 7,
+        "endLine": 730,
+        "endChar": 12
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1acb040_01fe0bfc",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "703f62d0_2f9eae4b",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-28T14:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1acb040_01fe0bfc",
+      "range": {
+        "startLine": 746,
+        "startChar": 7,
+        "endLine": 746,
+        "endChar": 12
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01f0f4ea_3553d8fe",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8905d39_756b9ed2",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-28T14:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01f0f4ea_3553d8fe",
+      "range": {
+        "startLine": 792,
+        "startChar": 7,
+        "endLine": 792,
+        "endChar": 12
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
