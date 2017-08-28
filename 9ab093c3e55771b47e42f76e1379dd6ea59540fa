@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3af714ab_8788e4d2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4455,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-28T09:24:48Z",
+      "side": 1,
+      "message": "We do already an early check in SweepOrWaitUntilSweepingCompleted.",
+      "range": {
+        "startLine": 4455,
+        "startChar": 12,
+        "endLine": 4455,
+        "endChar": 24
+      },
+      "revId": "9ab093c3e55771b47e42f76e1379dd6ea59540fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
