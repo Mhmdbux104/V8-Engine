@@ -369,8 +369,10 @@ BlockAssessments* RegisterAllocatorVerifier::CreateForBlock(
 
 void RegisterAllocatorVerifier::ValidatePendingAssessment(
     RpoNumber block_id, InstructionOperand op,
-    BlockAssessments* current_assessments, const PendingAssessment* assessment,
-    int virtual_register) {
+    const BlockAssessments* current_assessments,
+    PendingAssessment* const assessment, int virtual_register) {
+  if (assessment->IsAliasOf(virtual_register)) return;
+
   // When validating a pending assessment, it is possible some of the
   // assessments
   // for the original operand (the one where the assessment was created for
@@ -433,9 +435,8 @@ void RegisterAllocatorVerifier::ValidatePendingAssessment(
 
       switch (contribution->kind()) {
         case Final:
-          ValidateFinalAssessment(
-              block_id, current_operand, current_assessments,
-              FinalAssessment::cast(contribution), expected);
+          CHECK_EQ(FinalAssessment::cast(contribution)->virtual_register(),
+                   expected);
           break;
         case Pending: {
           // This happens if we have a diamond feeding into another one, and
@@ -455,35 +456,7 @@ void RegisterAllocatorVerifier::ValidatePendingAssessment(
       }
     }
   }
-  // If everything checks out, we may make the assessment, unless the operand
-  // was redefined in this block: it was initially used for the phi, but then
-  // also used as an output operand.
-  if (current_assessments->map()[op] == nullptr ||
-      current_assessments->map()[op]->kind() == Pending) {
-    current_assessments->map()[op] =
-        new (zone()) FinalAssessment(virtual_register, assessment);
-  }
-}
-
-void RegisterAllocatorVerifier::ValidateFinalAssessment(
-    RpoNumber block_id, InstructionOperand op,
-    BlockAssessments* current_assessments, const FinalAssessment* assessment,
-    int virtual_register) {
-  if (assessment->virtual_register() == virtual_register) return;
-  // If we have 2 phis with the exact same operand list, and the first phi is
-  // used before the second one, via the operand incoming to the block,
-  // and the second one's operand is defined (via a parallel move) after the
-  // use, then the original operand will be assigned to the first phi. We
-  // then look at the original pending assessment to ascertain if op
-  // is virtual_register.
-  const PendingAssessment* old = assessment->original_pending_assessment();
-  CHECK_NOT_NULL(old);
-  RpoNumber old_block = old->origin()->rpo_number();
-  DCHECK_LE(old_block, block_id);
-  BlockAssessments* old_block_assessments =
-      old_block == block_id ? current_assessments : assessments_[old_block];
-  ValidatePendingAssessment(old_block, op, old_block_assessments, old,
-                            virtual_register);
+  assessment->AddAlias(virtual_register);
 }
 
 void RegisterAllocatorVerifier::ValidateUse(
@@ -496,12 +469,11 @@ void RegisterAllocatorVerifier::ValidateUse(
 
   switch (assessment->kind()) {
     case Final:
-      ValidateFinalAssessment(block_id, op, current_assessments,
-                              FinalAssessment::cast(assessment),
-                              virtual_register);
+      CHECK_EQ(FinalAssessment::cast(assessment)->virtual_register(),
+               virtual_register);
       break;
     case Pending: {
-      const PendingAssessment* pending = PendingAssessment::cast(assessment);
+      PendingAssessment* pending = PendingAssessment::cast(assessment);
       ValidatePendingAssessment(block_id, op, current_assessments, pending,
                                 virtual_register);
       break;
@@ -571,17 +543,13 @@ void RegisterAllocatorVerifier::VerifyGapMoves() {
       CHECK(found_op != block_assessments->map().end());
       switch (found_op->second->kind()) {
         case Final:
-          ValidateFinalAssessment(block->rpo_number(), op, block_assessments,
-                                  FinalAssessment::cast(found_op->second),
-                                  vreg);
+          CHECK_EQ(FinalAssessment::cast(found_op->second)->virtual_register(),
+                   vreg);
           break;
         case Pending:
-          const PendingAssessment* pending =
-              PendingAssessment::cast(found_op->second);
           ValidatePendingAssessment(block->rpo_number(), op, block_assessments,
-                                    pending, vreg);
-          block_assessments->map()[op] =
-              new (zone()) FinalAssessment(vreg, pending);
+                                    PendingAssessment::cast(found_op->second),
+                                    vreg);
           break;
       }
     }
