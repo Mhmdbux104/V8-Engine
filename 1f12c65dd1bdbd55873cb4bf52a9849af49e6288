@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c945174_c1b84a38",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4455,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-28T14:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11df4fa7_f15d7b10",
+      "range": {
+        "startLine": 4455,
+        "startChar": 11,
+        "endLine": 4455,
+        "endChar": 12
+      },
+      "revId": "1f12c65dd1bdbd55873cb4bf52a9849af49e6288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c662d20a_7a564134",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-28T14:06:46Z",
       "side": 1,
       "message": "Can\u0027t we just use the identity() of the sweeper?",
+      "range": {
+        "startLine": 3176,
+        "startChar": 45,
+        "endLine": 3176,
+        "endChar": 78
+      },
+      "revId": "1f12c65dd1bdbd55873cb4bf52a9849af49e6288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d0afa10_2b349920",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-28T14:11:39Z",
+      "side": 1,
+      "message": "Yes, identity() of the PagedSpace. Done.",
+      "parentUuid": "c662d20a_7a564134",
       "range": {
         "startLine": 3176,
         "startChar": 45,
