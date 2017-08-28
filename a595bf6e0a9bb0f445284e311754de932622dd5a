@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb0c3c78_03f1b51e",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-28T18:11:24Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s interesting (perf-wise) that these break out of the loop directly now, instead of breaking out of the switch statement and then failing the loop check.\n\nDoesn\u0027t have to be in this change, but I wonder if it\u0027d save a branch to have the cases below break out of the loop, too, for those cases where we know we\u0027re assigning a non-whitespace token.",
+      "revId": "a595bf6e0a9bb0f445284e311754de932622dd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a21a91e_3ca6f21d",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-28T18:11:24Z",
+      "side": 1,
+      "message": "Curious if you looked at the generated code for this switch statement before and after this change. Naively, I\u0027m not sure that reordering the cases is going to have an impact.\n\nAnother way to look at it: what does the profile of this code look like?",
+      "revId": "a595bf6e0a9bb0f445284e311754de932622dd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
