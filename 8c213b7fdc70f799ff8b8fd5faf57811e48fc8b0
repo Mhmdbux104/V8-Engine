@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23bf607e_06d772c5",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-28T15:14:31Z",
+      "side": 1,
+      "message": "Nit: Wouldn\u0027t entries_.resize(first_free_entry) work as well? Since the size is being reduced the filler shouldn\u0027t be necessary.",
+      "revId": "8c213b7fdc70f799ff8b8fd5faf57811e48fc8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
