@@ -16,6 +16,24 @@
       "revId": "614efbd6c4b9971d324c6c0e592cba894cd05e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "697d776b_105b7d31",
+        "filename": "test/mjsunit/icu-date-to-string.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2017-08-28T21:53:23Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "02e6d945_135585b7",
+      "revId": "614efbd6c4b9971d324c6c0e592cba894cd05e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
