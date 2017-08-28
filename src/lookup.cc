@@ -14,15 +14,13 @@ namespace v8 {
 namespace internal {
 
 // static
-LookupIterator LookupIterator::PropertyOrElement(Isolate* isolate,
-                                                 Handle<Object> receiver,
-                                                 Handle<Object> key,
-                                                 bool* success,
-                                                 Configuration configuration) {
+LookupIterator LookupIterator::PropertyOrElement(
+    Isolate* isolate, Handle<Object> receiver, Handle<Object> key,
+    bool* success, Handle<JSReceiver> holder, Configuration configuration) {
   uint32_t index = 0;
   if (key->ToArrayIndex(&index)) {
     *success = true;
-    return LookupIterator(isolate, receiver, index, configuration);
+    return LookupIterator(isolate, receiver, index, holder, configuration);
   }
 
   Handle<Name> name;
