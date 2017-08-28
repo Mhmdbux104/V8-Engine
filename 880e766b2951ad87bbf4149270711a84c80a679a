@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30d997f9_d4bd5f58",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-28T14:35:59Z",
+      "side": 1,
+      "message": "emplace_back",
+      "range": {
+        "startLine": 242,
+        "startChar": 13,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "880e766b2951ad87bbf4149270711a84c80a679a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42347075_921cb5aa",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-28T14:35:59Z",
+      "side": 1,
+      "message": "Drop the lock guard here as there is nothing to protect.",
+      "range": {
+        "startLine": 1007,
+        "startChar": 10,
+        "endLine": 1007,
+        "endChar": 19
+      },
+      "revId": "880e766b2951ad87bbf4149270711a84c80a679a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
