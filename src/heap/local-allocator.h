@@ -73,6 +73,11 @@ class LocalAllocator {
     }
   }
 
+  void AnnounceLockedPage(Page* page) {
+    DCHECK(!page->InNewSpace());
+    compaction_spaces_.Get(page->owner()->identity())->AnnounceLockedPage(page);
+  }
+
  private:
   AllocationResult AllocateInNewSpace(int object_size,
                                       AllocationAlignment alignment) {
