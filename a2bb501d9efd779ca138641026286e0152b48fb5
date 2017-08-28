@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "78e50e36_8a244940",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-28T15:17:24Z",
+      "side": 1,
+      "message": "OK, thanks",
+      "parentUuid": "8ad1cba7_aeed9820",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06c75869_6be78db9",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 4
