@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab80e05_f2c3d97e",
+        "filename": "src/snapshot/serializer-common.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-28T08:22:55Z",
+      "side": 1,
+      "message": "It seems inconsistent to compare api_references_ on one line to nullptr, and the next to 0. WDYT?",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a296960_45c8ef6c",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-28T08:22:55Z",
+      "side": 1,
+      "message": "Isn\u0027t this just 0?",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 58
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06c75869_6be78db9",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-28T08:22:55Z",
+      "side": 1,
+      "message": "Nit: Can we name this something a bit more specific, like encoded_reference or something?",
+      "range": {
+        "startLine": 730,
+        "startChar": 7,
+        "endLine": 730,
+        "endChar": 12
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1acb040_01fe0bfc",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-28T08:22:55Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 746,
+        "startChar": 7,
+        "endLine": 746,
+        "endChar": 12
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01f0f4ea_3553d8fe",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-28T08:22:55Z",
+      "side": 1,
+      "message": "And here",
+      "range": {
+        "startLine": 792,
+        "startChar": 7,
+        "endLine": 792,
+        "endChar": 12
+      },
+      "revId": "a2bb501d9efd779ca138641026286e0152b48fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
