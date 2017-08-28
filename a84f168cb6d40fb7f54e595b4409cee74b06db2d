@@ -371,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "d13ae369_a05483b8",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-28T15:16:48Z",
+      "side": 1,
+      "message": "This code was actually never called due to runtime being triggered earlier in case the key is an element.",
+      "parentUuid": "93ded41d_84ec0ac0",
+      "revId": "a84f168cb6d40fb7f54e595b4409cee74b06db2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c21d000d_45f85c54",
         "filename": "src/ic/accessor-assembler.h",
         "patchSetId": 6
