@@ -2606,6 +2606,46 @@ TEST(LoadJSArrayElementsMap) {
   }
 }
 
+TEST(IsNumberArrayIndex) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+  Factory* factory = isolate->factory();
+  const int kNumParams = 1;
+  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeStubAssembler m(asm_tester.state());
+  m.Return(m.SmiFromWord32(m.IsNumberArrayIndex(m.Parameter(0))));
+
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+
+  Handle<Object> values[] = {factory->NewNumber(-11),
+                             factory->NewNumber(-1),
+                             factory->NewNumber(0),
+                             factory->NewNumber(1),
+                             factory->NewNumber(2),
+                             factory->NewNumber(Smi::kMaxValue),
+                             factory->NewNumber(-11.0),
+                             factory->NewNumber(-11.1),
+                             factory->NewNumber(-2.0),
+                             factory->NewNumber(-1.0),
+                             factory->NewNumber(-0.0),
+                             factory->NewNumber(0.0),
+                             factory->NewNumber(0.1),
+                             factory->NewNumber(1),
+                             factory->NewNumber(2),
+                             factory->NewNumber(Smi::kMaxValue + 1.0),
+                             factory->NewNumber(Smi::kMaxValue + 10.0),
+                             factory->empty_fixed_array(),
+                             factory->NewStringFromAsciiChecked("0x2A"),
+                             factory->NewStringFromAsciiChecked("0"),
+                             factory->NewStringFromAsciiChecked("1")};
+
+  for (size_t i = 0; i < arraysize(values); i++) {
+    Handle<Object> key = values[i];
+    uint32_t array_index;
+    CHECK_EQ(key->ToArrayIndex(&array_index),
+             ft.CallChecked<Smi>(key)->value() == 1);
+  }
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
