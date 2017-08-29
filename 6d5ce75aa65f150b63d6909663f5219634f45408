@@ -52,6 +52,24 @@
       "revId": "6d5ce75aa65f150b63d6909663f5219634f45408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d26e9b6_1da3fe81",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4798,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-08-29T12:18:05Z",
+      "side": 1,
+      "message": "Hard-crash makes a lot of sense.\nChanged to CHECK(!self-\u003eIsJSProxy());",
+      "parentUuid": "9785b8ea_97120736",
+      "revId": "6d5ce75aa65f150b63d6909663f5219634f45408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
