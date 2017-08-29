@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d4de7a09_781abc14",
+        "filename": "src/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-29T19:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba34f9a_1fcde54e",
+      "revId": "0d8371a6a494b33eee9855588572501a91bda276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50924920_e5df1182",
         "filename": "src/objects-debug.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-29T13:13:39Z",
       "side": 1,
       "message": "Can we verify that the empty_descriptor_array has the empty_enum_cache?\n\nAdditionally verify that the empty_enum_cache has two empty_fixed_array fields (so nobody accidentally overwrote the original values), same maybe above in JSObjectVerify for the empty case.",
+      "revId": "0d8371a6a494b33eee9855588572501a91bda276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c1e93bc_08a0a494",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-29T19:00:59Z",
+      "side": 1,
+      "message": "Done in FixedArrayVerify and Tuple2Verify.",
+      "parentUuid": "50924920_e5df1182",
       "revId": "0d8371a6a494b33eee9855588572501a91bda276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "0d8371a6a494b33eee9855588572501a91bda276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a6f29b_38a07f99",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2541,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-29T19:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89790e63_dce9cdcc",
+      "revId": "0d8371a6a494b33eee9855588572501a91bda276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
