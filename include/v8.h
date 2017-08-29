@@ -3164,6 +3164,12 @@ class V8_EXPORT Object : public Value {
   V8_WARN_UNUSED_RESULT Maybe<bool> Delete(Local<Context> context,
                                            uint32_t index);
 
+  /**
+   * Deletes an own property without running a script.
+   */
+  V8_WARN_UNUSED_RESULT Maybe<bool> DeleteWithoutRunningScript(
+      Local<Context> context, Local<Value> key);
+
   V8_DEPRECATED("Use maybe version",
                 bool SetAccessor(Local<String> name,
                                  AccessorGetterCallback getter,
