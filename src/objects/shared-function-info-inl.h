@@ -325,6 +325,23 @@ void SharedFunctionInfo::ClearAsmWasmData() {
   set_function_data(GetHeap()->undefined_value());
 }
 
+bool SharedFunctionInfo::HasBuiltinId() const {
+  return function_data()->IsSmi();
+}
+
+void SharedFunctionInfo::set_builtin_id(int id) {
+  DCHECK(function_data()->IsUndefined(GetIsolate()));
+  DCHECK(0 <= id && id < Builtins::builtin_count);
+  set_function_data(Smi::FromInt(id));
+}
+
+int SharedFunctionInfo::builtin_id() const {
+  DCHECK(HasBuiltinId());
+  int id = Smi::ToInt(function_data());
+  DCHECK(0 <= id && id < Builtins::builtin_count);
+  return id;
+}
+
 bool SharedFunctionInfo::HasBuiltinFunctionId() {
   return function_identifier()->IsSmi();
 }
