@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "0904a873_9dba72c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-29T12:02:22Z",
+      "side": 1,
+      "message": "Please shorten this summary (optimum: \u003c50 characters; never more than 80 characters)\n\nStyle guide: https://www.chromium.org/developers/contributing-code#TOC-Writing-commit-descriptions",
+      "revId": "2aa858282f5e27d823f7dad9af82c20b6b1966a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d61f181_535f1e92",
+        "filename": "test/mjsunit/wasm/memory-external-call.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-29T12:02:22Z",
+      "side": 1,
+      "message": "Is this flag relevant here?",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 43
+      },
+      "revId": "2aa858282f5e27d823f7dad9af82c20b6b1966a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "773c5201_b3b5ab4d",
         "filename": "test/mjsunit/wasm/memory-external-call.js",
         "patchSetId": 1
