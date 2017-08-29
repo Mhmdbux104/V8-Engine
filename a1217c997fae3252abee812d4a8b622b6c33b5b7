@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e629f012_eea45029",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Actually, simplified to using  TruncateInt64ToInt32().",
+      "parentUuid": "8ab12eb6_09e9f5b0",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64f730b6_a0caa9ea",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -100,6 +118,24 @@
       "writtenOn": "2017-08-25T22:49:16Z",
       "side": 1,
       "message": "It looks to me like this function takes a 32-bit value, splits it into two 16-bit values and then uses a runtime call to put these in a typed array. If that\u0027s the case, it seems like kBytesPerEncodedExceptionValue should be 4 instead of two, since you\u0027re writing two bytes. Alternatively, 2 might be correct if you\u0027re talking about array indices, but if so then kBytesPerEncodedExceptionValue should be called something different.",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9997ff6_709881ae",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Renamed to kBytesPerExceptionValuesArrayElement.",
+      "parentUuid": "64f730b6_a0caa9ea",
       "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -123,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "87213f14_ae38fe57",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b882ef90_1a2d5d9f",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "470e53f5_8b646b8b",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 4
@@ -140,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "caac95cd_e24ee745",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "470e53f5_8b646b8b",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d57c3b13_c1d99637",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 4
@@ -151,6 +223,24 @@
       "writtenOn": "2017-08-25T22:49:16Z",
       "side": 1,
       "message": "The parameters make me think that these functions are probably different enough to warrant different names. Is that true?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77523d5f_b8ae15b9",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Ok. Renamed the first one to ConvertExceptionTagToRuntimeId(). Renamed the second to GetExceptionRuntimeId().\n\nAlso updated runtime names to match this change.",
+      "parentUuid": "d57c3b13_c1d99637",
       "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -174,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "ff4a6624_8fe8b8be",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92cfad07_c40035ef",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "550c7d5c_375e0760",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 4
@@ -191,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "dffba44f_bb5e248b",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "550c7d5c_375e0760",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d75f2cc3_ef4c17dc",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 4
@@ -202,6 +328,24 @@
       "writtenOn": "2017-08-25T22:49:16Z",
       "side": 1,
       "message": "What does TurboFan do for other TypedArray access? Does it call out to the runtime each time, or is it able to directly generate code to access the properties?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c937729b_1211fcdd",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Added TODO\u0027s to renamed method Runtime_WasmExceptionGetElement(), as well as method Runtime_WasmExceptionSetElement().",
+      "parentUuid": "d75f2cc3_ef4c17dc",
       "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -225,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "237b996c_dfa1232b",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Changed to WasmExceptionSetElement(). Also, for consistency, modified to only write out one element at at time.",
+      "parentUuid": "6d4526fe_93c8530b",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7336682_9a9f9dfa",
         "filename": "src/runtime/runtime.h",
         "patchSetId": 4
@@ -236,6 +398,24 @@
       "writtenOn": "2017-08-25T22:49:16Z",
       "side": 1,
       "message": "WasmExceptionGetValue?\n\nThe name here is really similar to WasmGetExceptionValues, but I suspect they have rather different meanings.",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a8c1ec_f8bf7653",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Changed to WasmExceptionGetElement().",
+      "parentUuid": "d7336682_9a9f9dfa",
       "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -259,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "036eb835_866d0935",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "This was done by \"git cl format\" (to handle presumbit checks). Reverted change and now back to the way it was.",
+      "parentUuid": "8dba3c0e_9bb5a40d",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd13afd0_080891ba",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 4
@@ -270,6 +468,24 @@
       "writtenOn": "2017-08-25T22:49:16Z",
       "side": 1,
       "message": "What\u0027s an example of when this case happens? What would the Wasm code look like?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c447413d_bbe0e381",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Added more explanation to the comment, and added a TODO to avoid this problem by always generating a landing pad for a try block.",
+      "parentUuid": "cd13afd0_080891ba",
       "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -293,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "f3de4aad_39388182",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Actually no. A not reached adds a DCHECK. We want the code to fail (safely) even when debugging is turned off.",
+      "parentUuid": "85b98485_863113bf",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ef9a92f_7fe525e7",
         "filename": "test/mjsunit/wasm/wasm-constants.js",
         "patchSetId": 4
@@ -304,6 +538,24 @@
       "writtenOn": "2017-08-25T22:49:16Z",
       "side": 1,
       "message": "Should this also check that the tag is correct?",
+      "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e8ca2b5_c6e7b925",
+        "filename": "test/mjsunit/wasm/wasm-constants.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-08-29T16:06:00Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "9ef9a92f_7fe525e7",
       "revId": "a1217c997fae3252abee812d4a8b622b6c33b5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
