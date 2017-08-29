@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ff6b937_d52570a3",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-08-29T14:25:04Z",
+      "side": 1,
+      "message": "In `src/arm/assembler-arm.h`, lr is not in the allocatable general registers list.",
+      "parentUuid": "fe5fca9e_3553b323",
+      "range": {
+        "startLine": 228,
+        "startChar": 28,
+        "endLine": 228,
+        "endChar": 30
+      },
+      "revId": "5d8e225e0dc4300740f4a07433707c72f0713166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aff18b17_0e8a3941",
         "filename": "src/compiler/arm/code-generator-arm.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5d8e225e0dc4300740f4a07433707c72f0713166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cecaebc_e7fab635",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1229957
+      },
+      "writtenOn": "2017-08-29T14:25:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff18b17_0e8a3941",
+      "range": {
+        "startLine": 283,
+        "startChar": 3,
+        "endLine": 283,
+        "endChar": 33
+      },
+      "revId": "5d8e225e0dc4300740f4a07433707c72f0713166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
