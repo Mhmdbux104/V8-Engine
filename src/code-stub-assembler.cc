@@ -1412,6 +1412,9 @@ Node* CodeStubAssembler::LoadWeakCellValue(Node* weak_cell, Label* if_cleared) {
 Node* CodeStubAssembler::LoadFixedArrayElement(Node* object, Node* index_node,
                                                int additional_offset,
                                                ParameterMode parameter_mode) {
+  CSA_SLOW_ASSERT(this, IntPtrGreaterThanOrEqual(
+                            ParameterToWord(index_node, parameter_mode),
+                            IntPtrConstant(0)));
   int32_t header_size =
       FixedArray::kHeaderSize + additional_offset - kHeapObjectTag;
   Node* offset = ElementOffsetFromIndex(index_node, HOLEY_ELEMENTS,
@@ -3837,6 +3840,24 @@ Node* CodeStubAssembler::IsNumberPositive(Node* number) {
                   return Float64GreaterThanOrEqual(v, float_zero);
                 },
                 MachineRepresentation::kWord32);
+}
+
+Node* CodeStubAssembler::IsNumberArrayIndex(Node* number) {
+  VARIABLE(var_result, MachineRepresentation::kWord32, Int32Constant(1));
+
+  Label out(this), return_false(this);
+  Node* index = TryToIntptr(number, &return_false);
+  GotoIf(IntPtrLessThan(index, IntPtrConstant(0)), &return_false);
+  GotoIf(IntPtrGreaterThanOrEqual(index, IntPtrConstant(kMaxUInt32)),
+         &return_false);
+  Goto(&out);
+
+  BIND(&return_false);
+  var_result.Bind(Int32Constant(0));
+  Goto(&out);
+
+  BIND(&out);
+  return var_result.value();
 }
 
 TNode<Uint32T> CodeStubAssembler::StringCharCodeAt(
