@@ -220,6 +220,23 @@ Address Builtins::CppEntryOf(int index) {
 }
 
 // static
+bool Builtins::IsLazy(int index) {
+  DCHECK(0 <= index && index < builtin_count);
+  switch (index) {
+    case kCompileLazy:
+    case kIllegal:
+    case kInterpreterEnterBytecodeAdvance:
+    case kInterpreterEnterBytecodeDispatch:
+    case kInterpreterEntryTrampoline:
+      return false;
+    default:
+      // TODO(6624): Extend to other kinds.
+      return KindOf(index) == TFJ;
+  }
+  UNREACHABLE();
+}
+
+// static
 Builtins::Kind Builtins::KindOf(int index) {
   DCHECK(0 <= index && index < builtin_count);
   return builtin_metadata[index].kind;

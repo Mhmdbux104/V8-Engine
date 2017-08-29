@@ -273,6 +273,10 @@ bool SharedFunctionInfo::HasDebugInfo() const {
   return has_debug_info;
 }
 
+void SharedFunctionInfo::ClearFunctionData() {
+  set_function_data(GetHeap()->undefined_value());
+}
+
 bool SharedFunctionInfo::IsApiFunction() {
   return function_data()->IsFunctionTemplateInfo();
 }
@@ -303,7 +307,7 @@ void SharedFunctionInfo::set_bytecode_array(BytecodeArray* bytecode) {
 
 void SharedFunctionInfo::ClearBytecodeArray() {
   DCHECK(function_data()->IsUndefined(GetIsolate()) || HasBytecodeArray());
-  set_function_data(GetHeap()->undefined_value());
+  ClearFunctionData();
 }
 
 bool SharedFunctionInfo::HasAsmWasmData() const {
@@ -322,7 +326,24 @@ void SharedFunctionInfo::set_asm_wasm_data(FixedArray* data) {
 
 void SharedFunctionInfo::ClearAsmWasmData() {
   DCHECK(function_data()->IsUndefined(GetIsolate()) || HasAsmWasmData());
-  set_function_data(GetHeap()->undefined_value());
+  ClearFunctionData();
+}
+
+bool SharedFunctionInfo::HasBuiltinId() const {
+  return function_data()->IsSmi();
+}
+
+void SharedFunctionInfo::set_builtin_id(int id) {
+  DCHECK(function_data()->IsUndefined(GetIsolate()));
+  DCHECK(0 <= id && id < Builtins::builtin_count);
+  set_function_data(Smi::FromInt(id));
+}
+
+int SharedFunctionInfo::builtin_id() const {
+  DCHECK(HasBuiltinId());
+  int id = Smi::ToInt(function_data());
+  DCHECK(0 <= id && id < Builtins::builtin_count);
+  return id;
 }
 
 bool SharedFunctionInfo::HasBuiltinFunctionId() {
