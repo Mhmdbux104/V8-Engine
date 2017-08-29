@@ -413,6 +413,7 @@ WasmModuleObject* WasmInstanceObject::module_object() {
 WasmModule* WasmInstanceObject::module() { return compiled_module()->module(); }
 
 WasmContext* WasmInstanceObject::wasm_context() {
+  DCHECK(has_memory_object());
   return memory_object()->wasm_context()->get();
 }
 
