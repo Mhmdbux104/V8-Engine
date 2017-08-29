@@ -133,33 +133,44 @@ bool CodeSpecialization::ApplyToWholeInstance(
   }
 
   // Patch all exported functions (if we shall relocate direct calls).
+  // We need to patch CODE_TARGET and WASM_CONTEXT_REFERENCE to retrieve the
+  // correct wasm context address.
+  int reloc_mode = RelocInfo::ModeMask(RelocInfo::WASM_CONTEXT_REFERENCE);
   if (!relocate_direct_calls_instance.is_null()) {
-    // If we patch direct calls, the instance registered for that
-    // (relocate_direct_calls_instance) should match the instance we currently
-    // patch (instance).
-    DCHECK_EQ(instance, *relocate_direct_calls_instance);
-    for (auto exp : module->export_table) {
-      if (exp.kind != kExternalFunction) continue;
-      Code* export_wrapper = Code::cast(code_table->get(func_index));
-      DCHECK_EQ(Code::JS_TO_WASM_FUNCTION, export_wrapper->kind());
-      // There must be exactly one call to WASM_FUNCTION or WASM_TO_JS_FUNCTION.
-      for (RelocIterator it(export_wrapper,
-                            RelocInfo::ModeMask(RelocInfo::CODE_TARGET));
-           ; it.next()) {
-        DCHECK(!it.done());
-        // Ignore calls to other builtins like ToNumber.
-        if (!IsAtWasmDirectCallTarget(it)) continue;
-        Code* new_code = Code::cast(code_table->get(exp.index));
-        it.rinfo()->set_target_address(new_code->GetIsolate(),
-                                       new_code->instruction_start(),
-                                       UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
-        break;
-      }
-      changed = true;
-      func_index++;
-    }
-    DCHECK_EQ(code_table->length(), func_index);
+    reloc_mode |= RelocInfo::ModeMask(RelocInfo::CODE_TARGET);
   }
+  // If we patch direct calls, the instance registered for that
+  // (relocate_direct_calls_instance) should match the instance we currently
+  // patch (instance).
+  for (auto exp : module->export_table) {
+    if (exp.kind != kExternalFunction) continue;
+    Code* export_wrapper = Code::cast(code_table->get(func_index));
+    DCHECK_EQ(Code::JS_TO_WASM_FUNCTION, export_wrapper->kind());
+    for (RelocIterator it(export_wrapper, reloc_mode); !it.done(); it.next()) {
+      RelocInfo::Mode mode = it.rinfo()->rmode();
+      switch (mode) {
+        case RelocInfo::WASM_CONTEXT_REFERENCE: {
+          it.rinfo()->set_wasm_context_reference(export_wrapper->GetIsolate(),
+                                                 new_wasm_context_address,
+                                                 icache_flush_mode);
+        } break;
+        case RelocInfo::CODE_TARGET: {
+          DCHECK_EQ(instance, *relocate_direct_calls_instance);
+          // Ignore calls to other builtins like ToNumber.
+          if (!IsAtWasmDirectCallTarget(it)) continue;
+          Code* new_code = Code::cast(code_table->get(exp.index));
+          it.rinfo()->set_target_address(
+              new_code->GetIsolate(), new_code->instruction_start(),
+              UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
+        } break;
+        default:
+          UNREACHABLE();
+      }
+    }
+    changed = true;
+    func_index++;
+  }
+  DCHECK_EQ(code_table->length(), func_index);
   return changed;
 }
 
@@ -190,13 +201,6 @@ bool CodeSpecialization::ApplyToWasmCode(Code* code,
   for (RelocIterator it(code, reloc_mode); !it.done(); it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
     switch (mode) {
-      case RelocInfo::WASM_CONTEXT_REFERENCE:
-        DCHECK(reloc_context);
-        it.rinfo()->update_wasm_context_reference(
-            code->GetIsolate(), old_wasm_context_address,
-            new_wasm_context_address, icache_flush_mode);
-        changed = true;
-        break;
       case RelocInfo::WASM_GLOBAL_REFERENCE:
         DCHECK(reloc_globals);
         it.rinfo()->update_wasm_global_reference(

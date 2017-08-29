@@ -273,8 +273,9 @@ static base::LazyInstance<Allocator, ReturnRegistersCreateTrait>::type
 
 // General code uses the above configuration data.
 CallDescriptor* GetWasmCallDescriptor(Zone* zone, wasm::FunctionSig* fsig) {
+  // The + 1 here is to accomodate the context address on the stack.
   LocationSignature::Builder locations(zone, fsig->return_count(),
-                                       fsig->parameter_count());
+                                       fsig->parameter_count() + 1);
 
   Allocator rets = return_registers.Get();
 
@@ -293,6 +294,9 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, wasm::FunctionSig* fsig) {
     ValueType param = fsig->GetParam(i);
     locations.AddParam(params.Next(param));
   }
+
+  // Add parameter for the context address.
+  locations.AddParam(params.Next(MachineType::PointerRepresentation()));
 
   const RegList kCalleeSaveRegisters = 0;
   const RegList kCalleeSaveFPRegisters = 0;

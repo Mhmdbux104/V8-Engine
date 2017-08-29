@@ -325,8 +325,10 @@ TEST_F(Int64LoweringTest, Parameter2) {
   EXPECT_THAT(start()->op()->ValueOutputCount(), start_parameter + 2);
 }
 
+#if V8_TARGET_ARCH_32_BIT
 TEST_F(Int64LoweringTest, CallI64Return) {
   int32_t function = 0x9999;
+  Node* context_address = Int32Constant(0);
 
   Signature<MachineRepresentation>::Builder sig_builder(zone(), 1, 0);
   sig_builder.AddReturn(MachineRepresentation::kWord64);
@@ -335,7 +337,7 @@ TEST_F(Int64LoweringTest, CallI64Return) {
       compiler::GetWasmCallDescriptor(zone(), sig_builder.Build());
 
   LowerGraph(graph()->NewNode(common()->Call(desc), Int32Constant(function),
-                              start(), start()),
+                              context_address, start(), start()),
              MachineRepresentation::kWord64);
 
   Capture<Node*> call;
@@ -355,6 +357,7 @@ TEST_F(Int64LoweringTest, CallI64Return) {
 
 TEST_F(Int64LoweringTest, CallI64Parameter) {
   int32_t function = 0x9999;
+  Node* context_address = Int32Constant(0);
 
   Signature<MachineRepresentation>::Builder sig_builder(zone(), 1, 3);
   sig_builder.AddReturn(MachineRepresentation::kWord32);
@@ -365,10 +368,10 @@ TEST_F(Int64LoweringTest, CallI64Parameter) {
   compiler::CallDescriptor* desc =
       compiler::GetWasmCallDescriptor(zone(), sig_builder.Build());
 
-  LowerGraph(graph()->NewNode(common()->Call(desc), Int32Constant(function),
-                              Int64Constant(value(0)),
-                              Int32Constant(low_word_value(1)),
-                              Int64Constant(value(2)), start(), start()),
+  LowerGraph(graph()->NewNode(
+                 common()->Call(desc), Int32Constant(function),
+                 Int64Constant(value(0)), Int32Constant(low_word_value(1)),
+                 Int64Constant(value(2)), context_address, start(), start()),
              MachineRepresentation::kWord32);
 
   EXPECT_THAT(
@@ -385,6 +388,7 @@ TEST_F(Int64LoweringTest, CallI64Parameter) {
                              graph()->end()->InputAt(1)->InputAt(1)),
                          compiler::GetI32WasmCallDescriptor(zone(), desc));
 }
+#endif
 
 TEST_F(Int64LoweringTest, Int64Add) {
   LowerGraph(graph()->NewNode(machine()->Int64Add(), Int64Constant(value(0)),

@@ -105,6 +105,15 @@ Handle<Code> CompileJSToWasmWrapper(Isolate* isolate,
                                     const wasm::WasmModule* module,
                                     Handle<Code> wasm_code, uint32_t index);
 
+// Wraps a WASM function, producing a code object that can be called from other
+// WASM modules (the WasmContext address must be changed).
+Handle<Code> CompileWasmToWasmWrapper(Isolate* isolate, Handle<Code> target,
+                                      wasm::FunctionSig* sig, uint32_t index,
+                                      Handle<String> module_name,
+                                      MaybeHandle<String> import_name,
+                                      wasm::ModuleOrigin origin,
+                                      Address new_context_address);
+
 // Compiles a stub that redirects a call to a wasm function to the wasm
 // interpreter. It's ABI compatible with the compiled wasm function.
 Handle<Code> CompileWasmInterpreterEntry(Isolate* isolate, uint32_t func_index,
@@ -206,6 +215,8 @@ class WasmGraphBuilder {
 
   void BuildJSToWasmWrapper(Handle<Code> wasm_code, wasm::FunctionSig* sig);
   void BuildWasmToJSWrapper(Handle<JSReceiver> target, wasm::FunctionSig* sig);
+  void BuildWasmToWasmWrapper(Handle<Code> target, wasm::FunctionSig* sig,
+                              Address new_context_address);
   void BuildWasmInterpreterEntry(uint32_t func_index, wasm::FunctionSig* sig,
                                  Handle<WasmInstanceObject> instance);
 
@@ -228,6 +239,11 @@ class WasmGraphBuilder {
                  wasm::WasmCodePosition position);
 
   static void PrintDebugName(Node* node);
+
+  Node* ContextAddress() { return context_address_; }
+  void set_context_address(Node* context_address) {
+    this->context_address_ = context_address;
+  }
 
   Node* Control() { return *control_; }
   Node* Effect() { return *effect_; }
@@ -270,8 +286,7 @@ class WasmGraphBuilder {
   JSGraph* jsgraph_;
   Node* centry_stub_node_;
   wasm::ModuleEnv* module_ = nullptr;
-  Node* mem_start_ptr_ = nullptr;
-  Node* mem_size_ptr_ = nullptr;
+  Node* context_address_ = nullptr;
   NodeVector signature_tables_;
   NodeVector function_tables_;
   NodeVector function_table_sizes_;
