@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff40edf8_0854a621",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-08-29T17:29:59Z",
+      "side": 1,
+      "message": "Could you add a comment either here or in the header file about how and why BuildEncodeException32BitValue modifies index?",
+      "range": {
+        "startLine": 1873,
+        "startChar": 63,
+        "endLine": 1873,
+        "endChar": 64
+      },
+      "revId": "471270eaf4aceda6c7225f0f4e2e9bef4dc2cd7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
