@@ -52,6 +52,24 @@
       "revId": "8c213b7fdc70f799ff8b8fd5faf57811e48fc8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882a833f_666a4f30",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-29T08:04:46Z",
+      "side": 1,
+      "message": "To clarify: I meant I\u0027m fine with your solution :) Another possibility would be to use erase().",
+      "parentUuid": "cb44283d_7390eb21",
+      "revId": "8c213b7fdc70f799ff8b8fd5faf57811e48fc8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
