@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2988b0c9_d676ec07",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-29T00:11:55Z",
+      "side": 1,
+      "message": "let\u0027s remove maybes",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 9
+      },
+      "revId": "78433152de99c9d3b53b6778faca8172e2301dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "437ff469_e5dea06c",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-29T00:11:55Z",
+      "side": 1,
+      "message": "V8InspectorImpl*",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "revId": "78433152de99c9d3b53b6778faca8172e2301dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d731bd_59b0b28e",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-29T00:11:55Z",
+      "side": 1,
+      "message": "String16()",
+      "range": {
+        "startLine": 338,
+        "startChar": 75,
+        "endLine": 338,
+        "endChar": 77
+      },
+      "revId": "78433152de99c9d3b53b6778faca8172e2301dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4c02f1_3497c444",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-08-29T00:11:55Z",
+      "side": 1,
+      "message": "inline it please",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 76
+      },
+      "revId": "78433152de99c9d3b53b6778faca8172e2301dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
