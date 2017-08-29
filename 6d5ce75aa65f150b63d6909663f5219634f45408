@@ -16,6 +16,24 @@
       "revId": "6d5ce75aa65f150b63d6909663f5219634f45408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79716654_f385bfc7",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4798,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-08-29T09:08:27Z",
+      "side": 1,
+      "message": "If you have any recommendations for the message, please let me know.\n\nI\u0027m not sure if a bit long sentence is okay here.  If you prefer, I\u0027ll change the message to anything, e.g. \"DeleteWithoutRunningScript doesn\u0027t accept a Proxy as the receiver because a Proxy may run a script.\"\n\nAny concrete recommendations are welcome.  Otherwise, I\u0027ll submit this as is.",
+      "parentUuid": "5b1795ed_0832a196",
+      "revId": "6d5ce75aa65f150b63d6909663f5219634f45408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
