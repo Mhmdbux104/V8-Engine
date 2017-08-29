@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "773c5201_b3b5ab4d",
+        "filename": "test/mjsunit/wasm/memory-external-call.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-29T11:39:38Z",
+      "side": 1,
+      "message": "interesting order of modules ;-)",
+      "revId": "2aa858282f5e27d823f7dad9af82c20b6b1966a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
