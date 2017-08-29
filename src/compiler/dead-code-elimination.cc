@@ -6,6 +6,7 @@
 
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph.h"
+#include "src/compiler/js-operator.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/operator-properties.h"
 
@@ -13,14 +14,40 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-DeadCodeElimination::DeadCodeElimination(Editor* editor, Graph* graph,
-                                         CommonOperatorBuilder* common)
-    : AdvancedReducer(editor),
-      graph_(graph),
-      common_(common),
-      dead_(graph->NewNode(common->Dead())) {
-  NodeProperties::SetType(dead_, Type::None());
+DeadCodeElimination::DeadCodeElimination(Editor* editor, JSGraph* jsgraph)
+    : AdvancedReducer(editor), jsgraph_(jsgraph) {}
+
+namespace {
+
+// True if we can guarantee that {node} will never actually produce a value or
+// effect.
+bool NoReturn(Node* node) {
+  return node->opcode() == IrOpcode::kDead ||
+         node->opcode() == IrOpcode::kUnreachable ||
+         node->opcode() == IrOpcode::kDeadValue ||
+         !NodeProperties::GetTypeOrAny(node)->IsInhabited();
 }
+
+bool HasDeadInput(Node* node) {
+  for (Node* input : node->inputs()) {
+    if (NoReturn(input)) return true;
+  }
+  return false;
+}
+
+// For effect-chain nodes without control input, we pick up the next control
+// dependency from the effect chain.
+Node* GetControlDependency(Node* node) {
+  DCHECK_EQ(1, node->op()->EffectInputCount());
+  while (node->op()->ControlInputCount() == 0) {
+    DCHECK_EQ(1, node->op()->EffectInputCount());
+    node = NodeProperties::GetEffectInput(node, 0);
+  }
+  DCHECK_EQ(1, node->op()->ControlInputCount());
+  return NodeProperties::GetControlInput(node, 0);
+}
+
+}  // namespace
 
 Reduction DeadCodeElimination::Reduce(Node* node) {
   switch (node->opcode()) {
@@ -140,13 +167,60 @@ Reduction DeadCodeElimination::RemoveLoopExit(Node* node) {
 }
 
 Reduction DeadCodeElimination::ReduceNode(Node* node) {
-  // If {node} has exactly one control input and this is {Dead},
-  // replace {node} with {Dead}.
+  int const effect_input_count = node->op()->EffectInputCount();
   int const control_input_count = node->op()->ControlInputCount();
-  if (control_input_count == 0) return NoChange();
-  DCHECK_EQ(1, control_input_count);
-  Node* control = NodeProperties::GetControlInput(node);
-  if (control->opcode() == IrOpcode::kDead) return Replace(control);
+  if (control_input_count == 0 && effect_input_count == 0)
+    return ReducePureNode(node);
+
+  if (control_input_count == 1) {
+    // If {node} has exactly one control input and this is {Dead},
+    // replace {node} with {Dead}.
+    Node* control = NodeProperties::GetControlInput(node);
+    if (control->opcode() == IrOpcode::kDead) return Replace(control);
+  }
+
+  if (effect_input_count > 0 && !NodeProperties::IsPhi(node))
+    return ReduceEffectNode(node);
+
+  return NoChange();
+}
+
+Reduction DeadCodeElimination::ReducePureNode(Node* node) {
+  DCHECK_EQ(0, node->op()->EffectInputCount());
+  DCHECK_EQ(0, node->op()->ControlInputCount());
+  int input_count = node->op()->ValueInputCount();
+  for (int i = 0; i < input_count; ++i) {
+    Node* input = NodeProperties::GetValueInput(node, i);
+    if (NoReturn(input)) {
+      return Replace(dead_value());
+    }
+  }
+  return NoChange();
+}
+
+Reduction DeadCodeElimination::ReduceEffectNode(Node* node) {
+  if (IrOpcode::IsGraphTerminator(node->opcode())) return NoChange();
+
+  DCHECK_EQ(1, node->op()->EffectInputCount());
+  Node* effect = NodeProperties::GetEffectInput(node, 0);
+  if (effect->opcode() == IrOpcode::kDead) {
+    return Replace(effect);
+  }
+  if (HasDeadInput(node) && node->opcode() != IrOpcode::kIfException) {
+    if (effect->opcode() == IrOpcode::kUnreachable) {
+      RelaxEffectsAndControls(node);
+      return Replace(dead_value());
+    }
+    Node* control = GetControlDependency(node);
+    node->ReplaceInput(0, effect);
+    node->ReplaceInput(1, control);
+    node->TrimInputCount(2);
+    ReplaceWithValue(node, dead_value(), node, control);
+    NodeProperties::RemoveType(node);
+    NodeProperties::ChangeOp(node, common()->Unreachable());
+    return Changed(node);
+  }
+
   return NoChange();
 }
 

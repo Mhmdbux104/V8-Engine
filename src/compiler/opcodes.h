@@ -79,7 +79,9 @@
 #define COMMON_OP_LIST(V) \
   CONSTANT_OP_LIST(V)     \
   INNER_OP_LIST(V)        \
-  V(Dead)
+  V(Dead)                 \
+  V(DeadValue)            \
+  V(Unreachable)
 
 // Opcodes for JavaScript operators.
 #define JS_COMPARE_BINOP_LIST(V) \
