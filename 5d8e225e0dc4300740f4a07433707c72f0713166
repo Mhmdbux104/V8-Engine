@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe5fca9e_3553b323",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-29T14:16:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t lr be in the list of allocatable registers?",
+      "range": {
+        "startLine": 228,
+        "startChar": 28,
+        "endLine": 228,
+        "endChar": 30
+      },
+      "revId": "5d8e225e0dc4300740f4a07433707c72f0713166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff18b17_0e8a3941",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-08-29T14:16:25Z",
+      "side": 1,
+      "message": "Letfover?",
+      "range": {
+        "startLine": 283,
+        "startChar": 3,
+        "endLine": 283,
+        "endChar": 33
+      },
+      "revId": "5d8e225e0dc4300740f4a07433707c72f0713166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
