@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "0a307a6d_e44b8569",
+        "filename": "test/mjsunit/wasm/memory-external-call.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-29T12:35:30Z",
+      "side": 1,
+      "message": "Probably not. I removed it.",
+      "parentUuid": "9d61f181_535f1e92",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 43
+      },
+      "revId": "2aa858282f5e27d823f7dad9af82c20b6b1966a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773c5201_b3b5ab4d",
         "filename": "test/mjsunit/wasm/memory-external-call.js",
         "patchSetId": 1
@@ -56,6 +80,24 @@
       "revId": "2aa858282f5e27d823f7dad9af82c20b6b1966a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0ca37b_17e7e067",
+        "filename": "test/mjsunit/wasm/memory-external-call.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-29T12:35:30Z",
+      "side": 1,
+      "message": "It made sense before but now it doesn\u0027t anymore, I reordered them :)",
+      "parentUuid": "773c5201_b3b5ab4d",
+      "revId": "2aa858282f5e27d823f7dad9af82c20b6b1966a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
