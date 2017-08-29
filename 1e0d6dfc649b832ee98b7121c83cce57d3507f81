@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "59032a73_1ace56b7",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-29T07:37:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7b7d4c8_1d051a6c",
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e91ac04_7520352b",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5e23e9_dda97ad0",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-29T07:37:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e91ac04_7520352b",
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "37b58ef5_3495253d",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-29T07:37:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc586a1f_268eb100",
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb4dbd61_1ced4fbc",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 13
@@ -64,6 +118,30 @@
       "writtenOn": "2017-08-28T17:10:02Z",
       "side": 1,
       "message": "Why don\u0027t we use kProxyGetProperty here?",
+      "range": {
+        "startLine": 388,
+        "startChar": 18,
+        "endLine": 388,
+        "endChar": 35
+      },
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18f1da9_d9b721de",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-29T07:37:33Z",
+      "side": 1,
+      "message": "Because currently it doesn\u0027t support lookup by index, because TryGetOwnProperty (called by CheckGetSetTrapResult) doesn\u0027t support elements.",
+      "parentUuid": "eb4dbd61_1ced4fbc",
       "range": {
         "startLine": 388,
         "startChar": 18,
@@ -96,6 +174,30 @@
       "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7955dd78_3be48270",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-08-29T07:37:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c292f64_cd8ae1e8",
+      "range": {
+        "startLine": 985,
+        "startChar": 4,
+        "endLine": 985,
+        "endChar": 15
+      },
+      "revId": "1e0d6dfc649b832ee98b7121c83cce57d3507f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
