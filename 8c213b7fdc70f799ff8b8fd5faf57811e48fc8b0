@@ -70,6 +70,24 @@
       "revId": "8c213b7fdc70f799ff8b8fd5faf57811e48fc8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227820bc_bd0e58af",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2017-08-29T12:41:59Z",
+      "side": 1,
+      "message": "Thanks, I like erase better here, clearer that we are always reducing size or doing nothing.",
+      "parentUuid": "882a833f_666a4f30",
+      "revId": "8c213b7fdc70f799ff8b8fd5faf57811e48fc8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
