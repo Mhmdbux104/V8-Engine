@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1193a21f_c8deb313",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-29T13:13:39Z",
+      "side": 0,
+      "message": "I think this implication should hold both ways:\n\n  DCHECK_EQ(length \u003d\u003d 0, \n     instance_descriptor()-\u003eGetEnumCache() \n       \u003d\u003d GetHeap()-\u003eempty_enum_cache());",
+      "revId": "d45e7898fd44f192e8b409b226854fba8d93070e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
