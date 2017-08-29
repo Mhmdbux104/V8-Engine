@@ -370,6 +370,15 @@ void JSObject::JSObjectVerify() {
                                                         field_type));
       }
     }
+
+    if (map()->EnumLength() != kInvalidEnumCacheSentinel) {
+      EnumCache* enum_cache = descriptors->GetEnumCache();
+      FixedArray* keys = enum_cache->keys();
+      FixedArray* indices = enum_cache->indices();
+      DCHECK_LE(map()->EnumLength(), keys->length());
+      DCHECK_IMPLIES(indices != isolate->heap()->empty_fixed_array(),
+                     keys->length() == indices->length());
+    }
   }
 
   // If a GC was caused while constructing this object, the elements
@@ -420,7 +429,8 @@ void Map::MapVerify() {
 void Map::DictionaryMapVerify() {
   MapVerify();
   CHECK(is_dictionary_map());
-  CHECK(instance_descriptors()->IsEmpty());
+  CHECK_EQ(kInvalidEnumCacheSentinel, EnumLength());
+  CHECK_EQ(GetHeap()->empty_descriptor_array(), instance_descriptors());
   CHECK_EQ(0, unused_property_fields());
   CHECK_EQ(Map::GetVisitorId(this), visitor_id());
 }
