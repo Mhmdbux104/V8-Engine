@@ -459,6 +459,29 @@
     },
     {
       "key": {
+        "uuid": "071f8d3f_0b19fa20",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "Just \"Handle\u003cJSProxy\u003e proxy\".",
+      "range": {
+        "startLine": 1772,
+        "startChar": 54,
+        "endLine": 1772,
+        "endChar": 60
+      },
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c268b28_06b3ec70",
         "filename": "src/ic/ic.cc",
         "patchSetId": 7
@@ -503,6 +526,23 @@
       "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ebce617_ab50b183",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "please move this before the \"if\" above and return smi_handler from it.",
+      "revId": "23ae87d1e96839b648b6f8952523f442eabc8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

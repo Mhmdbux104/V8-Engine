@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eef1ea8_ebf98b54",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6895,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "We should never call EmitElementStore for proxies.\n  CSA_ASSERT(this, Word32BinaryNot(IsJSProxy(object)));",
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf67dd7_adaa55f3",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "Please remove this check from the hot path to where it was before.\nkSupportElements will handle it properly.",
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80494f6e_815c88f9",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "It is better to call the Runtime::kGetPropertyWithReceiver here instead of missing.\nMissing from IC handler means that \"the handler does not match the new state of combination of receiver/name\" but there\u0027s nothing else we can do for proxies - we will create the very same handler again. If we keep calling miss we will confuse the IC system and it may even turn this IC to the megamorphic state.",
+      "range": {
+        "startLine": 380,
+        "startChar": 16,
+        "endLine": 380,
+        "endChar": 20
+      },
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb83f265_394d6e80",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "We can be more efficient here and avoid repeating prototype chain lookup on the runtime side. So just pass the already computed holder.",
+      "range": {
+        "startLine": 389,
+        "startChar": 48,
+        "endLine": 389,
+        "endChar": 59
+      },
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec3d220e_8b247be6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "GetPropertyWithReceiver expects Name here. Please add a test.",
+      "range": {
+        "startLine": 390,
+        "startChar": 36,
+        "endLine": 390,
+        "endChar": 61
+      },
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a3dc407_d2680537",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "For non-keyed stores it is guaranteed that the name is already an internalized string, so ToName is not necessary here.",
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa6d413_220efa70",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "GotoIf(IntPtrLessThan(",
+      "range": {
+        "startLine": 653,
+        "startChar": 4,
+        "endLine": 653,
+        "endChar": 38
+      },
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a252b52_40a8d041",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "Please move these asserts to the line right before the gotos.",
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eaa9254_50d9d338",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "Please remove the brackets { }.",
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55604adf_b9818ce6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "Please close the do_store block here to avoid indentation of the below blocks.",
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05cc0513_3f18f545",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "Same here. Call",
+      "range": {
+        "startLine": 976,
+        "startChar": 14,
+        "endLine": 976,
+        "endChar": 18
+      },
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210b7121_7d232fb3",
+        "filename": "src/lookup.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-29T11:05:49Z",
+      "side": 1,
+      "message": "Please implement this function via the one with explicit holder.",
+      "revId": "473646d56b611ddf846e141a9abd5ef938cb7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
