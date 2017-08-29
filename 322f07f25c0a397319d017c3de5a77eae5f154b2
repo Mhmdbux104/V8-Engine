@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "184f0660_c756a23d",
+        "filename": "src/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-29T16:19:37Z",
+      "side": 1,
+      "message": "It is somewhat surprising that builtins that are \"not lazy\" do not get this field set. Can you elaborate an what kind of conflict with the {SharedFunctionInfo::function_data} field exists for \"Illegal\" and the interpreter entry trampolines. I wasn\u0027t aware that the field is used on those builtins.\n\nIt would be ideal if we could always set this field for all builtins and let the (de)serializer use the Builtins::IsLazy predicate. Would that be possible?",
+      "range": {
+        "startLine": 2524,
+        "startChar": 29,
+        "endLine": 2524,
+        "endChar": 68
+      },
+      "revId": "322f07f25c0a397319d017c3de5a77eae5f154b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
