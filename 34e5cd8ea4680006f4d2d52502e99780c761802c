@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f53a0282_d365edef",
+        "filename": "test/mjsunit/wasm/memory-external-call.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-29T13:41:16Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t see that before. What we usually do instead of disabling clang-format is adding \"// -\" comments at the end of the lines to force line breaks.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "34e5cd8ea4680006f4d2d52502e99780c761802c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
