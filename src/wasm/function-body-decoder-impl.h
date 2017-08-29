@@ -1238,13 +1238,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             }
 
             Control* c = &control_.back();
-            if (CHECK_ERROR(!c->is_try())) {
-              this->error("catch does not match any try");
-              break;
-            }
-
-            if (c->is_try_catch()) {
-              OPCODE_ERROR(opcode, "multiple catch blocks not implemented");
+            if (CHECK_ERROR(!c->is_incomplete_try())) {
+              if (c->is_try_catch()) {
+                OPCODE_ERROR(opcode, "multiple catch blocks not implemented");
+              } else {
+                this->error("catch does not match any try");
+              }
               break;
             }
             c->kind = kControlTryCatch;
