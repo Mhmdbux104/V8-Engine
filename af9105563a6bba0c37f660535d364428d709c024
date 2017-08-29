@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef2c3205_ef239b68",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2564,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-29T01:31:37Z",
+      "side": 1,
+      "message": "Please cover this in your cctests (that passing in HostDefinedOptions results in Script\u0027s host_defined_options getting set).",
+      "revId": "af9105563a6bba0c37f660535d364428d709c024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a63a76_aebf6b7e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27045,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-29T01:31:37Z",
+      "side": 1,
+      "message": "Also set host_defined_options here, and check for them in your callback.",
+      "revId": "af9105563a6bba0c37f660535d364428d709c024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

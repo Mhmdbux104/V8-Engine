@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "522ad58f_1d52f506",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-29T01:31:37Z",
+      "side": 1,
+      "message": "Can you add more to this comment, especially about the expected type of the returned Value?",
+      "range": {
+        "startLine": 994,
+        "startChar": 13,
+        "endLine": 994,
+        "endChar": 30
+      },
+      "revId": "e750947a07de51c38e7360cc284c0ace2eadd3c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8854a045_b23d5f6d",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-29T01:31:37Z",
+      "side": 1,
+      "message": "Bikeshedding: would GetResourceName() be better?",
+      "revId": "e750947a07de51c38e7360cc284c0ace2eadd3c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c3a221a_ae30c56c",
+        "filename": "src/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-29T01:31:37Z",
+      "side": 1,
+      "message": "Seems like you might as well use ENTER_V8_NO_SCRIPT_NO_EXCEPTION here and in GetHostDefinedOptions.",
+      "revId": "e750947a07de51c38e7360cc284c0ace2eadd3c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
