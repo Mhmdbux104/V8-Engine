@@ -22,6 +22,30 @@
       "revId": "34e5cd8ea4680006f4d2d52502e99780c761802c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06afc72d_5ec6abc4",
+        "filename": "test/mjsunit/wasm/memory-external-call.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-08-29T13:53:34Z",
+      "side": 1,
+      "message": "Thanks for the tip, I\u0027ve done it and I\u0027ll submit a patch set soon.",
+      "parentUuid": "f53a0282_d365edef",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "34e5cd8ea4680006f4d2d52502e99780c761802c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
