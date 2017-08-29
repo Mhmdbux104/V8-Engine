@@ -93,7 +93,7 @@ bool Isolate::is_catchable_by_wasm(Object* exception) {
   HandleScope scope(this);
   Handle<Object> exception_handle(exception, this);
   return JSReceiver::HasProperty(Handle<JSReceiver>::cast(exception_handle),
-                                 factory()->WasmExceptionTag_string())
+                                 factory()->WasmExceptionRuntimeId_string())
       .IsJust();
 }
 
