@@ -2606,6 +2606,87 @@ TEST(LoadJSArrayElementsMap) {
   }
 }
 
+TEST(BranchIfNumericRelationalComparison) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+  Factory* f = isolate->factory();
+  const int kNumParams = 2;
+  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  {
+    CodeStubAssembler m(asm_tester.state());
+    Label return_true(&m), return_false(&m);
+    m.BranchIfNumericRelationalComparison(
+        CodeStubAssembler::kGreaterThanOrEqual, m.Parameter(0), m.Parameter(1),
+        &return_true, &return_false);
+    m.BIND(&return_true);
+    m.Return(m.BooleanConstant(true));
+    m.BIND(&return_false);
+    m.Return(m.BooleanConstant(false));
+  }
+
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+
+  ft.CheckTrue(f->NewNumber(0), f->NewNumber(0));
+  ft.CheckTrue(f->NewNumber(1), f->NewNumber(0));
+  ft.CheckTrue(f->NewNumber(1), f->NewNumber(1));
+  ft.CheckFalse(f->NewNumber(0), f->NewNumber(1));
+  ft.CheckFalse(f->NewNumber(-1), f->NewNumber(0));
+  ft.CheckTrue(f->NewNumber(-1), f->NewNumber(-1));
+
+  ft.CheckTrue(f->NewNumber(-1), f->NewNumber(-1.5));
+  ft.CheckFalse(f->NewNumber(-1.5), f->NewNumber(-1));
+  ft.CheckTrue(f->NewNumber(-1.5), f->NewNumber(-1.5));
+}
+
+TEST(IsNumberArrayIndex) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+  Factory* f = isolate->factory();
+  const int kNumParams = 1;
+  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  {
+    CodeStubAssembler m(asm_tester.state());
+    m.Return(m.SmiFromWord32(m.IsNumberArrayIndex(m.Parameter(0))));
+  }
+
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+
+  Handle<Object> values[] = {f->NewNumber(Smi::kMinValue),
+                             f->NewNumber(-11),
+                             f->NewNumber(-1),
+                             f->NewNumber(0),
+                             f->NewNumber(1),
+                             f->NewNumber(2),
+                             f->NewNumber(Smi::kMaxValue),
+                             f->NewNumber(-11.0),
+                             f->NewNumber(-11.1),
+                             f->NewNumber(-2.0),
+                             f->NewNumber(-1.0),
+                             f->NewNumber(-0.0),
+                             f->NewNumber(0.0),
+                             f->NewNumber(0.1),
+                             f->NewNumber(1),
+                             f->NewNumber(2),
+                             f->NewNumber(Smi::kMinValue - 1.0),
+                             f->NewNumber(Smi::kMinValue + 1.0),
+                             f->NewNumber(Smi::kMinValue + 1.2),
+                             f->NewNumber(kMaxInt + 1.2),
+                             f->NewNumber(kMaxInt - 10.0),
+                             f->NewNumber(kMaxInt - 1.0),
+                             f->NewNumber(kMaxInt),
+                             f->NewNumber(kMaxInt + 1.0),
+                             f->NewNumber(kMaxInt + 10.0),
+                             f->empty_fixed_array(),
+                             f->NewStringFromAsciiChecked("0x2A"),
+                             f->NewStringFromAsciiChecked("0"),
+                             f->NewStringFromAsciiChecked("1")};
+
+  for (size_t i = 0; i < arraysize(values); i++) {
+    Handle<Object> key = values[i];
+    uint32_t array_index;
+    CHECK_EQ(key->ToArrayIndex(&array_index),
+             (ft.CallChecked<Smi>(key)->value() == 1));
+  }
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
