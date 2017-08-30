@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "8d61395a_77340687",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2893,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-08-30T13:31:27Z",
+      "side": 1,
+      "message": "I think this Div should be replaced by shift.",
+      "range": {
+        "startLine": 2893,
+        "startChar": 28,
+        "endLine": 2893,
+        "endChar": 37
+      },
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5d5a367_7966e6b2",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 2
