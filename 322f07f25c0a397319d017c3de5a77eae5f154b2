@@ -22,6 +22,30 @@
       "revId": "322f07f25c0a397319d017c3de5a77eae5f154b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05616fa6_c50fc687",
+        "filename": "src/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-30T09:15:40Z",
+      "side": 1,
+      "message": "The reason to distinguish between lazy/eager builtins here is to avoid conflicts with other users of the function_data field: user code could have the interpreter entry trampoline builtin set, and API functions could have HandleApiCall.\n\nAs discussed offline, I looked into moving setting the builtin_id to setup in bootstrapper.cc, but it looks like there\u0027s too many different ways of creating functions with builtins. \n\nWe could update all relevant sites now, but it seems risky to me to rely on the caller to set builtin_id if there\u0027s no good bottleneck. WDYT?",
+      "parentUuid": "184f0660_c756a23d",
+      "range": {
+        "startLine": 2524,
+        "startChar": 29,
+        "endLine": 2524,
+        "endChar": 68
+      },
+      "revId": "322f07f25c0a397319d017c3de5a77eae5f154b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
