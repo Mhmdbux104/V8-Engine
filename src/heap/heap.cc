@@ -91,7 +91,7 @@ class IdleScavengeObserver : public AllocationObserver {
 
 Heap::Heap()
     : external_memory_(0),
-      external_memory_limit_(kExternalAllocationSoftLimit),
+      external_memory_since_last_check_(0),
       external_memory_at_last_mark_compact_(0),
       isolate_(nullptr),
       code_range_size_(0),
@@ -1063,46 +1063,52 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
   UncommitFromSpace();
 }
 
-void Heap::ReportExternalMemoryPressure() {
+void Heap::CheckExternalMemoryLimit() {
   const GCCallbackFlags kGCCallbackFlagsForExternalMemory =
       static_cast<GCCallbackFlags>(
           kGCCallbackFlagSynchronousPhantomCallbackProcessing |
           kGCCallbackFlagCollectAllExternalMemory);
-  if (external_memory_ >
-      (external_memory_at_last_mark_compact_ + external_memory_hard_limit())) {
+  if (external_memory_ >= ExternalMemoryHardLimit()) {
     CollectAllGarbage(
         kReduceMemoryFootprintMask | kFinalizeIncrementalMarkingMask,
         GarbageCollectionReason::kExternalMemoryPressure,
         static_cast<GCCallbackFlags>(kGCCallbackFlagCollectAllAvailableGarbage |
                                      kGCCallbackFlagsForExternalMemory));
-    return;
-  }
-  if (incremental_marking()->IsStopped()) {
-    if (incremental_marking()->CanBeActivated()) {
-      StartIncrementalMarking(i::Heap::kNoGCFlags,
-                              GarbageCollectionReason::kExternalMemoryPressure,
-                              kGCCallbackFlagsForExternalMemory);
-    } else {
-      CollectAllGarbage(i::Heap::kNoGCFlags,
-                        GarbageCollectionReason::kExternalMemoryPressure,
-                        kGCCallbackFlagsForExternalMemory);
+  } else if (external_memory_ >= ExternalMemorySoftLimit()) {
+    if (incremental_marking()->IsStopped()) {
+      if (incremental_marking()->CanBeActivated()) {
+        StartIncrementalMarking(
+            i::Heap::kNoGCFlags,
+            GarbageCollectionReason::kExternalMemoryPressure,
+            kGCCallbackFlagsForExternalMemory);
+      } else {
+        CollectAllGarbage(i::Heap::kNoGCFlags,
+                          GarbageCollectionReason::kExternalMemoryPressure,
+                          kGCCallbackFlagsForExternalMemory);
+      }
     }
-  } else {
-    // Incremental marking is turned on an has already been started.
-    const double kMinStepSize = 5;
+  }
+  // Contribute to progress in incremental marking.
+  if (!incremental_marking()->IsStopped()) {
+    // Incremental marking is turned on and has already been started.
+    const double kMinStepSize = 1;
     const double kMaxStepSize = 10;
+    const double fraction_of_limit =
+        static_cast<double>(external_memory_since_last_check_) /
+        ExternalMemorySoftLimit();
     const double ms_step =
-        Min(kMaxStepSize,
-            Max(kMinStepSize, static_cast<double>(external_memory_) /
-                                  external_memory_limit_ * kMinStepSize));
+        Min(kMaxStepSize, Max(kMinStepSize, fraction_of_limit * kMaxStepSize));
     const double deadline = MonotonicallyIncreasingTimeInMs() + ms_step;
     // Extend the gc callback flags with external memory flags.
     current_gc_callback_flags_ = static_cast<GCCallbackFlags>(
         current_gc_callback_flags_ | kGCCallbackFlagsForExternalMemory);
     incremental_marking()->AdvanceIncrementalMarking(
-        deadline, IncrementalMarking::GC_VIA_STACK_GUARD,
+        deadline, IncrementalMarking::NO_GC_VIA_STACK_GUARD,
         IncrementalMarking::FORCE_COMPLETION, StepOrigin::kV8);
+    FinalizeIncrementalMarkingIfComplete(
+        GarbageCollectionReason::kExternalMemoryPressure);
   }
+  external_memory_since_last_check_ = 0;
 }
 
 void Heap::EnsureFillerObjectAtTop() {
@@ -1561,7 +1567,7 @@ bool Heap::PerformGarbageCollection(
   if (collector == MARK_COMPACTOR) {
     // Register the amount of external allocated memory.
     external_memory_at_last_mark_compact_ = external_memory_;
-    external_memory_limit_ = external_memory_ + kExternalAllocationSoftLimit;
+    external_memory_since_last_check_ = 0;
     SetOldGenerationAllocationLimit(old_gen_size, gc_speed, mutator_speed);
   } else if (HasLowYoungGenerationAllocationRate() &&
              old_generation_size_configured_) {

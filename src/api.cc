@@ -8284,11 +8284,10 @@ Local<Integer> v8::Integer::NewFromUnsigned(Isolate* isolate, uint32_t value) {
   return Utils::IntegerToLocal(result);
 }
 
-
-void Isolate::ReportExternalAllocationLimitReached() {
+void Isolate::CheckExternalMemoryLimit() {
   i::Heap* heap = reinterpret_cast<i::Isolate*>(this)->heap();
   if (heap->gc_state() != i::Heap::NOT_IN_GC) return;
-  heap->ReportExternalMemoryPressure();
+  heap->CheckExternalMemoryLimit();
 }
 
 void Isolate::CheckMemoryPressure() {
