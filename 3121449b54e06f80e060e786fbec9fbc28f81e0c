@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c5015a2_9e55ad9c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-08-30T13:16:59Z",
+      "side": 0,
+      "message": "Actually, I think it would be nicer to use VALIDATE() and remove CHECK_ERROR (i.e. reverse its sense), since we have Validate() methods that return true when they pass, and a VALIDATE() failure happens exactly when we want validation to fail.",
+      "revId": "3121449b54e06f80e060e786fbec9fbc28f81e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
