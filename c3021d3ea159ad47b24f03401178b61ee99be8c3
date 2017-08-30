@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5f7b578_56685dcc",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-30T20:34:42Z",
+      "side": 1,
+      "message": "s/was/were/",
+      "range": {
+        "startLine": 1000,
+        "startChar": 22,
+        "endLine": 1000,
+        "endChar": 25
+      },
+      "revId": "c3021d3ea159ad47b24f03401178b61ee99be8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95cbee26_99d3e47c",
+        "filename": "src/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-08-30T20:34:42Z",
+      "side": 1,
+      "message": "The other arguments to GetSharedFunctionInfoForScript use the empty handle to mean \"nothing passed\", please follow that same convention for this argument. That\u0027ll let you avoid having to pass empty_fixed_array in a bunch of places.",
+      "revId": "c3021d3ea159ad47b24f03401178b61ee99be8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
