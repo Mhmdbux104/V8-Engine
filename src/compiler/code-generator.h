@@ -18,6 +18,9 @@
 
 namespace v8 {
 namespace internal {
+namespace wasm {
+class WasmCode;
+}
 
 class CompilationInfo;
 
@@ -90,6 +93,7 @@ class CodeGenerator final : public GapResolver::Assembler {
   // FinalizeCode returns a null handle.
   void AssembleCode();  // Does not need to run on main thread.
   Handle<Code> FinalizeCode();
+  wasm::WasmCode FinalizeWasmCode();
 
   InstructionSequence* code() const { return code_; }
   FrameAccessState* frame_access_state() const { return frame_access_state_; }
