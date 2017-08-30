@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69ceb8a8_226dfdb8",
+        "filename": "test/cctest/parsing/test-preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-08-30T09:01:15Z",
+      "side": 1,
+      "message": "This is the actual failing case, added the other cases just for completeness.",
+      "range": {
+        "startLine": 462,
+        "startChar": 6,
+        "endLine": 462,
+        "endChar": 42
+      },
+      "revId": "19db57e38cf3ac1d36117fec8c286c9adcc7b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
