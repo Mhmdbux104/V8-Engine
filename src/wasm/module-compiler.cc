@@ -532,7 +532,18 @@ Handle<Code> UnwrapOrCompileImportWrapper(
     Handle<WasmInstanceObject> imported_instance(
         Handle<WasmExportedFunction>::cast(target)->instance(), isolate);
     imported_instances->Set(imported_instance, imported_instance);
-    return UnwrapImportWrapper(target);
+    Handle<Code> wasm_code = UnwrapImportWrapper(target);
+    // Create a WasmToWasm wrapper to replace the current wasm context with
+    // imported_instance one, in order to access the right memory.
+    if (imported_instance->has_memory_object()) {
+      Address new_wasm_context =
+          reinterpret_cast<Address>(imported_instance->wasm_context());
+      return compiler::CompileWasmToWasmWrapper(isolate, wasm_code, sig, index,
+                                                module_name, import_name,
+                                                origin, new_wasm_context);
+    }
+    // If the imported instance does not have memory, avoid the wrapper.
+    return wasm_code;
   }
   // No wasm function or being debugged. Compile a new wrapper for the new
   // signature.
@@ -706,22 +717,34 @@ MaybeHandle<WasmModuleObject> ModuleCompiler::CompileToModuleObjectInternal(
 
 Handle<Code> JSToWasmWrapperCache::CloneOrCompileJSToWasmWrapper(
     Isolate* isolate, const wasm::WasmModule* module, Handle<Code> wasm_code,
-    uint32_t index) {
+    uint32_t index, Address context_address) {
   const wasm::WasmFunction* func = &module->functions[index];
   int cached_idx = sig_map_.Find(func->sig);
   if (cached_idx >= 0) {
     Handle<Code> code = isolate->factory()->CopyCode(code_cache_[cached_idx]);
+    // We need to patch CODE_TARGET and WASM_CONTEXT_REFERENCE to retrieve the
+    // correct wasm context address.
+    int reloc_mode = RelocInfo::kCodeTargetMask |
+                     RelocInfo::ModeMask(RelocInfo::WASM_CONTEXT_REFERENCE);
     // Now patch the call to wasm code.
-    for (RelocIterator it(*code, RelocInfo::kCodeTargetMask);; it.next()) {
-      DCHECK(!it.done());
-      Code* target =
-          Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
-      if (target->kind() == Code::WASM_FUNCTION ||
-          target->kind() == Code::WASM_TO_JS_FUNCTION ||
-          target->builtin_index() == Builtins::kIllegal ||
-          target->builtin_index() == Builtins::kWasmCompileLazy) {
-        it.rinfo()->set_target_address(isolate, wasm_code->instruction_start());
-        break;
+    for (RelocIterator it(*code, reloc_mode); !it.done(); it.next()) {
+      RelocInfo::Mode mode = it.rinfo()->rmode();
+      if (RelocInfo::IsCodeTarget(mode)) {
+        Code* target =
+            Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
+        if (target->kind() == Code::WASM_FUNCTION ||
+            target->kind() == Code::WASM_TO_JS_FUNCTION ||
+            target->builtin_index() == Builtins::kIllegal ||
+            target->builtin_index() == Builtins::kWasmCompileLazy) {
+          it.rinfo()->set_target_address(isolate,
+                                         wasm_code->instruction_start());
+        }
+      } else {
+        DCHECK_EQ(mode, RelocInfo::WASM_CONTEXT_REFERENCE);
+        if (context_address != it.rinfo()->wasm_context_reference()) {
+          it.rinfo()->set_wasm_context_reference(isolate, context_address,
+                                                 SKIP_ICACHE_FLUSH);
+        }
       }
     }
     return code;
@@ -730,6 +753,16 @@ Handle<Code> JSToWasmWrapperCache::CloneOrCompileJSToWasmWrapper(
   Handle<Code> code =
       compiler::CompileJSToWasmWrapper(isolate, module, wasm_code, index);
   uint32_t new_cache_idx = sig_map_.FindOrInsert(func->sig);
+  // We need to patch CODE_TARGET and WASM_CONTEXT_REFERENCE to retrieve the
+  // correct wasm context address.
+  for (RelocIterator it(*code,
+                        RelocInfo::ModeMask(RelocInfo::WASM_CONTEXT_REFERENCE));
+       !it.done(); it.next()) {
+    if (context_address != it.rinfo()->wasm_context_reference()) {
+      it.rinfo()->set_wasm_context_reference(isolate, context_address,
+                                             SKIP_ICACHE_FLUSH);
+    }
+  }
   DCHECK_EQ(code_cache_.size(), new_cache_idx);
   USE(new_cache_idx);
   code_cache_.push_back(code);
@@ -993,17 +1026,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     instance->wasm_context()->mem_start = mem_start;
     instance->wasm_context()->mem_size = mem_size;
 
-    // We might get instantiated again with the same context address. No
-    // patching needed in this case.
-    Address old_wasm_context_address =
-        compiled_module_->GetEmbeddedContextOrNull();
-    Address new_wasm_context_address =
-        reinterpret_cast<Address>(instance->wasm_context());
-    if (old_wasm_context_address != new_wasm_context_address) {
-      code_specialization.RelocateWasmContextReferences(
-          old_wasm_context_address, new_wasm_context_address);
-    }
-
+    code_specialization.RelocateWasmContextReferences(
+        nullptr, reinterpret_cast<Address>(instance->wasm_context()));
     WasmCompiledModule::SetSpecializationWasmContextInfo(
         factory, compiled_module_, instance->wasm_context());
   }
@@ -1136,8 +1160,12 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     Handle<Code> startup_code = EnsureExportedLazyDeoptData(
         isolate_, instance, code_table, start_index);
     FunctionSig* sig = module_->functions[start_index].sig;
+    Address context_address =
+        module_->has_memory
+            ? reinterpret_cast<Address>(instance->wasm_context())
+            : nullptr;
     Handle<Code> wrapper_code = js_to_wasm_cache_.CloneOrCompileJSToWasmWrapper(
-        isolate_, module_, startup_code, start_index);
+        isolate_, module_, startup_code, start_index, context_address);
     Handle<WasmExportedFunction> startup_fct = WasmExportedFunction::New(
         isolate_, instance, MaybeHandle<String>(), start_index,
         static_cast<int>(sig->parameter_count()), wrapper_code);
@@ -1336,6 +1364,17 @@ int InstanceBuilder::ProcessImports(Handle<FixedArray> code_table,
                           index, module_name, import_name);
           return -1;
         }
+        // Set the deoptimization data for the WasmToWasm wrapper.
+        if (import_wrapper->deoptimization_data()->length() == 0) {
+          Factory* factory = isolate_->factory();
+          Handle<WeakCell> weak_link = factory->NewWeakCell(instance);
+          Handle<FixedArray> deopt_data = factory->NewFixedArray(2, TENURED);
+          deopt_data = factory->NewFixedArray(2, TENURED);
+          deopt_data->set(0, *weak_link);
+          deopt_data->set(1, Smi::FromInt(index));
+          import_wrapper->set_deoptimization_data(*deopt_data);
+        }
+        // Store the wrapper in the code table.
         code_table->set(num_imported_functions, *import_wrapper);
         RecordStats(*import_wrapper, counters());
         num_imported_functions++;

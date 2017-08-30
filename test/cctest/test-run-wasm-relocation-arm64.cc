@@ -61,9 +61,9 @@ TEST(WasmRelocationArm64ContextReference) {
   int mode_mask = (1 << RelocInfo::WASM_CONTEXT_REFERENCE);
   for (RelocIterator it(*code, mode_mask); !it.done(); it.next()) {
     DCHECK(RelocInfo::IsWasmContextReference(it.rinfo()->rmode()));
-    it.rinfo()->update_wasm_context_reference(
-        isolate, it.rinfo()->wasm_context_reference(),
-        it.rinfo()->wasm_context_reference() + offset, SKIP_ICACHE_FLUSH);
+    it.rinfo()->set_wasm_context_reference(
+        isolate, it.rinfo()->wasm_context_reference() + offset,
+        SKIP_ICACHE_FLUSH);
   }
 
   // Call into relocated code object

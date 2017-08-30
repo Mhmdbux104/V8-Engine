@@ -2087,15 +2087,17 @@ Node* WasmGraphBuilder::BuildWasmCall(wasm::FunctionSig* sig, Node** args,
                                       wasm::WasmCodePosition position) {
   SetNeedsStackCheck();
   const size_t params = sig->parameter_count();
-  const size_t extra = 2;  // effect and control inputs.
+  const size_t extra = 3;  // context object, effect, and control inputs.
   const size_t count = 1 + params + extra;
 
   // Reallocate the buffer to make space for extra inputs.
   args = Realloc(args, 1 + params, count);
 
   // Add effect and control inputs.
-  args[params + 1] = *effect_;
-  args[params + 2] = *control_;
+  DCHECK_NOT_NULL(context_address_);
+  args[params + 1] = context_address_;
+  args[params + 2] = *effect_;
+  args[params + 3] = *control_;
 
   CallDescriptor* descriptor = GetWasmCallDescriptor(jsgraph()->zone(), sig);
   const Operator* op = jsgraph()->common()->Call(descriptor);
@@ -2525,7 +2527,7 @@ Node* WasmGraphBuilder::BuildHeapNumberValueIndexConstant() {
 void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
                                             wasm::FunctionSig* sig) {
   int wasm_count = static_cast<int>(sig->parameter_count());
-  int count = wasm_count + 3;
+  int count = wasm_count + 4;  // wasm_code, wasm_context, effect, and control.
   Node** args = Buffer(count);
 
   // Build the start and the JS parameter nodes.
@@ -2538,6 +2540,14 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
       jsgraph()->common()->Parameter(
           Linkage::GetJSCallContextParamIndex(wasm_count + 1), "%context"),
       graph()->start());
+
+  // In cctests, patching is not supported, in that case it is necessary to
+  // emit the correct wasm_context_address in the first place.
+  uintptr_t address = reinterpret_cast<uintptr_t>(
+      module_->instance ? module_->instance->wasm_context_address : nullptr);
+  DCHECK_NULL(context_address_);
+  context_address_ = jsgraph()->RelocatableIntPtrConstant(
+      static_cast<uintptr_t>(address), RelocInfo::WASM_CONTEXT_REFERENCE);
 
   // Set the ThreadInWasm flag before we do the actual call.
   BuildModifyThreadInWasmFlag(true);
@@ -2554,6 +2564,7 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
     // the wasm function could not be re-imported into another wasm module.
     int pos = 0;
     args[pos++] = HeapConstant(wasm_code);
+    args[pos++] = context_address_;
     args[pos++] = *effect_;
     args[pos++] = *control_;
 
@@ -2576,6 +2587,7 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
     args[pos++] = wasm_param;
   }
 
+  args[pos++] = context_address_;
   args[pos++] = *effect_;
   args[pos++] = *control_;
 
@@ -2710,6 +2722,39 @@ void WasmGraphBuilder::BuildWasmToJSWrapper(Handle<JSReceiver> target,
   Return(val);
 }
 
+void WasmGraphBuilder::BuildWasmToWasmWrapper(Handle<Code> target,
+                                              wasm::FunctionSig* sig,
+                                              Address new_context_address) {
+  int wasm_count = static_cast<int>(sig->parameter_count());
+  int count = wasm_count + 4;  // wasm_code, wasm_context, effect, and control.
+  Node** args = Buffer(count);
+
+  // Build the start nodes.
+  Node* start = Start(wasm_count + 5);
+  *control_ = start;
+  *effect_ = start;
+
+  int pos = 0;
+  // Add the wasm code target.
+  args[pos++] = HeapConstant(target);
+  // Add the parameters.
+  for (int i = 0; i < wasm_count; ++i) {
+    args[pos++] = Param(i);
+  }
+  // Add the context address of the other instance.
+  args[pos++] = jsgraph()->IntPtrConstant(
+      reinterpret_cast<uintptr_t>(new_context_address));
+  args[pos++] = *effect_;
+  args[pos++] = *control_;
+
+  // Call the wasm code.
+  CallDescriptor* desc = GetWasmCallDescriptor(jsgraph()->zone(), sig);
+  Node* call = graph()->NewNode(jsgraph()->common()->Call(desc), count, args);
+  *effect_ = call;
+  Node* retval = sig->return_count() == 0 ? jsgraph()->Int32Constant(0) : call;
+  Return(retval);
+}
+
 void WasmGraphBuilder::BuildWasmInterpreterEntry(
     uint32_t function_index, wasm::FunctionSig* sig,
     Handle<WasmInstanceObject> instance) {
@@ -2813,20 +2858,11 @@ void WasmGraphBuilder::BuildWasmInterpreterEntry(
 
 Node* WasmGraphBuilder::MemBuffer(uint32_t offset) {
   // Load mem_start from the memory_context location at runtime.
-  if (!mem_start_ptr_) {
-    // In cctests, patching is not supported, in that case it is necessary to
-    // emit the correct wasm_context_address in the first place.
-    uintptr_t wasm_context_address = reinterpret_cast<uintptr_t>(
-        module_->instance ? module_->instance->wasm_context_address : nullptr);
-    mem_start_ptr_ = jsgraph()->RelocatableIntPtrConstant(
-        static_cast<uintptr_t>(wasm_context_address +
-                               offsetof(WasmContext, mem_start)),
-        RelocInfo::WASM_CONTEXT_REFERENCE);
-  }
-
+  DCHECK_NOT_NULL(context_address_);
   Node* mem_buffer = graph()->NewNode(
-      jsgraph()->machine()->Load(MachineType::UintPtr()), mem_start_ptr_,
-      jsgraph()->Int32Constant(0), *effect_, *control_);
+      jsgraph()->machine()->Load(MachineType::UintPtr()), context_address_,
+      jsgraph()->Int32Constant(offsetof(WasmContext, mem_start)), *effect_,
+      *control_);
   *effect_ = mem_buffer;
 
   if (offset == 0) return mem_buffer;
@@ -2848,20 +2884,10 @@ Node* WasmGraphBuilder::CurrentMemoryPages() {
 
 Node* WasmGraphBuilder::MemSize() {
   // Load mem_size from the memory_context location at runtime.
-  if (!mem_size_ptr_) {
-    // In cctests, patching is not supported, in that case it is necessary to
-    // emit the correct wasm_context_address in the first place.
-    uintptr_t wasm_context_address = reinterpret_cast<uintptr_t>(
-        module_->instance ? module_->instance->wasm_context_address : nullptr);
-    mem_size_ptr_ = jsgraph()->RelocatableIntPtrConstant(
-        static_cast<uintptr_t>(wasm_context_address +
-                               offsetof(WasmContext, mem_size)),
-        RelocInfo::WASM_CONTEXT_REFERENCE);
-  }
-
   Node* mem_size = graph()->NewNode(
-      jsgraph()->machine()->Load(MachineType::Uint32()), mem_size_ptr_,
-      jsgraph()->Int32Constant(0), *effect_, *control_);
+      jsgraph()->machine()->Load(MachineType::Uint32()), context_address_,
+      jsgraph()->Int32Constant(offsetof(WasmContext, mem_size)), *effect_,
+      *control_);
   *effect_ = mem_size;
   return mem_size;
 }
@@ -3805,6 +3831,86 @@ Handle<Code> CompileWasmToJSWrapper(Isolate* isolate, Handle<JSReceiver> target,
     }
     RecordFunctionCompilation(CodeEventListener::FUNCTION_TAG, isolate, code,
                               "wasm-to-js", index,
+                              {module_name->ToCString().get(),
+                               static_cast<size_t>(module_name->length())},
+                              {function_name, function_name_size});
+  }
+
+  return code;
+}
+
+Handle<Code> CompileWasmToWasmWrapper(Isolate* isolate, Handle<Code> target,
+                                      wasm::FunctionSig* sig, uint32_t index,
+                                      Handle<String> module_name,
+                                      MaybeHandle<String> import_name,
+                                      wasm::ModuleOrigin origin,
+                                      Address new_context_address) {
+  //----------------------------------------------------------------------------
+  // Create the Graph
+  //----------------------------------------------------------------------------
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  Graph graph(&zone);
+  CommonOperatorBuilder common(&zone);
+  MachineOperatorBuilder machine(&zone);
+  JSGraph jsgraph(isolate, &graph, &common, nullptr, nullptr, &machine);
+
+  Node* control = nullptr;
+  Node* effect = nullptr;
+
+  WasmGraphBuilder builder(nullptr, &zone, &jsgraph,
+                           CEntryStub(isolate, 1).GetCode(), sig);
+  builder.set_control_ptr(&control);
+  builder.set_effect_ptr(&effect);
+  builder.BuildWasmToWasmWrapper(target, sig, new_context_address);
+
+  if (FLAG_trace_turbo_graph) {  // Simple textual RPO.
+    OFStream os(stdout);
+    os << "-- Graph after change lowering -- " << std::endl;
+    os << AsRPO(graph);
+  }
+
+  // Schedule and compile to machine code.
+  CallDescriptor* incoming = GetWasmCallDescriptor(&zone, sig);
+  if (machine.Is32()) {
+    incoming = GetI32WasmCallDescriptor(&zone, incoming);
+  }
+  Code::Flags flags = Code::ComputeFlags(Code::WASM_FUNCTION);
+  bool debugging =
+#if DEBUG
+      true;
+#else
+      FLAG_print_opt_code || FLAG_trace_turbo || FLAG_trace_turbo_graph;
+#endif
+  Vector<const char> func_name = ArrayVector("wasm-to-wasm");
+  static unsigned id = 0;
+  Vector<char> buffer;
+  if (debugging) {
+    buffer = Vector<char>::New(128);
+    int chars = SNPrintF(buffer, "wasm-to-wasm#%d", id);
+    func_name = Vector<const char>::cast(buffer.SubVector(0, chars));
+  }
+
+  CompilationInfo info(func_name, isolate, &zone, flags);
+  Handle<Code> code = Pipeline::GenerateCodeForTesting(&info, incoming, &graph);
+#ifdef ENABLE_DISASSEMBLER
+  if (FLAG_print_opt_code && !code.is_null()) {
+    OFStream os(stdout);
+    code->Disassemble(buffer.start(), os);
+  }
+#endif
+  if (debugging) {
+    buffer.Dispose();
+  }
+  if (isolate->logger()->is_logging_code_events() || isolate->is_profiling()) {
+    const char* function_name = nullptr;
+    size_t function_name_size = 0;
+    if (!import_name.is_null()) {
+      Handle<String> handle = import_name.ToHandleChecked();
+      function_name = handle->ToCString().get();
+      function_name_size = static_cast<size_t>(handle->length());
+    }
+    RecordFunctionCompilation(CodeEventListener::FUNCTION_TAG, isolate, code,
+                              "wasm-to-wasm", index,
                               {module_name->ToCString().get(),
                                static_cast<size_t>(module_name->length())},
                               {function_name, function_name_size});
