@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a32968_3b071723",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-30T11:44:05Z",
+      "side": 1,
+      "message": "nit: We should probably add the same DCHECK as in {is_interpreter_trampoline_builtin} here as well.",
+      "range": {
+        "startLine": 3708,
+        "startChar": 18,
+        "endLine": 3708,
+        "endChar": 44
+      },
+      "revId": "db78e5e6ae6e8df5bfb8c57823891f61473d237b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
