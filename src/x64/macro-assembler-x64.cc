@@ -8,6 +8,7 @@
 #include "src/base/division-by-constant.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/bootstrapper.h"
+#include "src/callable.h"
 #include "src/codegen.h"
 #include "src/counters.h"
 #include "src/debug/debug.h"
@@ -287,6 +288,23 @@ void MacroAssembler::RecordWriteField(
   }
 }
 
+void TurboAssembler::SaveRegisters(RegList registers) {
+  DCHECK(NumRegs(registers) > 0);
+  for (int i = 0; i < Register::kNumRegisters; ++i) {
+    if ((registers >> i) & 1u) {
+      pushq(Register::from_code(i));
+    }
+  }
+}
+
+void TurboAssembler::RestoreRegisters(RegList registers) {
+  DCHECK(NumRegs(registers) > 0);
+  for (int i = Register::kNumRegisters - 1; i >= 0; --i) {
+    if ((registers >> i) & 1u) {
+      popq(Register::from_code(i));
+    }
+  }
+}
 
 void MacroAssembler::RecordWriteForMap(Register object,
                                        Register map,
@@ -410,9 +428,40 @@ void MacroAssembler::RecordWrite(
                 &done,
                 Label::kNear);
 
-  RecordWriteStub stub(isolate(), object, value, address, remembered_set_action,
-                       fp_mode);
-  CallStub(&stub);
+  {
+#ifdef V8_CSA_WRITE_BARRIER
+    Callable const callable =
+        Builtins::CallableFor(isolate(), Builtins::kRecordWrite);
+    RegList registers = callable.descriptor().allocatable_registers();
+
+    SaveRegisters(registers);
+
+    Register object_parameter(callable.descriptor().GetRegisterParameter(
+        RecordWriteDescriptor::kObject));
+    Register slot_parameter(callable.descriptor().GetRegisterParameter(
+        RecordWriteDescriptor::kSlot));
+    Register isolate_parameter(callable.descriptor().GetRegisterParameter(
+        RecordWriteDescriptor::kIsolate));
+
+    pushq(object);
+    pushq(address);
+
+    popq(slot_parameter);
+    popq(object_parameter);
+
+    LoadAddress(isolate_parameter,
+                ExternalReference::isolate_address(isolate()));
+    Call(callable.code(), RelocInfo::CODE_TARGET);
+
+    RestoreRegisters(registers);
+    (void)remembered_set_action;
+    (void)fp_mode;
+#else
+    RecordWriteStub stub(isolate(), object, value, address,
+                         remembered_set_action, fp_mode);
+    CallStub(&stub);
+#endif
+  }
 
   bind(&done);
 
@@ -574,6 +623,31 @@ static const Register saved_regs[] = {
 #undef REG
 
 static const int kNumberOfSavedRegs = sizeof(saved_regs) / sizeof(Register);
+
+int TurboAssembler::PushCallerSavedReturnCount(SaveFPRegsMode fp_mode,
+                                               Register exclusion1,
+                                               Register exclusion2,
+                                               Register exclusion3) {
+  int count = 0;
+  for (int i = 0; i < kNumberOfSavedRegs; i++) {
+    Register reg = saved_regs[i];
+    if (!reg.is(exclusion1) && !reg.is(exclusion2) && !reg.is(exclusion3)) {
+      pushq(reg);
+      count++;
+    }
+  }
+
+  if (fp_mode == kSaveFPRegs) {
+    subp(rsp, Immediate(kDoubleSize * XMMRegister::kMaxNumRegisters));
+    for (int i = 0; i < XMMRegister::kMaxNumRegisters; i++) {
+      XMMRegister reg = XMMRegister::from_code(i);
+      Movsd(Operand(rsp, i * kDoubleSize), reg);
+    }
+    count += XMMRegister::kMaxNumRegisters;
+  }
+
+  return count;
+}
 
 void TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode,
                                      Register exclusion1, Register exclusion2,
