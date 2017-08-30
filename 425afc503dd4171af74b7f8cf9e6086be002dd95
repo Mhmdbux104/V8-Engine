@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b10159e2_742bb954",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-30T14:04:01Z",
+      "side": 1,
+      "message": "This is violating the rule of not including -inl.h in regular headers. Then again it\u0027s probably a bit of an overkill to implement run utils completely in a header file...",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "425afc503dd4171af74b7f8cf9e6086be002dd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

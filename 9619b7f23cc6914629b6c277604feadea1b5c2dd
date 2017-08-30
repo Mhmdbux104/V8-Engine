@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87ed6a6e_cdaa62c9",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-30T14:04:01Z",
+      "side": 0,
+      "message": "Getting rid of this one here.",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "9619b7f23cc6914629b6c277604feadea1b5c2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "369b43b9_46d3cdc4",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2017-08-30T14:04:01Z",
+      "side": 0,
+      "message": "Essentially the CL resolves this TODO.",
+      "range": {
+        "startLine": 710,
+        "startChar": 8,
+        "endLine": 710,
+        "endChar": 14
+      },
+      "revId": "9619b7f23cc6914629b6c277604feadea1b5c2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
