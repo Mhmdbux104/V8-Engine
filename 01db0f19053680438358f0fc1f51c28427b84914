@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aead8e64_695ded35",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2878,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "This comment belongs to the {LoadMemStart} method, right?",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5d5a367_7966e6b2",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "I think type_list should not be modified here. Instead, add the two additional entries to the SsaEnv where that env is created from this type_list.",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc426a8_d25e913b",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "Quotes would help here: \u0027- 2\u0027",
+      "range": {
+        "startLine": 286,
+        "startChar": 11,
+        "endLine": 286,
+        "endChar": 14
+      },
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b4f1ed1_55edccf6",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "I like should code to be written with early exits:\nif (!builder_ || !ssa_env-\u003elocals) return;\n...",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c5cd92_54e3a4ae",
+        "filename": "test/cctest/wasm/test-wasm-breakpoints.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "This is not the right fix here. The two additional locals should not be reported as local variables at breakpoints. This will probably be fixed automatically by not extending the {type_list} above.",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f68b9c48_7e081eb0",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc6d29c1_2044eb42",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe0af5a2_ff2c689b",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0110902_fad45925",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df87bdf1_2fc148b8",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2740,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:29:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
