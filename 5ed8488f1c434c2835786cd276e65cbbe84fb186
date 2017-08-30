@@ -1,0 +1,307 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "936acc2b_4c99cbd8",
+        "filename": "src/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "The term \"base\" made sense for memory globals,but here, it\u0027s really just an address.",
+      "range": {
+        "startLine": 509,
+        "startChar": 32,
+        "endLine": 509,
+        "endChar": 40
+      },
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "398f00b6_05e9dc03",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "Because of the added commas, I first misread this comment and thought there are several \"control inputs\". Maybe just remove the word \"inputs\".",
+      "range": {
+        "startLine": 2090,
+        "startChar": 66,
+        "endLine": 2090,
+        "endChar": 72
+      },
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b8ac96_acca033d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2752,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "It seems that its possible to use TailCall here, for performance reasons. Did you try that?",
+      "range": {
+        "startLine": 2752,
+        "startChar": 53,
+        "endLine": 2752,
+        "endChar": 57
+      },
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c4cde7_ccce2f9e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "Should this be replaced by context_address_?",
+      "range": {
+        "startLine": 2860,
+        "startChar": 29,
+        "endLine": 2860,
+        "endChar": 43
+      },
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b08268_e0a84892",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "We try to avoid shouting WASM. Either use wasm, or WebAssembly.",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600cc14f_771bfaa7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "woot? looks like an accidentally copied comment...",
+      "range": {
+        "startLine": 536,
+        "startChar": 7,
+        "endLine": 536,
+        "endChar": 51
+      },
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b757d17d_2d00812f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "Why can\u0027t you just pass the context_address to CompileJSToWasmWrapper?",
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6590c6e_e6c1b88e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "If you use a TailCall, the wasmtowasm wrapper should never show up on a stack trace, hence we don\u0027t need deopt data.",
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a04de9_3fdd2f0b",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "Thia address is something shared between all wrappers in this cache, right? Would it make sense to store it in a field then instead of passing it here?",
+      "range": {
+        "startLine": 191,
+        "startChar": 30,
+        "endLine": 191,
+        "endChar": 54
+      },
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b425e7_d1209808",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "Why do you unconditionally patch the context? Aren\u0027t there lots of occurences (e.g. grow_memory), where this is not needed?",
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca84bccf_0d4abc2f",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "This comment is misplaced now. It belonged to the DCHECK above.",
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "179ad2ba_549f3c85",
+        "filename": "src/wasm/wasm-code-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "no need for this block.",
+      "range": {
+        "startLine": 153,
+        "startChar": 48,
+        "endLine": 153,
+        "endChar": 49
+      },
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6250d3df_6e97468c",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "Again, I would prefer to place the right address in the graph directly instead of patching the code afterwards.",
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daa55fe3_5a6da76b",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "Not the node gets replaced, but the constant stored in the node.",
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25abe7b9_98585f50",
+        "filename": "test/unittests/compiler/int64-lowering-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T09:04:40Z",
+      "side": 1,
+      "message": "Is this only because you unconditionally use Int32Constant?",
+      "revId": "5ed8488f1c434c2835786cd276e65cbbe84fb186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
