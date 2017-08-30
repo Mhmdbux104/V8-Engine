@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65354870_d16494d4",
+        "filename": "src/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-30T08:52:46Z",
+      "side": 1,
+      "message": "This one probably doesn\u0027t need to be pre tenured. \n- Rare case of reconfiguring an arguments entry.",
+      "revId": "aa8978d507997de1d834bd6e42980086cede285d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da8496f_c790c0ac",
+        "filename": "src/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2696,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-30T08:52:46Z",
+      "side": 1,
+      "message": "this one can probably be newspace as well.",
+      "revId": "aa8978d507997de1d834bd6e42980086cede285d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
