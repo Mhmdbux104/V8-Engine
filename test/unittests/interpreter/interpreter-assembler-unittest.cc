@@ -421,11 +421,11 @@ TARGET_TEST_F(InterpreterAssemblerTest, GetContext) {
   TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
     InterpreterAssemblerTestState state(this, bytecode);
     InterpreterAssemblerForTest m(&state, bytecode);
-    EXPECT_THAT(
-        m.GetContext(),
-        m.IsLoad(MachineType::AnyTagged(), IsLoadParentFramePointer(),
-                 IsIntPtrConstant(Register::current_context().ToOperand()
-                                  << kPointerSizeLog2)));
+    EXPECT_THAT(m.GetContext(),
+                m.IsLoad(MachineType::AnyTagged(), IsLoadParentFramePointer(),
+                         IsIntPtrConstant(
+                             InterpreterRegister::current_context().ToOperand()
+                             << kPointerSizeLog2)));
   }
 }
 
@@ -622,10 +622,10 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadFeedbackVector) {
     InterpreterAssemblerForTest m(&state, bytecode);
     Node* feedback_vector = m.LoadFeedbackVector();
 
-    Matcher<Node*> load_function_matcher =
-        m.IsLoad(MachineType::AnyTagged(), IsLoadParentFramePointer(),
-                 IsIntPtrConstant(Register::function_closure().ToOperand()
-                                  << kPointerSizeLog2));
+    Matcher<Node*> load_function_matcher = m.IsLoad(
+        MachineType::AnyTagged(), IsLoadParentFramePointer(),
+        IsIntPtrConstant(InterpreterRegister::function_closure().ToOperand()
+                         << kPointerSizeLog2));
     Matcher<Node*> load_vector_cell_matcher = m.IsLoad(
         MachineType::AnyTagged(), load_function_matcher,
         IsIntPtrConstant(JSFunction::kFeedbackVectorOffset - kHeapObjectTag));

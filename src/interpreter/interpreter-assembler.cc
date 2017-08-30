@@ -92,7 +92,7 @@ Node* InterpreterAssembler::BytecodeOffset() {
 }
 
 Node* InterpreterAssembler::ReloadBytecodeOffset() {
-  Node* offset = LoadAndUntagRegister(Register::bytecode_offset());
+  Node* offset = LoadAndUntagRegister(InterpreterRegister::bytecode_offset());
   if (operand_scale() != OperandScale::kSingle) {
     // Add one to the offset such that it points to the actual bytecode rather
     // than the Wide / ExtraWide prefix bytecode.
@@ -108,14 +108,14 @@ void InterpreterAssembler::SaveBytecodeOffset() {
     // prefix bytecode.
     offset = IntPtrSub(BytecodeOffset(), IntPtrConstant(1));
   }
-  StoreAndTagRegister(offset, Register::bytecode_offset());
+  StoreAndTagRegister(offset, InterpreterRegister::bytecode_offset());
 }
 
 Node* InterpreterAssembler::BytecodeArrayTaggedPointer() {
   // Force a re-load of the bytecode array after every call in case the debugger
   // has been activated.
   if (!bytecode_array_valid_) {
-    bytecode_array_.Bind(LoadRegister(Register::bytecode_array()));
+    bytecode_array_.Bind(LoadRegister(InterpreterRegister::bytecode_array()));
     bytecode_array_valid_ = true;
   }
   return bytecode_array_.value();
@@ -148,11 +148,11 @@ void InterpreterAssembler::SetAccumulator(Node* value) {
 }
 
 Node* InterpreterAssembler::GetContext() {
-  return LoadRegister(Register::current_context());
+  return LoadRegister(InterpreterRegister::current_context());
 }
 
 void InterpreterAssembler::SetContext(Node* value) {
-  StoreRegister(value, Register::current_context());
+  StoreRegister(value, InterpreterRegister::current_context());
 }
 
 Node* InterpreterAssembler::GetContextAtDepth(Node* context, Node* depth) {
@@ -229,7 +229,7 @@ Node* InterpreterAssembler::RegisterFrameOffset(Node* index) {
   return TimesPointerSize(index);
 }
 
-Node* InterpreterAssembler::LoadRegister(Register reg) {
+Node* InterpreterAssembler::LoadRegister(InterpreterRegister reg) {
   return Load(MachineType::AnyTagged(), GetInterpretedFramePointer(),
               IntPtrConstant(reg.ToOperand() << kPointerSizeLog2));
 }
@@ -239,12 +239,13 @@ Node* InterpreterAssembler::LoadRegister(Node* reg_index) {
               RegisterFrameOffset(reg_index));
 }
 
-Node* InterpreterAssembler::LoadAndUntagRegister(Register reg) {
+Node* InterpreterAssembler::LoadAndUntagRegister(InterpreterRegister reg) {
   return LoadAndUntagSmi(GetInterpretedFramePointer(), reg.ToOperand()
                                                            << kPointerSizeLog2);
 }
 
-Node* InterpreterAssembler::StoreRegister(Node* value, Register reg) {
+Node* InterpreterAssembler::StoreRegister(Node* value,
+                                          InterpreterRegister reg) {
   return StoreNoWriteBarrier(
       MachineRepresentation::kTagged, GetInterpretedFramePointer(),
       IntPtrConstant(reg.ToOperand() << kPointerSizeLog2), value);
@@ -257,7 +258,7 @@ Node* InterpreterAssembler::StoreRegister(Node* value, Node* reg_index) {
 }
 
 Node* InterpreterAssembler::StoreAndTagRegister(compiler::Node* value,
-                                                Register reg) {
+                                                InterpreterRegister reg) {
   int offset = reg.ToOperand() << kPointerSizeLog2;
   return StoreAndTagSmi(GetInterpretedFramePointer(), offset, value);
 }
@@ -536,7 +537,7 @@ Node* InterpreterAssembler::LoadAndUntagConstantPoolEntry(Node* index) {
 }
 
 Node* InterpreterAssembler::LoadFeedbackVector() {
-  Node* function = LoadRegister(Register::function_closure());
+  Node* function = LoadRegister(InterpreterRegister::function_closure());
   Node* cell = LoadObjectField(function, JSFunction::kFeedbackVectorOffset);
   Node* vector = LoadObjectField(cell, Cell::kValueOffset);
   return vector;
@@ -1480,7 +1481,8 @@ Node* InterpreterAssembler::ExportRegisterFile(Node* array,
     Node* index = var_index.value();
     GotoIfNot(UintPtrLessThan(index, register_count), &done_loop);
 
-    Node* reg_index = IntPtrSub(IntPtrConstant(Register(0).ToOperand()), index);
+    Node* reg_index =
+        IntPtrSub(IntPtrConstant(InterpreterRegister(0).ToOperand()), index);
     Node* value = LoadRegister(reg_index);
 
     StoreFixedArrayElement(array, index, value);
@@ -1513,7 +1515,8 @@ Node* InterpreterAssembler::ImportRegisterFile(Node* array,
 
     Node* value = LoadFixedArrayElement(array, index);
 
-    Node* reg_index = IntPtrSub(IntPtrConstant(Register(0).ToOperand()), index);
+    Node* reg_index =
+        IntPtrSub(IntPtrConstant(InterpreterRegister(0).ToOperand()), index);
     StoreRegister(value, reg_index);
 
     StoreFixedArrayElement(array, index, StaleRegisterConstant());

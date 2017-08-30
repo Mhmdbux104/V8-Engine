@@ -3295,10 +3295,11 @@ class BytecodeArray : public FixedArrayBase {
 
   // Register used to pass the incoming new.target or generator object from the
   // fucntion call.
-  inline interpreter::Register incoming_new_target_or_generator_register()
-      const;
+  inline interpreter::InterpreterRegister
+  incoming_new_target_or_generator_register() const;
   inline void set_incoming_new_target_or_generator_register(
-      interpreter::Register incoming_new_target_or_generator_register);
+      interpreter::InterpreterRegister
+          incoming_new_target_or_generator_register);
 
   // Accessors for profiling count.
   inline int interrupt_budget() const;

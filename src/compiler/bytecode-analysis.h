@@ -20,12 +20,14 @@ class BytecodeArray;
 
 namespace compiler {
 
+using interpreter::InterpreterRegister;
+
 class V8_EXPORT_PRIVATE BytecodeLoopAssignments {
  public:
   BytecodeLoopAssignments(int parameter_count, int register_count, Zone* zone);
 
-  void Add(interpreter::Register r);
-  void AddList(interpreter::Register r, uint32_t count);
+  void Add(InterpreterRegister r);
+  void AddList(InterpreterRegister r, uint32_t count);
   void Union(const BytecodeLoopAssignments& other);
 
   bool ContainsParameter(int index) const;

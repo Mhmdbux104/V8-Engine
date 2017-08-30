@@ -33,57 +33,58 @@ static const int kCallerPCOffsetRegisterIndex =
      InterpreterFrameConstants::kCallerPCOffsetFromFp) /
     kPointerSize;
 
-Register Register::FromParameterIndex(int index, int parameter_count) {
+InterpreterRegister InterpreterRegister::FromParameterIndex(
+    int index, int parameter_count) {
   DCHECK_GE(index, 0);
   DCHECK_LT(index, parameter_count);
   int register_index = kLastParamRegisterIndex - parameter_count + index + 1;
   DCHECK_LT(register_index, 0);
-  return Register(register_index);
+  return InterpreterRegister(register_index);
 }
 
-int Register::ToParameterIndex(int parameter_count) const {
+int InterpreterRegister::ToParameterIndex(int parameter_count) const {
   DCHECK(is_parameter());
   return index() - kLastParamRegisterIndex + parameter_count - 1;
 }
 
-Register Register::function_closure() {
-  return Register(kFunctionClosureRegisterIndex);
+InterpreterRegister InterpreterRegister::function_closure() {
+  return InterpreterRegister(kFunctionClosureRegisterIndex);
 }
 
-bool Register::is_function_closure() const {
+bool InterpreterRegister::is_function_closure() const {
   return index() == kFunctionClosureRegisterIndex;
 }
 
-Register Register::current_context() {
-  return Register(kCurrentContextRegisterIndex);
+InterpreterRegister InterpreterRegister::current_context() {
+  return InterpreterRegister(kCurrentContextRegisterIndex);
 }
 
-bool Register::is_current_context() const {
+bool InterpreterRegister::is_current_context() const {
   return index() == kCurrentContextRegisterIndex;
 }
 
-Register Register::bytecode_array() {
-  return Register(kBytecodeArrayRegisterIndex);
+InterpreterRegister InterpreterRegister::bytecode_array() {
+  return InterpreterRegister(kBytecodeArrayRegisterIndex);
 }
 
-bool Register::is_bytecode_array() const {
+bool InterpreterRegister::is_bytecode_array() const {
   return index() == kBytecodeArrayRegisterIndex;
 }
 
-Register Register::bytecode_offset() {
-  return Register(kBytecodeOffsetRegisterIndex);
+InterpreterRegister InterpreterRegister::bytecode_offset() {
+  return InterpreterRegister(kBytecodeOffsetRegisterIndex);
 }
 
-bool Register::is_bytecode_offset() const {
+bool InterpreterRegister::is_bytecode_offset() const {
   return index() == kBytecodeOffsetRegisterIndex;
 }
 
 // static
-Register Register::virtual_accumulator() {
-  return Register(kCallerPCOffsetRegisterIndex);
+InterpreterRegister InterpreterRegister::virtual_accumulator() {
+  return InterpreterRegister(kCallerPCOffsetRegisterIndex);
 }
 
-OperandSize Register::SizeOfOperand() const {
+OperandSize InterpreterRegister::SizeOfOperand() const {
   int32_t operand = ToOperand();
   if (operand >= kMinInt8 && operand <= kMaxInt8) {
     return OperandSize::kByte;
@@ -94,8 +95,11 @@ OperandSize Register::SizeOfOperand() const {
   }
 }
 
-bool Register::AreContiguous(Register reg1, Register reg2, Register reg3,
-                             Register reg4, Register reg5) {
+bool InterpreterRegister::AreContiguous(InterpreterRegister reg1,
+                                        InterpreterRegister reg2,
+                                        InterpreterRegister reg3,
+                                        InterpreterRegister reg4,
+                                        InterpreterRegister reg5) {
   if (reg1.index() + 1 != reg2.index()) {
     return false;
   }
@@ -111,7 +115,7 @@ bool Register::AreContiguous(Register reg1, Register reg2, Register reg3,
   return true;
 }
 
-std::string Register::ToString(int parameter_count) const {
+std::string InterpreterRegister::ToString(int parameter_count) const {
   if (is_current_context()) {
     return std::string("<context>");
   } else if (is_function_closure()) {

@@ -121,19 +121,19 @@ class BytecodeGraphBuilder {
   Node** EnsureInputBufferSize(int size);
 
   Node* const* GetCallArgumentsFromRegister(Node* callee, Node* receiver,
-                                            interpreter::Register first_arg,
+                                            InterpreterRegister first_arg,
                                             int arg_count);
   Node* ProcessCallArguments(const Operator* call_op, Node* const* args,
                              int arg_count);
   Node* ProcessCallArguments(const Operator* call_op, Node* callee,
-                             interpreter::Register receiver, size_t reg_count);
-  Node* const* GetConstructArgumentsFromRegister(
-      Node* target, Node* new_target, interpreter::Register first_arg,
-      int arg_count);
+                             InterpreterRegister receiver, size_t reg_count);
+  Node* const* GetConstructArgumentsFromRegister(Node* target, Node* new_target,
+                                                 InterpreterRegister first_arg,
+                                                 int arg_count);
   Node* ProcessConstructArguments(const Operator* op, Node* const* args,
                                   int arg_count);
   Node* ProcessCallRuntimeArguments(const Operator* call_runtime_op,
-                                    interpreter::Register receiver,
+                                    InterpreterRegister receiver,
                                     size_t reg_count);
 
   // Prepare information for eager deoptimization. This information is carried

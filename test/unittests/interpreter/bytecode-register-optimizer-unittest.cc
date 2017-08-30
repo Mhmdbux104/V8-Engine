@@ -18,8 +18,8 @@ class BytecodeRegisterOptimizerTest
  public:
   struct RegisterTransfer {
     Bytecode bytecode;
-    Register input;
-    Register output;
+    InterpreterRegister input;
+    InterpreterRegister output;
   };
 
   BytecodeRegisterOptimizerTest() {}
@@ -32,22 +32,22 @@ class BytecodeRegisterOptimizerTest
                                   number_of_parameters, this);
   }
 
-  void EmitLdar(Register input) override {
-    output_.push_back({Bytecode::kLdar, input, Register()});
+  void EmitLdar(InterpreterRegister input) override {
+    output_.push_back({Bytecode::kLdar, input, InterpreterRegister()});
   }
-  void EmitStar(Register output) override {
-    output_.push_back({Bytecode::kStar, Register(), output});
+  void EmitStar(InterpreterRegister output) override {
+    output_.push_back({Bytecode::kStar, InterpreterRegister(), output});
   }
-  void EmitMov(Register input, Register output) override {
+  void EmitMov(InterpreterRegister input, InterpreterRegister output) override {
     output_.push_back({Bytecode::kMov, input, output});
   }
 
   BytecodeRegisterAllocator* allocator() { return register_allocator_; }
   BytecodeRegisterOptimizer* optimizer() { return register_optimizer_; }
 
-  Register NewTemporary() { return allocator()->NewRegister(); }
+  InterpreterRegister NewTemporary() { return allocator()->NewRegister(); }
 
-  void ReleaseTemporaries(Register reg) {
+  void ReleaseTemporaries(InterpreterRegister reg) {
     allocator()->ReleaseRegisters(reg.index());
   }
 
@@ -66,7 +66,7 @@ class BytecodeRegisterOptimizerTest
 
 TEST_F(BytecodeRegisterOptimizerTest, TemporaryMaterializedForFlush) {
   Initialize(1, 1);
-  Register temp = NewTemporary();
+  InterpreterRegister temp = NewTemporary();
   optimizer()->DoStar(temp);
   CHECK_EQ(write_count(), 0u);
   optimizer()->Flush();
@@ -77,7 +77,7 @@ TEST_F(BytecodeRegisterOptimizerTest, TemporaryMaterializedForFlush) {
 
 TEST_F(BytecodeRegisterOptimizerTest, TemporaryMaterializedForJump) {
   Initialize(1, 1);
-  Register temp = NewTemporary();
+  InterpreterRegister temp = NewTemporary();
   optimizer()->DoStar(temp);
   CHECK_EQ(write_count(), 0u);
   optimizer()->PrepareForBytecode<Bytecode::kJump, AccumulatorUse::kNone>();
@@ -90,10 +90,10 @@ TEST_F(BytecodeRegisterOptimizerTest, TemporaryMaterializedForJump) {
 
 TEST_F(BytecodeRegisterOptimizerTest, TemporaryNotEmitted) {
   Initialize(3, 1);
-  Register parameter = Register::FromParameterIndex(1, 3);
+  InterpreterRegister parameter = InterpreterRegister::FromParameterIndex(1, 3);
   optimizer()->DoLdar(parameter);
   CHECK_EQ(write_count(), 0u);
-  Register temp = NewTemporary();
+  InterpreterRegister temp = NewTemporary();
   optimizer()->DoStar(temp);
   ReleaseTemporaries(temp);
   CHECK_EQ(write_count(), 0u);
@@ -105,8 +105,8 @@ TEST_F(BytecodeRegisterOptimizerTest, TemporaryNotEmitted) {
 TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterUsed) {
   Initialize(3, 1);
   optimizer()->PrepareForBytecode<Bytecode::kLdaSmi, AccumulatorUse::kWrite>();
-  Register temp0 = NewTemporary();
-  Register temp1 = NewTemporary();
+  InterpreterRegister temp0 = NewTemporary();
+  InterpreterRegister temp1 = NewTemporary();
   optimizer()->DoStar(temp1);
   CHECK_EQ(write_count(), 0u);
   optimizer()->PrepareForBytecode<Bytecode::kLdaSmi, AccumulatorUse::kWrite>();
@@ -128,8 +128,8 @@ TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterUsed) {
 TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterNotFlushed) {
   Initialize(3, 1);
   optimizer()->PrepareForBytecode<Bytecode::kLdaSmi, AccumulatorUse::kWrite>();
-  Register temp0 = NewTemporary();
-  Register temp1 = NewTemporary();
+  InterpreterRegister temp0 = NewTemporary();
+  InterpreterRegister temp1 = NewTemporary();
   optimizer()->DoStar(temp0);
   CHECK_EQ(write_count(), 0u);
   optimizer()->DoStar(temp1);
@@ -143,10 +143,10 @@ TEST_F(BytecodeRegisterOptimizerTest, ReleasedRegisterNotFlushed) {
 
 TEST_F(BytecodeRegisterOptimizerTest, StoresToLocalsImmediate) {
   Initialize(3, 1);
-  Register parameter = Register::FromParameterIndex(1, 3);
+  InterpreterRegister parameter = InterpreterRegister::FromParameterIndex(1, 3);
   optimizer()->DoLdar(parameter);
   CHECK_EQ(write_count(), 0u);
-  Register local = Register(0);
+  InterpreterRegister local = InterpreterRegister(0);
   optimizer()->DoStar(local);
   CHECK_EQ(write_count(), 1u);
   CHECK_EQ(output()->at(0).bytecode, Bytecode::kMov);
@@ -161,14 +161,14 @@ TEST_F(BytecodeRegisterOptimizerTest, StoresToLocalsImmediate) {
 
 TEST_F(BytecodeRegisterOptimizerTest, SingleTemporaryNotMaterializedForInput) {
   Initialize(3, 1);
-  Register parameter = Register::FromParameterIndex(1, 3);
-  Register temp0 = NewTemporary();
-  Register temp1 = NewTemporary();
+  InterpreterRegister parameter = InterpreterRegister::FromParameterIndex(1, 3);
+  InterpreterRegister temp0 = NewTemporary();
+  InterpreterRegister temp1 = NewTemporary();
   optimizer()->DoMov(parameter, temp0);
   optimizer()->DoMov(parameter, temp1);
   CHECK_EQ(write_count(), 0u);
 
-  Register reg = optimizer()->GetInputRegister(temp0);
+  InterpreterRegister reg = optimizer()->GetInputRegister(temp0);
   RegisterList reg_list =
       optimizer()->GetInputRegisterList(RegisterList(temp0.index(), 1));
   CHECK_EQ(write_count(), 0u);
@@ -179,9 +179,9 @@ TEST_F(BytecodeRegisterOptimizerTest, SingleTemporaryNotMaterializedForInput) {
 
 TEST_F(BytecodeRegisterOptimizerTest, RangeOfTemporariesMaterializedForInput) {
   Initialize(3, 1);
-  Register parameter = Register::FromParameterIndex(1, 3);
-  Register temp0 = NewTemporary();
-  Register temp1 = NewTemporary();
+  InterpreterRegister parameter = InterpreterRegister::FromParameterIndex(1, 3);
+  InterpreterRegister temp0 = NewTemporary();
+  InterpreterRegister temp1 = NewTemporary();
   optimizer()->PrepareForBytecode<Bytecode::kLdaSmi, AccumulatorUse::kWrite>();
   optimizer()->DoStar(temp0);
   optimizer()->DoMov(parameter, temp1);
