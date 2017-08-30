@@ -46,6 +46,30 @@
       "revId": "322f07f25c0a397319d017c3de5a77eae5f154b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "373dece3_f628ebf7",
+        "filename": "src/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-30T09:31:29Z",
+      "side": 1,
+      "message": "As discussed offline: Since this new field is built for a specific purpose (namely \"an id for lazy deserialization\"), I would be fine with keeping the semantics of the field as is if we rename it to better represent its purpose. I would suggest \"lazy_deseralization_builtin_id\". That way it is harder to misunderstand the purpose of the field and it is OK to only have it set for \"Builtins::IsLazy\" then.",
+      "parentUuid": "05616fa6_c50fc687",
+      "range": {
+        "startLine": 2524,
+        "startChar": 29,
+        "endLine": 2524,
+        "endChar": 68
+      },
+      "revId": "322f07f25c0a397319d017c3de5a77eae5f154b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
