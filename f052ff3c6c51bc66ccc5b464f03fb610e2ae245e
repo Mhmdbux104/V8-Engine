@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba73fa31_c3caa7fe",
+        "filename": "src/transitions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-30T02:06:00Z",
+      "side": 1,
+      "message": "I don\u0027t believe this is necessary, but you can keep it if you like it :-)",
+      "range": {
+        "startLine": 459,
+        "startChar": 2,
+        "endLine": 459,
+        "endChar": 41
+      },
+      "revId": "f052ff3c6c51bc66ccc5b464f03fb610e2ae245e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62c05eb7_0466d918",
+        "filename": "src/transitions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-08-30T02:06:00Z",
+      "side": 1,
+      "message": "Strictly speaking, this Reload() isn\u0027t necessary, because the {target} Handle is keeping the target alive, so even if the allocation causes GC, it can\u0027t clear anything. But if you think this reasoning is too brittle, I\u0027m fine with the reloading.\nAn alternative would be to move the WeakCellForMap call up between lines 555/556 in the old code (i.e. between TransitionArray::Allocate and DisallowHeapAllocation), then you wouldn\u0027t need the other changes here. Up to you.",
+      "range": {
+        "startLine": 567,
+        "startChar": 6,
+        "endLine": 567,
+        "endChar": 15
+      },
+      "revId": "f052ff3c6c51bc66ccc5b464f03fb610e2ae245e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
