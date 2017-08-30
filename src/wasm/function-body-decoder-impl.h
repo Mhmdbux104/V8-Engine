@@ -31,14 +31,6 @@ struct WasmException;
 #define TRACE(...)
 #endif
 
-// Return the evaluation of `condition` if validate==true, DCHECK
-// and always return true otherwise.
-#define VALIDATE(condition)       \
-  (validate ? (condition) : [&] { \
-    DCHECK(condition);            \
-    return true;                  \
-  }())
-
 // Return the evaluation of `condition` if validate==true, DCHECK that it's
 // false and always return false otherwise.
 #define CHECK_ERROR(condition)    \
@@ -642,46 +634,43 @@ class WasmDecoder : public Decoder {
   }
 
   inline bool Validate(const byte* pc, LocalIndexOperand<validate>& operand) {
-    if (VALIDATE(operand.index < total_locals())) {
-      if (local_types_) {
-        operand.type = local_types_->at(operand.index);
-      } else {
-        operand.type = kWasmStmt;
-      }
-      return true;
+    if (CHECK_ERROR(operand.index >= total_locals())) {
+      errorf(pc + 1, "invalid local index: %u", operand.index);
+      return false;
     }
-    errorf(pc + 1, "invalid local index: %u", operand.index);
-    return false;
+    operand.type = local_types_ ? local_types_->at(operand.index) : kWasmStmt;
+    return true;
   }
 
   inline bool Validate(const byte* pc,
                        ExceptionIndexOperand<validate>& operand) {
-    if (module_ != nullptr && operand.index < module_->exceptions.size()) {
-      operand.exception = &module_->exceptions[operand.index];
-      return true;
+    if (CHECK_ERROR(module_ == nullptr ||
+                    operand.index >= module_->exceptions.size())) {
+      errorf(pc + 1, "Invalid exception index: %u", operand.index);
+      return false;
     }
-    errorf(pc + 1, "Invalid exception index: %u", operand.index);
-    return false;
+    operand.exception = &module_->exceptions[operand.index];
+    return true;
   }
 
   inline bool Validate(const byte* pc, GlobalIndexOperand<validate>& operand) {
-    if (VALIDATE(module_ != nullptr &&
-                 operand.index < module_->globals.size())) {
-      operand.global = &module_->globals[operand.index];
-      operand.type = operand.global->type;
-      return true;
+    if (CHECK_ERROR(module_ == nullptr ||
+                    operand.index >= module_->globals.size())) {
+      errorf(pc + 1, "invalid global index: %u", operand.index);
+      return false;
     }
-    errorf(pc + 1, "invalid global index: %u", operand.index);
-    return false;
+    operand.global = &module_->globals[operand.index];
+    operand.type = operand.global->type;
+    return true;
   }
 
   inline bool Complete(const byte* pc, CallFunctionOperand<validate>& operand) {
-    if (VALIDATE(module_ != nullptr &&
-                 operand.index < module_->functions.size())) {
-      operand.sig = module_->functions[operand.index].sig;
-      return true;
+    if (CHECK_ERROR(module_ == nullptr ||
+                    operand.index >= module_->functions.size())) {
+      return false;
     }
-    return false;
+    operand.sig = module_->functions[operand.index].sig;
+    return true;
   }
 
   inline bool Validate(const byte* pc, CallFunctionOperand<validate>& operand) {
@@ -693,12 +682,12 @@ class WasmDecoder : public Decoder {
   }
 
   inline bool Complete(const byte* pc, CallIndirectOperand<validate>& operand) {
-    if (VALIDATE(module_ != nullptr &&
-                 operand.index < module_->signatures.size())) {
-      operand.sig = module_->signatures[operand.index];
-      return true;
+    if (CHECK_ERROR(module_ == nullptr ||
+                    operand.index >= module_->signatures.size())) {
+      return false;
     }
-    return false;
+    operand.sig = module_->signatures[operand.index];
+    return true;
   }
 
   inline bool Validate(const byte* pc, CallIndirectOperand<validate>& operand) {
@@ -715,11 +704,11 @@ class WasmDecoder : public Decoder {
 
   inline bool Validate(const byte* pc, BreakDepthOperand<validate>& operand,
                        size_t control_depth) {
-    if (VALIDATE(operand.depth < control_depth)) {
-      return true;
+    if (CHECK_ERROR(operand.depth >= control_depth)) {
+      errorf(pc + 1, "invalid break depth: %u", operand.depth);
+      return false;
     }
-    errorf(pc + 1, "invalid break depth: %u", operand.depth);
-    return false;
+    return true;
   }
 
   bool Validate(const byte* pc, BranchTableOperand<validate>& operand,
@@ -1128,9 +1117,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   bool last_end_found_;
 
   bool CheckHasMemory() {
-    if (VALIDATE(this->module_->has_memory)) return true;
-    this->error(this->pc_ - 1, "memory instruction with no memory");
-    return false;
+    if (CHECK_ERROR(!this->module_->has_memory)) {
+      this->error(this->pc_ - 1, "memory instruction with no memory");
+      return false;
+    }
+    return true;
   }
 
   // Decodes the body of a function.
@@ -1350,8 +1341,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           }
           case kExprBr: {
             BreakDepthOperand<validate> operand(this, this->pc_);
-            if (VALIDATE(this->Validate(this->pc_, operand, control_.size()) &&
-                         TypeCheckBreak(operand.depth))) {
+            if (this->Validate(this->pc_, operand, control_.size()) &&
+                TypeCheckBreak(operand.depth)) {
               interface_.BreakTo(this, control_at(operand.depth));
             }
             len = 1 + operand.length;
@@ -1361,9 +1352,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           case kExprBrIf: {
             BreakDepthOperand<validate> operand(this, this->pc_);
             auto cond = Pop(0, kWasmI32);
-            if (VALIDATE(this->ok() &&
-                         this->Validate(this->pc_, operand, control_.size()) &&
-                         TypeCheckBreak(operand.depth))) {
+            if (this->Validate(this->pc_, operand, control_.size()) &&
+                TypeCheckBreak(operand.depth)) {
               interface_.BrIf(this, cond, control_at(operand.depth));
             }
             len = 1 + operand.length;
@@ -1395,19 +1385,18 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                              " (previous was %u, this one %u)",
                              i, merge->arity, current->arity);
               } else if (control_at(0)->unreachable) {
-                for (uint32_t j = 0; VALIDATE(this->ok()) && j < merge->arity;
-                     ++j) {
+                for (uint32_t j = 0; j < merge->arity; ++j) {
                   if (CHECK_ERROR((*merge)[j].type != (*current)[j].type)) {
                     this->errorf(pos,
                                  "type error in br_table target %d operand %d"
                                  " (previous expected %s, this one %s)",
                                  i, j, WasmOpcodes::TypeName((*merge)[j].type),
                                  WasmOpcodes::TypeName((*current)[j].type));
+                    break;
                   }
                 }
               }
-              bool valid = TypeCheckBreak(target);
-              if (CHECK_ERROR(!valid)) break;
+              if (CHECK_ERROR(!TypeCheckBreak(target))) break;
             }
             if (CHECK_ERROR(this->failed())) break;
 
@@ -2043,16 +2032,16 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       auto& val = GetMergeValueFromStack(c, i);
       auto& old = c->merge[i];
       if (val.type != old.type) {
-        if (val.type == kWasmVar) {
-          // if {val.type} is polymorphic, which results from unreachable, make
-          // it more specific by using the merge value's expected type.
-          val.type = old.type;
-        } else {
+        // If {val.type} is polymorphic, which results from unreachable, make
+        // it more specific by using the merge value's expected type.
+        // If it is not polymorphic, this is a type error.
+        if (CHECK_ERROR(val.type != kWasmVar)) {
           this->errorf(
               this->pc_, "type error in merge[%zu] (expected %s, got %s)", i,
               WasmOpcodes::TypeName(old.type), WasmOpcodes::TypeName(val.type));
           return false;
         }
+        val.type = old.type;
       }
     }
 
@@ -2076,7 +2065,6 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   }
 
   bool TypeCheckBreak(unsigned depth) {
-    DCHECK(validate);  // Only call this for validation.
     Control* c = control_at(depth);
     if (c->is_loop()) {
       // This is the inner loop block, which does not have a value.
@@ -2094,21 +2082,20 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   }
 
   inline bool InsertUnreachablesIfNecessary(size_t expected, size_t actual) {
-    if (actual < expected) {
-      if (control_.back().unreachable) {
-        // A slow path. When the actual number of values on the stack is less
-        // than the expected number of values and the current control is
-        // unreachable, insert unreachable values below the actual values.
-        // This simplifies {TypeCheckMergeValues}.
-        auto pos = stack_.begin() + (stack_.size() - actual);
-        stack_.insert(pos, (expected - actual), Value::Unreachable(this->pc_));
-        return true;
-      } else {
-        // There aren't enough values on the stack.
-        return false;
-      }
+    if (V8_LIKELY(actual >= expected)) {
+      return true;  // enough actual values are there.
     }
-    return true;  // enough actual values are there.
+    if (CHECK_ERROR(!control_.back().unreachable)) {
+      // There aren't enough values on the stack.
+      return false;
+    }
+    // A slow path. When the actual number of values on the stack is less
+    // than the expected number of values and the current control is
+    // unreachable, insert unreachable values below the actual values.
+    // This simplifies {TypeCheckMergeValues}.
+    auto pos = stack_.begin() + (stack_.size() - actual);
+    stack_.insert(pos, (expected - actual), Value::Unreachable(this->pc_));
+    return true;
   }
 
   virtual void onFirstError() {
@@ -2169,7 +2156,6 @@ class EmptyInterface : public InterfaceTemplate<true, EmptyInterface> {
 };
 
 #undef TRACE
-#undef VALIDATE
 #undef CHECK_ERROR
 #undef CHECK_PROTOTYPE_OPCODE
 #undef OPCODE_ERROR
