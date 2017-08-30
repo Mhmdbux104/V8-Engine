@@ -282,6 +282,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to FixedDoubleArray elements.
   static ElementAccess ForFixedDoubleArrayElement();
 
+  // Provides access to EnumCache::keys() field.
+  static FieldAccess ForEnumCacheKeys();
+
   // Provides access to EnumCache::keys elements.
   static ElementAccess ForEnumCacheKeysElement();
 

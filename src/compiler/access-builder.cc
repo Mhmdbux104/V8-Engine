@@ -929,6 +929,15 @@ ElementAccess AccessBuilder::ForFixedDoubleArrayElement() {
 }
 
 // static
+FieldAccess AccessBuilder::ForEnumCacheKeys() {
+  FieldAccess access = {kTaggedBase,           EnumCache::kKeysOffset,
+                        MaybeHandle<Name>(),   MaybeHandle<Map>(),
+                        Type::OtherInternal(), MachineType::TaggedPointer(),
+                        kPointerWriteBarrier};
+  return access;
+}
+
+// static
 ElementAccess AccessBuilder::ForEnumCacheKeysElement() {
   ElementAccess access = {kTaggedBase, FixedArray::kHeaderSize,
                           Type::InternalizedString(),

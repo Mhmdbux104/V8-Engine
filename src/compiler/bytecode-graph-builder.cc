@@ -2515,14 +2515,28 @@ void BytecodeGraphBuilder::VisitIncBlockCounter() {
   NewNode(op, closure, coverage_array_slot);
 }
 
-void BytecodeGraphBuilder::VisitForInPrepare() {
-  PrepareEagerCheckpoint();
+void BytecodeGraphBuilder::VisitForInEnumerate() {
   Node* receiver =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
-  Node* prepare = NewNode(javascript()->ForInPrepare(), receiver);
+  Node* enumerator = NewNode(javascript()->ForInEnumerate(), receiver);
+  environment()->BindAccumulator(enumerator, Environment::kAttachFrameState);
+}
+
+void BytecodeGraphBuilder::VisitForInPrepare() {
+  PrepareEagerCheckpoint();
+  Node* enumerator = environment()->LookupAccumulator();
+
+  Node* node = nullptr;
+  FeedbackSlot slot =
+      feedback_vector()->ToSlot(bytecode_iterator().GetIndexOperand(1));
+  if (Node* simplified = TryBuildSimplifiedForInPrepare(enumerator, slot)) {
+    if (environment() == nullptr) return;
+    UNREACHABLE();
+  } else {
+    node = NewNode(javascript()->ForInPrepare(ForInMode::kGeneric), enumerator);
+  }
   environment()->BindRegistersToProjections(
-      bytecode_iterator().GetRegisterOperand(1), prepare,
-      Environment::kAttachFrameState);
+      bytecode_iterator().GetRegisterOperand(0), node);
 }
 
 void BytecodeGraphBuilder::VisitForInContinue() {
@@ -2531,10 +2545,10 @@ void BytecodeGraphBuilder::VisitForInContinue() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   Node* cache_length =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
-  Node* exit_cond =
-      NewNode(javascript()->LessThan(CompareOperationHint::kSignedSmall), index,
-              cache_length);
-  environment()->BindAccumulator(exit_cond, Environment::kAttachFrameState);
+  Node* exit_cond = NewNode(simplified()->SpeculativeNumberLessThan(
+                                NumberOperationHint::kSignedSmall),
+                            index, cache_length);
+  environment()->BindAccumulator(exit_cond);
 }
 
 void BytecodeGraphBuilder::VisitForInNext() {
@@ -2562,8 +2576,8 @@ void BytecodeGraphBuilder::VisitForInNext() {
     if (environment() == nullptr) return;
     node = simplified;
   } else {
-    node = NewNode(javascript()->ForInNext(), receiver, cache_array, cache_type,
-                   index);
+    node = NewNode(javascript()->ForInNext(ForInMode::kGeneric), receiver,
+                   cache_array, cache_type, index);
   }
 
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
@@ -2851,6 +2865,19 @@ Node* BytecodeGraphBuilder::TryBuildSimplifiedForInNext(Node* receiver,
   Node* control = environment()->GetControlDependency();
   Reduction early_reduction = type_hint_lowering().ReduceForInNextOperation(
       receiver, cache_array, cache_type, index, effect, control, slot);
+  if (early_reduction.Changed()) {
+    ApplyEarlyReduction(early_reduction);
+    return early_reduction.replacement();
+  }
+  return nullptr;
+}
+
+Node* BytecodeGraphBuilder::TryBuildSimplifiedForInPrepare(Node* enumerator,
+                                                           FeedbackSlot slot) {
+  Node* effect = environment()->GetEffectDependency();
+  Node* control = environment()->GetControlDependency();
+  Reduction early_reduction = type_hint_lowering().ReduceForInPrepareOperation(
+      enumerator, effect, control, slot);
   if (early_reduction.Changed()) {
     ApplyEarlyReduction(early_reduction);
     return early_reduction.replacement();

@@ -1894,7 +1894,6 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
   return NoChange();
 }
 
-
 Reduction JSTypedLowering::ReduceJSForInNext(Node* node) {
   DCHECK_EQ(IrOpcode::kJSForInNext, node->opcode());
   Node* receiver = NodeProperties::GetValueInput(node, 0);
@@ -1970,6 +1969,95 @@ Reduction JSTypedLowering::ReduceJSForInNext(Node* node) {
   NodeProperties::ChangeOp(node,
                            common()->Phi(MachineRepresentation::kTagged, 2));
   return Changed(node);
+}
+
+Reduction JSTypedLowering::ReduceJSForInPrepare(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSForInPrepare, node->opcode());
+  Node* enumerator = NodeProperties::GetValueInput(node, 0);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  // Check if the {enumerator} is a Map or a FixedArray.
+  Node* check = graph()->NewNode(
+      simplified()->CompareMaps(ZoneHandleSet<Map>(factory()->meta_map())),
+      enumerator, effect, control);
+  Node* branch =
+      graph()->NewNode(common()->Branch(BranchHint::kTrue), check, control);
+
+  Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
+  Node* etrue = effect;
+  Node* cache_array_true;
+  Node* cache_length_true;
+  {
+    // Load the enum cache from the {enumerator} map.
+    Node* descriptor_array = etrue = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForMapDescriptors()), enumerator,
+        etrue, if_true);
+    Node* enum_cache = etrue = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForDescriptorArrayEnumCache()),
+        descriptor_array, etrue, if_true);
+    cache_array_true = etrue = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForEnumCacheKeys()), enum_cache,
+        etrue, if_true);
+
+    // Load the enum length of the {enumerator} map.
+    Node* bit_field3 = etrue = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForMapBitField3()), enumerator,
+        etrue, if_true);
+    STATIC_ASSERT(Map::EnumLengthBits::kShift == 0);
+    cache_length_true =
+        graph()->NewNode(simplified()->NumberBitwiseAnd(), bit_field3,
+                         jsgraph()->Constant(Map::EnumLengthBits::kMask));
+  }
+
+  Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
+  Node* efalse = effect;
+  Node* cache_array_false;
+  Node* cache_length_false;
+  {
+    // The {enumerator} is the FixedArray with the keys to iterate.
+    cache_array_false = enumerator;
+    cache_length_false = efalse = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForFixedArrayLength()),
+        cache_array_false, efalse, if_false);
+  }
+
+  // Rewrite the uses of the {node}.
+  control = graph()->NewNode(common()->Merge(2), if_true, if_false);
+  effect = graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
+  Node* cache_type = enumerator;
+  Node* cache_array =
+      graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                       cache_array_true, cache_array_false, control);
+  Node* cache_length =
+      graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                       cache_length_true, cache_length_false, control);
+  for (Edge edge : node->use_edges()) {
+    Node* user = edge.from();
+    if (NodeProperties::IsControlEdge(edge)) {
+      edge.UpdateTo(control);
+      Revisit(user);
+    } else if (NodeProperties::IsEffectEdge(edge)) {
+      edge.UpdateTo(effect);
+      Revisit(user);
+    } else {
+      DCHECK(NodeProperties::IsValueEdge(edge));
+      switch (ProjectionIndexOf(user->op())) {
+        case 0:
+          Replace(user, cache_type);
+          break;
+        case 1:
+          Replace(user, cache_array);
+          break;
+        case 2:
+          Replace(user, cache_length);
+          break;
+        default:
+          UNREACHABLE();
+      }
+    }
+  }
+  return Replace(effect);
 }
 
 Reduction JSTypedLowering::ReduceJSLoadMessage(Node* node) {
@@ -2140,6 +2228,8 @@ Reduction JSTypedLowering::Reduce(Node* node) {
       return ReduceJSCallForwardVarargs(node);
     case IrOpcode::kJSCall:
       return ReduceJSCall(node);
+    case IrOpcode::kJSForInPrepare:
+      return ReduceJSForInPrepare(node);
     case IrOpcode::kJSForInNext:
       return ReduceJSForInNext(node);
     case IrOpcode::kJSLoadMessage:

@@ -384,6 +384,7 @@ Reduction JSCallReducer::ReduceObjectPrototypeGetProto(Node* node) {
 // ES #sec-object.prototype.hasownproperty
 Reduction JSCallReducer::ReduceObjectPrototypeHasOwnProperty(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
+#if 0
   CallParameters const& params = CallParametersOf(node->op());
   int const argc = static_cast<int>(params.arity() - 2);
   Node* receiver = NodeProperties::GetValueInput(node, 1);
@@ -413,7 +414,10 @@ Reduction JSCallReducer::ReduceObjectPrototypeHasOwnProperty(Node* node) {
   //  |   JSToObject
   //  |    ^     ^
   //  |    |     |
-  //  |    |     +--- JSForInPrepare
+  //  |    |     +--- JSForInEnumerate
+  //  |    |                 ^
+  //  |    |                 |
+  //  |    |          JSForInPrepare
   //  |    |                ^ ^
   //  |    |                | |
   //  |    |           +----+ +------+
@@ -442,6 +446,7 @@ Reduction JSCallReducer::ReduceObjectPrototypeHasOwnProperty(Node* node) {
   // Also note that it's safe to look through the {JSToObject}, since the
   // Object.prototype.hasOwnProperty does an implicit ToObject anyway, and
   // these operations are not observable.
+  // TODO(bmeurer)
   if (name->opcode() == IrOpcode::kLoadElement) {
     Node* cache_array = NodeProperties::GetValueInput(name, 0);
     Node* check_map = NodeProperties::GetEffectInput(name);
@@ -454,7 +459,10 @@ Reduction JSCallReducer::ReduceObjectPrototypeHasOwnProperty(Node* node) {
       if (cache_type->opcode() == IrOpcode::kProjection &&
           prepare->opcode() == IrOpcode::kJSForInPrepare &&
           ProjectionIndexOf(cache_type->op()) == 0 &&
-          NodeProperties::GetValueInput(cache_type, 0) == prepare &&
+          NodeProperties::GetValueInput(cache_type, 0) == prepare) {
+        Node* enumerate = NodeProperties::GetValueInput(prepare, 0);
+        if (enumerate->opcode() == IrOpcode::kJSForInEnumerate &&
+      }
           (object == receiver ||
            (object->opcode() == IrOpcode::kJSToObject &&
             receiver == NodeProperties::GetValueInput(object, 0)))) {
@@ -466,6 +474,7 @@ Reduction JSCallReducer::ReduceObjectPrototypeHasOwnProperty(Node* node) {
       }
     }
   }
+#endif
 
   return NoChange();
 }
