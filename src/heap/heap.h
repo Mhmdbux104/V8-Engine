@@ -834,7 +834,12 @@ class Heap {
   // For post mortem debugging.
   void RememberUnmappedPage(Address page, bool compacted);
 
-  int64_t external_memory_hard_limit() { return MaxOldGenerationSize() / 2; }
+  int64_t ExternalMemoryHardLimit() {
+    return external_memory_at_last_mark_compact_ + MaxOldGenerationSize() / 2;
+  }
+  int64_t ExternalMemorySoftLimit() {
+    return external_memory_at_last_mark_compact_ + kExternalAllocationSoftLimit;
+  }
 
   int64_t external_memory() { return external_memory_; }
   void update_external_memory(int64_t delta) { external_memory_ += delta; }
@@ -1103,9 +1108,7 @@ class Heap {
   // Last hope GC, should try to squeeze as much as possible.
   void CollectAllAvailableGarbage(GarbageCollectionReason gc_reason);
 
-  // Reports and external memory pressure event, either performs a major GC or
-  // completes incremental marking in order to free external resources.
-  void ReportExternalMemoryPressure();
+  void CheckExternalMemoryLimit();
 
   typedef v8::Isolate::GetExternallyAllocatedMemoryInBytesCallback
       GetExternallyAllocatedMemoryInBytesCallback;
@@ -2192,8 +2195,8 @@ class Heap {
   // The amount of external memory registered through the API.
   int64_t external_memory_;
 
-  // The limit when to trigger memory pressure from the API.
-  int64_t external_memory_limit_;
+  // Amount of external memory accumulated between external memory limit checks.
+  int64_t external_memory_since_last_check_;
 
   // Caches the amount of external memory registered at the last MC.
   int64_t external_memory_at_last_mark_compact_;

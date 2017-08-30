@@ -14808,7 +14808,7 @@ TEST(ExternalAllocatedMemory) {
   CHECK_EQ(baseline,
            isolate->AdjustAmountOfExternalAllocatedMemory(-kSize));
   const int64_t kTriggerGCSize =
-      CcTest::i_isolate()->heap()->external_memory_hard_limit() + 1;
+      CcTest::i_isolate()->heap()->ExternalMemoryHardLimit() + 1;
   CHECK_EQ(baseline + kTriggerGCSize,
            isolate->AdjustAmountOfExternalAllocatedMemory(kTriggerGCSize));
   CHECK_EQ(baseline,
@@ -14821,7 +14821,7 @@ TEST(Regress51719) {
   CcTest::InitializeVM();
 
   const int64_t kTriggerGCSize =
-      CcTest::i_isolate()->heap()->external_memory_hard_limit() + 1;
+      CcTest::i_isolate()->heap()->ExternalMemoryHardLimit() + 1;
   v8::Isolate* isolate = CcTest::isolate();
   isolate->AdjustAmountOfExternalAllocatedMemory(kTriggerGCSize);
 }
