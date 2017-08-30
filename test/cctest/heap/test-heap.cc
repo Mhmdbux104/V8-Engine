@@ -5171,6 +5171,8 @@ static void RemoveCodeAndGC(const v8::FunctionCallbackInfo<v8::Value>& args) {
   Isolate* isolate = CcTest::i_isolate();
   Handle<Object> obj = v8::Utils::OpenHandle(*args[0]);
   Handle<JSFunction> fun = Handle<JSFunction>::cast(obj);
+  // Make sure we don't try to tier up.
+  fun->SetOptimizationMarker(OptimizationMarker::kNone);
   fun->shared()->ClearBytecodeArray();  // Bytecode is code too.
   fun->ReplaceCode(*BUILTIN_CODE(isolate, CompileLazy));
   fun->shared()->ReplaceCode(*BUILTIN_CODE(isolate, CompileLazy));

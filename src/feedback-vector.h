@@ -146,9 +146,13 @@ class FeedbackVector : public HeapObject {
   // [invocation_count]: The number of times this function has been invoked.
   DECL_INT32_ACCESSORS(invocation_count)
 
-  // [invocation_count]: The number of times this function has been seen by the
+  // [profiler_ticks]: The number of times this function has been seen by the
   // runtime profiler.
   DECL_INT32_ACCESSORS(profiler_ticks)
+
+  // [interrupt_budget]: The number of bytes of bytecode to execute before
+  // interrupting the execution.
+  DECL_INT32_ACCESSORS(interrupt_budget)
 
   // [deopt_count]: The number of times this function has deoptimized.
   DECL_INT32_ACCESSORS(deopt_count)
@@ -252,6 +256,7 @@ class FeedbackVector : public HeapObject {
   V(kLengthOffset, kInt32Size)               \
   V(kInvocationCountOffset, kInt32Size)      \
   V(kProfilerTicksOffset, kInt32Size)        \
+  V(kInterruptBudgetOffset, kInt32Size)      \
   V(kDeoptCountOffset, kInt32Size)           \
   V(kUnalignedHeaderSize, 0)
 

@@ -3326,7 +3326,6 @@ AllocationResult Heap::AllocateBytecodeArray(int length,
   instance->set_parameter_count(parameter_count);
   instance->set_incoming_new_target_or_generator_register(
       interpreter::Register::invalid_value());
-  instance->set_interrupt_budget(interpreter::Interpreter::InterruptBudget());
   instance->set_osr_loop_nesting_level(0);
   instance->set_bytecode_age(BytecodeArray::kNoAgeBytecodeAge);
   instance->set_constant_pool(constant_pool);
@@ -3673,7 +3672,6 @@ AllocationResult Heap::CopyBytecodeArray(BytecodeArray* bytecode_array) {
   copy->set_constant_pool(bytecode_array->constant_pool());
   copy->set_handler_table(bytecode_array->handler_table());
   copy->set_source_position_table(bytecode_array->source_position_table());
-  copy->set_interrupt_budget(bytecode_array->interrupt_budget());
   copy->set_osr_loop_nesting_level(bytecode_array->osr_loop_nesting_level());
   copy->set_bytecode_age(bytecode_array->bytecode_age());
   bytecode_array->CopyBytecodesTo(copy);
@@ -4239,6 +4237,7 @@ AllocationResult Heap::CopyFeedbackVector(FeedbackVector* src) {
   result->set_optimized_code_cell(src->optimized_code_cell());
   result->set_invocation_count(src->invocation_count());
   result->set_profiler_ticks(src->profiler_ticks());
+  result->set_interrupt_budget(src->interrupt_budget());
   result->set_deopt_count(src->deopt_count());
   for (int i = 0; i < len; i++) result->set(i, src->get(i), mode);
   return result;
@@ -4383,6 +4382,7 @@ AllocationResult Heap::AllocateFeedbackVector(SharedFunctionInfo* shared,
   vector->set_length(length);
   vector->set_invocation_count(0);
   vector->set_profiler_ticks(0);
+  vector->set_interrupt_budget(interpreter::Interpreter::InterruptBudget());
   vector->set_deopt_count(0);
   // TODO(leszeks): Initialize based on the feedback metadata.
   MemsetPointer(vector->slots_start(), undefined_value(), length);
