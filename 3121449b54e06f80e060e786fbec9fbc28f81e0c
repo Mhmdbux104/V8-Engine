@@ -16,6 +16,24 @@
       "revId": "3121449b54e06f80e060e786fbec9fbc28f81e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3300192c_a8b96c97",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-08-30T13:43:01Z",
+      "side": 0,
+      "message": "Agreed. Even though this requires a few more changes ;)\n\nUnfortunately, we now often VALIDATE(!foo), but it\u0027s still at least as readable as the CHECK_ERROR variant IMO.",
+      "parentUuid": "5c5015a2_9e55ad9c",
+      "revId": "3121449b54e06f80e060e786fbec9fbc28f81e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
