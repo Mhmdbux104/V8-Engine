@@ -548,6 +548,13 @@ class V8_EXPORT_PRIVATE Type {
   static Type* Range(double min, double max, Zone* zone) {
     return RangeType::New(min, max, zone);
   }
+  static Type* Tuple(int arity, Type** types, Zone* zone) {
+    Type* tuple = TupleType::New(arity, zone);
+    for (int i = 0; i < arity; ++i) {
+      tuple->AsTuple()->InitElement(i, types[i]);
+    }
+    return tuple;
+  }
   static Type* Tuple(Type* first, Type* second, Type* third, Zone* zone) {
     Type* tuple = TupleType::New(3, zone);
     tuple->AsTuple()->InitElement(0, first);

@@ -264,14 +264,16 @@ Reduction JSTypeHintLowering::ReduceForInNextOperation(
           DeoptimizeReason::kInsufficientTypeFeedbackForForIn)) {
     return Reduction(node);
   }
-  if (!nexus.IsGeneric()) {
-    effect =
-        jsgraph()->graph()->NewNode(jsgraph()->simplified()->CheckMapValue(),
-                                    receiver, cache_type, effect, control);
-    Node* node = jsgraph()->graph()->NewNode(
-        jsgraph()->simplified()->LoadElement(
-            AccessBuilder::ForEnumCacheKeysElement()),
-        cache_array, index, effect, control);
+  return Reduction();
+}
+
+Reduction JSTypeHintLowering::ReduceForInPrepareOperation(
+    Node* enumerator, Node* effect, Node* control, FeedbackSlot slot) const {
+  DCHECK(!slot.IsInvalid());
+  ForInICNexus nexus(feedback_vector(), slot);
+  if (Node* node = TryBuildSoftDeopt(
+          nexus, effect, control,
+          DeoptimizeReason::kInsufficientTypeFeedbackForForIn)) {
     return Reduction(node);
   }
   return Reduction();
