@@ -34,6 +34,41 @@
       "revId": "f39a5e95a5458c4a5ad7b03a30c44200f13fdfc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fab2b11_4462d898",
+        "filename": "src/builtins/builtins-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-31T08:37:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f5bb574_3299bb87",
+      "revId": "f39a5e95a5458c4a5ad7b03a30c44200f13fdfc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e9b55f1_c0cdad8c",
+        "filename": "src/d8-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-31T08:37:31Z",
+      "side": 1,
+      "message": "Same here and below?",
+      "revId": "f39a5e95a5458c4a5ad7b03a30c44200f13fdfc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
