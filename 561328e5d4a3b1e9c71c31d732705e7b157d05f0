@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76944cd9_203a3713",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T16:03:56Z",
+      "side": 1,
+      "message": "Please make it non-deferred.",
+      "range": {
+        "startLine": 489,
+        "startChar": 27,
+        "endLine": 489,
+        "endChar": 45
+      },
+      "revId": "561328e5d4a3b1e9c71c31d732705e7b157d05f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d24a85b_ebafd947",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T16:03:56Z",
+      "side": 1,
+      "message": "And please also move the TODO.",
+      "revId": "561328e5d4a3b1e9c71c31d732705e7b157d05f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b980b915_6ae48c75",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T16:03:56Z",
+      "side": 1,
+      "message": "The local variable doesn\u0027t seem necessary.",
+      "range": {
+        "startLine": 2071,
+        "startChar": 6,
+        "endLine": 2071,
+        "endChar": 16
+      },
+      "revId": "561328e5d4a3b1e9c71c31d732705e7b157d05f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
