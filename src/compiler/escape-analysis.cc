@@ -414,8 +414,6 @@ bool VirtualState::UpdateFrom(VirtualState* from, Zone* zone) {
   return false;
 }
 
-namespace {
-
 bool IsEquivalentPhi(Node* node1, Node* node2) {
   if (node1 == node2) return true;
   if (node1->opcode() != IrOpcode::kPhi || node2->opcode() != IrOpcode::kPhi ||
@@ -431,8 +429,6 @@ bool IsEquivalentPhi(Node* node1, Node* node2) {
   }
   return true;
 }
-
-}  // namespace
 
 bool VirtualObject::MergeFields(size_t i, Node* at, MergeCache* cache,
                                 Graph* graph, CommonOperatorBuilder* common) {
@@ -569,7 +565,10 @@ bool VirtualState::MergeFrom(MergeCache* cache, Zone* zone, Graph* graph,
 }
 
 }  // namespace impl
-using namespace impl;
+
+using impl::MergeCache;
+using impl::VirtualObject;
+using impl::VirtualState;
 
 EscapeStatusAnalysis::EscapeStatusAnalysis(EscapeAnalysis* object_analysis,
                                            Graph* graph, Zone* zone)
@@ -798,7 +797,7 @@ bool EscapeStatusAnalysis::CheckUsesForEscape(Node* uses, Node* rep,
               use->op()->mnemonic());
           return true;
         }
-      // Fallthrough.
+      // Fall through.
       case IrOpcode::kStoreField:
       case IrOpcode::kLoadField:
       case IrOpcode::kStoreElement:
@@ -1445,7 +1444,7 @@ bool EscapeAnalysis::CompareVirtualObjects(Node* left, Node* right) {
   DCHECK(IsVirtual(left) && IsVirtual(right));
   left = ResolveReplacement(left);
   right = ResolveReplacement(right);
-  if (IsEquivalentPhi(left, right)) {
+  if (impl::IsEquivalentPhi(left, right)) {
     return true;
   }
   return false;

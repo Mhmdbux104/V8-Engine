@@ -20,19 +20,16 @@
 #include "src/wasm/wasm-objects.h"
 #include "src/zone/accounting-allocator.h"
 
-#if __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wheader-hygiene"
-#endif
-
-using namespace v8::internal;
-using namespace v8::internal::wasm;
-
-#if __clang__
-#pragma clang diagnostic pop
-#endif
+namespace v8 {
+namespace internal {
 
 namespace {
+
+using wasm::FunctionSig;
+using wasm::WasmInterpreter;
+using wasm::WasmModule;
+using wasm::WasmOpcodes;
+using wasm::WasmValue;
 
 template <bool internal, typename... Args>
 Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
@@ -51,18 +48,18 @@ Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
 
 Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
   switch (value.type()) {
-    case kWasmI32:
+    case wasm::kWasmI32:
       if (Smi::IsValid(value.to<int32_t>()))
         return handle(Smi::FromInt(value.to<int32_t>()), isolate);
       return PrintFToOneByteString<false>(isolate, "%d", value.to<int32_t>());
-    case kWasmI64:
+    case wasm::kWasmI64:
       if (Smi::IsValid(value.to<int64_t>()))
         return handle(Smi::FromIntptr(value.to<int64_t>()), isolate);
       return PrintFToOneByteString<false>(isolate, "%" PRId64,
                                           value.to<int64_t>());
-    case kWasmF32:
+    case wasm::kWasmF32:
       return isolate->factory()->NewNumber(value.to<float>());
-    case kWasmF64:
+    case wasm::kWasmF64:
       return isolate->factory()->NewNumber(value.to<double>());
     default:
       UNIMPLEMENTED();
@@ -220,10 +217,10 @@ class InterpreterHandle {
     wasm_args[i] = WasmValue(ReadUnalignedValue<ctype>(arg_buf_ptr)); \
     break;
       switch (sig->GetParam(i)) {
-        CASE_ARG_TYPE(kWasmI32, uint32_t)
-        CASE_ARG_TYPE(kWasmI64, uint64_t)
-        CASE_ARG_TYPE(kWasmF32, float)
-        CASE_ARG_TYPE(kWasmF64, double)
+        CASE_ARG_TYPE(wasm::kWasmI32, uint32_t)
+        CASE_ARG_TYPE(wasm::kWasmI64, uint64_t)
+        CASE_ARG_TYPE(wasm::kWasmF32, float)
+        CASE_ARG_TYPE(wasm::kWasmF64, double)
 #undef CASE_ARG_TYPE
         default:
           UNREACHABLE();
@@ -273,9 +270,9 @@ class InterpreterHandle {
     }
 
     // Copy back the return value
-    DCHECK_GE(kV8MaxWasmFunctionReturns, sig->return_count());
+    DCHECK_GE(wasm::kV8MaxWasmFunctionReturns, sig->return_count());
     // TODO(wasm): Handle multi-value returns.
-    DCHECK_EQ(1, kV8MaxWasmFunctionReturns);
+    STATIC_ASSERT(1 == wasm::kV8MaxWasmFunctionReturns);
     if (sig->return_count()) {
       WasmValue ret_val = thread->GetReturnValue(0);
 #define CASE_RET_TYPE(type, ctype)                                       \
@@ -284,10 +281,10 @@ class InterpreterHandle {
     WriteUnalignedValue<ctype>(arg_buffer, ret_val.to<ctype>());         \
     break;
       switch (sig->GetReturn(0)) {
-        CASE_RET_TYPE(kWasmI32, uint32_t)
-        CASE_RET_TYPE(kWasmI64, uint64_t)
-        CASE_RET_TYPE(kWasmF32, float)
-        CASE_RET_TYPE(kWasmF64, double)
+        CASE_RET_TYPE(wasm::kWasmI32, uint32_t)
+        CASE_RET_TYPE(wasm::kWasmI64, uint64_t)
+        CASE_RET_TYPE(wasm::kWasmF32, float)
+        CASE_RET_TYPE(wasm::kWasmF64, double)
 #undef CASE_RET_TYPE
         default:
           UNREACHABLE();
@@ -693,7 +690,7 @@ void WasmDebugInfo::SetBreakpoint(Handle<WasmDebugInfo> debug_info,
   Isolate* isolate = debug_info->GetIsolate();
   InterpreterHandle* handle = GetOrCreateInterpreterHandle(isolate, debug_info);
   RedirectToInterpreter(debug_info, Vector<int>(&func_index, 1));
-  const WasmFunction* func = &handle->module()->functions[func_index];
+  const wasm::WasmFunction* func = &handle->module()->functions[func_index];
   handle->interpreter()->SetBreakpoint(func, offset, true);
 }
 
@@ -826,3 +823,6 @@ Handle<JSFunction> WasmDebugInfo::GetCWasmEntry(
   }
   return handle(JSFunction::cast(entries->get(index)));
 }
+
+}  // namespace internal
+}  // namespace v8
