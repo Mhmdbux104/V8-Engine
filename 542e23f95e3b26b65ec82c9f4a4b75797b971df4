@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a331700_e0c1dfe4",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-31T09:32:25Z",
+      "side": 1,
+      "message": "The use down here was unsafe because the allocation in line 694 above might have made the pointer stale.",
+      "range": {
+        "startLine": 714,
+        "startChar": 35,
+        "endLine": 714,
+        "endChar": 46
+      },
+      "revId": "542e23f95e3b26b65ec82c9f4a4b75797b971df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
