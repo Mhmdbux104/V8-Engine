@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "28de70c8_d5281c3b",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T16:15:13Z",
+      "side": 1,
+      "message": "Same potential issue here.",
+      "range": {
+        "startLine": 991,
+        "startChar": 20,
+        "endLine": 991,
+        "endChar": 45
+      },
+      "revId": "561328e5d4a3b1e9c71c31d732705e7b157d05f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d24a85b_ebafd947",
         "filename": "src/ic/handler-configuration.h",
         "patchSetId": 24
