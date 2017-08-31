@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1581495_266c801d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3113,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-31T16:12:04Z",
+      "side": 1,
+      "message": "shall we make this kDeferred?",
+      "range": {
+        "startLine": 3113,
+        "startChar": 23,
+        "endLine": 3113,
+        "endChar": 30
+      },
+      "revId": "d692481b612653ff76b55244fb42dfe766b27ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21e2428_b682cab7",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-31T16:12:04Z",
+      "side": 1,
+      "message": "nit: move one line up to keep the order consistent",
+      "range": {
+        "startLine": 3138,
+        "startChar": 10,
+        "endLine": 3138,
+        "endChar": 21
+      },
+      "revId": "d692481b612653ff76b55244fb42dfe766b27ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
