@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ceb650e_76a9a732",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2017-08-31T06:59:43Z",
+      "side": 1,
+      "message": "Adding this check back in, as it was incorrectly removed here - https://chromium-review.googlesource.com/c/v8/v8/+/609445/5/src/wasm/module-compiler.cc",
+      "revId": "874c120644ba10190dc9c48eb2477a060794e639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
