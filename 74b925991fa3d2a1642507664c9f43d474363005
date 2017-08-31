@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "914507d1_19f444a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-31T09:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d42f1b44_438df7a5",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "74b925991fa3d2a1642507664c9f43d474363005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83213dc7_2070fc89",
         "filename": "test/cctest/test-object.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "74b925991fa3d2a1642507664c9f43d474363005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00d70a9_f8ca2fb3",
+        "filename": "test/cctest/test-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-31T09:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83213dc7_2070fc89",
+      "range": {
+        "startLine": 117,
+        "startChar": 34,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "74b925991fa3d2a1642507664c9f43d474363005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "90d3dc2b_015cbe46",
+        "filename": "test/cctest/test-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-31T09:23:00Z",
+      "side": 1,
+      "message": "changed the initial value.",
+      "parentUuid": "f7d68795_4d94550f",
+      "range": {
+        "startLine": 135,
+        "startChar": 45,
+        "endLine": 135,
+        "endChar": 47
+      },
+      "revId": "74b925991fa3d2a1642507664c9f43d474363005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3976cfcf_9c3f3542",
         "filename": "test/cctest/test-object.cc",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "56fc2f69_3f5c3213",
+        "filename": "test/cctest/test-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-31T09:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3976cfcf_9c3f3542",
+      "range": {
+        "startLine": 216,
+        "startChar": 55,
+        "endLine": 216,
+        "endChar": 62
+      },
+      "revId": "74b925991fa3d2a1642507664c9f43d474363005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a59225a_e5a739d3",
         "filename": "test/cctest/test-object.cc",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "74b925991fa3d2a1642507664c9f43d474363005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91f23557_894ba05c",
+        "filename": "test/cctest/test-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-08-31T09:23:00Z",
+      "side": 1,
+      "message": "copy-pasta: this should say \"... are not updated\" given that we reuse the same EnumCache for {b} which is closer to the root,",
+      "parentUuid": "1a59225a_e5a739d3",
+      "range": {
+        "startLine": 230,
+        "startChar": 39,
+        "endLine": 230,
+        "endChar": 46
+      },
+      "revId": "74b925991fa3d2a1642507664c9f43d474363005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
