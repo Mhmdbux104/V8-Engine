@@ -1,0 +1,249 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e0b95f4_6dd3f602",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also pass the access kind to this function?\nI think it is better to handle this case in CheckGetSetTrapResult().",
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dd854dd_7fe285ff",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "Same here. Not necessary.",
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0c6733_6aace3b3",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "HeapConstant(trap_name) to avoid creation of another set string.\nmaybe rename trap_name to set_string.",
+      "range": {
+        "startLine": 469,
+        "startChar": 19,
+        "endLine": 469,
+        "endChar": 40
+      },
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47e7ad4_439cbb9c",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "925ef0df_75d0ea49",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "Should go away.",
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60cb25c6_587e8dc3",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "// Skip proxy handlers.\nDCHECK_EQ(*maybe_code_handler, *StoreHandler::StoreProxy(GetIsolate()));",
+      "range": {
+        "startLine": 856,
+        "startChar": 6,
+        "endLine": 856,
+        "endChar": 12
+      },
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc2bc9a_d136380c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "Spurious change.",
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d90e7b38_f5e809da",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "I\u0027m afraid this will work only on 64-bit archs (where SmiValuesAre32Bits() predicate is true).\nOn 32-bit platforms the tagging will corrupt var_index value if it falls out of 31 bit range. Please write a test.\n\nPlease do the following:\n  Goto(\u0026to_name_failed) as implementation of if_index\nand add a todo \"introduce TryToName that doesn\u0027t try to compute the intptr index value\".",
+      "range": {
+        "startLine": 392,
+        "startChar": 36,
+        "endLine": 392,
+        "endChar": 61
+      },
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9343109c_740d646d",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "Please move this alias after kKindsNumber",
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c471bb3_d7b90b95",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the updated GetKeyedAccessStoreMode() already handle the proxy case?",
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f8714c3_be0baf70",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "receiver_map-\u003eIsJSProxyMap()\n\nand move the \"if\" up before line 2074.",
+      "range": {
+        "startLine": 2077,
+        "startChar": 6,
+        "endLine": 2077,
+        "endChar": 16
+      },
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0796fee6_ded1499b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "This is not necessary, the store_mode is already the STANDARD_STORE at this point.",
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a924e692_b23fe759",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "It\u0027s a StoreIC, the name is guaranteed to be an unique Name, so you can just call proceed with if_unique_name case.",
+      "revId": "bc799616b89ccf6006d3b97de8aebb3ddf9be4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

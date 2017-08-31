@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f31def75_a9353b29",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "These checks are not necessary because the Call builtin does them too.",
+      "revId": "e3353bfbd9f32fab3356516f2aad4772a96804cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52955d8a_8fd3bee7",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "Can be removed.",
+      "revId": "e3353bfbd9f32fab3356516f2aad4772a96804cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bcc4598_4e05726c",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "I guess in this case the target is expected as the receiver.",
+      "range": {
+        "startLine": 526,
+        "startChar": 29,
+        "endLine": 526,
+        "endChar": 34
+      },
+      "revId": "e3353bfbd9f32fab3356516f2aad4772a96804cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c85b7e7_f0907a68",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "This Word32Or works as | operator but not as || - it will compute both predicates and then OR the result. \nPlease generate two GotoIfs instead.",
+      "revId": "e3353bfbd9f32fab3356516f2aad4772a96804cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4d8461b_4d6e7f86",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-08-31T11:10:54Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "e3353bfbd9f32fab3356516f2aad4772a96804cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
