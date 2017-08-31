@@ -138,7 +138,7 @@ FORWARD_SHARED(bool, is_asm_js)
 #define WCM_WEAK_LINK(TYPE, NAME)                                          \
   WCM_OBJECT_OR_WEAK(WeakCell, weak_##NAME, kID_##NAME, obj->IsWeakCell(), \
                      public)                                               \
-                                                                           \
+                                                                        \
   Handle<TYPE> WasmCompiledModule::NAME() const {                          \
     return handle(TYPE::cast(weak_##NAME()->value()));                     \
   }
@@ -184,24 +184,16 @@ bool WasmTableObject::has_maximum_length() {
 
 bool WasmMemoryObject::has_maximum_pages() { return maximum_pages() >= 0; }
 
-Address WasmCompiledModule::GetEmbeddedMemStartOrNull() const {
-  return has_embedded_mem_start()
-             ? reinterpret_cast<Address>(embedded_mem_start())
-             : nullptr;
+void WasmCompiledModule::ReplaceCodeTableForTesting(std::vector<wasm::WasmCode>&& testing_table) {
+  spec_data()->code_table = std::move(testing_table);
 }
 
-Address WasmCompiledModule::GetGlobalsStartOrNull() const {
-  return has_globals_start() ? reinterpret_cast<Address>(globals_start())
-                             : nullptr;
+SpecializationData* WasmCompiledModule::spec_data() {
+  return *(reinterpret_cast<SpecializationData**>(specialization()->foreign_address()));
 }
 
-uint32_t WasmCompiledModule::GetEmbeddedMemSizeOrZero() const {
-  return has_embedded_mem_size() ? embedded_mem_size() : 0;
-}
-
-void WasmCompiledModule::ReplaceCodeTableForTesting(
-    Handle<FixedArray> testing_table) {
-  set_code_table(testing_table);
+const SpecializationData* WasmCompiledModule::spec_data() const {
+  return *(reinterpret_cast<SpecializationData**>(specialization()->foreign_address()));
 }
 
 #include "src/objects/object-macros-undef.h"

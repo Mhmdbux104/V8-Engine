@@ -25,7 +25,7 @@ int ExtractDirectCallIndex(wasm::Decoder& decoder, const byte* pc);
 // Patch* methods, then apply all changes in one step using the Apply* methods.
 class CodeSpecialization {
  public:
-  CodeSpecialization(Isolate*, Zone*);
+  CodeSpecialization(Isolate*);
   ~CodeSpecialization();
 
   // Update memory references.
@@ -46,9 +46,11 @@ class CodeSpecialization {
   bool ApplyToWholeInstance(WasmInstanceObject*,
                             ICacheFlushMode = FLUSH_ICACHE_IF_NEEDED);
   // Apply all relocations and patching to one wasm code object.
-  bool ApplyToWasmCode(Code*, ICacheFlushMode = FLUSH_ICACHE_IF_NEEDED);
+  bool ApplyToWasmCode(const WasmCode&,
+                       ICacheFlushMode = FLUSH_ICACHE_IF_NEEDED);
 
  private:
+  Isolate* isolate_;
   Address old_mem_start = 0;
   uint32_t old_mem_size = 0;
   Address new_mem_start = 0;
