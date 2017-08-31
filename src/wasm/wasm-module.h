@@ -15,6 +15,7 @@
 #include "src/parsing/preparse-data.h"
 
 #include "src/wasm/signature-map.h"
+#include "src/wasm/wasm-code.h"
 #include "src/wasm/wasm-opcodes.h"
 
 namespace v8 {
@@ -344,14 +345,14 @@ void DetachWebAssemblyMemoryBuffer(Isolate* isolate,
 WasmFunction* GetWasmFunctionForImportWrapper(Isolate* isolate,
                                               Handle<Object> target);
 
-Handle<Code> UnwrapImportWrapper(Handle<Object> import_wrapper);
+wasm::WasmCode&& UnwrapImportWrapper(Handle<Object> import_wrapper);
 
 void TableSet(ErrorThrower* thrower, Isolate* isolate,
               Handle<WasmTableObject> table, int64_t index,
               Handle<JSFunction> function);
 
 void UpdateDispatchTables(Isolate* isolate, Handle<FixedArray> dispatch_tables,
-                          int index, WasmFunction* function, Handle<Code> code);
+                          int index, WasmFunction* function, Foreign* code);
 
 //============================================================================
 //== Compilation and instantiation ===========================================
@@ -403,7 +404,7 @@ inline SharedFlag IsShared(Handle<JSArrayBuffer> buffer) {
 }
 
 void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
-                                            Handle<FixedArray> code_table);
+                                            std::vector<Code*>* code_table);
 
 // Triggered by the WasmCompileLazy builtin.
 // Walks the stack (top three frames) to determine the wasm instance involved
