@@ -1,0 +1,95 @@
+// Copyright 2017 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --type-profile
+
+const source =
+  `
+function g(a, b, c) {
+  return 'bye';
+};
+g({}, [], null);
+`;
+
+let {session, contextGroup, Protocol} = InspectorTest.start("Turn " +
+  "Profiler.startTypeProfile on and off.");
+
+InspectorTest.runAsyncTestSuite([
+  async function testTypeProfile() {
+
+    Protocol.Runtime.enable();
+    let result = await Protocol.Runtime.compileScript({
+      expression: source,
+      sourceURL: arguments.callee.name, persistScript: true
+    });
+    await Protocol.Profiler.enable();
+    await Protocol.Profiler.startTypeProfile();
+    await Protocol.Runtime.runScript({scriptId: result.result.scriptId});
+
+    let typeProfiles = await Protocol.Profiler.takeTypeProfile();
+    await session.logTypeProfile(typeProfiles.result.result[0],
+      source);
+
+    await Protocol.Profiler.stopTypeProfile();
+    await Protocol.Profiler.disable();
+    await Protocol.Runtime.disable();
+  },
+
+  async function testTypeProfileWithoutStartingItFirst()
+  {
+    Protocol.Runtime.enable();
+    let result = await Protocol.Runtime.compileScript({ expression: source,
+      sourceURL: arguments.callee.name, persistScript: true });
+    await Protocol.Runtime.runScript({ scriptId: result.result.scriptId });
+    await Protocol.Profiler.enable();
+
+    // This should return an error because type profile was never started.
+    let typeProfiles = await Protocol.Profiler.takeTypeProfile();
+    InspectorTest.logObject(typeProfiles.error.message);
+
+    await Protocol.Profiler.disable();
+    await Protocol.Runtime.disable();
+  },
+
+  async function testTypeProfileAfterStoppingIt()
+  {
+    Protocol.Runtime.enable();
+    let result = await Protocol.Runtime.compileScript({ expression: source,
+      sourceURL: arguments.callee.name, persistScript: true });
+    await Protocol.Runtime.runScript({ scriptId: result.result.scriptId });
+    await Protocol.Profiler.enable();
+    await Protocol.Profiler.startTypeProfile();
+
+    // Make sure that this turns off type profile.
+    await Protocol.Profiler.stopTypeProfile();
+
+    let typeProfiles = await Protocol.Profiler.takeTypeProfile();
+    InspectorTest.logObject(typeProfiles.error.message);
+
+    await Protocol.Profiler.disable();
+    await Protocol.Runtime.disable();
+  },
+
+  async function testTypeProfileAgain() {
+    Protocol.Runtime.enable();
+    let result = await Protocol.Runtime.compileScript({
+      expression: source,
+      sourceURL: arguments.callee.name, persistScript: true
+    });
+    await Protocol.Runtime.runScript({scriptId: result.result.scriptId});
+
+    await Protocol.Profiler.enable();
+    await Protocol.Profiler.startTypeProfile();
+
+    let typeProfiles = await Protocol.Profiler.takeTypeProfile();
+
+    // This should be empty because type profile was started after compilation.
+    await session.logTypeProfile(typeProfiles.result.result[3],
+      source);
+
+    await Protocol.Profiler.stopTypeProfile();
+    await Protocol.Profiler.disable();
+    await Protocol.Runtime.disable();
+  }
+]);
