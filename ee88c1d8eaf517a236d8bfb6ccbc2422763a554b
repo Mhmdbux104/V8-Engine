@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f7c9d1e_4fe24d02",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-31T06:53:44Z",
+      "side": 1,
+      "message": "Nit: Put this into an anonymous namespace instead of static.",
+      "revId": "ee88c1d8eaf517a236d8bfb6ccbc2422763a554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a4d48c_3a4bb999",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-31T06:53:44Z",
+      "side": 1,
+      "message": "Nit: Same here.",
+      "revId": "ee88c1d8eaf517a236d8bfb6ccbc2422763a554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c363b80b_22059436",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-08-31T06:53:44Z",
+      "side": 1,
+      "message": "Nit: Same here.",
+      "revId": "ee88c1d8eaf517a236d8bfb6ccbc2422763a554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
