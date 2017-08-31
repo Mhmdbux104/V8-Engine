@@ -5,7 +5,9 @@
 #ifndef V8_TRAP_HANDLER_H_
 #define V8_TRAP_HANDLER_H_
 
+#if V8_OS_LINUX
 #include <signal.h>
+#endif
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -83,7 +85,7 @@ inline void ClearThreadInWasm() {
   }
 }
 
-bool RegisterDefaultSignalHandler();
+bool RegisterDefaultTrapHandler();
 
 #if V8_OS_LINUX
 bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context);
