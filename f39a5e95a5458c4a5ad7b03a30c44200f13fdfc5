@@ -16,6 +16,24 @@
       "revId": "f39a5e95a5458c4a5ad7b03a30c44200f13fdfc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5bb574_3299bb87",
+        "filename": "src/builtins/builtins-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-31T07:59:24Z",
+      "side": 1,
+      "message": "Yes. This changes that. I don\u0027t think the assumption that embedders will avoid exceptions holds, and we have had issues because of that in the past.",
+      "parentUuid": "ba57724e_84900883",
+      "revId": "f39a5e95a5458c4a5ad7b03a30c44200f13fdfc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
