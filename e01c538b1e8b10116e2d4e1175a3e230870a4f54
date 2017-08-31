@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7158b21e_16742a73",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-31T11:17:12Z",
+      "side": 1,
+      "message": "Not sure, currently we don\u0027t have any other OperandType class in V8. Happy to add the \"interpreter::\" prefix to OperantType explicitly. Just let me know if you\u0027d prefer that.",
+      "parentUuid": "8a496b78_d1b96953",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "e01c538b1e8b10116e2d4e1175a3e230870a4f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8374919d_5b5d1d48",
         "filename": "src/compiler/bytecode-analysis.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-31T11:09:52Z",
       "side": 1,
       "message": "why no using for these?",
+      "range": {
+        "startLine": 79,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "e01c538b1e8b10116e2d4e1175a3e230870a4f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2f3025c_4dbb39c9",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-31T11:17:12Z",
+      "side": 1,
+      "message": "My super-scientific approach to this was \"has \u003c\u003d 3 uses, add the prefix, otherwise add using directive\".",
+      "parentUuid": "8374919d_5b5d1d48",
       "range": {
         "startLine": 79,
         "startChar": 28,
