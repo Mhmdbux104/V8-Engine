@@ -1358,6 +1358,14 @@ const Operator* CommonOperatorBuilder::TailCall(
   return new (zone()) TailCallOperator(descriptor);
 }
 
+const Operator* CommonOperatorBuilder::Tuple(int arity) {
+  return new (zone()) Operator1<int>(  // --
+      IrOpcode::kTuple,                // opcode
+      Operator::kPure,                 // flags
+      "Tuple",                         // name
+      arity, 0, 0, arity, 0, 0,        // counts
+      arity);                          // parameter
+}
 
 const Operator* CommonOperatorBuilder::Projection(size_t index) {
   switch (index) {
