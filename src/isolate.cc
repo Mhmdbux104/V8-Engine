@@ -667,13 +667,12 @@ class CaptureStackTraceHelper {
       const FrameSummary::JavaScriptFrameSummary& summ) {
     int code_offset;
     Handle<ByteArray> source_position_table;
-    Object* maybe_cache;
     Handle<UnseededNumberDictionary> cache;
     if (!FLAG_optimize_for_size) {
       code_offset = summ.code_offset();
       source_position_table =
           handle(summ.abstract_code()->source_position_table(), isolate_);
-      maybe_cache = summ.abstract_code()->stack_frame_cache();
+      Object* maybe_cache = summ.abstract_code()->stack_frame_cache();
       if (maybe_cache->IsUnseededNumberDictionary()) {
         cache = handle(UnseededNumberDictionary::cast(maybe_cache));
       } else {
@@ -711,7 +710,7 @@ class CaptureStackTraceHelper {
     frame->set_is_wasm(false);
     if (!FLAG_optimize_for_size) {
       auto new_cache = UnseededNumberDictionary::Set(cache, code_offset, frame);
-      if (*new_cache != *cache || !maybe_cache->IsUnseededNumberDictionary()) {
+      if (*new_cache != *cache || !cache->IsUnseededNumberDictionary()) {
         AbstractCode::SetStackFrameCache(summ.abstract_code(), new_cache);
       }
     }
