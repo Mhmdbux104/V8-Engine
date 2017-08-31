@@ -854,6 +854,15 @@ Type* Typer::Visitor::TypeCallWithCallerSavedRegisters(Node* node) {
   UNREACHABLE();
 }
 
+Type* Typer::Visitor::TypeTuple(Node* node) {
+  int const arity = node->op()->ValueInputCount();
+  Type** const types = zone()->NewArray<Type*>(arity);
+  for (int i = 0; i < arity; ++i) {
+    types[i] = Operand(node, i);
+  }
+  return Type::Tuple(arity, types, zone());
+}
+
 Type* Typer::Visitor::TypeProjection(Node* node) {
   Type* const type = Operand(node, 0);
   if (type->Is(Type::None())) return Type::None();
@@ -1672,6 +1681,9 @@ Type* Typer::Visitor::TypeJSConvertReceiver(Node* node) {
   return Type::Receiver();
 }
 
+Type* Typer::Visitor::TypeJSForInEnumerate(Node* node) {
+  return Type::OtherInternal();
+}
 
 Type* Typer::Visitor::TypeJSForInNext(Node* node) {
   return Type::Union(Type::String(), Type::Undefined(), zone());
@@ -1864,10 +1876,6 @@ Type* Typer::Visitor::TypeCheckMaps(Node* node) {
 
 Type* Typer::Visitor::TypeCompareMaps(Node* node) { return Type::Boolean(); }
 
-Type* Typer::Visitor::TypeCheckMapValue(Node* node) {
-  UNREACHABLE();
-}
-
 Type* Typer::Visitor::TypeCheckNumber(Node* node) {
   return typer_->operation_typer_.CheckNumber(Operand(node, 0));
 }
@@ -1914,6 +1922,10 @@ Type* Typer::Visitor::TypeConvertTaggedHoleToUndefined(Node* node) {
 
 Type* Typer::Visitor::TypeAllocate(Node* node) {
   return AllocateTypeOf(node->op());
+}
+
+Type* Typer::Visitor::TypeLoadFieldByIndex(Node* node) {
+  return Type::NonInternal();
 }
 
 Type* Typer::Visitor::TypeLoadField(Node* node) {

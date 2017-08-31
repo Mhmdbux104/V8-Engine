@@ -395,6 +395,7 @@ class V8_EXPORT_PRIVATE CommonOperatorBuilder final
   const Operator* CallWithCallerSavedRegisters(
       const CallDescriptor* descriptor);
   const Operator* TailCall(const CallDescriptor* descriptor);
+  const Operator* Tuple(int arity);
   const Operator* Projection(size_t index);
   const Operator* Retain();
   const Operator* MapGuard(ZoneHandleSet<Map> maps);

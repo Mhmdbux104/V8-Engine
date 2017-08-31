@@ -60,6 +60,8 @@ Reduction CommonOperatorReducer::Reduce(Node* node) {
       return ReduceEffectPhi(node);
     case IrOpcode::kPhi:
       return ReducePhi(node);
+    case IrOpcode::kProjection:
+      return ReduceProjection(node);
     case IrOpcode::kReturn:
       return ReduceReturn(node);
     case IrOpcode::kSelect:
@@ -282,6 +284,18 @@ Reduction CommonOperatorReducer::ReducePhi(Node* node) {
   // We might now be able to further reduce the {merge} node.
   Revisit(merge);
   return Replace(value);
+}
+
+Reduction CommonOperatorReducer::ReduceProjection(Node* node) {
+  DCHECK_EQ(IrOpcode::kProjection, node->opcode());
+  Node* tuple = node->InputAt(0);
+  if (tuple->opcode() == IrOpcode::kTuple) {
+    int const index = static_cast<int>(ProjectionIndexOf(node->op()));
+    DCHECK_LT(index, tuple->InputCount());
+    Node* value = tuple->InputAt(index);
+    return Replace(value);
+  }
+  return NoChange();
 }
 
 Reduction CommonOperatorReducer::ReduceReturn(Node* node) {
