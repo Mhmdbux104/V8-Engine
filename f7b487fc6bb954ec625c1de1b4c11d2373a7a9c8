@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00cbdd80_b0636370",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-31T13:13:00Z",
+      "side": 1,
+      "message": "nit: This part of the comment is outdated.",
+      "range": {
+        "startLine": 870,
+        "startChar": 51,
+        "endLine": 870,
+        "endChar": 58
+      },
+      "revId": "f7b487fc6bb954ec625c1de1b4c11d2373a7a9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a99fe4f_2f3bd371",
+        "filename": "src/compiler/arm/instruction-selector-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-31T13:13:00Z",
+      "side": 1,
+      "message": "nit: This part of comment is outdated.",
+      "range": {
+        "startLine": 877,
+        "startChar": 46,
+        "endLine": 877,
+        "endChar": 54
+      },
+      "revId": "f7b487fc6bb954ec625c1de1b4c11d2373a7a9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
