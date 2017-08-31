@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba57724e_84900883",
+        "filename": "src/builtins/builtins-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-08-31T07:46:53Z",
+      "side": 1,
+      "message": "My understanding was that console methods were supposed to be exception-free. Wouldn\u0027t this change that?\n\nSee https://codereview.chromium.org/2838143002.",
+      "revId": "f39a5e95a5458c4a5ad7b03a30c44200f13fdfc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
