@@ -119,9 +119,9 @@ Handle<Code> CodeGenerator::MakeCodeEpilogue(TurboAssembler* tasm,
   Code::Flags flags = info->code_flags();
   tasm->GetCode(isolate, &desc);
   if (eh_frame_writer) eh_frame_writer->GetEhFrame(&desc);
-
-  Handle<Code> code = isolate->factory()->NewCode(
-      desc, flags, self_reference, false, info->prologue_offset());
+  Handle<Code> code;
+  code = isolate->factory()->NewCode(desc, flags, self_reference, false,
+                                     info->prologue_offset());
   isolate->counters()->total_compiled_code_size()->Increment(
       code->instruction_size());
   return code;
