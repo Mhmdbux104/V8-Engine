@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "71975966_3ca4dd9e",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-31T11:19:55Z",
+      "side": 1,
+      "message": "No strong opinion, any failures if we add another OperandType will be sufficiently obvious that it shouldn\u0027t cause trouble. Up to you.",
+      "parentUuid": "7158b21e_16742a73",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "e01c538b1e8b10116e2d4e1175a3e230870a4f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8374919d_5b5d1d48",
         "filename": "src/compiler/bytecode-analysis.cc",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "e01c538b1e8b10116e2d4e1175a3e230870a4f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716b4753_e791c277",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-08-31T11:19:55Z",
+      "side": 1,
+      "message": "Can\u0027t argue with science.",
+      "parentUuid": "b2f3025c_4dbb39c9",
+      "range": {
+        "startLine": 79,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "e01c538b1e8b10116e2d4e1175a3e230870a4f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
