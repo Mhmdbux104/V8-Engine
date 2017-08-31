@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45c6712f_d911a2b5",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-08-31T13:10:07Z",
+      "side": 1,
+      "message": "What if we do have an \"arguments\" variable that happens to be set to undefined or is not yet initialized? We would overwrite it materialized arguments, right?\n\nIf we merge MaterializeArgumentsObject with MaterializeStackLocals, we could detect this case and avoid it. WDYT?\n\nAlso, test case for this? :)",
+      "range": {
+        "startLine": 238,
+        "startChar": 41,
+        "endLine": 238,
+        "endChar": 52
+      },
+      "revId": "aa19b39cbdfa1b7efae78be8c15367fdc1d92844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
