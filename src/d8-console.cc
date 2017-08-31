@@ -14,16 +14,11 @@ void WriteToFile(FILE* file, Isolate* isolate,
     HandleScope handle_scope(isolate);
     if (i != 0) fprintf(file, " ");
 
-    // Explicitly catch potential exceptions in toString().
-    v8::TryCatch try_catch(isolate);
     Local<Value> arg = args[i];
     Local<String> str_obj;
 
     if (arg->IsSymbol()) arg = Local<Symbol>::Cast(arg)->Name();
-    if (!arg->ToString(isolate->GetCurrentContext()).ToLocal(&str_obj)) {
-      Shell::ReportException(isolate, &try_catch);
-      return;
-    }
+    if (!arg->ToString(isolate->GetCurrentContext()).ToLocal(&str_obj)) return;
 
     v8::String::Utf8Value str(isolate, str_obj);
     int n = static_cast<int>(fwrite(*str, sizeof(**str), str.length(), file));
