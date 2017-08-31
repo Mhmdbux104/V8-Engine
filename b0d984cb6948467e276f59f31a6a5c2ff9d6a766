@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d445afef_1f5c0ab6",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-08-31T12:51:32Z",
+      "side": 0,
+      "message": "Haha, misleading/wrong comment is best comment. Thanks for getting rid of this!",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 8
+      },
+      "revId": "b0d984cb6948467e276f59f31a6a5c2ff9d6a766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "802bf02e_a1bc7c54",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 2
