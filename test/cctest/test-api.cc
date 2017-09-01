@@ -27124,3 +27124,29 @@ TEST(PrimitiveArray) {
   CHECK(array->Get(3)->IsBoolean());
   CHECK(array->Get(4)->IsNull());
 }
+
+static void DebugEventInObserver(const v8::Debug::EventDetails& event_details) {
+  v8::DebugEvent event = event_details.GetEvent();
+  if (event != v8::Break) return;
+  Local<Object> exec_state = event_details.GetExecutionState();
+  Local<Value> break_id = exec_state->Get(v8_str("break_id"));
+  CompileRun("function f(id) { new FrameDetails(id, 0); }");
+  Local<Function> fun =
+      Local<Function>::Cast(CcTest::global()->Get(v8_str("f"))->ToObject());
+  fun->Call(CcTest::global(), 1, &break_id);
+}
+
+TEST(Regress385349) {
+  v8::Isolate* isolate = CcTest::isolate();
+  HandleScope handle_scope(isolate);
+  isolate->SetMicrotasksPolicy(v8::MicrotasksPolicy::kExplicit);
+  Local<Context> context = Context::New(isolate);
+  v8::Debug::SetDebugEventListener(isolate, DebugEventInObserver);
+  {
+    Context::Scope context_scope(context);
+    CompileRun("Promise.resolve().then(function () { debugger; });");
+  }
+  isolate->RunMicrotasks();
+  isolate->SetMicrotasksPolicy(v8::MicrotasksPolicy::kAuto);
+  v8::Debug::SetDebugEventListener(isolate, NULL);
+}
