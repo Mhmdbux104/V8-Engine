@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e55b34f_e45243ba",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2460,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-01T14:34:27Z",
+      "side": 1,
+      "message": "SmiGreaterThan",
+      "revId": "30bf612ae41f03a885b0c44c2fb89c92816cd525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
