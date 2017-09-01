@@ -93,6 +93,30 @@
       "revId": "4725494185841819dd1c13bba7b7390ed895e67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dacd98ac_987b1a46",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1122985
+      },
+      "writtenOn": "2017-09-01T13:34:46Z",
+      "side": 1,
+      "message": "OK, we can change it if clang\u0027s -Wheader-hygiene flag complains.",
+      "parentUuid": "da860483_01dd44c3",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "4725494185841819dd1c13bba7b7390ed895e67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
