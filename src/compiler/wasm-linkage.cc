@@ -272,9 +272,11 @@ static base::LazyInstance<Allocator, ReturnRegistersCreateTrait>::type
     return_registers = LAZY_INSTANCE_INITIALIZER;
 
 // General code uses the above configuration data.
-CallDescriptor* GetWasmCallDescriptor(Zone* zone, wasm::FunctionSig* fsig) {
+CallDescriptor* GetWasmCallDescriptor(Zone* zone, wasm::FunctionSig* fsig,
+                                      bool can_tail_call) {
+  // The '+ 1' here is to accomodate the context address on the stack.
   LocationSignature::Builder locations(zone, fsig->return_count(),
-                                       fsig->parameter_count());
+                                       fsig->parameter_count() + 1);
 
   Allocator rets = return_registers.Get();
 
@@ -294,12 +296,20 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, wasm::FunctionSig* fsig) {
     locations.AddParam(params.Next(param));
   }
 
+  // Add parameter for the context address.
+  locations.AddParam(params.Next(MachineType::PointerRepresentation()));
+
   const RegList kCalleeSaveRegisters = 0;
   const RegList kCalleeSaveFPRegisters = 0;
 
   // The target for wasm calls is always a code object.
   MachineType target_type = MachineType::AnyTagged();
   LinkageLocation target_loc = LinkageLocation::ForAnyRegister(target_type);
+
+  CallDescriptor::Flags flags = CallDescriptor::kUseNativeStack;
+  if (can_tail_call) {
+    flags |= CallDescriptor::kSupportsTailCalls;
+  }
 
   return new (zone) CallDescriptor(       // --
       CallDescriptor::kCallCodeObject,    // kind
@@ -310,7 +320,7 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, wasm::FunctionSig* fsig) {
       compiler::Operator::kNoProperties,  // properties
       kCalleeSaveRegisters,               // callee-saved registers
       kCalleeSaveFPRegisters,             // callee-saved fp regs
-      CallDescriptor::kUseNativeStack,    // flags
+      flags,                              // flags
       "wasm-call");
 }
 
