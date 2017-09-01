@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "dadd026b_90c06cee",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2795,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-01T09:58:34Z",
+      "side": 1,
+      "message": "I did not realize until later that index is tagged.",
+      "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7a77a30_d80791da",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-01T09:58:34Z",
+      "side": 1,
+      "message": "Please use (kPointerSizeLog2 - kSmiTagSize) for documentation purposes (here and below).",
+      "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd8922aa_3f3db907",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 6
@@ -19,6 +53,23 @@
         "endLine": 1480,
         "endChar": 0
       },
+      "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60a70405_a7f9b931",
+        "filename": "src/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-01T09:58:34Z",
+      "side": 1,
+      "message": "STATIC_ASSERT the OR-ability you explained in prose above.",
       "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
