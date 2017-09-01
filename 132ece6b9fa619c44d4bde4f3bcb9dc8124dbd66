@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "824703d7_72f7ae06",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-01T10:15:34Z",
+      "side": 1,
+      "message": "We could also move these two functions inside FrameArrayBuilder, they\u0027re not used anywhere else.",
+      "revId": "132ece6b9fa619c44d4bde4f3bcb9dc8124dbd66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5dd7c14_881a684d",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-01T10:15:34Z",
+      "side": 1,
+      "message": "Nit: !full() might make this fit on one line.",
+      "revId": "132ece6b9fa619c44d4bde4f3bcb9dc8124dbd66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
