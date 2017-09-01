@@ -3510,7 +3510,6 @@ void Isolate::RunMicrotasksInternal() {
         void* data = v8::ToCData<void*>(callback_info->data());
         callback(data);
       } else {
-        SaveContext save(this);
         Context* context;
         if (microtask->IsJSFunction()) {
           context = Handle<JSFunction>::cast(microtask)->context();
