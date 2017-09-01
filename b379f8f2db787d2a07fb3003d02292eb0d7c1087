@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e76d9fcf_3dbad189",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2900,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-01T15:32:46Z",
+      "side": 1,
+      "message": "No. iirc TryCatch::Reset will simply allow one to continue execution in the same TryCatch block.",
+      "parentUuid": "655936b0_0ac12052",
+      "range": {
+        "startLine": 2900,
+        "startChar": 4,
+        "endLine": 2900,
+        "endChar": 31
+      },
+      "revId": "b379f8f2db787d2a07fb3003d02292eb0d7c1087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d3a2cf5_2912505e",
         "filename": "src/d8.cc",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-08-30T11:04:00Z",
       "side": 1,
       "message": "Why do you pass in this value as a lambda and not just as a value?",
+      "revId": "b379f8f2db787d2a07fb3003d02292eb0d7c1087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a89bdf5_9b1fcd4a",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2912,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-01T15:32:46Z",
+      "side": 1,
+      "message": "because Shell::IsWaitUntilDone needs to be called on every iteration. Otherwise some test just times out waiting for work.",
+      "parentUuid": "8d3a2cf5_2912505e",
       "revId": "b379f8f2db787d2a07fb3003d02292eb0d7c1087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
