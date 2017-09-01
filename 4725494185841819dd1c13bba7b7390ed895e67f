@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dd8c368_ed9a9805",
+        "filename": "test/cctest/wasm/test-run-wasm-64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1122985
+      },
+      "writtenOn": "2017-09-01T13:27:06Z",
+      "side": 1,
+      "message": "Strange- should this be reported somewhere?",
+      "range": {
+        "startLine": 1676,
+        "startChar": 3,
+        "endLine": 1676,
+        "endChar": 29
+      },
+      "revId": "4725494185841819dd1c13bba7b7390ed895e67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8563758b_62290ef2",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1122985
+      },
+      "writtenOn": "2017-09-01T13:27:06Z",
+      "side": 1,
+      "message": "Will these \"using\" statements cause trouble?  Can we use explicit namespaces at the use-sites instead?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "4725494185841819dd1c13bba7b7390ed895e67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
