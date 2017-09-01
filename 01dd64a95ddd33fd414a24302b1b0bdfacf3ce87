@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8922aa_3f3db907",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-01T08:54:08Z",
+      "side": 1,
+      "message": "Can\u0027t this live in a separate function? The way it is now it looks like JSLoadProperty is mainly about for-in.",
+      "range": {
+        "startLine": 1426,
+        "startChar": 2,
+        "endLine": 1480,
+        "endChar": 0
+      },
+      "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
