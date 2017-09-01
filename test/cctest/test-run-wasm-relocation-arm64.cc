@@ -19,9 +19,9 @@
 #include "test/cctest/compiler/c-signature.h"
 #include "test/cctest/compiler/call-tester.h"
 
-using namespace v8::base;
-using namespace v8::internal;
-using namespace v8::internal::compiler;
+namespace v8 {
+namespace internal {
+namespace wasm {
 
 #define __ masm.
 
@@ -131,3 +131,7 @@ TEST(WasmRelocationArm64MemorySizeReference) {
 }
 
 #undef __
+
+}  // namespace wasm
+}  // namespace internal
+}  // namespace v8
