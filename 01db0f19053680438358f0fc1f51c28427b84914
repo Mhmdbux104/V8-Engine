@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1be8c246_766a119a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2878,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "yes, correct.",
+      "parentUuid": "aead8e64_695ded35",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d61395a_77340687",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "d61e7281_80851135",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2893,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "I agree. It\u0027s done in the next patch set.",
+      "parentUuid": "8d61395a_77340687",
+      "range": {
+        "startLine": 2893,
+        "startChar": 28,
+        "endLine": 2893,
+        "endChar": 37
+      },
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5d5a367_7966e6b2",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "01db0f19053680438358f0fc1f51c28427b84914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fba8469_28669a95",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d5a367_7966e6b2",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "3993dd69_0a883dd1",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "I removed this because now total_locals() does not include mem_size and mem_start.",
+      "parentUuid": "bcc426a8_d25e913b",
+      "range": {
+        "startLine": 286,
+        "startChar": 11,
+        "endLine": 286,
+        "endChar": 14
+      },
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b4f1ed1_55edccf6",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 2
@@ -96,6 +180,24 @@
       "revId": "01db0f19053680438358f0fc1f51c28427b84914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eeb09ba_5af36bb9",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b4f1ed1_55edccf6",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "b8311e81_facf6cdd",
+        "filename": "test/cctest/wasm/test-wasm-breakpoints.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92c5cd92_54e3a4ae",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f68b9c48_7e081eb0",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 2
@@ -130,6 +250,24 @@
       "revId": "01db0f19053680438358f0fc1f51c28427b84914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa311312_6118ed08",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68b9c48_7e081eb0",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "8176ca39_0becd667",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6d29c1_2044eb42",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe0af5a2_ff2c689b",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 2
@@ -164,6 +320,24 @@
       "revId": "01db0f19053680438358f0fc1f51c28427b84914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7a48bb_ac5cc938",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe0af5a2_ff2c689b",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "d0c525ac_5014424c",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0110902_fad45925",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df87bdf1_2fc148b8",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 2
@@ -198,6 +390,24 @@
       "revId": "01db0f19053680438358f0fc1f51c28427b84914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b54b97fb_39596bd8",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2740,
+      "author": {
+        "id": 1229013
+      },
+      "writtenOn": "2017-09-01T11:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df87bdf1_2fc148b8",
+      "revId": "01db0f19053680438358f0fc1f51c28427b84914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
