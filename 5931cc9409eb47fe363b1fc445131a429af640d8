@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dd47606_5fe3bb59",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-01T23:00:00Z",
+      "side": 1,
+      "message": "What\u0027s this change good for? I see no change in behavior below (proxies are skipped before anything interesting happens), only reshuffled conditions.",
+      "range": {
+        "startLine": 2288,
+        "startChar": 24,
+        "endLine": 2288,
+        "endChar": 36
+      },
+      "revId": "5931cc9409eb47fe363b1fc445131a429af640d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5d419c_fea93818",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-01T23:00:00Z",
+      "side": 1,
+      "message": "Putting this branch here means that a StoreIC that only sees Proxy receivers will forever remain in Uninitialized state. I don\u0027t think that\u0027s intended? Going to the runtime for Proxies here is perfectly fine; the IC will be transitioned to monomorphic state with Proxy handler there.\n\nI\u0027ll undo the change here (as part of removing {language_mode} awareness of this stub).",
+      "range": {
+        "startLine": 1030,
+        "startChar": 2,
+        "endLine": 1030,
+        "endChar": 78
+      },
+      "revId": "5931cc9409eb47fe363b1fc445131a429af640d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
