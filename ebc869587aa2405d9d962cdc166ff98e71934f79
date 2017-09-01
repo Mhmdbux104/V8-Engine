@@ -16,6 +16,24 @@
       "revId": "ebc869587aa2405d9d962cdc166ff98e71934f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f31fd253_236e400d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-01T10:52:40Z",
+      "side": 1,
+      "message": "Not sure I find \u0027TryGetXToInt\u0027 clearer than \u0027TryGetXValue\u0027. Both are pretty unwieldy TBH :)",
+      "parentUuid": "98e86d52_5329f25f",
+      "revId": "ebc869587aa2405d9d962cdc166ff98e71934f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
