@@ -1983,6 +1983,7 @@ void BytecodeGraphBuilder::BuildBinaryOp(const Operator* op) {
   FeedbackSlot slot = feedback_vector()->ToSlot(
       bytecode_iterator().GetIndexOperand(kBinaryOperationHintIndex));
   if (Node* simplified = TryBuildSimplifiedBinaryOp(op, left, right, slot)) {
+    if (environment() == nullptr) return;
     node = simplified;
   } else {
     node = NewNode(op, left, right);
@@ -2071,6 +2072,7 @@ void BytecodeGraphBuilder::BuildBinaryOpWithImmediate(const Operator* op) {
   FeedbackSlot slot = feedback_vector()->ToSlot(
       bytecode_iterator().GetIndexOperand(kBinaryOperationSmiHintIndex));
   if (Node* simplified = TryBuildSimplifiedBinaryOp(op, left, right, slot)) {
+    if (environment() == nullptr) return;
     node = simplified;
   } else {
     node = NewNode(op, left, right);
@@ -2136,6 +2138,7 @@ void BytecodeGraphBuilder::VisitInc() {
   FeedbackSlot slot = feedback_vector()->ToSlot(
       bytecode_iterator().GetIndexOperand(kCountOperationHintIndex));
   if (Node* simplified = TryBuildSimplifiedBinaryOp(op, left, right, slot)) {
+    if (environment() == nullptr) return;
     node = simplified;
   } else {
     node = NewNode(op, left, right);
@@ -2154,6 +2157,7 @@ void BytecodeGraphBuilder::VisitDec() {
   FeedbackSlot slot = feedback_vector()->ToSlot(
       bytecode_iterator().GetIndexOperand(kCountOperationHintIndex));
   if (Node* simplified = TryBuildSimplifiedBinaryOp(op, left, right, slot)) {
+    if (environment() == nullptr) return;
     node = simplified;
   } else {
     node = NewNode(op, left, right);
@@ -2216,6 +2220,7 @@ void BytecodeGraphBuilder::BuildCompareOp(const Operator* op) {
   FeedbackSlot slot = feedback_vector()->ToSlot(slot_index);
   Node* node = nullptr;
   if (Node* simplified = TryBuildSimplifiedBinaryOp(op, left, right, slot)) {
+    if (environment() == nullptr) return;
     node = simplified;
   } else {
     node = NewNode(op, left, right);
