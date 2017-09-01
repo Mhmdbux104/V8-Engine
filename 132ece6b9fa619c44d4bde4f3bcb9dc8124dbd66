@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d714c341_05c6cfdf",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-09-01T10:34:15Z",
+      "side": 1,
+      "message": "Done. (although the GetStackTraceLimit is called from outside).",
+      "parentUuid": "824703d7_72f7ae06",
+      "revId": "132ece6b9fa619c44d4bde4f3bcb9dc8124dbd66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5dd7c14_881a684d",
         "filename": "src/isolate.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "132ece6b9fa619c44d4bde4f3bcb9dc8124dbd66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f615fa4_f314f60f",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-09-01T10:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5dd7c14_881a684d",
+      "revId": "132ece6b9fa619c44d4bde4f3bcb9dc8124dbd66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
