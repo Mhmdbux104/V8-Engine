@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8b07cdf_93bb74a0",
+        "filename": "test/cctest/wasm/test-run-wasm-64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-01T13:32:10Z",
+      "side": 1,
+      "message": "Yes, I will try to find out where.",
+      "parentUuid": "0dd8c368_ed9a9805",
+      "range": {
+        "startLine": 1676,
+        "startChar": 3,
+        "endLine": 1676,
+        "endChar": 29
+      },
+      "revId": "4725494185841819dd1c13bba7b7390ed895e67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8563758b_62290ef2",
         "filename": "test/cctest/wasm/wasm-run-utils.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "4725494185841819dd1c13bba7b7390ed895e67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da860483_01dd44c3",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-01T13:32:10Z",
+      "side": 1,
+      "message": "I thought about that. I don\u0027t think they will cause trouble, except if we want to introduce our own types with that name in the wasm namespace.\nIf it ever causes trouble, we could of course also just use the explicit namespace at each use, but for the moment it\u0027s easier to have these using statements here.\nAFAIK they are not forbidden by the style guide.",
+      "parentUuid": "8563758b_62290ef2",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "4725494185841819dd1c13bba7b7390ed895e67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
