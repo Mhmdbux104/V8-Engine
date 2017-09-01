@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38cd9317_64945bf8",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-09-01T08:56:40Z",
+      "side": 1,
+      "message": "Good catch, but can we have this in a separate CL for clean history?",
+      "revId": "53ec7117101a0dbc8ea06d4fba9794c2531fca1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
