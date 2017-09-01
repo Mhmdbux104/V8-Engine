@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb170429_ca278eb6",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-01T06:24:38Z",
+      "side": 1,
+      "message": "why can\u0027t we make this part of MaterializeStackLocals? We already pass in local_function there.",
+      "range": {
+        "startLine": 161,
+        "startChar": 11,
+        "endLine": 161,
+        "endChar": 32
+      },
+      "revId": "de337eee8006340c63d5b6ef3b7d96fd8b126d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
