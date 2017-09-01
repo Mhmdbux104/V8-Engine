@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "87e2a0ad_a612703e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2795,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-01T10:49:30Z",
+      "side": 1,
+      "message": "It\u0027s not, it\u0027s Word32, see simplified-lowering.cc",
+      "parentUuid": "dadd026b_90c06cee",
+      "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7a77a30_d80791da",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2017-09-01T09:58:34Z",
       "side": 1,
       "message": "Please use (kPointerSizeLog2 - kSmiTagSize) for documentation purposes (here and below).",
+      "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "859bb460_7e35d323",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-01T10:49:30Z",
+      "side": 1,
+      "message": "This is not the Smi tagging, but rather the double field bit checked above.",
+      "parentUuid": "f7a77a30_d80791da",
       "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -73,6 +109,24 @@
       "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e28b9a_eebb5fd3",
+        "filename": "src/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-01T10:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60a70405_a7f9b931",
+      "revId": "01dd64a95ddd33fd414a24302b1b0bdfacf3ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
