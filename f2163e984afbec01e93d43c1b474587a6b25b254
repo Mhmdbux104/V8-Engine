@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8d6d5a7_7ac208fe",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-01T11:46:22Z",
+      "side": 1,
+      "message": "This change seems unrelated and I\u0027d prefer not to land it.",
+      "revId": "f2163e984afbec01e93d43c1b474587a6b25b254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
