@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98e86d52_5329f25f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-01T10:33:38Z",
+      "side": 1,
+      "message": "How about TryGetIntPtrOrSmiConstantToInt ?",
+      "revId": "ebc869587aa2405d9d962cdc166ff98e71934f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
