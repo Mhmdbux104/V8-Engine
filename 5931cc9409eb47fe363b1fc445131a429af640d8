@@ -45,6 +45,30 @@
       "revId": "5931cc9409eb47fe363b1fc445131a429af640d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "329b07e5_92cfe81e",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-02T11:22:33Z",
+      "side": 1,
+      "message": "Ouch! Thank you!",
+      "parentUuid": "fe5d419c_fea93818",
+      "range": {
+        "startLine": 1030,
+        "startChar": 2,
+        "endLine": 1030,
+        "endChar": 78
+      },
+      "revId": "5931cc9409eb47fe363b1fc445131a429af640d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
