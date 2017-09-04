@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b8f5d96_9e5872d9",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-04T05:02:21Z",
+      "side": 1,
+      "message": "Why is this not Code*?",
+      "range": {
+        "startLine": 150,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c52ecee_53842f5c",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-04T05:02:21Z",
+      "side": 1,
+      "message": "I think this should be fixed in the BuiltinSerializer. If chunk sizes during serialization does not matter since we deserialize out of order, we should not track them there.",
+      "range": {
+        "startLine": 97,
+        "startChar": 53,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93ef88c_4d3f26b3",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-04T05:02:21Z",
+      "side": 1,
+      "message": "I wonder whether it is not simpler to just allocate builtins one by one, like we do for maps, when we reserve. Unless that is a lot slower, which I can\u0027t imagine in the end, when we just eagerly deserialize a few builtins.\n\nThen again, maybe we should rethink this: why not just have the StartupSerializer serialize all eager builtins while it iterates the builtins list, and only serialize lazy ones in the BuiltinSerializer?",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 61
+      },
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c07b3a6_0ce1b953",
+        "filename": "src/snapshot/builtin-deserializer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-04T05:02:21Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to forward-declare for a friend class.",
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
