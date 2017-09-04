@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "136a3345_f10f1db6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1227798
+      },
+      "writtenOn": "2017-09-04T10:52:39Z",
+      "side": 1,
+      "message": "Citing Igor: \"these modifications ensure that we get to the UpdateStoreElement() below which will create a proper handler for the proxy case and configure the feedback slot\"",
+      "parentUuid": "8dd47606_5fe3bb59",
+      "range": {
+        "startLine": 2288,
+        "startChar": 24,
+        "endLine": 2288,
+        "endChar": 36
+      },
+      "revId": "5931cc9409eb47fe363b1fc445131a429af640d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe5d419c_fea93818",
         "filename": "src/ic/keyed-store-generic.cc",
         "patchSetId": 4
