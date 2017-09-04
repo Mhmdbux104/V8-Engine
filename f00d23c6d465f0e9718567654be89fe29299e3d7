@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9df24aa8_0ec4aac0",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-04T13:52:38Z",
+      "side": 1,
+      "message": "nit: Lets move the #undef\u0027s into the namespace (i.e. three lines up), just to be in sync with the rest of the codebase and have the #undef\u0027s \"at the same scoping level\" as the #define\u0027s above.",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 19
+      },
+      "revId": "f00d23c6d465f0e9718567654be89fe29299e3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
