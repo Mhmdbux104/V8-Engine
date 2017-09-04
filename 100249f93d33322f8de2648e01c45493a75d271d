@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "dc9cca29_00bd2f01",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T09:55:54Z",
+      "side": 1,
+      "message": "I\u0027ll leave this as part of the Allocation refactoring. I hope that will clean up issues around allocations and reservations nicely. Added a TODO.",
+      "parentUuid": "8f3f48da_99f053ac",
+      "range": {
+        "startLine": 97,
+        "startChar": 53,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f93ef88c_4d3f26b3",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 3
@@ -167,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "6b9e51f8_43e02b9e",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T09:55:54Z",
+      "side": 1,
+      "message": "I simplified this a bit to avoid messing around with chunk-size issues in builtin-deserializer by simply creating one reservation per builtin and letting Heap handle the actual distribution over chunks.",
+      "parentUuid": "fd69b540_194cc371",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 61
+      },
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c07b3a6_0ce1b953",
         "filename": "src/snapshot/builtin-deserializer.h",
         "patchSetId": 3
@@ -199,6 +247,24 @@
       "revId": "100249f93d33322f8de2648e01c45493a75d271d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e8a6eb9_2e527a3f",
+        "filename": "src/snapshot/builtin-deserializer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T09:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "337df209_d909b958",
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
