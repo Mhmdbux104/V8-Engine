@@ -37,20 +37,16 @@ STATIC_ASSERT(kTicksWhenNotEnoughTypeInfo < 256);
 // The number of ticks required for optimizing a function increases with
 // the size of the bytecode. This is in addition to the
 // kProfilerTicksBeforeOptimization required for any function.
-static const int kCodeSizeAllowancePerTick =
-    50 * interpreter::Interpreter::kCodeSizeMultiplier;
+static const int kCodeSizeAllowancePerTick = 1200;
 
 // Maximum size in bytes of generate code for a function to allow OSR.
-static const int kOSRCodeSizeAllowanceBase =
-    10 * interpreter::Interpreter::kCodeSizeMultiplier;
+static const int kOSRCodeSizeAllowanceBase = 240;
 
-static const int kOSRCodeSizeAllowancePerTick =
-    2 * interpreter::Interpreter::kCodeSizeMultiplier;
+static const int kOSRCodeSizeAllowancePerTick = 48;
 
 // Maximum size in bytes of generated code for a function to be optimized
 // the very first time it is seen on the stack.
-static const int kMaxSizeEarlyOpt =
-    5 * interpreter::Interpreter::kCodeSizeMultiplier;
+static const int kMaxSizeEarlyOpt = 120;
 
 // Certain functions are simply too big to be worth optimizing.
 // We aren't using the code size multiplier here because there is no
