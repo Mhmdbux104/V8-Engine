@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0569511b_20d589f5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-09-04T11:11:56Z",
+      "side": 1,
+      "message": "DCHECK_LE for better error message.",
+      "revId": "aaffe397d8a9f780079f6aa88cfab6725d66e37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "514dead5_d9fa8a7a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2017-09-04T11:11:56Z",
+      "side": 1,
+      "message": "You should be able to just unconditionally set this, and the code specialization will only do patching if the two are different.",
+      "revId": "aaffe397d8a9f780079f6aa88cfab6725d66e37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
