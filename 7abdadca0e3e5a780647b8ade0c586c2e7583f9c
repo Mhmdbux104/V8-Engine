@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50afe9e4_0d4338a8",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-04T16:34:38Z",
+      "side": 0,
+      "message": "It would be nice if we could keep this as some kind of flag. I wonder if it would be worth making it an ExternalReference which the interpreter loads the interrupt budget from, that way it could be changed at runtime, WDYT?",
+      "range": {
+        "startLine": 542,
+        "startChar": 11,
+        "endLine": 542,
+        "endChar": 27
+      },
+      "revId": "7abdadca0e3e5a780647b8ade0c586c2e7583f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

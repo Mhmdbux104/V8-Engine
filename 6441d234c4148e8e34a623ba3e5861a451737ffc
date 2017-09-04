@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a83ac1f0_c73f21dd",
+        "filename": "src/interpreter/interpreter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-04T16:34:38Z",
+      "side": 1,
+      "message": "No real need for CodeSizeMultiplier either is there?",
+      "revId": "6441d234c4148e8e34a623ba3e5861a451737ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
