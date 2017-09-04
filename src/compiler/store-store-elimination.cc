@@ -563,3 +563,7 @@ bool UnobservableStore::operator<(const UnobservableStore other) const {
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
+
+#undef TRACE
+#undef CHECK_EXTRA
+#undef DCHECK_EXTRA
