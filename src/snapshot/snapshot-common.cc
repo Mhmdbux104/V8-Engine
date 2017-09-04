@@ -9,6 +9,7 @@
 #include "src/api.h"
 #include "src/base/platform/platform.h"
 #include "src/objects-inl.h"
+#include "src/snapshot/builtin-deserializer.h"
 #include "src/snapshot/builtin-serializer.h"
 #include "src/snapshot/partial-deserializer.h"
 #include "src/snapshot/snapshot-source-sink.h"
@@ -83,6 +84,25 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
            context_index, bytes, ms);
   }
   return result;
+}
+
+// static
+Handle<Code> Snapshot::DeserializeBuiltin(Isolate* isolate, int builtin_id) {
+  const v8::StartupData* blob = isolate->snapshot_blob();
+  Vector<const byte> builtin_data = Snapshot::ExtractBuiltinData(blob);
+  BuiltinSnapshotData builtin_snapshot_data(builtin_data);
+
+  BuiltinDeserializer builtin_deserializer(&builtin_snapshot_data);
+  builtin_deserializer.Initialize(isolate);
+  builtin_deserializer.ReserveAndInitializeBuiltinsTableForBuiltin(builtin_id);
+
+  DisallowHeapAllocation no_gc;
+
+  Code* code = builtin_deserializer.DeserializeBuiltin(builtin_id);
+  DCHECK_EQ(code, isolate->builtins()->builtin(
+                      static_cast<Builtins::Name>(builtin_id)));
+
+  return handle(code, isolate);
 }
 
 void ProfileDeserialization(

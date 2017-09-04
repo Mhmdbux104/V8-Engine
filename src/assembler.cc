@@ -1550,6 +1550,21 @@ ExternalReference ExternalReference::mod_two_doubles_operation(
                                     BUILTIN_FP_FP_CALL));
 }
 
+namespace {
+Code* GetBuiltinFromTable(Isolate* isolate, int32_t builtin_index) {
+  DCHECK(Builtins::IsBuiltinId(builtin_index));
+  DisallowHeapAllocation no_gc;
+  return isolate->builtins()->builtin(
+      static_cast<Builtins::Name>(builtin_index));
+}
+}  // namespace
+
+ExternalReference ExternalReference::builtins_get_builtin_from_table(
+    Isolate* isolate) {
+  return ExternalReference(
+      Redirect(isolate, FUNCTION_ADDR(GetBuiltinFromTable)));
+}
+
 ExternalReference ExternalReference::debug_last_step_action_address(
     Isolate* isolate) {
   return ExternalReference(isolate->debug()->last_step_action_address());

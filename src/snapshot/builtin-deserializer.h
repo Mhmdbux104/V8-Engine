@@ -26,6 +26,9 @@ class BuiltinDeserializer final : public Deserializer {
   // between startup- and builtins deserialization, as all builtins have been
   // pre-allocated and their pointers may not be invalidated.
   void DeserializeEagerBuiltins();
+
+  // Deserializes the single given builtin. Assumes that reservations have
+  // already been allocated.
   Code* DeserializeBuiltin(int builtin_id);
 
   // These methods are used to pre-allocate builtin objects prior to
@@ -35,10 +38,17 @@ class BuiltinDeserializer final : public Deserializer {
   Heap::Reservation CreateReservationsForEagerBuiltins();
   void InitializeBuiltinsTable(const Heap::Reservation& reservation);
 
+  // Creates reservations and initializes the builtins table in preparation for
+  // lazily deserializing a single builtin.
+  void ReserveAndInitializeBuiltinsTableForBuiltin(int builtin_id);
+
  private:
   // Extracts the size builtin Code objects (baked into the snapshot).
   uint32_t ExtractBuiltinSize(int builtin_id);
   std::vector<uint32_t> ExtractBuiltinSizes();
+
+  void InitializeBuiltinFromReservation(const Heap::Chunk& chunk,
+                                        int builtin_id) const;
 
   // Allocation works differently here than in other deserializers. Instead of
   // a statically-known memory area determined at serialization-time, our
