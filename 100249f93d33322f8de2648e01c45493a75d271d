@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce976ba8_99fc4a36",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T07:11:39Z",
+      "side": 1,
+      "message": "This is called by BuiltinDeserializer::InitializeBuiltinsTable, prior to deserialization. At this point, the `builtin` object is allocated, but completely uninitialized, so any type assertions are meaningless.",
+      "parentUuid": "1b8f5d96_9e5872d9",
+      "range": {
+        "startLine": 150,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c52ecee_53842f5c",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-04T05:02:21Z",
       "side": 1,
       "message": "I think this should be fixed in the BuiltinSerializer. If chunk sizes during serialization does not matter since we deserialize out of order, we should not track them there.",
+      "range": {
+        "startLine": 97,
+        "startChar": 53,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3f48da_99f053ac",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T07:11:39Z",
+      "side": 1,
+      "message": "I\u0027ll look into this. The main issue I can see here is that (de)serializer.cc implement snapshot writing/reading logic, and overriding parts of it in subclasses currently isn\u0027t very elegant. But I agree that we shouldn\u0027t generate kNextChunk if it is never used.",
+      "parentUuid": "1c52ecee_53842f5c",
       "range": {
         "startLine": 97,
         "startChar": 53,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "eea57357_44b32dd5",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T07:11:39Z",
+      "side": 1,
+      "message": "Answering in reverse order:\n\n\u003e Then again, maybe we should rethink this: why not just have the StartupSerializer serialize all eager builtins while it iterates the builtins list, and only serialize lazy ones in the BuiltinSerializer?\n\nThe way it used to work in the StartupDeserializer, was that each builtin was deserialized whenever it was first encountered. Quite possibly, before iterating the builtins list.\n\nWe *could* do this if the set of eager builtins were known at serialization-time, but that\u0027s currently not the case since we can vary runtime behavior with --lazy-deserialization.\n\nOn the one hand, I like the simplification this would bring; on the other, I also like that all builtins are currently in the builtins blob, and all other blobs only contain builtin references.\n\n\u003e I wonder whether it is not simpler to just allocate builtins one by one, like we do for maps, when we reserve. Unless that is a lot slower, which I can\u0027t imagine in the end, when we just eagerly deserialize a few builtins.\n\nAssuming we\u0027re sticking with the advance-allocation logic for now: true, we could move builtins allocation into heap.cc and simplify things a bit. We\u0027d have to pass in a new builtin reservations data structure that links {builtin id, code object size, code object return value}.",
+      "parentUuid": "f93ef88c_4d3f26b3",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 61
+      },
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c07b3a6_0ce1b953",
         "filename": "src/snapshot/builtin-deserializer.h",
         "patchSetId": 3
@@ -82,6 +154,24 @@
       "writtenOn": "2017-09-04T05:02:21Z",
       "side": 1,
       "message": "I don\u0027t think you need to forward-declare for a friend class.",
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337df209_d909b958",
+        "filename": "src/snapshot/builtin-deserializer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T07:11:39Z",
+      "side": 1,
+      "message": "Hmm it seems you\u0027re right, done!",
+      "parentUuid": "2c07b3a6_0ce1b953",
       "revId": "100249f93d33322f8de2648e01c45493a75d271d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
