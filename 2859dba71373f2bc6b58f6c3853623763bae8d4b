@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e901c03_cdd138e2",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2017-09-04T05:53:10Z",
+      "side": 1,
+      "message": "Isn\u0027t this more expensive than AllocateUnitializedJSArrayWithElements because all of the elements are initialized to the hole?",
+      "revId": "2859dba71373f2bc6b58f6c3853623763bae8d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
