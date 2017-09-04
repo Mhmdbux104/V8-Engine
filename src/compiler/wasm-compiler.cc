@@ -2085,19 +2085,27 @@ Node* WasmGraphBuilder::BuildCCall(MachineSignature* sig, Node** args) {
 Node* WasmGraphBuilder::BuildWasmCall(wasm::FunctionSig* sig, Node** args,
                                       Node*** rets,
                                       wasm::WasmCodePosition position) {
+  DCHECK_NOT_NULL(context_address_);
   SetNeedsStackCheck();
   const size_t params = sig->parameter_count();
   const size_t extra = 3;  // context object, effect, and control.
   const size_t count = 1 + params + extra;
 
   // Reallocate the buffer to make space for extra inputs.
-  args = Realloc(args, 1 + params, count);
+  args = Realloc(args, params + 1, count);
 
-  // Add effect and control inputs.
-  DCHECK_NOT_NULL(context_address_);
-  args[params + 1] = context_address_;
-  args[params + 2] = *effect_;
-  args[params + 3] = *control_;
+  // Start filling the args from the back so that we can shift the params to
+  // make room for the context_address parameter at index 1, just after code.
+  size_t index = count - 1;
+  args[index--] = *control_;
+  args[index--] = *effect_;
+  while (index > 1) {
+    args[index] = args[index - 1];
+    index--;
+  }
+  // Context address can now be put at index 1. code will remain at index 0.
+  DCHECK_EQ(index, 1);
+  args[index--] = context_address_;
 
   CallDescriptor* descriptor = GetWasmCallDescriptor(jsgraph()->zone(), sig);
   const Operator* op = jsgraph()->common()->Call(descriptor);
@@ -2578,6 +2586,7 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
 
   int pos = 0;
   args[pos++] = HeapConstant(wasm_code);
+  args[pos++] = context_address_;
 
   // Convert JS parameters to wasm numbers.
   for (int i = 0; i < wasm_count; ++i) {
@@ -2586,7 +2595,6 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
     args[pos++] = wasm_param;
   }
 
-  args[pos++] = context_address_;
   args[pos++] = *effect_;
   args[pos++] = *control_;
 
@@ -2607,8 +2615,9 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code,
 
 int WasmGraphBuilder::AddParameterNodes(Node** args, int pos, int param_count,
                                         wasm::FunctionSig* sig) {
-  // Convert wasm numbers to JS values.
-  int param_index = 0;
+  // Convert wasm numbers to JS values, starting from index 1 to drop the wasm
+  // context.
+  int param_index = 1;  // start
   for (int i = 0; i < param_count; ++i) {
     Node* param = Param(param_index++);
     args[pos++] = ToJS(param, sig->GetParam(i));
@@ -2736,13 +2745,13 @@ void WasmGraphBuilder::BuildWasmToWasmWrapper(Handle<Code> target,
   int pos = 0;
   // Add the wasm code target.
   args[pos++] = HeapConstant(target);
-  // Add the parameters.
-  for (int i = 0; i < wasm_count; ++i) {
-    args[pos++] = Param(i);
-  }
   // Add the context address of the other instance.
   args[pos++] = jsgraph()->IntPtrConstant(
       reinterpret_cast<uintptr_t>(new_context_address));
+  // Add the parameters. The parameter with index 0 is the old_context_address.
+  for (int i = 0; i < wasm_count; ++i) {
+    args[pos++] = Param(i + 1);
+  }
   args[pos++] = *effect_;
   args[pos++] = *control_;
 
@@ -2788,7 +2797,7 @@ void WasmGraphBuilder::BuildWasmInterpreterEntry(
                 std::max(args_size_bytes, return_size_bytes), 8));
 
   // Now store all our arguments to the buffer.
-  int param_index = 0;
+  int param_index = 1;
   int offset = 0;
 
   for (int i = 0; i < wasm_count; i++) {
@@ -2816,7 +2825,7 @@ void WasmGraphBuilder::BuildWasmInterpreterEntry(
       offset += 1 << ElementSizeLog2Of(param_rep);
     }
   }
-  DCHECK_EQ(param_count, param_index);
+  DCHECK_EQ(param_count, param_index - 1);
   DCHECK_EQ(args_size_bytes, offset);
 
   // We are passing the raw arg_buffer here. To the GC and other parts, it looks
