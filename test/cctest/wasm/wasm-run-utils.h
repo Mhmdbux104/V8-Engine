@@ -429,6 +429,10 @@ class WasmFunctionWrapper : private GraphAndBuilders {
     inner_code_node_ = graph()->NewNode(common()->Int32Constant(0));
     parameters[parameter_count++] = inner_code_node_;
 
+    // Dummy node that gets replaced in SetContextAddress.
+    context_address_ = graph()->NewNode(IntPtrConstant(0));
+    parameters[parameter_count++] = context_address_;
+
     int param_idx = 0;
     for (MachineType t : param_types) {
       DCHECK_NE(MachineType::None(), t);
@@ -439,10 +443,6 @@ class WasmFunctionWrapper : private GraphAndBuilders {
           graph()->start());
       effect = parameters[parameter_count++];
     }
-
-    // Node with dummy constant that gets replaced in SetContextAddress.
-    context_address_ = graph()->NewNode(IntPtrConstant(0));
-    parameters[parameter_count++] = context_address_;
 
     parameters[parameter_count++] = effect;
     parameters[parameter_count++] = graph()->start();

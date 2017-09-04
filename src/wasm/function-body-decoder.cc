@@ -706,14 +706,14 @@ class WasmFullDecoder : public WasmDecoder {
       // context address.
       start =
           builder_->Start(static_cast<int>(sig_->parameter_count() + 1 + 1));
-      // Initialize local variables.
+      // Initialize the context address (the paramater at index 0).
+      builder_->set_context_address(builder_->Param(0));
+      // Initialize local variables. The first parameter variable is at index 1.
       uint32_t index = 0;
       while (index < sig_->parameter_count()) {
-        ssa_env->locals[index] = builder_->Param(index);
+        ssa_env->locals[index] = builder_->Param(index + 1);
         index++;
       }
-      builder_->set_context_address(
-          builder_->Param(static_cast<int>(sig_->parameter_count())));
       while (index < local_type_vec_.size()) {
         ValueType type = local_type_vec_[index];
         TFNode* node = DefaultValue(type);
