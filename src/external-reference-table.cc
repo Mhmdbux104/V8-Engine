@@ -276,6 +276,8 @@ void ExternalReferenceTable::AddReferences(Isolate* isolate) {
   Add(ExternalReference::promise_hook_or_debug_is_active_address(isolate)
           .address(),
       "Isolate::promise_hook_or_debug_is_active_address()");
+  Add(ExternalReference::builtins_get_builtin_from_table(isolate).address(),
+      "builtins_get_builtin_from_table");
 
   // Debug addresses
   Add(ExternalReference::debug_is_active_address(isolate).address(),
