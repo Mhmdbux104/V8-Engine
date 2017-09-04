@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e7b6e51_8553df70",
+        "filename": "test/mjsunit/harmony/modules-skip-large1.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-04T10:00:27Z",
+      "side": 1,
+      "message": "This has no effect in modules-skip-* files.",
+      "revId": "a6132860e4be17283ffcb8c887bb5e17a5465c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
