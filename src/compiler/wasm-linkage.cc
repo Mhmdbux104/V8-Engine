@@ -55,7 +55,7 @@ LinkageLocation stackloc(int i, MachineType type) {
 // ===========================================================================
 // == ia32 ===================================================================
 // ===========================================================================
-#define GP_PARAM_REGISTERS eax, edx, ecx, ebx, esi
+#define GP_PARAM_REGISTERS esi, eax, edx, ecx, ebx
 #define GP_RETURN_REGISTERS eax, edx
 #define FP_PARAM_REGISTERS xmm1, xmm2, xmm3, xmm4, xmm5, xmm6
 #define FP_RETURN_REGISTERS xmm1, xmm2
@@ -64,7 +64,7 @@ LinkageLocation stackloc(int i, MachineType type) {
 // ===========================================================================
 // == x64 ====================================================================
 // ===========================================================================
-#define GP_PARAM_REGISTERS rax, rdx, rcx, rbx, rsi, rdi
+#define GP_PARAM_REGISTERS rsi, rax, rdx, rcx, rbx, rdi
 #define GP_RETURN_REGISTERS rax, rdx
 #define FP_PARAM_REGISTERS xmm1, xmm2, xmm3, xmm4, xmm5, xmm6
 #define FP_RETURN_REGISTERS xmm1, xmm2
@@ -73,7 +73,7 @@ LinkageLocation stackloc(int i, MachineType type) {
 // ===========================================================================
 // == x87 ====================================================================
 // ===========================================================================
-#define GP_PARAM_REGISTERS eax, edx, ecx, ebx, esi
+#define GP_PARAM_REGISTERS esi, eax, edx, ecx, ebx
 #define GP_RETURN_REGISTERS eax, edx
 #define FP_RETURN_REGISTERS stX_0
 
@@ -81,7 +81,7 @@ LinkageLocation stackloc(int i, MachineType type) {
 // ===========================================================================
 // == arm ====================================================================
 // ===========================================================================
-#define GP_PARAM_REGISTERS r0, r1, r2, r3
+#define GP_PARAM_REGISTERS r3, r0, r1, r2
 #define GP_RETURN_REGISTERS r0, r1
 #define FP_PARAM_REGISTERS d0, d1, d2, d3, d4, d5, d6, d7
 #define FP_RETURN_REGISTERS d0, d1
@@ -90,7 +90,7 @@ LinkageLocation stackloc(int i, MachineType type) {
 // ===========================================================================
 // == arm64 ====================================================================
 // ===========================================================================
-#define GP_PARAM_REGISTERS x0, x1, x2, x3, x4, x5, x6, x7
+#define GP_PARAM_REGISTERS x7, x0, x1, x2, x3, x4, x5, x6
 #define GP_RETURN_REGISTERS x0, x1
 #define FP_PARAM_REGISTERS d0, d1, d2, d3, d4, d5, d6, d7
 #define FP_RETURN_REGISTERS d0, d1
@@ -117,7 +117,7 @@ LinkageLocation stackloc(int i, MachineType type) {
 // ===========================================================================
 // == ppc & ppc64 ============================================================
 // ===========================================================================
-#define GP_PARAM_REGISTERS r3, r4, r5, r6, r7, r8, r9, r10
+#define GP_PARAM_REGISTERS r10, r3, r4, r5, r6, r7, r8, r9
 #define GP_RETURN_REGISTERS r3, r4
 #define FP_PARAM_REGISTERS d1, d2, d3, d4, d5, d6, d7, d8
 #define FP_RETURN_REGISTERS d1, d2
@@ -126,7 +126,7 @@ LinkageLocation stackloc(int i, MachineType type) {
 // ===========================================================================
 // == s390x ==================================================================
 // ===========================================================================
-#define GP_PARAM_REGISTERS r2, r3, r4, r5, r6
+#define GP_PARAM_REGISTERS r6, r2, r3, r4, r5
 #define GP_RETURN_REGISTERS r2, r3
 #define FP_PARAM_REGISTERS d0, d2, d4, d6
 #define FP_RETURN_REGISTERS d0, d2, d4, d6
@@ -135,7 +135,7 @@ LinkageLocation stackloc(int i, MachineType type) {
 // ===========================================================================
 // == s390 ===================================================================
 // ===========================================================================
-#define GP_PARAM_REGISTERS r2, r3, r4, r5, r6
+#define GP_PARAM_REGISTERS r6, r2, r3, r4, r5
 #define GP_RETURN_REGISTERS r2, r3
 #define FP_PARAM_REGISTERS d0, d2
 #define FP_RETURN_REGISTERS d0, d2
@@ -289,15 +289,15 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, wasm::FunctionSig* fsig,
 
   Allocator params = parameter_registers.Get();
 
+  // Add parameter for the context address.
+  locations.AddParam(params.Next(MachineType::PointerRepresentation()));
+
   // Add register and/or stack parameter(s).
   const int parameter_count = static_cast<int>(fsig->parameter_count());
   for (int i = 0; i < parameter_count; i++) {
     ValueType param = fsig->GetParam(i);
     locations.AddParam(params.Next(param));
   }
-
-  // Add parameter for the context address.
-  locations.AddParam(params.Next(MachineType::PointerRepresentation()));
 
   const RegList kCalleeSaveRegisters = 0;
   const RegList kCalleeSaveFPRegisters = 0;
