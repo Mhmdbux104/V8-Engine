@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c942ffbe_b55581e0",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T08:47:49Z",
+      "side": 1,
+      "message": "I think this can end up calling ToString twice, which would be an observable spec violation.\n\nLet\u0027s pass in `string` instead of `receiver`. That way, we can also remove RequireObjectCoercible/ToString logic from the runtime, and remove String::kTrimModeMethod (just pass the string constant to Generate instead).",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0a91306_527becb6",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T08:47:49Z",
+      "side": 1,
+      "message": "If we keep this function, let\u0027s reduce lambda nesting by at least one level. This could be a helper function on StringTrimAssembler.",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cbae288_9da5a409",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T08:47:49Z",
+      "side": 1,
+      "message": "Nit: CSA::Increment, but see next comment first. This function would not be needed anymore if going with option 3.",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "198cc0a2_b57fcf41",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T08:47:49Z",
+      "side": 1,
+      "message": "It seems a bit problematic to me to uncouple this from char-predicates.{h,cc}. I see a few options: \n\n1. add a cctest/test-code-stub-assembler.cc that ensures equivalence to IsWhiteSpaceOrLineTerminator, \n2. add CSA_ASSERTs here that ensure equivalence (e.g. by calling into IsWhiteSpaceOrLineTerminator),\n3. or just extract this logic into a C++ function with a fast C-call (similar to what we do in StringIndexOf, look for CallCFunction3). This extracted function could the loop to avoid repeated JS-C++ transitions.\n\nI think I\u0027d prefer options 1 or 3. If you end up going with 1, also consider Switch instead of a GotoIf chain. For option 3, we\u0027d need to ensure the C++ function never throws or allocates (just a DisallowHeapAllocation scope should be fine).",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa64855_607bb04e",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-04T08:47:49Z",
+      "side": 1,
+      "message": "This has 2 args.",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
