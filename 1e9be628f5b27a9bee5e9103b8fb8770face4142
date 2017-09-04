@@ -22,6 +22,30 @@
       "revId": "1e9be628f5b27a9bee5e9103b8fb8770face4142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456ebdb2_088bb295",
+        "filename": "src/runtime-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-04T15:56:30Z",
+      "side": 1,
+      "message": "+1 to removing this function. There still is one chokepoint (i.e. IC::OnFeedbackChanged) is we ever need to add something similar again. No need to keep this empty one around.",
+      "parentUuid": "93d52976_2899df05",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "1e9be628f5b27a9bee5e9103b8fb8770face4142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
