@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "fd69b540_194cc371",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-04T07:38:11Z",
+      "side": 1,
+      "message": "These were just suggestions anyways. I\u0027ll be happy with follow-up CLs too, if you decide for some variation of them.",
+      "parentUuid": "eea57357_44b32dd5",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 61
+      },
+      "revId": "100249f93d33322f8de2648e01c45493a75d271d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c07b3a6_0ce1b953",
         "filename": "src/snapshot/builtin-deserializer.h",
         "patchSetId": 3
