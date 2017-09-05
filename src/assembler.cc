@@ -1554,8 +1554,7 @@ namespace {
 Code* GetBuiltinFromTable(Isolate* isolate, int32_t builtin_index) {
   DCHECK(Builtins::IsBuiltinId(builtin_index));
   DisallowHeapAllocation no_gc;
-  return isolate->builtins()->builtin(
-      static_cast<Builtins::Name>(builtin_index));
+  return isolate->builtins()->builtin(builtin_index);
 }
 }  // namespace
 
