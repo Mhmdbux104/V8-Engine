@@ -21,8 +21,6 @@ class RuntimeProfiler {
 
   void MarkCandidatesForOptimization();
 
-  void NotifyICChanged() { any_ic_changed_ = true; }
-
   void AttemptOnStackReplacement(JavaScriptFrame* frame,
                                  int nesting_levels = 1);
 
@@ -37,7 +35,6 @@ class RuntimeProfiler {
   void Baseline(JSFunction* function, OptimizationReason reason);
 
   Isolate* isolate_;
-  bool any_ic_changed_;
 };
 
 }  // namespace internal

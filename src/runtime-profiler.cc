@@ -78,10 +78,7 @@ std::ostream& operator<<(std::ostream& os, OptimizationReason reason) {
   return os << OptimizationReasonToString(reason);
 }
 
-RuntimeProfiler::RuntimeProfiler(Isolate* isolate)
-    : isolate_(isolate),
-      any_ic_changed_(false) {
-}
+RuntimeProfiler::RuntimeProfiler(Isolate* isolate) : isolate_(isolate) {}
 
 static void GetICCounts(JSFunction* function, int* ic_with_type_info_count,
                         int* ic_generic_count, int* ic_total_count,
@@ -242,22 +239,17 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction* function,
       (shared->bytecode_array()->Size() / kCodeSizeAllowancePerTick);
   if (ticks >= ticks_for_optimization) {
     return OptimizationReason::kHotAndStable;
-  } else if (!any_ic_changed_ &&
-             shared->bytecode_array()->Size() < kMaxSizeEarlyOpt) {
-    // If no IC was patched since the last tick and this function is very
-    // small, optimistically optimize it now.
+  } else if (shared->bytecode_array()->Size() < kMaxSizeEarlyOpt) {
+    // If this function is very small, optimistically optimize it now.
     return OptimizationReason::kSmallFunction;
   } else if (FLAG_trace_opt_verbose) {
     PrintF("[not yet optimizing ");
     function->PrintName();
-    PrintF(", not enough ticks: %d/%d and ", ticks,
-           kProfilerTicksBeforeOptimization);
-    if (any_ic_changed_) {
-      PrintF("ICs changed]\n");
-    } else {
-      PrintF(" too large for small function optimization: %d/%d]\n",
-             shared->bytecode_array()->Size(), kMaxSizeEarlyOpt);
-    }
+    PrintF(
+        ", not enough ticks: %d/%d and too large for small function "
+        "optimization: %d/%d]\n",
+        ticks, kProfilerTicksBeforeOptimization,
+        shared->bytecode_array()->Size(), kMaxSizeEarlyOpt);
   }
   return OptimizationReason::kDoNotOptimize;
 }
@@ -293,7 +285,6 @@ void RuntimeProfiler::MarkCandidatesForOptimization() {
       function->feedback_vector()->set_profiler_ticks(ticks + 1);
     }
   }
-  any_ic_changed_ = false;
 }
 
 }  // namespace internal
