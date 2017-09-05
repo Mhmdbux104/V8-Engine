@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daa399d6_2bdc4de7",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T12:59:57Z",
+      "side": 1,
+      "message": "Could you create a category for these (i.e., trace_opt_verbose and trace_interrupts) or put them in a more appropriate category.",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 552,
+        "endChar": 23
+      },
+      "revId": "77b8c3125fcbe780b069f7cfdd888b7820b7bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
