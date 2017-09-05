@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "37292aa3_85e40165",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-05T17:20:08Z",
+      "side": 1,
+      "message": "Oh, I see, we care about populating {old_receiver_map} and {key_is_valid_index}. Thanks for explaining!",
+      "parentUuid": "136a3345_f10f1db6",
+      "range": {
+        "startLine": 2288,
+        "startChar": 24,
+        "endLine": 2288,
+        "endChar": 36
+      },
+      "revId": "5931cc9409eb47fe363b1fc445131a429af640d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe5d419c_fea93818",
         "filename": "src/ic/keyed-store-generic.cc",
         "patchSetId": 4
