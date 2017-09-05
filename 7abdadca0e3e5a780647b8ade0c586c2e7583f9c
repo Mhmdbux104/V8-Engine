@@ -46,6 +46,30 @@
       "revId": "7abdadca0e3e5a780647b8ade0c586c2e7583f9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37b44aa1_daef5d98",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-09-05T08:21:54Z",
+      "side": 0,
+      "message": "I\u0027ve been thinking about this -- I want to do a re-think of how interrupt budgets work, perhaps make them e.g. scale with bytecode size to match the small function/large function fixes we have, or possibly based on feedback vector size. I think once we\u0027ve parametrised it, we can reintroduce flags for those parameters and update the interrupt budget from the runtime rather than from the interpreter.",
+      "parentUuid": "97e371cb_7c7c643b",
+      "range": {
+        "startLine": 542,
+        "startChar": 11,
+        "endLine": 542,
+        "endChar": 27
+      },
+      "revId": "7abdadca0e3e5a780647b8ade0c586c2e7583f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
