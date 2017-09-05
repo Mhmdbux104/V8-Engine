@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d0ecd88c_73a68c2a",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-09-05T14:52:25Z",
+      "side": 1,
+      "message": "I guess we might as well clear the properties? We\u0027ll inline the cell anyway when we access so there\u0027s no performance benefit to keeping some inobject.",
+      "revId": "a6132860e4be17283ffcb8c887bb5e17a5465c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e7b6e51_8553df70",
         "filename": "test/mjsunit/harmony/modules-skip-large1.js",
         "patchSetId": 2
