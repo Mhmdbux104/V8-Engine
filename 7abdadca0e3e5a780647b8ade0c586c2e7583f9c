@@ -70,6 +70,30 @@
       "revId": "7abdadca0e3e5a780647b8ade0c586c2e7583f9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf49d441_4f65307c",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:25:03Z",
+      "side": 0,
+      "message": "Sounds good. I figured having a flag would make it easier for you to do that re-think, but if you are going to change how it\u0027s parameterized then I guess you need different flags anyway. SGTM.",
+      "parentUuid": "37b44aa1_daef5d98",
+      "range": {
+        "startLine": 542,
+        "startChar": 11,
+        "endLine": 542,
+        "endChar": 27
+      },
+      "revId": "7abdadca0e3e5a780647b8ade0c586c2e7583f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
