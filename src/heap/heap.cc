@@ -2926,6 +2926,8 @@ void Heap::CreateFixedStubs() {
   // To workaround the problem, make separate functions without inlining.
   Heap::CreateJSEntryStub();
   Heap::CreateJSConstructEntryStub();
+  set_js_run_microtasks_code(
+      isolate()->builtins()->builtin(Builtins::kRunMicrotasks));
 }
 
 

@@ -610,19 +610,36 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
   __ bind(&invoke);
   __ PushStackHandler();
 
-  // Fake a receiver (NULL).
-  __ Push(Immediate(0));  // receiver
-
   // Invoke the function by calling through JS entry trampoline builtin and
   // pop the faked function when we return. We load the address from an
   // external reference instead of inlining the call target address directly
   // in the code, because the builtin stubs may not have been generated yet
   // at the time this code is generated.
   if (type() == StackFrame::CONSTRUCT_ENTRY) {
+    // Fake a receiver (NULL).
+    __ Push(Immediate(0));  // receiver
     __ Call(BUILTIN_CODE(isolate(), JSConstructEntryTrampoline),
             RelocInfo::CODE_TARGET);
   } else {
+#ifdef _WIN64
+    // MSVC calling convention puts `target` parameter in rdx
+    static const Register kTargetRegister = rdx;
+#else
+    // GCC calling convention puts `target` parameter in rsi
+    static const Register kTargetRegister = rsi;
+#endif
+    Label call_js, cont;
+    __ LoadRoot(kScratchRegister, Heap::kJsRunMicrotasksCodeRootIndex);
+    __ cmpp(kTargetRegister, kScratchRegister);
+    __ j(not_equal, &call_js);
+    __ Call(BUILTIN_CODE(isolate(), RunMicrotasks), RelocInfo::CODE_TARGET);
+    __ jmp(&cont);
+
+    __ bind(&call_js);
+    // Fake a receiver (NULL).
+    __ Push(Immediate(0));  // receiver
     __ Call(BUILTIN_CODE(isolate(), JSEntryTrampoline), RelocInfo::CODE_TARGET);
+    __ bind(&cont);
   }
 
   // Unlink this frame from the handler chain.
