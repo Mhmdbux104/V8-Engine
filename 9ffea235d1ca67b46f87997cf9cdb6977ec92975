@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51ab8c7b_1adceb5a",
+        "filename": "src/compiler/mips/code-generator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1210724
+      },
+      "writtenOn": "2017-09-05T10:22:41Z",
+      "side": 1,
+      "message": "This \"sync\", should it be before \"bind\"?",
+      "range": {
+        "startLine": 553,
+        "startChar": 7,
+        "endLine": 553,
+        "endChar": 11
+      },
+      "revId": "9ffea235d1ca67b46f87997cf9cdb6977ec92975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
