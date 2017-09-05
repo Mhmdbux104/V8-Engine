@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b6f6b69_d6122ca7",
+        "filename": "test/unittests/interpreter/bytecode-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T11:13:43Z",
+      "side": 1,
+      "message": "I didn\u0027t realize you had both the index and the string in the printing, could you just make it the string (which would make this test easier to write, and make it similar to CallRuntime) - the actual value is visible in the hex bytes anyway, so no need to specify it twice.",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "6e3b001245a4c6de52a50f5c401150616ff95513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
