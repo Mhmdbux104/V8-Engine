@@ -6,6 +6,7 @@
 
 #include "src/v8.h"
 
+#include "src/contexts.h"
 #include "src/interpreter/bytecode-decoder.h"
 #include "src/runtime/runtime.h"
 #include "test/unittests/interpreter/bytecode-utils.h"
@@ -22,6 +23,12 @@ TEST(BytecodeDecoder, DecodeBytecodeAndOperands) {
     int parameter_count;
     const char* output;
   };
+
+  std::stringstream call_js_function_ss;
+  call_js_function_ss << "      CallJSRuntime ["
+                      << Context::BOOLEAN_FUNCTION_INDEX
+                      << ":boolean_function], r0-r0";
+  std::string call_js_function_string = call_js_function_ss.str();
 
   const BytecodesAndResult cases[] = {
       {{B(LdaSmi), U8(1)}, 2, 0, "            LdaSmi [1]"},
@@ -64,6 +71,10 @@ TEST(BytecodeDecoder, DecodeBytecodeAndOperands) {
        6,
        0,
        "JumpIfNull.ExtraWide [123456789]"},
+      {{B(CallJSRuntime), U8(Context::BOOLEAN_FUNCTION_INDEX), R8(0), U8(0)},
+       4,
+       0,
+       call_js_function_string.c_str()},
   };
 
   for (size_t i = 0; i < arraysize(cases); ++i) {
