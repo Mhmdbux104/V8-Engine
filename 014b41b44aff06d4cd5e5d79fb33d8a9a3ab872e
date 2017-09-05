@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84014c3e_4b33e3d7",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-05T19:42:29Z",
+      "side": 1,
+      "message": "I do not think this is necessary? I do not recall us doing this anywhere. Perhaps remove?",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 16
+      },
+      "revId": "014b41b44aff06d4cd5e5d79fb33d8a9a3ab872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
