@@ -1898,6 +1898,7 @@ void Assembler::NEON3DifferentHN(const VRegister& vd, const VRegister& vn,
   }
 NEON_3DIFF_LONG_LIST(DEFINE_ASM_FUNC)
 #undef DEFINE_ASM_FUNC
+#undef NEON_3DIFF_LONG_LIST
 
 #define NEON_3DIFF_HN_LIST(V)        \
   V(addhn, NEON_ADDHN, vd.IsD())     \
@@ -1917,6 +1918,7 @@ NEON_3DIFF_LONG_LIST(DEFINE_ASM_FUNC)
   }
 NEON_3DIFF_HN_LIST(DEFINE_ASM_FUNC)
 #undef DEFINE_ASM_FUNC
+#undef NEON_3DIFF_HN_LIST
 
 void Assembler::NEONPerm(const VRegister& vd, const VRegister& vn,
                          const VRegister& vm, NEONPermOp op) {
@@ -2443,6 +2445,7 @@ void Assembler::NEONAcrossLanes(const VRegister& vd, const VRegister& vn,
   }
 NEON_ACROSSLANES_LIST(DEFINE_ASM_FUNC)
 #undef DEFINE_ASM_FUNC
+#undef NEON_ACROSSLANES_LIST
 
 void Assembler::mov(const VRegister& vd, int vd_index, const Register& rn) {
   ins(vd, vd_index, rn);
@@ -3192,6 +3195,7 @@ void Assembler::fcvtxn2(const VRegister& vd, const VRegister& vn) {
   }
 NEON_FP2REGMISC_FCVT_LIST(DEFINE_ASM_FUNCS)
 #undef DEFINE_ASM_FUNCS
+#undef NEON_FP2REGMISC_FCVT_LIST
 
 void Assembler::scvtf(const VRegister& vd, const VRegister& vn, int fbits) {
   DCHECK_GE(fbits, 0);
@@ -3283,6 +3287,7 @@ void Assembler::NEONFP3Same(const VRegister& vd, const VRegister& vn,
   }
 NEON_FP2REGMISC_LIST(DEFINE_ASM_FUNC)
 #undef DEFINE_ASM_FUNC
+#undef NEON_FP2REGMISC_LIST
 
 void Assembler::shll(const VRegister& vd, const VRegister& vn, int shift) {
   DCHECK((vd.Is8H() && vn.Is8B() && shift == 8) ||
@@ -3497,6 +3502,7 @@ void Assembler::cmlt(const VRegister& vd, const VRegister& vn, int value) {
   }
 NEON_3SAME_LIST(DEFINE_ASM_FUNC)
 #undef DEFINE_ASM_FUNC
+#undef NEON_3SAME_LIST
 
 #define NEON_FP3SAME_LIST(V)                    \
   V(fadd, NEON_FADD, FADD)                      \
@@ -3540,6 +3546,7 @@ NEON_3SAME_LIST(DEFINE_ASM_FUNC)
   }
 NEON_FP3SAME_LIST(DEFINE_ASM_FUNC)
 #undef DEFINE_ASM_FUNC
+#undef NEON_FP3SAME_LIST
 
 void Assembler::addp(const VRegister& vd, const VRegister& vn) {
   DCHECK((vd.Is1D() && vn.Is2D()));
@@ -3715,6 +3722,7 @@ void Assembler::NEONByElementL(const VRegister& vd, const VRegister& vn,
   }
 NEON_BYELEMENT_LIST(DEFINE_ASM_FUNC)
 #undef DEFINE_ASM_FUNC
+#undef NEON_BYELEMENT_LIST
 
 #define NEON_FPBYELEMENT_LIST(V) \
   V(fmul, NEON_FMUL_byelement)   \
@@ -3729,6 +3737,7 @@ NEON_BYELEMENT_LIST(DEFINE_ASM_FUNC)
   }
 NEON_FPBYELEMENT_LIST(DEFINE_ASM_FUNC)
 #undef DEFINE_ASM_FUNC
+#undef NEON_FPBYELEMENT_LIST
 
 #define NEON_BYELEMENT_LONG_LIST(V)                              \
   V(sqdmull, NEON_SQDMULL_byelement, vn.IsScalar() || vn.IsD())  \
@@ -3758,6 +3767,7 @@ NEON_FPBYELEMENT_LIST(DEFINE_ASM_FUNC)
   }
 NEON_BYELEMENT_LONG_LIST(DEFINE_ASM_FUNC)
 #undef DEFINE_ASM_FUNC
+#undef NEON_BYELEMENT_LONG_LIST
 
 void Assembler::suqadd(const VRegister& vd, const VRegister& vn) {
   NEON2RegMisc(vd, vn, NEON_SUQADD);
