@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "82c31f2d_1ed1b4b5",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-05T19:40:48Z",
+      "side": 1,
+      "message": "Done. (There is the \"toString\" property, but I guess that doesn\u0027t matter.)",
+      "parentUuid": "d0ecd88c_73a68c2a",
+      "revId": "a6132860e4be17283ffcb8c887bb5e17a5465c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e7b6e51_8553df70",
         "filename": "test/mjsunit/harmony/modules-skip-large1.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "a6132860e4be17283ffcb8c887bb5e17a5465c34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c47d3d_326f305d",
+        "filename": "test/mjsunit/harmony/modules-skip-large1.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-05T19:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e7b6e51_8553df70",
+      "revId": "a6132860e4be17283ffcb8c887bb5e17a5465c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
