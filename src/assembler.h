@@ -1014,6 +1014,9 @@ class ExternalReference BASE_EMBEDDED {
 
   Address address() const { return reinterpret_cast<Address>(address_); }
 
+  // Used by lazy deserialization.
+  static ExternalReference builtins_get_builtin_from_table(Isolate* isolate);
+
   // Used to read out the last step action of the debugger.
   static ExternalReference debug_last_step_action_address(Isolate* isolate);
 
