@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14986548_1b384955",
+        "filename": "test/js-perf-test/Array/map.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-09-05T15:27:48Z",
+      "side": 1,
+      "message": "sure you don\u0027t need a GenericMapSetup here?",
+      "range": {
+        "startLine": 18,
+        "startChar": 33,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "4e25be3146c623e2cbe4f6b2b1ec1a3cddec3303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c1db09_dec09018",
+        "filename": "test/js-perf-test/Array/map.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-09-05T15:27:48Z",
+      "side": 1,
+      "message": "also double checking:\nno OptFastMapOptFastMap?\n\nAlso above are a few more...",
+      "range": {
+        "startLine": 19,
+        "startChar": 33,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "4e25be3146c623e2cbe4f6b2b1ec1a3cddec3303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089e397d_63055cd8",
+        "filename": "test/js-perf-test/Array/to-string.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-09-05T15:27:48Z",
+      "side": 1,
+      "message": "do we need this twice?",
+      "range": {
+        "startLine": 12,
+        "startChar": 53,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "4e25be3146c623e2cbe4f6b2b1ec1a3cddec3303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "325fc67d_a4ac1ff0",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-09-05T15:27:48Z",
+      "side": 1,
+      "message": "nit: still seeing some tabs...",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 1
+      },
+      "revId": "4e25be3146c623e2cbe4f6b2b1ec1a3cddec3303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
