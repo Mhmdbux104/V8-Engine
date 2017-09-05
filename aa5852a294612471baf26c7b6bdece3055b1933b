@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed75f3d4_704bb884",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-09-05T09:28:11Z",
+      "side": 1,
+      "message": "nit: please no tabs",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 1
+      },
+      "revId": "aa5852a294612471baf26c7b6bdece3055b1933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da64d33_70a2f1fe",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-09-05T09:28:11Z",
+      "side": 1,
+      "message": "This doesn\u0027t work for some line items, e.g. this one \"ObjectEvery\", which leads to js-perf errors.\n\nThere seem to be a bunch of \"benchy\" calls missing.",
+      "range": {
+        "startLine": 338,
+        "startChar": 18,
+        "endLine": 338,
+        "endChar": 29
+      },
+      "revId": "aa5852a294612471baf26c7b6bdece3055b1933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
