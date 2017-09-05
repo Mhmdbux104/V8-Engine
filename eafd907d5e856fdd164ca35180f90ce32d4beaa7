@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6f669fc_3c0489c2",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-05T13:21:29Z",
+      "side": 1,
+      "message": "Done. Good catch! This is covered in PS3: https://chromium-review.googlesource.com/c/v8/v8/+/647647/2..3",
+      "parentUuid": "c942ffbe_b55581e0",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0a91306_527becb6",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8a537d_051356e5",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-05T13:21:29Z",
+      "side": 1,
+      "message": "Done. I made a StringTrimAssembler::BuildLoop helper, see PS4: https://chromium-review.googlesource.com/c/v8/v8/+/647647/3..4",
+      "parentUuid": "c0a91306_527becb6",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0422b7a7_8d7f7a78",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-05T13:21:29Z",
+      "side": 1,
+      "message": "Done. As I went with option 1, replaced with Increment() in PS6: https://chromium-review.googlesource.com/c/v8/v8/+/647647/5..6/src/builtins/builtins-string-gen.cc",
+      "parentUuid": "3cbae288_9da5a409",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "198cc0a2_b57fcf41",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "44b5df88_f26c2b56",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-05T13:21:29Z",
+      "side": 1,
+      "message": "Done. Going with option 1, here\u0027s the test I added in PS5: https://chromium-review.googlesource.com/c/v8/v8/+/647647/4..5/test/cctest/test-code-stub-assembler.cc\nIs this sufficient?\n\nAs for the Switch, I chose the GotoIf chain so I could have fast paths for ranges of values (ex. 0x00D - 0x00A0 non-whitespace).  I did try a Switch before but I couldn\u0027t even get a simple switch working: https://gist.github.com/peterwmwong/7b06b838fee392db992ee4e1a0672a18 . I\u0027m not sure what I\u0027m doing wrong.",
+      "parentUuid": "198cc0a2_b57fcf41",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa64855_607bb04e",
         "filename": "src/runtime/runtime.h",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0dc24b8_cc1762aa",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-05T13:21:29Z",
+      "side": 1,
+      "message": "Done. Thanks fixed in PS3: https://chromium-review.googlesource.com/c/v8/v8/+/647647/2..3/src/runtime/runtime.h",
+      "parentUuid": "1aa64855_607bb04e",
+      "revId": "eafd907d5e856fdd164ca35180f90ce32d4beaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
