@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78f6b806_a82ef822",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-05T13:29:04Z",
+      "side": 1,
+      "message": "Could you not create the centry_stub internally as well?",
+      "range": {
+        "startLine": 791,
+        "startChar": 15,
+        "endLine": 791,
+        "endChar": 26
+      },
+      "revId": "497988a6a960670b869a35f3b814d9a21da85252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
