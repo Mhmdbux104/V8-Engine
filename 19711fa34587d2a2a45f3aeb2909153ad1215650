@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2584ef8a_771fe799",
+        "filename": "src/interpreter/interpreter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:23:31Z",
+      "side": 1,
+      "message": "Maybe just make this an explicit number of bytes now (~144kB) to make it obvious what this represents. Also feel free to get rid of the TODO.",
+      "range": {
+        "startLine": 66,
+        "startChar": 38,
+        "endLine": 66,
+        "endChar": 49
+      },
+      "revId": "19711fa34587d2a2a45f3aeb2909153ad1215650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c15b3cb_32b88d4a",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:23:31Z",
+      "side": 1,
+      "message": "While you are here, someone pointed out by email that this comment is no longer valid after you moved ticks to the feedback vector. Could you remove (and maybe remove the static asserts too).",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "revId": "19711fa34587d2a2a45f3aeb2909153ad1215650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f8821b_162f09f3",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:23:31Z",
+      "side": 1,
+      "message": "nit - /s/Code/Bytecode",
+      "range": {
+        "startLine": 40,
+        "startChar": 17,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "19711fa34587d2a2a45f3aeb2909153ad1215650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5eba6a4_36a97f1d",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:23:31Z",
+      "side": 1,
+      "message": "bytecode",
+      "range": {
+        "startLine": 42,
+        "startChar": 37,
+        "endLine": 42,
+        "endChar": 41
+      },
+      "revId": "19711fa34587d2a2a45f3aeb2909153ad1215650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b7777f9_d4c57323",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:23:31Z",
+      "side": 1,
+      "message": "ditto (and below)",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "19711fa34587d2a2a45f3aeb2909153ad1215650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0bb355f_5b2303fa",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:23:31Z",
+      "side": 1,
+      "message": "bytecode",
+      "range": {
+        "startLine": 47,
+        "startChar": 38,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "19711fa34587d2a2a45f3aeb2909153ad1215650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce790b54_9c00a91f",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:23:31Z",
+      "side": 1,
+      "message": "kMaxBytecodeSizeForEarlyOpt",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "19711fa34587d2a2a45f3aeb2909153ad1215650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe388c3_f1e3c1d0",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:23:31Z",
+      "side": 1,
+      "message": "Drop this part of the comment",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "19711fa34587d2a2a45f3aeb2909153ad1215650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6506c0_0cf58604",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-05T09:23:31Z",
+      "side": 1,
+      "message": "kMaxBytecodeSizeForOpt",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "19711fa34587d2a2a45f3aeb2909153ad1215650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
