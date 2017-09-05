@@ -61,15 +61,37 @@ void InstantiateCallback(const FunctionCallbackInfo<Value>& args) {
 
   Handle<WasmModuleObject> module_obj =
       ToWasmModuleObjectUnchecked(Utils::OpenHandle(v8::Object::Cast(*module)));
-  MaybeHandle<WasmInstanceObject> maybe_instance =
-      SyncInstantiate(i_isolate, &thrower, module_obj,
-                      Handle<JSReceiver>::null(),     // imports
-                      MaybeHandle<JSArrayBuffer>());  // memory
-  Handle<WasmInstanceObject> instance;
-  if (!maybe_instance.ToHandle(&instance)) {
-    return;
+  wasm::ErrorThrower interpreter_thrower(i_isolate, "InstantiateCallback");
+  {
+    MaybeHandle<WasmInstanceObject> maybe_instance =
+        SyncInstantiate(i_isolate, &thrower, module_obj,
+                        Handle<JSReceiver>::null(),     // imports
+                        MaybeHandle<JSArrayBuffer>());  // memory
+    Handle<WasmInstanceObject> instance;
+    if (!maybe_instance.ToHandle(&instance)) {
+      return;
+    }
+    bool possible_nondeterminism = false;
+    testing::InterpretWasmModuleForTesting(i_isolate, &interpreter_thrower,
+                                           instance, 0, nullptr,
+                                           &possible_nondeterminism);
   }
-  testing::RunWasmModuleForTesting(i_isolate, instance, 0, nullptr);
+  DCHECK(!thrower.error());
+  // The interpreter_thrower has a RangeError if the interpreter executed more
+  // than kMaxNumSteps steps. We skip executing the compiled code to avoid
+  // infinite loops.
+  if (!interpreter_thrower.error()) {
+    MaybeHandle<WasmInstanceObject> maybe_instance =
+        SyncInstantiate(i_isolate, &thrower, module_obj,
+                        Handle<JSReceiver>::null(),     // imports
+                        MaybeHandle<JSArrayBuffer>());  // memory
+    Handle<WasmInstanceObject> instance;
+    if (!maybe_instance.ToHandle(&instance)) {
+      return;
+    }
+    testing::RunWasmModuleForTesting(i_isolate, instance, 0, nullptr);
+    // We do not compare the results because we do not know the result type.
+  }
 }
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
