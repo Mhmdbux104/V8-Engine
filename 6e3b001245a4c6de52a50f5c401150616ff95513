@@ -22,6 +22,30 @@
       "revId": "6e3b001245a4c6de52a50f5c401150616ff95513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0358fca4_b0fffccf",
+        "filename": "test/unittests/interpreter/bytecode-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-05T11:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b6f6b69_d6122ca7",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "6e3b001245a4c6de52a50f5c401150616ff95513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
