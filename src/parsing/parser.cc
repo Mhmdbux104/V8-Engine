@@ -4270,7 +4270,8 @@ void Parser::BuildIteratorCloseForCompletion(Scope* scope,
 
   const int nopos = kNoSourcePosition;
   // let iteratorReturn = iterator.return;
-  Variable* var_return = NewTemporary(ast_value_factory()->empty_string());
+  Variable* var_return =
+      scope->NewTemporary(ast_value_factory()->empty_string());
   Statement* get_return;
   {
     Expression* iterator_proxy = factory()->NewVariableProxy(iterator);
@@ -4325,7 +4326,8 @@ void Parser::BuildIteratorCloseForCompletion(Scope* scope,
   // }
   Block* validate_return;
   {
-    Variable* var_output = NewTemporary(ast_value_factory()->empty_string());
+    Variable* var_output =
+        scope->NewTemporary(ast_value_factory()->empty_string());
     Statement* call_return;
     {
       auto args = new (zone()) ZoneList<Expression*>(2, zone());
