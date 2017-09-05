@@ -341,6 +341,7 @@ class SimSystemRegister {
   SYSTEM_REGISTER_FIELDS_LIST(DEFINE_GETTER, DEFINE_WRITE_IGNORE_MASK)
 #undef DEFINE_ZERO_BITS
 #undef DEFINE_GETTER
+#undef DEFINE_WRITE_IGNORE_MASK
 
  protected:
   // Most system registers only implement a few of the bits in the word. Other
@@ -850,9 +851,9 @@ class Simulator : public DecoderVisitor {
   }
 
   // Declare all Visitor functions.
-  #define DECLARE(A)  void Visit##A(Instruction* instr);
+#define DECLARE(A) void Visit##A(Instruction* instr);
   VISITOR_LIST(DECLARE)
-  #undef DECLARE
+#undef DECLARE
 
   bool IsZeroRegister(unsigned code, Reg31Mode r31mode) const {
     return ((code == 31) && (r31mode == Reg31IsZeroRegister));
@@ -1940,6 +1941,7 @@ class Simulator : public DecoderVisitor {
                      const LogicVRegister& src1, const LogicVRegister& src2);
   NEON_3VREG_LOGIC_LIST(DEFINE_LOGIC_FUNC)
 #undef DEFINE_LOGIC_FUNC
+#undef NEON_3VREG_LOGIC_LIST
 
 #define NEON_FP3SAME_LIST(V) \
   V(fadd, FPAdd, false)      \
@@ -1960,6 +1962,7 @@ class Simulator : public DecoderVisitor {
                     const LogicVRegister& src1, const LogicVRegister& src2);
   NEON_FP3SAME_LIST(DECLARE_NEON_FP_VECTOR_OP)
 #undef DECLARE_NEON_FP_VECTOR_OP
+#undef NEON_FP3SAME_LIST
 
 #define NEON_FPPAIRWISE_LIST(V) \
   V(faddp, fadd, FPAdd)         \
@@ -1975,6 +1978,7 @@ class Simulator : public DecoderVisitor {
                      const LogicVRegister& src);
   NEON_FPPAIRWISE_LIST(DECLARE_NEON_FP_PAIR_OP)
 #undef DECLARE_NEON_FP_PAIR_OP
+#undef NEON_FPPAIRWISE_LIST
 
   template <typename T>
   LogicVRegister frecps(VectorFormat vform, LogicVRegister dst,
