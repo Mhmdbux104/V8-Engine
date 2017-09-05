@@ -454,6 +454,11 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::TypeOf() {
   return *this;
 }
 
+BytecodeArrayBuilder& BytecodeArrayBuilder::Negate(int feedback_slot) {
+  OutputNeg(feedback_slot);
+  return *this;
+}
+
 BytecodeArrayBuilder& BytecodeArrayBuilder::GetSuperConstructor(Register out) {
   OutputGetSuperConstructor(out);
   return *this;

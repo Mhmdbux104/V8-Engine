@@ -3458,9 +3458,12 @@ void BytecodeGenerator::VisitUnaryOperation(UnaryOperation* expr) {
     case Token::Value::DELETE:
       VisitDelete(expr);
       break;
+    case Token::Value::SUB:
+      VisitForAccumulatorValue(expr->expression());
+      builder()->Negate(feedback_index(expr->UnaryOperationFeedbackSlot()));
+      break;
     case Token::Value::BIT_NOT:
     case Token::Value::ADD:
-    case Token::Value::SUB:
       // These operators are converted to an equivalent binary operators in
       // the parser. These operators are not expected to be visited here.
       UNREACHABLE();

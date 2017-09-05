@@ -52,6 +52,26 @@ class BinaryOpAssembler : public CodeStubAssembler {
       Token::Value opcode, bool rhs_is_smi);
 };
 
+class UnaryOpAssembler : public CodeStubAssembler {
+ public:
+  typedef compiler::Node Node;
+
+  explicit UnaryOpAssembler(compiler::CodeAssemblerState* state)
+      : CodeStubAssembler(state) {}
+
+  Node* Generate_NegateWithFeedback(Node* context, Node* operand, Node* slot_id,
+                                    Node* feedback_vector);
+
+ private:
+  typedef std::function<Node*(Node*, Variable*)> SmiOperation;
+  typedef std::function<Node*(Node*)> FloatOperation;
+
+  Node* Generate_UnaryOperationWithFeedback(
+      Node* context, Node* operand, Node* slot_id, Node* feedback_vector,
+      const SmiOperation& smiOperation, const FloatOperation& floatOperation,
+      Token::Value opcode);
+};
+
 }  // namespace internal
 }  // namespace v8
 

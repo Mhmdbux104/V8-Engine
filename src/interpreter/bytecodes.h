@@ -153,6 +153,7 @@ namespace interpreter {
   V(TypeOf, AccumulatorUse::kReadWrite)                                        \
   V(DeletePropertyStrict, AccumulatorUse::kReadWrite, OperandType::kReg)       \
   V(DeletePropertySloppy, AccumulatorUse::kReadWrite, OperandType::kReg)       \
+  V(Neg, AccumulatorUse::kReadWrite, OperandType::kIdx)                        \
                                                                                \
   /* GetSuperConstructor operator */                                           \
   V(GetSuperConstructor, AccumulatorUse::kRead, OperandType::kRegOut)          \

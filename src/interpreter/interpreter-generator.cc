@@ -1249,6 +1249,22 @@ IGNITION_HANDLER(ShiftRightLogicalSmi, InterpreterAssembler) {
   Dispatch();
 }
 
+// Neg <feedback_slot>
+//
+// Perform arithmetic negation on the accumulator.
+IGNITION_HANDLER(Neg, InterpreterAssembler) {
+  Node* operand = GetAccumulator();
+  Node* context = GetContext();
+  Node* slot_index = BytecodeOperandIdx(0);
+  Node* feedback_vector = LoadFeedbackVector();
+
+  UnaryOpAssembler unop_asm(state());
+  Node* result = unop_asm.Generate_NegateWithFeedback(
+      context, operand, slot_index, feedback_vector);
+  SetAccumulator(result);
+  Dispatch();
+}
+
 // ToName <dst>
 //
 // Convert the object referenced by the accumulator to a name.

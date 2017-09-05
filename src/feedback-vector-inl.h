@@ -66,6 +66,7 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
     case FeedbackSlotKind::kForIn:
     case FeedbackSlotKind::kCompareOp:
     case FeedbackSlotKind::kBinaryOp:
+    case FeedbackSlotKind::kUnaryOp:
     case FeedbackSlotKind::kLiteral:
     case FeedbackSlotKind::kCreateClosure:
     case FeedbackSlotKind::kTypeProfile:
@@ -273,7 +274,8 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
         total++;
         break;
       }
-      case FeedbackSlotKind::kBinaryOp: {
+      case FeedbackSlotKind::kBinaryOp:
+      case FeedbackSlotKind::kUnaryOp: {
         int const feedback = Smi::ToInt(obj);
         BinaryOperationHint hint = BinaryOperationHintFromFeedback(feedback);
         if (hint == BinaryOperationHint::kAny) {

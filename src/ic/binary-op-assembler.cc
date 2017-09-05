@@ -495,5 +495,90 @@ Node* BinaryOpAssembler::Generate_ModulusWithFeedback(
       floatFunction, Token::MOD, rhs_is_smi);
 }
 
+Node* UnaryOpAssembler::Generate_UnaryOperationWithFeedback(
+    Node* context, Node* operand, Node* slot_id, Node* feedback_vector,
+    const SmiOperation& smi_operation, const FloatOperation& float_operation,
+    Token::Value opcode) {
+  Label end(this), call_stub(this), call_with_any_feedback(this),
+      if_notnumber(this, Label::kDeferred);
+  VARIABLE(var_type_feedback, MachineRepresentation::kTaggedSigned);
+  VARIABLE(var_result, MachineRepresentation::kTagged);
+
+  Label if_smi(this);
+  Label if_notsmi(this);
+  Branch(TaggedIsNotSmi(operand), &if_notsmi, &if_smi);
+
+  BIND(&if_smi);
+  {
+    var_result.Bind(smi_operation(operand, &var_type_feedback));
+    Goto(&end);
+  }
+
+  BIND(&if_notsmi);
+  {
+    GotoIfNot(IsHeapNumber(operand), &if_notnumber);
+
+    var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kNumber));
+    Node* value = float_operation(LoadHeapNumberValue(operand));
+    var_result.Bind(AllocateHeapNumberWithValue(value));
+    Goto(&end);
+  }
+
+  BIND(&if_notnumber);
+  {
+    Node* instance_type = LoadInstanceType(operand);
+    Node* is_oddball = Word32Equal(instance_type, Int32Constant(ODDBALL_TYPE));
+    GotoIfNot(is_oddball, &call_with_any_feedback);
+
+    var_type_feedback.Bind(
+        SmiConstant(BinaryOperationFeedback::kNumberOrOddball));
+    Goto(&call_stub);
+  }
+
+  BIND(&call_with_any_feedback);
+  {
+    var_type_feedback.Bind(SmiConstant(BinaryOperationFeedback::kAny));
+    Goto(&call_stub);
+  }
+
+  BIND(&call_stub);
+  {
+    Node* result;
+    switch (opcode) {
+      case Token::SUB:
+        result =
+            CallBuiltin(Builtins::kMultiply, context, operand, SmiConstant(-1));
+        break;
+      default:
+        UNREACHABLE();
+    }
+    var_result.Bind(result);
+    Goto(&end);
+  }
+
+  BIND(&end);
+  UpdateFeedback(var_type_feedback.value(), feedback_vector, slot_id);
+  return var_result.value();
+}
+
+Node* UnaryOpAssembler::Generate_NegateWithFeedback(Node* context,
+                                                    Node* operand,
+                                                    Node* slot_id,
+                                                    Node* feedback_vector) {
+  auto smi_function = [=](Node* operand, Variable* var_type_feedback) {
+    Node* result = SmiMul(operand, SmiConstant(-1));
+    var_type_feedback->Bind(SelectSmiConstant(
+        TaggedIsSmi(result), BinaryOperationFeedback::kSignedSmall,
+        BinaryOperationFeedback::kNumber));
+    return result;
+  };
+  auto float_function = [=](Node* operand) {
+    return Float64Mul(operand, Float64Constant(-1.0));
+  };
+  return Generate_UnaryOperationWithFeedback(context, operand, slot_id,
+                                             feedback_vector, smi_function,
+                                             float_function, Token::SUB);
+}
+
 }  // namespace internal
 }  // namespace v8

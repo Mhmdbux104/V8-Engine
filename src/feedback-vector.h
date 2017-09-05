@@ -39,6 +39,7 @@ enum class FeedbackSlotKind {
   kStoreKeyedStrict,
   kBinaryOp,
   kCompareOp,
+  kUnaryOp,
   kStoreDataPropertyInLiteral,
   kTypeProfile,
   kCreateClosure,
@@ -331,6 +332,10 @@ class FeedbackVectorSpecBase {
 
   FeedbackSlot AddInterpreterCompareICSlot() {
     return AddSlot(FeedbackSlotKind::kCompareOp);
+  }
+
+  FeedbackSlot AddInterpreterUnaryOpICSlot() {
+    return AddSlot(FeedbackSlotKind::kUnaryOp);
   }
 
   FeedbackSlot AddForInSlot() { return AddSlot(FeedbackSlotKind::kForIn); }
