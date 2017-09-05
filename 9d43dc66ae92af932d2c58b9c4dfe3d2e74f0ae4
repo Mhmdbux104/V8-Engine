@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a19d4cb_ea32df00",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3785,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-05T17:06:50Z",
+      "side": 1,
+      "message": "Does this argument do anything now?",
+      "range": {
+        "startLine": 3785,
+        "startChar": 49,
+        "endLine": 3785,
+        "endChar": 54
+      },
+      "revId": "9d43dc66ae92af932d2c58b9c4dfe3d2e74f0ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7284e6f_a7d0d078",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4315,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-05T17:06:50Z",
+      "side": 1,
+      "message": "It looks to me like after this change, all callers of NewHiddenCatchScopeWithParent pass scope(), so you could remove the param entirely and rename the method to NewHiddenCatchScope().",
+      "range": {
+        "startLine": 4315,
+        "startChar": 25,
+        "endLine": 4315,
+        "endChar": 63
+      },
+      "revId": "9d43dc66ae92af932d2c58b9c4dfe3d2e74f0ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155aa676_c53ad75c",
+        "filename": "test/mjsunit/regress/regress-761831.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-05T17:06:50Z",
+      "side": 1,
+      "message": "Is it important that the code be inside a try-catch (and is a direct eval), or could this be simplified to\n\nassertThrows(\u0027...code...\u0027, SyntaxError)\n\n?",
+      "revId": "9d43dc66ae92af932d2c58b9c4dfe3d2e74f0ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad560600_d24aa707",
+        "filename": "test/mjsunit/regress/regress-761831.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-05T17:06:50Z",
+      "side": 1,
+      "message": "Same question here; if the structure is required, than declaring caught here too would be good.",
+      "revId": "9d43dc66ae92af932d2c58b9c4dfe3d2e74f0ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
