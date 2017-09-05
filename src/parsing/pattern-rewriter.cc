@@ -667,8 +667,8 @@ void PatternRewriter::VisitArrayLiteral(ArrayLiteral* node,
   Expression* closing_condition = factory()->NewUnaryOperation(
       Token::NOT, factory()->NewVariableProxy(done), nopos);
 
-  parser_->FinalizeIteratorUse(scope(), completion, closing_condition, iterator,
-                               block_, target, IteratorType::kNormal);
+  parser_->FinalizeIteratorUse(completion, closing_condition, iterator, block_,
+                               target, IteratorType::kNormal);
   block_ = target;
 }
 
