@@ -22,6 +22,30 @@
       "revId": "77b8c3125fcbe780b069f7cfdd888b7820b7bfd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4deb50ec_72297967",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2017-09-05T15:53:35Z",
+      "side": 1,
+      "message": "Done, moved into the same place as trace-opt",
+      "parentUuid": "daa399d6_2bdc4de7",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 552,
+        "endChar": 23
+      },
+      "revId": "77b8c3125fcbe780b069f7cfdd888b7820b7bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
