@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "0e03c0b5_ffc86f4d",
+        "filename": "src/api.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 10189,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2017-09-06T22:28:50Z",
+      "side": 1,
+      "message": "I think it only works due to copy elision here, please see my comments on copy constructor below.",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14859ec7_26edb392",
+        "filename": "src/api.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 10202,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2017-09-06T22:28:50Z",
+      "side": 1,
+      "message": "So if we retain a ScriptData value after TypeProfile being destroyed, we get a use after free? Scary!",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6242f7b9_ca9a1ff3",
+        "filename": "src/api.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 10205,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2017-09-06T22:28:50Z",
+      "side": 1,
+      "message": "Any reason for this not to be a unique_ptr?",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3250477_e9958529",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2017-09-06T22:28:50Z",
+      "side": 1,
+      "message": "drop TypeProfileEntry, just pass constructor arguments?",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe07ee4_e110974e",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2017-09-06T22:28:50Z",
+      "side": 1,
+      "message": "Is it ever true? Is it used?",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcd31203_ed2f1f26",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2017-09-06T22:28:50Z",
+      "side": 1,
+      "message": "This is probably supposed to have DISALLOW_COPY_AND_ASSIGN() somewhere. Thing is, this class violates the rule of three -- you can copy it, it will get copied bit-wise and the destructor of the first copy being destroyed will delete type_profile_.\nI recon this was modeled after coverage implementation, so perhaps someone should fix it there as well.",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e9a6c7b_562874b1",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 31
@@ -13,6 +115,41 @@
       "writtenOn": "2017-09-06T20:58:46Z",
       "side": 1,
       "message": "I think we need to enable this feature without flag first before landing.",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e31bfd29_bcbb4564",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 31
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2017-09-06T22:28:50Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "8e9a6c7b_562874b1",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becc6f2d_c0cd608e",
+        "filename": "src/inspector/v8-profiler-agent-impl.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2017-09-06T22:28:50Z",
+      "side": 1,
+      "message": "nit: it looks like it never fails, so perhaps just make it return std::unique_ptr\u003cprotocol::Array\u003cprotocol::Profiler::ScriptTypeProfile\u003e instead.",
       "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
