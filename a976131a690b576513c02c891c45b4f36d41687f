@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c56c462d_a6ab4fe7",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-06T17:53:56Z",
+      "side": 1,
+      "message": "\"Pair\" is probably the wrong name now. GCCallbackTriple, maybe?",
+      "range": {
+        "startLine": 1610,
+        "startChar": 9,
+        "endLine": 1610,
+        "endChar": 23
+      },
+      "revId": "a976131a690b576513c02c891c45b4f36d41687f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
