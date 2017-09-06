@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "08f27dbf_b5a4a44f",
+        "filename": "src/ic/access-compiler-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-06T11:10:22Z",
+      "side": 1,
+      "message": "Ack. Ah, the new templatized allocator uses NewArray\u003cuint8_t\u003e underneath, I missed that. Nah, it\u0027s fine as it is, I was just curious.",
+      "parentUuid": "a08f996b_95f4ad2c",
+      "range": {
+        "startLine": 24,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "c1c922e88963496335b0ee8958d5e0833ffe1f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f868cb36_3fef1aa5",
         "filename": "src/ic/access-compiler-data.h",
         "patchSetId": 3
