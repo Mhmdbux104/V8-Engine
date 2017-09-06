@@ -524,3 +524,74 @@ assertTrue(descriptor.configurable);
 assertFalse(descriptor.enumerable);
 assertEquals("finally", Promise.prototype.finally.name);
 assertEquals(1, Promise.prototype.finally.length);
+
+testAsync(assert => {
+  assert.plan(1);
+  var count = 0;
+
+  class FooPromise extends Promise {
+    constructor(resolve, reject) {
+      count++;
+      return super(resolve, reject);
+    }
+  }
+
+  new FooPromise(r => r()).finally(() => {}).then(() => {
+    assert.equals(6, count);
+  });
+}, "finally/speciesconstructor");
+
+testAsync(assert => {
+  assert.plan(1);
+  var count = 0;
+
+  class FooPromise extends Promise {
+    constructor(resolve, reject) {
+      count++;
+      return super(resolve, reject);
+    }
+  }
+
+  FooPromise.resolve().finally(() => {}).then(() => {
+    assert.equals(6, count);
+  })
+}, "resolve/finally/speciesconstructor");
+
+testAsync(assert => {
+  assert.plan(1);
+  var count = 0;
+
+  class FooPromise extends Promise {
+    constructor(resolve, reject) {
+      count++;
+      return super(resolve, reject);
+    }
+  }
+
+  FooPromise.reject().finally(() => {}).catch(() => {
+    assert.equals(6, count);
+  })
+}, "reject/finally/speciesconstructor");
+
+testAsync(assert => {
+  assert.plan(3);
+  let resolve;
+  let value = 0;
+
+  let p = new Promise(r => { resolve = r });
+
+  Promise.resolve()
+    .finally(() => {
+      return p;
+    })
+    .then(() => {
+      value = 1;
+    });
+
+  Promise.resolve()
+    .then(() => { resolve(); })
+    .then(() => assert.equals(0, value))
+    .then(() => assert.equals(0, value))
+    .then(() => assert.equals(1, value));
+
+}, "PromiseResolve-ordering");
