@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f02e70_3ad19b3e",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-06T19:36:30Z",
+      "side": 1,
+      "message": "This change is needed because PromiseHandle is no longer a javascript frame (I\u0027m not sure it can continue to be a javascript frame, making it a TFJ builtin caused problems with CallBuiltin() -- though I suppose it would be fine to load the function from context and call it that way... Not too picky)",
+      "revId": "b24a8ea420949e678c5544d5a998bb6e72104f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e56a1c7_1a922328",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-06T19:36:30Z",
+      "side": 1,
+      "message": "TODO: indent this comment and remove braces around the __ Call(RunMicrotasks) bit",
+      "revId": "b24a8ea420949e678c5544d5a998bb6e72104f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
