@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "695f8997_2f99bbb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T12:46:36Z",
+      "side": 1,
+      "message": "Better don\u0027t put internal links in commit messages.\nAlso, it breaks the waterfall UI because the browser is unable to break this line :(",
+      "revId": "ae28e0cff136e7c4fe18c674b0661f32196134fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
