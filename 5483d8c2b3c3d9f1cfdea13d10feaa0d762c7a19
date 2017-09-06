@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "36c39a19_ecf3efe0",
+        "filename": "src/api.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 10115,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cdfd5ee_0a62e983",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e247269_bf8b4c3b",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e279832_2f7cb02c",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e247269_bf8b4c3b",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "bee67854_175359e3",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19daa72a_0ef622da",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7ebbe5_cd1b2f09",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 20
@@ -67,6 +121,24 @@
       "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d5d513_f1e60c34",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7ebbe5_cd1b2f09",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3c88fb74_b766b8f6",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "980e5bcd_b97c0b98",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5348a51_67269581",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 20
@@ -98,6 +188,24 @@
       "writtenOn": "2017-08-31T21:54:39Z",
       "side": 1,
       "message": "nit: TypePrpofileScript is cheap to move, so perhaps only push it to result at the end instead?",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553a6072_7fe72a6a",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done, only pushing non-empty scripts.",
+      "parentUuid": "e5348a51_67269581",
       "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "a7d932a8_18223063",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc83e570_b2d7944f",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7508c20_a20239a4",
         "filename": "src/feedback-vector.cc",
         "patchSetId": 20
@@ -135,6 +261,24 @@
       "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6795da0f_29a925e9",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7508c20_a20239a4",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "bd0eefba_bb7d4d00",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcd1436_527461e9",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c09d4180_18968c4e",
         "filename": "src/feedback-vector.h",
         "patchSetId": 20
@@ -166,6 +328,24 @@
       "writtenOn": "2017-08-31T21:54:39Z",
       "side": 1,
       "message": "I think this interfaces is inherently inefficient -- first we have to get an array of positions, then we typically query types for every position. Can we perhaps get all in one pass?",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5610cb4f_cf70f92f",
+        "filename": "src/feedback-vector.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Yes, this needs work. Can I do it in a separate CL so reviewing is easier?",
+      "parentUuid": "c09d4180_18968c4e",
       "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "7faa3bee_9713ceb5",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 20
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "We might want to add the count or more details like the property names.",
+      "parentUuid": "b73d1f0f_e83d620e",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d94ef448_9c6078fe",
         "filename": "src/inspector/v8-profiler-agent-impl.cc",
         "patchSetId": 20
@@ -200,6 +398,24 @@
       "writtenOn": "2017-08-31T21:54:39Z",
       "side": 1,
       "message": "We typically use the verb \"take\" as an indication that something is cleared or removed along with being returned. This is the case with takePreciseCoverage(), but from my understanding, we\u0027re not clearing type profile data as a result of this? So I guess this is more of a \"get\" than \"take\".",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b60c492_2d518b59",
+        "filename": "src/inspector/v8-profiler-agent-impl.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "I kept it as \"Take\" but release the collected data when calling it. Similar for Stop().",
+      "parentUuid": "d94ef448_9c6078fe",
       "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "b1b09aeb_c4b368e1",
+        "filename": "src/isolate.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5ea845_c89124bb",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e25a821_9ca1fa7b",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 20
@@ -234,6 +468,24 @@
       "writtenOn": "2017-08-31T21:54:39Z",
       "side": 1,
       "message": "Out of curiosity, when does this happen?",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a64a47b_6b54e555",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Any call with explicit null, like foo(null). \nTypeOf(null) is \"object\", but we\u0027d rather show \"null\" when the parameter\u0027s value is null.",
+      "parentUuid": "5e25a821_9ca1fa7b",
       "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "aa8cff28_7d9da009",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a28aece_fd173a7c",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "587fa9de_753f054a",
         "filename": "test/inspector/type-profiler/type-profile-with-classes.js",
         "patchSetId": 20
@@ -274,6 +544,24 @@
     },
     {
       "key": {
+        "uuid": "c87e03f1_4904d888",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "587fa9de_753f054a",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a98f7a12_d8d2a4b8",
         "filename": "test/inspector/type-profiler/type-profile-with-to-string-tag.js",
         "patchSetId": 20
@@ -285,6 +573,24 @@
       "writtenOn": "2017-08-31T21:54:39Z",
       "side": 1,
       "message": "Do you need a suite here?",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b6239ce_c5b78119",
+        "filename": "test/inspector/type-profiler/type-profile-with-to-string-tag.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "No, deleted.",
+      "parentUuid": "a98f7a12_d8d2a4b8",
       "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -308,6 +614,24 @@
     },
     {
       "key": {
+        "uuid": "c6dc9cfb_8656f13b",
+        "filename": "test/inspector/type-profiler/type-profile-with-to-string-tag.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c43db2_6c0535ab",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35d0dc5f_4435a303",
         "filename": "test/inspector/type-profiler/type-profile.js",
         "patchSetId": 20
@@ -322,6 +646,24 @@
       "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb079279_77ba3cf5",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d0dc5f_4435a303",
+      "revId": "5483d8c2b3c3d9f1cfdea13d10feaa0d762c7a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -112,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "7ba31abb_248e8e3b",
+        "filename": "test/inspector/type-profiler/type-profile-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Thanks! This is SO much better.",
+      "parentUuid": "a608a402_90921eea",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1c54d81_23c2dadc",
         "filename": "test/inspector/type-profiler/type-profile-expected.txt",
         "patchSetId": 16
@@ -123,6 +141,24 @@
       "writtenOn": "2017-08-15T18:51:37Z",
       "side": 1,
       "message": "What is difference between object and Object? It looks like object is null, can we return \"null\" as a type for null?",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d0846e1_4a82d27b",
+        "filename": "test/inspector/type-profiler/type-profile-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "for non JSReceivers, I call typeof instead of GetConstructorName(). That\u0027s where the lower and upper cases come from. But I\u0027ll change it for null. object for null is pretty useless here.",
+      "parentUuid": "e1c54d81_23c2dadc",
       "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -157,6 +193,24 @@
       "writtenOn": "2017-08-15T18:51:37Z",
       "side": 1,
       "message": "Why this one?",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef2eeeb_c818176e",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "This (and offset 67) are the return value from class Flower and class Tree. By calling \u0027new Flower()\u0027, both constructors are called and now have return types.",
+      "parentUuid": "f249811a_f50d9bde",
       "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -254,6 +308,24 @@
     },
     {
       "key": {
+        "uuid": "3b768c61_618db69d",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b1ed46_9ae61edf",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "935de79d_db69125e",
         "filename": "test/inspector/type-profiler/type-profile.js",
         "patchSetId": 16
@@ -289,6 +361,24 @@
     },
     {
       "key": {
+        "uuid": "7dec27e5_ea385926",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Deleted the flags, I needed that when TF+I wasn\u0027t the default.",
+      "parentUuid": "4cabec53_35162204",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "102777ff_b46eb607",
         "filename": "test/inspector/type-profiler/type-profile.js",
         "patchSetId": 16
@@ -306,6 +396,24 @@
     },
     {
       "key": {
+        "uuid": "b5d8cac8_1c572171",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "102777ff_b46eb607",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "492cc72f_340c3e57",
         "filename": "test/inspector/type-profiler/type-profile.js",
         "patchSetId": 16
@@ -320,6 +428,24 @@
       "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe0bc80_c49cd8f7",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-06T11:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492cc72f_340c3e57",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
