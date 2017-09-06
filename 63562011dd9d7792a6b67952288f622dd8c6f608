@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1070f05c_31681bfb",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:39:28Z",
+      "side": 1,
+      "message": "WCM_CHECK appears twice, and WCM_CHECK_OBJECT is missing.",
+      "revId": "63562011dd9d7792a6b67952288f622dd8c6f608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
