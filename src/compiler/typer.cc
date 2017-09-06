@@ -237,6 +237,11 @@ class Typer::Visitor : public Reducer {
     return TypeOrNone(operand_node);
   }
 
+  Type* Context(Node* node) {
+    Node* context_node = NodeProperties::GetContextInput(node);
+    return TypeOrNone(context_node);
+  }
+
   Type* Weaken(Node* node, Type* current_type, Type* previous_type);
 
   Zone* zone() { return typer_->zone(); }
@@ -1320,22 +1325,37 @@ Type* Typer::Visitor::TypeJSStoreContext(Node* node) {
 
 
 Type* Typer::Visitor::TypeJSCreateFunctionContext(Node* node) {
+  Context(node)->Print();
+  NodeProperties::GetContextInput(node)->Print();
+  DCHECK(Context(node)->Maybe(Type::OtherInternal()));
   return Type::OtherInternal();
 }
 
 Type* Typer::Visitor::TypeJSCreateCatchContext(Node* node) {
+  Context(node)->Print();
+  NodeProperties::GetContextInput(node)->Print();
+  DCHECK(Context(node)->Maybe(Type::OtherInternal()));
   return Type::OtherInternal();
 }
 
 Type* Typer::Visitor::TypeJSCreateWithContext(Node* node) {
+  Context(node)->Print();
+  NodeProperties::GetContextInput(node)->Print();
+  DCHECK(Context(node)->Maybe(Type::OtherInternal()));
   return Type::OtherInternal();
 }
 
 Type* Typer::Visitor::TypeJSCreateBlockContext(Node* node) {
+  Context(node)->Print();
+  NodeProperties::GetContextInput(node)->Print();
+  DCHECK(Context(node)->Maybe(Type::OtherInternal()));
   return Type::OtherInternal();
 }
 
 Type* Typer::Visitor::TypeJSCreateScriptContext(Node* node) {
+  Context(node)->Print();
+  NodeProperties::GetContextInput(node)->Print();
+  DCHECK(Context(node)->Maybe(Type::OtherInternal()));
   return Type::OtherInternal();
 }
 
