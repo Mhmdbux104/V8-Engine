@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54ce6613_61512b00",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T09:30:23Z",
+      "side": 1,
+      "message": "Done already :)",
+      "parentUuid": "505b5a1c_45f3ceb5",
+      "range": {
+        "startLine": 1302,
+        "startChar": 0,
+        "endLine": 1307,
+        "endChar": 50
+      },
+      "revId": "c1c922e88963496335b0ee8958d5e0833ffe1f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92f994e8_89e9d857",
         "filename": "src/ic/access-compiler-data.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-06T09:23:04Z",
       "side": 1,
       "message": "It seems that the array is fully initialized in the loop below anyways, why do we need the default value here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "c1c922e88963496335b0ee8958d5e0833ffe1f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a08f996b_95f4ad2c",
+        "filename": "src/ic/access-compiler-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T09:30:23Z",
+      "side": 1,
+      "message": "Because there is no default initializer for Register available, but \"new Register[size];\" wants to call them.\nAn alternative would be to just allocate a byte array and reinterpret_cast that to a register array (which is what Zone::NewArray does). This is not safe in general though.",
+      "parentUuid": "92f994e8_89e9d857",
       "range": {
         "startLine": 24,
         "startChar": 48,
