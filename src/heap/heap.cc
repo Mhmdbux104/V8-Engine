@@ -3013,6 +3013,7 @@ void Heap::CreateInitialObjects() {
 
   {
     HandleScope scope(isolate());
+#ifdef DEBUG
 #define SYMBOL_INIT(name)                                              \
   {                                                                    \
     Handle<String> name##d = factory->NewStringFromStaticChars(#name); \
@@ -3020,6 +3021,13 @@ void Heap::CreateInitialObjects() {
     symbol->set_name(*name##d);                                        \
     roots_[k##name##RootIndex] = *symbol;                              \
   }
+#else
+#define SYMBOL_INIT(name)                                            \
+  {                                                                  \
+    Handle<Symbol> symbol(isolate()->factory()->NewPrivateSymbol()); \
+    roots_[k##name##RootIndex] = *symbol;                            \
+  }
+#endif  // DEBUG
     PRIVATE_SYMBOL_LIST(SYMBOL_INIT)
 #undef SYMBOL_INIT
   }
