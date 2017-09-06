@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d68aa09e_6ce01c7a",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7893,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:29:48Z",
+      "side": 1,
+      "message": "IsWasmCodegenAllowed is always called with i_isolate-\u003enative_context() as the second parameter. Could we acquire the context within IsWasmCodegenAllowed and skip the second parameter?",
+      "revId": "4356d545621997fe848e379f3bcf25b38098ff5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03122666_7bdb6fea",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:29:48Z",
+      "side": 1,
+      "message": "Should this line be in the else branch of the \"if\" above?",
+      "revId": "4356d545621997fe848e379f3bcf25b38098ff5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfb41c4b_f0355727",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:29:48Z",
+      "side": 1,
+      "message": "Is validation allowed when compilation is not allowed?",
+      "revId": "4356d545621997fe848e379f3bcf25b38098ff5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6abf696_481bb063",
+        "filename": "test/mjsunit/wasm/disallow-codegen.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:29:48Z",
+      "side": 1,
+      "message": "I think you should use assertPromiseResult here. assertPromiseResult makes sure that d8 does not shut down before the promise is resolved or rejected.",
+      "revId": "4356d545621997fe848e379f3bcf25b38098ff5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
