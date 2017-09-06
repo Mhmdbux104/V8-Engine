@@ -16,6 +16,7 @@
 #include "test/common/wasm/flag-utils.h"
 #include "test/common/wasm/wasm-module-runner.h"
 #include "test/fuzzer/fuzzer-support.h"
+#include "test/fuzzer/wasm-fuzzer-common.h"
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   v8::internal::FlagScope<uint32_t> max_mem_flag_scope(
@@ -37,7 +38,16 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   v8::Context::Scope context_scope(support->GetContext());
   v8::TryCatch try_catch(isolate);
   v8::internal::wasm::testing::SetupIsolateForWasmModule(i_isolate);
-  v8::internal::wasm::testing::CompileAndRunWasmModule(i_isolate, data,
-                                                       data + size);
+
+  v8::internal::HandleScope scope(i_isolate);
+  v8::internal::wasm::ErrorThrower thrower(i_isolate, "wasm fuzzer");
+  v8::internal::MaybeHandle<v8::internal::WasmModuleObject> maybe_object =
+      SyncCompile(i_isolate, &thrower,
+                  v8::internal::wasm::ModuleWireBytes(data, data + size));
+  v8::internal::Handle<v8::internal::WasmModuleObject> module_object;
+  if (maybe_object.ToHandle(&module_object)) {
+    v8::internal::wasm::fuzzer::InterpretAndExecuteModule(i_isolate,
+                                                          module_object);
+  }
   return 0;
 }

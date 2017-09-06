@@ -7,6 +7,7 @@
 #include "include/v8.h"
 #include "src/isolate.h"
 #include "src/objects-inl.h"
+#include "src/wasm/wasm-api.h"
 #include "src/wasm/wasm-module-builder.h"
 #include "src/wasm/wasm-module.h"
 #include "src/zone/accounting-allocator.h"
@@ -64,6 +65,42 @@ int FuzzWasmSection(SectionCode section, const uint8_t* data, size_t size) {
       i_isolate, &thrower, buffer.begin(), buffer.end(), kWasmOrigin));
 
   return 0;
+}
+
+void InterpretAndExecuteModule(i::Isolate* isolate,
+                               Handle<WasmModuleObject> module_object) {
+  ScheduledErrorThrower thrower(isolate, "WebAssembly Instantiation");
+  wasm::ErrorThrower interpreter_thrower(isolate, "InstantiateCallback");
+  {
+    MaybeHandle<WasmInstanceObject> maybe_instance =
+        SyncInstantiate(isolate, &thrower, module_object,
+                        Handle<JSReceiver>::null(),     // imports
+                        MaybeHandle<JSArrayBuffer>());  // memory
+    Handle<WasmInstanceObject> instance;
+    if (!maybe_instance.ToHandle(&instance)) {
+      return;
+    }
+    bool possible_nondeterminism = false;
+    testing::InterpretWasmModuleForTesting(isolate, &interpreter_thrower,
+                                           instance, 0, nullptr,
+                                           &possible_nondeterminism);
+  }
+  DCHECK(!thrower.error());
+  // The interpreter_thrower has a RangeError if the interpreter executed more
+  // than kMaxNumSteps steps. We skip executing the compiled code to avoid
+  // infinite loops.
+  if (!interpreter_thrower.error()) {
+    MaybeHandle<WasmInstanceObject> maybe_instance =
+        SyncInstantiate(isolate, &thrower, module_object,
+                        Handle<JSReceiver>::null(),     // imports
+                        MaybeHandle<JSArrayBuffer>());  // memory
+    Handle<WasmInstanceObject> instance;
+    if (!maybe_instance.ToHandle(&instance)) {
+      return;
+    }
+    testing::RunWasmModuleForTesting(isolate, instance, 0, nullptr);
+    // We do not compare the results because we do not know the result type.
+  }
 }
 
 int WasmExecutionFuzzer::FuzzWasmModule(

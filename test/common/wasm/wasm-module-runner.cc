@@ -42,6 +42,51 @@ std::unique_ptr<WasmModule> DecodeWasmModuleForTesting(
   return std::move(decoding_result.val);
 }
 
+int32_t InterpretWasmModuleForTesting(Isolate* isolate, ErrorThrower* thrower,
+                                      Handle<WasmInstanceObject> instance,
+                                      size_t argc, WasmValue* args,
+                                      bool* possible_nondeterminism) {
+  MaybeHandle<WasmExportedFunction> maybe_function =
+      GetExportedFunction(isolate, instance, "main");
+  Handle<WasmExportedFunction> function;
+  if (!maybe_function.ToHandle(&function)) {
+    return -1;
+  }
+  int function_index = function->function_index();
+  FunctionSig* signature = instance->module()->functions[function_index].sig;
+  size_t param_count = signature->parameter_count();
+  std::unique_ptr<WasmValue[]> arguments(new WasmValue[param_count]);
+
+  memcpy(arguments.get(), args, std::min(param_count, argc));
+
+  // Fill the parameters up with default values.
+  for (size_t i = argc; i < param_count; ++i) {
+    switch (signature->GetParam(i)) {
+      case MachineRepresentation::kWord32: {
+        arguments[i] = WasmValue(int32_t{0});
+        break;
+      }
+      case MachineRepresentation::kWord64: {
+        arguments[i] = WasmValue(int64_t{0});
+        break;
+      }
+      case MachineRepresentation::kFloat32: {
+        arguments[i] = WasmValue(0.0f);
+        break;
+      }
+      case MachineRepresentation::kFloat64: {
+        arguments[i] = WasmValue(0.0);
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  return InterpretWasmModule(isolate, instance, thrower, function_index,
+                             arguments.get(), possible_nondeterminism);
+}
+
 int32_t RunWasmModuleForTesting(Isolate* isolate, Handle<JSObject> instance,
                                 int argc, Handle<Object> argv[]) {
   ErrorThrower thrower(isolate, "RunWasmModule");
@@ -111,9 +156,9 @@ int32_t InterpretWasmModule(Isolate* isolate,
   }
 }
 
-int32_t CallWasmFunctionForTesting(Isolate* isolate, Handle<JSObject> instance,
-                                   ErrorThrower* thrower, const char* name,
-                                   int argc, Handle<Object> argv[]) {
+MaybeHandle<WasmExportedFunction> GetExportedFunction(Isolate* isolate,
+                                                      Handle<JSObject> instance,
+                                                      const char* name) {
   Handle<JSObject> exports_object;
   Handle<Name> exports = isolate->factory()->InternalizeUtf8String("exports");
   exports_object = Handle<JSObject>::cast(
@@ -123,9 +168,24 @@ int32_t CallWasmFunctionForTesting(Isolate* isolate, Handle<JSObject> instance,
   PropertyDescriptor desc;
   Maybe<bool> property_found = JSReceiver::GetOwnPropertyDescriptor(
       isolate, exports_object, main_name, &desc);
-  if (!property_found.FromMaybe(false)) return -1;
+  if (!property_found.FromMaybe(false))
+    return MaybeHandle<WasmExportedFunction>();
 
-  Handle<JSFunction> main_export = Handle<JSFunction>::cast(desc.value());
+  Handle<WasmExportedFunction> exported_function =
+      Handle<WasmExportedFunction>::cast(desc.value());
+
+  return exported_function;
+}
+
+int32_t CallWasmFunctionForTesting(Isolate* isolate, Handle<JSObject> instance,
+                                   ErrorThrower* thrower, const char* name,
+                                   int argc, Handle<Object> argv[]) {
+  MaybeHandle<WasmExportedFunction> maybe_export =
+      GetExportedFunction(isolate, instance, name);
+  Handle<WasmExportedFunction> main_export;
+  if (!maybe_export.ToHandle(&main_export)) {
+    return -1;
+  }
 
   // Call the JS function.
   Handle<Object> undefined = isolate->factory()->undefined_value();
