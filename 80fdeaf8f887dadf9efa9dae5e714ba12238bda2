@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0696a841_f8c0dbf4",
+        "filename": "src/compiler/mips/instruction-selector-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:08:26Z",
+      "side": 1,
+      "message": "also undef TRACE_UNIMPL",
+      "revId": "80fdeaf8f887dadf9efa9dae5e714ba12238bda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520ef7f5_fd6dc6cc",
+        "filename": "src/compiler/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:08:26Z",
+      "side": 1,
+      "message": "also undef TRACE_UNIMPL",
+      "revId": "80fdeaf8f887dadf9efa9dae5e714ba12238bda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c88ef44a_9eb58b3e",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:08:26Z",
+      "side": 1,
+      "message": "also undef TRACE_CHAIN and TRACE_COMPILE",
+      "revId": "80fdeaf8f887dadf9efa9dae5e714ba12238bda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0184ce0f_29170cc7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:08:26Z",
+      "side": 1,
+      "message": "undef TRACE_CHAIN",
+      "revId": "80fdeaf8f887dadf9efa9dae5e714ba12238bda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
