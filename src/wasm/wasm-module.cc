@@ -1151,6 +1151,8 @@ const char* ExternalKindName(WasmExternalKind kind) {
   return "unknown";
 }
 
+#undef TRACE
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
