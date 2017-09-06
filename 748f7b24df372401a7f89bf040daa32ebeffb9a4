@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8e9a6c7b_562874b1",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 31
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-09-06T20:58:46Z",
+      "side": 1,
+      "message": "I think we need to enable this feature without flag first before landing.",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2626fde0_5ffadfc5",
         "filename": "test/inspector/protocol-test.js",
         "patchSetId": 31
