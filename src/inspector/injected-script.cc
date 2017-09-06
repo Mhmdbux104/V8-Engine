@@ -252,6 +252,20 @@ class InjectedScript::ProtocolPromiseHandler {
   v8::Global<v8::External> m_wrapper;
 };
 
+namespace {
+
+class StaticStringResource : public v8::String::ExternalOneByteStringResource {
+ public:
+  constexpr StaticStringResource(const char* data, size_t length)
+      : data_(data), length_(length) {}
+
+  const char* data() const override { return data_; }
+  size_t length() const override { return length_; }
+  void Dispose() override {}
+};
+
+}  // namespace
+
 std::unique_ptr<InjectedScript> InjectedScript::create(
     InspectedContext* inspectedContext, int sessionId) {
   v8::Isolate* isolate = inspectedContext->isolate();
@@ -272,13 +286,16 @@ std::unique_ptr<InjectedScript> InjectedScript::create(
   // The function is expected
   // to create and configure InjectedScript instance that is going to be used by
   // the inspector.
-  StringView injectedScriptSource(
-      reinterpret_cast<const uint8_t*>(InjectedScriptSource_js),
-      sizeof(InjectedScriptSource_js));
+  static const StaticStringResource injectedScriptSource(
+      InjectedScriptSource_js, sizeof(InjectedScriptSource_js));
   v8::Local<v8::Value> value;
   if (!inspectedContext->inspector()
            ->compileAndRunInternalScript(
-               context, toV8String(isolate, injectedScriptSource))
+               context,
+               v8::String::NewExternalOneByte(
+                   isolate,
+                   const_cast<StaticStringResource*>(&injectedScriptSource))
+               .ToLocalChecked()
            .ToLocal(&value))
     return nullptr;
   DCHECK(value->IsFunction());
