@@ -19,6 +19,7 @@ namespace internal {
 // frame, make sure its code object is deserialized, then tail-call into it,
 // passing along all arguments unmodified.
 TF_BUILTIN(DeserializeLazy, CodeStubAssembler) {
+  Node* new_target = Parameter(BuiltinDescriptor::kNewTarget);
   Node* argc = Parameter(BuiltinDescriptor::kArgumentsCount);
   Node* context = Parameter(BuiltinDescriptor::kContext);
   CodeStubArguments args(this, ChangeInt32ToIntPtr(argc));
@@ -45,7 +46,8 @@ TF_BUILTIN(DeserializeLazy, CodeStubAssembler) {
   //
   // Otherwise, we need to call into runtime to deserialize.
 
-  Label copy_from_builtins_table(this), deserialize_in_runtime(this), out(this);
+  Label copy_from_builtins_table(this), deserialize_in_runtime(this),
+      call(this), construct(this);
   Node* code_object_in_table;
 
   // Check what's in the builtins table.
@@ -75,7 +77,7 @@ TF_BUILTIN(DeserializeLazy, CodeStubAssembler) {
     StoreObjectField(shared, SharedFunctionInfo::kCodeOffset,
                      code_object_in_table);
     StoreObjectField(function, JSFunction::kCodeOffset, code_object_in_table);
-    Goto(&out);
+    Branch(IsUndefined(new_target), &call, &construct);
   }
 
   BIND(&deserialize_in_runtime);
@@ -93,14 +95,18 @@ TF_BUILTIN(DeserializeLazy, CodeStubAssembler) {
                                  SmiToWord32(target_builtin_id)));
 #endif
 
-    Goto(&out);
+    Branch(IsUndefined(new_target), &call, &construct);
   }
 
   // Finally, tail-call into the deserialized code, passing along any existing
   // arguments on the stack unmodified.
 
-  BIND(&out);
+  BIND(&call);
   TailCallStub(CodeFactory::Call(isolate()), context, function, argc);
+
+  BIND(&construct);
+  TailCallStub(CodeFactory::Construct(isolate()), context, function, new_target,
+               argc);
 }
 
 // -----------------------------------------------------------------------------
