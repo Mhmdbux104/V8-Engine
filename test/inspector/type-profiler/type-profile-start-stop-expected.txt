@@ -1,0 +1,51 @@
+Turn Profiler.startTypeProfile on and off.
+
+Running test: testTypeProfile
+
+function g(/*Object*/a, /*Array*/b, /*null*/c) {
+  return 'bye';
+/*string*/};
+g({}, [], null);/*string*/
+
+
+Running test: testTypeProfileFromDifferentSource
+
+function f(/*null*/a) {
+  return 'bye';
+/*string*/};
+f(null);/*string*/
+
+
+Running test: testStopTypeProfileDeletesFeedback
+
+function g(a, b, c) {
+  return 'bye';
+};
+g({}, [], null);
+
+
+Running test: testTypeProfileWithoutStartingItFirst
+Type profile has not been started.
+
+Running test: testTypeProfileAfterStoppingIt
+Type profile has not been started.
+
+Running test: testTypeStartProfileAfterRunning
+
+function g(a, b, c) {
+  return 'bye';
+};
+g({}, [], null);/*string*/
+
+Running test: testTypeProfileForTwoSources
+
+function f(/*Object*/a) /*Array*/{
+ /*null*/ return 'bye';
+};
+f(n/*string*/ull);
+/*string*/
+
+function f(/*null*/a) {
+  return 'bye';
+/*string*/};
+f(null);/*string*/

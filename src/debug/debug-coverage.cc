@@ -564,5 +564,105 @@ void Coverage::SelectMode(Isolate* isolate, debug::Coverage::Mode mode) {
   isolate->set_code_coverage_mode(mode);
 }
 
+TypeProfile* TypeProfile::Collect(Isolate* isolate) {
+  TypeProfile* result = new TypeProfile();
+
+  // Collect existing feedback vectors.
+  std::vector<Handle<FeedbackVector>> feedback_vectors;
+  {
+    HeapIterator heap_iterator(isolate->heap());
+    while (HeapObject* current_obj = heap_iterator.next()) {
+      if (current_obj->IsFeedbackVector()) {
+        FeedbackVector* vector = FeedbackVector::cast(current_obj);
+        SharedFunctionInfo* shared = vector->shared_function_info();
+        if (!shared->IsSubjectToDebugging()) continue;
+        feedback_vectors.emplace_back(vector, isolate);
+      }
+    }
+  }
+
+  Script::Iterator scripts(isolate);
+
+  while (Script* script = scripts.Next()) {
+    if (!script->IsUserJavaScript()) {
+      continue;
+    }
+
+    Handle<Script> script_handle(script, isolate);
+
+    TypeProfileScript type_profile_script(script_handle);
+    std::vector<TypeProfileFunction>* functions =
+        &type_profile_script.functions;
+
+    for (const auto& vector : feedback_vectors) {
+      SharedFunctionInfo* info = vector->shared_function_info();
+      DCHECK(info->IsSubjectToDebugging());
+
+      // Match vectors with script.
+      if (script != info->script()) {
+        continue;
+      }
+      if (info->feedback_metadata()->is_empty() ||
+          !info->feedback_metadata()->HasTypeProfileSlot()) {
+        continue;
+      }
+      FeedbackSlot slot = vector->GetTypeProfileSlot();
+      CollectTypeProfileNexus nexus(vector, slot);
+      Handle<String> name(info->DebugName(), isolate);
+      std::vector<int> source_positions = nexus.GetSourcePositions();
+      std::vector<TypeProfileEntry> entries;
+      for (int position : source_positions) {
+        DCHECK_GE(position, 0);
+        entries.emplace_back(TypeProfileEntry(
+            position,
+            nexus.GetTypesForSourcePositions(static_cast<uint32_t>(position))));
+      }
+
+      // Releases type profile data collected so far.
+      nexus.Clear();
+
+      functions->emplace_back(source_positions, name, entries);
+    }
+    if (!functions->empty()) {
+      result->emplace_back(type_profile_script);
+    }
+  }
+  return result;
+}
+
+void TypeProfile::SelectMode(Isolate* isolate, debug::TypeProfile::Mode mode) {
+  isolate->set_type_profile_mode(mode);
+  HandleScope handle_scope(isolate);
+
+  if (mode == debug::TypeProfile::Mode::kNone) {
+    // Collect existing feedback vectors while GC is not allowed.
+    std::vector<Handle<FeedbackVector>> feedback_vectors;
+    {
+      HeapIterator heap_iterator(isolate->heap());
+      while (HeapObject* current_obj = heap_iterator.next()) {
+        if (current_obj->IsFeedbackVector()) {
+          FeedbackVector* vector = FeedbackVector::cast(current_obj);
+          SharedFunctionInfo* shared = vector->shared_function_info();
+          if (!shared->IsSubjectToDebugging()) continue;
+          feedback_vectors.emplace_back(vector, isolate);
+        }
+      }
+    }
+
+    // Release type profile data collected so far.
+    for (const auto& vector : feedback_vectors) {
+      SharedFunctionInfo* info = vector->shared_function_info();
+      DCHECK(info->IsSubjectToDebugging());
+
+      if (info->feedback_metadata()->is_empty() ||
+          !info->feedback_metadata()->HasTypeProfileSlot())
+        continue;
+      FeedbackSlot slot = vector->GetTypeProfileSlot();
+      CollectTypeProfileNexus nexus(vector, slot);
+      nexus.Clear();
+    }
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
