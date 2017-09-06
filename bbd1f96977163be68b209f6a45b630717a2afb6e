@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c016f489_a62d67e4",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:05:20Z",
+      "side": 1,
+      "message": "Yes, the ones below, sorry. I think in existing code we don\u0027t place them when not needed. And I like that style because it is more compact.\nBut that seems to be a clash in personal preference again ;)\n\nEDIT: I see that you removed them, thanks! :)",
+      "parentUuid": "cff1778f_479f834f",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a301845_9c940c6e",
         "filename": "test/common/wasm/wasm-module-runner.cc",
         "patchSetId": 3
@@ -254,6 +278,24 @@
       "side": 1,
       "message": "I don\u0027t think this would be a good idea, because I don\u0027t see much value in having this implemented.",
       "parentUuid": "90a1c273_b8d7ae62",
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a83a6e78_48ac6045",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:05:20Z",
+      "side": 1,
+      "message": "Can you add a TODO for me to switch this whole implementation to use the CWasmEntry? It would be quite easy then to compare the return value.",
+      "parentUuid": "aa7e5a28_9fecce38",
       "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

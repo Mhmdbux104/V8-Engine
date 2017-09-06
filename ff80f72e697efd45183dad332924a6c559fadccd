@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a17715c7_78c98bf8",
+        "filename": "test/common/wasm/wasm-module-runner.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:05:20Z",
+      "side": 1,
+      "message": "We should document that the argument array is extended with default values if required.",
+      "revId": "ff80f72e697efd45183dad332924a6c559fadccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8059ca94_db9f99e5",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:05:20Z",
+      "side": 1,
+      "message": "As discussed, we should fix the braces here ;)",
+      "revId": "ff80f72e697efd45183dad332924a6c559fadccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451e6d22_33b7ae31",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T14:05:20Z",
+      "side": 1,
+      "message": "And here we could just reuse the existing local variables and remove both other blocks.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 36
+      },
+      "revId": "ff80f72e697efd45183dad332924a6c559fadccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
