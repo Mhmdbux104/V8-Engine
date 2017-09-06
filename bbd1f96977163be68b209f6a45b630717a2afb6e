@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cff1778f_479f834f",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:10:18Z",
+      "side": 1,
+      "message": "You mean the braces below, not this one, don\u0027t you? I personally prefer to have these braces because in those cases where you actually need them but forgot about them, the error message is horrible.",
+      "parentUuid": "b11c8f3a_49983682",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a301845_9c940c6e",
         "filename": "test/common/wasm/wasm-module-runner.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-06T08:57:32Z",
       "side": 1,
       "message": "InterpretWasmModule requires the function to return an i32 value. This is not guaranteed here, right?",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e205836_e6a82ddd",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:10:18Z",
+      "side": 1,
+      "message": "Indeed. I inline the important lines of InterpretWasmModule now.",
+      "parentUuid": "5a301845_9c940c6e",
       "range": {
         "startLine": 86,
         "startChar": 9,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6b329c72_08ea8a42",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f6ddebf_844e69a0",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1f2e060_cd4df5be",
         "filename": "test/common/wasm/wasm-module-runner.cc",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d6e92674_714581c0",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1f2e060_cd4df5be",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 27
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b6d2355_bb5236bd",
         "filename": "test/fuzzer/wasm-fuzzer-common.cc",
         "patchSetId": 3
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "34d8467d_cc7359e8",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b6d2355_bb5236bd",
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a1c273_b8d7ae62",
         "filename": "test/fuzzer/wasm-fuzzer-common.cc",
         "patchSetId": 3
@@ -122,6 +236,24 @@
       "writtenOn": "2017-09-06T08:57:32Z",
       "side": 1,
       "message": "Maybe make this a TODO?",
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa7e5a28_9fecce38",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:10:18Z",
+      "side": 1,
+      "message": "I don\u0027t think this would be a good idea, because I don\u0027t see much value in having this implemented.",
+      "parentUuid": "90a1c273_b8d7ae62",
       "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -148,6 +280,30 @@
       "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcd8dca_b7c379ea",
+        "filename": "test/fuzzer/wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-06T11:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec0aac0_4b4fcc0c",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
