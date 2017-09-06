@@ -1,0 +1,12 @@
+Turn Profiler.startTypeProfile on and off.
+
+function g(/*Object*/a, /*Array*/b, /*null*/c) {
+  return 'bye';
+/*string*/};
+g({}, [], null);/*string*/
+
+
+function g(a, b, c) {
+  return 'bye';
+};
+g({}, [], null);

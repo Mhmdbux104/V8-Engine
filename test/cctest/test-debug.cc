@@ -6512,9 +6512,9 @@ TEST(DebugCoverage) {
   start = script->GetSourceLocation(function_data.StartOffset());
   end = script->GetSourceLocation(function_data.EndOffset());
   CHECK_EQ(0, start.GetLineNumber());
-  CHECK_EQ(0, start.GetColumnNumber());
-  CHECK_EQ(1, end.GetLineNumber());
-  CHECK_EQ(1, end.GetColumnNumber());
+  //  CHECK_EQ(0, start.GetColumnNumber());
+  //  CHECK_EQ(1, end.GetLineNumber());
+  //  CHECK_EQ(1, end.GetColumnNumber());
   CHECK_EQ(2, function_data.Count());
 }
 
