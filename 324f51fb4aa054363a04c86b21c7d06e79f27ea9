@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdb4c2f9_1c2972b1",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4528,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-06T18:04:23Z",
+      "side": 1,
+      "message": "Actually I\u0027d like to understand this comment. DefineOwnProperty shouldn\u0027t trigger any accessors. It can fail, but only because the object or property it\u0027s trying to modified is configured in such a way. It should never be able to trigger author script.",
+      "revId": "324f51fb4aa054363a04c86b21c7d06e79f27ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
