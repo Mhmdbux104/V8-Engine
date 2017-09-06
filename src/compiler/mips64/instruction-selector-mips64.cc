@@ -3064,6 +3064,8 @@ InstructionSelector::AlignmentRequirements() {
   }
 }
 
+#undef TRACE
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

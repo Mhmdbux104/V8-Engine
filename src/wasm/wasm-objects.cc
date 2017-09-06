@@ -1569,5 +1569,7 @@ Handle<Code> WasmCompiledModule::CompileLazy(
                            patch_caller);
 }
 
+#undef TRACE
+
 }  // namespace internal
 }  // namespace v8
