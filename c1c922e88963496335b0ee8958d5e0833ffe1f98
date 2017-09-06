@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "505b5a1c_45f3ceb5",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-06T09:23:04Z",
+      "side": 1,
+      "message": "As discussed offline: Would it be possible to move this into the architecture-specific implementations where it is needed? I see that the x64 version of \"Register\" already seems to have them anyways.",
+      "range": {
+        "startLine": 1302,
+        "startChar": 0,
+        "endLine": 1307,
+        "endChar": 50
+      },
+      "revId": "c1c922e88963496335b0ee8958d5e0833ffe1f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92f994e8_89e9d857",
+        "filename": "src/ic/access-compiler-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-06T09:23:04Z",
+      "side": 1,
+      "message": "It seems that the array is fully initialized in the loop below anyways, why do we need the default value here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "c1c922e88963496335b0ee8958d5e0833ffe1f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f868cb36_3fef1aa5",
+        "filename": "src/ic/access-compiler-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-06T09:23:04Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 29,
+        "startChar": 49,
+        "endLine": 29,
+        "endChar": 55
+      },
+      "revId": "c1c922e88963496335b0ee8958d5e0833ffe1f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eade5a7_c5ecb63c",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-06T09:23:04Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 18,
+        "startChar": 70,
+        "endLine": 18,
+        "endChar": 76
+      },
+      "revId": "c1c922e88963496335b0ee8958d5e0833ffe1f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
