@@ -73,6 +73,12 @@ Matcher<Node*> IsWordShl(const Matcher<Node*>& lhs_matcher,
                            : c::IsWord32Shl(lhs_matcher, rhs_matcher);
 }
 
+Matcher<Node*> IsWordShr(const Matcher<Node*>& lhs_matcher,
+                         const Matcher<Node*>& rhs_matcher) {
+  return kPointerSize == 8 ? c::IsWord64Shr(lhs_matcher, rhs_matcher)
+                           : c::IsWord32Shr(lhs_matcher, rhs_matcher);
+}
+
 Matcher<Node*> IsWordSar(const Matcher<Node*>& lhs_matcher,
                          const Matcher<Node*>& rhs_matcher) {
   return kPointerSize == 8 ? c::IsWord64Sar(lhs_matcher, rhs_matcher)
@@ -83,6 +89,12 @@ Matcher<Node*> IsWordOr(const Matcher<Node*>& lhs_matcher,
                         const Matcher<Node*>& rhs_matcher) {
   return kPointerSize == 8 ? c::IsWord64Or(lhs_matcher, rhs_matcher)
                            : c::IsWord32Or(lhs_matcher, rhs_matcher);
+}
+
+Matcher<Node*> IsWordXor(const Matcher<Node*>& lhs_matcher,
+                         const Matcher<Node*>& rhs_matcher) {
+  return kPointerSize == 8 ? c::IsWord64Xor(lhs_matcher, rhs_matcher)
+                           : c::IsWord32Xor(lhs_matcher, rhs_matcher);
 }
 
 Matcher<Node*> IsChangeInt32ToIntPtr(const Matcher<Node*>& matcher) {
@@ -444,7 +456,7 @@ TARGET_TEST_F(InterpreterAssemblerTest, RegisterLocation) {
   TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
     InterpreterAssemblerTestState state(this, bytecode);
     InterpreterAssemblerForTest m(&state, bytecode);
-    Node* reg_index_node = m.IntPtrConstant(44);
+    Node* reg_index_node = m.Parameter(0);
     Node* reg_location_node = m.RegisterLocation(reg_index_node);
     EXPECT_THAT(reg_location_node,
                 IsIntPtrAdd(c::IsLoadParentFramePointer(),
@@ -457,7 +469,7 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadRegister) {
   TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
     InterpreterAssemblerTestState state(this, bytecode);
     InterpreterAssemblerForTest m(&state, bytecode);
-    Node* reg_index_node = m.IntPtrConstant(44);
+    Node* reg_index_node = m.Parameter(0);
     Node* load_reg_node = m.LoadRegister(reg_index_node);
     EXPECT_THAT(
         load_reg_node,
@@ -472,7 +484,7 @@ TARGET_TEST_F(InterpreterAssemblerTest, StoreRegister) {
     InterpreterAssemblerTestState state(this, bytecode);
     InterpreterAssemblerForTest m(&state, bytecode);
     Node* store_value = m.Int32Constant(0xdeadbeef);
-    Node* reg_index_node = m.IntPtrConstant(44);
+    Node* reg_index_node = m.Parameter(0);
     Node* store_reg_node = m.StoreRegister(store_value, reg_index_node);
     EXPECT_THAT(
         store_reg_node,
@@ -494,8 +506,8 @@ TARGET_TEST_F(InterpreterAssemblerTest, SmiTag) {
         IS_BITCAST_WORD_TO_TAGGED_SIGNED(IsIntPtrConstant(
             static_cast<intptr_t>(44) << (kSmiShiftSize + kSmiTagSize))));
     EXPECT_THAT(m.SmiUntag(value),
-                IsWordSar(IS_BITCAST_TAGGED_TO_WORD(value),
-                          IsIntPtrConstant(kSmiShiftSize + kSmiTagSize)));
+                IsIntPtrConstant(static_cast<intptr_t>(44) >>
+                                 (kSmiShiftSize + kSmiTagSize)));
   }
 }
 
@@ -503,10 +515,18 @@ TARGET_TEST_F(InterpreterAssemblerTest, IntPtrAdd) {
   TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
     InterpreterAssemblerTestState state(this, bytecode);
     InterpreterAssemblerForTest m(&state, bytecode);
-    Node* a = m.Parameter(0);
-    Node* b = m.Int32Constant(1);
-    Node* add = m.IntPtrAdd(a, b);
-    EXPECT_THAT(add, IsIntPtrAdd(a, b));
+    {
+      Node* a = m.Parameter(0);
+      Node* b = m.Int32Constant(1);
+      Node* add = m.IntPtrAdd(a, b);
+      EXPECT_THAT(add, IsIntPtrAdd(a, b));
+    }
+    {
+      Node* a = m.IntPtrConstant(22);
+      Node* b = m.IntPtrConstant(33);
+      Node* add = m.IntPtrAdd(a, b);
+      EXPECT_THAT(add, IsIntPtrConstant(55));
+    }
   }
 }
 
@@ -514,10 +534,57 @@ TARGET_TEST_F(InterpreterAssemblerTest, IntPtrSub) {
   TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
     InterpreterAssemblerTestState state(this, bytecode);
     InterpreterAssemblerForTest m(&state, bytecode);
-    Node* a = m.Parameter(0);
-    Node* b = m.Int32Constant(1);
-    Node* add = m.IntPtrSub(a, b);
-    EXPECT_THAT(add, IsIntPtrSub(a, b));
+    {
+      Node* a = m.Parameter(0);
+      Node* b = m.Int32Constant(1);
+      Node* add = m.IntPtrSub(a, b);
+      EXPECT_THAT(add, IsIntPtrSub(a, b));
+    }
+    {
+      Node* a = m.IntPtrConstant(100);
+      Node* b = m.IntPtrConstant(1);
+      Node* sub = m.IntPtrSub(a, b);
+      EXPECT_THAT(sub, IsIntPtrConstant(99));
+    }
+  }
+}
+
+TARGET_TEST_F(InterpreterAssemblerTest, IntPtrMax) {
+  TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
+    InterpreterAssemblerTestState state(this, bytecode);
+    InterpreterAssemblerForTest m(&state, bytecode);
+    {
+      Node* a = m.IntPtrConstant(100);
+      Node* b = m.IntPtrConstant(1);
+      Node* c = m.IntPtrMax(a, b);
+      EXPECT_THAT(c, IsIntPtrConstant(100));
+    }
+  }
+}
+
+TARGET_TEST_F(InterpreterAssemblerTest, IntPtrMin) {
+  TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
+    InterpreterAssemblerTestState state(this, bytecode);
+    InterpreterAssemblerForTest m(&state, bytecode);
+    {
+      Node* a = m.IntPtrConstant(100);
+      Node* b = m.IntPtrConstant(1);
+      Node* c = m.IntPtrMin(a, b);
+      EXPECT_THAT(c, IsIntPtrConstant(1));
+    }
+  }
+}
+
+TARGET_TEST_F(InterpreterAssemblerTest, IntPtrMul) {
+  TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
+    InterpreterAssemblerTestState state(this, bytecode);
+    InterpreterAssemblerForTest m(&state, bytecode);
+    {
+      Node* a = m.IntPtrConstant(100);
+      Node* b = m.IntPtrConstant(5);
+      Node* c = m.IntPtrMul(a, b);
+      EXPECT_THAT(c, IsIntPtrConstant(500));
+    }
   }
 }
 
@@ -525,9 +592,81 @@ TARGET_TEST_F(InterpreterAssemblerTest, WordShl) {
   TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
     InterpreterAssemblerTestState state(this, bytecode);
     InterpreterAssemblerForTest m(&state, bytecode);
-    Node* a = m.IntPtrConstant(0);
-    Node* add = m.WordShl(a, 10);
-    EXPECT_THAT(add, IsWordShl(a, IsIntPtrConstant(10)));
+    {
+      Node* a = m.Parameter(0);
+      Node* add = m.WordShl(a, 10);
+      EXPECT_THAT(add, IsWordShl(a, IsIntPtrConstant(10)));
+    }
+    {
+      Node* a = m.IntPtrConstant(1024);
+      Node* shl = m.WordShl(a, 2);
+      EXPECT_THAT(shl, IsIntPtrConstant(4096));
+    }
+  }
+}
+
+TARGET_TEST_F(InterpreterAssemblerTest, WordShr) {
+  TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
+    InterpreterAssemblerTestState state(this, bytecode);
+    InterpreterAssemblerForTest m(&state, bytecode);
+    {
+      Node* a = m.Parameter(0);
+      Node* shr = m.WordShr(a, 10);
+      EXPECT_THAT(shr, IsWordShr(a, IsIntPtrConstant(10)));
+    }
+    {
+      Node* a = m.IntPtrConstant(4096);
+      Node* shr = m.WordShr(a, 2);
+      EXPECT_THAT(shr, IsIntPtrConstant(1024));
+    }
+  }
+}
+
+TARGET_TEST_F(InterpreterAssemblerTest, WordSar) {
+  TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
+    InterpreterAssemblerTestState state(this, bytecode);
+    InterpreterAssemblerForTest m(&state, bytecode);
+    {
+      Node* a = m.IntPtrConstant(4096);
+      Node* sar = m.WordSar(a, m.IntPtrConstant(2));
+      EXPECT_THAT(sar, IsIntPtrConstant(1024));
+    }
+  }
+}
+
+TARGET_TEST_F(InterpreterAssemblerTest, WordOr) {
+  TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
+    InterpreterAssemblerTestState state(this, bytecode);
+    InterpreterAssemblerForTest m(&state, bytecode);
+    {
+      Node* a = m.IntPtrConstant(3);
+      Node* b = m.WordOr(a, m.IntPtrConstant(7));
+      EXPECT_THAT(b, IsIntPtrConstant(7));
+    }
+  }
+}
+
+TARGET_TEST_F(InterpreterAssemblerTest, WordAnd) {
+  TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
+    InterpreterAssemblerTestState state(this, bytecode);
+    InterpreterAssemblerForTest m(&state, bytecode);
+    {
+      Node* a = m.IntPtrConstant(3);
+      Node* b = m.WordAnd(a, m.IntPtrConstant(7));
+      EXPECT_THAT(b, IsIntPtrConstant(3));
+    }
+  }
+}
+
+TARGET_TEST_F(InterpreterAssemblerTest, WordXor) {
+  TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
+    InterpreterAssemblerTestState state(this, bytecode);
+    InterpreterAssemblerForTest m(&state, bytecode);
+    {
+      Node* a = m.IntPtrConstant(3);
+      Node* b = m.WordXor(a, m.IntPtrConstant(7));
+      EXPECT_THAT(b, IsIntPtrConstant(4));
+    }
   }
 }
 
