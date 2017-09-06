@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b11c8f3a_49983682",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T08:57:32Z",
+      "side": 1,
+      "message": "No need for the braces.",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a301845_9c940c6e",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T08:57:32Z",
+      "side": 1,
+      "message": "InterpretWasmModule requires the function to return an i32 value. This is not guaranteed here, right?",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6ddebf_844e69a0",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T08:57:32Z",
+      "side": 1,
+      "message": "\"return {}\"? Would also fit in one line then.",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f2e060_cd4df5be",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T08:57:32Z",
+      "side": 1,
+      "message": "This can also be one line instead of four.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 27
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b6d2355_bb5236bd",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T08:57:32Z",
+      "side": 1,
+      "message": "I would prefer an early exit instead of the nesting here.",
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a1c273_b8d7ae62",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T08:57:32Z",
+      "side": 1,
+      "message": "Maybe make this a TODO?",
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eec0aac0_4b4fcc0c",
+        "filename": "test/fuzzer/wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-06T08:57:32Z",
+      "side": 1,
+      "message": "You could increase readability a lot by using \"i::\". Define it if it\u0027s not available here: \"namespace i \u003d v8::internal;\"",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "bbd1f96977163be68b209f6a45b630717a2afb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
