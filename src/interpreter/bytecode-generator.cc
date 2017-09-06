@@ -3458,12 +3458,30 @@ void BytecodeGenerator::VisitUnaryOperation(UnaryOperation* expr) {
     case Token::Value::DELETE:
       VisitDelete(expr);
       break;
-    case Token::Value::BIT_NOT:
     case Token::Value::ADD:
+      // Treat unary plus as a multiplication by 1.
+      VisitForAccumulatorValue(expr->expression());
+      builder()->SetExpressionPosition(expr);
+      builder()->BinaryOperationSmiLiteral(
+          Token::Value::MUL, Smi::FromInt(1),
+          feedback_index(expr->UnaryOperationFeedbackSlot()));
+      break;
     case Token::Value::SUB:
-      // These operators are converted to an equivalent binary operators in
-      // the parser. These operators are not expected to be visited here.
-      UNREACHABLE();
+      // Treat unary minus as a multiplication by -1.
+      VisitForAccumulatorValue(expr->expression());
+      builder()->SetExpressionPosition(expr);
+      builder()->BinaryOperationSmiLiteral(
+          Token::Value::MUL, Smi::FromInt(-1),
+          feedback_index(expr->UnaryOperationFeedbackSlot()));
+      break;
+    case Token::Value::BIT_NOT:
+      // Treat bitwise-not as an xor with -1.
+      VisitForAccumulatorValue(expr->expression());
+      builder()->SetExpressionPosition(expr);
+      builder()->BinaryOperationSmiLiteral(
+          Token::Value::BIT_XOR, Smi::FromInt(-1),
+          feedback_index(expr->UnaryOperationFeedbackSlot()));
+      break;
     default:
       UNREACHABLE();
   }
@@ -3718,8 +3736,6 @@ void BytecodeGenerator::VisitCompareOperation(CompareOperation* expr) {
 }
 
 void BytecodeGenerator::VisitArithmeticExpression(BinaryOperation* expr) {
-  // TODO(rmcilroy): Special case "x * 1.0" and "x * -1" which are generated for
-  // +x and -x by the parser.
   FeedbackSlot slot = expr->BinaryOperationFeedbackSlot();
   Expression* subexpr;
   Smi* literal;
