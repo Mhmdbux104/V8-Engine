@@ -217,6 +217,24 @@
     },
     {
       "key": {
+        "uuid": "3346c66c_06b59aed",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes-expected.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-09-06T20:56:08Z",
+      "side": 1,
+      "message": "I see, thanks.",
+      "parentUuid": "1ef2eeeb_c818176e",
+      "revId": "d451e46965a2901886225f4648ee8f93a86db18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b0b38c3_f6290827",
         "filename": "test/inspector/type-profiler/type-profile-with-classes-expected.txt",
         "patchSetId": 16

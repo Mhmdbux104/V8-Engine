@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2626fde0_5ffadfc5",
+        "filename": "test/inspector/protocol-test.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-09-06T20:56:08Z",
+      "side": 1,
+      "message": "I think you can simplify this into one line:\nreturn `/*${types.map(t \u003d\u003e t.name).join(\u0027, \u0027}*/`;",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052218ab_d260cc5c",
+        "filename": "test/inspector/protocol-test.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-09-06T20:56:08Z",
+      "side": 1,
+      "message": "please use single quotes.",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e730e4e_360966a7",
+        "filename": "test/inspector/type-profiler/type-profile-start-stop.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-09-06T20:56:08Z",
+      "side": 1,
+      "message": "You can use destructuring if you\u0027d like in inspector-tests:\nlet {result:{result:{scriptId}} \u003d await Protocol...",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b011786_03cce3bd",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-09-06T20:56:08Z",
+      "side": 1,
+      "message": "nit: two spaces indentation",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a455136_6eba5dc7",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2017-09-06T20:56:08Z",
+      "side": 1,
+      "message": "nit: mock backend in test runner runs commands in FIFO order, so it\u0027s not necessary to await Protocol calls if command result is unused, so here you need awaits only in line 24, 31, 32 and 36.",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
