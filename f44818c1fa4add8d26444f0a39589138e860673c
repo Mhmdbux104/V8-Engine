@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "341a2430_b7e42e07",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-06T08:24:11Z",
+      "side": 1,
+      "message": "Rather than having this field always set in release mode and skipped on some (i.e. on private) Symbols in release mode, I\u0027d vote to just always skip it. I see more harm than good in having this difference between release and debug mode. Otherwise exactly those subtle differences that cause the failing try-jobs start to happen. WDYT?",
+      "range": {
+        "startLine": 3021,
+        "startChar": 4,
+        "endLine": 3021,
+        "endChar": 20
+      },
+      "revId": "f44818c1fa4add8d26444f0a39589138e860673c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
