@@ -112,8 +112,8 @@ class JSObject::FastBodyDescriptor final : public BodyDescriptorBase {
 template <JSFunction::BodyVisitingPolicy body_visiting_policy>
 class JSFunction::BodyDescriptorImpl final : public BodyDescriptorBase {
  public:
-  STATIC_ASSERT(kNonWeakFieldsEndOffset == kNextFunctionLinkOffset);
-  STATIC_ASSERT(kNextFunctionLinkOffset + kPointerSize == kSize);
+  // STATIC_ASSERT(kNonWeakFieldsEndOffset == kNextFunctionLinkOffset);
+  // STATIC_ASSERT(kNextFunctionLinkOffset + kPointerSize == kSize);
 
   static bool IsValidSlot(HeapObject* obj, int offset) {
     if (offset < kSize) return true;
@@ -125,7 +125,7 @@ class JSFunction::BodyDescriptorImpl final : public BodyDescriptorBase {
                                  ObjectVisitor* v) {
     IteratePointers(obj, kPropertiesOrHashOffset, kNonWeakFieldsEndOffset, v);
     if (body_visiting_policy == kIgnoreWeakness) {
-      IteratePointers(obj, kNextFunctionLinkOffset, kSize, v);
+      // IteratePointers(obj, kNextFunctionLinkOffset, kSize, v);
     }
     IterateBodyImpl(obj, kSize, object_size, v);
   }

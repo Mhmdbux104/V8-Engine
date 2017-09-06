@@ -83,8 +83,7 @@ static void ClearWeakList(Heap* heap, Object* list) {
   }
 }
 
-
-template <>
+/*template <>
 struct WeakListVisitor<JSFunction> {
   static void SetWeakNext(JSFunction* function, Object* next) {
     function->set_next_function_link(next, UPDATE_WEAK_WRITE_BARRIER);
@@ -94,13 +93,12 @@ struct WeakListVisitor<JSFunction> {
     return function->next_function_link();
   }
 
-  static int WeakNextOffset() { return JSFunction::kNextFunctionLinkOffset; }
+  //static int WeakNextOffset() { return JSFunction::kNextFunctionLinkOffset; }
 
   static void VisitLiveObject(Heap*, JSFunction*, WeakObjectRetainer*) {}
 
   static void VisitPhantomObject(Heap*, JSFunction*) {}
-};
-
+  };*/
 
 template <>
 struct WeakListVisitor<Code> {
