@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "41065840_96b1d24e",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T15:43:13Z",
+      "side": 1,
+      "message": "Igor says probably not.",
+      "parentUuid": "56155219_d9c5d4c1",
+      "range": {
+        "startLine": 1399,
+        "startChar": 52,
+        "endLine": 1399,
+        "endChar": 0
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31166ff7_b4cf4635",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 5
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "This is where \"value is not a native promise\", not \"value is a promise\". It could still be a subclassed promise that isn\u0027t native, but still a promise.",
       "parentUuid": "1c3c024d_fad4d4ff",
+      "range": {
+        "startLine": 1443,
+        "startChar": 53,
+        "endLine": 1443,
+        "endChar": 73
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f3aa8f1_92daad4a",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T15:43:13Z",
+      "side": 1,
+      "message": "I don\u0027t understand. We already know that value has the Promise instance type, so it is a promise.",
+      "parentUuid": "8d870b14_752f880c",
       "range": {
         "startLine": 1443,
         "startChar": 53,

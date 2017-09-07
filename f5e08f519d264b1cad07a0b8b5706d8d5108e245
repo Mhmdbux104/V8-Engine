@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cbec216_236e7301",
+        "filename": "test/mjsunit/harmony/promise-prototype-finally.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T15:43:13Z",
+      "side": 1,
+      "message": "path",
+      "range": {
+        "startLine": 593,
+        "startChar": 37,
+        "endLine": 593,
+        "endChar": 38
+      },
+      "revId": "f5e08f519d264b1cad07a0b8b5706d8d5108e245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
