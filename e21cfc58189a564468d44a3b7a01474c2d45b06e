@@ -22,6 +22,30 @@
       "revId": "e21cfc58189a564468d44a3b7a01474c2d45b06e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "339ea44d_e52951ae",
+        "filename": "src/ic/arm/handler-compiler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-07T12:18:30Z",
+      "side": 1,
+      "message": "Michi, you are pure awesome! :D",
+      "parentUuid": "29c188cc_dc349888",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "e21cfc58189a564468d44a3b7a01474c2d45b06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
