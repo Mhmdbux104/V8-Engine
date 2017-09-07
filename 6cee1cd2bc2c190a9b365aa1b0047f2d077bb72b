@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "763629b1_c99b7f3b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-07T23:01:46Z",
+      "side": 1,
+      "message": "This name is a little odd, FunctionTableFinalizer.",
+      "revId": "6cee1cd2bc2c190a9b365aa1b0047f2d077bb72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
