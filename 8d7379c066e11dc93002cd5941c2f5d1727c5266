@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afb2cb61_fddb37c3",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2017-09-07T08:11:46Z",
+      "side": 1,
+      "message": "This unhandlified code looks like a disaster waiting to happen. If there\u0027s a reason why you need to use raw pointers here please add a big fat comment on top and add DisallowAllocationScope, otherwise please fix the code to use proper handles.",
+      "revId": "8d7379c066e11dc93002cd5941c2f5d1727c5266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
