@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "850f1f4f_545ad103",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-07T05:49:12Z",
+      "side": 1,
+      "message": "Fix for coverage: https://chromium-review.googlesource.com/c/654038/",
+      "parentUuid": "dcd31203_ed2f1f26",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e9a6c7b_562874b1",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 31
