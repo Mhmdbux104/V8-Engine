@@ -16,6 +16,24 @@
       "revId": "324f51fb4aa054363a04c86b21c7d06e79f27ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ca0faa_fb2f1a9a",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4528,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-09-07T04:29:32Z",
+      "side": 1,
+      "message": "Ah, I see.  This comment was copied from the original code without a deep thought.  I\u0027ve removed this comment.\n\nIf you think that we need some comment here, I\u0027ll work on it in a separate CL.  Let me submit this CL with the comment removed.",
+      "parentUuid": "bdb4c2f9_1c2972b1",
+      "revId": "324f51fb4aa054363a04c86b21c7d06e79f27ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
