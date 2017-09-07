@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c9ed7a_8d16fd4c",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-07T12:38:58Z",
+      "side": 1,
+      "message": "This will most likely clash with the following CL: https://chromium-review.googlesource.com/c/v8/v8/+/654857",
+      "range": {
+        "startLine": 1630,
+        "startChar": 17,
+        "endLine": 1630,
+        "endChar": 20
+      },
+      "revId": "48b10f72a3fa5159b47eaada82889fb7cb6e0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
