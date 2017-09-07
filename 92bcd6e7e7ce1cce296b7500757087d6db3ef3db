@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3ccbfd2_e3a7eca4",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6192,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-07T12:54:59Z",
+      "side": 1,
+      "message": "These should probably be in scope-info-inl.h, but oops, we don\u0027t have that yet. Oh well, this is fine :)",
+      "range": {
+        "startLine": 6192,
+        "startChar": 5,
+        "endLine": 6192,
+        "endChar": 14
+      },
+      "revId": "92bcd6e7e7ce1cce296b7500757087d6db3ef3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
