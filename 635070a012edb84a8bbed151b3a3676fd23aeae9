@@ -22,6 +22,30 @@
       "revId": "635070a012edb84a8bbed151b3a3676fd23aeae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80c821e1_c45e99a2",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10015,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-07T12:53:46Z",
+      "side": 1,
+      "message": "Ack. True, but I think it\u0027s cleaner to stick to our mechanism here. It\u0027ll be less ugly once we have a new choke-point in factory.",
+      "parentUuid": "691ed4cf_6e7da91c",
+      "range": {
+        "startLine": 10015,
+        "startChar": 0,
+        "endLine": 10015,
+        "endChar": 61
+      },
+      "revId": "635070a012edb84a8bbed151b3a3676fd23aeae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
