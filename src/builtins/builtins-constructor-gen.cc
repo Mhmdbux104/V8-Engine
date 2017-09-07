@@ -789,7 +789,6 @@ Node* ConstructorBuiltinsAssembler::EmitCreateEmptyObjectLiteral(
   Node* empty_fixed_array = EmptyFixedArrayConstant();
   Node* result =
       AllocateJSObjectFromMap(map, empty_fixed_array, empty_fixed_array);
-  HandleSlackTracking(context, result, map, JSObject::kHeaderSize);
   return result;
 }
 
