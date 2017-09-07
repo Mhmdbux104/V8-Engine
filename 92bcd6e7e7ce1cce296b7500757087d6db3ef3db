@@ -22,6 +22,30 @@
       "revId": "92bcd6e7e7ce1cce296b7500757087d6db3ef3db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098ef5ba_f70cef93",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6192,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-07T13:35:08Z",
+      "side": 1,
+      "message": "Ack. Agreed. Another day, another CL. :)",
+      "parentUuid": "d3ccbfd2_e3a7eca4",
+      "range": {
+        "startLine": 6192,
+        "startChar": 5,
+        "endLine": 6192,
+        "endChar": 14
+      },
+      "revId": "92bcd6e7e7ce1cce296b7500757087d6db3ef3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
