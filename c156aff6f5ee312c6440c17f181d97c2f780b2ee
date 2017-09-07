@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f8ec77f_70b8bf4e",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T07:36:19Z",
+      "side": 1,
+      "message": "\"multiplication or xor\"\n\nor just say: into a binary operation",
+      "range": {
+        "startLine": 833,
+        "startChar": 31,
+        "endLine": 833,
+        "endChar": 39
+      },
+      "revId": "c156aff6f5ee312c6440c17f181d97c2f780b2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "781d0c5d_a88b0e4e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T07:36:19Z",
+      "side": 1,
+      "message": "I think this is actually the LHS. Please rename rhs to lhs for the (unlikely) case someone uses this with a non-commutative binop.",
+      "range": {
+        "startLine": 3452,
+        "startChar": 13,
+        "endLine": 3452,
+        "endChar": 30
+      },
+      "revId": "c156aff6f5ee312c6440c17f181d97c2f780b2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
