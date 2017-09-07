@@ -45,6 +45,53 @@
       "revId": "c156aff6f5ee312c6440c17f181d97c2f780b2ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9a9f44_3f612bb7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-07T11:21:33Z",
+      "side": 1,
+      "message": "No it is actually the rhs, but the comment in bytecode-array-builder.h is confusing (it talks about the accumulator holding the rhs, which is true for BinaryOperation, but not for BinaryOperationSmiLiteral which holds lhs in the accumulator). Adam, could you add a comment above BinaryOperationSmiLiteral in bytecode-array-builder to clarify this please?",
+      "parentUuid": "781d0c5d_a88b0e4e",
+      "range": {
+        "startLine": 3452,
+        "startChar": 13,
+        "endLine": 3452,
+        "endChar": 30
+      },
+      "revId": "c156aff6f5ee312c6440c17f181d97c2f780b2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b68be0_7af365bf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3471,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-07T11:21:33Z",
+      "side": 1,
+      "message": "I wonder whether we should just convert the explicitly to the ToNumber bytecode, and add a Negate bytecode for SUB so we don\u0027t actually have to do the multiplication in the interpreter (I realize we optimize it out in TF). I\u0027m not sure how common these unary ops are and whether it would be worth it though?  Could you add a TODO if you think this would be reasonable?",
+      "range": {
+        "startLine": 3471,
+        "startChar": 6,
+        "endLine": 3471,
+        "endChar": 43
+      },
+      "revId": "c156aff6f5ee312c6440c17f181d97c2f780b2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
