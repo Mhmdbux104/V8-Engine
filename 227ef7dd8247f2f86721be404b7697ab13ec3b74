@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "5ebb9419_e9ee3858",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-09-07T15:58:21Z",
+      "side": 1,
+      "message": "Thanks for checking!",
+      "parentUuid": "41065840_96b1d24e",
+      "range": {
+        "startLine": 1399,
+        "startChar": 52,
+        "endLine": 1399,
+        "endChar": 0
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31166ff7_b4cf4635",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 5
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "I don\u0027t understand. We already know that value has the Promise instance type, so it is a promise.",
       "parentUuid": "8d870b14_752f880c",
+      "range": {
+        "startLine": 1443,
+        "startChar": 53,
+        "endLine": 1443,
+        "endChar": 73
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c4148e7_e4b6e5bb",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2017-09-07T15:58:21Z",
+      "side": 1,
+      "message": "Yes, they have the same instance type but could have a patched .then method. For ex -\n  class MyPromise extends Promise { then(onFulfilled, onRejected) { throw new Error(\u0027wat\u0027); } }\n\nMyPromise has the JS_PROMISE_TYPE but that\u0027s not enough for our fast path check. Can you think of a better name for this?",
+      "parentUuid": "6f3aa8f1_92daad4a",
       "range": {
         "startLine": 1443,
         "startChar": 53,
