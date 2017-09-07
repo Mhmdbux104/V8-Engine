@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7bf8bf4f_c05f51a7",
+        "filename": "src/api.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 10189,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e03c0b5_ffc86f4d",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14859ec7_26edb392",
         "filename": "src/api.cc",
         "patchSetId": 31
@@ -30,6 +48,24 @@
       "writtenOn": "2017-09-06T22:28:50Z",
       "side": 1,
       "message": "So if we retain a ScriptData value after TypeProfile being destroyed, we get a use after free? Scary!",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87222004_f0910747",
+        "filename": "src/api.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 10202,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Thanks for noticing. I\u0027m using the same design as Coverage. Can we land it as is and then fix both Coverage and TypeProfile or do you want this to fixed first?",
+      "parentUuid": "14859ec7_26edb392",
       "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "741c822d_51463b5d",
+        "filename": "src/api.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 10205,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "I wanted the same design as Coverage.",
+      "parentUuid": "6242f7b9_ca9a1ff3",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3250477_e9958529",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 31
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "61a8f9dc_805356fd",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3250477_e9958529",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe07ee4_e110974e",
         "filename": "src/debug/debug-interface.h",
         "patchSetId": 31
@@ -81,6 +153,24 @@
       "writtenOn": "2017-09-06T22:28:50Z",
       "side": 1,
       "message": "Is it ever true? Is it used?",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440b2cca_74248de6",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Deleted.",
+      "parentUuid": "dbe07ee4_e110974e",
       "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -116,6 +206,24 @@
       "side": 1,
       "message": "Fix for coverage: https://chromium-review.googlesource.com/c/654038/",
       "parentUuid": "dcd31203_ed2f1f26",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afb006ff_b93a2e1e",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "850f1f4f_545ad103",
       "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -174,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "db2e90c2_6346d814",
+        "filename": "src/inspector/v8-profiler-agent-impl.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "becc6f2d_c0cd608e",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2626fde0_5ffadfc5",
         "filename": "test/inspector/protocol-test.js",
         "patchSetId": 31
@@ -188,6 +314,24 @@
       "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc39466_51848c5b",
+        "filename": "test/inspector/protocol-test.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2626fde0_5ffadfc5",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -208,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "313b633e_d781527b",
+        "filename": "test/inspector/protocol-test.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "052218ab_d260cc5c",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e730e4e_360966a7",
         "filename": "test/inspector/type-profiler/type-profile-start-stop.js",
         "patchSetId": 31
@@ -222,6 +384,24 @@
       "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2801031_08f38087",
+        "filename": "test/inspector/type-profiler/type-profile-start-stop.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e730e4e_360966a7",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -242,6 +422,24 @@
     },
     {
       "key": {
+        "uuid": "96d052e2_30f1e775",
+        "filename": "test/inspector/type-profiler/type-profile-with-classes.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b011786_03cce3bd",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a455136_6eba5dc7",
         "filename": "test/inspector/type-profiler/type-profile.js",
         "patchSetId": 31
@@ -256,6 +454,24 @@
       "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0028a57f_20451b29",
+        "filename": "test/inspector/type-profiler/type-profile.js",
+        "patchSetId": 31
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-07T13:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a455136_6eba5dc7",
+      "revId": "748f7b24df372401a7f89bf040daa32ebeffb9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
