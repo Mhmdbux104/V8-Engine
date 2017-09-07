@@ -148,50 +148,6 @@ void Builtins::Generate_ArrayConstructor(MacroAssembler* masm) {
 }
 
 // static
-void Builtins::Generate_NumberConstructor(MacroAssembler* masm) {
-  // ----------- S t a t e -------------
-  //  -- r2                     : number of arguments
-  //  -- r3                     : constructor function
-  //  -- cp                     : context
-  //  -- lr                     : return address
-  //  -- sp[(argc - n - 1) * 4] : arg[n] (zero based)
-  //  -- sp[argc * 4]           : receiver
-  // -----------------------------------
-
-  // 1. Load the first argument into r2.
-  Label no_arguments;
-  {
-    __ LoadRR(r4, r2);  // Store argc in r4.
-    __ CmpP(r2, Operand::Zero());
-    __ beq(&no_arguments);
-    __ SubP(r2, r2, Operand(1));
-    __ ShiftLeftP(r2, r2, Operand(kPointerSizeLog2));
-    __ LoadP(r2, MemOperand(sp, r2));
-  }
-
-  // 2a. Convert the first argument to a number.
-  {
-    FrameScope scope(masm, StackFrame::MANUAL);
-    __ SmiTag(r4);
-    __ EnterBuiltinFrame(cp, r3, r4);
-    __ Call(BUILTIN_CODE(masm->isolate(), ToNumber), RelocInfo::CODE_TARGET);
-    __ LeaveBuiltinFrame(cp, r3, r4);
-    __ SmiUntag(r4);
-  }
-
-  {
-    // Drop all arguments including the receiver.
-    __ Drop(r4);
-    __ Ret(1);
-  }
-
-  // 2b. No arguments, return +0.
-  __ bind(&no_arguments);
-  __ LoadSmiLiteral(r2, Smi::kZero);
-  __ Ret(1);
-}
-
-// static
 void Builtins::Generate_NumberConstructor_ConstructStub(MacroAssembler* masm) {
   // ----------- S t a t e -------------
   //  -- r2                     : number of arguments

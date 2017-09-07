@@ -841,5 +841,21 @@ TF_BUILTIN(ObjectConstructor_ConstructStub, ConstructorBuiltinsAssembler) {
   args.PopAndReturn(CallBuiltin(Builtins::kToObject, context, value));
 }
 
+TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
+  Node* argc =
+      ChangeInt32ToIntPtr(Parameter(BuiltinDescriptor::kArgumentsCount));
+  CodeStubArguments args(this, argc);
+
+  Label return_zero(this);
+
+  GotoIf(IntPtrEqual(IntPtrConstant(0), argc), &return_zero);
+
+  Node* context = Parameter(BuiltinDescriptor::kContext);
+  args.PopAndReturn(ToNumber(context, args.AtIndex(0)));
+
+  BIND(&return_zero);
+  args.PopAndReturn(SmiConstant(0));
+}
+
 }  // namespace internal
 }  // namespace v8
