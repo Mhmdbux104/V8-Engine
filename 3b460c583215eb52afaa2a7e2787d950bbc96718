@@ -22,6 +22,30 @@
       "revId": "3b460c583215eb52afaa2a7e2787d950bbc96718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b02b3d1_66c02119",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1122985
+      },
+      "writtenOn": "2017-09-07T07:32:52Z",
+      "side": 1,
+      "message": "Heh, oops.",
+      "parentUuid": "fc6b26fd_20fd7dee",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "3b460c583215eb52afaa2a7e2787d950bbc96718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
