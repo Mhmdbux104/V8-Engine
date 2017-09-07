@@ -110,7 +110,7 @@ TEST(WasmRelocationIa32MemorySizeReference) {
 
   compiler::CodeRunner<int32_t> runnable(isolate, code, &csig);
   int32_t ret_value = runnable.Call();
-  CHECK_NE(ret_value, bit_cast<int32_t>(0xdeadbeef));
+  CHECK_NE(ret_value, base::bit_cast<int32_t>(0xdeadbeef));
 
 #ifdef OBJECT_PRINT
   OFStream os(stdout);
@@ -131,7 +131,7 @@ TEST(WasmRelocationIa32MemorySizeReference) {
   }
 
   ret_value = runnable.Call();
-  CHECK_NE(ret_value, bit_cast<int32_t>(0xdeadbeef));
+  CHECK_NE(ret_value, base::bit_cast<int32_t>(0xdeadbeef));
 
 #ifdef OBJECT_PRINT
   code->Print(os);

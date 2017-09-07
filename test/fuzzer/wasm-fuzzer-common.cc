@@ -194,7 +194,7 @@ int WasmExecutionFuzzer::FuzzWasmModule(
   // if the execution may have produced a NaN at some point.
   if (possible_nondeterminism) return 0;
 
-  if (result_interpreted == bit_cast<int32_t>(0xdeadbeef)) {
+  if (result_interpreted == base::bit_cast<int32_t>(0xdeadbeef)) {
     CHECK(i_isolate->has_pending_exception());
     i_isolate->clear_pending_exception();
   } else {

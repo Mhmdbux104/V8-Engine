@@ -885,8 +885,8 @@ Reduction LoadElimination::ReduceStoreField(Node* node) {
     Type* const new_value_type = NodeProperties::GetType(new_value);
     if (new_value_type->IsHeapConstant()) {
       // Record the new {object} map information.
-      ZoneHandleSet<Map> object_maps(
-          bit_cast<Handle<Map>>(new_value_type->AsHeapConstant()->Value()));
+      ZoneHandleSet<Map> object_maps(base::bit_cast<Handle<Map>>(
+          new_value_type->AsHeapConstant()->Value()));
       state = state->AddMaps(object, object_maps, zone());
     }
   } else {

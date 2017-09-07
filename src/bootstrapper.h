@@ -28,7 +28,7 @@ class SourceCodeCache final BASE_EMBEDDED {
 
   void Iterate(RootVisitor* v) {
     v->VisitRootPointer(Root::kExtensions,
-                        bit_cast<Object**, FixedArray**>(&cache_));
+                        base::bit_cast<Object**, FixedArray**>(&cache_));
   }
 
   bool Lookup(Vector<const char> name, Handle<SharedFunctionInfo>* handle) {

@@ -98,7 +98,7 @@ TEST(WasmRelocationArmMemorySizeReference) {
   compiler::CSignature0<int32_t> csig;
   compiler::CodeRunner<int32_t> runnable(isolate, code, &csig);
   int32_t ret_value = runnable.Call();
-  CHECK_NE(ret_value, bit_cast<int32_t>(0xdeadbeef));
+  CHECK_NE(ret_value, base::bit_cast<int32_t>(0xdeadbeef));
 
 #ifdef DEBUG
   OFStream os(stdout);
@@ -116,7 +116,7 @@ TEST(WasmRelocationArmMemorySizeReference) {
   }
 
   ret_value = runnable.Call();
-  CHECK_NE(ret_value, bit_cast<int32_t>(0xdeadbeef));
+  CHECK_NE(ret_value, base::bit_cast<int32_t>(0xdeadbeef));
 
 #ifdef DEBUG
   code->Print(os);

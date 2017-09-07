@@ -1578,12 +1578,13 @@ void JSObject::WriteToField(int descriptor, PropertyDetails details,
       return;
     }
     // Manipulating the signaling NaN used for the hole and uninitialized
-    // double field sentinel in C++, e.g. with bit_cast or value()/set_value(),
-    // will change its value on ia32 (the x87 stack is used to return values
-    // and stores to the stack silently clear the signalling bit).
+    // double field sentinel in C++, e.g. with base::bit_cast or
+    // value()/set_value(), will change its value on ia32 (the x87 stack is used
+    // to return values and stores to the stack silently clear the signalling
+    // bit).
     uint64_t bits;
     if (value->IsSmi()) {
-      bits = bit_cast<uint64_t>(static_cast<double>(Smi::ToInt(value)));
+      bits = base::bit_cast<uint64_t>(static_cast<double>(Smi::ToInt(value)));
     } else {
       DCHECK(value->IsHeapNumber());
       bits = HeapNumber::cast(value)->value_as_bits();
@@ -2707,7 +2708,9 @@ FreeSpace* FreeSpace::cast(HeapObject* o) {
   return reinterpret_cast<FreeSpace*>(o);
 }
 
-int ByteArray::Size() { return RoundUp(length() + kHeaderSize, kPointerSize); }
+int ByteArray::Size() {
+  return base::RoundUp(length() + kHeaderSize, kPointerSize);
+}
 
 byte ByteArray::get(int index) const {
   DCHECK(index >= 0 && index < this->length());
@@ -2763,7 +2766,9 @@ ByteArray* ByteArray::FromDataStartAddress(Address address) {
   return reinterpret_cast<ByteArray*>(address - kHeaderSize + kHeapObjectTag);
 }
 
-int ByteArray::DataSize() const { return RoundUp(length(), kPointerSize); }
+int ByteArray::DataSize() const {
+  return base::RoundUp(length(), kPointerSize);
+}
 
 int ByteArray::ByteArraySize() { return SizeFor(this->length()); }
 
@@ -4805,12 +4810,13 @@ ACCESSORS(JSWeakCollection, next, Object, kNextOffset)
 
 
 Address Foreign::foreign_address() {
-  return AddressFrom<Address>(READ_INTPTR_FIELD(this, kForeignAddressOffset));
+  return base::AddressFrom<Address>(
+      READ_INTPTR_FIELD(this, kForeignAddressOffset));
 }
 
 
 void Foreign::set_foreign_address(Address value) {
-  WRITE_INTPTR_FIELD(this, kForeignAddressOffset, OffsetFrom(value));
+  WRITE_INTPTR_FIELD(this, kForeignAddressOffset, base::OffsetFrom(value));
 }
 
 template <class Derived>
@@ -4958,7 +4964,7 @@ byte* Code::instruction_end() const {
 
 int Code::GetUnwindingInfoSizeOffset() const {
   DCHECK(has_unwinding_info());
-  return RoundUp(kHeaderSize + instruction_size(), kInt64Size);
+  return base::RoundUp(kHeaderSize + instruction_size(), kInt64Size);
 }
 
 int Code::unwinding_info_size() const {
@@ -4989,7 +4995,7 @@ int Code::body_size() const {
       has_unwinding_info()
           ? static_cast<int>(unwinding_info_end() - instruction_start())
           : instruction_size();
-  return RoundUp(unpadded_body_size, kObjectAlignment);
+  return base::RoundUp(unpadded_body_size, kObjectAlignment);
 }
 
 int Code::SizeIncludingMetadata() const {

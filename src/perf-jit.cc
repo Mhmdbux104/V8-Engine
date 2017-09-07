@@ -357,7 +357,7 @@ void PerfJitLogger::LogWriteUnwindingInfo(Code* code) {
 
   int content_size = static_cast<int>(sizeof(unwinding_info_header) +
                                       unwinding_info_header.unwinding_size_);
-  int padding_size = RoundUp(content_size, 8) - content_size;
+  int padding_size = base::RoundUp(content_size, 8) - content_size;
   unwinding_info_header.size_ = content_size + padding_size;
 
   LogWriteBytes(reinterpret_cast<const char*>(&unwinding_info_header),

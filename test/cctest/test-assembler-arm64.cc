@@ -8843,19 +8843,19 @@ TEST(fmov_reg) {
   __ Fmov(x1, d1);
   __ Fmov(d2, x1);
   __ Fmov(d4, d1);
-  __ Fmov(d6, bit_cast<double>(0x0123456789abcdefL));
+  __ Fmov(d6, base::bit_cast<double>(0x0123456789abcdefL));
   __ Fmov(s6, s6);
   END();
 
   RUN();
 
-  CHECK_EQUAL_32(bit_cast<uint32_t>(1.0f), w10);
+  CHECK_EQUAL_32(base::bit_cast<uint32_t>(1.0f), w10);
   CHECK_EQUAL_FP32(1.0, s30);
   CHECK_EQUAL_FP32(1.0, s5);
-  CHECK_EQUAL_64(bit_cast<uint64_t>(-13.0), x1);
+  CHECK_EQUAL_64(base::bit_cast<uint64_t>(-13.0), x1);
   CHECK_EQUAL_FP64(-13.0, d2);
   CHECK_EQUAL_FP64(-13.0, d4);
-  CHECK_EQUAL_FP32(bit_cast<float>(0x89abcdef), s6);
+  CHECK_EQUAL_FP32(base::bit_cast<float>(0x89abcdef), s6);
 
   TEARDOWN();
 }
@@ -9171,12 +9171,12 @@ TEST(fmadd_fmsub_float) {
 TEST(fmadd_fmsub_double_nans) {
   INIT_V8();
   // Make sure that NaN propagation works correctly.
-  double s1 = bit_cast<double>(0x7ff5555511111111);
-  double s2 = bit_cast<double>(0x7ff5555522222222);
-  double sa = bit_cast<double>(0x7ff55555aaaaaaaa);
-  double q1 = bit_cast<double>(0x7ffaaaaa11111111);
-  double q2 = bit_cast<double>(0x7ffaaaaa22222222);
-  double qa = bit_cast<double>(0x7ffaaaaaaaaaaaaa);
+  double s1 = base::bit_cast<double>(0x7ff5555511111111);
+  double s2 = base::bit_cast<double>(0x7ff5555522222222);
+  double sa = base::bit_cast<double>(0x7ff55555aaaaaaaa);
+  double q1 = base::bit_cast<double>(0x7ffaaaaa11111111);
+  double q2 = base::bit_cast<double>(0x7ffaaaaa22222222);
+  double qa = base::bit_cast<double>(0x7ffaaaaaaaaaaaaa);
   CHECK(IsSignallingNaN(s1));
   CHECK(IsSignallingNaN(s2));
   CHECK(IsSignallingNaN(sa));
@@ -9185,9 +9185,9 @@ TEST(fmadd_fmsub_double_nans) {
   CHECK(IsQuietNaN(qa));
 
   // The input NaNs after passing through ProcessNaN.
-  double s1_proc = bit_cast<double>(0x7ffd555511111111);
-  double s2_proc = bit_cast<double>(0x7ffd555522222222);
-  double sa_proc = bit_cast<double>(0x7ffd5555aaaaaaaa);
+  double s1_proc = base::bit_cast<double>(0x7ffd555511111111);
+  double s2_proc = base::bit_cast<double>(0x7ffd555522222222);
+  double sa_proc = base::bit_cast<double>(0x7ffd5555aaaaaaaa);
   double q1_proc = q1;
   double q2_proc = q2;
   double qa_proc = qa;
@@ -9199,10 +9199,10 @@ TEST(fmadd_fmsub_double_nans) {
   CHECK(IsQuietNaN(qa_proc));
 
   // Negated NaNs as it would be done on ARMv8 hardware.
-  double s1_proc_neg = bit_cast<double>(0xfffd555511111111);
-  double sa_proc_neg = bit_cast<double>(0xfffd5555aaaaaaaa);
-  double q1_proc_neg = bit_cast<double>(0xfffaaaaa11111111);
-  double qa_proc_neg = bit_cast<double>(0xfffaaaaaaaaaaaaa);
+  double s1_proc_neg = base::bit_cast<double>(0xfffd555511111111);
+  double sa_proc_neg = base::bit_cast<double>(0xfffd5555aaaaaaaa);
+  double q1_proc_neg = base::bit_cast<double>(0xfffaaaaa11111111);
+  double qa_proc_neg = base::bit_cast<double>(0xfffaaaaaaaaaaaaa);
   CHECK(IsQuietNaN(s1_proc_neg));
   CHECK(IsQuietNaN(sa_proc_neg));
   CHECK(IsQuietNaN(q1_proc_neg));
@@ -9254,12 +9254,12 @@ TEST(fmadd_fmsub_double_nans) {
 TEST(fmadd_fmsub_float_nans) {
   INIT_V8();
   // Make sure that NaN propagation works correctly.
-  float s1 = bit_cast<float>(0x7f951111);
-  float s2 = bit_cast<float>(0x7f952222);
-  float sa = bit_cast<float>(0x7f95aaaa);
-  float q1 = bit_cast<float>(0x7fea1111);
-  float q2 = bit_cast<float>(0x7fea2222);
-  float qa = bit_cast<float>(0x7feaaaaa);
+  float s1 = base::bit_cast<float>(0x7f951111);
+  float s2 = base::bit_cast<float>(0x7f952222);
+  float sa = base::bit_cast<float>(0x7f95aaaa);
+  float q1 = base::bit_cast<float>(0x7fea1111);
+  float q2 = base::bit_cast<float>(0x7fea2222);
+  float qa = base::bit_cast<float>(0x7feaaaaa);
   CHECK(IsSignallingNaN(s1));
   CHECK(IsSignallingNaN(s2));
   CHECK(IsSignallingNaN(sa));
@@ -9268,9 +9268,9 @@ TEST(fmadd_fmsub_float_nans) {
   CHECK(IsQuietNaN(qa));
 
   // The input NaNs after passing through ProcessNaN.
-  float s1_proc = bit_cast<float>(0x7fd51111);
-  float s2_proc = bit_cast<float>(0x7fd52222);
-  float sa_proc = bit_cast<float>(0x7fd5aaaa);
+  float s1_proc = base::bit_cast<float>(0x7fd51111);
+  float s2_proc = base::bit_cast<float>(0x7fd52222);
+  float sa_proc = base::bit_cast<float>(0x7fd5aaaa);
   float q1_proc = q1;
   float q2_proc = q2;
   float qa_proc = qa;
@@ -9282,10 +9282,10 @@ TEST(fmadd_fmsub_float_nans) {
   CHECK(IsQuietNaN(qa_proc));
 
   // Negated NaNs as it would be done on ARMv8 hardware.
-  float s1_proc_neg = bit_cast<float>(0xffd51111);
-  float sa_proc_neg = bit_cast<float>(0xffd5aaaa);
-  float q1_proc_neg = bit_cast<float>(0xffea1111);
-  float qa_proc_neg = bit_cast<float>(0xffeaaaaa);
+  float s1_proc_neg = base::bit_cast<float>(0xffd51111);
+  float sa_proc_neg = base::bit_cast<float>(0xffd5aaaa);
+  float q1_proc_neg = base::bit_cast<float>(0xffea1111);
+  float qa_proc_neg = base::bit_cast<float>(0xffeaaaaa);
   CHECK(IsQuietNaN(s1_proc_neg));
   CHECK(IsQuietNaN(sa_proc_neg));
   CHECK(IsQuietNaN(q1_proc_neg));
@@ -9396,15 +9396,15 @@ static float MinMaxHelper(float n,
                           float m,
                           bool min,
                           float quiet_nan_substitute = 0.0) {
-  uint32_t raw_n = bit_cast<uint32_t>(n);
-  uint32_t raw_m = bit_cast<uint32_t>(m);
+  uint32_t raw_n = base::bit_cast<uint32_t>(n);
+  uint32_t raw_m = base::bit_cast<uint32_t>(m);
 
   if (std::isnan(n) && ((raw_n & kSQuietNanMask) == 0)) {
     // n is signalling NaN.
-    return bit_cast<float>(raw_n | static_cast<uint32_t>(kSQuietNanMask));
+    return base::bit_cast<float>(raw_n | static_cast<uint32_t>(kSQuietNanMask));
   } else if (std::isnan(m) && ((raw_m & kSQuietNanMask) == 0)) {
     // m is signalling NaN.
-    return bit_cast<float>(raw_m | static_cast<uint32_t>(kSQuietNanMask));
+    return base::bit_cast<float>(raw_m | static_cast<uint32_t>(kSQuietNanMask));
   } else if (quiet_nan_substitute == 0.0) {
     if (std::isnan(n)) {
       // n is quiet NaN.
@@ -9437,15 +9437,15 @@ static double MinMaxHelper(double n,
                            double m,
                            bool min,
                            double quiet_nan_substitute = 0.0) {
-  uint64_t raw_n = bit_cast<uint64_t>(n);
-  uint64_t raw_m = bit_cast<uint64_t>(m);
+  uint64_t raw_n = base::bit_cast<uint64_t>(n);
+  uint64_t raw_m = base::bit_cast<uint64_t>(m);
 
   if (std::isnan(n) && ((raw_n & kDQuietNanMask) == 0)) {
     // n is signalling NaN.
-    return bit_cast<double>(raw_n | kDQuietNanMask);
+    return base::bit_cast<double>(raw_n | kDQuietNanMask);
   } else if (std::isnan(m) && ((raw_m & kDQuietNanMask) == 0)) {
     // m is signalling NaN.
-    return bit_cast<double>(raw_m | kDQuietNanMask);
+    return base::bit_cast<double>(raw_m | kDQuietNanMask);
   } else if (quiet_nan_substitute == 0.0) {
     if (std::isnan(n)) {
       // n is quiet NaN.
@@ -9501,10 +9501,10 @@ static void FminFmaxDoubleHelper(double n, double m, double min, double max,
 TEST(fmax_fmin_d) {
   INIT_V8();
   // Use non-standard NaNs to check that the payload bits are preserved.
-  double snan = bit_cast<double>(0x7ff5555512345678);
-  double qnan = bit_cast<double>(0x7ffaaaaa87654321);
+  double snan = base::bit_cast<double>(0x7ff5555512345678);
+  double qnan = base::bit_cast<double>(0x7ffaaaaa87654321);
 
-  double snan_processed = bit_cast<double>(0x7ffd555512345678);
+  double snan_processed = base::bit_cast<double>(0x7ffd555512345678);
   double qnan_processed = qnan;
 
   CHECK(IsSignallingNaN(snan));
@@ -9586,10 +9586,10 @@ static void FminFmaxFloatHelper(float n, float m, float min, float max,
 TEST(fmax_fmin_s) {
   INIT_V8();
   // Use non-standard NaNs to check that the payload bits are preserved.
-  float snan = bit_cast<float>(0x7f951234);
-  float qnan = bit_cast<float>(0x7fea8765);
+  float snan = base::bit_cast<float>(0x7f951234);
+  float qnan = base::bit_cast<float>(0x7fea8765);
 
-  float snan_processed = bit_cast<float>(0x7fd51234);
+  float snan_processed = base::bit_cast<float>(0x7fd51234);
   float qnan_processed = qnan;
 
   CHECK(IsSignallingNaN(snan));
@@ -10424,8 +10424,8 @@ TEST(fcvt_ds) {
   __ Fmov(s26, -0.0);
   __ Fmov(s27, FLT_MAX);
   __ Fmov(s28, FLT_MIN);
-  __ Fmov(s29, bit_cast<float>(0x7fc12345));  // Quiet NaN.
-  __ Fmov(s30, bit_cast<float>(0x7f812345));  // Signalling NaN.
+  __ Fmov(s29, base::bit_cast<float>(0x7fc12345));  // Quiet NaN.
+  __ Fmov(s30, base::bit_cast<float>(0x7f812345));  // Signalling NaN.
 
   __ Fcvt(d0, s16);
   __ Fcvt(d1, s17);
@@ -10466,8 +10466,8 @@ TEST(fcvt_ds) {
   //  - The top bit of the mantissa is forced to 1 (making it a quiet NaN).
   //  - The remaining mantissa bits are copied until they run out.
   //  - The low-order bits that haven't already been assigned are set to 0.
-  CHECK_EQUAL_FP64(bit_cast<double>(0x7ff82468a0000000), d13);
-  CHECK_EQUAL_FP64(bit_cast<double>(0x7ff82468a0000000), d14);
+  CHECK_EQUAL_FP64(base::bit_cast<double>(0x7ff82468a0000000), d13);
+  CHECK_EQUAL_FP64(base::bit_cast<double>(0x7ff82468a0000000), d14);
 
   TEARDOWN();
 }
@@ -10498,23 +10498,38 @@ TEST(fcvt_sd) {
       //    For normalized numbers:
       //         bit 29 (0x0000000020000000) is the lowest-order bit which will
       //                                     fit in the float's mantissa.
-      {bit_cast<double>(0x3ff0000000000000), bit_cast<float>(0x3f800000)},
-      {bit_cast<double>(0x3ff0000000000001), bit_cast<float>(0x3f800000)},
-      {bit_cast<double>(0x3ff0000010000000), bit_cast<float>(0x3f800000)},
-      {bit_cast<double>(0x3ff0000010000001), bit_cast<float>(0x3f800001)},
-      {bit_cast<double>(0x3ff0000020000000), bit_cast<float>(0x3f800001)},
-      {bit_cast<double>(0x3ff0000020000001), bit_cast<float>(0x3f800001)},
-      {bit_cast<double>(0x3ff0000030000000), bit_cast<float>(0x3f800002)},
-      {bit_cast<double>(0x3ff0000030000001), bit_cast<float>(0x3f800002)},
-      {bit_cast<double>(0x3ff0000040000000), bit_cast<float>(0x3f800002)},
-      {bit_cast<double>(0x3ff0000040000001), bit_cast<float>(0x3f800002)},
-      {bit_cast<double>(0x3ff0000050000000), bit_cast<float>(0x3f800002)},
-      {bit_cast<double>(0x3ff0000050000001), bit_cast<float>(0x3f800003)},
-      {bit_cast<double>(0x3ff0000060000000), bit_cast<float>(0x3f800003)},
+      {base::bit_cast<double>(0x3ff0000000000000),
+       base::bit_cast<float>(0x3f800000)},
+      {base::bit_cast<double>(0x3ff0000000000001),
+       base::bit_cast<float>(0x3f800000)},
+      {base::bit_cast<double>(0x3ff0000010000000),
+       base::bit_cast<float>(0x3f800000)},
+      {base::bit_cast<double>(0x3ff0000010000001),
+       base::bit_cast<float>(0x3f800001)},
+      {base::bit_cast<double>(0x3ff0000020000000),
+       base::bit_cast<float>(0x3f800001)},
+      {base::bit_cast<double>(0x3ff0000020000001),
+       base::bit_cast<float>(0x3f800001)},
+      {base::bit_cast<double>(0x3ff0000030000000),
+       base::bit_cast<float>(0x3f800002)},
+      {base::bit_cast<double>(0x3ff0000030000001),
+       base::bit_cast<float>(0x3f800002)},
+      {base::bit_cast<double>(0x3ff0000040000000),
+       base::bit_cast<float>(0x3f800002)},
+      {base::bit_cast<double>(0x3ff0000040000001),
+       base::bit_cast<float>(0x3f800002)},
+      {base::bit_cast<double>(0x3ff0000050000000),
+       base::bit_cast<float>(0x3f800002)},
+      {base::bit_cast<double>(0x3ff0000050000001),
+       base::bit_cast<float>(0x3f800003)},
+      {base::bit_cast<double>(0x3ff0000060000000),
+       base::bit_cast<float>(0x3f800003)},
       //  - A mantissa that overflows into the exponent during rounding.
-      {bit_cast<double>(0x3feffffff0000000), bit_cast<float>(0x3f800000)},
+      {base::bit_cast<double>(0x3feffffff0000000),
+       base::bit_cast<float>(0x3f800000)},
       //  - The largest double that rounds to a normal float.
-      {bit_cast<double>(0x47efffffefffffff), bit_cast<float>(0x7f7fffff)},
+      {base::bit_cast<double>(0x47efffffefffffff),
+       base::bit_cast<float>(0x7f7fffff)},
 
       // Doubles that are too big for a float.
       {kFP64PositiveInfinity, kFP32PositiveInfinity},
@@ -10522,46 +10537,68 @@ TEST(fcvt_sd) {
       //  - The smallest exponent that's too big for a float.
       {pow(2.0, 128), kFP32PositiveInfinity},
       //  - This exponent is in range, but the value rounds to infinity.
-      {bit_cast<double>(0x47effffff0000000), kFP32PositiveInfinity},
+      {base::bit_cast<double>(0x47effffff0000000), kFP32PositiveInfinity},
 
       // Doubles that are too small for a float.
       //  - The smallest (subnormal) double.
       {DBL_MIN, 0.0},
       //  - The largest double which is too small for a subnormal float.
-      {bit_cast<double>(0x3690000000000000), bit_cast<float>(0x00000000)},
+      {base::bit_cast<double>(0x3690000000000000),
+       base::bit_cast<float>(0x00000000)},
 
       // Normal doubles that become subnormal floats.
       //  - The largest subnormal float.
-      {bit_cast<double>(0x380fffffc0000000), bit_cast<float>(0x007fffff)},
+      {base::bit_cast<double>(0x380fffffc0000000),
+       base::bit_cast<float>(0x007fffff)},
       //  - The smallest subnormal float.
-      {bit_cast<double>(0x36a0000000000000), bit_cast<float>(0x00000001)},
+      {base::bit_cast<double>(0x36a0000000000000),
+       base::bit_cast<float>(0x00000001)},
       //  - Subnormal floats that need (ties-to-even) rounding.
       //    For these subnormals:
       //         bit 34 (0x0000000400000000) is the lowest-order bit which will
       //                                     fit in the float's mantissa.
-      {bit_cast<double>(0x37c159e000000000), bit_cast<float>(0x00045678)},
-      {bit_cast<double>(0x37c159e000000001), bit_cast<float>(0x00045678)},
-      {bit_cast<double>(0x37c159e200000000), bit_cast<float>(0x00045678)},
-      {bit_cast<double>(0x37c159e200000001), bit_cast<float>(0x00045679)},
-      {bit_cast<double>(0x37c159e400000000), bit_cast<float>(0x00045679)},
-      {bit_cast<double>(0x37c159e400000001), bit_cast<float>(0x00045679)},
-      {bit_cast<double>(0x37c159e600000000), bit_cast<float>(0x0004567a)},
-      {bit_cast<double>(0x37c159e600000001), bit_cast<float>(0x0004567a)},
-      {bit_cast<double>(0x37c159e800000000), bit_cast<float>(0x0004567a)},
-      {bit_cast<double>(0x37c159e800000001), bit_cast<float>(0x0004567a)},
-      {bit_cast<double>(0x37c159ea00000000), bit_cast<float>(0x0004567a)},
-      {bit_cast<double>(0x37c159ea00000001), bit_cast<float>(0x0004567b)},
-      {bit_cast<double>(0x37c159ec00000000), bit_cast<float>(0x0004567b)},
+      {base::bit_cast<double>(0x37c159e000000000),
+       base::bit_cast<float>(0x00045678)},
+      {base::bit_cast<double>(0x37c159e000000001),
+       base::bit_cast<float>(0x00045678)},
+      {base::bit_cast<double>(0x37c159e200000000),
+       base::bit_cast<float>(0x00045678)},
+      {base::bit_cast<double>(0x37c159e200000001),
+       base::bit_cast<float>(0x00045679)},
+      {base::bit_cast<double>(0x37c159e400000000),
+       base::bit_cast<float>(0x00045679)},
+      {base::bit_cast<double>(0x37c159e400000001),
+       base::bit_cast<float>(0x00045679)},
+      {base::bit_cast<double>(0x37c159e600000000),
+       base::bit_cast<float>(0x0004567a)},
+      {base::bit_cast<double>(0x37c159e600000001),
+       base::bit_cast<float>(0x0004567a)},
+      {base::bit_cast<double>(0x37c159e800000000),
+       base::bit_cast<float>(0x0004567a)},
+      {base::bit_cast<double>(0x37c159e800000001),
+       base::bit_cast<float>(0x0004567a)},
+      {base::bit_cast<double>(0x37c159ea00000000),
+       base::bit_cast<float>(0x0004567a)},
+      {base::bit_cast<double>(0x37c159ea00000001),
+       base::bit_cast<float>(0x0004567b)},
+      {base::bit_cast<double>(0x37c159ec00000000),
+       base::bit_cast<float>(0x0004567b)},
       //  - The smallest double which rounds up to become a subnormal float.
-      {bit_cast<double>(0x3690000000000001), bit_cast<float>(0x00000001)},
+      {base::bit_cast<double>(0x3690000000000001),
+       base::bit_cast<float>(0x00000001)},
 
       // Check NaN payload preservation.
-      {bit_cast<double>(0x7ff82468a0000000), bit_cast<float>(0x7fc12345)},
-      {bit_cast<double>(0x7ff82468bfffffff), bit_cast<float>(0x7fc12345)},
+      {base::bit_cast<double>(0x7ff82468a0000000),
+       base::bit_cast<float>(0x7fc12345)},
+      {base::bit_cast<double>(0x7ff82468bfffffff),
+       base::bit_cast<float>(0x7fc12345)},
       //  - Signalling NaNs become quiet NaNs.
-      {bit_cast<double>(0x7ff02468a0000000), bit_cast<float>(0x7fc12345)},
-      {bit_cast<double>(0x7ff02468bfffffff), bit_cast<float>(0x7fc12345)},
-      {bit_cast<double>(0x7ff000001fffffff), bit_cast<float>(0x7fc00000)},
+      {base::bit_cast<double>(0x7ff02468a0000000),
+       base::bit_cast<float>(0x7fc12345)},
+      {base::bit_cast<double>(0x7ff02468bfffffff),
+       base::bit_cast<float>(0x7fc12345)},
+      {base::bit_cast<double>(0x7ff000001fffffff),
+       base::bit_cast<float>(0x7fc00000)},
   };
   int count = sizeof(test) / sizeof(test[0]);
 
@@ -11493,8 +11530,8 @@ static void TestUScvtfHelper(uint64_t in,
   RUN();
 
   // Check the results.
-  double expected_scvtf_base = bit_cast<double>(expected_scvtf_bits);
-  double expected_ucvtf_base = bit_cast<double>(expected_ucvtf_bits);
+  double expected_scvtf_base = base::bit_cast<double>(expected_scvtf_bits);
+  double expected_ucvtf_base = base::bit_cast<double>(expected_ucvtf_bits);
 
   for (int fbits = 0; fbits <= 32; fbits++) {
     double expected_scvtf = expected_scvtf_base / pow(2.0, fbits);
@@ -11648,8 +11685,8 @@ static void TestUScvtf32Helper(uint64_t in,
   RUN();
 
   // Check the results.
-  float expected_scvtf_base = bit_cast<float>(expected_scvtf_bits);
-  float expected_ucvtf_base = bit_cast<float>(expected_ucvtf_bits);
+  float expected_scvtf_base = base::bit_cast<float>(expected_scvtf_bits);
+  float expected_ucvtf_base = base::bit_cast<float>(expected_ucvtf_bits);
 
   for (int fbits = 0; fbits <= 32; fbits++) {
     float expected_scvtf = expected_scvtf_base / powf(2, fbits);
@@ -14574,13 +14611,13 @@ TEST(barriers) {
 TEST(process_nan_double) {
   INIT_V8();
   // Make sure that NaN propagation works correctly.
-  double sn = bit_cast<double>(0x7ff5555511111111);
-  double qn = bit_cast<double>(0x7ffaaaaa11111111);
+  double sn = base::bit_cast<double>(0x7ff5555511111111);
+  double qn = base::bit_cast<double>(0x7ffaaaaa11111111);
   CHECK(IsSignallingNaN(sn));
   CHECK(IsQuietNaN(qn));
 
   // The input NaNs after passing through ProcessNaN.
-  double sn_proc = bit_cast<double>(0x7ffd555511111111);
+  double sn_proc = base::bit_cast<double>(0x7ffd555511111111);
   double qn_proc = qn;
   CHECK(IsQuietNaN(sn_proc));
   CHECK(IsQuietNaN(qn_proc));
@@ -14620,17 +14657,17 @@ TEST(process_nan_double) {
   END();
   RUN();
 
-  uint64_t qn_raw = bit_cast<uint64_t>(qn);
-  uint64_t sn_raw = bit_cast<uint64_t>(sn);
+  uint64_t qn_raw = base::bit_cast<uint64_t>(qn);
+  uint64_t sn_raw = base::bit_cast<uint64_t>(sn);
 
   //   - Signalling NaN
   CHECK_EQUAL_FP64(sn, d1);
-  CHECK_EQUAL_FP64(bit_cast<double>(sn_raw & ~kDSignMask), d2);
-  CHECK_EQUAL_FP64(bit_cast<double>(sn_raw ^ kDSignMask), d3);
+  CHECK_EQUAL_FP64(base::bit_cast<double>(sn_raw & ~kDSignMask), d2);
+  CHECK_EQUAL_FP64(base::bit_cast<double>(sn_raw ^ kDSignMask), d3);
   //   - Quiet NaN
   CHECK_EQUAL_FP64(qn, d11);
-  CHECK_EQUAL_FP64(bit_cast<double>(qn_raw & ~kDSignMask), d12);
-  CHECK_EQUAL_FP64(bit_cast<double>(qn_raw ^ kDSignMask), d13);
+  CHECK_EQUAL_FP64(base::bit_cast<double>(qn_raw & ~kDSignMask), d12);
+  CHECK_EQUAL_FP64(base::bit_cast<double>(qn_raw ^ kDSignMask), d13);
 
   //   - Signalling NaN
   CHECK_EQUAL_FP64(sn_proc, d4);
@@ -14650,13 +14687,13 @@ TEST(process_nan_double) {
 TEST(process_nan_float) {
   INIT_V8();
   // Make sure that NaN propagation works correctly.
-  float sn = bit_cast<float>(0x7f951111);
-  float qn = bit_cast<float>(0x7fea1111);
+  float sn = base::bit_cast<float>(0x7f951111);
+  float qn = base::bit_cast<float>(0x7fea1111);
   CHECK(IsSignallingNaN(sn));
   CHECK(IsQuietNaN(qn));
 
   // The input NaNs after passing through ProcessNaN.
-  float sn_proc = bit_cast<float>(0x7fd51111);
+  float sn_proc = base::bit_cast<float>(0x7fd51111);
   float qn_proc = qn;
   CHECK(IsQuietNaN(sn_proc));
   CHECK(IsQuietNaN(qn_proc));
@@ -14696,18 +14733,18 @@ TEST(process_nan_float) {
   END();
   RUN();
 
-  uint32_t qn_raw = bit_cast<uint32_t>(qn);
-  uint32_t sn_raw = bit_cast<uint32_t>(sn);
+  uint32_t qn_raw = base::bit_cast<uint32_t>(qn);
+  uint32_t sn_raw = base::bit_cast<uint32_t>(sn);
   uint32_t sign_mask = static_cast<uint32_t>(kSSignMask);
 
   //   - Signalling NaN
   CHECK_EQUAL_FP32(sn, s1);
-  CHECK_EQUAL_FP32(bit_cast<float>(sn_raw & ~sign_mask), s2);
-  CHECK_EQUAL_FP32(bit_cast<float>(sn_raw ^ sign_mask), s3);
+  CHECK_EQUAL_FP32(base::bit_cast<float>(sn_raw & ~sign_mask), s2);
+  CHECK_EQUAL_FP32(base::bit_cast<float>(sn_raw ^ sign_mask), s3);
   //   - Quiet NaN
   CHECK_EQUAL_FP32(qn, s11);
-  CHECK_EQUAL_FP32(bit_cast<float>(qn_raw & ~sign_mask), s12);
-  CHECK_EQUAL_FP32(bit_cast<float>(qn_raw ^ sign_mask), s13);
+  CHECK_EQUAL_FP32(base::bit_cast<float>(qn_raw & ~sign_mask), s12);
+  CHECK_EQUAL_FP32(base::bit_cast<float>(qn_raw ^ sign_mask), s13);
 
   //   - Signalling NaN
   CHECK_EQUAL_FP32(sn_proc, s4);
@@ -14760,18 +14797,18 @@ static void ProcessNaNsHelper(double n, double m, double expected) {
 TEST(process_nans_double) {
   INIT_V8();
   // Make sure that NaN propagation works correctly.
-  double sn = bit_cast<double>(0x7ff5555511111111);
-  double sm = bit_cast<double>(0x7ff5555522222222);
-  double qn = bit_cast<double>(0x7ffaaaaa11111111);
-  double qm = bit_cast<double>(0x7ffaaaaa22222222);
+  double sn = base::bit_cast<double>(0x7ff5555511111111);
+  double sm = base::bit_cast<double>(0x7ff5555522222222);
+  double qn = base::bit_cast<double>(0x7ffaaaaa11111111);
+  double qm = base::bit_cast<double>(0x7ffaaaaa22222222);
   CHECK(IsSignallingNaN(sn));
   CHECK(IsSignallingNaN(sm));
   CHECK(IsQuietNaN(qn));
   CHECK(IsQuietNaN(qm));
 
   // The input NaNs after passing through ProcessNaN.
-  double sn_proc = bit_cast<double>(0x7ffd555511111111);
-  double sm_proc = bit_cast<double>(0x7ffd555522222222);
+  double sn_proc = base::bit_cast<double>(0x7ffd555511111111);
+  double sm_proc = base::bit_cast<double>(0x7ffd555522222222);
   double qn_proc = qn;
   double qm_proc = qm;
   CHECK(IsQuietNaN(sn_proc));
@@ -14832,18 +14869,18 @@ static void ProcessNaNsHelper(float n, float m, float expected) {
 TEST(process_nans_float) {
   INIT_V8();
   // Make sure that NaN propagation works correctly.
-  float sn = bit_cast<float>(0x7f951111);
-  float sm = bit_cast<float>(0x7f952222);
-  float qn = bit_cast<float>(0x7fea1111);
-  float qm = bit_cast<float>(0x7fea2222);
+  float sn = base::bit_cast<float>(0x7f951111);
+  float sm = base::bit_cast<float>(0x7f952222);
+  float qn = base::bit_cast<float>(0x7fea1111);
+  float qm = base::bit_cast<float>(0x7fea2222);
   CHECK(IsSignallingNaN(sn));
   CHECK(IsSignallingNaN(sm));
   CHECK(IsQuietNaN(qn));
   CHECK(IsQuietNaN(qm));
 
   // The input NaNs after passing through ProcessNaN.
-  float sn_proc = bit_cast<float>(0x7fd51111);
-  float sm_proc = bit_cast<float>(0x7fd52222);
+  float sn_proc = base::bit_cast<float>(0x7fd51111);
+  float sm_proc = base::bit_cast<float>(0x7fd52222);
   float qn_proc = qn;
   float qm_proc = qm;
   CHECK(IsQuietNaN(sn_proc));
@@ -14925,11 +14962,11 @@ static void DefaultNaNHelper(float n, float m, float a) {
   RUN();
 
   if (test_1op) {
-    uint32_t n_raw = bit_cast<uint32_t>(n);
+    uint32_t n_raw = base::bit_cast<uint32_t>(n);
     uint32_t sign_mask = static_cast<uint32_t>(kSSignMask);
     CHECK_EQUAL_FP32(n, s10);
-    CHECK_EQUAL_FP32(bit_cast<float>(n_raw & ~sign_mask), s11);
-    CHECK_EQUAL_FP32(bit_cast<float>(n_raw ^ sign_mask), s12);
+    CHECK_EQUAL_FP32(base::bit_cast<float>(n_raw & ~sign_mask), s11);
+    CHECK_EQUAL_FP32(base::bit_cast<float>(n_raw ^ sign_mask), s12);
     CHECK_EQUAL_FP32(kFP32DefaultNaN, s13);
     CHECK_EQUAL_FP32(kFP32DefaultNaN, s14);
     CHECK_EQUAL_FP32(kFP32DefaultNaN, s15);
@@ -14957,12 +14994,12 @@ static void DefaultNaNHelper(float n, float m, float a) {
 
 TEST(default_nan_float) {
   INIT_V8();
-  float sn = bit_cast<float>(0x7f951111);
-  float sm = bit_cast<float>(0x7f952222);
-  float sa = bit_cast<float>(0x7f95aaaa);
-  float qn = bit_cast<float>(0x7fea1111);
-  float qm = bit_cast<float>(0x7fea2222);
-  float qa = bit_cast<float>(0x7feaaaaa);
+  float sn = base::bit_cast<float>(0x7f951111);
+  float sm = base::bit_cast<float>(0x7f952222);
+  float sa = base::bit_cast<float>(0x7f95aaaa);
+  float qn = base::bit_cast<float>(0x7fea1111);
+  float qm = base::bit_cast<float>(0x7fea2222);
+  float qa = base::bit_cast<float>(0x7feaaaaa);
   CHECK(IsSignallingNaN(sn));
   CHECK(IsSignallingNaN(sm));
   CHECK(IsSignallingNaN(sa));
@@ -15054,10 +15091,10 @@ static void DefaultNaNHelper(double n, double m, double a) {
   RUN();
 
   if (test_1op) {
-    uint64_t n_raw = bit_cast<uint64_t>(n);
+    uint64_t n_raw = base::bit_cast<uint64_t>(n);
     CHECK_EQUAL_FP64(n, d10);
-    CHECK_EQUAL_FP64(bit_cast<double>(n_raw & ~kDSignMask), d11);
-    CHECK_EQUAL_FP64(bit_cast<double>(n_raw ^ kDSignMask), d12);
+    CHECK_EQUAL_FP64(base::bit_cast<double>(n_raw & ~kDSignMask), d11);
+    CHECK_EQUAL_FP64(base::bit_cast<double>(n_raw ^ kDSignMask), d12);
     CHECK_EQUAL_FP64(kFP64DefaultNaN, d13);
     CHECK_EQUAL_FP64(kFP64DefaultNaN, d14);
     CHECK_EQUAL_FP64(kFP64DefaultNaN, d15);
@@ -15085,12 +15122,12 @@ static void DefaultNaNHelper(double n, double m, double a) {
 
 TEST(default_nan_double) {
   INIT_V8();
-  double sn = bit_cast<double>(0x7ff5555511111111);
-  double sm = bit_cast<double>(0x7ff5555522222222);
-  double sa = bit_cast<double>(0x7ff55555aaaaaaaa);
-  double qn = bit_cast<double>(0x7ffaaaaa11111111);
-  double qm = bit_cast<double>(0x7ffaaaaa22222222);
-  double qa = bit_cast<double>(0x7ffaaaaaaaaaaaaa);
+  double sn = base::bit_cast<double>(0x7ff5555511111111);
+  double sm = base::bit_cast<double>(0x7ff5555522222222);
+  double sa = base::bit_cast<double>(0x7ff55555aaaaaaaa);
+  double qn = base::bit_cast<double>(0x7ffaaaaa11111111);
+  double qm = base::bit_cast<double>(0x7ffaaaaa22222222);
+  double qa = base::bit_cast<double>(0x7ffaaaaaaaaaaaaa);
   CHECK(IsSignallingNaN(sn));
   CHECK(IsSignallingNaN(sm));
   CHECK(IsSignallingNaN(sa));

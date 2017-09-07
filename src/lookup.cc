@@ -735,14 +735,14 @@ bool LookupIterator::IsConstFieldValueEqualTo(Object* value) const {
     }
     // Use bit representation of double to to check for hole double, since
     // manipulating the signaling NaN used for the hole in C++, e.g. with
-    // bit_cast or value(), will change its value on ia32 (the x87 stack is
-    // used to return values and stores to the stack silently clear the
+    // base::bit_cast or value(), will change its value on ia32 (the x87 stack
+    // is used to return values and stores to the stack silently clear the
     // signalling bit).
     if (bits == kHoleNanInt64) {
       // Uninitialized double field.
       return true;
     }
-    return bit_cast<double>(bits) == value->Number();
+    return base::bit_cast<double>(bits) == value->Number();
   } else {
     Object* current_value = holder->RawFastPropertyAt(field_index);
     return current_value->IsUninitialized(isolate()) || current_value == value;

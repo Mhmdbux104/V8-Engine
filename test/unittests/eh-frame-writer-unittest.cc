@@ -68,7 +68,7 @@ TEST_F(EhFrameWriterTest, FDEHeader) {
 
   int procedure_address_offset = iterator.GetCurrentOffset();
   int procedure_address = iterator.GetNextUInt32();
-  EXPECT_EQ(-(procedure_address_offset + RoundUp(kProcedureSize, 8)),
+  EXPECT_EQ(-(procedure_address_offset + base::RoundUp(kProcedureSize, 8)),
             procedure_address);
 
   int procedure_size = iterator.GetNextUInt32();

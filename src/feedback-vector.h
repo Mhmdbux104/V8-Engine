@@ -264,7 +264,7 @@ class FeedbackVector : public HeapObject {
 #undef FEEDBACK_VECTOR_FIELDS
 
   static const int kHeaderSize =
-      RoundUp<kPointerAlignment>(kUnalignedHeaderSize);
+      base::RoundUp<kPointerAlignment>(kUnalignedHeaderSize);
   static const int kFeedbackSlotsOffset = kHeaderSize;
 
   class BodyDescriptor;

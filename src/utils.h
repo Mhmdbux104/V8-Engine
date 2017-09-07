@@ -147,7 +147,7 @@ inline bool IsAligned(T value, U alignment) {
 inline bool IsAddressAligned(Address addr,
                              intptr_t alignment,
                              int offset = 0) {
-  intptr_t offs = OffsetFrom(addr + offset);
+  intptr_t offs = base::OffsetFrom(addr + offset);
   return IsAligned(offs, alignment);
 }
 

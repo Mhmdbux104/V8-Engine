@@ -89,8 +89,8 @@ TEST(CodeLayoutWithUnwindingInfo) {
       memcmp(code->unwinding_info_start(), unwinding_info, unwinding_info_size),
       0);
   CHECK_EQ(code->unwinding_info_end() - reinterpret_cast<byte*>(*code),
-           Code::kHeaderSize + RoundUp(buffer_size, kInt64Size) + kInt64Size +
-               unwinding_info_size - kHeapObjectTag);
+           Code::kHeaderSize + base::RoundUp(buffer_size, kInt64Size) +
+               kInt64Size + unwinding_info_size - kHeapObjectTag);
 }
 
 }  // namespace internal

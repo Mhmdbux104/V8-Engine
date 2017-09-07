@@ -146,8 +146,8 @@ class Frame : public ZoneObject {
     // Align to 8 bytes if width is a multiple of 8 bytes, and to 16 bytes if
     // multiple of 16.
     int align_to = (width & 15) == 0 ? 16 : (width & 7) == 0 ? 8 : kPointerSize;
-    frame_slot_count_ =
-        RoundUp(frame_slot_count_ + new_frame_slots, align_to / kPointerSize);
+    frame_slot_count_ = base::RoundUp(frame_slot_count_ + new_frame_slots,
+                                      align_to / kPointerSize);
     DCHECK_LT(0, frame_slot_count_);
   }
 

@@ -160,12 +160,12 @@ class Simulator {
   double get_double_from_register_pair(int reg);
   void set_d_register_from_double(int dreg, const double dbl) {
     DCHECK(dreg >= 0 && dreg < kNumFPRs);
-    *bit_cast<double*>(&fp_registers_[dreg]) = dbl;
+    *base::bit_cast<double*>(&fp_registers_[dreg]) = dbl;
   }
 
   double get_double_from_d_register(int dreg) {
     DCHECK(dreg >= 0 && dreg < kNumFPRs);
-    return *bit_cast<double*>(&fp_registers_[dreg]);
+    return *base::bit_cast<double*>(&fp_registers_[dreg]);
   }
   void set_d_register(int dreg, int64_t value) {
     DCHECK(dreg >= 0 && dreg < kNumFPRs);
@@ -179,7 +179,7 @@ class Simulator {
   void set_d_register_from_float32(int dreg, const float f) {
     DCHECK(dreg >= 0 && dreg < kNumFPRs);
 
-    int32_t f_int = *bit_cast<int32_t*>(&f);
+    int32_t f_int = *base::bit_cast<int32_t*>(&f);
     int64_t finalval = static_cast<int64_t>(f_int) << 32;
     set_d_register(dreg, finalval);
   }
@@ -189,7 +189,7 @@ class Simulator {
 
     int64_t regval = get_d_register(dreg) >> 32;
     int32_t regval32 = static_cast<int32_t>(regval);
-    return *bit_cast<float*>(&regval32);
+    return *base::bit_cast<float*>(&regval32);
   }
 
   // Special case of set_register and get_register to access the raw PC value.

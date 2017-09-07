@@ -16,6 +16,7 @@
 #include "src/allocation.h"
 #include "src/assert-scope.h"
 #include "src/base/atomic-utils.h"
+#include "src/base/macros.h"
 #include "src/globals.h"
 #include "src/heap-symbols.h"
 #include "src/objects.h"
@@ -1015,7 +1016,7 @@ class Heap {
   }
   template <typename T>
   bool IsRootHandle(Handle<T> handle, RootListIndex* index) const {
-    Object** const handle_location = bit_cast<Object**>(handle.address());
+    Object** const handle_location = base::bit_cast<Object**>(handle.address());
     if (handle_location >= &roots_[kRootListLength]) return false;
     if (handle_location < &roots_[0]) return false;
     *index = static_cast<RootListIndex>(handle_location - &roots_[0]);
@@ -1311,7 +1312,7 @@ class Heap {
                           (kMaxSemiSpaceSizeInKB - kMinSemiSpaceSizeInKB)) /
                              (max_physical_memory - min_physical_memory) +
                          kMinSemiSpaceSizeInKB);
-    return RoundUp(semi_space_size_in_kb, (1 << kPageSizeBits) / KB);
+    return base::RoundUp(semi_space_size_in_kb, (1 << kPageSizeBits) / KB);
   }
 
   // Returns the capacity of the heap in bytes w/o growing. Heap grows when

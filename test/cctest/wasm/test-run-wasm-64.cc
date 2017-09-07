@@ -28,9 +28,10 @@ namespace wasm {
 #endif
 
 #define CHECK_TRAP32(x) \
-  CHECK_EQ(0xdeadbeef, (bit_cast<uint32_t>(x)) & 0xFFFFFFFF)
-#define CHECK_TRAP64(x) \
-  CHECK_EQ(0xdeadbeefdeadbeef, (bit_cast<uint64_t>(x)) & 0xFFFFFFFFFFFFFFFF)
+  CHECK_EQ(0xdeadbeef, (base::bit_cast<uint32_t>(x)) & 0xFFFFFFFF)
+#define CHECK_TRAP64(x)        \
+  CHECK_EQ(0xdeadbeefdeadbeef, \
+           (base::bit_cast<uint64_t>(x)) & 0xFFFFFFFFFFFFFFFF)
 #define CHECK_TRAP(x) CHECK_TRAP32(x)
 
 #define asi64(x) static_cast<int64_t>(x)
@@ -745,7 +746,8 @@ WASM_EXEC_TEST(F32UConvertI64) {
   WasmRunner<float, uint64_t> r(execution_mode);
   BUILD(r, WASM_F32_UCONVERT_I64(WASM_GET_LOCAL(0)));
   for (size_t i = 0; i < arraysize(values); i++) {
-    CHECK_EQ(bit_cast<float>(values[i].expected), r.Call(values[i].input));
+    CHECK_EQ(base::bit_cast<float>(values[i].expected),
+             r.Call(values[i].input));
   }
 }
 
@@ -839,7 +841,8 @@ WASM_EXEC_TEST(F64UConvertI64) {
   WasmRunner<double, uint64_t> r(execution_mode);
   BUILD(r, WASM_F64_UCONVERT_I64(WASM_GET_LOCAL(0)));
   for (size_t i = 0; i < arraysize(values); i++) {
-    CHECK_EQ(bit_cast<double>(values[i].expected), r.Call(values[i].input));
+    CHECK_EQ(base::bit_cast<double>(values[i].expected),
+             r.Call(values[i].input));
   }
 }
 

@@ -110,10 +110,11 @@ static void VerifyMemoryChunk(Isolate* isolate,
                            : base::OS::CommitPageSize();
     size_t reserved_size =
         ((executable == EXECUTABLE))
-            ? RoundUp(header_size + guard_size + reserve_area_size + guard_size,
-                      alignment)
-            : RoundUp(header_size + reserve_area_size,
-                      base::OS::CommitPageSize());
+            ? base::RoundUp(
+                  header_size + guard_size + reserve_area_size + guard_size,
+                  alignment)
+            : base::RoundUp(header_size + reserve_area_size,
+                            base::OS::CommitPageSize());
     CHECK(memory_chunk->size() == reserved_size);
     CHECK(memory_chunk->area_start() <
           memory_chunk->address() + memory_chunk->size());
@@ -624,9 +625,9 @@ TEST(ShrinkPageToHighWaterMarkFreeSpaceEnd) {
       HeapObject::FromAddress(array->address() + array->Size());
   CHECK(filler->IsFreeSpace());
   size_t shrunk = old_space->ShrinkPageToHighWaterMark(page);
-  size_t should_have_shrunk =
-      RoundDown(static_cast<size_t>(Page::kAllocatableMemory - array->Size()),
-                base::OS::CommitPageSize());
+  size_t should_have_shrunk = base::RoundDown(
+      static_cast<size_t>(Page::kAllocatableMemory - array->Size()),
+      base::OS::CommitPageSize());
   CHECK_EQ(should_have_shrunk, shrunk);
 }
 

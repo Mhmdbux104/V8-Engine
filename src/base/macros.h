@@ -9,6 +9,9 @@
 #include "src/base/format-macros.h"
 #include "src/base/logging.h"
 
+namespace v8 {
+namespace base {
+
 // No-op macro which is used to work around MSVC's funky VA_ARGS support.
 #define EXPAND(x) x
 
@@ -23,8 +26,7 @@
 // The expression is a compile-time constant, and therefore can be
 // used in defining new arrays, for example.  If you use arraysize on
 // a pointer by mistake, you will get a compile-time error.
-#define arraysize(array) (sizeof(ArraySizeHelper(array)))
-
+#define arraysize(array) (sizeof(v8::base::ArraySizeHelper(array)))
 
 // This template function declaration is used in defining arraysize.
 // Note that the function doesn't need an implementation, as we only
@@ -204,10 +206,10 @@ struct Use {
   template <typename T>
   Use(T&&) {}  // NOLINT(runtime/explicit)
 };
-#define USE(...)                                         \
-  do {                                                   \
-    ::Use unused_tmp_array_for_use_macro[]{__VA_ARGS__}; \
-    (void)unused_tmp_array_for_use_macro;                \
+#define USE(...)                                                 \
+  do {                                                           \
+    v8::base::Use unused_tmp_array_for_use_macro[]{__VA_ARGS__}; \
+    (void)unused_tmp_array_for_use_macro;                        \
   } while (false)
 
 // Define our own macros for writing 64-bit constants.  This is less fragile
@@ -328,5 +330,8 @@ inline void* AlignedAddress(void* address, size_t alignment) {
   return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(address) &
                                  ~static_cast<uintptr_t>(alignment - 1));
 }
+
+}  // namespace base
+}  // namespace v8
 
 #endif   // V8_BASE_MACROS_H_

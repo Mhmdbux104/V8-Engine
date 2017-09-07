@@ -646,7 +646,7 @@ void TurboAssembler::Fmov(VRegister vd, double imm) {
   if (IsImmFP64(imm)) {
     fmov(vd, imm);
   } else {
-    uint64_t bits = bit_cast<uint64_t>(imm);
+    uint64_t bits = base::bit_cast<uint64_t>(imm);
     if (vd.IsScalar()) {
       if (bits == 0) {
         fmov(vd, xzr);
@@ -671,7 +671,7 @@ void TurboAssembler::Fmov(VRegister vd, float imm) {
   if (IsImmFP32(imm)) {
     fmov(vd, imm);
   } else {
-    uint32_t bits = bit_cast<uint32_t>(imm);
+    uint32_t bits = base::bit_cast<uint32_t>(imm);
     if (vd.IsScalar()) {
       if (bits == 0) {
         fmov(vd, wzr);
@@ -679,7 +679,7 @@ void TurboAssembler::Fmov(VRegister vd, float imm) {
         UseScratchRegisterScope temps(this);
         Register tmp = temps.AcquireW();
         // TODO(all): Use Assembler::ldr(const VRegister& ft, float imm).
-        Mov(tmp, bit_cast<uint32_t>(imm));
+        Mov(tmp, base::bit_cast<uint32_t>(imm));
         Fmov(vd, tmp);
       }
     } else {
@@ -751,7 +751,7 @@ void TurboAssembler::Ldr(const CPURegister& rt, const Operand& operand) {
 void TurboAssembler::Ldr(const CPURegister& rt, double imm) {
   DCHECK(allow_macro_instructions());
   DCHECK(rt.Is64Bits());
-  ldr(rt, Immediate(bit_cast<uint64_t>(imm)));
+  ldr(rt, Immediate(base::bit_cast<uint64_t>(imm)));
 }
 
 void TurboAssembler::Lsl(const Register& rd, const Register& rn,

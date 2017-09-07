@@ -147,7 +147,7 @@ int LayoutDescriptor::GetSlowModeBackingStoreLength(int length) {
   // We allocate kPointerSize rounded blocks of memory anyway so we increase
   // the length  of allocated array to utilize that "lost" space which could
   // also help to avoid layout descriptor reallocations.
-  return RoundUp(length, kBitsPerByte * kPointerSize) / kBitsPerByte;
+  return base::RoundUp(length, kBitsPerByte * kPointerSize) / kBitsPerByte;
 }
 
 

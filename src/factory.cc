@@ -1748,10 +1748,10 @@ Handle<Code> Factory::NewCode(const CodeDesc& desc, Code::Flags flags,
   int body_size = desc.instr_size;
   int unwinding_info_size_field_size = kInt64Size;
   if (has_unwinding_info) {
-    body_size = RoundUp(body_size, kInt64Size) + desc.unwinding_info_size +
-                unwinding_info_size_field_size;
+    body_size = base::RoundUp(body_size, kInt64Size) +
+                desc.unwinding_info_size + unwinding_info_size_field_size;
   }
-  int obj_size = Code::SizeFor(RoundUp(body_size, kObjectAlignment));
+  int obj_size = Code::SizeFor(base::RoundUp(body_size, kObjectAlignment));
 
   Handle<Code> code = NewCodeRaw(obj_size, immovable);
   DCHECK(!isolate()->heap()->memory_allocator()->code_range()->valid() ||
@@ -2584,7 +2584,7 @@ static inline int NumberCacheHash(Handle<FixedArray> cache,
   if (number->IsSmi()) {
     return Handle<Smi>::cast(number)->value() & mask;
   } else {
-    int64_t bits = bit_cast<int64_t>(number->Number());
+    int64_t bits = base::bit_cast<int64_t>(number->Number());
     return (static_cast<int>(bits) ^ static_cast<int>(bits >> 32)) & mask;
   }
 }

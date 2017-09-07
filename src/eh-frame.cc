@@ -225,7 +225,7 @@ void EhFrameWriter::WriteEhFrameHdr(int code_size) {
 
   // Pointer to the start of the routine, relative to the beginning of the
   // .eh_frame_hdr (B -> F in the diagram).
-  WriteInt32(-(RoundUp(code_size, 8) + eh_frame_size));
+  WriteInt32(-(base::RoundUp(code_size, 8) + eh_frame_size));
 
   // Pointer to the start of the associated FDE, relative to the start of the
   // .eh_frame_hdr (B -> C  in the diagram).
@@ -239,7 +239,7 @@ void EhFrameWriter::WritePaddingToAlignedSize(int unpadded_size) {
   DCHECK(writer_state_ == InternalState::kInitialized);
   DCHECK_GE(unpadded_size, 0);
 
-  int padding_size = RoundUp(unpadded_size, kPointerSize) - unpadded_size;
+  int padding_size = base::RoundUp(unpadded_size, kPointerSize) - unpadded_size;
 
   byte nop = static_cast<byte>(EhFrameConstants::DwarfOpcodes::kNop);
   static const byte kPadding[] = {nop, nop, nop, nop, nop, nop, nop, nop};
@@ -347,7 +347,7 @@ void EhFrameWriter::Finish(int code_size) {
 
   // Write size and offset to procedure.
   PatchInt32(GetProcedureAddressOffset(),
-             -(RoundUp(code_size, 8) + GetProcedureAddressOffset()));
+             -(base::RoundUp(code_size, 8) + GetProcedureAddressOffset()));
   PatchInt32(GetProcedureSizeOffset(), code_size);
 
   // Terminate the .eh_frame.

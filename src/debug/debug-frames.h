@@ -91,7 +91,7 @@ class DebugFrameHelper : public AllStatic {
 
   // Helper functions for wrapping and unwrapping stack frame ids.
   static Smi* WrapFrameId(StackFrame::Id id) {
-    DCHECK(IsAligned(OffsetFrom(id), static_cast<intptr_t>(4)));
+    DCHECK(IsAligned(base::OffsetFrom(id), static_cast<intptr_t>(4)));
     return Smi::FromInt(id >> 2);
   }
 
