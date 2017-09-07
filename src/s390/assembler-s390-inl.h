@@ -269,7 +269,7 @@ int32_t Assembler::emit_code_target(Handle<Code> target,
 
   int current = code_targets_.length();
   if (current > 0 && !target.is_null() &&
-      code_targets_.last().is_identical_to(target)) {
+      code_targets_.last().address() == target.address()) {
     // Optimization if we keep jumping to the same code target.
     current--;
   } else {
