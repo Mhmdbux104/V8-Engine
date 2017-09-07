@@ -333,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "8af2906c_f450a755",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T16:47:39Z",
+      "side": 1,
+      "message": "My point is that it\u0027s confusing to jump to \"if_value_is_not_promise\" when indeed the value is a promise. Maybe rename it to \"if_need_to_resolve\" or \"if_need_to_construct\".",
+      "parentUuid": "7c4148e7_e4b6e5bb",
+      "range": {
+        "startLine": 1443,
+        "startChar": 53,
+        "endLine": 1443,
+        "endChar": 73
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb2f8fc6_77a6da60",
         "filename": "src/builtins/builtins-promise-gen.cc",
         "patchSetId": 5
