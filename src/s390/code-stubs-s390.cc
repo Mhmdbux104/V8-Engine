@@ -444,14 +444,12 @@ void CEntryStub::Generate(MacroAssembler* masm) {
   // r2:r3: result
   // sp: stack pointer
   // fp: frame pointer
-  Register argc;
-  if (argv_in_register()) {
-    // We don't want to pop arguments so set argc to no_reg.
-    argc = no_reg;
-  } else {
-    // r6: still holds argc (callee-saved).
-    argc = r6;
-  }
+  Register argc = argv_in_register()
+                      // We don't want to pop arguments so set argc to no_reg.
+                      ? no_reg
+                      :
+                      // r6: still holds argc (callee-saved).
+                      r6;
   __ LeaveExitFrame(save_doubles(), argc, true);
   __ b(r14);
 
