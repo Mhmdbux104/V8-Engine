@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e67b7e2f_86cadbe9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T13:23:48Z",
+      "side": 1,
+      "message": "Please write a few words about what these changes are.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 62
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b2da91_2e52c73d",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T13:23:48Z",
+      "side": 1,
+      "message": "Have you tried TailCallBuiltin?",
+      "range": {
+        "startLine": 1399,
+        "startChar": 52,
+        "endLine": 1399,
+        "endChar": 0
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31166ff7_b4cf4635",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T13:23:48Z",
+      "side": 1,
+      "message": "This and all the other numbers below are out-of-date. I\u0027d just remove them altogether.",
+      "range": {
+        "startLine": 1416,
+        "startChar": 5,
+        "endLine": 1416,
+        "endChar": 7
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06aa4161_f8528f4c",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T13:23:48Z",
+      "side": 1,
+      "message": "We are in the case valueisnativepromise, so it\u0027s weird that now we decide it\u0027s not a native promise. Can you give them more precise names?",
+      "range": {
+        "startLine": 1429,
+        "startChar": 52,
+        "endLine": 1429,
+        "endChar": 78
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3c024d_fad4d4ff",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T13:23:48Z",
+      "side": 1,
+      "message": "We are already in the case where value is a promise, please rename this.",
+      "range": {
+        "startLine": 1443,
+        "startChar": 53,
+        "endLine": 1443,
+        "endChar": 73
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2f8fc6_77a6da60",
+        "filename": "src/builtins/builtins-promise-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T13:23:48Z",
+      "side": 1,
+      "message": "IsCallable(on_finally)",
+      "range": {
+        "startLine": 1744,
+        "startChar": 12,
+        "endLine": 1744,
+        "endChar": 41
+      },
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64dba9eb_b43fdc21",
+        "filename": "test/mjsunit/harmony/promise-prototype-finally.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T13:23:48Z",
+      "side": 1,
+      "message": "Nit: You could move this out and remove the other copies to make the tests more compact.",
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "212abf19_85bdd9d8",
+        "filename": "test/mjsunit/harmony/promise-prototype-finally.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-07T13:23:48Z",
+      "side": 1,
+      "message": "This test is really hard to read. It would be great if you could you add some comments to make it easier to understand what is going on.\n\nPlease also add some test involving a custom species.",
+      "revId": "227ef7dd8247f2f86721be404b7697ab13ec3b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
