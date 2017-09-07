@@ -64,7 +64,8 @@ class DeoptimizationLiteral {
 
   bool operator==(const DeoptimizationLiteral& other) const {
     return object_.equals(other.object_) &&
-           bit_cast<uint64_t>(number_) == bit_cast<uint64_t>(other.number_);
+           base::bit_cast<uint64_t>(number_) ==
+               base::bit_cast<uint64_t>(other.number_);
   }
 
   Handle<Object> Reify(Isolate* isolate) const {

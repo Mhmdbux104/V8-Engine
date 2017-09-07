@@ -412,11 +412,11 @@ inline int32_t ExecuteI64Eqz(uint64_t val, TrapReason* trap) {
 }
 
 inline float ExecuteF32Abs(float a, TrapReason* trap) {
-  return bit_cast<float>(bit_cast<uint32_t>(a) & 0x7fffffff);
+  return base::bit_cast<float>(base::bit_cast<uint32_t>(a) & 0x7fffffff);
 }
 
 inline float ExecuteF32Neg(float a, TrapReason* trap) {
-  return bit_cast<float>(bit_cast<uint32_t>(a) ^ 0x80000000);
+  return base::bit_cast<float>(base::bit_cast<uint32_t>(a) ^ 0x80000000);
 }
 
 inline float ExecuteF32Ceil(float a, TrapReason* trap) { return ceilf(a); }
@@ -435,11 +435,13 @@ inline float ExecuteF32Sqrt(float a, TrapReason* trap) {
 }
 
 inline double ExecuteF64Abs(double a, TrapReason* trap) {
-  return bit_cast<double>(bit_cast<uint64_t>(a) & 0x7fffffffffffffff);
+  return base::bit_cast<double>(base::bit_cast<uint64_t>(a) &
+                                0x7fffffffffffffff);
 }
 
 inline double ExecuteF64Neg(double a, TrapReason* trap) {
-  return bit_cast<double>(bit_cast<uint64_t>(a) ^ 0x8000000000000000);
+  return base::bit_cast<double>(base::bit_cast<uint64_t>(a) ^
+                                0x8000000000000000);
 }
 
 inline double ExecuteF64Ceil(double a, TrapReason* trap) { return ceil(a); }
@@ -578,7 +580,7 @@ inline float ExecuteF32ConvertF64(double a, TrapReason* trap) {
 }
 
 inline float ExecuteF32ReinterpretI32(int32_t a, TrapReason* trap) {
-  return bit_cast<float>(a);
+  return base::bit_cast<float>(a);
 }
 
 inline double ExecuteF64SConvertI32(int32_t a, TrapReason* trap) {
@@ -606,7 +608,7 @@ inline double ExecuteF64ConvertF32(float a, TrapReason* trap) {
 }
 
 inline double ExecuteF64ReinterpretI64(int64_t a, TrapReason* trap) {
-  return bit_cast<double>(a);
+  return base::bit_cast<double>(a);
 }
 
 inline int32_t ExecuteI32ReinterpretF32(WasmValue a) {

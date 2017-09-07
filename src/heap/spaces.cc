@@ -138,7 +138,7 @@ bool CodeRange::SetUp(size_t requested) {
 
     base += reserved_area;
   }
-  Address aligned_base = ::RoundUp(base, MemoryChunk::kAlignment);
+  Address aligned_base = base::RoundUp(base, MemoryChunk::kAlignment);
   size_t size = reservation.size() - (aligned_base - base) - reserved_area;
   allocation_list_.emplace_back(aligned_base, size);
   current_allocation_block_index_ = 0;
@@ -249,7 +249,8 @@ bool CodeRange::ReserveBlock(const size_t requested_size, FreeBlock* block) {
     if (!GetNextAllocationBlock(requested_size)) return false;
   }
   // Commit the requested memory at the start of the current allocation block.
-  size_t aligned_requested = ::RoundUp(requested_size, MemoryChunk::kAlignment);
+  size_t aligned_requested =
+      base::RoundUp(requested_size, MemoryChunk::kAlignment);
   *block = allocation_list_[current_allocation_block_index_];
   // Don't leave a small free block, useless for a large object or chunk.
   if (aligned_requested < (block->size - Page::kPageSize)) {
@@ -283,7 +284,7 @@ MemoryAllocator::MemoryAllocator(Isolate* isolate)
       unmapper_(isolate->heap(), this) {}
 
 bool MemoryAllocator::SetUp(size_t capacity, size_t code_range_size) {
-  capacity_ = ::RoundUp(capacity, Page::kPageSize);
+  capacity_ = base::RoundUp(capacity, Page::kPageSize);
 
   size_ = 0;
   size_executable_ = 0;
@@ -453,9 +454,10 @@ Address MemoryAllocator::ReserveAlignedMemory(size_t size, size_t alignment,
     return nullptr;
 
   const Address base =
-      ::RoundUp(static_cast<Address>(reservation.address()), alignment);
+      base::RoundUp(static_cast<Address>(reservation.address()), alignment);
   if (base + size != reservation.end()) {
-    const Address unused_start = ::RoundUp(base + size, GetCommitPageSize());
+    const Address unused_start =
+        base::RoundUp(base + size, GetCommitPageSize());
     reservation.ReleasePartial(unused_start);
   }
   size_.Increment(reservation.size());
@@ -640,10 +642,11 @@ bool MemoryChunk::CommitArea(size_t requested) {
   size_t guard_size =
       IsFlagSet(IS_EXECUTABLE) ? MemoryAllocator::CodePageGuardSize() : 0;
   size_t header_size = area_start() - address() - guard_size;
-  size_t commit_size =
-      ::RoundUp(header_size + requested, MemoryAllocator::GetCommitPageSize());
-  size_t committed_size = ::RoundUp(header_size + (area_end() - area_start()),
-                                    MemoryAllocator::GetCommitPageSize());
+  size_t commit_size = base::RoundUp(header_size + requested,
+                                     MemoryAllocator::GetCommitPageSize());
+  size_t committed_size =
+      base::RoundUp(header_size + (area_end() - area_start()),
+                    MemoryAllocator::GetCommitPageSize());
 
   if (commit_size > committed_size) {
     // Commit size should be less or equal than the reserved size.
@@ -755,12 +758,12 @@ MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
   //
 
   if (executable == EXECUTABLE) {
-    chunk_size = ::RoundUp(CodePageAreaStartOffset() + reserve_area_size,
-                           GetCommitPageSize()) +
+    chunk_size = base::RoundUp(CodePageAreaStartOffset() + reserve_area_size,
+                               GetCommitPageSize()) +
                  CodePageGuardSize();
 
     // Size of header (not executable) plus area (executable).
-    size_t commit_size = ::RoundUp(
+    size_t commit_size = base::RoundUp(
         CodePageGuardStartOffset() + commit_area_size, GetCommitPageSize());
     // Allocate executable memory either from code range or from the
     // OS.
@@ -796,11 +799,12 @@ MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
     area_start = base + CodePageAreaStartOffset();
     area_end = area_start + commit_area_size;
   } else {
-    chunk_size = ::RoundUp(MemoryChunk::kObjectStartOffset + reserve_area_size,
-                           GetCommitPageSize());
+    chunk_size =
+        base::RoundUp(MemoryChunk::kObjectStartOffset + reserve_area_size,
+                      GetCommitPageSize());
     size_t commit_size =
-        ::RoundUp(MemoryChunk::kObjectStartOffset + commit_area_size,
-                  GetCommitPageSize());
+        base::RoundUp(MemoryChunk::kObjectStartOffset + commit_area_size,
+                      GetCommitPageSize());
     base =
         AllocateAlignedMemory(chunk_size, commit_size, MemoryChunk::kAlignment,
                               executable, address_hint, &reservation);
@@ -888,7 +892,7 @@ size_t Page::ShrinkToHighWaterMark() {
   DCHECK_EQ(filler->address(), filler2->address());
 #endif  // DEBUG
 
-  size_t unused = RoundDown(
+  size_t unused = base::RoundDown(
       static_cast<size_t>(area_end() - filler->address() - FreeSpace::kSize),
       MemoryAllocator::GetCommitPageSize());
   if (unused > 0) {
@@ -1123,7 +1127,7 @@ void MemoryAllocator::ReportStatistics() {
 size_t MemoryAllocator::CodePageGuardStartOffset() {
   // We are guarding code pages: the first OS page after the header
   // will be protected as non-writable.
-  return ::RoundUp(Page::kObjectStartOffset, GetCommitPageSize());
+  return base::RoundUp(Page::kObjectStartOffset, GetCommitPageSize());
 }
 
 size_t MemoryAllocator::CodePageGuardSize() {
@@ -1860,7 +1864,7 @@ void NewSpace::Grow() {
 
 void NewSpace::Shrink() {
   size_t new_capacity = Max(InitialTotalCapacity(), 2 * Size());
-  size_t rounded_new_capacity = ::RoundUp(new_capacity, Page::kPageSize);
+  size_t rounded_new_capacity = base::RoundUp(new_capacity, Page::kPageSize);
   if (rounded_new_capacity < TotalCapacity() &&
       to_space_.ShrinkTo(rounded_new_capacity)) {
     // Only shrink from-space if we managed to shrink to-space.
@@ -2188,9 +2192,9 @@ void NewSpace::Verify() {
 
 void SemiSpace::SetUp(size_t initial_capacity, size_t maximum_capacity) {
   DCHECK_GE(maximum_capacity, static_cast<size_t>(Page::kPageSize));
-  minimum_capacity_ = RoundDown(initial_capacity, Page::kPageSize);
+  minimum_capacity_ = base::RoundDown(initial_capacity, Page::kPageSize);
   current_capacity_ = minimum_capacity_;
-  maximum_capacity_ = RoundDown(maximum_capacity, Page::kPageSize);
+  maximum_capacity_ = base::RoundDown(maximum_capacity, Page::kPageSize);
   committed_ = false;
 }
 
@@ -3229,8 +3233,8 @@ Address LargePage::GetAddressToShrink(Address object_address,
   if (executable() == EXECUTABLE) {
     return 0;
   }
-  size_t used_size = ::RoundUp((object_address - address()) + object_size,
-                               MemoryAllocator::GetCommitPageSize());
+  size_t used_size = base::RoundUp((object_address - address()) + object_size,
+                                   MemoryAllocator::GetCommitPageSize());
   if (used_size < CommittedPhysicalMemory()) {
     return address() + used_size;
   }
@@ -3406,7 +3410,7 @@ void LargeObjectSpace::RemoveChunkMapEntries(LargePage* page) {
 
 void LargeObjectSpace::RemoveChunkMapEntries(LargePage* page,
                                              Address free_start) {
-  for (Address current = reinterpret_cast<Address>(::RoundUp(
+  for (Address current = reinterpret_cast<Address>(base::RoundUp(
            reinterpret_cast<uintptr_t>(free_start), MemoryChunk::kPageSize));
        current < reinterpret_cast<Address>(page) + page->size();
        current += MemoryChunk::kPageSize) {

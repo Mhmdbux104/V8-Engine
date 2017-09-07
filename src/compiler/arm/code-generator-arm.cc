@@ -3037,7 +3037,7 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
       if (destination->IsFloatStackSlot()) {
         MemOperand dst = g.ToMemOperand(destination);
         Register temp = kScratchReg;
-        __ mov(temp, Operand(bit_cast<int32_t>(src.ToFloat32())));
+        __ mov(temp, Operand(base::bit_cast<int32_t>(src.ToFloat32())));
         __ str(temp, dst);
       } else {
         SwVfpRegister dst = g.ToFloatRegister(destination);

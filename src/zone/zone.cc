@@ -66,7 +66,7 @@ void* Zone::New(size_t size) {
   CHECK(!sealed_);
 
   // Round up the requested size to fit the alignment.
-  size = RoundUp(size, kAlignmentInBytes);
+  size = base::RoundUp(size, kAlignmentInBytes);
 
   // Check if the requested size is available without expanding.
   Address result = position_;
@@ -127,7 +127,7 @@ Segment* Zone::NewSegment(size_t requested_size) {
 Address Zone::NewExpand(size_t size) {
   // Make sure the requested size is already properly aligned and that
   // there isn't enough room in the Zone to satisfy the request.
-  DCHECK_EQ(size, RoundDown(size, kAlignmentInBytes));
+  DCHECK_EQ(size, base::RoundDown(size, kAlignmentInBytes));
   DCHECK(limit_ < position_ ||
          reinterpret_cast<uintptr_t>(limit_) -
                  reinterpret_cast<uintptr_t>(position_) <
@@ -168,7 +168,7 @@ Address Zone::NewExpand(size_t size) {
   }
 
   // Recompute 'top' and 'limit' based on the new segment.
-  Address result = RoundUp(segment->start(), kAlignmentInBytes);
+  Address result = base::RoundUp(segment->start(), kAlignmentInBytes);
   position_ = result + size;
   // Check for address overflow.
   // (Should not happen since the segment is guaranteed to accommodate

@@ -224,8 +224,8 @@ TNode<Object> CodeAssembler::NumberConstant(double value) {
 }
 
 TNode<Smi> CodeAssembler::SmiConstant(Smi* value) {
-  return UncheckedCast<Smi>(
-      BitcastWordToTaggedSigned(IntPtrConstant(bit_cast<intptr_t>(value))));
+  return UncheckedCast<Smi>(BitcastWordToTaggedSigned(
+      IntPtrConstant(base::bit_cast<intptr_t>(value))));
 }
 
 TNode<Smi> CodeAssembler::SmiConstant(int value) {
@@ -286,7 +286,7 @@ bool CodeAssembler::ToSmiConstant(Node* node, Smi*& out_value) {
   }
   IntPtrMatcher m(node);
   if (m.HasValue()) {
-    out_value = Smi::cast(bit_cast<Object*>(m.Value()));
+    out_value = Smi::cast(base::bit_cast<Object*>(m.Value()));
     return true;
   }
   return false;

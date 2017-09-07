@@ -661,8 +661,9 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
         if (Node* map = current->Get(map_field)) {
           Type* const map_type = NodeProperties::GetType(map);
           if (map_type->IsHeapConstant() &&
-              params.maps().contains(ZoneHandleSet<Map>(bit_cast<Handle<Map>>(
-                  map_type->AsHeapConstant()->Value())))) {
+              params.maps().contains(
+                  ZoneHandleSet<Map>(base::bit_cast<Handle<Map>>(
+                      map_type->AsHeapConstant()->Value())))) {
             current->MarkForDeletion();
             break;
           }

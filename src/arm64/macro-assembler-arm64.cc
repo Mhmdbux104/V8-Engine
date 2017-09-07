@@ -3167,8 +3167,8 @@ void MacroAssembler::RecordWriteField(
   // Clobber clobbered input registers when running with the debug-code flag
   // turned on to provoke errors.
   if (emit_debug_code()) {
-    Mov(value, Operand(bit_cast<int64_t>(kZapValue + 4)));
-    Mov(scratch, Operand(bit_cast<int64_t>(kZapValue + 8)));
+    Mov(value, Operand(base::bit_cast<int64_t>(kZapValue + 4)));
+    Mov(scratch, Operand(base::bit_cast<int64_t>(kZapValue + 8)));
   }
 }
 
@@ -3239,8 +3239,8 @@ void MacroAssembler::RecordWriteForMap(Register object,
   // Clobber clobbered registers when running with the debug-code flag
   // turned on to provoke errors.
   if (emit_debug_code()) {
-    Mov(dst, Operand(bit_cast<int64_t>(kZapValue + 12)));
-    Mov(map, Operand(bit_cast<int64_t>(kZapValue + 16)));
+    Mov(dst, Operand(base::bit_cast<int64_t>(kZapValue + 12)));
+    Mov(map, Operand(base::bit_cast<int64_t>(kZapValue + 16)));
   }
 }
 
@@ -3312,8 +3312,8 @@ void MacroAssembler::RecordWrite(
   // Clobber clobbered registers when running with the debug-code flag
   // turned on to provoke errors.
   if (emit_debug_code()) {
-    Mov(address, Operand(bit_cast<int64_t>(kZapValue + 12)));
-    Mov(value, Operand(bit_cast<int64_t>(kZapValue + 16)));
+    Mov(address, Operand(base::bit_cast<int64_t>(kZapValue + 12)));
+    Mov(value, Operand(base::bit_cast<int64_t>(kZapValue + 16)));
   }
 }
 

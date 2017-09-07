@@ -255,7 +255,7 @@ class StackFrame BASE_EMBEDDED {
   }
 
   // Get the id of this stack frame.
-  Id id() const { return static_cast<Id>(OffsetFrom(caller_sp())); }
+  Id id() const { return static_cast<Id>(base::OffsetFrom(caller_sp())); }
 
   // Get the top handler from the current stack iterator.
   inline StackHandler* top_handler() const;

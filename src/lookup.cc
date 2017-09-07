@@ -742,7 +742,7 @@ bool LookupIterator::IsConstFieldValueEqualTo(Object* value) const {
       // Uninitialized double field.
       return true;
     }
-    return bit_cast<double>(bits) == value->Number();
+    return base::bit_cast<double>(bits) == value->Number();
   } else {
     Object* current_value = holder->RawFastPropertyAt(field_index);
     return current_value->IsUninitialized(isolate()) || current_value == value;

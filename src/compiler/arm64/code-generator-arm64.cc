@@ -41,7 +41,7 @@ class Arm64OperandConverter final : public InstructionOperandConverter {
 
   CPURegister InputFloat32OrZeroRegister(size_t index) {
     if (instr_->InputAt(index)->IsImmediate()) {
-      DCHECK(bit_cast<int32_t>(InputFloat32(index)) == 0);
+      DCHECK(base::bit_cast<int32_t>(InputFloat32(index)) == 0);
       return wzr;
     }
     DCHECK(instr_->InputAt(index)->IsFPRegister());
@@ -50,7 +50,7 @@ class Arm64OperandConverter final : public InstructionOperandConverter {
 
   CPURegister InputFloat64OrZeroRegister(size_t index) {
     if (instr_->InputAt(index)->IsImmediate()) {
-      DCHECK(bit_cast<int64_t>(InputDouble(index)) == 0);
+      DCHECK(base::bit_cast<int64_t>(InputDouble(index)) == 0);
       return xzr;
     }
     DCHECK(instr_->InputAt(index)->IsDoubleRegister());
@@ -2741,7 +2741,7 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
         __ Fmov(dst, src.ToFloat32());
       } else {
         DCHECK(destination->IsFPStackSlot());
-        if (bit_cast<int32_t>(src.ToFloat32()) == 0) {
+        if (base::bit_cast<int32_t>(src.ToFloat32()) == 0) {
           __ Str(wzr, g.ToMemOperand(destination, tasm()));
         } else {
           UseScratchRegisterScope scope(tasm());

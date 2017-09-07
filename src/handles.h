@@ -47,7 +47,9 @@ class HandleBase {
 
   // Returns the raw address where this handle is stored. This should only be
   // used for hashing handles; do not ever try to dereference it.
-  V8_INLINE Address address() const { return bit_cast<Address>(location_); }
+  V8_INLINE Address address() const {
+    return base::bit_cast<Address>(location_);
+  }
 
  protected:
   // Provides the C++ dereference operator.
@@ -230,7 +232,9 @@ class MaybeHandle final {
 
   // Returns the raw address where this handle is stored. This should only be
   // used for hashing handles; do not ever try to dereference it.
-  V8_INLINE Address address() const { return bit_cast<Address>(location_); }
+  V8_INLINE Address address() const {
+    return base::bit_cast<Address>(location_);
+  }
 
   bool is_null() const { return location_ == nullptr; }
 

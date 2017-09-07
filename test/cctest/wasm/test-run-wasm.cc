@@ -623,8 +623,8 @@ WASM_EXEC_TEST(Float32Neg) {
   BUILD(r, WASM_F32_NEG(WASM_GET_LOCAL(0)));
 
   FOR_FLOAT32_INPUTS(i) {
-    CHECK_EQ(0x80000000,
-             bit_cast<uint32_t>(*i) ^ bit_cast<uint32_t>(r.Call(*i)));
+    CHECK_EQ(0x80000000, base::bit_cast<uint32_t>(*i) ^
+                             base::bit_cast<uint32_t>(r.Call(*i)));
   }
 }
 
@@ -633,8 +633,8 @@ WASM_EXEC_TEST(Float64Neg) {
   BUILD(r, WASM_F64_NEG(WASM_GET_LOCAL(0)));
 
   FOR_FLOAT64_INPUTS(i) {
-    CHECK_EQ(0x8000000000000000,
-             bit_cast<uint64_t>(*i) ^ bit_cast<uint64_t>(r.Call(*i)));
+    CHECK_EQ(0x8000000000000000, base::bit_cast<uint64_t>(*i) ^
+                                     base::bit_cast<uint64_t>(r.Call(*i)));
   }
 }
 
@@ -2140,8 +2140,8 @@ WASM_EXEC_TEST(MixedGlobals) {
 
   CHECK(static_cast<int32_t>(0xee55ccaa) == *var_int32);
   CHECK(static_cast<uint32_t>(0xee55ccaa) == *var_uint32);
-  CHECK(bit_cast<float>(0xee55ccaa) == *var_float);
-  CHECK(bit_cast<double>(0x99112233ee55ccaaULL) == *var_double);
+  CHECK(base::bit_cast<float>(0xee55ccaa) == *var_float);
+  CHECK(base::bit_cast<double>(0x99112233ee55ccaaULL) == *var_double);
 
   USE(unused);
 }

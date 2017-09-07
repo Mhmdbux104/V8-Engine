@@ -1519,7 +1519,7 @@ static Operand ApiParameterOperand(int index) {
 static void PrepareCallApiFunction(MacroAssembler* masm, int argc) {
   __ EnterApiExitFrame(argc);
   if (__ emit_debug_code()) {
-    __ mov(esi, Immediate(bit_cast<int32_t>(kZapValue)));
+    __ mov(esi, Immediate(base::bit_cast<int32_t>(kZapValue)));
   }
 }
 

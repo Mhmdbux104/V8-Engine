@@ -23,7 +23,8 @@ class Float32 {
 
   // This constructor does not guarantee that bit pattern of the input value
   // is preserved if the input is a NaN.
-  explicit Float32(float value) : bit_pattern_(bit_cast<uint32_t>(value)) {
+  explicit Float32(float value)
+      : bit_pattern_(base::bit_cast<uint32_t>(value)) {
     // Check that the provided value is not a NaN, because the bit pattern of a
     // NaN may be changed by a bit_cast, e.g. for signalling NaNs on ia32.
     DCHECK(!std::isnan(value));
@@ -31,7 +32,7 @@ class Float32 {
 
   uint32_t get_bits() const { return bit_pattern_; }
 
-  float get_scalar() const { return bit_cast<float>(bit_pattern_); }
+  float get_scalar() const { return base::bit_cast<float>(bit_pattern_); }
 
   static Float32 FromBits(uint32_t bits) { return Float32(bits); }
 
@@ -47,7 +48,7 @@ class Float64 {
  public:
   Float64() : bit_pattern_(0) {}
   uint64_t get_bits() const { return bit_pattern_; }
-  double get_scalar() const { return bit_cast<double>(bit_pattern_); }
+  double get_scalar() const { return base::bit_cast<double>(bit_pattern_); }
   bool is_hole_nan() const { return bit_pattern_ == kHoleNanInt64; }
   static Float64 FromBits(uint64_t bits) { return Float64(bits); }
 

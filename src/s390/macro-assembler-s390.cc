@@ -361,8 +361,8 @@ void MacroAssembler::RecordWriteField(
   // Clobber clobbered input registers when running with the debug-code flag
   // turned on to provoke errors.
   if (emit_debug_code()) {
-    mov(value, Operand(bit_cast<intptr_t>(kZapValue + 4)));
-    mov(dst, Operand(bit_cast<intptr_t>(kZapValue + 8)));
+    mov(value, Operand(base::bit_cast<intptr_t>(kZapValue + 4)));
+    mov(dst, Operand(base::bit_cast<intptr_t>(kZapValue + 8)));
   }
 }
 
@@ -426,8 +426,8 @@ void MacroAssembler::RecordWriteForMap(Register object, Register map,
   // Clobber clobbered registers when running with the debug-code flag
   // turned on to provoke errors.
   if (emit_debug_code()) {
-    mov(dst, Operand(bit_cast<intptr_t>(kZapValue + 12)));
-    mov(map, Operand(bit_cast<intptr_t>(kZapValue + 16)));
+    mov(dst, Operand(base::bit_cast<intptr_t>(kZapValue + 12)));
+    mov(map, Operand(base::bit_cast<intptr_t>(kZapValue + 16)));
   }
 }
 
@@ -487,8 +487,8 @@ void MacroAssembler::RecordWrite(
   // Clobber clobbered registers when running with the debug-code flag
   // turned on to provoke errors.
   if (emit_debug_code()) {
-    mov(address, Operand(bit_cast<intptr_t>(kZapValue + 12)));
-    mov(value, Operand(bit_cast<intptr_t>(kZapValue + 16)));
+    mov(address, Operand(base::bit_cast<intptr_t>(kZapValue + 12)));
+    mov(value, Operand(base::bit_cast<intptr_t>(kZapValue + 16)));
   }
 }
 
@@ -3726,14 +3726,14 @@ void TurboAssembler::LoadDoubleLiteral(DoubleRegister result, uint64_t value,
 
 void TurboAssembler::LoadDoubleLiteral(DoubleRegister result, double value,
                                        Register scratch) {
-  uint64_t int_val = bit_cast<uint64_t, double>(value);
+  uint64_t int_val = base::bit_cast<uint64_t, double>(value);
   LoadDoubleLiteral(result, int_val, scratch);
 }
 
 void TurboAssembler::LoadFloat32Literal(DoubleRegister result, float value,
                                         Register scratch) {
-  uint64_t int_val = static_cast<uint64_t>(bit_cast<uint32_t, float>(value))
-                     << 32;
+  uint64_t int_val =
+      static_cast<uint64_t>(base::bit_cast<uint32_t, float>(value)) << 32;
   LoadDoubleLiteral(result, int_val, scratch);
 }
 

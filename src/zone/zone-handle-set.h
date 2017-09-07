@@ -16,8 +16,9 @@ class ZoneHandleSet final {
  public:
   ZoneHandleSet() : data_(kEmptyTag) {}
   explicit ZoneHandleSet(Handle<T> handle)
-      : data_(bit_cast<intptr_t>(handle.address()) | kSingletonTag) {
-    DCHECK(IsAligned(bit_cast<intptr_t>(handle.address()), kPointerAlignment));
+      : data_(base::bit_cast<intptr_t>(handle.address()) | kSingletonTag) {
+    DCHECK(IsAligned(base::bit_cast<intptr_t>(handle.address()),
+                     kPointerAlignment));
   }
 
   bool is_empty() const { return data_ == kEmptyTag; }
@@ -40,10 +41,10 @@ class ZoneHandleSet final {
   Handle<T> operator[](size_t i) const { return at(i); }
 
   void insert(Handle<T> handle, Zone* zone) {
-    T** const value = bit_cast<T**>(handle.address());
-    DCHECK(IsAligned(bit_cast<intptr_t>(value), kPointerAlignment));
+    T** const value = base::bit_cast<T**>(handle.address());
+    DCHECK(IsAligned(base::bit_cast<intptr_t>(value), kPointerAlignment));
     if ((data_ & kTagMask) == kEmptyTag) {
-      data_ = bit_cast<intptr_t>(value) | kSingletonTag;
+      data_ = base::bit_cast<intptr_t>(value) | kSingletonTag;
     } else if ((data_ & kTagMask) == kSingletonTag) {
       if (singleton() == value) return;
       List* list = new (zone) List(2, zone);
@@ -54,8 +55,8 @@ class ZoneHandleSet final {
         list->Add(value, zone);
         list->Add(singleton(), zone);
       }
-      DCHECK(IsAligned(bit_cast<intptr_t>(list), kPointerAlignment));
-      data_ = bit_cast<intptr_t>(list) | kListTag;
+      DCHECK(IsAligned(base::bit_cast<intptr_t>(list), kPointerAlignment));
+      data_ = base::bit_cast<intptr_t>(list) | kListTag;
     } else {
       DCHECK_EQ(kListTag, data_ & kTagMask);
       List const* const old_list = list();
@@ -74,8 +75,8 @@ class ZoneHandleSet final {
         new_list->Add(old_list->at(i), zone);
       }
       DCHECK_EQ(old_list->length() + 1, new_list->length());
-      DCHECK(IsAligned(bit_cast<intptr_t>(new_list), kPointerAlignment));
-      data_ = bit_cast<intptr_t>(new_list) | kListTag;
+      DCHECK(IsAligned(base::bit_cast<intptr_t>(new_list), kPointerAlignment));
+      data_ = base::bit_cast<intptr_t>(new_list) | kListTag;
     }
   }
 
@@ -143,12 +144,12 @@ class ZoneHandleSet final {
 
   List const* list() const {
     DCHECK_EQ(kListTag, data_ & kTagMask);
-    return bit_cast<List const*>(data_ - kListTag);
+    return base::bit_cast<List const*>(data_ - kListTag);
   }
 
   T** singleton() const {
     DCHECK_EQ(kSingletonTag, data_ & kTagMask);
-    return bit_cast<T**>(data_ - kSingletonTag);
+    return base::bit_cast<T**>(data_ - kSingletonTag);
   }
 
   enum Tag : intptr_t {
