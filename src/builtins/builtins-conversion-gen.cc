@@ -326,8 +326,6 @@ TF_BUILTIN(ToObject, CodeStubAssembler) {
   BIND(&if_notsmi);
   Node* map = LoadMap(object);
 
-  GotoIf(IsHeapNumberMap(map), &if_number);
-
   Node* instance_type = LoadMapInstanceType(map);
   GotoIf(IsJSReceiverInstanceType(instance_type), &if_jsreceiver);
 
