@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29c188cc_dc349888",
+        "filename": "src/ic/arm/handler-compiler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-07T12:14:17Z",
+      "side": 1,
+      "message": "Why no !\u003d here?",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "e21cfc58189a564468d44a3b7a01474c2d45b06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
