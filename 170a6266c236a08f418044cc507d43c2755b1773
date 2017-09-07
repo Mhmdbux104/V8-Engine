@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "233bdf8b_9641b1fa",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-07T07:44:22Z",
+      "side": 0,
+      "message": "nit: Now that the implementation is gone, lets also remove the declaration of this method from the access-builder.h file.",
+      "range": {
+        "startLine": 177,
+        "startChar": 27,
+        "endLine": 177,
+        "endChar": 56
+      },
+      "revId": "170a6266c236a08f418044cc507d43c2755b1773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

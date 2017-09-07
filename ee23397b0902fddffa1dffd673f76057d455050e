@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b940c5ea_a13a4dc3",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5043,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-07T07:44:22Z",
+      "side": 1,
+      "message": "The {BodyDescriptorWeak} specialization can also be removed now, since it completely coincides with the regular {BodyDescriptor}, also the {JSFunction::BodyVisitingPolicy} can be removed. I am fine with this being done in a separate CL of course, in which case we should leave a TODO here.",
+      "range": {
+        "startLine": 5043,
+        "startChar": 2,
+        "endLine": 5043,
+        "endChar": 65
+      },
+      "revId": "ee23397b0902fddffa1dffd673f76057d455050e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5b8027_191d2c3a",
+        "filename": "src/objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5077,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-07T07:44:22Z",
+      "side": 1,
+      "message": "Now that JSFunction no longer has weak field, I think we should remove the {kNonWeakFieldsEndOffset} and set {kSize \u003d kCodeOffset + kPointerSize} directly.",
+      "range": {
+        "startLine": 5077,
+        "startChar": 19,
+        "endLine": 5077,
+        "endChar": 42
+      },
+      "revId": "ee23397b0902fddffa1dffd673f76057d455050e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
