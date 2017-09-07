@@ -22,6 +22,30 @@
       "revId": "170a6266c236a08f418044cc507d43c2755b1773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7368a608_0fddc2a7",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1228275
+      },
+      "writtenOn": "2017-09-07T09:19:12Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "233bdf8b_9641b1fa",
+      "range": {
+        "startLine": 177,
+        "startChar": 27,
+        "endLine": 177,
+        "endChar": 56
+      },
+      "revId": "170a6266c236a08f418044cc507d43c2755b1773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
