@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d76d7701_f74dd58f",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3785,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-07T12:07:05Z",
+      "side": 1,
+      "message": "Removed this; now RewriteDestructuringAssignment can just use scope(). Other callers were passing scope() anyway.",
+      "parentUuid": "8a19d4cb_ea32df00",
+      "range": {
+        "startLine": 3785,
+        "startChar": 49,
+        "endLine": 3785,
+        "endChar": 54
+      },
+      "revId": "9d43dc66ae92af932d2c58b9c4dfe3d2e74f0ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7284e6f_a7d0d078",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "79075dd9_0affc783",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4315,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-07T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7284e6f_a7d0d078",
+      "range": {
+        "startLine": 4315,
+        "startChar": 25,
+        "endLine": 4315,
+        "endChar": 63
+      },
+      "revId": "9d43dc66ae92af932d2c58b9c4dfe3d2e74f0ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "155aa676_c53ad75c",
         "filename": "test/mjsunit/regress/regress-761831.js",
         "patchSetId": 1
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "90773e88_09008933",
+        "filename": "test/mjsunit/regress/regress-761831.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-07T12:07:05Z",
+      "side": 1,
+      "message": "This was silly; assertThrows is indeed enough. (It\u0027s not a SyntaxError but a TypeError.)",
+      "parentUuid": "155aa676_c53ad75c",
+      "revId": "9d43dc66ae92af932d2c58b9c4dfe3d2e74f0ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad560600_d24aa707",
         "filename": "test/mjsunit/regress/regress-761831.js",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "9d43dc66ae92af932d2c58b9c4dfe3d2e74f0ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b52b01_341d596c",
+        "filename": "test/mjsunit/regress/regress-761831.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-07T12:07:05Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "ad560600_d24aa707",
+      "revId": "9d43dc66ae92af932d2c58b9c4dfe3d2e74f0ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
