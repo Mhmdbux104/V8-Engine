@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d2db7a5_b0d0b754",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-07T17:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f8ec77f_70b8bf4e",
+      "range": {
+        "startLine": 833,
+        "startChar": 31,
+        "endLine": 833,
+        "endChar": 39
+      },
+      "revId": "c156aff6f5ee312c6440c17f181d97c2f780b2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "781d0c5d_a88b0e4e",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6d9cc80a_278acf4d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-07T17:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec9a9f44_3f612bb7",
+      "range": {
+        "startLine": 3452,
+        "startChar": 13,
+        "endLine": 3452,
+        "endChar": 30
+      },
+      "revId": "c156aff6f5ee312c6440c17f181d97c2f780b2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1b68be0_7af365bf",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -92,6 +140,30 @@
       "revId": "c156aff6f5ee312c6440c17f181d97c2f780b2ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b19640ea_e1086719",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3471,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-07T17:56:51Z",
+      "side": 1,
+      "message": "That\u0027s definitely the eventual plan here (as noted in the CL description). Added a TODO.",
+      "parentUuid": "f1b68be0_7af365bf",
+      "range": {
+        "startLine": 3471,
+        "startChar": 6,
+        "endLine": 3471,
+        "endChar": 43
+      },
+      "revId": "c156aff6f5ee312c6440c17f181d97c2f780b2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
