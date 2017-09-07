@@ -22,6 +22,30 @@
       "revId": "ccabada6f3606a6b0fb3d70dcc793bed8b156ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d19d329c_b3d37439",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4132,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-07T09:01:52Z",
+      "side": 0,
+      "message": "Ack. I have further cleanup of the {Code} object in the pipeline. Currently I am looking at what is needed to potentially make {Code} read-only and just remove everything I stumble over. Will look at this in a follow-up CL.",
+      "parentUuid": "b4a5f3b0_5595d961",
+      "range": {
+        "startLine": 4132,
+        "startChar": 5,
+        "endLine": 4132,
+        "endChar": 23
+      },
+      "revId": "ccabada6f3606a6b0fb3d70dcc793bed8b156ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
