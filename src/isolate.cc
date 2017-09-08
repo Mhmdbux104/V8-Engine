@@ -409,7 +409,7 @@ class FrameArrayBuilder {
         const int offset = summary.code_offset();
 
         bool is_constructor = summary.is_constructor();
-        if (frame->type() == StackFrame::BUILTIN) {
+        if (frame->type() == StackFrame::OPTIMIZED) {
           // Help CallSite::IsConstructor correctly detect hand-written
           // construct stubs.
           if (Code::cast(*abstract_code)->is_construct_stub()) {
