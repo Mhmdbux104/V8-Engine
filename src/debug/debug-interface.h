@@ -244,7 +244,11 @@ class GeneratorObject {
  */
 class V8_EXPORT_PRIVATE Coverage {
  public:
-  MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(Coverage);
+  // We cannot use the MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR macro here, because
+  // we have a unique_ptr to incomplete type i::Coverage.
+  Coverage(Coverage&&);
+  Coverage& operator=(Coverage&&);
+  DISALLOW_COPY_AND_ASSIGN(Coverage);
 
   enum Mode {
     // Make use of existing information in feedback vectors on the heap.
@@ -331,8 +335,8 @@ class V8_EXPORT_PRIVATE Coverage {
   ~Coverage();
 
  private:
-  explicit Coverage(i::Coverage* coverage) : coverage_(coverage) {}
-  i::Coverage* coverage_;
+  explicit Coverage(std::unique_ptr<i::Coverage> coverage);
+  std::unique_ptr<i::Coverage> coverage_;
 };
 
 class ScopeIterator {
