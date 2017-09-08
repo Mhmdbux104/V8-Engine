@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "a7cdd1a8_0382baee",
+        "filename": "test/unittests/interpreter/interpreter-assembler-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-08T10:15:09Z",
+      "side": 1,
+      "message": "As an alternative, how about creating a code-assembler-unittest.cc to avoid having to refactor this as a cctest (and also lose access to node-matchers) - Igor WDYT?",
+      "parentUuid": "b6d40bd7_6959bb1e",
+      "range": {
+        "startLine": 552,
+        "startChar": 14,
+        "endLine": 552,
+        "endChar": 49
+      },
+      "revId": "8c5eeb9fd1b29c5a1bfdd9f90b7886ce3c876140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03d6b953_fbbd32f0",
         "filename": "test/unittests/interpreter/interpreter-assembler-unittest.cc",
         "patchSetId": 8
