@@ -231,7 +231,8 @@ using v8::MemoryPressureLevel;
   V(TemplateList, message_listeners, MessageListeners)                         \
   /* JS Entries */                                                             \
   V(Code, js_entry_code, JsEntryCode)                                          \
-  V(Code, js_construct_entry_code, JsConstructEntryCode)
+  V(Code, js_construct_entry_code, JsConstructEntryCode)                       \
+  V(Code, js_run_microtasks_code, JsRunMicrotasksCode)
 
 // Entries in this list are limited to Smis and are not visited during GC.
 #define SMI_ROOT_LIST(V)                                                       \
@@ -309,6 +310,7 @@ using v8::MemoryPressureLevel;
   V(IsConcatSpreadableProtector)        \
   V(JsConstructEntryCode)               \
   V(JsEntryCode)                        \
+  V(JsRunMicrotasksCode)                \
   V(JSMessageObjectMap)                 \
   V(ManyClosuresCellMap)                \
   V(MetaMap)                            \

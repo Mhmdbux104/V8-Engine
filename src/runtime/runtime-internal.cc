@@ -643,5 +643,31 @@ RUNTIME_FUNCTION(Runtime_CreateAsyncFromSyncIterator) {
       Handle<JSReceiver>::cast(sync_iterator));
 }
 
+RUNTIME_FUNCTION(Runtime_CallHandlerInfo) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  CONVERT_ARG_HANDLE_CHECKED(CallHandlerInfo, info, 0);
+  v8::MicrotaskCallback callback =
+      reinterpret_cast<v8::MicrotaskCallback>(reinterpret_cast<intptr_t>(
+          v8::internal::Foreign::cast(info->callback())->foreign_address()));
+  void* data = v8::ToCData<void*>(info->data());
+  callback(data);
+  return isolate->heap()->undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_ReportPendingMessages) {
+  // Helper to report messages and continue JS execution. This is intended to
+  // behave similarly to reporting exceptions which reach the top-level in
+  // Execution.cc, but allow the JS code to continue. This is useful for
+  // implementing algorithms such as RunMicrotasks in JS.
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  isolate->ReportPendingMessagesFromJavaScript();
+  isolate->clear_pending_exception();
+  return isolate->heap()->undefined_value();
+}
+
 }  // namespace internal
 }  // namespace v8

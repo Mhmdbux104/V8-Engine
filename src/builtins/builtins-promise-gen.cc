@@ -1240,8 +1240,17 @@ TF_BUILTIN(PromiseHandleReject, PromiseBuiltinsAssembler) {
 
   BIND(&if_customhandler);
   {
-    CallJS(call_callable, context, on_reject, UndefinedConstant(), exception);
+    Label if_exception(this);
+    VARIABLE(var_exception, MachineRepresentation::kTagged, TheHoleConstant());
+    Node* const ret = CallJS(call_callable, context, on_reject,
+                             UndefinedConstant(), exception);
+    GotoIfException(ret, &if_exception, &var_exception);
     Return(UndefinedConstant());
+
+    BIND(&if_exception);
+    auto ref = ExternalReference(kPendingExceptionAddress, isolate());
+    Store(ExternalConstant(ref), var_exception.value());
+    TailCallRuntime(Runtime::kReportPendingMessages, context);
   }
 }
 
