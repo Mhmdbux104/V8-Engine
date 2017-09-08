@@ -842,8 +842,8 @@ void Code::CodeVerify() {
       last_gc_pc = it.rinfo()->pc();
     }
   }
-  CHECK(raw_type_feedback_info() == Smi::kZero ||
-        raw_type_feedback_info()->IsSmi() == IsCodeStubOrIC());
+  CHECK((IsCodeStubOrIC() && raw_deopt_data_or_stub_key()->IsSmi()) ||
+        raw_deopt_data_or_stub_key()->IsFixedArray());
 }
 
 

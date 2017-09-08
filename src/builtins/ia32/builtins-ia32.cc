@@ -2987,7 +2987,7 @@ static void Generate_OnStackReplacementHelper(MacroAssembler* masm,
   }
 
   // Load deoptimization data from the code object.
-  __ mov(ebx, Operand(eax, Code::kDeoptimizationDataOffset - kHeapObjectTag));
+  __ mov(ebx, Operand(eax, Code::kDeoptDataOrStubKeyOffset - kHeapObjectTag));
 
   // Load the OSR entrypoint offset from the deoptimization data.
   __ mov(ebx, Operand(ebx, FixedArray::OffsetOfElementAt(
