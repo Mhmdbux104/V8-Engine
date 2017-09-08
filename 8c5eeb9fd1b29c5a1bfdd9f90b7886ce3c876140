@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "143c7fc0_9d01affa",
+        "filename": "test/unittests/interpreter/interpreter-assembler-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-08T05:36:34Z",
+      "side": 1,
+      "message": "IntPtrAdd and IntPtrSub (and also SmiTag and anything which tests a function definded in CodeAssembler) shouldn\u0027t be here either, it\u0027s just an artifact of InterpreterAssembler having been built before CodeAssembler originally existed. Could you move them too please.",
+      "parentUuid": "7a853941_68cf1226",
+      "range": {
+        "startLine": 552,
+        "startChar": 14,
+        "endLine": 552,
+        "endChar": 49
+      },
+      "revId": "8c5eeb9fd1b29c5a1bfdd9f90b7886ce3c876140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03d6b953_fbbd32f0",
         "filename": "test/unittests/interpreter/interpreter-assembler-unittest.cc",
         "patchSetId": 8
