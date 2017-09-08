@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae5aa05_5942647b",
+        "filename": "src/external-reference-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2017-09-08T19:06:41Z",
+      "side": 1,
+      "message": "FYI: This change showed up as a jump of 10kb in the size graph for arm32 android, and 88% of this size increase is from this one change:\n\n Section Legend: t\u003d.text, r\u003d.rodata, R\u003d.data.rel.ro, d\u003d.data, b\u003d.bss\nIndex | Running Total | Section@Address | Δ PSS (Δ size_without_padding) | Path\n------------------------------------------------------------\n~ 0)       8948 (79.6%) t@0x10bb8dc  8948 (12832-\u003e21780) v8/src/external-reference-table.cc\n               v8::internal::ExternalReferenceTable::AddReferences\n~ 1)       9900 (88.0%) t@0x10c11e0  952 (1140-\u003e2092)   v8/src/external-reference-table.cc\n               v8::internal::ExternalReferenceTable::AddStubCache\n\nPerhaps it\u0027s worth moving Add() out-of-line?",
+      "revId": "d450441dbe12007058a8b809c5d6583771ba88cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
