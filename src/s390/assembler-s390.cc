@@ -310,17 +310,11 @@ Operand Operand::EmbeddedNumber(double value) {
   return result;
 }
 
-MemOperand::MemOperand(Register rn, int32_t offset) {
-  baseRegister = rn;
-  indexRegister = r0;
-  offset_ = offset;
-}
+MemOperand::MemOperand(Register rn, int32_t offset)
+    : baseRegister(rn), indexRegister(r0), offset_(offset) {}
 
-MemOperand::MemOperand(Register rx, Register rb, int32_t offset) {
-  baseRegister = rb;
-  indexRegister = rx;
-  offset_ = offset;
-}
+MemOperand::MemOperand(Register rx, Register rb, int32_t offset)
+    : baseRegister(rb), indexRegister(rx), offset_(offset) {}
 
 void Assembler::AllocateAndInstallRequestedHeapObjects(Isolate* isolate) {
   for (auto& request : heap_object_requests_) {
