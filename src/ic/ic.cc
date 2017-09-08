@@ -385,8 +385,15 @@ void IC::ConfigureVectorState(IC::State new_state, Handle<Object> key) {
   if (new_state == PREMONOMORPHIC) {
     nexus()->ConfigurePremonomorphic();
   } else if (new_state == MEGAMORPHIC) {
+    IcCheckType ic_type = key->IsName() ? PROPERTY : ELEMENT;
+    // Don't update the feedback if we have same sate as earlier.
+    if (state() == MEGAMORPHIC &&
+        Smi::ToInt(nexus()->GetFeedbackExtra()) == ic_type) {
+      vector_set_ = true;
+      return;
+    }
     DCHECK_IMPLIES(!is_keyed(), key->IsName());
-    nexus()->ConfigureMegamorphic(key->IsName() ? PROPERTY : ELEMENT);
+    nexus()->ConfigureMegamorphic(ic_type);
   } else {
     UNREACHABLE();
   }
