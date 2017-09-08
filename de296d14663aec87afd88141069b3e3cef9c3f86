@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0409cf37_2dd081e9",
+        "filename": "src/ia32/code-stubs-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-09-08T08:17:40Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9fa723a9_fc51591e",
+      "range": {
+        "startLine": 1771,
+        "startChar": 7,
+        "endLine": 1771,
+        "endChar": 11
+      },
+      "revId": "de296d14663aec87afd88141069b3e3cef9c3f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6298f5b1_7ea4c1a0",
         "filename": "src/x64/code-stubs-x64.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "de296d14663aec87afd88141069b3e3cef9c3f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bae64df_8d793888",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2017-09-08T08:17:40Z",
+      "side": 0,
+      "message": "Reverted this part.  Good to know.",
+      "parentUuid": "6298f5b1_7ea4c1a0",
+      "range": {
+        "startLine": 1752,
+        "startChar": 7,
+        "endLine": 1752,
+        "endChar": 12
+      },
+      "revId": "de296d14663aec87afd88141069b3e3cef9c3f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
