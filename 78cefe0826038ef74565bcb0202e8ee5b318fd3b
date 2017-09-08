@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0bd545ea_06ba0928",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-08T08:31:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "513ace8b_04c345cd",
+      "range": {
+        "startLine": 567,
+        "startChar": 13,
+        "endLine": 567,
+        "endChar": 24
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0ef6a16_faf7f491",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 33
@@ -45,6 +69,30 @@
       "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf4319b8_e11d153b",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-08T08:31:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e0ef6a16_faf7f491",
+      "range": {
+        "startLine": 573,
+        "startChar": 17,
+        "endLine": 573,
+        "endChar": 30
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c8c2388d_fe477a8c",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-08T08:31:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bcdac233_17f7c81c",
+      "range": {
+        "startLine": 596,
+        "startChar": 30,
+        "endLine": 596,
+        "endChar": 46
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab4b8d95_62e81574",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 33
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f282c651_ebd217ab",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-08T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab4b8d95_62e81574",
+      "range": {
+        "startLine": 634,
+        "startChar": 40,
+        "endLine": 634,
+        "endChar": 56
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d207dca2_474c263a",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 33
@@ -114,6 +210,30 @@
       "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e29fc33_d4a63f5a",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1152629
+      },
+      "writtenOn": "2017-09-08T08:31:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d207dca2_474c263a",
+      "range": {
+        "startLine": 636,
+        "startChar": 19,
+        "endLine": 636,
+        "endChar": 32
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
