@@ -248,6 +248,7 @@ JSFunction* IC::GetHostFunction() const {
   // corresponding to the frame.
   StackFrameIterator it(isolate());
   while (it.frame()->fp() != this->fp()) it.Advance();
+  if (!it.frame()->is_java_script()) return nullptr;
   JavaScriptFrame* frame = JavaScriptFrame::cast(it.frame());
   // Find the function on the stack and both the active code for the
   // function and the original code.
@@ -356,6 +357,7 @@ MaybeHandle<Object> IC::ReferenceError(Handle<Name> name) {
 // static
 void IC::OnFeedbackChanged(Isolate* isolate, FeedbackVector* vector,
                            JSFunction* host_function) {
+  if (!host_function) return;
   if (FLAG_trace_opt_verbose) {
     // TODO(leszeks): The host function is only needed for this print, we could
     // remove it as a parameter if we're of with removing this trace (or only
@@ -2458,6 +2460,16 @@ RUNTIME_FUNCTION(Runtime_KeyedLoadIC_Miss) {
   KeyedLoadIC ic(isolate, &nexus);
   ic.UpdateState(receiver, key);
   RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+}
+
+RUNTIME_FUNCTION(Runtime_NewProxyFeedbackVector) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  Handle<SharedFunctionInfo> sfi(isolate->heap()->proxy_sfi());
+
+  Handle<FeedbackVector> feedback_vector = FeedbackVector::New(isolate, sfi);
+
+  return *feedback_vector;
 }
 
 // Used from ic-<arch>.cc.

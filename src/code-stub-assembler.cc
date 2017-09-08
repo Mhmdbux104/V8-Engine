@@ -766,6 +766,13 @@ void CodeStubAssembler::BranchIfPrototypesHaveNoElements(
   }
 }
 
+void CodeStubAssembler::StackOverflowCheck(Label* stack_overflow) {
+  Node* stack_pointer = LoadStackPointer();
+  Node* max_js_sp =
+      BitcastTaggedToWord(LoadRoot(Heap::kRealStackLimitRootIndex));
+  GotoIf(UintPtrLessThanOrEqual(stack_pointer, max_js_sp), stack_overflow);
+}
+
 void CodeStubAssembler::BranchIfJSReceiver(Node* object, Label* if_true,
                                            Label* if_false) {
   GotoIf(TaggedIsSmi(object), if_false);

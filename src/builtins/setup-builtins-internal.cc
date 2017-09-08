@@ -298,6 +298,8 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 #undef SET_CODE_NON_TAGGED_PARAMS
 
   builtins->MarkInitialized();
+
+  isolate->heap()->set_proxy_sfi(*JSProxy::InitializeProxySfi(isolate));
 }
 
 }  // namespace internal

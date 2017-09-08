@@ -382,7 +382,7 @@ class StaticFeedbackVectorSpec
     kinds_[slot_count_++] = kind;
   }
 
-  static const int kMaxLength = 12;
+  static const int kMaxLength = 26;
 
   int slot_count_;
   FeedbackSlotKind kinds_[kMaxLength];
