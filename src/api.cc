@@ -10153,7 +10153,14 @@ debug::Coverage::FunctionData debug::Coverage::ScriptData::GetFunctionData(
   return FunctionData(&script_->functions.at(i));
 }
 
-debug::Coverage::~Coverage() { delete coverage_; }
+debug::Coverage::Coverage(debug::Coverage&&) = default;
+
+debug::Coverage::Coverage(std::unique_ptr<i::Coverage> coverage)
+    : coverage_(std::move(coverage)) {}
+
+debug::Coverage& debug::Coverage::operator=(debug::Coverage&&) = default;
+
+debug::Coverage::~Coverage() = default;
 
 size_t debug::Coverage::ScriptCount() const { return coverage_->size(); }
 
