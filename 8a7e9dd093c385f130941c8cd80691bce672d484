@@ -16,6 +16,24 @@
       "revId": "8a7e9dd093c385f130941c8cd80691bce672d484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf3d3b3_9dd0fa37",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-08T16:39:38Z",
+      "side": 1,
+      "message": "The first async constructor was never called, for the second one there was just the one caller in module-compiler.h which I changed to use this single constructor. Did I miss anything?",
+      "parentUuid": "c22b2084_50f4aad7",
+      "revId": "8a7e9dd093c385f130941c8cd80691bce672d484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
