@@ -52,6 +52,41 @@
       "revId": "8a7e9dd093c385f130941c8cd80691bce672d484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cfa4dd2_505e9d64",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-08T16:43:19Z",
+      "side": 1,
+      "message": "I also think that it is important to document that the caller must maintain the counters shared pointer for the lifetime of the compilation unit. It is very easy to just assume that isolate-\u003ecounters() can be used (which is wrong).",
+      "parentUuid": "c22b2084_50f4aad7",
+      "revId": "8a7e9dd093c385f130941c8cd80691bce672d484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2e7c174_21cd19c9",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-08T16:43:19Z",
+      "side": 1,
+      "message": "Ok, I see. The class is holding the shared pointer.",
+      "revId": "8a7e9dd093c385f130941c8cd80691bce672d484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
