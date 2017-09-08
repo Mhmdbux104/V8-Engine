@@ -20,6 +20,7 @@
 #include "src/heap-symbols.h"
 #include "src/objects.h"
 #include "src/objects/hash-table.h"
+#include "src/objects/shared-function-info.h"
 #include "src/objects/string-table.h"
 #include "src/visitors.h"
 
@@ -251,11 +252,11 @@ using v8::MemoryPressureLevel;
   V(Smi, setter_stub_deopt_pc_offset, SetterStubDeoptPCOffset)                 \
   V(Smi, interpreter_entry_return_pc_offset, InterpreterEntryReturnPCOffset)
 
-#define ROOT_LIST(V)  \
-  STRONG_ROOT_LIST(V) \
-  SMI_ROOT_LIST(V)    \
+#define ROOT_LIST(V)                         \
+  STRONG_ROOT_LIST(V)                        \
+  SMI_ROOT_LIST(V)                           \
+  V(SharedFunctionInfo, proxy_sfi, ProxySfi) \
   V(StringTable, string_table, StringTable)
-
 
 // Heap roots that are known to be immortal immovable, for which we can safely
 // skip write barriers. This list is not complete and has omissions.
@@ -542,7 +543,8 @@ class Heap {
 #define DECLARE_STRUCT_MAP(NAME, Name, name) k##Name##MapRootIndex,
                         STRUCT_LIST(DECLARE_STRUCT_MAP)
 #undef DECLARE_STRUCT_MAP
-                            kStringTableRootIndex,
+                            kProxySfiRootIndex,
+    kStringTableRootIndex,
 
 #define ROOT_INDEX_DECLARATION(type, name, camel_name) k##camel_name##RootIndex,
     SMI_ROOT_LIST(ROOT_INDEX_DECLARATION)
@@ -2449,6 +2451,7 @@ class Heap {
   friend class Scavenger;
   friend class StoreBuffer;
   friend class heap::TestMemoryAllocatorScope;
+  friend class SetupIsolateDelegate;
 
   // The allocator interface.
   friend class Factory;
