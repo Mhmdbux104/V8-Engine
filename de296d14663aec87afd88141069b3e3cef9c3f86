@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fa723a9_fc51591e",
+        "filename": "src/ia32/code-stubs-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-08T07:11:17Z",
+      "side": 0,
+      "message": "You can use test_b here",
+      "range": {
+        "startLine": 1771,
+        "startChar": 7,
+        "endLine": 1771,
+        "endChar": 11
+      },
+      "revId": "de296d14663aec87afd88141069b3e3cef9c3f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6298f5b1_7ea4c1a0",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-08T07:11:17Z",
+      "side": 0,
+      "message": "testb should be fine here (it tests on a byte sized field)",
+      "range": {
+        "startLine": 1752,
+        "startChar": 7,
+        "endLine": 1752,
+        "endChar": 12
+      },
+      "revId": "de296d14663aec87afd88141069b3e3cef9c3f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
