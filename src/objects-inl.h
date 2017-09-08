@@ -4793,6 +4793,7 @@ bool JSFunction::is_compiled() {
 ACCESSORS(JSProxy, target, JSReceiver, kTargetOffset)
 ACCESSORS(JSProxy, handler, Object, kHandlerOffset)
 ACCESSORS(JSProxy, hash, Object, kHashOffset)
+ACCESSORS(JSProxy, feedback_vector, Object, kFeedbackVectorOffset)
 
 bool JSProxy::IsRevoked() const { return !handler()->IsJSReceiver(); }
 

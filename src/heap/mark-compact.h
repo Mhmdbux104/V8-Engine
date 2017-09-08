@@ -793,6 +793,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   // Mark the string table specially.  References to internalized strings from
   // the string table are weak.
   void MarkStringTable(ObjectVisitor* visitor);
+  void MarkProxySfi(ObjectVisitor* visitor);
 
   void ProcessMarkingWorklist() override;
 

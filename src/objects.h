@@ -5994,6 +5994,8 @@ class JSProxy: public JSReceiver {
   DECL_ACCESSORS(target, JSReceiver)
   // [hash]: The hash code property (undefined if not initialized yet).
   DECL_ACCESSORS(hash, Object)
+  // [feedback_vector]: The feedback vector with cached traps.
+  DECL_ACCESSORS(feedback_vector, Object)
 
   static MaybeHandle<Context> GetFunctionRealm(Handle<JSProxy> proxy);
 
@@ -6073,17 +6075,47 @@ class JSProxy: public JSReceiver {
   MUST_USE_RESULT static Maybe<PropertyAttributes> GetPropertyAttributes(
       LookupIterator* it);
 
+  MUST_USE_RESULT static Handle<SharedFunctionInfo> InitializeProxySfi(
+      Isolate* isolate);
+
   // Dispatched behavior.
   DECL_PRINTER(JSProxy)
   DECL_VERIFIER(JSProxy)
 
+  enum class TrapKind {
+    kGetPrototypeOf,
+    kSetPrototypeOf,
+    kIsExtensible,
+    kPreventExtensions,
+    kGetOwnProperty,
+    kDefineOwnProperty,
+    kHasProperty,
+    kGetProperty,
+    kSetProperty,
+    kDelete,
+    kOwnPropertyKeys,
+    kCall,
+    kConstruct,
+    kTrapsCount  // keep last
+  };
+
+  static FeedbackSlot SlotForTrapKind(TrapKind kind) {
+    return FeedbackSlot(static_cast<int>(kind) * 2);
+  }
+
   static const int kMaxIterationLimit = 100 * 1024;
 
   // Layout description.
-  static const int kTargetOffset = JSReceiver::kHeaderSize;
-  static const int kHandlerOffset = kTargetOffset + kPointerSize;
-  static const int kHashOffset = kHandlerOffset + kPointerSize;
-  static const int kSize = kHashOffset + kPointerSize;
+#define JSPROXY_INFO_FIELDS(V)           \
+  V(kTargetOffset, kPointerSize)         \
+  V(kHandlerOffset, kPointerSize)        \
+  V(kHashOffset, kPointerSize)           \
+  V(kFeedbackVectorOffset, kPointerSize) \
+  /* Total size. */                      \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(JSReceiver::kHeaderSize, JSPROXY_INFO_FIELDS)
+#undef JSPROXY_INFO_FIELDS
 
   // kTargetOffset aliases with the elements of JSObject. The fact that
   // JSProxy::target is a Javascript value which cannot be confused with an

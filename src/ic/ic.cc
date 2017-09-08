@@ -105,6 +105,11 @@ Address IC::GetAbstractPC(int* line, int* column) const {
 void IC::TraceIC(const char* type, Handle<Object> name, State old_state,
                  State new_state) {
   if (V8_LIKELY(!FLAG_ic_stats)) return;
+  if (frame_depth_ == CPP_CALL) {
+    return;  // TODO(mslekova): Print the proxy object or something.
+  } else {
+    DCHECK(fp_ != nullptr && pc_address_ != nullptr);
+  }
 
   Map* map = nullptr;
   if (!receiver_map().is_null()) {
@@ -176,52 +181,59 @@ IC::IC(FrameDepth depth, Isolate* isolate, FeedbackNexus* nexus)
       kind_(FeedbackSlotKind::kInvalid),
       target_maps_set_(false),
       slow_stub_reason_(nullptr),
-      nexus_(nexus) {
-  // To improve the performance of the (much used) IC code, we unfold a few
-  // levels of the stack frame iteration code. This yields a ~35% speedup when
-  // running DeltaBlue and a ~25% speedup of gbemu with the '--nouse-ic' flag.
-  const Address entry = Isolate::c_entry_fp(isolate->thread_local_top());
-  Address* constant_pool = NULL;
-  if (FLAG_enable_embedded_constant_pool) {
-    constant_pool = reinterpret_cast<Address*>(
-        entry + ExitFrameConstants::kConstantPoolOffset);
-  }
-  Address* pc_address =
-      reinterpret_cast<Address*>(entry + ExitFrameConstants::kCallerPCOffset);
-  Address fp = Memory::Address_at(entry + ExitFrameConstants::kCallerFPOffset);
-  // If there's another JavaScript frame on the stack we need to look one frame
-  // further down the stack to find the frame pointer and the return address
-  // stack slot.
-  if (depth == EXTRA_CALL_FRAME) {
+      nexus_(nexus),
+      frame_depth_(depth) {
+  if (frame_depth_ == CPP_CALL) {
+    fp_ = nullptr;
+    pc_address_ = nullptr;
+  } else {
+    // To improve the performance of the (much used) IC code, we unfold a few
+    // levels of the stack frame iteration code. This yields a ~35% speedup when
+    // running DeltaBlue and a ~25% speedup of gbemu with the '--nouse-ic' flag.
+    const Address entry = Isolate::c_entry_fp(isolate->thread_local_top());
+    Address* constant_pool = NULL;
     if (FLAG_enable_embedded_constant_pool) {
       constant_pool = reinterpret_cast<Address*>(
-          fp + StandardFrameConstants::kConstantPoolOffset);
+          entry + ExitFrameConstants::kConstantPoolOffset);
     }
-    const int kCallerPCOffset = StandardFrameConstants::kCallerPCOffset;
-    pc_address = reinterpret_cast<Address*>(fp + kCallerPCOffset);
-    fp = Memory::Address_at(fp + StandardFrameConstants::kCallerFPOffset);
-  }
+    Address* pc_address =
+        reinterpret_cast<Address*>(entry + ExitFrameConstants::kCallerPCOffset);
+    Address fp =
+        Memory::Address_at(entry + ExitFrameConstants::kCallerFPOffset);
+    // If there's another JavaScript frame on the stack we need to look one
+    // frame further down the stack to find the frame pointer and the return
+    // address stack slot.
+    if (frame_depth_ == EXTRA_CALL_FRAME) {
+      if (FLAG_enable_embedded_constant_pool) {
+        constant_pool = reinterpret_cast<Address*>(
+            fp + StandardFrameConstants::kConstantPoolOffset);
+      }
+      const int kCallerPCOffset = StandardFrameConstants::kCallerPCOffset;
+      pc_address = reinterpret_cast<Address*>(fp + kCallerPCOffset);
+      fp = Memory::Address_at(fp + StandardFrameConstants::kCallerFPOffset);
+    }
 #ifdef DEBUG
-  StackFrameIterator it(isolate);
-  for (int i = 0; i < depth + 1; i++) it.Advance();
-  StackFrame* frame = it.frame();
-  DCHECK(fp == frame->fp() && pc_address == frame->pc_address());
+    StackFrameIterator it(isolate);
+    for (int i = 0; i < frame_depth_ + 1; i++) it.Advance();
+    StackFrame* frame = it.frame();
+    DCHECK(fp == frame->fp() && pc_address == frame->pc_address());
 #endif
-  // For interpreted functions, some bytecode handlers construct a
-  // frame. We have to skip the constructed frame to find the interpreted
-  // function's frame. Check if the there is an additional frame, and if there
-  // is skip this frame. However, the pc should not be updated. The call to
-  // ICs happen from bytecode handlers.
-  intptr_t frame_marker =
-      Memory::intptr_at(fp + TypedFrameConstants::kFrameTypeOffset);
-  if (frame_marker == StackFrame::TypeToMarker(StackFrame::STUB)) {
-    fp = Memory::Address_at(fp + TypedFrameConstants::kCallerFPOffset);
+    // For interpreted functions, some bytecode handlers construct a
+    // frame. We have to skip the constructed frame to find the interpreted
+    // function's frame. Check if the there is an additional frame, and if there
+    // is skip this frame. However, the pc should not be updated. The call to
+    // ICs happen from bytecode handlers.
+    intptr_t frame_marker =
+        Memory::intptr_at(fp + TypedFrameConstants::kFrameTypeOffset);
+    if (frame_marker == StackFrame::TypeToMarker(StackFrame::STUB)) {
+      fp = Memory::Address_at(fp + TypedFrameConstants::kCallerFPOffset);
+    }
+    fp_ = fp;
+    if (FLAG_enable_embedded_constant_pool) {
+      constant_pool_address_ = constant_pool;
+    }
+    pc_address_ = StackFrame::ResolveReturnAddressLocation(pc_address);
   }
-  fp_ = fp;
-  if (FLAG_enable_embedded_constant_pool) {
-    constant_pool_address_ = constant_pool;
-  }
-  pc_address_ = StackFrame::ResolveReturnAddressLocation(pc_address);
   DCHECK_NOT_NULL(nexus);
   kind_ = nexus->kind();
   state_ = nexus->StateFromFeedback();
@@ -243,11 +255,14 @@ bool IC::ShouldPushPopSlotAndVector(Code::Kind kind) {
 }
 
 JSFunction* IC::GetHostFunction() const {
+  if (frame_depth_ == CPP_CALL) return nullptr;
+
   // Compute the JavaScript frame for the frame pointer of this IC
   // structure. We need this to be able to find the function
   // corresponding to the frame.
   StackFrameIterator it(isolate());
   while (it.frame()->fp() != this->fp()) it.Advance();
+  if (!it.frame()->is_java_script()) return nullptr;
   JavaScriptFrame* frame = JavaScriptFrame::cast(it.frame());
   // Find the function on the stack and both the active code for the
   // function and the original code.
@@ -356,6 +371,7 @@ MaybeHandle<Object> IC::ReferenceError(Handle<Name> name) {
 // static
 void IC::OnFeedbackChanged(Isolate* isolate, FeedbackVector* vector,
                            JSFunction* host_function) {
+  if (!host_function) return;
   if (FLAG_trace_opt_verbose) {
     // TODO(leszeks): The host function is only needed for this print, we could
     // remove it as a parameter if we're of with removing this trace (or only
@@ -2458,6 +2474,16 @@ RUNTIME_FUNCTION(Runtime_KeyedLoadIC_Miss) {
   KeyedLoadIC ic(isolate, &nexus);
   ic.UpdateState(receiver, key);
   RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+}
+
+RUNTIME_FUNCTION(Runtime_NewProxyFeedbackVector) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  Handle<SharedFunctionInfo> sfi(isolate->heap()->proxy_sfi());
+
+  Handle<FeedbackVector> feedback_vector = FeedbackVector::New(isolate, sfi);
+
+  return *feedback_vector;
 }
 
 // Used from ic-<arch>.cc.
