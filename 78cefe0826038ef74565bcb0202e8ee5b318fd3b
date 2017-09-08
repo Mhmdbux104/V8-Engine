@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "513ace8b_04c345cd",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-08T05:48:41Z",
+      "side": 1,
+      "message": "I would actually prefer having this in a separate file. debug-type-profile.cc or something?\n\nMaybe as follow-up change.",
+      "range": {
+        "startLine": 567,
+        "startChar": 13,
+        "endLine": 567,
+        "endChar": 24
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0ef6a16_faf7f491",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-08T05:48:41Z",
+      "side": 1,
+      "message": "While code coverage is enabled, we collect feedback vectors into a list so that they do not get garbage collected (in which case you would lose type profile information). And we avoid having to iterate the heap. You could use the same mechanism.\n\nI suggest that as follow-up change.",
+      "range": {
+        "startLine": 573,
+        "startChar": 17,
+        "endLine": 573,
+        "endChar": 30
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcdac233_17f7c81c",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-08T05:48:41Z",
+      "side": 1,
+      "message": "Looping over scripts and then over all feedback vectors seems inefficient, especially if many scripts are involved.\n\nWe could make this faster by iterating over feedback vectors first, and collecting data for the script it belongs to.\n\nAlso as follow-up.",
+      "range": {
+        "startLine": 596,
+        "startChar": 30,
+        "endLine": 596,
+        "endChar": 46
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4b8d95_62e81574",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-08T05:48:41Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to collect feedback vectors first. You could just clear the feedback slot during heap iteration.",
+      "range": {
+        "startLine": 634,
+        "startChar": 40,
+        "endLine": 634,
+        "endChar": 56
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d207dca2_474c263a",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-08T05:48:41Z",
+      "side": 1,
+      "message": "As previously mentioned, we could avoid this heap iteration if we keep track of feedback vectors (also to prevent GC).",
+      "range": {
+        "startLine": 636,
+        "startChar": 19,
+        "endLine": 636,
+        "endChar": 32
+      },
+      "revId": "78cefe0826038ef74565bcb0202e8ee5b318fd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
