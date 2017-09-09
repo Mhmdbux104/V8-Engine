@@ -3159,10 +3159,6 @@ void Parser::DeclareClassProperty(const AstRawString* class_name,
     return;
   }
 
-  if (property->kind() == ClassLiteralProperty::FIELD) {
-    DCHECK(allow_harmony_class_fields());
-    // TODO(littledan): Implement class fields
-  }
   class_info->properties->Add(property, zone());
 }
 
@@ -3192,6 +3188,15 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
   if (name != nullptr) {
     DCHECK_NOT_NULL(class_info->proxy);
     class_info->proxy->var()->set_initializer_position(end_pos);
+  }
+
+  // TODO(gsathya): This loop can be removed by passing fields separately.
+  for (int i = 0; i < class_info->properties->length(); i++) {
+    ClassLiteral::Property* property = class_info->properties->at(i);
+
+    if (property->kind() == ClassLiteral::Property::FIELD) {
+      class_info->constructor->class_fields()->Add(property, zone());
+    }
   }
 
   ClassLiteral* class_literal = factory()->NewClassLiteral(

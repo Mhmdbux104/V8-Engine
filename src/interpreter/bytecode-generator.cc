@@ -946,6 +946,9 @@ void BytecodeGenerator::GenerateBytecodeBody() {
     }
   }
 
+  // Visit class properties if it's a constructor.
+  VisitClassFields(info()->literal()->class_fields());
+
   // Visit declarations within the function scope.
   VisitDeclarations(closure_scope()->declarations());
 
@@ -1202,6 +1205,34 @@ void BytecodeGenerator::VisitModuleNamespaceImports() {
     DCHECK_NOT_NULL(var);
     BuildVariableAssignment(var, Token::INIT, FeedbackSlot::Invalid(),
                             HoleCheckMode::kElided);
+  }
+}
+
+void BytecodeGenerator::VisitClassFields(ZoneList<ClassLiteral::Property*>* properties) {
+  int length = properties->length();
+
+  // Why is this always empty!?
+  if (length == 0) {
+    return;
+  }
+
+  RegisterAllocationScope register_scope(this);
+  Register value = register_allocator()->NewRegister();
+  Register receiver = builder()->Receiver();
+
+  for (int i = 0; i < length; i++) {
+    ClassLiteral::Property* property = properties->at(i);
+    DCHECK(property->kind() == ClassLiteral::Property::FIELD);
+
+    // TODO(gsathya): Is this correct?
+    VisitForRegisterValue(property->value(), value);
+    VisitSetHomeObject(value, receiver, property);
+
+    // TODO(gsathya): Support properties in derived class.
+    builder()
+      ->LoadAccumulatorWithRegister(value)
+      .StoreNamedOwnProperty(receiver, property->key()->AsLiteral()->AsRawPropertyName(),
+                             feedback_index(property->GetSlot(0)));
   }
 }
 
@@ -1826,7 +1857,7 @@ void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
         break;
       }
       case ClassLiteral::Property::FIELD: {
-        UNREACHABLE();
+        // TODO(gsathya): Handle static class fields here.
         break;
       }
     }

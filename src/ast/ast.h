@@ -109,6 +109,7 @@ namespace internal {
 class AstNodeFactory;
 class Declaration;
 class BreakableStatement;
+class ClassLiteralProperty;
 class Expression;
 class IterationStatement;
 class MaterializedLiteral;
@@ -2442,6 +2443,8 @@ class FunctionLiteral final : public Expression {
     return produced_preparsed_scope_data_;
   }
 
+  ZoneList<ClassLiteralProperty*>* class_fields() { return &class_fields_; }
+
  private:
   friend class AstNodeFactory;
 
@@ -2466,7 +2469,8 @@ class FunctionLiteral final : public Expression {
         raw_inferred_name_(ast_value_factory->empty_cons_string()),
         ast_properties_(zone),
         function_literal_id_(function_literal_id),
-        produced_preparsed_scope_data_(produced_preparsed_scope_data) {
+        produced_preparsed_scope_data_(produced_preparsed_scope_data),
+        class_fields_(4, zone) {
     bit_field_ |= FunctionTypeBits::encode(function_type) |
                   Pretenure::encode(false) |
                   HasDuplicateParameters::encode(has_duplicate_parameters ==
@@ -2499,6 +2503,8 @@ class FunctionLiteral final : public Expression {
   int function_literal_id_;
   FeedbackSlot literal_feedback_slot_;
   ProducedPreParsedScopeData* produced_preparsed_scope_data_;
+  // TODO(gsathya): Maybe subclass FunctionLiteral?
+  ZoneList<ClassLiteralProperty*> class_fields_;
 };
 
 // Property is used for passing information
