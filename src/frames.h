@@ -10,6 +10,7 @@
 #include "src/handles.h"
 #include "src/objects.h"
 #include "src/safepoint-table.h"
+#include "src/wasm/wasm-code.h"
 
 namespace v8 {
 namespace internal {
@@ -537,15 +538,17 @@ class FrameSummary BASE_EMBEDDED {
 
   class WasmCompiledFrameSummary : public WasmFrameSummary {
    public:
-    WasmCompiledFrameSummary(Isolate*, Handle<WasmInstanceObject>, Handle<Code>,
+    WasmCompiledFrameSummary(Isolate*, Handle<WasmInstanceObject>,
+                             const wasm::WasmCode&, uint32_t index,
                              int code_offset, bool at_to_number_conversion);
-    uint32_t function_index() const;
-    Handle<Code> code() const { return code_; }
+    uint32_t function_index() const { return function_index_; }
+    const wasm::WasmCode& code() const { return code_; }
     int code_offset() const { return code_offset_; }
     int byte_offset() const;
 
    private:
-    Handle<Code> code_;
+    const wasm::WasmCode& code_;
+    uint32_t function_index_;
     int code_offset_;
   };
 

@@ -13,6 +13,7 @@
 #include "src/compiler/pipeline.h"
 #include "src/frames.h"
 #include "src/macro-assembler-inl.h"
+#include "src/wasm/wasm-code.h"
 
 namespace v8 {
 namespace internal {
@@ -309,6 +310,28 @@ Handle<Code> CodeGenerator::FinalizeCode() {
   return result;
 }
 
+wasm::WasmCode CodeGenerator::FinalizeWasmCode() {
+  wasm::WasmCode invalid;
+  if (result_ != kSuccess) return invalid;
+  Isolate* isolate = info()->isolate();
+
+  // Allocate and install the code.
+  CodeDesc desc;
+  tasm()->GetCode(isolate, &desc);
+
+  wasm::WasmCode result =
+      wasm::WasmHeap::Instance()->NewWasmCode(desc, info()->prologue_offset());
+  // TODO(mtrofin): Emit exception handler table?
+  DCHECK(handlers_.empty());
+
+  // TODO(mtrofin): store source positions as a native object.
+  Handle<ByteArray> source_positions = isolate->global_handles()->Create(
+      *source_position_table_builder_.ToSourcePositionTable(
+          isolate, Handle<AbstractCode>::null()));
+  result.source_positions = source_positions.address();
+
+  return result;
+}
 
 bool CodeGenerator::IsNextInAssemblyOrder(RpoNumber block) const {
   return code()

@@ -1810,6 +1810,64 @@ Handle<Code> Factory::NewCode(const CodeDesc& desc, Code::Flags flags,
   return code;
 }
 
+Code* Factory::NewWasmCode(const CodeDesc& desc, Code::Flags flags,
+                           int prologue_offset) {
+  CodeRange* code_range = isolate()->heap()->memory_allocator()->code_range();
+  size_t reloc_size = ByteArray::SizeFor(desc.reloc_size);
+  ByteArray* reloc_info =
+      reinterpret_cast<ByteArray*>(code_range->AllocateWasmMemory(reloc_size));
+  reloc_info->set_length(desc.reloc_size);
+  reloc_info->clear_padding();
+
+  bool has_unwinding_info = desc.unwinding_info != nullptr;
+  DCHECK((has_unwinding_info && desc.unwinding_info_size > 0) ||
+         (!has_unwinding_info && desc.unwinding_info_size == 0));
+
+  // Compute size.
+  int body_size = desc.instr_size;
+  int unwinding_info_size_field_size = kInt64Size;
+  if (has_unwinding_info) {
+    body_size = RoundUp(body_size, kInt64Size) + desc.unwinding_info_size +
+                unwinding_info_size_field_size;
+  }
+  size_t obj_size = Code::SizeFor(RoundUp(body_size, kObjectAlignment));
+
+  Code* code =
+      reinterpret_cast<Code*>(code_range->AllocateWasmMemory(obj_size));
+
+  code->set_instruction_size(desc.instr_size);
+  code->set_relocation_info(reloc_info, SKIP_WRITE_BARRIER);
+  code->set_flags(flags);
+  code->set_has_unwinding_info(has_unwinding_info);
+  code->set_raw_kind_specific_flags1(0);
+  code->set_raw_kind_specific_flags2(0);
+  code->set_has_tagged_params(true);
+  code->set_deoptimization_data(nullptr, SKIP_WRITE_BARRIER);
+  code->set_raw_type_feedback_info(Smi::kZero, SKIP_WRITE_BARRIER);
+  code->set_next_code_link(nullptr, SKIP_WRITE_BARRIER);
+  code->set_handler_table(nullptr, SKIP_WRITE_BARRIER);
+  code->set_source_position_table(nullptr, SKIP_WRITE_BARRIER);
+  code->set_prologue_offset(prologue_offset);
+  code->set_constant_pool_offset(desc.instr_size - desc.constant_pool_size);
+  code->set_builtin_index(-1);
+  code->set_trap_handler_index(Smi::FromInt(-1), SKIP_WRITE_BARRIER);
+
+  code->set_has_tagged_params(false);
+
+  // Migrate generated code.
+  // The generated code can contain Object** values (typically from handles)
+  // that are dereferenced during the copy to point directly to the actual heap
+  // objects. These pointers can include references to the code object itself,
+  // through the self_reference parameter.
+  code->CopyFrom(desc);
+
+  code->clear_padding();
+
+#ifdef VERIFY_HEAP
+  if (FLAG_verify_heap) code->ObjectVerify();
+#endif
+  return code;
+}
 
 Handle<Code> Factory::CopyCode(Handle<Code> code) {
   CALL_HEAP_FUNCTION(isolate(),
@@ -1817,6 +1875,7 @@ Handle<Code> Factory::CopyCode(Handle<Code> code) {
                      Code);
 }
 
+Code* Factory::CopyWasmCode(Code* code) { return nullptr; }
 
 Handle<BytecodeArray> Factory::CopyBytecodeArray(
     Handle<BytecodeArray> bytecode_array) {

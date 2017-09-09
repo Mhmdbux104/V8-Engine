@@ -10,6 +10,7 @@
 #include "src/objects.h"
 #include "src/objects/script.h"
 #include "src/trap-handler/trap-handler.h"
+#include "src/wasm/wasm-code.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 
@@ -181,6 +182,8 @@ class WasmInstanceObject : public JSObject {
   DECL_OPTIONAL_ACCESSORS(debug_info, WasmDebugInfo)
   // FixedArray of all instances whose code was imported
   DECL_OPTIONAL_ACCESSORS(directly_called_instances, FixedArray)
+  DECL_OPTIONAL_ACCESSORS(lazy_compile_data, FixedArray)
+  DECL_ACCESSORS(js_imports_table, Foreign)
 
   enum {  // --
     kCompiledModuleIndex,
@@ -190,6 +193,8 @@ class WasmInstanceObject : public JSObject {
     kGlobalsBufferIndex,
     kDebugInfoIndex,
     kDirectlyCalledInstancesIndex,
+    kLazyCompileDataIndex,
+    kJsImportsTableIndex,
     kFieldCount
   };
 
@@ -201,6 +206,8 @@ class WasmInstanceObject : public JSObject {
   DEF_OFFSET(GlobalsBuffer)
   DEF_OFFSET(DebugInfo)
   DEF_OFFSET(DirectlyCalledInstances)
+  DEF_OFFSET(LazyCompileData)
+  DEF_OFFSET(JsImportsTable)
 
   WasmModuleObject* module_object();
   V8_EXPORT_PRIVATE wasm::WasmModule* module();
@@ -289,6 +296,29 @@ class WasmSharedModuleData : public FixedArray {
   friend class WasmCompiledModule;
 };
 
+struct SpecializationData {
+  std::vector<wasm::WasmCode> code_table;
+  std::vector<wasm::GlobalHandleAddress> function_tables;
+  std::vector<wasm::GlobalHandleAddress> signature_tables;
+  std::vector<wasm::GlobalHandleAddress> empty_function_tables;
+  std::vector<wasm::GlobalHandleAddress> empty_signature_tables;
+  Handle<WasmCompiledModule> js_compiled_module;
+
+  Address embedded_mem_start = nullptr;
+  Address globals_start = nullptr;
+  uint32_t embedded_mem_size = 0;
+  uint32_t initial_pages = 0;
+  uint32_t num_imported_functions = 0;
+  const uint32_t instance_id = 0;
+  SpecializationData(SpecializationData&&) = default;
+  SpecializationData(const SpecializationData&) = delete;
+  SpecializationData();
+  static SpecializationData* Clone(const SpecializationData&);
+
+ private:
+  static base::AtomicNumber<uint32_t> next_id_;
+};
+
 // This represents the set of wasm compiled functions, together
 // with all the information necessary for re-specializing them.
 //
@@ -340,18 +370,8 @@ class WasmCompiledModule : public FixedArray {
 #define WCM_OBJECT(TYPE, NAME) \
   WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, obj->Is##TYPE(), public)
 
-#define WCM_CONST_OBJECT(TYPE, NAME) \
-  WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, obj->Is##TYPE(), private)
-
 #define WCM_WASM_OBJECT(TYPE, NAME) \
   WCM_OBJECT_OR_WEAK(TYPE, NAME, kID_##NAME, TYPE::Is##TYPE(obj), private)
-
-#define WCM_SMALL_CONST_NUMBER(TYPE, NAME) \
- public:                                   \
-  inline TYPE NAME() const;                \
-                                           \
- private:                                  \
-  inline void set_##NAME(TYPE value);
 
 #define WCM_WEAK_LINK(TYPE, NAME)                                          \
   WCM_OBJECT_OR_WEAK(WeakCell, weak_##NAME, kID_##NAME, obj->IsWeakCell(), \
@@ -360,50 +380,22 @@ class WasmCompiledModule : public FixedArray {
  public:                                                                   \
   inline Handle<TYPE> NAME() const;
 
-#define WCM_LARGE_NUMBER(TYPE, NAME)                                   \
- public:                                                               \
-  inline TYPE NAME() const;                                            \
-  inline void set_##NAME(TYPE value);                                  \
-  inline static void recreate_##NAME(Handle<WasmCompiledModule> obj,   \
-                                     Factory* factory, TYPE init_val); \
-  inline bool has_##NAME() const;
-
 // Add values here if they are required for creating new instances or
 // for deserialization, and if they are serializable.
 // By default, instance values go to WasmInstanceObject, however, if
 // we embed the generated code with a value, then we track that value here.
-#define CORE_WCM_PROPERTY_TABLE(MACRO)                        \
-  MACRO(WASM_OBJECT, WasmSharedModuleData, shared)            \
-  MACRO(OBJECT, Context, native_context)                      \
-  MACRO(SMALL_CONST_NUMBER, uint32_t, num_imported_functions) \
-  MACRO(CONST_OBJECT, FixedArray, code_table)                 \
-  MACRO(CONST_OBJECT, FixedArray, export_wrappers)            \
-  MACRO(OBJECT, FixedArray, weak_exported_functions)          \
-  MACRO(OBJECT, FixedArray, function_tables)                  \
-  MACRO(OBJECT, FixedArray, signature_tables)                 \
-  MACRO(CONST_OBJECT, FixedArray, empty_function_tables)      \
-  MACRO(CONST_OBJECT, FixedArray, empty_signature_tables)     \
-  MACRO(LARGE_NUMBER, size_t, embedded_mem_start)             \
-  MACRO(LARGE_NUMBER, size_t, globals_start)                  \
-  MACRO(LARGE_NUMBER, uint32_t, embedded_mem_size)            \
-  MACRO(SMALL_CONST_NUMBER, uint32_t, initial_pages)          \
-  MACRO(WEAK_LINK, WasmCompiledModule, next_instance)         \
-  MACRO(WEAK_LINK, WasmCompiledModule, prev_instance)         \
-  MACRO(WEAK_LINK, JSObject, owning_instance)                 \
+#define CORE_WCM_PROPERTY_TABLE(MACRO)                  \
+  MACRO(WASM_OBJECT, WasmSharedModuleData, shared)      \
+  MACRO(OBJECT, Foreign, specialization)                \
+  MACRO(OBJECT, Context, native_context)                \
+  MACRO(OBJECT, FixedArray, export_wrappers)            \
+  MACRO(OBJECT, FixedArray, weak_exported_functions)    \
+  MACRO(WEAK_LINK, WasmCompiledModule, next_instance)   \
+  MACRO(WEAK_LINK, WasmCompiledModule, prev_instance)   \
+  MACRO(WEAK_LINK, WasmInstanceObject, owning_instance) \
   MACRO(WEAK_LINK, WasmModuleObject, wasm_module)
 
-#if DEBUG
-#define DEBUG_ONLY_TABLE(MACRO) MACRO(SMALL_CONST_NUMBER, uint32_t, instance_id)
-#else
-#define DEBUG_ONLY_TABLE(IGNORE)
-
- public:
-  uint32_t instance_id() const { return static_cast<uint32_t>(-1); }
-#endif
-
-#define WCM_PROPERTY_TABLE(MACRO) \
-  CORE_WCM_PROPERTY_TABLE(MACRO)  \
-  DEBUG_ONLY_TABLE(MACRO)
+#define WCM_PROPERTY_TABLE(MACRO) CORE_WCM_PROPERTY_TABLE(MACRO)
 
  private:
   enum PropertyIndices {
@@ -413,9 +405,14 @@ class WasmCompiledModule : public FixedArray {
   };
 
  public:
+  inline SpecializationData* spec_data();
+
+  inline const SpecializationData* spec_data() const;
+
   static Handle<WasmCompiledModule> New(
       Isolate* isolate, Handle<WasmSharedModuleData> shared,
-      Handle<FixedArray> code_table, Handle<FixedArray> export_wrappers,
+      std::vector<wasm::WasmCode>&& code_table,
+      Handle<FixedArray> export_wrappers,
       const std::vector<wasm::GlobalHandleAddress>& function_tables,
       const std::vector<wasm::GlobalHandleAddress>& signature_tables);
 
@@ -423,10 +420,6 @@ class WasmCompiledModule : public FixedArray {
                                           Handle<WasmCompiledModule> module);
   static void Reset(Isolate* isolate, WasmCompiledModule* module,
                     bool clear_global_handles = true);
-
-  inline Address GetEmbeddedMemStartOrNull() const;
-  inline Address GetGlobalsStartOrNull() const;
-  inline uint32_t GetEmbeddedMemSizeOrZero() const;
 
   uint32_t default_mem_size() const;
 
@@ -542,20 +535,18 @@ class WasmCompiledModule : public FixedArray {
   // If patch_caller is set, then all direct calls to functions which were
   // already lazily compiled are patched (at least the given call site).
   // Returns the Code to be called at the given call site.
-  static Handle<Code> CompileLazy(Isolate*, Handle<WasmInstanceObject>,
-                                  Handle<Code> caller, int offset,
-                                  int func_index, bool patch_caller);
+  static const wasm::WasmCode& CompileLazy(Isolate*, Handle<WasmInstanceObject>,
+                                           Handle<Code> js_to_wasm_caller,
+                                           int offset, int func_index);
 
-  inline void ReplaceCodeTableForTesting(Handle<FixedArray> testing_table);
+  static const wasm::WasmCode& CompileLazy(Isolate*, Handle<WasmInstanceObject>,
+                                           wasm::WasmCode* caller, int offset,
+                                           int func_index, bool patch_caller);
 
-  static void SetTableValue(Isolate* isolate, Handle<FixedArray> table,
-                            int index, Address value);
-  static void UpdateTableValue(FixedArray* table, int index, Address value);
-  static Address GetTableValue(FixedArray* table, int index);
+  inline void ReplaceCodeTableForTesting(
+      std::vector<wasm::WasmCode>&& testing_table);
 
  private:
-  void InitId();
-
   DISALLOW_IMPLICIT_CONSTRUCTORS(WasmCompiledModule);
 };
 

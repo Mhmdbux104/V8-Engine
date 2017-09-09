@@ -185,17 +185,13 @@ void WasmModuleObject::Finalizer(const v8::WeakCallbackInfo<void>& data) {
   JSObject** p = reinterpret_cast<JSObject**>(data.GetParameter());
   WasmModuleObject* module = reinterpret_cast<WasmModuleObject*>(*p);
   WasmCompiledModule* compiled_module = module->compiled_module();
-  if (compiled_module->has_empty_function_tables()) {
-    DCHECK(compiled_module->has_empty_signature_tables());
-    for (int i = 0, e = compiled_module->empty_function_tables()->length();
-         i < e; ++i) {
-      GlobalHandles::Destroy(
-          reinterpret_cast<Object**>(WasmCompiledModule::GetTableValue(
-              compiled_module->ptr_to_empty_function_tables(), i)));
-      GlobalHandles::Destroy(
-          reinterpret_cast<Object**>(WasmCompiledModule::GetTableValue(
-              compiled_module->ptr_to_empty_signature_tables(), i)));
-    }
+  for (size_t i = 0,
+              e = compiled_module->spec_data()->empty_function_tables.size();
+       i < e; ++i) {
+    GlobalHandles::Destroy(reinterpret_cast<Object**>(
+        compiled_module->spec_data()->empty_function_tables[i]));
+    GlobalHandles::Destroy(reinterpret_cast<Object**>(
+        compiled_module->spec_data()->empty_signature_tables[i]));
   }
   GlobalHandles::Destroy(reinterpret_cast<Object**>(p));
 }
@@ -253,7 +249,6 @@ void WasmTableObject::grow(Isolate* isolate, uint32_t count) {
   DCHECK_EQ(0, dispatch_tables->length() % 4);
   uint32_t old_size = functions()->length();
 
-  Zone specialization_zone(isolate->allocator(), ZONE_NAME);
   for (int i = 0; i < dispatch_tables->length(); i += 4) {
     Handle<FixedArray> old_function_table(
         FixedArray::cast(dispatch_tables->get(i + 2)));
@@ -276,29 +271,25 @@ void WasmTableObject::grow(Isolate* isolate, uint32_t count) {
     // Patch the code of the respective instance.
     {
       DisallowHeapAllocation no_gc;
-      wasm::CodeSpecialization code_specialization(isolate,
-                                                   &specialization_zone);
+      wasm::CodeSpecialization code_specialization(isolate);
       WasmInstanceObject* instance =
           WasmInstanceObject::cast(dispatch_tables->get(i));
       WasmCompiledModule* compiled_module = instance->compiled_module();
       GlobalHandleAddress old_function_table_addr =
-          WasmCompiledModule::GetTableValue(
-              compiled_module->ptr_to_function_tables(), table_index);
+          compiled_module->spec_data()->function_tables[table_index];
       GlobalHandleAddress old_signature_table_addr =
-          WasmCompiledModule::GetTableValue(
-              compiled_module->ptr_to_signature_tables(), table_index);
+          compiled_module->spec_data()->signature_tables[table_index];
       code_specialization.PatchTableSize(old_size, old_size + count);
       code_specialization.RelocatePointer(old_function_table_addr,
                                           new_function_table_addr);
       code_specialization.RelocatePointer(old_signature_table_addr,
                                           new_signature_table_addr);
       code_specialization.ApplyToWholeInstance(instance);
-      WasmCompiledModule::UpdateTableValue(
-          compiled_module->ptr_to_function_tables(), table_index,
-          new_function_table_addr);
-      WasmCompiledModule::UpdateTableValue(
-          compiled_module->ptr_to_signature_tables(), table_index,
-          new_signature_table_addr);
+      compiled_module->spec_data()->function_tables[table_index] =
+          new_function_table_addr;
+      compiled_module->spec_data()->signature_tables[table_index] =
+          new_signature_table_addr;
+
       // We need to destroy the global handles this instance held to the
       // old tables now, otherwise we'd leak global handles.
       GlobalHandles::Destroy(
@@ -362,8 +353,7 @@ void UncheckedUpdateInstanceMemory(Isolate* isolate,
   uint32_t new_size = mem_buffer->byte_length()->Number();
   Address new_mem_start = static_cast<Address>(mem_buffer->backing_store());
   DCHECK_NOT_NULL(new_mem_start);
-  Zone specialization_zone(isolate->allocator(), ZONE_NAME);
-  wasm::CodeSpecialization code_specialization(isolate, &specialization_zone);
+  wasm::CodeSpecialization code_specialization(isolate);
   code_specialization.RelocateMemoryReferences(old_mem_start, old_size,
                                                new_mem_start, new_size);
   code_specialization.ApplyToWholeInstance(*instance);
@@ -488,6 +478,9 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
       reinterpret_cast<WasmInstanceObject*>(*instance_object), isolate);
 
   instance->set_compiled_module(*compiled_module);
+  instance->set_lazy_compile_data(*isolate->factory()->NewFixedArray(
+      static_cast<int>(compiled_module->spec_data()->code_table.size()),
+      TENURED));
   return instance;
 }
 
@@ -843,50 +836,64 @@ void WasmSharedModuleData::PrepareForLazyCompilation(
   shared->set_lazy_compilation_orchestrator(*orch_handle);
 }
 
+base::AtomicNumber<uint32_t> SpecializationData::next_id_;
+SpecializationData::SpecializationData()
+    : instance_id(SpecializationData::next_id_.Increment(1)) {}
+
+SpecializationData* SpecializationData::Clone(
+    const SpecializationData& original) {
+  SpecializationData* ret = new SpecializationData();
+  ret->code_table.resize(original.code_table.size());
+  for (size_t i = 0, e = original.code_table.size(); i < e; ++i) {
+    if (original.code_table[i].is_null()) continue;
+    ret->code_table[i] =
+        wasm::WasmHeap::Instance()->CopyCode(original.code_table[i]);
+  }
+  ret->function_tables = original.function_tables;
+  ret->signature_tables = original.signature_tables;
+  ret->empty_function_tables = original.empty_function_tables;
+  ret->empty_signature_tables = original.empty_signature_tables;
+  ret->embedded_mem_start = original.embedded_mem_start;
+  ret->globals_start = original.globals_start;
+  ret->embedded_mem_size = original.embedded_mem_size;
+  ret->initial_pages = original.initial_pages;
+  ret->num_imported_functions = original.num_imported_functions;
+  return ret;
+}
+
 Handle<WasmCompiledModule> WasmCompiledModule::New(
     Isolate* isolate, Handle<WasmSharedModuleData> shared,
-    Handle<FixedArray> code_table, Handle<FixedArray> export_wrappers,
-    const std::vector<GlobalHandleAddress>& function_tables,
-    const std::vector<GlobalHandleAddress>& signature_tables) {
+    std::vector<wasm::WasmCode>&& code_table,
+    Handle<FixedArray> export_wrappers,
+    const std::vector<wasm::GlobalHandleAddress>& function_tables,
+    const std::vector<wasm::GlobalHandleAddress>& signature_tables) {
   DCHECK_EQ(function_tables.size(), signature_tables.size());
   Handle<FixedArray> ret =
       isolate->factory()->NewFixedArray(PropertyIndices::Count, TENURED);
   // WasmCompiledModule::cast would fail since fields are not set yet.
   Handle<WasmCompiledModule> compiled_module(
       reinterpret_cast<WasmCompiledModule*>(*ret), isolate);
-  compiled_module->InitId();
   compiled_module->set_shared(shared);
   compiled_module->set_native_context(isolate->native_context());
-  compiled_module->set_code_table(code_table);
   compiled_module->set_export_wrappers(export_wrappers);
+  Handle<Managed<SpecializationData>> specialization_data_handle =
+      Managed<SpecializationData>::Allocate(isolate);
+  compiled_module->set_specialization(specialization_data_handle);
+
+  SpecializationData* specialization_data = compiled_module->spec_data();
+  specialization_data->code_table = std::move(code_table);
+  specialization_data->function_tables = function_tables;
+  specialization_data->signature_tables = signature_tables;
+  specialization_data->empty_function_tables = function_tables;
+  specialization_data->empty_signature_tables = signature_tables;
+
   // TODO(mtrofin): we copy these because the order of finalization isn't
   // reliable, and we need these at Reset (which is called at
   // finalization). If the order were reliable, and top-down, we could instead
   // just get them from shared().
-  compiled_module->set_initial_pages(shared->module()->initial_pages);
-  compiled_module->set_num_imported_functions(
-      shared->module()->num_imported_functions);
-
-  int num_function_tables = static_cast<int>(function_tables.size());
-  if (num_function_tables > 0) {
-    Handle<FixedArray> st =
-        isolate->factory()->NewFixedArray(num_function_tables, TENURED);
-    Handle<FixedArray> ft =
-        isolate->factory()->NewFixedArray(num_function_tables, TENURED);
-    for (int i = 0; i < num_function_tables; ++i) {
-      size_t index = static_cast<size_t>(i);
-      SetTableValue(isolate, ft, i, function_tables[index]);
-      SetTableValue(isolate, st, i, signature_tables[index]);
-    }
-    // TODO(wasm): setting the empty tables here this way is OK under the
-    // assumption that we compile and then instantiate. It needs rework if we do
-    // direct instantiation. The empty tables are used as a default when
-    // resetting the compiled module.
-    compiled_module->set_signature_tables(st);
-    compiled_module->set_empty_signature_tables(st);
-    compiled_module->set_function_tables(ft);
-    compiled_module->set_empty_function_tables(ft);
-  }
+  specialization_data->initial_pages = shared->module()->initial_pages;
+  specialization_data->num_imported_functions =
+      shared->module()->num_imported_functions;
 
   // TODO(mtrofin): copy the rest of the specialization parameters over.
   // We're currently OK because we're only using defaults.
@@ -895,191 +902,122 @@ Handle<WasmCompiledModule> WasmCompiledModule::New(
 
 Handle<WasmCompiledModule> WasmCompiledModule::Clone(
     Isolate* isolate, Handle<WasmCompiledModule> module) {
-  Handle<FixedArray> code_copy =
-      isolate->factory()->CopyFixedArray(module->code_table());
   Handle<WasmCompiledModule> ret = Handle<WasmCompiledModule>::cast(
       isolate->factory()->CopyFixedArray(module));
-  ret->InitId();
-  ret->set_code_table(code_copy);
+
+  // TODO(mtrofin): clone specialization data.
+  SpecializationData* specialization_data =
+      SpecializationData::Clone(*module->spec_data());
+  Handle<Managed<SpecializationData>> specialization_data_handle =
+      Managed<SpecializationData>::From(isolate, specialization_data);
+  ret->set_specialization(specialization_data_handle);
+
   ret->reset_weak_owning_instance();
   ret->reset_weak_next_instance();
   ret->reset_weak_prev_instance();
   ret->reset_weak_exported_functions();
-  if (ret->has_embedded_mem_start()) {
-    WasmCompiledModule::recreate_embedded_mem_start(ret, isolate->factory(),
-                                                    ret->embedded_mem_start());
-  }
-  if (ret->has_globals_start()) {
-    WasmCompiledModule::recreate_globals_start(ret, isolate->factory(),
-                                               ret->globals_start());
-  }
-  if (ret->has_embedded_mem_size()) {
-    WasmCompiledModule::recreate_embedded_mem_size(ret, isolate->factory(),
-                                                   ret->embedded_mem_size());
-  }
   return ret;
-}
-
-void WasmCompiledModule::SetTableValue(Isolate* isolate,
-                                       Handle<FixedArray> table, int index,
-                                       Address value) {
-  Handle<HeapNumber> number = isolate->factory()->NewHeapNumber(
-      static_cast<double>(reinterpret_cast<size_t>(value)), MUTABLE, TENURED);
-  table->set(index, *number);
-}
-
-void WasmCompiledModule::UpdateTableValue(FixedArray* table, int index,
-                                          Address value) {
-  DisallowHeapAllocation no_gc;
-  HeapNumber::cast(table->get(index))
-      ->set_value(static_cast<double>(reinterpret_cast<size_t>(value)));
-}
-
-Address WasmCompiledModule::GetTableValue(FixedArray* table, int index) {
-  DisallowHeapAllocation no_gc;
-  double value = HeapNumber::cast(table->get(index))->value();
-  return reinterpret_cast<Address>(static_cast<size_t>(value));
 }
 
 void WasmCompiledModule::Reset(Isolate* isolate,
                                WasmCompiledModule* compiled_module,
                                bool clear_global_handles) {
   DisallowHeapAllocation no_gc;
-  TRACE("Resetting %d\n", compiled_module->instance_id());
-  Object* undefined = *isolate->factory()->undefined_value();
-  Object* fct_obj = compiled_module->ptr_to_code_table();
-  if (fct_obj != nullptr && fct_obj != undefined) {
-    uint32_t old_mem_size = compiled_module->GetEmbeddedMemSizeOrZero();
-    // We use default_mem_size throughout, as the mem size of an uninstantiated
-    // module, because if we can statically prove a memory access is over
-    // bounds, we'll codegen a trap. See {WasmGraphBuilder::BoundsCheckMem}
-    uint32_t default_mem_size = compiled_module->default_mem_size();
-    Address old_mem_start = compiled_module->GetEmbeddedMemStartOrNull();
+  TRACE("Resetting %d\n", compiled_module->spec_data()->instance_id);
+  std::vector<wasm::WasmCode>& code_table =
+      compiled_module->spec_data()->code_table;
+  uint32_t old_mem_size = compiled_module->spec_data()->embedded_mem_size;
+  // We use default_mem_size throughout, as the mem size of an uninstantiated
+  // module, because if we can statically prove a memory access is over
+  // bounds, we'll codegen a trap. See {WasmGraphBuilder::BoundsCheckMem}
+  uint32_t default_mem_size = compiled_module->default_mem_size();
+  Address old_mem_start = compiled_module->spec_data()->embedded_mem_start;
 
-    // Patch code to update memory references, global references, and function
-    // table references.
-    Zone specialization_zone(isolate->allocator(), ZONE_NAME);
-    wasm::CodeSpecialization code_specialization(isolate, &specialization_zone);
+  // Patch code to update memory references, global references, and function
+  // table references.
+  wasm::CodeSpecialization code_specialization(isolate);
 
-    code_specialization.RelocateMemoryReferences(old_mem_start, old_mem_size,
-                                                 nullptr, default_mem_size);
+  code_specialization.RelocateMemoryReferences(old_mem_start, old_mem_size,
+                                               nullptr, default_mem_size);
+  if (compiled_module->spec_data()->globals_start != nullptr) {
+    Address globals_start =
+        reinterpret_cast<Address>(compiled_module->spec_data()->globals_start);
+    code_specialization.RelocateGlobals(globals_start, nullptr);
+    compiled_module->spec_data()->globals_start = nullptr;
+  }
 
-    if (compiled_module->has_globals_start()) {
-      Address globals_start =
-          reinterpret_cast<Address>(compiled_module->globals_start());
-      code_specialization.RelocateGlobals(globals_start, nullptr);
-      compiled_module->set_globals_start(0);
-    }
+  // Reset function tables.
+  if (compiled_module->spec_data()->function_tables.size() > 0) {
+    std::vector<GlobalHandleAddress>& function_tables =
+        compiled_module->spec_data()->function_tables;
+    std::vector<GlobalHandleAddress>& signature_tables =
+        compiled_module->spec_data()->signature_tables;
+    std::vector<GlobalHandleAddress>& empty_function_tables =
+        compiled_module->spec_data()->empty_function_tables;
+    std::vector<GlobalHandleAddress>& empty_signature_tables =
+        compiled_module->spec_data()->empty_signature_tables;
 
-    // Reset function tables.
-    if (compiled_module->has_function_tables()) {
-      FixedArray* function_tables = compiled_module->ptr_to_function_tables();
-      FixedArray* signature_tables = compiled_module->ptr_to_signature_tables();
-      FixedArray* empty_function_tables =
-          compiled_module->ptr_to_empty_function_tables();
-      FixedArray* empty_signature_tables =
-          compiled_module->ptr_to_empty_signature_tables();
-      if (function_tables != empty_function_tables) {
-        DCHECK_EQ(function_tables->length(), empty_function_tables->length());
-        for (int i = 0, e = function_tables->length(); i < e; ++i) {
-          GlobalHandleAddress func_addr =
-              WasmCompiledModule::GetTableValue(function_tables, i);
-          GlobalHandleAddress sig_addr =
-              WasmCompiledModule::GetTableValue(signature_tables, i);
-          code_specialization.RelocatePointer(
-              func_addr,
-              WasmCompiledModule::GetTableValue(empty_function_tables, i));
-          code_specialization.RelocatePointer(
-              sig_addr,
-              WasmCompiledModule::GetTableValue(empty_signature_tables, i));
-          // We create a global handle per table per instance. When sharing
-          // tables, to avoid accummulating global handles until the last
-          // instance sharing the table is GC-ed, destroy the handles here.
-          // Except if we call this post-deserialize - because maybe the
-          // instance that originated the {WasmCompiledModule} is still alive.
-          if (clear_global_handles) {
-            GlobalHandles::Destroy(reinterpret_cast<Object**>(func_addr));
-            GlobalHandles::Destroy(reinterpret_cast<Object**>(sig_addr));
-          }
+    if (function_tables != empty_function_tables) {
+      DCHECK_EQ(function_tables.size(), empty_function_tables.size());
+      for (size_t i = 0, e = function_tables.size(); i < e; ++i) {
+        code_specialization.RelocatePointer(function_tables[i],
+                                            empty_function_tables[i]);
+        code_specialization.RelocatePointer(signature_tables[i],
+                                            empty_signature_tables[i]);
+        // We create a global handle per table per instance. When sharing
+        // tables, to avoid accummulating global handles until the last
+        // instance sharing the table is GC-ed, destroy the handles here.
+        // Except if we call this post-deserialize - because maybe the
+        // instance that originated the {WasmCompiledModule} is still alive.
+        if (clear_global_handles) {
+          GlobalHandles::Destroy(
+              reinterpret_cast<Object**>(function_tables[i]));
+          GlobalHandles::Destroy(
+              reinterpret_cast<Object**>(signature_tables[i]));
         }
-        compiled_module->set_ptr_to_function_tables(empty_function_tables);
-        compiled_module->set_ptr_to_signature_tables(empty_signature_tables);
       }
+      compiled_module->spec_data()->function_tables = empty_function_tables;
+      compiled_module->spec_data()->signature_tables = empty_signature_tables;
     }
+  }
 
-    FixedArray* functions = FixedArray::cast(fct_obj);
-    for (int i = compiled_module->num_imported_functions(),
-             end = functions->length();
-         i < end; ++i) {
-      Code* code = Code::cast(functions->get(i));
-      // Skip lazy compile stubs.
-      if (code->builtin_index() == Builtins::kWasmCompileLazy) continue;
-      if (code->kind() != Code::WASM_FUNCTION) {
-        // From here on, there should only be wrappers for exported functions.
-        for (; i < end; ++i) {
-          DCHECK_EQ(Code::JS_TO_WASM_FUNCTION,
-                    Code::cast(functions->get(i))->kind());
-        }
-        break;
-      }
-      bool changed =
-          code_specialization.ApplyToWasmCode(code, SKIP_ICACHE_FLUSH);
-      // TODO(wasm): Check if this is faster than passing FLUSH_ICACHE_IF_NEEDED
-      // above.
-      if (changed) {
-        Assembler::FlushICache(isolate, code->instruction_start(),
-                               code->instruction_size());
-      }
+  for (size_t i = compiled_module->spec_data()->num_imported_functions,
+              end = code_table.size();
+       i < end; ++i) {
+    const wasm::WasmCode& code = code_table[i];
+    bool changed = code_specialization.ApplyToWasmCode(code, SKIP_ICACHE_FLUSH);
+    // TODO(wasm): Check if this is faster than passing FLUSH_ICACHE_IF_NEEDED
+    // above.
+    if (changed) {
+      Assembler::FlushICache(isolate, code.instructions().start(),
+                             code.instructions().size());
     }
   }
   compiled_module->ResetSpecializationMemInfoIfNeeded();
 }
 
-void WasmCompiledModule::InitId() {
-#if DEBUG
-  static uint32_t instance_id_counter = 0;
-  set(kID_instance_id, Smi::FromInt(instance_id_counter++));
-  TRACE("New compiled module id: %d\n", instance_id());
-#endif
-}
-
 void WasmCompiledModule::ResetSpecializationMemInfoIfNeeded() {
   DisallowHeapAllocation no_gc;
-  if (has_embedded_mem_start()) {
-    set_embedded_mem_size(default_mem_size());
-    set_embedded_mem_start(0);
-  }
+  spec_data()->embedded_mem_start = nullptr;
+  spec_data()->embedded_mem_size = default_mem_size();
 }
 
 void WasmCompiledModule::SetSpecializationMemInfoFrom(
     Factory* factory, Handle<WasmCompiledModule> compiled_module,
     Handle<JSArrayBuffer> buffer) {
   DCHECK(!buffer.is_null());
-  size_t start_address = reinterpret_cast<size_t>(buffer->backing_store());
+  Address start_address = reinterpret_cast<Address>(buffer->backing_store());
   uint32_t size = static_cast<uint32_t>(buffer->byte_length()->Number());
-  if (!compiled_module->has_embedded_mem_start()) {
-    DCHECK(!compiled_module->has_embedded_mem_size());
-    WasmCompiledModule::recreate_embedded_mem_start(compiled_module, factory,
-                                                    start_address);
-    WasmCompiledModule::recreate_embedded_mem_size(compiled_module, factory,
-                                                   size);
-  } else {
-    compiled_module->set_embedded_mem_start(start_address);
-    compiled_module->set_embedded_mem_size(size);
-  }
+  compiled_module->spec_data()->embedded_mem_start = start_address;
+  compiled_module->spec_data()->embedded_mem_size = size;
 }
 
 void WasmCompiledModule::SetGlobalsStartAddressFrom(
     Factory* factory, Handle<WasmCompiledModule> compiled_module,
     Handle<JSArrayBuffer> buffer) {
   DCHECK(!buffer.is_null());
-  size_t start_address = reinterpret_cast<size_t>(buffer->backing_store());
-  if (!compiled_module->has_globals_start()) {
-    WasmCompiledModule::recreate_globals_start(compiled_module, factory,
-                                               start_address);
-  } else {
-    compiled_module->set_globals_start(start_address);
-  }
+  Address start_address = reinterpret_cast<Address>(buffer->backing_store());
+  compiled_module->spec_data()->globals_start = start_address;
 }
 
 MaybeHandle<String> WasmCompiledModule::ExtractUtf8StringFromModuleBytes(
@@ -1141,7 +1079,7 @@ void WasmCompiledModule::PrintInstancesChain() {
 #if DEBUG
   if (!FLAG_trace_wasm_instances) return;
   for (WasmCompiledModule* current = this; current != nullptr;) {
-    PrintF("->%d", current->instance_id());
+    PrintF("->%d", current->spec_data()->instance_id);
     if (!current->has_weak_next_instance()) break;
     CHECK(!current->ptr_to_weak_next_instance()->cleared());
     current =
@@ -1168,10 +1106,10 @@ void WasmCompiledModule::ReinitializeAfterDeserialization(
     // addresses. Produce new global handles for the empty tables, then reset,
     // which will relocate the code. We end up with a WasmCompiledModule as-if
     // it were just compiled.
-    DCHECK(compiled_module->has_function_tables());
-    DCHECK(compiled_module->has_signature_tables());
-    DCHECK(compiled_module->has_empty_signature_tables());
-    DCHECK(compiled_module->has_empty_function_tables());
+    DCHECK_GT(compiled_module->spec_data()->function_tables.size(), 0);
+    DCHECK_GT(compiled_module->spec_data()->signature_tables.size(), 0);
+    DCHECK_GT(compiled_module->spec_data()->empty_function_tables.size(), 0);
+    DCHECK_GT(compiled_module->spec_data()->empty_signature_tables.size(), 0);
 
     for (int i = 0; i < function_table_count; ++i) {
       Handle<Object> global_func_table_handle =
@@ -1180,10 +1118,8 @@ void WasmCompiledModule::ReinitializeAfterDeserialization(
           isolate->global_handles()->Create(isolate->heap()->undefined_value());
       GlobalHandleAddress new_func_table = global_func_table_handle.address();
       GlobalHandleAddress new_sig_table = global_sig_table_handle.address();
-      SetTableValue(isolate, compiled_module->empty_function_tables(), i,
-                    new_func_table);
-      SetTableValue(isolate, compiled_module->empty_signature_tables(), i,
-                    new_sig_table);
+      compiled_module->spec_data()->empty_function_tables[i] = new_func_table;
+      compiled_module->spec_data()->empty_signature_tables[i] = new_sig_table;
     }
   }
 
@@ -1194,7 +1130,7 @@ void WasmCompiledModule::ReinitializeAfterDeserialization(
 }
 
 uint32_t WasmCompiledModule::default_mem_size() const {
-  return initial_pages() * WasmModule::kPageSize;
+  return spec_data()->initial_pages * WasmModule::kPageSize;
 }
 
 MaybeHandle<String> WasmCompiledModule::GetModuleNameOrNull(
@@ -1543,16 +1479,28 @@ MaybeHandle<FixedArray> WasmCompiledModule::CheckBreakPoints(int position) {
   return isolate->debug()->GetHitBreakPointObjects(breakpoint_objects);
 }
 
-Handle<Code> WasmCompiledModule::CompileLazy(
-    Isolate* isolate, Handle<WasmInstanceObject> instance, Handle<Code> caller,
-    int offset, int func_index, bool patch_caller) {
+const wasm::WasmCode& WasmCompiledModule::CompileLazy(
+    Isolate* isolate, Handle<WasmInstanceObject> instance,
+    Handle<Code> js_to_wasm_caller, int offset, int func_index) {
   isolate->set_context(*instance->compiled_module()->native_context());
   Object* orch_obj =
       instance->compiled_module()->shared()->lazy_compilation_orchestrator();
   auto* orch =
       Managed<wasm::LazyCompilationOrchestrator>::cast(orch_obj)->get();
-  return orch->CompileLazy(isolate, instance, caller, offset, func_index,
-                           patch_caller);
+  return orch->CompileLazy(isolate, instance, js_to_wasm_caller, offset,
+                           func_index);
+}
+
+const wasm::WasmCode& WasmCompiledModule::CompileLazy(
+    Isolate* isolate, Handle<WasmInstanceObject> instance,
+    wasm::WasmCode* wasm_caller, int offset, int func_index, bool patch) {
+  isolate->set_context(*instance->compiled_module()->native_context());
+  Object* orch_obj =
+      instance->compiled_module()->shared()->lazy_compilation_orchestrator();
+  auto* orch =
+      Managed<wasm::LazyCompilationOrchestrator>::cast(orch_obj)->get();
+  return orch->CompileLazy(isolate, instance, wasm_caller, offset, func_index,
+                           patch);
 }
 
 }  // namespace internal

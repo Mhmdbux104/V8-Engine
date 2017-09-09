@@ -696,6 +696,9 @@ class V8_EXPORT_PRIVATE Factory final {
   Handle<Code> NewCode(const CodeDesc& desc, Code::Flags flags,
                        Handle<Object> self_reference, bool immovable = false,
                        int prologue_offset = Code::kPrologueOffsetNotSet);
+  Code* NewWasmCode(const CodeDesc& desc, Code::Flags flags,
+                    int prologue_offset = Code::kPrologueOffsetNotSet);
+  Code* CopyWasmCode(Code* wasm_code);
 
   Handle<Code> CopyCode(Handle<Code> code);
 
