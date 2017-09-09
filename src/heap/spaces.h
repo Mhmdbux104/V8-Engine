@@ -1036,6 +1036,7 @@ class CodeRange {
   bool CommitRawMemory(Address start, size_t length);
   bool UncommitRawMemory(Address start, size_t length);
   void FreeRawMemory(Address buf, size_t length);
+  MUST_USE_RESULT Address AllocateWasmMemory(size_t size);
 
  private:
   class FreeBlock {
@@ -1084,6 +1085,9 @@ class CodeRange {
   // Memory is allocated from the free blocks on the allocation list.
   // The block at current_allocation_block_index_ is the current block.
   std::vector<FreeBlock> allocation_list_;
+  Address wasm_start_;
+  Address wasm_end_;
+  Address wasm_current_;
   size_t current_allocation_block_index_;
 
   DISALLOW_COPY_AND_ASSIGN(CodeRange);

@@ -271,7 +271,8 @@ RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
   DCHECK(args.length() == 0);
   HandleScope scope(isolate);
 
-  return *wasm::CompileLazy(isolate);
+  Address new_func = wasm::CompileLazy(isolate);
+  return *isolate->factory()->NewForeign(new_func);
 }
 
 }  // namespace internal

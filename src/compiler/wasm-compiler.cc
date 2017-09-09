@@ -13,6 +13,7 @@
 #include "src/builtins/builtins.h"
 #include "src/code-factory.h"
 #include "src/compiler/access-builder.h"
+#include "src/compiler/code-generator.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/diamond.h"
@@ -32,6 +33,7 @@
 #include "src/isolate-inl.h"
 #include "src/log-inl.h"
 #include "src/wasm/function-body-decoder.h"
+#include "src/wasm/wasm-code.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
@@ -2225,12 +2227,14 @@ Node* WasmGraphBuilder::CallDirect(uint32_t index, Node** args, Node*** rets,
   DCHECK_NULL(args[0]);
 
   // Add code object as constant.
-  Handle<Code> code = index < env_->function_code.size()
-                          ? env_->function_code[index]
-                          : env_->default_function_code;
+  const Address code = index < env_->function_code.size()
+                           ? env_->function_code[index]
+                           : env_->default_function_code;
 
-  DCHECK(!code.is_null());
-  args[0] = HeapConstant(code);
+  DCHECK_NOT_NULL(code);
+  args[0] = jsgraph()->RelocatableIntPtrConstant(
+      reinterpret_cast<intptr_t>(code), RelocInfo::WASM_CALL);
+  ;
   wasm::FunctionSig* sig = env_->module->functions[index].sig;
 
   return BuildWasmCall(sig, args, rets, position);
@@ -2283,15 +2287,20 @@ Node* WasmGraphBuilder::CallIndirect(uint32_t sig_index, Node** args,
   }
 
   // Load code object from the table.
-  Node* load_code = graph()->NewNode(
+  // TODO(mtrofin): we can avoid needing the Foreign and extra deref once we are
+  // off the heap.
+  Node* foreign = graph()->NewNode(
       machine->Load(MachineType::AnyTagged()), table,
       graph()->NewNode(machine->Int32Add(),
                        graph()->NewNode(machine->Word32Shl(), key,
                                         Int32Constant(kPointerSizeLog2)),
                        Uint32Constant(fixed_offset)),
       *effect_, *control_);
-
-  args[0] = load_code;
+  Node* address = graph()->NewNode(
+      machine->Load(MachineType::Pointer()), foreign,
+      Int32Constant(Foreign::kForeignAddressOffset - kHeapObjectTag), *effect_,
+      *control_);
+  args[0] = address;
   return BuildWasmCall(sig, args, rets, position);
 }
 
@@ -2624,7 +2633,7 @@ Node* WasmGraphBuilder::BuildHeapNumberValueIndexConstant() {
   return jsgraph()->IntPtrConstant(HeapNumber::kValueOffset - kHeapObjectTag);
 }
 
-void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code) {
+void WasmGraphBuilder::BuildJSToWasmWrapper(const wasm::WasmCode& wasm_code) {
   int wasm_count = static_cast<int>(sig_->parameter_count());
   int count = wasm_count + 3;
   Node** args = Buffer(count);
@@ -2654,7 +2663,9 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code) {
     // contains a reference to the wrapped wasm function. Without this reference
     // the wasm function could not be re-imported into another wasm module.
     int pos = 0;
-    args[pos++] = HeapConstant(wasm_code);
+    args[pos++] = jsgraph()->RelocatableIntPtrConstant(
+        reinterpret_cast<intptr_t>(wasm_code.instructions().start()),
+        RelocInfo::WASM_CALL);
     args[pos++] = *effect_;
     args[pos++] = *control_;
 
@@ -2668,7 +2679,9 @@ void WasmGraphBuilder::BuildJSToWasmWrapper(Handle<Code> wasm_code) {
   }
 
   int pos = 0;
-  args[pos++] = HeapConstant(wasm_code);
+  args[pos++] = jsgraph()->RelocatableIntPtrConstant(
+      reinterpret_cast<intptr_t>(wasm_code.instructions().start()),
+      RelocInfo::WASM_CALL);
 
   // Convert JS parameters to wasm numbers.
   for (int i = 0; i < wasm_count; ++i) {
@@ -3854,7 +3867,8 @@ static void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
 }
 
 Handle<Code> CompileJSToWasmWrapper(Isolate* isolate, wasm::WasmModule* module,
-                                    Handle<Code> wasm_code, uint32_t index) {
+                                    const wasm::WasmCode& wasm_code,
+                                    uint32_t index) {
   const wasm::WasmFunction* func = &module->functions[index];
 
   //----------------------------------------------------------------------------
@@ -3874,8 +3888,9 @@ Handle<Code> CompileJSToWasmWrapper(Isolate* isolate, wasm::WasmModule* module,
                    std::vector<Address>(),              // function_tables
                    std::vector<Address>(),              // signature_tables
                    std::vector<wasm::SignatureMap*>(),  // signature_maps
-                   std::vector<Handle<Code>>(),         // function_code
-                   BUILTIN_CODE(isolate, Illegal),      // default_function_code
+                   std::vector<Address>(),              // function_code
+                   BUILTIN_CODE(isolate, Illegal)
+                       ->instruction_start(),  // default_function_code
                    0,
                    0,
                    0};
@@ -3939,7 +3954,7 @@ Handle<Code> CompileJSToWasmWrapper(Isolate* isolate, wasm::WasmModule* module,
   return code;
 }
 
-Handle<Code> CompileWasmToJSWrapper(
+wasm::WasmCode CompileWasmToJSWrapper(
     Isolate* isolate, Handle<JSReceiver> target, wasm::FunctionSig* sig,
     uint32_t index, Handle<String> module_name, MaybeHandle<String> import_name,
     wasm::ModuleOrigin origin, Handle<FixedArray> global_js_imports_table) {
@@ -4034,7 +4049,9 @@ Handle<Code> CompileWasmToJSWrapper(
                               {function_name, function_name_size});
   }
 
-  return code;
+  // TODO(mtrofin): avoid compiling first to a code object here. Remove the
+  // Clone... API after that.
+  return wasm::WasmHeap::Instance()->CloneFromCodeObject(code);
 }
 
 Handle<Code> CompileWasmInterpreterEntry(Isolate* isolate, uint32_t func_index,
@@ -4363,8 +4380,9 @@ void WasmCompilationUnit::ExecuteCompilation() {
   set_memory_cost(cost);
 }
 
-MaybeHandle<Code> WasmCompilationUnit::FinishCompilation(
+wasm::WasmCode WasmCompilationUnit::FinishCompilation(
     wasm::ErrorThrower* thrower) {
+  wasm::WasmCode invalid;
   if (!ok_) {
     if (graph_construction_result_.failed()) {
       // Add the function as another context for the exception
@@ -4378,37 +4396,19 @@ MaybeHandle<Code> WasmCompilationUnit::FinishCompilation(
       thrower->CompileFailed(buffer.start(), graph_construction_result_);
     }
 
-    return {};
+    return invalid;
   }
   base::ElapsedTimer codegen_timer;
   if (FLAG_trace_wasm_decode_time) {
     codegen_timer.Start();
   }
-  if (job_->FinalizeJob() != CompilationJob::SUCCEEDED) {
-    return Handle<Code>::null();
-  }
-  Handle<Code> code = info_->code();
-  DCHECK(!code.is_null());
-
-  if (isolate_->logger()->is_logging_code_events() ||
-      isolate_->is_profiling()) {
-    RecordFunctionCompilation(CodeEventListener::FUNCTION_TAG, isolate_, code,
-                              "WASM_function", func_index_,
-                              wasm::WasmName("module"), func_name_);
-  }
-
-  if (FLAG_trace_wasm_decode_time) {
-    double codegen_ms = codegen_timer.Elapsed().InMillisecondsF();
-    PrintF("wasm-code-generation ok: %u bytes, %0.3f ms code generation\n",
-           static_cast<unsigned>(func_body_.end - func_body_.start),
-           codegen_ms);
-  }
-
-  return code;
+  wasm::WasmCode ret = job_->code_generator()->FinalizeWasmCode();
+  ret.index = func_index_;
+  return ret;
 }
 
 // static
-MaybeHandle<Code> WasmCompilationUnit::CompileWasmFunction(
+wasm::WasmCode WasmCompilationUnit::CompileWasmFunction(
     wasm::ErrorThrower* thrower, Isolate* isolate,
     const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
     const wasm::WasmFunction* function) {

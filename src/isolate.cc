@@ -443,8 +443,8 @@ class FrameArrayBuilder {
 
         elements_ = FrameArray::AppendWasmFrame(
             elements_, instance, summary.function_index(),
-            Handle<AbstractCode>::cast(summary.code()), summary.code_offset(),
-            flags);
+            // TODO(mtrofin): make an AbstractCode from summary.code() here
+            Handle<AbstractCode>::null(), summary.code_offset(), flags);
       } else if (summ.IsWasmInterpreted()) {
         //====================================================================
         // Handle a WASM interpreted frame.
