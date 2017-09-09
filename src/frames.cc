@@ -434,9 +434,19 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
       }
     }
   } else {
+    Address pc = *(state->pc_address);
+    std::pair<SpecializationData*, uint32_t> wasm_data =
+        wasm::WasmHeap::Instance()->GetDeoptData(pc);
+    if (wasm_data.first) {
+      const wasm::WasmCode& code =
+          wasm_data.first->code_table[wasm_data.second];
+      if (code.is_lazy_builtin() && !StackFrame::IsTypeMarker(marker)) {
+        return BUILTIN;
+      }
+      return WASM_COMPILED;
+    }
     // Look up the code object to figure out the type of the stack frame.
-    Code* code_obj =
-        GetContainingCode(iterator->isolate(), *(state->pc_address));
+    Code* code_obj = GetContainingCode(iterator->isolate(), pc);
     if (code_obj != nullptr) {
       switch (code_obj->kind()) {
         case Code::BUILTIN:
@@ -1224,24 +1234,27 @@ Handle<Context> FrameSummary::WasmFrameSummary::native_context() const {
 }
 
 FrameSummary::WasmCompiledFrameSummary::WasmCompiledFrameSummary(
-    Isolate* isolate, Handle<WasmInstanceObject> instance, Handle<Code> code,
-    int code_offset, bool at_to_number_conversion)
+    Isolate* isolate, Handle<WasmInstanceObject> instance,
+    const wasm::WasmCode& code, uint32_t index, int code_offset,
+    bool at_to_number_conversion)
     : WasmFrameSummary(isolate, WASM_COMPILED, instance,
                        at_to_number_conversion),
       code_(code),
+      function_index_(index),
       code_offset_(code_offset) {}
 
-uint32_t FrameSummary::WasmCompiledFrameSummary::function_index() const {
-  FixedArray* deopt_data = code()->deoptimization_data();
-  DCHECK_EQ(2, deopt_data->length());
-  DCHECK(deopt_data->get(1)->IsSmi());
-  int val = Smi::ToInt(deopt_data->get(1));
-  DCHECK_LE(0, val);
-  return static_cast<uint32_t>(val);
-}
-
 int FrameSummary::WasmCompiledFrameSummary::byte_offset() const {
-  return AbstractCode::cast(*code())->SourcePosition(code_offset());
+  int position = 0;
+  int offset = code_offset();
+  // Subtract one because the current PC is one instruction after the call site.
+  offset--;
+  for (SourcePositionTableIterator iterator(
+           *(reinterpret_cast<ByteArray**>(code().source_positions)));
+       !iterator.done() && iterator.code_offset() <= offset;
+       iterator.Advance()) {
+    position = iterator.source_position().ScriptOffset();
+  }
+  return position;
 }
 
 FrameSummary::WasmInterpretedFrameSummary::WasmInterpretedFrameSummary(
@@ -1693,25 +1706,24 @@ int WasmCompiledFrame::position() const {
 
 void WasmCompiledFrame::Summarize(std::vector<FrameSummary>* functions) const {
   DCHECK(functions->empty());
-  Handle<Code> code(LookupCode(), isolate());
-  int offset = static_cast<int>(pc() - code->instruction_start());
-  Handle<WasmInstanceObject> instance(wasm_instance(), isolate());
-  FrameSummary::WasmCompiledFrameSummary summary(
-      isolate(), instance, code, offset, at_to_number_conversion());
+  std::pair<SpecializationData*, uint32_t> data =
+      wasm::WasmHeap::Instance()->GetDeoptData(pc());
+  const wasm::WasmCode& code = data.first->code_table[data.second];
+
+  int offset = static_cast<int>(pc() - code.instructions().start());
+  Handle<WasmInstanceObject> instance =
+      data.first->js_compiled_module->owning_instance();
+  FrameSummary::WasmCompiledFrameSummary summary(isolate(), instance, code,
+                                                 data.second, offset,
+                                                 at_to_number_conversion());
   functions->push_back(summary);
 }
 
 bool WasmCompiledFrame::at_to_number_conversion() const {
   // Check whether our callee is a WASM_TO_JS frame, and this frame is at the
   // ToNumber conversion call.
-  Address callee_pc = reinterpret_cast<Address>(this->callee_pc());
-  Code* code = callee_pc ? isolate()->FindCodeObject(callee_pc) : nullptr;
-  if (!code || code->kind() != Code::WASM_TO_JS_FUNCTION) return false;
-  int offset = static_cast<int>(callee_pc - code->instruction_start());
-  int pos = AbstractCode::cast(code)->SourcePosition(offset);
-  DCHECK(pos == 0 || pos == 1);
-  // The imported call has position 0, ToNumber has position 1.
-  return !!pos;
+  // TODO(mtrofin): implement this.
+  return false;
 }
 
 int WasmCompiledFrame::LookupExceptionHandlerInTable(int* stack_slots) {

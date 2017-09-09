@@ -96,18 +96,19 @@ static void InstanceFinalizer(const v8::WeakCallbackInfo<void>& data) {
   // If a link to shared memory instances exists, update the list of memory
   // instances before the instance is destroyed.
   WasmCompiledModule* compiled_module = owner->compiled_module();
-  TRACE("Finalizing %d {\n", compiled_module->instance_id());
+  TRACE("Finalizing %d {\n", compiled_module->spec_data()->instance_id);
   DCHECK(compiled_module->has_weak_wasm_module());
   WeakCell* weak_wasm_module = compiled_module->ptr_to_weak_wasm_module();
 
   if (trap_handler::UseTrapHandler()) {
-    Handle<FixedArray> code_table = compiled_module->code_table();
-    for (int i = 0; i < code_table->length(); ++i) {
-      Handle<Code> code = code_table->GetValueChecked<Code>(isolate, i);
-      int index = code->trap_handler_index()->value();
+    std::vector<WasmCode>& code_table =
+        compiled_module->spec_data()->code_table;
+    for (size_t i = 0; i < code_table.size(); ++i) {
+      WasmCode& code = code_table[i];
+      int index = code.trap_handler_index;
       if (index >= 0) {
         trap_handler::ReleaseHandlerData(index);
-        code->set_trap_handler_index(Smi::FromInt(-1));
+        code.trap_handler_index = -1;
       }
     }
   }
@@ -195,10 +196,12 @@ int AdvanceSourcePositionTableIterator(SourcePositionTableIterator& iterator,
   return byte_pos;
 }
 
-void RecordLazyCodeStats(Code* code, Counters* counters) {
+void RecordLazyCodeStats(const WasmCode& code, Counters* counters) {
   counters->wasm_lazily_compiled_functions()->Increment();
-  counters->wasm_generated_code_size()->Increment(code->body_size());
-  counters->wasm_reloc_size()->Increment(code->relocation_info()->length());
+  counters->wasm_generated_code_size()->Increment(
+      static_cast<int>(code.instructions().size()));
+  counters->wasm_reloc_size()->Increment(
+      static_cast<int>(code.reloc_info().size()));
 }
 
 compiler::ModuleEnv CreateModuleEnvFromCompiledModule(
@@ -206,35 +209,31 @@ compiler::ModuleEnv CreateModuleEnvFromCompiledModule(
   DisallowHeapAllocation no_gc;
   WasmModule* module = compiled_module->module();
 
-  std::vector<GlobalHandleAddress> function_tables;
-  std::vector<GlobalHandleAddress> signature_tables;
+  std::vector<GlobalHandleAddress> function_tables =
+      compiled_module->spec_data()->function_tables;
+  std::vector<GlobalHandleAddress> signature_tables =
+      compiled_module->spec_data()->signature_tables;
   std::vector<SignatureMap*> signature_maps;
 
-  int num_function_tables = static_cast<int>(module->function_tables.size());
-  for (int i = 0; i < num_function_tables; ++i) {
-    FixedArray* ft = compiled_module->ptr_to_function_tables();
-    FixedArray* st = compiled_module->ptr_to_signature_tables();
-
-    // TODO(clemensh): defer these handles for concurrent compilation.
-    function_tables.push_back(WasmCompiledModule::GetTableValue(ft, i));
-    signature_tables.push_back(WasmCompiledModule::GetTableValue(st, i));
+  size_t num_function_tables = module->function_tables.size();
+  for (size_t i = 0; i < num_function_tables; ++i) {
     signature_maps.push_back(&module->function_tables[i].map);
   }
 
-  std::vector<Handle<Code>> empty_code;
+  std::vector<Address> empty_code;
 
   compiler::ModuleEnv result = {
-      module,                                             // --
-      function_tables,                                    // --
-      signature_tables,                                   // --
-      signature_maps,                                     // --
-      empty_code,                                         // --
-      BUILTIN_CODE(isolate, WasmCompileLazy),             // --
-      reinterpret_cast<uintptr_t>(                        // --
-          compiled_module->GetEmbeddedMemStartOrNull()),  // --
-      compiled_module->GetEmbeddedMemSizeOrZero(),        // --
-      reinterpret_cast<uintptr_t>(                        // --
-          compiled_module->GetGlobalsStartOrNull())       // --
+      module,                                                       // --
+      function_tables,                                              // --
+      signature_tables,                                             // --
+      signature_maps,                                               // --
+      empty_code,                                                   // --
+      BUILTIN_CODE(isolate, WasmCompileLazy)->instruction_start(),  // --
+      reinterpret_cast<uintptr_t>(                                  // --
+          compiled_module->spec_data()->embedded_mem_start),        // --
+      compiled_module->spec_data()->embedded_mem_size,              // --
+      reinterpret_cast<uintptr_t>(                                  // --
+          compiled_module->spec_data()->globals_start)              // --
   };
   return result;
 }
@@ -302,11 +301,11 @@ Handle<JSArrayBuffer> NewArrayBuffer(Isolate* isolate, size_t size,
 }
 
 void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
-                                            Handle<FixedArray> code_table) {
-  for (int i = 0; i < code_table->length(); ++i) {
-    Handle<Code> code;
+                                            std::vector<Code*>* code_table) {
+  for (size_t i = 0; i < code_table->size(); ++i) {
+    Code* code = code_table->at(i);
     // This is sometimes undefined when we're called from cctests.
-    if (!code_table->GetValue<Code>(isolate, i).ToHandle(&code)) {
+    if (code == nullptr) {
       continue;
     }
 
@@ -320,7 +319,7 @@ void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
     ZoneVector<trap_handler::ProtectedInstructionData> unpacked(&zone);
     const int mode_mask =
         RelocInfo::ModeMask(RelocInfo::WASM_PROTECTED_INSTRUCTION_LANDING);
-    for (RelocIterator it(*code, mode_mask); !it.done(); it.next()) {
+    for (RelocIterator it(code, mode_mask); !it.done(); it.next()) {
       trap_handler::ProtectedInstructionData data;
       data.instr_offset = it.rinfo()->data();
       data.landing_offset = reinterpret_cast<intptr_t>(it.rinfo()->pc()) - base;
@@ -381,34 +380,26 @@ WasmFunction* GetWasmFunctionForExport(Isolate* isolate,
   return nullptr;
 }
 
-Handle<Code> UnwrapExportWrapper(Handle<JSFunction> export_wrapper) {
+Address UnwrapExportWrapper(Handle<JSFunction> export_wrapper) {
   Handle<Code> export_wrapper_code = handle(export_wrapper->code());
   DCHECK_EQ(export_wrapper_code->kind(), Code::JS_TO_WASM_FUNCTION);
-  int mask = RelocInfo::ModeMask(RelocInfo::CODE_TARGET);
+  int mask = RelocInfo::ModeMask(RelocInfo::WASM_CALL);
   for (RelocIterator it(*export_wrapper_code, mask);; it.next()) {
     DCHECK(!it.done());
-    Code* target = Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
-    if (target->kind() != Code::WASM_FUNCTION &&
-        target->kind() != Code::WASM_TO_JS_FUNCTION &&
-        target->kind() != Code::WASM_INTERPRETER_ENTRY)
-      continue;
+    Address target = it.rinfo()->wasm_target_address();
 // There should only be this one call to wasm code.
 #ifdef DEBUG
     for (it.next(); !it.done(); it.next()) {
-      Code* code = Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
-      DCHECK(code->kind() != Code::WASM_FUNCTION &&
-             code->kind() != Code::WASM_TO_JS_FUNCTION &&
-             code->kind() != Code::WASM_INTERPRETER_ENTRY);
+      UNREACHABLE();
     }
 #endif
-    return handle(target);
+    return target;
   }
   UNREACHABLE();
 }
 
 void UpdateDispatchTables(Isolate* isolate, Handle<FixedArray> dispatch_tables,
-                          int index, WasmFunction* function,
-                          Handle<Code> code) {
+                          int index, WasmFunction* function, Foreign* code) {
   DCHECK_EQ(0, dispatch_tables->length() % 4);
   for (int i = 0; i < dispatch_tables->length(); i += 4) {
     int table_index = Smi::ToInt(dispatch_tables->get(i + 1));
@@ -424,7 +415,7 @@ void UpdateDispatchTables(Isolate* isolate, Handle<FixedArray> dispatch_tables,
       auto& func_table = instance->module()->function_tables[table_index];
       uint32_t sig_index = func_table.map.FindOrInsert(function->sig);
       signature_table->set(index, Smi::FromInt(static_cast<int>(sig_index)));
-      function_table->set(index, *code);
+      function_table->set(index, code);
     } else {
       signature_table->set(index, Smi::FromInt(-1));
       function_table->set(index, Smi::kZero);
@@ -446,8 +437,8 @@ void TableSet(ErrorThrower* thrower, Isolate* isolate,
   Handle<FixedArray> dispatch_tables(table->dispatch_tables(), isolate);
 
   WasmFunction* wasm_function = nullptr;
-  Handle<Code> code = Handle<Code>::null();
-  Handle<Object> value = isolate->factory()->null_value();
+  Address code = nullptr;
+  Handle<Object> value = handle(isolate->heap()->null_value());
 
   if (!function.is_null()) {
     wasm_function = GetWasmFunctionForExport(isolate, function);
@@ -458,7 +449,8 @@ void TableSet(ErrorThrower* thrower, Isolate* isolate,
     value = Handle<Object>::cast(function);
   }
 
-  UpdateDispatchTables(isolate, dispatch_tables, index32, wasm_function, code);
+  UpdateDispatchTables(isolate, dispatch_tables, index32, wasm_function,
+                       *isolate->factory()->NewForeign(code, TENURED));
   array->set(index32, *value);
 }
 
@@ -903,7 +895,7 @@ void AsyncCompile(Isolate* isolate, Handle<JSPromise> promise,
       promise);
 }
 
-Handle<Code> CompileLazy(Isolate* isolate) {
+Address CompileLazy(Isolate* isolate) {
   HistogramTimerScope lazy_time_scope(
       isolate->counters()->wasm_lazy_compilation_time());
 
@@ -916,73 +908,88 @@ Handle<Code> CompileLazy(Isolate* isolate) {
   it.Advance();
   // Second frame: WasmCompileLazy builtin.
   DCHECK(!it.done());
-  Handle<Code> lazy_compile_code(it.frame()->LookupCode(), isolate);
-  DCHECK_EQ(Builtins::kWasmCompileLazy, lazy_compile_code->builtin_index());
+  std::pair<SpecializationData*, uint32_t> deopt_data =
+      wasm::WasmHeap::Instance()->GetDeoptData(it.frame()->pc());
   Handle<WasmInstanceObject> instance;
   Handle<FixedArray> exp_deopt_data;
   int func_index = -1;
-  if (lazy_compile_code->deoptimization_data()->length() > 0) {
+  if (deopt_data.first) {
     // Then it's an indirect call or via JS->wasm wrapper.
-    DCHECK_LE(2, lazy_compile_code->deoptimization_data()->length());
-    exp_deopt_data = handle(lazy_compile_code->deoptimization_data(), isolate);
-    auto* weak_cell = WeakCell::cast(exp_deopt_data->get(0));
-    instance = handle(WasmInstanceObject::cast(weak_cell->value()), isolate);
-    func_index = Smi::ToInt(exp_deopt_data->get(1));
+    instance = deopt_data.first->js_compiled_module->owning_instance();
+    func_index = static_cast<int>(deopt_data.second);
+    exp_deopt_data =
+        handle(FixedArray::cast(instance->lazy_compile_data()->get(func_index)),
+               isolate);
   }
   it.Advance();
   // Third frame: The calling wasm code or js-to-wasm wrapper.
   DCHECK(!it.done());
   DCHECK(it.frame()->is_js_to_wasm() || it.frame()->is_wasm_compiled());
-  Handle<Code> caller_code = handle(it.frame()->LookupCode(), isolate);
+  Handle<Code> js_to_wasm_caller_code;
+  WasmCode* wasm_caller_code = nullptr;
+  Address instruction_start = nullptr;
   if (it.frame()->is_js_to_wasm()) {
     DCHECK(!instance.is_null());
-  } else if (instance.is_null()) {
-    // Then this is a direct call (otherwise we would have attached the instance
-    // via deopt data to the lazy compile stub). Just use the instance of the
-    // caller.
-    instance = handle(GetOwningWasmInstance(*caller_code), isolate);
+    js_to_wasm_caller_code = handle(it.frame()->LookupCode(), isolate);
+    instruction_start = js_to_wasm_caller_code->instruction_start();
+  } else {
+    std::pair<SpecializationData*, uint32_t> deopt_data =
+        wasm::WasmHeap::Instance()->GetDeoptData(it.frame()->pc());
+    wasm_caller_code = &deopt_data.first->code_table[deopt_data.second];
+    instruction_start = wasm_caller_code->instructions().start();
+    if (instance.is_null()) {
+      // Then this is a direct call (otherwise we would have attached the
+      // instance via deopt data to the lazy compile stub). Just use the
+      // instance of the caller.
+      instance = deopt_data.first->js_compiled_module->owning_instance();
+    }
   }
-  int offset =
-      static_cast<int>(it.frame()->pc() - caller_code->instruction_start());
+  int offset = static_cast<int>(it.frame()->pc() - instruction_start);
   // Only patch the caller code if this is *no* indirect call.
   // exp_deopt_data will be null if the called function is not exported at all,
   // and its length will be <= 2 if all entries in tables were already patched.
   // Note that this check is conservative: If the first call to an exported
   // function is direct, we will just patch the export tables, and only on the
   // second call we will patch the caller.
-  bool patch_caller = caller_code->kind() == Code::JS_TO_WASM_FUNCTION ||
-                      exp_deopt_data.is_null() || exp_deopt_data->length() <= 2;
+  bool patch_caller = exp_deopt_data.is_null() ||
+                      !exp_deopt_data->IsFixedArray() ||
+                      exp_deopt_data->length() <= 2;
 
-  Handle<Code> compiled_code = WasmCompiledModule::CompileLazy(
-      isolate, instance, caller_code, offset, func_index, patch_caller);
-  if (!exp_deopt_data.is_null() && exp_deopt_data->length() > 2) {
+  const WasmCode& result =
+      wasm_caller_code
+          ? WasmCompiledModule::CompileLazy(isolate, instance, wasm_caller_code,
+                                            offset, func_index, patch_caller)
+          : WasmCompiledModule::CompileLazy(
+                isolate, instance, js_to_wasm_caller_code, offset, func_index);
+  if (!exp_deopt_data.is_null() && exp_deopt_data->IsFixedArray() &&
+      exp_deopt_data->length() > 2) {
+    DCHECK_GE(func_index, 0);
     // See EnsureExportedLazyDeoptData: exp_deopt_data[2...(len-1)] are pairs of
     // <export_table, index> followed by undefined values.
     // Use this information here to patch all export tables.
     DCHECK_EQ(0, exp_deopt_data->length() % 2);
-    for (int idx = 2, end = exp_deopt_data->length(); idx < end; idx += 2) {
+    for (int idx = 0, end = exp_deopt_data->length(); idx < end; idx += 2) {
       if (exp_deopt_data->get(idx)->IsUndefined(isolate)) break;
       FixedArray* exp_table = FixedArray::cast(exp_deopt_data->get(idx));
       int exp_index = Smi::ToInt(exp_deopt_data->get(idx + 1));
-      DCHECK(exp_table->get(exp_index) == *lazy_compile_code);
-      exp_table->set(exp_index, *compiled_code);
+      exp_table->set(exp_index, *isolate->factory()->NewForeign(
+                                    result.instructions().start(), TENURED));
     }
     // After processing, remove the list of exported entries, such that we don't
     // do the patching redundantly.
-    Handle<FixedArray> new_deopt_data =
-        isolate->factory()->CopyFixedArrayUpTo(exp_deopt_data, 2, TENURED);
-    lazy_compile_code->set_deoptimization_data(*new_deopt_data);
+    instance->lazy_compile_data()->set(func_index,
+                                       isolate->heap()->undefined_value());
   }
-
-  return compiled_code;
+  return result.instructions().start();
 }
 
 void LazyCompilationOrchestrator::CompileFunction(
     Isolate* isolate, Handle<WasmInstanceObject> instance, int func_index) {
   Handle<WasmCompiledModule> compiled_module(instance->compiled_module(),
                                              isolate);
-  if (Code::cast(compiled_module->code_table()->get(func_index))->kind() ==
-      Code::WASM_FUNCTION) {
+  const WasmCode& existing_code =
+      compiled_module->spec_data()->code_table[func_index];
+  if (!existing_code.is_null() && !existing_code.is_lazy_builtin()) {
     return;
   }
 
@@ -1010,7 +1017,6 @@ void LazyCompilationOrchestrator::CompileFunction(
                                      CStrVector(func_name.c_str()), func_index,
                                      CEntryStub(isolate, 1).GetCode());
   unit.ExecuteCompilation();
-  MaybeHandle<Code> maybe_code = unit.FinishCompilation(&thrower);
 
   // If there is a pending error, something really went wrong. The module was
   // verified before starting execution with lazy compilation.
@@ -1018,33 +1024,29 @@ void LazyCompilationOrchestrator::CompileFunction(
   // TODO(clemensh): According to the spec, we can actually skip validation at
   // module creation time, and return a function that always traps here.
   CHECK(!thrower.error());
-  Handle<Code> code = maybe_code.ToHandleChecked();
 
-  Handle<FixedArray> deopt_data = isolate->factory()->NewFixedArray(2, TENURED);
-  Handle<WeakCell> weak_instance = isolate->factory()->NewWeakCell(instance);
-  // TODO(wasm): Introduce constants for the indexes in wasm deopt data.
-  deopt_data->set(0, *weak_instance);
-  deopt_data->set(1, Smi::FromInt(func_index));
-  code->set_deoptimization_data(*deopt_data);
-
-  DCHECK_EQ(Builtins::kWasmCompileLazy,
-            Code::cast(compiled_module->code_table()->get(func_index))
-                ->builtin_index());
-  compiled_module->code_table()->set(func_index, *code);
+  compiled_module->spec_data()->code_table[func_index] =
+      unit.FinishCompilation(&thrower);
+  const wasm::WasmCode& code =
+      compiled_module->spec_data()->code_table[func_index];
+  wasm::WasmHeap::Instance()->RegisterDeoptData(compiled_module->spec_data(),
+                                                func_index);
 
   // Now specialize the generated code for this instance.
   Zone specialization_zone(isolate->allocator(), ZONE_NAME);
-  CodeSpecialization code_specialization(isolate, &specialization_zone);
+  CodeSpecialization code_specialization(isolate);
   code_specialization.RelocateDirectCalls(instance);
-  code_specialization.ApplyToWasmCode(*code, SKIP_ICACHE_FLUSH);
-  Assembler::FlushICache(isolate, code->instruction_start(),
-                         code->instruction_size());
-  RecordLazyCodeStats(*code, isolate->counters());
+  code_specialization.ApplyToWasmCode(code, SKIP_ICACHE_FLUSH);
+  Assembler::FlushICache(isolate, code.instructions().start(),
+                         code.instructions().size());
+  RecordLazyCodeStats(code, isolate->counters());
+  wasm::WasmHeap::Instance()->RegisterDeoptData(compiled_module->spec_data(),
+                                                func_index);
 }
 
-Handle<Code> LazyCompilationOrchestrator::CompileLazy(
-    Isolate* isolate, Handle<WasmInstanceObject> instance, Handle<Code> caller,
-    int call_offset, int exported_func_index, bool patch_caller) {
+const wasm::WasmCode& LazyCompilationOrchestrator::CompileLazy(
+    Isolate* isolate, Handle<WasmInstanceObject> instance,
+    Handle<Code> js_to_wasm_caller, int call_offset, int exported_func_index) {
   struct NonCompiledFunction {
     int offset;
     int func_index;
@@ -1052,30 +1054,77 @@ Handle<Code> LazyCompilationOrchestrator::CompileLazy(
   std::vector<NonCompiledFunction> non_compiled_functions;
   int func_to_return_idx = exported_func_index;
   Decoder decoder(nullptr, nullptr);
-  bool is_js_to_wasm = caller->kind() == Code::JS_TO_WASM_FUNCTION;
   Handle<WasmCompiledModule> compiled_module(instance->compiled_module(),
                                              isolate);
 
-  if (is_js_to_wasm) {
-    non_compiled_functions.push_back({0, exported_func_index});
-  } else if (patch_caller) {
+  non_compiled_functions.push_back({0, exported_func_index});
+
+  // TODO(clemensh): compile all functions in non_compiled_functions in
+  // background, wait for func_to_return_idx.
+  CompileFunction(isolate, instance, func_to_return_idx);
+  {
+    DisallowHeapAllocation no_gc;
+    // Now patch the code object with all functions which are now compiled.
+    int idx = 0;
+    for (RelocIterator it(*js_to_wasm_caller,
+                          RelocInfo::ModeMask(RelocInfo::WASM_CALL));
+         !it.done(); it.next()) {
+      DCHECK_GT(non_compiled_functions.size(), idx);
+      int called_func_index = non_compiled_functions[idx].func_index;
+      ++idx;
+      const WasmCode& callee_compiled =
+          compiled_module->spec_data()->code_table[called_func_index];
+      if (callee_compiled.is_lazy_builtin()) {
+        DCHECK_NE(func_to_return_idx, called_func_index);
+        continue;
+      }
+      DCHECK(!callee_compiled.is_null());
+      it.rinfo()->set_wasm_target_address(
+          isolate, callee_compiled.instructions().start());
+    }
+    DCHECK_EQ(non_compiled_functions.size(), idx);
+  }
+  const WasmCode& ret =
+      compiled_module->spec_data()->code_table[func_to_return_idx];
+  DCHECK(!ret.is_null());
+  return ret;
+}
+
+const wasm::WasmCode& LazyCompilationOrchestrator::CompileLazy(
+    Isolate* isolate, Handle<WasmInstanceObject> instance,
+    wasm::WasmCode* wasm_caller, int call_offset, int exported_func_index,
+    bool patch_caller) {
+  struct NonCompiledFunction {
+    int offset;
+    int func_index;
+  };
+  std::vector<NonCompiledFunction> non_compiled_functions;
+  int func_to_return_idx = exported_func_index;
+  Decoder decoder(nullptr, nullptr);
+  Handle<WasmCompiledModule> compiled_module(instance->compiled_module(),
+                                             isolate);
+
+  if (patch_caller) {
     DisallowHeapAllocation no_gc;
     SeqOneByteString* module_bytes = compiled_module->module_bytes();
-    SourcePositionTableIterator source_pos_iterator(
-        caller->SourcePositionTable());
-    DCHECK_EQ(2, caller->deoptimization_data()->length());
-    int caller_func_index = Smi::ToInt(caller->deoptimization_data()->get(1));
+    SourcePositionTableIterator source_pos_iterator(Handle<ByteArray>(
+        reinterpret_cast<ByteArray**>(wasm_caller->source_positions)));
+    uint32_t caller_func_index = wasm_caller->index;
     const byte* func_bytes =
         module_bytes->GetChars() +
         compiled_module->module()->functions[caller_func_index].code.offset();
-    for (RelocIterator it(*caller, RelocInfo::kCodeTargetMask); !it.done();
-         it.next()) {
-      Code* callee =
-          Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
-      if (callee->builtin_index() != Builtins::kWasmCompileLazy) continue;
+    for (RelocIterator it(*wasm_caller,
+                          RelocInfo::ModeMask(RelocInfo::WASM_CALL));
+         !it.done(); it.next()) {
+      std::pair<SpecializationData*, uint32_t> callee_info =
+          wasm::WasmHeap::Instance()->GetDeoptData(
+              it.rinfo()->wasm_target_address());
+      const WasmCode& callee =
+          callee_info.first->code_table[callee_info.second];
+      if (!callee.is_lazy_builtin()) continue;
       // TODO(clemensh): Introduce safe_cast<T, bool> which (D)CHECKS
       // (depending on the bool) against limits of T and then static_casts.
-      size_t offset_l = it.rinfo()->pc() - caller->instruction_start();
+      size_t offset_l = it.rinfo()->pc() - wasm_caller->instructions().start();
       DCHECK_GE(kMaxInt, offset_l);
       int offset = static_cast<int>(offset_l);
       int byte_pos =
@@ -1093,45 +1142,28 @@ Handle<Code> LazyCompilationOrchestrator::CompileLazy(
   // background, wait for func_to_return_idx.
   CompileFunction(isolate, instance, func_to_return_idx);
 
-  if (is_js_to_wasm || patch_caller) {
+  if (patch_caller) {
     DisallowHeapAllocation no_gc;
     // Now patch the code object with all functions which are now compiled.
     int idx = 0;
-    for (RelocIterator it(*caller, RelocInfo::kCodeTargetMask); !it.done();
-         it.next()) {
-      Code* callee =
-          Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
-      if (callee->builtin_index() != Builtins::kWasmCompileLazy) continue;
-      DCHECK_GT(non_compiled_functions.size(), idx);
-      int called_func_index = non_compiled_functions[idx].func_index;
-      // Check that the callee agrees with our assumed called_func_index.
-      DCHECK_IMPLIES(callee->deoptimization_data()->length() > 0,
-                     Smi::ToInt(callee->deoptimization_data()->get(1)) ==
-                         called_func_index);
-      if (is_js_to_wasm) {
-        DCHECK_EQ(func_to_return_idx, called_func_index);
-      } else {
-        DCHECK_EQ(non_compiled_functions[idx].offset,
-                  it.rinfo()->pc() - caller->instruction_start());
-      }
+    for (RelocIterator it(*wasm_caller,
+                          RelocInfo::ModeMask(RelocInfo::WASM_CALL));
+         !it.done(); it.next()) {
+      const WasmCode& callee =
+          compiled_module->spec_data()
+              ->code_table[non_compiled_functions[idx].func_index];
+      if (callee.is_lazy_builtin()) continue;
       ++idx;
-      Handle<Code> callee_compiled(
-          Code::cast(compiled_module->code_table()->get(called_func_index)));
-      if (callee_compiled->builtin_index() == Builtins::kWasmCompileLazy) {
-        DCHECK_NE(func_to_return_idx, called_func_index);
-        continue;
-      }
-      DCHECK_EQ(Code::WASM_FUNCTION, callee_compiled->kind());
-      it.rinfo()->set_target_address(isolate,
-                                     callee_compiled->instruction_start());
+      it.rinfo()->set_wasm_target_address(isolate,
+                                          callee.instructions().start());
     }
     DCHECK_EQ(non_compiled_functions.size(), idx);
   }
 
-  Code* ret =
-      Code::cast(compiled_module->code_table()->get(func_to_return_idx));
-  DCHECK_EQ(Code::WASM_FUNCTION, ret->kind());
-  return handle(ret, isolate);
+  const WasmCode& ret =
+      compiled_module->spec_data()->code_table[func_to_return_idx];
+  DCHECK(!ret.is_null());
+  return ret;
 }
 
 const char* ExternalKindName(WasmExternalKind kind) {

@@ -58,6 +58,9 @@ OPTIONAL_ACCESSORS(WasmInstanceObject, signature_tables, FixedArray,
                    kSignatureTablesOffset)
 ACCESSORS(WasmInstanceObject, directly_called_instances, FixedArray,
           kDirectlyCalledInstancesOffset)
+ACCESSORS(WasmInstanceObject, lazy_compile_data, FixedArray,
+          kLazyCompileDataOffset)
+
 ACCESSORS(WasmInstanceObject, js_imports_table, FixedArray,
           kJsImportsTableOffset)
 
@@ -190,24 +193,19 @@ bool WasmTableObject::has_maximum_length() {
 
 bool WasmMemoryObject::has_maximum_pages() { return maximum_pages() >= 0; }
 
-Address WasmCompiledModule::GetEmbeddedMemStartOrNull() const {
-  return has_embedded_mem_start()
-             ? reinterpret_cast<Address>(embedded_mem_start())
-             : nullptr;
-}
-
-Address WasmCompiledModule::GetGlobalsStartOrNull() const {
-  return has_globals_start() ? reinterpret_cast<Address>(globals_start())
-                             : nullptr;
-}
-
-uint32_t WasmCompiledModule::GetEmbeddedMemSizeOrZero() const {
-  return has_embedded_mem_size() ? embedded_mem_size() : 0;
-}
-
 void WasmCompiledModule::ReplaceCodeTableForTesting(
-    Handle<FixedArray> testing_table) {
-  set_code_table(testing_table);
+    std::vector<wasm::WasmCode>&& testing_table) {
+  spec_data()->code_table = std::move(testing_table);
+}
+
+SpecializationData* WasmCompiledModule::spec_data() {
+  return *(reinterpret_cast<SpecializationData**>(
+      specialization()->foreign_address()));
+}
+
+const SpecializationData* WasmCompiledModule::spec_data() const {
+  return *(reinterpret_cast<SpecializationData**>(
+      specialization()->foreign_address()));
 }
 
 #include "src/objects/object-macros-undef.h"
