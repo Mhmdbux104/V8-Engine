@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64aa002e_c922b327",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1211504
+      },
+      "writtenOn": "2017-09-10T20:03:39Z",
+      "side": 1,
+      "message": "This will change emulation of FP instructions, not directly related to MSA. Did you see some problem with current implementation or do you maybe have a test to show why this is necessary?\n\nAlso rounded if float or double in these functions, try to avoid using \u0027--\u0027 and \u0027++\u0027 operators with non-integer values. It\u0027s less confusing with +\u003d 1.f, -\u003d 1. etc.",
+      "range": {
+        "startLine": 1552,
+        "startChar": 8,
+        "endLine": 1552,
+        "endChar": 18
+      },
+      "revId": "6177428c331dad4cb0879432ec751e905420dbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e1fa125_09d8cb3d",
+        "filename": "test/cctest/test-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6755,
+      "author": {
+        "id": 1211504
+      },
+      "writtenOn": "2017-09-10T20:03:39Z",
+      "side": 1,
+      "message": "I think you can also use MSA store instructions now which are recently implemented (https://chromium-review.googlesource.com/c/v8/v8/+/595567)",
+      "range": {
+        "startLine": 6748,
+        "startChar": 0,
+        "endLine": 6755,
+        "endChar": 30
+      },
+      "revId": "6177428c331dad4cb0879432ec751e905420dbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1266c354_1198ecd3",
+        "filename": "test/cctest/test-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6777,
+      "author": {
+        "id": 1211504
+      },
+      "writtenOn": "2017-09-10T20:03:39Z",
+      "side": 1,
+      "message": "You may also change this for all MSA tests. The same macro is copied from one test to another, it is better to have just one function.",
+      "range": {
+        "startLine": 6777,
+        "startChar": 2,
+        "endLine": 6777,
+        "endChar": 25
+      },
+      "revId": "6177428c331dad4cb0879432ec751e905420dbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff32afb9_b1eacb8b",
+        "filename": "test/cctest/test-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7278,
+      "author": {
+        "id": 1211504
+      },
+      "writtenOn": "2017-09-10T20:03:39Z",
+      "side": 1,
+      "message": "Please add test for this and cfcmsa. Maybe in different patch with other ELM instructions.",
+      "range": {
+        "startLine": 7278,
+        "startChar": 20,
+        "endLine": 7278,
+        "endChar": 26
+      },
+      "revId": "6177428c331dad4cb0879432ec751e905420dbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
