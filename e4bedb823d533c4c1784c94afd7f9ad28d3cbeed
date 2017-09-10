@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e6480ee_345336e0",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5082,
+      "author": {
+        "id": 1211504
+      },
+      "writtenOn": "2017-09-10T19:19:41Z",
+      "side": 1,
+      "message": "Implicit type conversion (uT -\u003e T). Just noticed, maybe this is not a problem.",
+      "range": {
+        "startLine": 5082,
+        "startChar": 6,
+        "endLine": 5082,
+        "endChar": 46
+      },
+      "revId": "e4bedb823d533c4c1784c94afd7f9ad28d3cbeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8be36757_4328a47a",
+        "filename": "test/cctest/test-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7721,
+      "author": {
+        "id": 1211504
+      },
+      "writtenOn": "2017-09-10T19:19:41Z",
+      "side": 1,
+      "message": "Are you left this intentionally or not?",
+      "range": {
+        "startLine": 7712,
+        "startChar": 0,
+        "endLine": 7721,
+        "endChar": 19
+      },
+      "revId": "e4bedb823d533c4c1784c94afd7f9ad28d3cbeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
