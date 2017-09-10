@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "8c8b2fc9_2d6c34a2",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-10T15:46:21Z",
+      "side": 1,
+      "message": "While it didn\u0027t store the shared pointer, it used a reference parameter which implicitly implies ownership. Again, I\u0027m not complaining about the change, just that the use of the counters argument (and the holding of the shared pointer for its lifetime) should be documented because it is too easy to assume you can use isolate-\u003ecounters() for the constructor (when running the compilation in the background).",
+      "parentUuid": "4cfa4dd2_505e9d64",
+      "revId": "8a7e9dd093c385f130941c8cd80691bce672d484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2e7c174_21cd19c9",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 1
