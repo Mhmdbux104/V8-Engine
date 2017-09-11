@@ -4185,6 +4185,7 @@ SourcePositionTable* WasmCompilationUnit::BuildGraphForWasmFunction(
       new (jsgraph_->zone()) SourcePositionTable(jsgraph_->graph());
   WasmGraphBuilder builder(env_, jsgraph_->zone(), jsgraph_, centry_stub_,
                            func_body_.sig, source_position_table);
+  builder.set_runtime_exception_support(runtime_exception_support_);
   graph_construction_result_ =
       wasm::BuildTFGraph(isolate_->allocator(), &builder, func_body_);
 

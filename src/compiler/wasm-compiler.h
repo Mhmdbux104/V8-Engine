@@ -115,6 +115,10 @@ class WasmCompilationUnit final {
   void set_memory_cost(size_t memory_cost) { memory_cost_ = memory_cost; }
   size_t memory_cost() const { return memory_cost_; }
 
+  void set_runtime_exception_support(RuntimeExceptionSupport value) {
+    runtime_exception_support_ = value;
+  }
+
  private:
   SourcePositionTable* BuildGraphForWasmFunction(double* decode_ms);
 
@@ -135,6 +139,8 @@ class WasmCompilationUnit final {
   Handle<Code> centry_stub_;
   int func_index_;
   wasm::Result<wasm::DecodeStruct*> graph_construction_result_;
+  // See WasmGraphBuilder::runtime_exception_support_.
+  RuntimeExceptionSupport runtime_exception_support_ = kRuntimeExceptionSupport;
   bool ok_ = true;
   size_t memory_cost_ = 0;
 
