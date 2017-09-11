@@ -16,6 +16,24 @@
       "revId": "56ca53f308bf63afc17615cfe7d0387cc330e57b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d2a7d51_9efe3c70",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-11T14:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60329cd_3fb29e6c",
+      "revId": "56ca53f308bf63afc17615cfe7d0387cc330e57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
