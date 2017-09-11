@@ -22,6 +22,52 @@
       "revId": "bec7c146d6251113cc52ea0c4dc322bc289fb572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a19b8ba_bff1e11b",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-11T11:00:08Z",
+      "side": 1,
+      "message": "Nit: CamelCase for test names, please.",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "bec7c146d6251113cc52ea0c4dc322bc289fb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b8ca1e_862e6714",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-11T11:00:08Z",
+      "side": 1,
+      "message": "No global variables and function please.\n\nYou should be able to use Isolate::SetData, Isolate::GetData to pass data around. Using that, you can put the DeoptimizeCodeThread instance into the test itself.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 78
+      },
+      "revId": "bec7c146d6251113cc52ea0c4dc322bc289fb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
