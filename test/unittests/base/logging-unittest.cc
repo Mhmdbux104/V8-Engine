@@ -95,5 +95,30 @@ TEST(LoggingTest, CompareWithReferenceType) {
   CHECK_BOTH(IMPLIES, *&i32, u64);
 }
 
+TEST(LoggingTest, FatalKills) {
+  ASSERT_DEATH_IF_SUPPORTED(FATAL("Dread pirate"), "Dread pirate");
+}
+
+namespace {
+void DcheckOverrideFunction(const char*, int, const char*, va_list) {}
+}  // namespace
+
+TEST(LoggingTest, DCheckCanBeOverridden) {
+  // Default DCHECK state should be fatal.
+  ASSERT_DEBUG_DEATH(DCHECK(false && "Dread pirate"), "Dread pirate");
+
+  ASSERT_DEBUG_DEATH(
+      {
+        v8::base::SetDcheckFunction(&DcheckOverrideFunction);
+        // This should be non-fatal.
+        DCHECK(false && "Im a benign teapot.");
+
+        // Restore default behavior, and assert on lethality.
+        v8::base::SetDcheckFunction(nullptr);
+        DCHECK(false && "Dread pirate");
+      },
+      "Dread pirate");
+}
+
 }  // namespace base
 }  // namespace v8
