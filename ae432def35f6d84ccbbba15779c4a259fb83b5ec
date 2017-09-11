@@ -151,6 +151,30 @@
     },
     {
       "key": {
+        "uuid": "ae27bf39_f3c4ea49",
+        "filename": "test/unittests/compiler/code-assembler-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1235369
+      },
+      "writtenOn": "2017-09-11T10:42:28Z",
+      "side": 1,
+      "message": "I had tried VoidDescriptor before, but got a failure on Windows platform when we run trybot.\nPlease refer to http://build.chromium.org/p/tryserver.v8/builders/v8_win_compile_dbg/builds/43917\nLook forward your feedback.",
+      "parentUuid": "1c554515_a62270b7",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "694eca2a_8b543eec",
         "filename": "test/unittests/compiler/code-assembler-unittest.h",
         "patchSetId": 12
