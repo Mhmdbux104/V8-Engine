@@ -671,6 +671,7 @@ void Serializer::ObjectSerializer::SerializeContent() {
 
   UnlinkWeakNextScope unlink_weak_next(object_);
 
+  if (object_->IsCode()) OutputRawData(object_->address() + kPointerSize);
   object_->IterateBody(map->instance_type(), size, this);
   OutputRawData(object_->address() + size);
 }
@@ -792,7 +793,8 @@ void Serializer::ObjectSerializer::VisitExternalReference(Code* host,
 void Serializer::ObjectSerializer::VisitInternalReference(Code* host,
                                                           RelocInfo* rinfo) {
   // We can only reference to internal references of code that has been output.
-  DCHECK(object_->IsCode() && code_has_been_output_);
+  DCHECK(object_->IsCode());
+  DCHECK(code_has_been_output_);
   // We do not use skip from last patched pc to find the pc to patch, since
   // target_address_address may not return addresses in ascending order when
   // used for internal references. External references may be stored at the

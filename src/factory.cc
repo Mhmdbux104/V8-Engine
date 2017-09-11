@@ -1767,14 +1767,17 @@ Handle<Code> Factory::NewCode(const CodeDesc& desc, Code::Flags flags,
   code->set_raw_kind_specific_flags1(0);
   code->set_raw_kind_specific_flags2(0);
   code->set_has_tagged_params(true);
-  code->set_deoptimization_data(*empty_fixed_array(), SKIP_WRITE_BARRIER);
-  code->set_raw_type_feedback_info(Smi::kZero);
+  code->set_raw_deopt_data_or_stub_key(Smi::kZero);
   code->set_next_code_link(*undefined_value(), SKIP_WRITE_BARRIER);
   code->set_handler_table(*empty_fixed_array(), SKIP_WRITE_BARRIER);
   code->set_source_position_table(*empty_byte_array(), SKIP_WRITE_BARRIER);
   code->set_constant_pool_offset(desc.instr_size - desc.constant_pool_size);
   code->set_builtin_index(-1);
   code->set_trap_handler_index(Smi::FromInt(-1));
+
+  if (!code->IsCodeStubOrIC()) {
+    code->set_deoptimization_data(*empty_fixed_array());
+  }
 
   switch (code->kind()) {
     case Code::OPTIMIZED_FUNCTION:
