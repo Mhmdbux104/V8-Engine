@@ -22,6 +22,23 @@
       "revId": "d4a4d213dd0d7e7795edfa39945eda634d28b551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd0fe747_28f6c6f9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-09-11T13:52:34Z",
+      "side": 1,
+      "message": "Currently this only happens in one place, where ic_type \u003d\u003d ELEMENT. What about moving this additional check to that place? (basically extend !is_vector_set \u0026\u0026 (state() !\u003d MEGAMORPHIC || Smi::ToInt(nexus()-\u003eGetFeedbackExtra()) !\u003d ELEMENT)).",
+      "revId": "d4a4d213dd0d7e7795edfa39945eda634d28b551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
