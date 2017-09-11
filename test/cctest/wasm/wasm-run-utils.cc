@@ -11,13 +11,16 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-TestingModuleBuilder::TestingModuleBuilder(Zone* zone, WasmExecutionMode mode)
+TestingModuleBuilder::TestingModuleBuilder(
+    Zone* zone, WasmExecutionMode mode,
+    compiler::RuntimeExceptionSupport exception_support)
     : test_module_ptr_(&test_module_),
       isolate_(CcTest::InitIsolateOnce()),
       global_offset(0),
       mem_start_(nullptr),
       mem_size_(0),
-      interpreter_(nullptr) {
+      interpreter_(nullptr),
+      runtime_exception_support_(exception_support) {
   WasmJs::Install(isolate_, true);
   test_module_.globals_size = kMaxGlobalsSize;
   memset(globals_data_, 0, sizeof(globals_data_));
@@ -239,15 +242,15 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
   return WasmInstanceObject::New(isolate_, compiled_module);
 }
 
-void TestBuildingGraph(Zone* zone, compiler::JSGraph* jsgraph,
-                       compiler::ModuleEnv* module, FunctionSig* sig,
-                       compiler::SourcePositionTable* source_position_table,
-                       const byte* start, const byte* end,
-                       bool runtime_exception_support) {
+void TestBuildingGraph(
+    Zone* zone, compiler::JSGraph* jsgraph, compiler::ModuleEnv* module,
+    FunctionSig* sig, compiler::SourcePositionTable* source_position_table,
+    const byte* start, const byte* end,
+    compiler::RuntimeExceptionSupport runtime_exception_support) {
   compiler::WasmGraphBuilder builder(
       module, zone, jsgraph, CEntryStub(jsgraph->isolate(), 1).GetCode(), sig,
       source_position_table);
-  builder.SetRuntimeExceptionSupport(runtime_exception_support);
+  builder.set_runtime_exception_support(runtime_exception_support);
 
   DecodeResult result =
       BuildTFGraph(zone->allocator(), &builder, sig, start, end);
@@ -397,7 +400,7 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
   // Build the TurboFan graph.
   compiler::ModuleEnv module_env = builder_->CreateModuleEnv();
   TestBuildingGraph(zone(), &jsgraph, &module_env, sig, &source_position_table_,
-                    start, end, runtime_exception_support_);
+                    start, end, builder_->runtime_exception_support());
   Handle<Code> code = Compile();
   builder_->SetFunctionCode(function_index(), code);
 
@@ -422,8 +425,7 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
 
 WasmFunctionCompiler::WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
                                            TestingModuleBuilder* builder,
-                                           const char* name,
-                                           bool runtime_exception_support)
+                                           const char* name)
     : GraphAndBuilders(zone),
       jsgraph(builder->isolate(), this->graph(), this->common(), nullptr,
               nullptr, this->machine()),
@@ -432,8 +434,7 @@ WasmFunctionCompiler::WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
       builder_(builder),
       local_decls(zone, sig),
       source_position_table_(this->graph()),
-      interpreter_(builder->interpreter()),
-      runtime_exception_support_(runtime_exception_support) {
+      interpreter_(builder->interpreter()) {
   // Get a new function from the testing module.
   int index = builder->AddFunction(sig, Handle<Code>::null(), name);
   function_ = builder_->GetFunctionAt(index);

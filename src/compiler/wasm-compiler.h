@@ -78,6 +78,11 @@ struct ModuleEnv {
   const uintptr_t globals_start;
 };
 
+enum RuntimeExceptionSupport {
+  kRuntimeExceptionSupport,
+  kNoRuntimeExceptionSupport
+};
+
 class WasmCompilationUnit final {
  public:
   // Use the following constructors if you know you are running on the
@@ -110,6 +115,10 @@ class WasmCompilationUnit final {
   void set_memory_cost(size_t memory_cost) { memory_cost_ = memory_cost; }
   size_t memory_cost() const { return memory_cost_; }
 
+  void set_runtime_exception_support(RuntimeExceptionSupport value) {
+    runtime_exception_support_ = value;
+  }
+
  private:
   SourcePositionTable* BuildGraphForWasmFunction(double* decode_ms);
 
@@ -130,6 +139,8 @@ class WasmCompilationUnit final {
   Handle<Code> centry_stub_;
   int func_index_;
   wasm::Result<wasm::DecodeStruct*> graph_construction_result_;
+  // See WasmGraphBuilder::runtime_exception_support_.
+  RuntimeExceptionSupport runtime_exception_support_ = kRuntimeExceptionSupport;
   bool ok_ = true;
   size_t memory_cost_ = 0;
 
@@ -326,8 +337,8 @@ class WasmGraphBuilder {
 
   bool has_simd() const { return has_simd_; }
 
-  void SetRuntimeExceptionSupport(bool value) {
-    has_runtime_exception_support_ = value;
+  void set_runtime_exception_support(RuntimeExceptionSupport value) {
+    runtime_exception_support_ = value;
   }
 
   const wasm::WasmModule* module() { return env_ ? env_->module : nullptr; }
@@ -354,7 +365,7 @@ class WasmGraphBuilder {
   // If the runtime doesn't support exception propagation,
   // we won't generate stack checks, and trap handling will also
   // be generated differently.
-  bool has_runtime_exception_support_ = true;
+  RuntimeExceptionSupport runtime_exception_support_ = kRuntimeExceptionSupport;
 
   wasm::FunctionSig* sig_;
   SetOncePointer<const Operator> allocate_heap_number_operator_;
