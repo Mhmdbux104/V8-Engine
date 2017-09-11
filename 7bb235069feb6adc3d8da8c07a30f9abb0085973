@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8cdbfe7_3bbfcfb1",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-11T19:52:07Z",
+      "side": 1,
+      "message": "This might not be the best way to organize this...\n\nI wanted a version of ReportPendingMessages which would ignore the top-level JSEntry frame. The assumption is that the JSEntryStub for RunMicrotasks should be at the top of the stack, but it could be considered handled by JS if there\u0027s another JS handler below that, but above any external handler.\n\nIdeally you wouldn\u0027t need separate functions to figure this out, but I don\u0027t have a better idea at the moment.",
+      "revId": "7bb235069feb6adc3d8da8c07a30f9abb0085973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

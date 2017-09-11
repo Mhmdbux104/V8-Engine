@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b0aaf55_3dfa4ab7",
+        "filename": "src/api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-11T19:52:07Z",
+      "side": 1,
+      "message": "If a code stub can touch these (and `length_` in List\u003cT\u003e), should they be declared volatile? It probably doesn\u0027t matter currently, but maybe in the future",
+      "revId": "1b4382ecceab6a261e8a4aac4d874fd59d32dc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
