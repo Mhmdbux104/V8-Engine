@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "994e57f2_8d6099aa",
+        "filename": "test/mjsunit/regress/regress-crbug-647217.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-09-11T15:55:49Z",
+      "side": 1,
+      "message": "For this test, without SetForceInlineFlag, we can never inline g currently. If a function does not have bytecode then we never inline it. Once this cl lands, I also intend to remove the force_inline thing from inlining heuristics, so this path should never be taken. I am retaining this test just to make sure that in future if this ever happens we still have a test for it.",
+      "revId": "5ef256ee8d65ea4c4612cd8da68d08d5e6499edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
