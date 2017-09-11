@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e60329cd_3fb29e6c",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:08:25Z",
+      "side": 1,
+      "message": "Please add CSA_ASSERT that construction counter of the map is zero (AKA the slack tracking is not enabled).",
+      "revId": "56ca53f308bf63afc17615cfe7d0387cc330e57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
