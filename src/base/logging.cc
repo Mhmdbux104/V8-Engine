@@ -17,7 +17,11 @@ namespace base {
 
 namespace {
 
+void VFatal(const char* file, int line, const char* format, va_list arguments);
+
 void (*g_print_stack_trace)() = nullptr;
+
+void (*g_dcheck_function)(const char*, int, const char*, va_list) = VFatal;
 
 void PrettyPrintChar(std::ostream& os, int ch) {
   switch (ch) {
@@ -48,10 +52,30 @@ void PrettyPrintChar(std::ostream& os, int ch) {
   }
 }
 
+void VFatal(const char* file, int line, const char* format, va_list arguments) {
+  fflush(stdout);
+  fflush(stderr);
+  v8::base::OS::PrintError("\n\n#\n# Fatal error in %s, line %d\n# ", file,
+                           line);
+  v8::base::OS::VPrintError(format, arguments);
+  v8::base::OS::PrintError("\n#\n");
+
+  if (v8::base::g_print_stack_trace) v8::base::g_print_stack_trace();
+
+  fflush(stderr);
+  v8::base::OS::Abort();
+}
+
 }  // namespace
 
 void SetPrintStackTrace(void (*print_stack_trace)()) {
   g_print_stack_trace = print_stack_trace;
+}
+
+V8_BASE_EXPORT void SetDcheckFunction(void (*dcheck_function)(const char*, int,
+                                                              const char*,
+                                                              va_list)) {
+  g_dcheck_function = dcheck_function ? dcheck_function : &VFatal;
 }
 
 // Define specialization to pretty print characters (escaping non-printable
@@ -107,21 +131,17 @@ DEFINE_CHECK_OP_IMPL(GT)
 }  // namespace base
 }  // namespace v8
 
-
 // Contains protection against recursive calls (faults while handling faults).
 void V8_Fatal(const char* file, int line, const char* format, ...) {
-  fflush(stdout);
-  fflush(stderr);
-  v8::base::OS::PrintError("\n\n#\n# Fatal error in %s, line %d\n# ", file,
-                           line);
   va_list arguments;
   va_start(arguments, format);
-  v8::base::OS::VPrintError(format, arguments);
+  v8::base::VFatal(file, line, format, arguments);
   va_end(arguments);
-  v8::base::OS::PrintError("\n#\n");
+}
 
-  if (v8::base::g_print_stack_trace) v8::base::g_print_stack_trace();
-
-  fflush(stderr);
-  v8::base::OS::Abort();
+void V8_Dcheck(const char* file, int line, const char* format, ...) {
+  va_list arguments;
+  va_start(arguments, format);
+  v8::base::g_dcheck_function(file, line, format, arguments);
+  va_end(arguments);
 }

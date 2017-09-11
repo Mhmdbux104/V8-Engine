@@ -6187,6 +6187,8 @@ class V8_EXPORT ResourceConstraints {
 
 typedef void (*FatalErrorCallback)(const char* location, const char* message);
 
+typedef void (*DcheckErrorCallback)(const char* location, const char* message);
+
 typedef void (*OOMErrorCallback)(const char* location, bool is_heap_oom);
 
 typedef void (*MessageCallback)(Local<Message> message, Local<Value> data);
@@ -7681,6 +7683,15 @@ class V8_EXPORT Isolate {
 
   /** Set the callback to invoke in case of fatal errors. */
   void SetFatalErrorHandler(FatalErrorCallback that);
+
+  /**
+   * Set the callback to invoke in case of failed Dcheck errors.
+   *
+   * The Dcheck handler defaults to a fatal error handler, but an embedder
+   * can override it. The Dcheck handler is allowed to return, in which case
+   * the Dcheck error will be ignored.
+   */
+  void SetDcheckHandler(DcheckErrorCallback that);
 
   /** Set the callback to invoke in case of OOM errors. */
   void SetOOMErrorHandler(OOMErrorCallback that);
