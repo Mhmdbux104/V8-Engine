@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbc89b8_79007ada",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3432,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-11T08:35:32Z",
+      "side": 1,
+      "message": "I think you meant to call this VisitPlus.",
+      "range": {
+        "startLine": 3432,
+        "startChar": 24,
+        "endLine": 3432,
+        "endChar": 34
+      },
+      "revId": "fd79a225b9360193a68063a1ed70877dc10352ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
