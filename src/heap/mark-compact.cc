@@ -1851,6 +1851,16 @@ void MarkCompactCollector::MarkStringTable(
   }
 }
 
+void MarkCompactCollector::MarkProxySfi(ObjectVisitor* visitor) {
+  SharedFunctionInfo* proxy_sfi = heap()->proxy_sfi();
+  // Mark the proxy shared function info itself.
+  if (non_atomic_marking_state()->WhiteToBlack(proxy_sfi)) {
+    // Explicitly mark the object.
+    proxy_sfi->Iterate(visitor);
+    ProcessMarkingWorklist();
+  }
+}
+
 void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
                                      ObjectVisitor* custom_root_body_visitor) {
   // Mark the heap roots including global variables, stack variables,
@@ -1858,6 +1868,7 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
   heap()->IterateStrongRoots(root_visitor, VISIT_ONLY_STRONG);
 
   // Custom marking for string table and top optimized frame.
+  MarkProxySfi(custom_root_body_visitor);
   MarkStringTable(custom_root_body_visitor);
   ProcessTopOptimizedFrame(custom_root_body_visitor);
 

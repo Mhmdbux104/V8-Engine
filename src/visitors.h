@@ -13,6 +13,7 @@ namespace internal {
 class Object;
 
 #define ROOT_ID_LIST(V)                                                    \
+  V(kProxySfi, "proxy_sfi", "(Proxy shared function info)")                \
   V(kStringTable, "string_table", "(Internalized strings)")                \
   V(kExternalStringsTable, "external_strings_table", "(External strings)") \
   V(kStrongRootList, "strong_root_list", "(Strong roots)")                 \
