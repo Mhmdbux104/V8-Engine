@@ -175,6 +175,30 @@
     },
     {
       "key": {
+        "uuid": "d8eb1671_d01f5854",
+        "filename": "test/unittests/compiler/code-assembler-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:48:35Z",
+      "side": 1,
+      "message": "I think it will fix the issue if you add V8_EXPORT_PRIVATE to VoidDescriptor class definition (see definition of InterpreterDispatchDescriptor).",
+      "parentUuid": "ae27bf39_f3c4ea49",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "694eca2a_8b543eec",
         "filename": "test/unittests/compiler/code-assembler-unittest.h",
         "patchSetId": 12
