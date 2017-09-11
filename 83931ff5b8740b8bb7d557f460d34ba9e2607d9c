@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef3c405d_072e515e",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T16:26:00Z",
+      "side": 1,
+      "message": "Just an idea for a follow-up CL if you\u0027d like to optimize it even futher: |len_|\u0027th value does not change but GotoIfNumberGreaterThanOrEqual() keeps doing the same checks for right-hand side again and again in the loop.",
+      "revId": "83931ff5b8740b8bb7d557f460d34ba9e2607d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db6aac5_9b9d6c2b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T16:26:00Z",
+      "side": 1,
+      "message": "Same here but now with a constant.",
+      "revId": "83931ff5b8740b8bb7d557f460d34ba9e2607d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da63a061_b4d53e3d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3845,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T16:26:00Z",
+      "side": 1,
+      "message": "This function is currently used only in CSA_ASSERT but still it could be more efficient if it uses the knowledge about the shape of the constant boundaries.",
+      "revId": "83931ff5b8740b8bb7d557f460d34ba9e2607d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
