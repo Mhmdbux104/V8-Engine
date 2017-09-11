@@ -403,7 +403,6 @@ class HandleScopeImplementer {
  public:
   explicit HandleScopeImplementer(Isolate* isolate)
       : isolate_(isolate),
-        blocks_(0),
         entered_contexts_(0),
         saved_contexts_(0),
         microtask_context_(nullptr),
@@ -416,10 +415,13 @@ class HandleScopeImplementer {
         debug_microtasks_depth_(0),
 #endif
         microtasks_policy_(v8::MicrotasksPolicy::kAuto),
-        last_handle_before_deferred_block_(NULL) { }
+        last_handle_before_deferred_block_(NULL) {
+    blocks_ = new std::vector<internal::Object**>();
+  }
 
   ~HandleScopeImplementer() {
     DeleteArray(spare_);
+    delete blocks_;
   }
 
   // Threading support for handle data.
@@ -486,7 +488,7 @@ class HandleScopeImplementer {
   inline Context* RestoreContext();
   inline bool HasSavedContexts();
 
-  inline List<internal::Object**>* blocks() { return &blocks_; }
+  inline std::vector<internal::Object**>* blocks() { return blocks_; }
   Isolate* isolate() const { return isolate_; }
 
   void ReturnBlock(Object** block) {
@@ -497,7 +499,7 @@ class HandleScopeImplementer {
 
  private:
   void ResetAfterArchive() {
-    blocks_.Initialize(0);
+    blocks_ = new std::vector<internal::Object**>();
     entered_contexts_.Initialize(0);
     saved_contexts_.Initialize(0);
     microtask_context_ = nullptr;
@@ -508,11 +510,12 @@ class HandleScopeImplementer {
   }
 
   void Free() {
-    DCHECK(blocks_.length() == 0);
+    DCHECK(blocks_->empty());
     DCHECK(entered_contexts_.length() == 0);
     DCHECK(saved_contexts_.length() == 0);
     DCHECK(!microtask_context_);
-    blocks_.Free();
+    delete blocks_;
+    blocks_ = new std::vector<internal::Object**>();
     entered_contexts_.Free();
     saved_contexts_.Free();
     if (spare_ != NULL) {
@@ -526,7 +529,7 @@ class HandleScopeImplementer {
   DeferredHandles* Detach(Object** prev_limit);
 
   Isolate* isolate_;
-  List<internal::Object**> blocks_;
+  std::vector<internal::Object**>* blocks_;
   // Used as a stack to keep track of entered contexts.
   List<Context*> entered_contexts_;
   // Used as a stack to keep track of saved contexts.
@@ -633,8 +636,8 @@ internal::Object** HandleScopeImplementer::GetSpareOrNewBlock() {
 
 
 void HandleScopeImplementer::DeleteExtensions(internal::Object** prev_limit) {
-  while (!blocks_.is_empty()) {
-    internal::Object** block_start = blocks_.last();
+  while (!blocks_->empty()) {
+    internal::Object** block_start = blocks_->back();
     internal::Object** block_limit = block_start + kHandleBlockSize;
 
     // SealHandleScope may make the prev_limit to point inside the block.
@@ -645,7 +648,7 @@ void HandleScopeImplementer::DeleteExtensions(internal::Object** prev_limit) {
       break;
     }
 
-    blocks_.RemoveLast();
+    blocks_->pop_back();
 #ifdef ENABLE_HANDLE_ZAPPING
     internal::HandleScope::ZapRange(block_start, block_limit);
 #endif
@@ -654,8 +657,8 @@ void HandleScopeImplementer::DeleteExtensions(internal::Object** prev_limit) {
     }
     spare_ = block_start;
   }
-  DCHECK((blocks_.is_empty() && prev_limit == NULL) ||
-         (!blocks_.is_empty() && prev_limit != NULL));
+  DCHECK((blocks_->empty() && prev_limit == NULL) ||
+         (!blocks_->empty() && prev_limit != NULL));
 }
 
 // Interceptor functions called from generated inline caches to notify
