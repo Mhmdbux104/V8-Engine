@@ -6187,6 +6187,9 @@ class V8_EXPORT ResourceConstraints {
 
 typedef void (*FatalErrorCallback)(const char* location, const char* message);
 
+typedef void (*DcheckErrorCallback)(const char* file, int line,
+                                    const char* message);
+
 typedef void (*OOMErrorCallback)(const char* location, bool is_heap_oom);
 
 typedef void (*MessageCallback)(Local<Message> message, Local<Value> data);
@@ -7856,6 +7859,15 @@ class V8_EXPORT V8 {
   * fatal errors such as out-of-memory situations.
   */
   V8_INLINE static V8_DEPRECATED("Use isolate version", bool IsDead());
+
+  /**
+   * Set the callback to invoke in case of failed Dcheck errors.
+   *
+   * The Dcheck handler defaults to a fatal error handler, but an embedder
+   * can override it. The Dcheck handler is allowed to return, in which case
+   * the Dcheck error will be ignored.
+   */
+  static void SetDcheckHandler(DcheckErrorCallback that);
 
   /**
    * Hand startup data to V8, in case the embedder has chosen to build
