@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b2dfc0b_a21d9756",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5082,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-09-11T13:17:47Z",
+      "side": 1,
+      "message": "This has been thoroughly tested, but let\u0027s make it official :)",
+      "parentUuid": "5e6480ee_345336e0",
+      "range": {
+        "startLine": 5082,
+        "startChar": 6,
+        "endLine": 5082,
+        "endChar": 46
+      },
+      "revId": "e4bedb823d533c4c1784c94afd7f9ad28d3cbeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8be36757_4328a47a",
         "filename": "test/cctest/test-assembler-mips.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-10T19:19:41Z",
       "side": 1,
       "message": "Are you left this intentionally or not?",
+      "range": {
+        "startLine": 7712,
+        "startChar": 0,
+        "endLine": 7721,
+        "endChar": 19
+      },
+      "revId": "e4bedb823d533c4c1784c94afd7f9ad28d3cbeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c743a1a0_25be3cb5",
+        "filename": "test/cctest/test-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7721,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-09-11T13:17:47Z",
+      "side": 1,
+      "message": "By error, I will remove it in next patch.",
+      "parentUuid": "8be36757_4328a47a",
       "range": {
         "startLine": 7712,
         "startChar": 0,
