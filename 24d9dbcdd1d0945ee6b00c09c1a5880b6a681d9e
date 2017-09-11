@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc563c0c_7dcd9a0b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3247,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-11T23:20:23Z",
+      "side": 1,
+      "message": "mind removing this line, and also the change on line 3258, they aren\u0027t related to this change (granted, the comment that got removed on 3258 is redundant)",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63154b94_de912712",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-11T23:20:23Z",
+      "side": 1,
+      "message": "These names are standardized somehow?",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
