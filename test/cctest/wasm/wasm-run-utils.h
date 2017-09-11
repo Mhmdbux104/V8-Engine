@@ -76,8 +76,8 @@ using compiler::Node;
 // the interpreter.
 class TestingModuleBuilder {
  public:
-  explicit TestingModuleBuilder(Zone* zone,
-                                WasmExecutionMode mode = kExecuteCompiled);
+  TestingModuleBuilder(Zone*, WasmExecutionMode,
+                       compiler::RuntimeExceptionSupport);
 
   void ChangeOriginToAsmjs() { test_module_.set_origin(kAsmJsOrigin); }
 
@@ -191,6 +191,10 @@ class TestingModuleBuilder {
 
   compiler::ModuleEnv CreateModuleEnv();
 
+  compiler::RuntimeExceptionSupport runtime_exception_support() const {
+    return runtime_exception_support_;
+  }
+
  private:
   WasmModule test_module_;
   WasmModule* test_module_ptr_;
@@ -204,17 +208,18 @@ class TestingModuleBuilder {
   V8_ALIGNED(8) byte globals_data_[kMaxGlobalsSize];
   WasmInterpreter* interpreter_;
   Handle<WasmInstanceObject> instance_object_;
+  compiler::RuntimeExceptionSupport runtime_exception_support_;
 
   const WasmGlobal* AddGlobal(ValueType type);
 
   Handle<WasmInstanceObject> InitInstanceObject();
 };
 
-void TestBuildingGraph(Zone* zone, compiler::JSGraph* jsgraph,
-                       compiler::ModuleEnv* module, FunctionSig* sig,
-                       compiler::SourcePositionTable* source_position_table,
-                       const byte* start, const byte* end,
-                       bool runtime_exception_support = false);
+void TestBuildingGraph(
+    Zone* zone, compiler::JSGraph* jsgraph, compiler::ModuleEnv* module,
+    FunctionSig* sig, compiler::SourcePositionTable* source_position_table,
+    const byte* start, const byte* end,
+    compiler::RuntimeExceptionSupport runtime_exception_support);
 
 class WasmFunctionWrapper : private compiler::GraphAndBuilders {
  public:
@@ -276,8 +281,7 @@ class WasmFunctionCompiler : public compiler::GraphAndBuilders {
   friend class WasmRunnerBase;
 
   WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
-                       TestingModuleBuilder* builder, const char* name,
-                       bool runtime_exception_support);
+                       TestingModuleBuilder* builder, const char* name);
 
   Handle<Code> Compile();
 
@@ -291,7 +295,6 @@ class WasmFunctionCompiler : public compiler::GraphAndBuilders {
   LocalDeclEncoder local_decls;
   compiler::SourcePositionTable source_position_table_;
   WasmInterpreter* interpreter_;
-  bool runtime_exception_support_ = false;
 };
 
 // A helper class to build a module around Wasm bytecode, generate machine
@@ -299,11 +302,10 @@ class WasmFunctionCompiler : public compiler::GraphAndBuilders {
 class WasmRunnerBase : public HandleAndZoneScope {
  public:
   WasmRunnerBase(WasmExecutionMode execution_mode, int num_params,
-                 bool runtime_exception_support)
+                 compiler::RuntimeExceptionSupport runtime_exception_support)
       : zone_(&allocator_, ZONE_NAME),
-        builder_(&zone_, execution_mode),
-        wrapper_(&zone_, num_params),
-        runtime_exception_support_(runtime_exception_support) {}
+        builder_(&zone_, execution_mode, runtime_exception_support),
+        wrapper_(&zone_, num_params) {}
 
   // Builds a graph from the given Wasm code and generates the machine
   // code and call wrapper for that graph. This method must not be called
@@ -326,8 +328,8 @@ class WasmRunnerBase : public HandleAndZoneScope {
   // Returns the index of the previously built function.
   WasmFunctionCompiler& NewFunction(FunctionSig* sig,
                                     const char* name = nullptr) {
-    functions_.emplace_back(new WasmFunctionCompiler(
-        &zone_, sig, &builder_, name, runtime_exception_support_));
+    functions_.emplace_back(
+        new WasmFunctionCompiler(&zone_, sig, &builder_, name));
     return *functions_.back();
   }
 
@@ -368,7 +370,6 @@ class WasmRunnerBase : public HandleAndZoneScope {
   WasmFunctionWrapper wrapper_;
   bool compiled_ = false;
   bool possible_nondeterminism_ = false;
-  bool runtime_exception_support_ = false;
 
  public:
   // This field has to be static. Otherwise, gcc complains about the use in
@@ -381,7 +382,8 @@ class WasmRunner : public WasmRunnerBase {
  public:
   WasmRunner(WasmExecutionMode execution_mode,
              const char* main_fn_name = "main",
-             bool runtime_exception_support = false)
+             compiler::RuntimeExceptionSupport runtime_exception_support =
+                 compiler::kNoRuntimeExceptionSupport)
       : WasmRunnerBase(execution_mode, sizeof...(ParamTypes),
                        runtime_exception_support) {
     NewFunction<ReturnType, ParamTypes...>(main_fn_name);
