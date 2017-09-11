@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c5ca8e_2af6715a",
+        "filename": "test/unittests/code-stub-assembler-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "160c9829_a075eb2f",
+        "filename": "test/unittests/code-stub-assembler-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "VoidDescriptor",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a07bd18f_f9754a8c",
+        "filename": "test/unittests/code-stub-assembler-unittest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fea3ed_84b6cdb4",
+        "filename": "test/unittests/code-stub-assembler-unittest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem necessary here. Maybe .cc file is a better place.",
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305d986c_1b99f83c",
+        "filename": "test/unittests/code-stub-assembler-unittest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "I think definition can be moved here.",
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145e5b58_c5c053a8",
+        "filename": "test/unittests/compiler/code-assembler-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c554515_a62270b7",
+        "filename": "test/unittests/compiler/code-assembler-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "VoidDescriptor",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "694eca2a_8b543eec",
+        "filename": "test/unittests/compiler/code-assembler-unittest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686b7ba6_6cd81e73",
+        "filename": "test/unittests/compiler/code-assembler-unittest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "V8_UNITTESTS_COMPILER_CODE_ASSEMBLER_UNITTEST_H_ here and below.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 47
+      },
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091b5808_137b2c9e",
+        "filename": "test/unittests/compiler/code-assembler-unittest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9fcf2b2_828057a0",
+        "filename": "test/unittests/compiler/code-assembler-unittest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2017-09-11T10:27:33Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "ae432def35f6d84ccbbba15779c4a259fb83b5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
