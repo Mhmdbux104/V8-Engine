@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax --harmony-restrict-constructor-return
+// Flags: --harmony-restrict-constructor-return --allow-natives-syntax --max-inlining-levels=999 --max-inlined-bytecode-size=99999 --min-inlining-frequency=0 --max-inlined-bytecode-size-cumulative=99999
 
 if (this.FLAG_harmony_restrict_constructor_return === undefined)
   this.FLAG_harmony_restrict_constructor_return = true;
@@ -54,9 +54,6 @@ function Constr(use, x){
   }
 }
 
-%SetForceInlineFlag(Base);
-%SetForceInlineFlag(Derived);
-%SetForceInlineFlag(Constr);
 
 var a = {};
 var b = {};

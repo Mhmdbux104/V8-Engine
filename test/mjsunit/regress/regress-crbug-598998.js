@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax
+// Flags: --allow-natives-syntax --max-inlining-levels=999 --max-inlined-bytecode-size=99999 --min-inlining-frequency=0 --max-inlined-bytecode-size-cumulative=99999
 
 "use strict";
 
@@ -22,8 +22,6 @@ function h(x) {
   g(x, 1);
 }
 
-%SetForceInlineFlag(g);
-%SetForceInlineFlag(f);
 %NeverOptimizeFunction(deopt_function);
 
 h(1);
