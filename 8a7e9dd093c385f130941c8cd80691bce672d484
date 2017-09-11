@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "8c8aa454_8d4a506f",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-11T08:14:27Z",
+      "side": 1,
+      "message": "I extended the existing comment to explain how to call the constructor from foreground and background thread, and that background threads must ensure that the Counters object stays alive as long as the compilation unit.",
+      "parentUuid": "8c8b2fc9_2d6c34a2",
+      "revId": "8a7e9dd093c385f130941c8cd80691bce672d484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2e7c174_21cd19c9",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 1
