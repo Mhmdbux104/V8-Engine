@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c930e77_e0094b27",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-11T09:57:38Z",
+      "side": 1,
+      "message": "Mutable objects should not be passed by reference, just pass a pointer here.",
+      "range": {
+        "startLine": 149,
+        "startChar": 29,
+        "endLine": 149,
+        "endChar": 51
+      },
+      "revId": "bec7c146d6251113cc52ea0c4dc322bc289fb572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
