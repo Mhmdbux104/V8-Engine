@@ -619,7 +619,26 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
     __ Call(BUILTIN_CODE(isolate(), JSConstructEntryTrampoline),
             RelocInfo::CODE_TARGET);
   } else {
+// For ordinary calls, check if the target function is the RunMicrotasks
+// code-stub to call it directly.
+#ifdef _WIN64
+    static const Register kFunctionRegister = rdx;
+#else
+    static const Register kFunctionRegister = rsi;
+#endif
+    Label call_js, cont;
+    __ LoadRoot(kScratchRegister, Heap::kJsRunMicrotasksCodeRootIndex);
+    __ cmpp(kFunctionRegister, kScratchRegister);
+    __ j(not_equal, &call_js);
+    {
+      __ Call(BUILTIN_CODE(masm->isolate(), RunMicrotasks),
+              RelocInfo::CODE_TARGET);
+    }
+    __ jmp(&cont);
+    __ bind(&call_js);
+    // For ordinary JS calls, call the JSEntryTrampoline stub.
     __ Call(BUILTIN_CODE(isolate(), JSEntryTrampoline), RelocInfo::CODE_TARGET);
+    __ bind(&cont);
   }
 
   // Unlink this frame from the handler chain.
