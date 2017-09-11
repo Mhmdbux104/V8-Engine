@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e84ab7d_bd61229b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-11T17:48:28Z",
+      "side": 1,
+      "message": "you can keep the member name as \"has_xyz\" and then, combined with modelling the enum as a bool, !has_runtime_exception_support_ is correct, concise, and readable.",
+      "revId": "ee1ef0bd7624f6a96b1992f37e61240554f0ba9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12fa19b9_6f64be21",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-11T17:48:28Z",
+      "side": 1,
+      "message": "You can derive from bool here, to better give the compiler a chance to pack this more optimally.\n\nI\u0027d also then clarify that kNoRuntimeExceptionSupport \u003d false and kRuntimeExceptionSupport \u003d true, just to match expectations.",
+      "revId": "ee1ef0bd7624f6a96b1992f37e61240554f0ba9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
