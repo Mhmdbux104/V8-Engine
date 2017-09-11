@@ -671,6 +671,7 @@ void Serializer::ObjectSerializer::SerializeContent() {
 
   UnlinkWeakNextScope unlink_weak_next(object_);
 
+  if (object_->IsCode()) OutputRawData(object_->address() + kPointerSize);
   object_->IterateBody(map->instance_type(), size, this);
   OutputRawData(object_->address() + size);
 }

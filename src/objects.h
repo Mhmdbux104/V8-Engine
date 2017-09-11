@@ -3706,9 +3706,6 @@ class Code: public HeapObject {
   // [handler_table]: Fixed array containing offsets of exception handlers.
   DECL_ACCESSORS(handler_table, FixedArray)
 
-  // [deoptimization_data]: Array containing data for deopt.
-  DECL_ACCESSORS(deoptimization_data, FixedArray)
-
   // [source_position_table]: ByteArray for the source positions table or
   // SourcePositionTableWithFrameCache.
   DECL_ACCESSORS(source_position_table, Object)
@@ -3719,14 +3716,12 @@ class Code: public HeapObject {
   // objects.
   DECL_ACCESSORS(trap_handler_index, Smi)
 
-  // [raw_type_feedback_info]: This field stores various things, depending on
-  // the kind of the code object.
-  //   FUNCTION           => type feedback information.
-  //   STUB and ICs       => major/minor key as Smi.
-  DECL_ACCESSORS(raw_type_feedback_info, Object)
-  inline Object* type_feedback_info() const;
-  inline void set_type_feedback_info(
-      Object* value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+  // [raw_deopt_data_or_stub_key]: This field stores various things, depending
+  // on the kind of the code object.
+  //   STUB and ICs  => major/minor key as Smi.
+  //   OTHER         => deoptimization data (may be an empty_fixed_array).
+  DECL_ACCESSORS(raw_deopt_data_or_stub_key, Object)
+  DECL_ACCESSORS(deoptimization_data, FixedArray)
   inline uint32_t stub_key() const;
   inline void set_stub_key(uint32_t key);
 
@@ -3993,14 +3988,12 @@ class Code: public HeapObject {
   // Layout description.
   static const int kRelocationInfoOffset = HeapObject::kHeaderSize;
   static const int kHandlerTableOffset = kRelocationInfoOffset + kPointerSize;
-  static const int kDeoptimizationDataOffset =
+  static const int kDeoptDataOrStubKeyOffset =
       kHandlerTableOffset + kPointerSize;
   static const int kSourcePositionTableOffset =
-      kDeoptimizationDataOffset + kPointerSize;
-  // For FUNCTION kind, we store the type feedback info here.
-  static const int kTypeFeedbackInfoOffset =
+      kDeoptDataOrStubKeyOffset + kPointerSize;
+  static const int kNextCodeLinkOffset =
       kSourcePositionTableOffset + kPointerSize;
-  static const int kNextCodeLinkOffset = kTypeFeedbackInfoOffset + kPointerSize;
   static const int kInstructionSizeOffset = kNextCodeLinkOffset + kPointerSize;
   static const int kFlagsOffset = kInstructionSizeOffset + kIntSize;
   static const int kKindSpecificFlags1Offset = kFlagsOffset + kIntSize;
