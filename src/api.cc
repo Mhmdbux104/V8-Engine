@@ -6861,13 +6861,17 @@ MaybeLocal<v8::Object> FunctionTemplate::NewRemoteInstance() {
 bool FunctionTemplate::HasInstance(v8::Local<v8::Value> value) {
   auto self = Utils::OpenHandle(this);
   auto obj = Utils::OpenHandle(*value);
-  if (obj->IsJSObject() && self->IsTemplateFor(i::JSObject::cast(*obj))) {
+  if (!obj->IsHeapObject()) {
+    return false;
+  }
+  i::Map* map = i::HeapObject::cast(*obj)->map();
+  if (self->IsTemplateFor(map)) {
     return true;
   }
-  if (obj->IsJSGlobalProxy()) {
+  if (map->IsJSGlobalProxyMap()) {
     // If it's a global proxy, then test with the global object. Note that the
     // inner global object may not necessarily be a JSGlobalObject.
-    i::PrototypeIterator iter(i::JSObject::cast(*obj)->map());
+    i::PrototypeIterator iter(map);
     // The global proxy should always have a prototype, as it is a bug to call
     // this on a detached JSGlobalProxy.
     DCHECK(!iter.IsAtEnd());
