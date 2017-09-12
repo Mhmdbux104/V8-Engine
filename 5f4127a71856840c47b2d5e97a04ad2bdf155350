@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "d8dcbb19_21191a81",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-12T09:43:46Z",
+      "side": 1,
+      "message": "I\u0027d drop this and just go with the following code stowed away in Utils::ReportDcheckFailure.",
+      "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ca96431_ca461555",
         "filename": "test/unittests/base/logging-unittest.cc",
         "patchSetId": 5
