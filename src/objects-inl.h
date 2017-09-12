@@ -4851,22 +4851,20 @@ INT_ACCESSORS(Code, constant_pool_offset, kConstantPoolOffset)
                      !GetHeap()->InNewSpace(value))
 CODE_ACCESSORS(relocation_info, ByteArray, kRelocationInfoOffset)
 CODE_ACCESSORS(handler_table, FixedArray, kHandlerTableOffset)
-CODE_ACCESSORS(deoptimization_data, FixedArray, kDeoptimizationDataOffset)
 CODE_ACCESSORS(source_position_table, Object, kSourcePositionTableOffset)
 CODE_ACCESSORS(trap_handler_index, Smi, kTrapHandlerIndex)
-CODE_ACCESSORS(raw_type_feedback_info, Object, kTypeFeedbackInfoOffset)
+CODE_ACCESSORS(raw_deopt_data_or_stub_key, Object, kDeoptDataOrStubKeyOffset)
 CODE_ACCESSORS(next_code_link, Object, kNextCodeLinkOffset)
 #undef CODE_ACCESSORS
 
 void Code::WipeOutHeader() {
   WRITE_FIELD(this, kRelocationInfoOffset, nullptr);
   WRITE_FIELD(this, kHandlerTableOffset, nullptr);
-  WRITE_FIELD(this, kDeoptimizationDataOffset, nullptr);
-  WRITE_FIELD(this, kSourcePositionTableOffset, nullptr);
-  // Do not wipe out major/minor keys on a code stub or IC
-  if (!READ_FIELD(this, kTypeFeedbackInfoOffset)->IsSmi()) {
-    WRITE_FIELD(this, kTypeFeedbackInfoOffset, nullptr);
+  if (!READ_FIELD(this, kDeoptDataOrStubKeyOffset)->IsSmi()) {
+    // Do not wipe out major/minor keys on a code stub or IC
+    WRITE_FIELD(this, kDeoptDataOrStubKeyOffset, nullptr);
   }
+  WRITE_FIELD(this, kSourcePositionTableOffset, nullptr);
   WRITE_FIELD(this, kNextCodeLinkOffset, nullptr);
 }
 
@@ -4877,24 +4875,35 @@ void Code::clear_padding() {
   memset(data_end, 0, CodeSize() - (data_end - address()));
 }
 
+FixedArray* Code::deoptimization_data() const {
+  DCHECK(!IsCodeStubOrIC());
+  return FixedArray::cast(raw_deopt_data_or_stub_key());
+}
+
+void Code::set_deoptimization_data(FixedArray* value, WriteBarrierMode mode) {
+  DCHECK(!IsCodeStubOrIC());
+  set_raw_deopt_data_or_stub_key(value, mode);
+  CONDITIONAL_WRITE_BARRIER(GetHeap(), this, kDeoptDataOrStubKeyOffset, value,
+                            mode);
+}
+
+uint32_t Code::stub_key() const {
+  DCHECK(IsCodeStubOrIC());
+  Smi* smi_key = Smi::cast(raw_deopt_data_or_stub_key());
+  return static_cast<uint32_t>(smi_key->value());
+}
+
+void Code::set_stub_key(uint32_t key) {
+  DCHECK(IsCodeStubOrIC());
+  set_raw_deopt_data_or_stub_key(Smi::FromInt(key));
+}
+
 ByteArray* Code::SourcePositionTable() const {
   Object* maybe_table = source_position_table();
   if (maybe_table->IsByteArray()) return ByteArray::cast(maybe_table);
   DCHECK(maybe_table->IsSourcePositionTableWithFrameCache());
   return SourcePositionTableWithFrameCache::cast(maybe_table)
       ->source_position_table();
-}
-
-uint32_t Code::stub_key() const {
-  DCHECK(IsCodeStubOrIC());
-  Smi* smi_key = Smi::cast(raw_type_feedback_info());
-  return static_cast<uint32_t>(smi_key->value());
-}
-
-
-void Code::set_stub_key(uint32_t key) {
-  DCHECK(IsCodeStubOrIC());
-  set_raw_type_feedback_info(Smi::FromInt(key));
 }
 
 byte* Code::instruction_start() const {

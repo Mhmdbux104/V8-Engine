@@ -1256,14 +1256,16 @@ void V8HeapExplorer::ExtractCodeReferences(int entry, Code* code) {
   SetInternalReference(code, entry,
                        "handler_table", code->handler_table(),
                        Code::kHandlerTableOffset);
-  TagObject(code->deoptimization_data(), "(code deopt data)");
-  SetInternalReference(code, entry,
-                       "deoptimization_data", code->deoptimization_data(),
-                       Code::kDeoptimizationDataOffset);
   TagObject(code->source_position_table(), "(source position table)");
   SetInternalReference(code, entry, "source_position_table",
                        code->source_position_table(),
                        Code::kSourcePositionTableOffset);
+  if (!code->IsCodeStubOrIC()) {
+    TagObject(code->deoptimization_data(), "(code deopt data)");
+    SetInternalReference(code, entry, "deoptimization_data",
+                         code->deoptimization_data(),
+                         Code::kDeoptDataOrStubKeyOffset);
+  }
 }
 
 void V8HeapExplorer::ExtractCellReferences(int entry, Cell* cell) {

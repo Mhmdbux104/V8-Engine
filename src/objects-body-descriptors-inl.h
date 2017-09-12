@@ -334,12 +334,10 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
  public:
   STATIC_ASSERT(kRelocationInfoOffset + kPointerSize == kHandlerTableOffset);
   STATIC_ASSERT(kHandlerTableOffset + kPointerSize ==
-                kDeoptimizationDataOffset);
-  STATIC_ASSERT(kDeoptimizationDataOffset + kPointerSize ==
+                kDeoptDataOrStubKeyOffset);
+  STATIC_ASSERT(kDeoptDataOrStubKeyOffset + kPointerSize ==
                 kSourcePositionTableOffset);
   STATIC_ASSERT(kSourcePositionTableOffset + kPointerSize ==
-                kTypeFeedbackInfoOffset);
-  STATIC_ASSERT(kTypeFeedbackInfoOffset + kPointerSize ==
                 kNextCodeLinkOffset);
 
   static bool IsValidSlot(HeapObject* obj, int offset) {

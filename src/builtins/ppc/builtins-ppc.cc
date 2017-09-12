@@ -1666,7 +1666,7 @@ static void Generate_OnStackReplacementHelper(MacroAssembler* masm,
 
   // Load deoptimization data from the code object.
   // <deopt_data> = <code>[#deoptimization_data_offset]
-  __ LoadP(r4, FieldMemOperand(r3, Code::kDeoptimizationDataOffset));
+  __ LoadP(r4, FieldMemOperand(r3, Code::kDeoptDataOrStubKeyOffset));
 
   {
     ConstantPoolUnavailableScope constant_pool_unavailable(masm);

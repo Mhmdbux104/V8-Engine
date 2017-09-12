@@ -1661,7 +1661,7 @@ static void Generate_OnStackReplacementHelper(MacroAssembler* masm,
 
   // Load deoptimization data from the code object.
   // <deopt_data> = <code>[#deoptimization_data_offset]
-  __ LoadP(r3, FieldMemOperand(r2, Code::kDeoptimizationDataOffset));
+  __ LoadP(r3, FieldMemOperand(r2, Code::kDeoptDataOrStubKeyOffset));
 
   // Load the OSR entrypoint offset from the deoptimization data.
   // <osr_offset> = <deopt_data>[#header_size + #osr_pc_offset]
