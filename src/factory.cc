@@ -2404,6 +2404,7 @@ Handle<JSProxy> Factory::NewJSProxy(Handle<JSReceiver> target,
   result->set_target(*target);
   result->set_handler(*handler);
   result->set_hash(*undefined_value(), SKIP_WRITE_BARRIER);
+  result->set_feedback_vector(*undefined_value(), SKIP_WRITE_BARRIER);
   return result;
 }
 

@@ -766,6 +766,18 @@ void CodeStubAssembler::BranchIfPrototypesHaveNoElements(
   }
 }
 
+void CodeStubAssembler::CheckStackOverflow(Node* context, Label* success) {
+  Label stack_overflow(this, Label::kDeferred);
+  Node* stack_pointer = LoadStackPointer();
+  Node* max_js_sp =
+      BitcastTaggedToWord(LoadRoot(Heap::kRealStackLimitRootIndex));
+  Branch(UintPtrLessThanOrEqual(stack_pointer, max_js_sp), &stack_overflow,
+         success);
+
+  BIND(&stack_overflow);
+  { TailCallRuntime(Runtime::kThrowStackOverflow, context); }
+}
+
 void CodeStubAssembler::BranchIfJSReceiver(Node* object, Label* if_true,
                                            Label* if_false) {
   GotoIf(TaggedIsSmi(object), if_false);

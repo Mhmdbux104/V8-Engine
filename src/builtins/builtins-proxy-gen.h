@@ -44,6 +44,10 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
   void CheckGetSetTrapResult(Node* context, Node* target, Node* proxy,
                              Node* name, Node* trap_result, Label* if_not_found,
                              JSProxy::AccessKind access_kind);
+
+  Node* InitializeFeedbackVector(Node* context, Node* proxy);
+  Node* GetTrap(Node* context, Node* handler, Node* proxy,
+                JSProxy::TrapKind kind, Label* trap_undefined);
 };
 
 }  // namespace internal

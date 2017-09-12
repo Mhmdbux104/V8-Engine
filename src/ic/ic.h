@@ -25,8 +25,9 @@ class IC {
   typedef InlineCacheState State;
 
   // The IC code is either invoked with no extra frames on the stack
-  // or with a single extra frame for supporting calls.
-  enum FrameDepth { NO_EXTRA_FRAME = 0, EXTRA_CALL_FRAME = 1 };
+  // or with a single extra frame for supporting calls,
+  // or artificially created and called directly from C++.
+  enum FrameDepth { NO_EXTRA_FRAME = 0, EXTRA_CALL_FRAME = 1, CPP_CALL = 2 };
 
   static constexpr int kMaxKeyedPolymorphism = 4;
 
@@ -217,6 +218,8 @@ class IC {
 
   FeedbackNexus* nexus_;
 
+  FrameDepth frame_depth_;
+
   DISALLOW_IMPLICIT_CONSTRUCTORS(IC);
 };
 
@@ -232,8 +235,9 @@ class CallIC : public IC {
 
 class LoadIC : public IC {
  public:
-  LoadIC(Isolate* isolate, FeedbackNexus* nexus)
-      : IC(NO_EXTRA_FRAME, isolate, nexus) {
+  LoadIC(Isolate* isolate, FeedbackNexus* nexus,
+         FrameDepth depth = NO_EXTRA_FRAME)
+      : IC(depth, isolate, nexus) {
     DCHECK(nexus != NULL);
     DCHECK(IsAnyLoad());
   }

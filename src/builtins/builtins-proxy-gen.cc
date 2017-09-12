@@ -69,6 +69,8 @@ Node* ProxiesCodeStubAssembler::AllocateProxy(Node* target, Node* handler,
   StoreObjectFieldNoWriteBarrier(proxy, JSProxy::kHandlerOffset, handler);
   StoreObjectFieldNoWriteBarrier(proxy, JSProxy::kHashOffset,
                                  UndefinedConstant());
+  StoreObjectFieldNoWriteBarrier(proxy, JSProxy::kFeedbackVectorOffset,
+                                 UndefinedConstant());
 
   return proxy;
 }
@@ -336,7 +338,7 @@ TF_BUILTIN(ProxyGetProperty, ProxiesCodeStubAssembler) {
   CSA_ASSERT(this, Word32Equal(IsPrivateSymbol(name), Int32Constant(0)));
 
   Label throw_proxy_handler_revoked(this, Label::kDeferred),
-      trap_undefined(this);
+      trap_undefined(this), continue_function(this);
 
   // 2. Let handler be O.[[ProxyHandler]].
   Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
@@ -347,13 +349,17 @@ TF_BUILTIN(ProxyGetProperty, ProxiesCodeStubAssembler) {
   // 4. Assert: Type(handler) is Object.
   CSA_ASSERT(this, IsJSReceiver(handler));
 
+  CheckStackOverflow(context, &continue_function);
+
+  BIND(&continue_function);
+
   // 5. Let target be O.[[ProxyTarget]].
   Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
 
   // 6. Let trap be ? GetMethod(handler, "get").
-  // 7. If trap is undefined, then (see 7.a below).
-  Handle<Name> trap_name = factory()->get_string();
-  Node* trap = GetMethod(context, handler, trap_name, &trap_undefined);
+  // 7. If trap is undefined, then (see below).
+  Node* trap = GetTrap(context, handler, proxy, JSProxy::TrapKind::kGetProperty,
+                       &trap_undefined);
 
   // 8. Let trapResult be ? Call(trap, handler, « target, P, Receiver »).
   Node* trap_result = CallJS(
@@ -614,6 +620,53 @@ void ProxiesCodeStubAssembler::CheckHasTrapResult(Node* context, Node* target,
 
   BIND(&throw_non_extensible);
   { ThrowTypeError(context, MessageTemplate::kProxyHasNonExtensible, name); }
+}
+
+Node* ProxiesCodeStubAssembler::InitializeFeedbackVector(Node* context,
+                                                         Node* proxy) {
+  Node* feedback_vector =
+      CallRuntime(Runtime::kNewProxyFeedbackVector, context);
+  StoreObjectFieldNoWriteBarrier(proxy, JSProxy::kFeedbackVectorOffset,
+                                 feedback_vector);
+  return feedback_vector;
+}
+
+Node* ProxiesCodeStubAssembler::GetTrap(Node* context, Node* handler,
+                                        Node* proxy, JSProxy::TrapKind kind,
+                                        Label* trap_undefined) {
+  Label load_trap(this), initialize_feedback_vector(this, Label::kDeferred),
+      if_exception(this, Label::kDeferred), return_trap(this);
+  VARIABLE(feedback_vector, MachineRepresentation::kTagged);
+  feedback_vector.Bind(LoadObjectField(proxy, JSProxy::kFeedbackVectorOffset));
+
+  GotoIf(IsUndefined(feedback_vector.value()), &initialize_feedback_vector);
+  Goto(&load_trap);
+
+  BIND(&initialize_feedback_vector);
+  feedback_vector.Bind(InitializeFeedbackVector(context, proxy));
+  Goto(&load_trap);
+
+  BIND(&load_trap);
+  Node* trap = CallBuiltin(Builtins::kLoadIC, context, handler,
+                           HeapConstant(isolate()->factory()->get_string()),
+                           SmiConstant(JSProxy::SlotForTrapKind(kind).ToInt()),
+                           feedback_vector.value());
+
+  VARIABLE(var_exception, MachineRepresentation::kTagged, UndefinedConstant());
+  GotoIfException(trap, &if_exception, &var_exception);
+  Goto(&return_trap);
+
+  BIND(&if_exception);
+  {
+    CallRuntime(Runtime::kReThrow, context, var_exception.value());
+    Unreachable();
+  }
+
+  BIND(&return_trap);
+  GotoIf(IsUndefined(trap), trap_undefined);
+  GotoIf(IsNull(trap), trap_undefined);
+
+  return trap;
 }
 
 }  // namespace internal
