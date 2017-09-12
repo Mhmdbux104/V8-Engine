@@ -845,6 +845,7 @@ Simulator::Simulator(Isolate* isolate) : isolate_(isolate) {
 
   if (kArchVariant == kMips64r6) {
     FCSR_ = kFCSRNaN2008FlagMask;
+    MSACSR_ = 0;
   } else {
     FCSR_ = 0;
   }
@@ -1176,11 +1177,17 @@ void Simulator::set_fcsr_rounding_mode(FPURoundingMode mode) {
   FCSR_ |= mode & kFPURoundingModeMask;
 }
 
+void Simulator::set_msacsr_rounding_mode(FPURoundingMode mode) {
+  MSACSR_ |= mode & kFPURoundingModeMask;
+}
 
 unsigned int Simulator::get_fcsr_rounding_mode() {
   return FCSR_ & kFPURoundingModeMask;
 }
 
+unsigned int Simulator::get_msacsr_rounding_mode() {
+  return MSACSR_ & kFPURoundingModeMask;
+}
 
 // Sets the rounding error codes in FCSR based on the result of the rounding.
 // Returns true if the operation was invalid.
@@ -1460,6 +1467,7 @@ void Simulator::round_according_to_fcsr(double toRound, double& rounded,
         // If the number is halfway between two integers,
         // round to the even one.
         rounded_int--;
+        rounded -= 1.;
       }
       break;
     case kRoundToZero:
@@ -1501,6 +1509,7 @@ void Simulator::round64_according_to_fcsr(double toRound, double& rounded,
         // If the number is halfway between two integers,
         // round to the even one.
         rounded_int--;
+        rounded -= 1.;
       }
       break;
     case kRoundToZero:
@@ -1543,6 +1552,7 @@ void Simulator::round_according_to_fcsr(float toRound, float& rounded,
         // If the number is halfway between two integers,
         // round to the even one.
         rounded_int--;
+        rounded -= 1.f;
       }
       break;
     case kRoundToZero:
@@ -1584,6 +1594,7 @@ void Simulator::round64_according_to_fcsr(float toRound, float& rounded,
         // If the number is halfway between two integers,
         // round to the even one.
         rounded_int--;
+        rounded -= 1.f;
       }
       break;
     case kRoundToZero:
@@ -1601,6 +1612,170 @@ void Simulator::round64_according_to_fcsr(float toRound, float& rounded,
   }
 }
 
+void Simulator::round_according_to_msacsr(double toRound, double& rounded,
+                                          uint64_t& rounded_int) {
+  // 0 RN (round to nearest): Round a result to the nearest
+  // representable value; if the result is exactly halfway between
+  // two representable values, round to zero. Behave like round_w_d.
+
+  // 1 RZ (round toward zero): Round a result to the closest
+  // representable value whose absolute value is less than or
+  // equal to the infinitely accurate result. Behave like trunc_w_d.
+
+  // 2 RP (round up, or toward +infinity): Round a result to the
+  // next representable value up. Behave like ceil_w_d.
+
+  // 3 RN (round down, or toward −infinity): Round a result to
+  // the next representable value down. Behave like floor_w_d.
+  switch (get_msacsr_rounding_mode()) {
+    case kRoundToNearest:
+      rounded = std::floor(toRound + 0.5);
+      rounded_int = static_cast<uint64_t>(rounded);
+      if ((rounded_int & 1) != 0 && rounded_int - toRound == 0.5) {
+        // If the number is halfway between two integers,
+        // round to the even one.
+        rounded_int--;
+        rounded -= 1.;
+      }
+      break;
+    case kRoundToZero:
+      rounded = trunc(toRound);
+      rounded_int = static_cast<uint64_t>(rounded);
+      break;
+    case kRoundToPlusInf:
+      rounded = std::ceil(toRound);
+      rounded_int = static_cast<uint64_t>(rounded);
+      break;
+    case kRoundToMinusInf:
+      rounded = std::floor(toRound);
+      rounded_int = static_cast<uint64_t>(rounded);
+      break;
+  }
+}
+
+void Simulator::round_according_to_msacsr(double toRound, double& rounded,
+                                          int64_t& rounded_int) {
+  // 0 RN (round to nearest): Round a result to the nearest
+  // representable value; if the result is exactly halfway between
+  // two representable values, round to zero. Behave like round_w_d.
+
+  // 1 RZ (round toward zero): Round a result to the closest
+  // representable value whose absolute value is less than or.
+  // equal to the infinitely accurate result. Behave like trunc_w_d.
+
+  // 2 RP (round up, or toward +infinity): Round a result to the
+  // next representable value up. Behave like ceil_w_d.
+
+  // 3 RN (round down, or toward −infinity): Round a result to
+  // the next representable value down. Behave like floor_w_d.
+  switch (get_msacsr_rounding_mode()) {
+    case kRoundToNearest:
+      rounded = std::floor(toRound + 0.5);
+      rounded_int = static_cast<int64_t>(rounded);
+      if ((rounded_int & 1) != 0 && rounded_int - toRound == 0.5) {
+        // If the number is halfway between two integers,
+        // round to the even one.
+        rounded_int--;
+        rounded -= 1.;
+      }
+      break;
+    case kRoundToZero:
+      rounded = trunc(toRound);
+      rounded_int = static_cast<int64_t>(rounded);
+      break;
+    case kRoundToPlusInf:
+      rounded = std::ceil(toRound);
+      rounded_int = static_cast<int64_t>(rounded);
+      break;
+    case kRoundToMinusInf:
+      rounded = std::floor(toRound);
+      rounded_int = static_cast<int64_t>(rounded);
+      break;
+  }
+}
+
+// for msa instructions only
+void Simulator::round_according_to_msacsr(float toRound, float& rounded,
+                                          int32_t& rounded_int) {
+  // 0 RN (round to nearest): Round a result to the nearest
+  // representable value; if the result is exactly halfway between
+  // two representable values, round to zero. Behave like round_w_d.
+
+  // 1 RZ (round toward zero): Round a result to the closest
+  // representable value whose absolute value is less than or
+  // equal to the infinitely accurate result. Behave like trunc_w_d.
+
+  // 2 RP (round up, or toward +infinity): Round a result to the
+  // next representable value up. Behave like ceil_w_d.
+
+  // 3 RN (round down, or toward −infinity): Round a result to
+  // the next representable value down. Behave like floor_w_d.
+  switch (get_msacsr_rounding_mode()) {
+    case kRoundToNearest:
+      rounded = std::floor(toRound + 0.5);
+      rounded_int = static_cast<int32_t>(rounded);
+      if ((rounded_int & 1) != 0 && rounded_int - toRound == 0.5) {
+        // If the number is halfway between two integers,
+        // round to the even one.
+        rounded_int--;
+        rounded -= 1.f;
+      }
+      break;
+    case kRoundToZero:
+      rounded = trunc(toRound);
+      rounded_int = static_cast<int32_t>(rounded);
+      break;
+    case kRoundToPlusInf:
+      rounded = std::ceil(toRound);
+      rounded_int = static_cast<int32_t>(rounded);
+      break;
+    case kRoundToMinusInf:
+      rounded = std::floor(toRound);
+      rounded_int = static_cast<int32_t>(rounded);
+      break;
+  }
+}
+
+void Simulator::round_according_to_msacsr(float toRound, float& rounded,
+                                          uint32_t& rounded_int) {
+  // 0 RN (round to nearest): Round a result to the nearest
+  // representable value; if the result is exactly halfway between
+  // two representable values, round to zero. Behave like round_w_d.
+
+  // 1 RZ (round toward zero): Round a result to the closest
+  // representable value whose absolute value is less than or.
+  // equal to the infinitely accurate result. Behave like trunc_w_d.
+
+  // 2 RP (round up, or toward +infinity): Round a result to the
+  // next representable value up. Behave like ceil_w_d.
+
+  // 3 RN (round down, or toward −infinity): Round a result to
+  // the next representable value down. Behave like floor_w_d.
+  switch (get_msacsr_rounding_mode()) {
+    case kRoundToNearest:
+      rounded = std::floor(toRound + 0.5);
+      rounded_int = static_cast<int32_t>(rounded);
+      if ((rounded_int & 1) != 0 && rounded_int - toRound == 0.5) {
+        // If the number is halfway between two integers,
+        // round to the even one.
+        rounded_int--;
+        rounded -= 1.f;
+      }
+      break;
+    case kRoundToZero:
+      rounded = trunc(toRound);
+      rounded_int = static_cast<uint32_t>(rounded);
+      break;
+    case kRoundToPlusInf:
+      rounded = std::ceil(toRound);
+      rounded_int = static_cast<uint32_t>(rounded);
+      break;
+    case kRoundToMinusInf:
+      rounded = std::floor(toRound);
+      rounded_int = static_cast<uint32_t>(rounded);
+      break;
+  }
+}
 
 // Raw access to the PC register.
 void Simulator::set_pc(int64_t value) {
@@ -4840,93 +5015,112 @@ void Simulator::DecodeTypeMsaI10() {
 void Simulator::DecodeTypeMsaELM() {
   DCHECK(kArchVariant == kMips64r6);
   DCHECK(CpuFeatures::IsSupported(MIPS_SIMD));
-  uint32_t opcode = instr_.InstructionBits() & kMsaELMMask;
+  uint32_t opcode = instr_.InstructionBits() & kMsaLongerELMMask;
   int32_t n = instr_.MsaElmNValue();
   int64_t alu_out;
   switch (opcode) {
-    case COPY_S:
-    case COPY_U: {
-      msa_reg_t ws;
-      switch (DecodeMsaDataFormat()) {
-        case MSA_BYTE:
-          DCHECK(n < kMSALanesByte);
-          get_msa_register(instr_.WsValue(), ws.b);
-          alu_out = static_cast<int32_t>(ws.b[n]);
-          SetResult(wd_reg(), (opcode == COPY_U) ? alu_out & 0xFFu : alu_out);
-          break;
-        case MSA_HALF:
-          DCHECK(n < kMSALanesHalf);
-          get_msa_register(instr_.WsValue(), ws.h);
-          alu_out = static_cast<int32_t>(ws.h[n]);
-          SetResult(wd_reg(), (opcode == COPY_U) ? alu_out & 0xFFFFu : alu_out);
-          break;
-        case MSA_WORD:
-          DCHECK(n < kMSALanesWord);
-          get_msa_register(instr_.WsValue(), ws.w);
-          alu_out = static_cast<int32_t>(ws.w[n]);
-          SetResult(wd_reg(),
-                    (opcode == COPY_U) ? alu_out & 0xFFFFFFFFu : alu_out);
-          break;
-        case MSA_DWORD:
-          DCHECK(n < kMSALanesDword);
-          get_msa_register(instr_.WsValue(), ws.d);
-          alu_out = static_cast<int64_t>(ws.d[n]);
-          SetResult(wd_reg(), alu_out);
-          break;
-        default:
-          UNREACHABLE();
-      }
-    } break;
-    case INSERT: {
-      msa_reg_t wd;
-      switch (DecodeMsaDataFormat()) {
-        case MSA_BYTE: {
-          DCHECK(n < kMSALanesByte);
-          int64_t rs = get_register(instr_.WsValue());
-          get_msa_register(instr_.WdValue(), wd.b);
-          wd.b[n] = rs & 0xFFu;
-          set_msa_register(instr_.WdValue(), wd.b);
-          TraceMSARegWr(wd.b);
-          break;
-        }
-        case MSA_HALF: {
-          DCHECK(n < kMSALanesHalf);
-          int64_t rs = get_register(instr_.WsValue());
-          get_msa_register(instr_.WdValue(), wd.h);
-          wd.h[n] = rs & 0xFFFFu;
-          set_msa_register(instr_.WdValue(), wd.h);
-          TraceMSARegWr(wd.h);
-          break;
-        }
-        case MSA_WORD: {
-          DCHECK(n < kMSALanesWord);
-          int64_t rs = get_register(instr_.WsValue());
-          get_msa_register(instr_.WdValue(), wd.w);
-          wd.w[n] = rs & 0xFFFFFFFFu;
-          set_msa_register(instr_.WdValue(), wd.w);
-          TraceMSARegWr(wd.w);
-          break;
-        }
-        case MSA_DWORD: {
-          DCHECK(n < kMSALanesDword);
-          int64_t rs = get_register(instr_.WsValue());
-          get_msa_register(instr_.WdValue(), wd.d);
-          wd.d[n] = rs;
-          set_msa_register(instr_.WdValue(), wd.d);
-          TraceMSARegWr(wd.d);
-          break;
-        }
-        default:
-          UNREACHABLE();
-      }
-    } break;
-    case SLDI:
-    case SPLATI:
-    case INSVE:
+    case CTCMSA:
+      DCHECK(sa() == kMSACSRRegister);
+      MSACSR_ = static_cast<uint32_t>(registers_[rd_reg()]);
+      TraceRegWr(static_cast<int32_t>(MSACSR_));
+      break;
+    case CFCMSA:
+      DCHECK(rd_reg() == kMSACSRRegister);
+      SetResult(sa(), MSACSR_);
+      break;
+    case MOVE_V:
       UNIMPLEMENTED();
       break;
     default:
-      UNREACHABLE();
+      opcode &= kMsaELMMask;
+      switch (opcode) {
+        case COPY_S:
+        case COPY_U: {
+          msa_reg_t ws;
+          switch (DecodeMsaDataFormat()) {
+            case MSA_BYTE:
+              DCHECK(n < kMSALanesByte);
+              get_msa_register(instr_.WsValue(), ws.b);
+              alu_out = static_cast<int32_t>(ws.b[n]);
+              SetResult(wd_reg(),
+                        (opcode == COPY_U) ? alu_out & 0xFFu : alu_out);
+              break;
+            case MSA_HALF:
+              DCHECK(n < kMSALanesHalf);
+              get_msa_register(instr_.WsValue(), ws.h);
+              alu_out = static_cast<int32_t>(ws.h[n]);
+              SetResult(wd_reg(),
+                        (opcode == COPY_U) ? alu_out & 0xFFFFu : alu_out);
+              break;
+            case MSA_WORD:
+              DCHECK(n < kMSALanesWord);
+              get_msa_register(instr_.WsValue(), ws.w);
+              alu_out = static_cast<int32_t>(ws.w[n]);
+              SetResult(wd_reg(),
+                        (opcode == COPY_U) ? alu_out & 0xFFFFFFFFu : alu_out);
+              break;
+            case MSA_DWORD:
+              DCHECK(n < kMSALanesDword);
+              get_msa_register(instr_.WsValue(), ws.d);
+              alu_out = static_cast<int64_t>(ws.d[n]);
+              SetResult(wd_reg(), alu_out);
+              break;
+            default:
+              UNREACHABLE();
+          }
+        } break;
+        case INSERT: {
+          msa_reg_t wd;
+          switch (DecodeMsaDataFormat()) {
+            case MSA_BYTE: {
+              DCHECK(n < kMSALanesByte);
+              int64_t rs = get_register(instr_.WsValue());
+              get_msa_register(instr_.WdValue(), wd.b);
+              wd.b[n] = rs & 0xFFu;
+              set_msa_register(instr_.WdValue(), wd.b);
+              TraceMSARegWr(wd.b);
+              break;
+            }
+            case MSA_HALF: {
+              DCHECK(n < kMSALanesHalf);
+              int64_t rs = get_register(instr_.WsValue());
+              get_msa_register(instr_.WdValue(), wd.h);
+              wd.h[n] = rs & 0xFFFFu;
+              set_msa_register(instr_.WdValue(), wd.h);
+              TraceMSARegWr(wd.h);
+              break;
+            }
+            case MSA_WORD: {
+              DCHECK(n < kMSALanesWord);
+              int64_t rs = get_register(instr_.WsValue());
+              get_msa_register(instr_.WdValue(), wd.w);
+              wd.w[n] = rs & 0xFFFFFFFFu;
+              set_msa_register(instr_.WdValue(), wd.w);
+              TraceMSARegWr(wd.w);
+              break;
+            }
+            case MSA_DWORD: {
+              DCHECK(n < kMSALanesDword);
+              int64_t rs = get_register(instr_.WsValue());
+              get_msa_register(instr_.WdValue(), wd.d);
+              wd.d[n] = rs;
+              set_msa_register(instr_.WdValue(), wd.d);
+              TraceMSARegWr(wd.d);
+              break;
+            }
+            default:
+              UNREACHABLE();
+          }
+        } break;
+        case SLDI:
+        case SPLATI:
+        case INSVE:
+          UNIMPLEMENTED();
+          break;
+        default:
+          UNREACHABLE();
+      }
+      break;
   }
 }
 
@@ -5433,32 +5627,330 @@ void Simulator::DecodeTypeMsa2R() {
   }
 }
 
+#define MSA_2RF_DF(word_action, dword_action)    \
+  switch (DecodeMsaDataFormat()) {               \
+    case MSA_WORD:                               \
+      for (int i = 0; i < kMSALanesWord; i++) {  \
+        word_action                              \
+      }                                          \
+      break;                                     \
+    case MSA_DWORD:                              \
+      for (int i = 0; i < kMSALanesDword; i++) { \
+        dword_action                             \
+      }                                          \
+      break;                                     \
+    default:                                     \
+      UNREACHABLE();                             \
+  }
+
+#define BIT(n) (0x1LL << n)
+#define QUIET_BIT_S(nan) (bit_cast<int32_t>(nan) & BIT(22))
+#define QUIET_BIT_D(nan) (bit_cast<int64_t>(nan) & BIT(51))
+static inline bool isSnan(float fp) { return !QUIET_BIT_S(fp); }
+static inline bool isSnan(double fp) { return !QUIET_BIT_D(fp); }
+#undef QUIET_BIT_S
+#undef QUIET_BIT_D
+
 void Simulator::DecodeTypeMsa2RF() {
   DCHECK(kArchVariant == kMips64r6);
   DCHECK(CpuFeatures::IsSupported(MIPS_SIMD));
   uint32_t opcode = instr_.InstructionBits() & kMsa2RFMask;
+  msa_reg_t wd, ws;
+  get_msa_register(ws_reg(), &ws);
   switch (opcode) {
-    case FCLASS:
+    case FCLASS: {
+      int mask = 0;
+#define SNAN_BIT BIT(0)
+#define QNAN_BIT BIT(1)
+#define NEG_INFINITY_BIT BIT(2)
+#define NEG_NORMAL_BIT BIT(3)
+#define NEG_SUBNORMAL_BIT BIT(4)
+#define NEG_ZERO_BIT BIT(5)
+#define POS_INFINITY_BIT BIT(6)
+#define POS_NORMAL_BIT BIT(7)
+#define POS_SUBNORMAL_BIT BIT(8)
+#define POS_ZERO_BIT BIT(9)
+
+#define CLASSIFY(i, width, floating_type)                                  \
+  floating_type element = *reinterpret_cast<floating_type*>(&ws.width[i]); \
+  switch (std::fpclassify(element)) {                                      \
+    case FP_INFINITE:                                                      \
+      if (std::signbit(element)) {                                         \
+        mask = NEG_INFINITY_BIT;                                           \
+      } else {                                                             \
+        mask = POS_INFINITY_BIT;                                           \
+      }                                                                    \
+      break;                                                               \
+    case FP_NAN:                                                           \
+      if (isSnan(element)) {                                               \
+        mask = SNAN_BIT;                                                   \
+      } else {                                                             \
+        mask = QNAN_BIT;                                                   \
+      }                                                                    \
+      break;                                                               \
+    case FP_NORMAL:                                                        \
+      if (std::signbit(element)) {                                         \
+        mask = NEG_NORMAL_BIT;                                             \
+      } else {                                                             \
+        mask = POS_NORMAL_BIT;                                             \
+      }                                                                    \
+      break;                                                               \
+    case FP_SUBNORMAL:                                                     \
+      if (std::signbit(element)) {                                         \
+        mask = NEG_SUBNORMAL_BIT;                                          \
+      } else {                                                             \
+        mask = POS_SUBNORMAL_BIT;                                          \
+      }                                                                    \
+      break;                                                               \
+    case FP_ZERO:                                                          \
+      if (std::signbit(element)) {                                         \
+        mask = NEG_ZERO_BIT;                                               \
+      } else {                                                             \
+        mask = POS_ZERO_BIT;                                               \
+      }                                                                    \
+      break;                                                               \
+    default:                                                               \
+      UNREACHABLE();                                                       \
+  }                                                                        \
+  wd.width[i] = mask;
+      MSA_2RF_DF(CLASSIFY(i, w, float), CLASSIFY(i, d, double))
+    }
+#undef BIT
+#undef SNAN_BIT
+#undef QNAN_BIT
+#undef NEG_INFINITY_BIT
+#undef NEG_NORMAL_BIT
+#undef NEG_SUBNORMAL_BIT
+#undef NEG_ZERO_BIT
+#undef POS_INFINITY_BIT
+#undef POS_NORMAL_BIT
+#undef POS_SUBNORMAL_BIT
+#undef POS_ZERO_BIT
+#undef CLASSIFY
+    break;
     case FTRUNC_S:
+#define FTRUNC_S_DF(i, width, fp_type, integer_type)                     \
+  fp_type element = bit_cast<fp_type>(ws.width[i]);                      \
+  const integer_type max_int = std::numeric_limits<integer_type>::max(); \
+  const integer_type min_int = std::numeric_limits<integer_type>::min(); \
+  if (std::isnan(element)) {                                             \
+    wd.width[i] = 0;                                                     \
+  } else if (element > max_int || element < min_int) {                   \
+    wd.width[i] = element > max_int ? max_int : min_int;                 \
+  } else {                                                               \
+    wd.width[i] = static_cast<integer_type>(std::trunc(element));        \
+  }
+      MSA_2RF_DF(FTRUNC_S_DF(i, w, float, int32_t),
+                 FTRUNC_S_DF(i, d, double, int64_t))
+      break;
+#undef FTRUNC_S_DF
     case FTRUNC_U:
+#define FTRUNC_U_DF(i, width, fp_type, integer_type)                     \
+  fp_type element = bit_cast<fp_type>(ws.width[i]);                      \
+  const integer_type max_int = std::numeric_limits<integer_type>::max(); \
+  if (std::isnan(element)) {                                             \
+    wd.width[i] = 0;                                                     \
+  } else if (element > max_int || element < 0) {                         \
+    wd.width[i] = element > max_int ? max_int : 0;                       \
+  } else {                                                               \
+    wd.width[i] = static_cast<integer_type>(std::trunc(element));        \
+  }
+      MSA_2RF_DF(FTRUNC_U_DF(i, w, float, uint32_t),
+                 FTRUNC_U_DF(i, d, double, uint64_t))
+      break;
+#undef FTRUNC_U_DF
     case FSQRT:
+#define FSQRT_DF(i, width, fp_type, integer_type)                          \
+  fp_type element = bit_cast<fp_type>(ws.width[i]);                        \
+  if (element < 0 || std::isnan(element)) {                                \
+    wd.width[i] =                                                          \
+        bit_cast<integer_type>(std::numeric_limits<fp_type>::quiet_NaN()); \
+  } else {                                                                 \
+    wd.width[i] = bit_cast<integer_type>(std::sqrt(element));              \
+  }
+      MSA_2RF_DF(FSQRT_DF(i, w, float, int32_t),
+                 FSQRT_DF(i, d, double, int64_t))
+      break;
+#undef FSQRT_DF
     case FRSQRT:
+#define FRSQRT_DF(i, width, fp_type, integer_type)                         \
+  fp_type element = bit_cast<fp_type>(ws.width[i]);                        \
+  if (element < 0 || std::isnan(element)) {                                \
+    wd.width[i] =                                                          \
+        bit_cast<integer_type>(std::numeric_limits<fp_type>::quiet_NaN()); \
+  } else {                                                                 \
+    wd.width[i] = bit_cast<integer_type>(1 / std::sqrt(element));          \
+  }
+      MSA_2RF_DF(FRSQRT_DF(i, w, float, int32_t),
+                 FRSQRT_DF(i, d, double, int64_t))
+      break;
+#undef FRSQRT_DF
     case FRCP:
+#define FRCP_DF(i, width, fp_type, integer_type)                           \
+  fp_type element = bit_cast<fp_type>(ws.width[i]);                        \
+  if (std::isnan(element)) {                                               \
+    wd.width[i] =                                                          \
+        bit_cast<integer_type>(std::numeric_limits<fp_type>::quiet_NaN()); \
+  } else {                                                                 \
+    wd.width[i] = bit_cast<integer_type>(1 / element);                     \
+  }
+      MSA_2RF_DF(FRCP_DF(i, w, float, int32_t), FRCP_DF(i, d, double, int64_t))
+      break;
+#undef FRCP_DF
     case FRINT:
+#define FRINT_DF(i, width, fp_type, integer_type)                          \
+  fp_type element = bit_cast<fp_type>(ws.width[i]);                        \
+  if (std::isnan(element)) {                                               \
+    wd.width[i] =                                                          \
+        bit_cast<integer_type>(std::numeric_limits<fp_type>::quiet_NaN()); \
+  } else {                                                                 \
+    integer_type dummy;                                                    \
+    round_according_to_msacsr(element, element, dummy);                    \
+    wd.width[i] = bit_cast<integer_type>(element);                         \
+  }
+      MSA_2RF_DF(FRINT_DF(i, w, float, int32_t),
+                 FRINT_DF(i, d, double, int64_t))
+      break;
+#undef FRINT_DF
     case FLOG2:
-    case FEXUPL:
-    case FEXUPR:
-    case FFQL:
-    case FFQR:
+#define FLOG2_DF(i, width, fp_type, integer_type)                              \
+  fp_type element = bit_cast<fp_type>(ws.width[i]);                            \
+  switch (std::fpclassify(element)) {                                          \
+    case FP_NORMAL:                                                            \
+    case FP_SUBNORMAL:                                                         \
+      wd.width[i] = bit_cast<integer_type>(std::logb(element));                \
+      break;                                                                   \
+    case FP_ZERO:                                                              \
+      wd.width[i] =                                                            \
+          bit_cast<integer_type>(-std::numeric_limits<fp_type>::infinity());   \
+      break;                                                                   \
+    case FP_NAN:                                                               \
+      wd.width[i] =                                                            \
+          bit_cast<integer_type>(std::numeric_limits<fp_type>::quiet_NaN());   \
+      break;                                                                   \
+    case FP_INFINITE:                                                          \
+      if (element < 0) {                                                       \
+        wd.width[i] =                                                          \
+            bit_cast<integer_type>(std::numeric_limits<fp_type>::quiet_NaN()); \
+      } else {                                                                 \
+        wd.width[i] =                                                          \
+            bit_cast<integer_type>(std::numeric_limits<fp_type>::infinity());  \
+      }                                                                        \
+      break;                                                                   \
+    default:                                                                   \
+      UNREACHABLE();                                                           \
+  }
+      MSA_2RF_DF(FLOG2_DF(i, w, float, int32_t),
+                 FLOG2_DF(i, d, double, int64_t))
+      break;
+#undef FLOG2_DF
     case FTINT_S:
+#define FTINT_S_DF(i, width, fp_type, integer_type)                      \
+  fp_type element = bit_cast<fp_type>(ws.width[i]);                      \
+  const integer_type max_int = std::numeric_limits<integer_type>::max(); \
+  const integer_type min_int = std::numeric_limits<integer_type>::min(); \
+  if (std::isnan(element)) {                                             \
+    wd.width[i] = 0;                                                     \
+  } else if (element < min_int || element > max_int) {                   \
+    wd.width[i] = element > max_int ? max_int : min_int;                 \
+  } else {                                                               \
+    round_according_to_msacsr(element, element, wd.width[i]);            \
+  }
+      MSA_2RF_DF(FTINT_S_DF(i, w, float, int32_t),
+                 FTINT_S_DF(i, d, double, int64_t))
+      break;
+#undef FTINT_S_DF
     case FTINT_U:
+#define FTINT_U_DF(i, width, fp_type, integer_type)                       \
+  fp_type element = bit_cast<fp_type>(ws.width[i]);                       \
+  const integer_type max_uint = std::numeric_limits<integer_type>::max(); \
+  if (std::isnan(element)) {                                              \
+    wd.width[i] = 0;                                                      \
+  } else if (element < 0 || element > max_uint) {                         \
+    wd.width[i] = element > max_uint ? max_uint : 0;                      \
+  } else {                                                                \
+    round_according_to_msacsr(element, element, wd.width[i]);             \
+  }
+      MSA_2RF_DF(FTINT_U_DF(i, uw, float, uint32_t),
+                 FTINT_U_DF(i, ud, double, uint64_t))
+      break;
+#undef FTINT_U_DF
     case FFINT_S:
+      MSA_2RF_DF(wd.w[i] = bit_cast<int32_t>(static_cast<float>(ws.w[i]));
+                 , wd.d[i] = bit_cast<int64_t>(static_cast<double>(ws.d[i]));)
+      break;
     case FFINT_U:
-      UNIMPLEMENTED();
+      MSA_2RF_DF(wd.w[i] = bit_cast<int32_t>(static_cast<float>(ws.uw[i]));
+                 , wd.d[i] = bit_cast<int64_t>(static_cast<double>(ws.ud[i]));)
+      break;
+#define EXTRACT_FLOAT16_SIGN(fp16) (fp16 >> 15)
+#define EXTRACT_FLOAT16_EXP(fp16) (fp16 >> 10 & 0x1f)
+#define EXTRACT_FLOAT16_FRAC(fp16) (fp16 & 0x3ff)
+#define PACK_FLOAT32(sign, exp, frac) \
+  static_cast<uint32_t>(((sign) << 31) + ((exp) << 23) + (frac))
+
+#define FEXUP_DF(src_index, dst_index)                                        \
+  uint_fast16_t element = ws.uh[src_index];                                   \
+  uint_fast32_t aSign, aFrac;                                                 \
+  int_fast32_t aExp;                                                          \
+  aSign = EXTRACT_FLOAT16_SIGN(element);                                      \
+  aExp = EXTRACT_FLOAT16_EXP(element);                                        \
+  aFrac = EXTRACT_FLOAT16_FRAC(element);                                      \
+  if (V8_LIKELY(aExp && aExp != 0x1f)) {                                      \
+    wd.w[dst_index] = PACK_FLOAT32(aSign, aExp + 0x70, aFrac << 13);          \
+  } else if (aExp == 0x1f) {                                                  \
+    if (aFrac) {                                                              \
+      wd.w[dst_index] =                                                       \
+          bit_cast<int32_t>(std::numeric_limits<float>::quiet_NaN());         \
+    } else {                                                                  \
+      wd.w[dst_index] =                                                       \
+          bit_cast<uint32_t>(std::numeric_limits<float>::infinity()) |        \
+          static_cast<uint32_t>(aSign) << 31;                                 \
+    }                                                                         \
+  } else {                                                                    \
+    if (aFrac == 0) {                                                         \
+      wd.w[dst_index] = PACK_FLOAT32(aSign, 0, 0);                            \
+    } else {                                                                  \
+      int_fast16_t shiftCount =                                               \
+          base::bits::CountLeadingZeros32(static_cast<uint32_t>(aFrac)) - 21; \
+      aFrac <<= shiftCount;                                                   \
+      aExp = -shiftCount;                                                     \
+      wd.w[dst_index] = PACK_FLOAT32(aSign, aExp + 0x70, aFrac << 13);        \
+    }                                                                         \
+  }
+    case FEXUPL:
+      MSA_2RF_DF(FEXUP_DF(i + kMSALanesWord, i),
+                 wd.d[i] = bit_cast<int64_t>(static_cast<double>(
+                     bit_cast<float>(ws.w[i + kMSALanesDword])));)
+      break;
+    case FEXUPR:
+      MSA_2RF_DF(FEXUP_DF(i, i),
+                 wd.d[i] = bit_cast<int64_t>(
+                     static_cast<double>(bit_cast<float>(ws.w[i])));)
+      break;
+#undef EXTRACT_FLOAT16_SIGN
+#undef EXTRACT_FLOAT16_EXP
+#undef EXTRACT_FLOAT16_FRAC
+#undef PACK_FLOAT32
+#undef FEXUP_DF
+    case FFQL:
+      MSA_2RF_DF(
+          wd.w[i] = bit_cast<int32_t>(
+              static_cast<float>(ws.h[i + kMSALanesWord]) / (1U << 15));
+          , wd.ud[i] = bit_cast<uint64_t>(
+                static_cast<double>(ws.w[i + kMSALanesDword]) / (1U << 31));)
+      break;
+    case FFQR:
+      MSA_2RF_DF(
+          wd.w[i] = bit_cast<int32_t>(static_cast<float>(ws.h[i]) / (1U << 15));
+          , wd.ud[i] =
+                bit_cast<uint64_t>(static_cast<double>(ws.w[i]) / (1U << 31));)
       break;
     default:
       UNREACHABLE();
   }
+  set_msa_register(wd_reg(), &wd);
+  TraceMSARegWr(&wd);
 }
 
 void Simulator::DecodeTypeRegister() {
@@ -5495,6 +5987,9 @@ void Simulator::DecodeTypeRegister() {
           break;
         case kMsaMinor2RF:
           DecodeTypeMsa2RF();
+          break;
+        case kMsaMinorELM:
+          DecodeTypeMsaELM();
           break;
         default:
           UNREACHABLE();
