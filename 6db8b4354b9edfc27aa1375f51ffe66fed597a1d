@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6588d4f_f3ab8b2d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2017-09-12T13:05:21Z",
+      "side": 1,
+      "message": "Could you not just check for \u003e 1?",
+      "revId": "6db8b4354b9edfc27aa1375f51ffe66fed597a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
