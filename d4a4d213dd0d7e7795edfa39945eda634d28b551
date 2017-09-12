@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23069077_74a7079c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-09-12T08:48:21Z",
+      "side": 1,
+      "message": "Removed this as a part of Toon\u0027s comment.",
+      "parentUuid": "9d092136_c973b5f5",
+      "range": {
+        "startLine": 389,
+        "startChar": 49,
+        "endLine": 389,
+        "endChar": 54
+      },
+      "revId": "d4a4d213dd0d7e7795edfa39945eda634d28b551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd0fe747_28f6c6f9",
         "filename": "src/ic/ic.cc",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "d4a4d213dd0d7e7795edfa39945eda634d28b551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6827cc89_ceb7dd10",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2017-09-12T08:48:21Z",
+      "side": 1,
+      "message": "Thanks, moved it to the place from where this is called. So, KeyedStoreIC and KeyedLoadIC have these additional checks now. Done.",
+      "parentUuid": "cd0fe747_28f6c6f9",
+      "revId": "d4a4d213dd0d7e7795edfa39945eda634d28b551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
