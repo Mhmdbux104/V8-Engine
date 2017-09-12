@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f5f2391_cd439b7a",
+        "filename": "test/inspector/debugger/suspended-generator-scopes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2017-09-12T05:22:09Z",
+      "side": 1,
+      "message": "nit: I\u0027d indent these.",
+      "revId": "7ee7b6cebfa2a5ede97a90ccdc56ed8b58411d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
