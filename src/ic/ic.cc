@@ -189,9 +189,9 @@ IC::IC(FrameDepth depth, Isolate* isolate, FeedbackNexus* nexus)
   Address* pc_address =
       reinterpret_cast<Address*>(entry + ExitFrameConstants::kCallerPCOffset);
   Address fp = Memory::Address_at(entry + ExitFrameConstants::kCallerFPOffset);
-  // If there's another JavaScript frame on the stack we need to look one frame
-  // further down the stack to find the frame pointer and the return address
-  // stack slot.
+  // If there's another JavaScript frame on the stack we need to look one
+  // frame further down the stack to find the frame pointer and the return
+  // address stack slot.
   if (depth == EXTRA_CALL_FRAME) {
     if (FLAG_enable_embedded_constant_pool) {
       constant_pool = reinterpret_cast<Address*>(
@@ -222,6 +222,7 @@ IC::IC(FrameDepth depth, Isolate* isolate, FeedbackNexus* nexus)
     constant_pool_address_ = constant_pool;
   }
   pc_address_ = StackFrame::ResolveReturnAddressLocation(pc_address);
+
   DCHECK_NOT_NULL(nexus);
   kind_ = nexus->kind();
   state_ = nexus->StateFromFeedback();
@@ -248,6 +249,7 @@ JSFunction* IC::GetHostFunction() const {
   // corresponding to the frame.
   StackFrameIterator it(isolate());
   while (it.frame()->fp() != this->fp()) it.Advance();
+  if (!it.frame()->is_java_script()) return nullptr;
   JavaScriptFrame* frame = JavaScriptFrame::cast(it.frame());
   // Find the function on the stack and both the active code for the
   // function and the original code.
@@ -356,6 +358,7 @@ MaybeHandle<Object> IC::ReferenceError(Handle<Name> name) {
 // static
 void IC::OnFeedbackChanged(Isolate* isolate, FeedbackVector* vector,
                            JSFunction* host_function) {
+  if (!host_function) return;
   if (FLAG_trace_opt_verbose) {
     // TODO(leszeks): The host function is only needed for this print, we could
     // remove it as a parameter if we're of with removing this trace (or only
@@ -2458,6 +2461,16 @@ RUNTIME_FUNCTION(Runtime_KeyedLoadIC_Miss) {
   KeyedLoadIC ic(isolate, &nexus);
   ic.UpdateState(receiver, key);
   RETURN_RESULT_OR_FAILURE(isolate, ic.Load(receiver, key));
+}
+
+RUNTIME_FUNCTION(Runtime_NewProxyFeedbackVector) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  Handle<SharedFunctionInfo> sfi(isolate->heap()->proxy_shared_function_info());
+
+  Handle<FeedbackVector> feedback_vector = FeedbackVector::New(isolate, sfi);
+
+  return *feedback_vector;
 }
 
 // Used from ic-<arch>.cc.

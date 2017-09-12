@@ -20,6 +20,7 @@
 #include "src/heap-symbols.h"
 #include "src/objects.h"
 #include "src/objects/hash-table.h"
+#include "src/objects/shared-function-info.h"
 #include "src/objects/string-table.h"
 #include "src/visitors.h"
 
@@ -231,7 +232,8 @@ using v8::MemoryPressureLevel;
   V(TemplateList, message_listeners, MessageListeners)                         \
   /* JS Entries */                                                             \
   V(Code, js_entry_code, JsEntryCode)                                          \
-  V(Code, js_construct_entry_code, JsConstructEntryCode)
+  V(Code, js_construct_entry_code, JsConstructEntryCode)                       \
+  V(SharedFunctionInfo, proxy_shared_function_info, ProxySharedFunctionInfo)
 
 // Entries in this list are limited to Smis and are not visited during GC.
 #define SMI_ROOT_LIST(V)                                                       \
@@ -255,7 +257,6 @@ using v8::MemoryPressureLevel;
   STRONG_ROOT_LIST(V) \
   SMI_ROOT_LIST(V)    \
   V(StringTable, string_table, StringTable)
-
 
 // Heap roots that are known to be immortal immovable, for which we can safely
 // skip write barriers. This list is not complete and has omissions.
@@ -2449,6 +2450,7 @@ class Heap {
   friend class Scavenger;
   friend class StoreBuffer;
   friend class heap::TestMemoryAllocatorScope;
+  friend class SetupIsolateDelegate;
 
   // The allocator interface.
   friend class Factory;

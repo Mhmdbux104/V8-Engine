@@ -1665,6 +1665,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                                         Label* definitely_no_elements,
                                         Label* possibly_elements);
 
+  void CheckStackOverflow(Node* context, Label* success);
+
  private:
   friend class CodeStubArguments;
 

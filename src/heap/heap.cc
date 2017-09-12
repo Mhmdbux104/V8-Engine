@@ -2619,6 +2619,8 @@ bool Heap::RootCanBeWrittenAfterInitialization(Heap::RootListIndex root_index) {
 #define SMI_ENTRY(type, name, Name) case k##Name##RootIndex:
       SMI_ROOT_LIST(SMI_ENTRY)
 #undef SMI_ENTRY
+    // Proxy shared function info
+    case kProxySharedFunctionInfoRootIndex:
     // String table
     case kStringTableRootIndex:
       return true;

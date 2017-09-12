@@ -1082,6 +1082,17 @@ MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
                     NewTypeError(MessageTemplate::kProxyRevoked, trap_name),
                     Object);
   }
+
+  Handle<FeedbackVector> fv;
+  Handle<Object> maybe_fv(proxy->feedback_vector(), isolate);
+  if (!maybe_fv->IsFeedbackVector()) {
+    fv = Handle<FeedbackVector>(FeedbackVector::cast(
+        Runtime_NewProxyFeedbackVector(0, nullptr, isolate)));
+    proxy->set_feedback_vector(Object::cast(*fv));
+  } else {
+    fv = Handle<FeedbackVector>(FeedbackVector::cast(*maybe_fv));
+  }
+
   // 5. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Handle<JSReceiver> target(proxy->target(), isolate);
   // 6. Let trap be ? GetMethod(handler, "get").
@@ -1089,6 +1100,7 @@ MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, trap,
       Object::GetMethod(Handle<JSReceiver>::cast(handler), trap_name), Object);
+
   // 7. If trap is undefined, then
   if (trap->IsUndefined(isolate)) {
     // 7.a Return target.[[Get]](P, Receiver).
@@ -1098,6 +1110,7 @@ MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
     *was_found = it.IsFound();
     return result;
   }
+
   // 8. Let trapResult be ? Call(trap, handler, «target, P, Receiver»).
   Handle<Object> trap_result;
   Handle<Object> args[] = {target, name, receiver};
@@ -1105,11 +1118,10 @@ MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
       isolate, trap_result,
       Execution::Call(isolate, trap, handler, arraysize(args), args), Object);
 
-  MaybeHandle<Object> result =
-      JSProxy::CheckGetSetTrapResult(isolate, name, target, trap_result, kGet);
-  if (result.is_null()) {
-    return result;
-  }
+  RETURN_ON_EXCEPTION(
+      isolate,
+      JSProxy::CheckGetSetTrapResult(isolate, name, target, trap_result, kGet),
+      Object);
 
   // 11. Return trap_result
   return trap_result;
@@ -1144,9 +1156,9 @@ MaybeHandle<Object> JSProxy::CheckGetSetTrapResult(Isolate* isolate,
                          target_desc.value(), trap_result),
             Object);
       } else {
-        isolate->Throw(*isolate->factory()->NewTypeError(
-            MessageTemplate::kProxySetFrozenData, name));
-        return MaybeHandle<Object>();
+        THROW_NEW_ERROR(
+            isolate, NewTypeError(MessageTemplate::kProxySetFrozenData, name),
+            Object);
       }
     }
     // 10.b. If IsAccessorDescriptor(targetDesc) and targetDesc.[[Configurable]]
@@ -1170,9 +1182,10 @@ MaybeHandle<Object> JSProxy::CheckGetSetTrapResult(Isolate* isolate,
                          name, trap_result),
             Object);
       } else {
-        isolate->Throw(*isolate->factory()->NewTypeError(
-            MessageTemplate::kProxySetFrozenAccessor, name));
-        return MaybeHandle<Object>();
+        THROW_NEW_ERROR(
+            isolate,
+            NewTypeError(MessageTemplate::kProxySetFrozenAccessor, name),
+            Object);
       }
     }
   }
@@ -5633,8 +5646,14 @@ MaybeHandle<JSProxy> JSProxy::New(Isolate* isolate, Handle<Object> target,
                     NewTypeError(MessageTemplate::kProxyHandlerOrTargetRevoked),
                     JSProxy);
   }
-  return isolate->factory()->NewJSProxy(Handle<JSReceiver>::cast(target),
-                                        Handle<JSReceiver>::cast(handler));
+
+  Handle<JSProxy> proxy = isolate->factory()->NewJSProxy(
+      Handle<JSReceiver>::cast(target), Handle<JSReceiver>::cast(handler));
+
+  Handle<SharedFunctionInfo> sfi(isolate->heap()->proxy_shared_function_info());
+  Handle<FeedbackVector> feedback_vector = FeedbackVector::New(isolate, sfi);
+  proxy->set_feedback_vector(Object::cast(*feedback_vector));
+  return proxy;
 }
 
 
@@ -5741,6 +5760,22 @@ Maybe<PropertyAttributes> JSProxy::GetPropertyAttributes(LookupIterator* it) {
   return Just(desc.ToAttributes());
 }
 
+// static
+Handle<SharedFunctionInfo> JSProxy::InitializeProxySfi(Isolate* isolate) {
+  StaticFeedbackVectorSpec spec;
+  for (int i = 0; i < static_cast<int>(JSProxy::TrapKind::kTrapsCount); ++i) {
+    FeedbackSlot slot = spec.AddLoadICSlot();
+    CHECK_EQ(SlotForTrapKind(static_cast<TrapKind>(i)), slot);
+  }
+  Handle<FeedbackMetadata> feedback_metadata =
+      FeedbackMetadata::New(isolate, &spec);
+  Factory* factory = isolate->factory();
+  Handle<SharedFunctionInfo> sfi = factory->NewSharedFunctionInfo(
+      factory->empty_string(), BUILTIN_CODE(isolate, Illegal), false);
+  sfi->set_feedback_metadata(*feedback_metadata);
+
+  return sfi;
+}
 
 void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
   DCHECK(object->map()->GetInObjectProperties() ==
