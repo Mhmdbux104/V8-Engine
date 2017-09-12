@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "261d715d_2047f16a",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-12T16:59:16Z",
+      "side": 1,
+      "message": "Reformatted this a bit more, with a GotoIf and then a Branch. So all branching is at the top now.",
+      "parentUuid": "885b25bc_940da1c6",
+      "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccb75366_3245d577",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-09-12T09:05:05Z",
       "side": 1,
       "message": "Why not just actually negate (subtract from 0). This should be faster for non-optimized code and generate a lot less code. Can be done as a followup if you prefer, but please add a TODO.",
+      "range": {
+        "startLine": 1234,
+        "startChar": 19,
+        "endLine": 1234,
+        "endChar": 25
+      },
+      "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a31674_72fc47b3",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-12T16:59:16Z",
+      "side": 1,
+      "message": "Subtraction from zero fails to get the right answer for at least some negative zero tests. This could be lowered more directly so some negation operation, but it\u0027s not subtraction from zero.",
+      "parentUuid": "ccb75366_3245d577",
       "range": {
         "startLine": 1234,
         "startChar": 19,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "811397a4_a0fcd3c2",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-12T16:59:16Z",
+      "side": 1,
+      "message": "Same here as above.",
+      "parentUuid": "c0dbb1ec_b5f4ad59",
+      "range": {
+        "startLine": 1247,
+        "startChar": 8,
+        "endLine": 1247,
+        "endChar": 19
+      },
+      "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1eaa192a_5af1c002",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b27eef_2e0a18e2",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-12T16:59:16Z",
+      "side": 1,
+      "message": "I like it. As noted, this further simplifies control flow in this code.",
+      "parentUuid": "1eaa192a_5af1c002",
+      "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -102,6 +186,30 @@
       "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5368fa08_826e281e",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-12T16:59:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488b509d_7b773248",
+      "range": {
+        "startLine": 1292,
+        "startChar": 17,
+        "endLine": 1292,
+        "endChar": 27
+      },
+      "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
