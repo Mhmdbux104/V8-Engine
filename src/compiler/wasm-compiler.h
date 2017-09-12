@@ -13,6 +13,7 @@
 #include "src/compiler.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/wasm/function-body-decoder.h"
+#include "src/wasm/wasm-code.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-opcodes.h"
 #include "src/wasm/wasm-result.h"
@@ -65,11 +66,11 @@ struct ModuleEnv {
   // Normally, these signature maps correspond to the signature maps in the
   // function tables stored in the {module}.
   const std::vector<wasm::SignatureMap*> signature_maps;
-  // Contains the code objects to call for each indirect call.
-  // (the same length as module.functions)
-  const std::vector<Handle<Code>> function_code;
+  // Contains the start address of immutable jit-ed code to call for each
+  // indirect call. (the same length as module.functions)
+  const std::vector<Address> function_code;
   // If the default code is not a null handle, always use it for direct calls.
-  const Handle<Code> default_function_code;
+  const Address default_function_code;
   // Address of the start of memory.
   const uintptr_t mem_start;
   // Size of memory in bytes.
@@ -100,9 +101,9 @@ class WasmCompilationUnit final {
   int func_index() const { return func_index_; }
 
   void ExecuteCompilation();
-  MaybeHandle<Code> FinishCompilation(wasm::ErrorThrower* thrower);
+  wasm::WasmCode* FinishCompilation(wasm::ErrorThrower* thrower);
 
-  static MaybeHandle<Code> CompileWasmFunction(
+  static wasm::WasmCode* CompileWasmFunction(
       wasm::ErrorThrower* thrower, Isolate* isolate,
       const wasm::ModuleWireBytes& wire_bytes, ModuleEnv* env,
       const wasm::WasmFunction* function);
@@ -142,22 +143,21 @@ class WasmCompilationUnit final {
 // The global_js_imports_table is a global handle to a fixed array of target
 // JSReceiver with the lifetime tied to the module. We store it's location (non
 // GCable) in the generated code so that it can reside outside of GCed heap.
-Handle<Code> CompileWasmToJSWrapper(Isolate* isolate, Handle<JSReceiver> target,
-                                    wasm::FunctionSig* sig, uint32_t index,
-                                    Handle<String> module_name,
-                                    MaybeHandle<String> import_name,
-                                    wasm::ModuleOrigin origin,
-                                    Handle<FixedArray> global_js_imports_table);
+wasm::WasmCode* CompileWasmToJSWrapper(
+    Isolate* isolate, Handle<JSReceiver> target, wasm::FunctionSig* sig,
+    uint32_t index, Handle<String> module_name, MaybeHandle<String> import_name,
+    wasm::ModuleOrigin origin, Handle<FixedArray> global_js_imports_table);
 
 // Wraps a given wasm code object, producing a code object.
 Handle<Code> CompileJSToWasmWrapper(Isolate* isolate, wasm::WasmModule* module,
-                                    Handle<Code> wasm_code, uint32_t index);
+                                    const wasm::WasmCode* wasm_code,
+                                    uint32_t index);
 
 // Compiles a stub that redirects a call to a wasm function to the wasm
 // interpreter. It's ABI compatible with the compiled wasm function.
-Handle<Code> CompileWasmInterpreterEntry(Isolate* isolate, uint32_t func_index,
-                                         wasm::FunctionSig* sig,
-                                         Handle<WasmInstanceObject> instance);
+wasm::WasmCode* CompileWasmInterpreterEntry(
+    Isolate* isolate, uint32_t func_index, wasm::FunctionSig* sig,
+    Handle<WasmInstanceObject> instance);
 
 enum CWasmEntryParameters {
   kCodeObject,
@@ -265,7 +265,7 @@ class WasmGraphBuilder {
   Node* CallIndirect(uint32_t index, Node** args, Node*** rets,
                      wasm::WasmCodePosition position);
 
-  void BuildJSToWasmWrapper(Handle<Code> wasm_code);
+  void BuildJSToWasmWrapper(const wasm::WasmCode* wasm_code);
   bool BuildWasmToJSWrapper(Handle<JSReceiver> target,
                             Handle<FixedArray> global_js_imports_table,
                             int index);

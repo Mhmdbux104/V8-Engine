@@ -133,22 +133,21 @@ class ModuleCompiler {
 
   void RestartCompilationTasks();
 
-  size_t FinishCompilationUnits(std::vector<Handle<Code>>& results,
+  size_t FinishCompilationUnits(std::vector<WasmCode*>* results,
                                 ErrorThrower* thrower);
 
   void SetFinisherIsRunning(bool value);
 
-  MaybeHandle<Code> FinishCompilationUnit(ErrorThrower* thrower,
-                                          int* func_index);
+  wasm::WasmCode* FinishCompilationUnit(ErrorThrower* thrower, int* func_index);
 
   void CompileInParallel(const ModuleWireBytes& wire_bytes,
                          compiler::ModuleEnv* module_env,
-                         std::vector<Handle<Code>>& results,
+                         std::vector<WasmCode*>* results,
                          ErrorThrower* thrower);
 
   void CompileSequentially(const ModuleWireBytes& wire_bytes,
                            compiler::ModuleEnv* module_env,
-                           std::vector<Handle<Code>>& results,
+                           std::vector<WasmCode*>* results,
                            ErrorThrower* thrower);
 
   void ValidateSequentially(const ModuleWireBytes& wire_bytes,
@@ -190,7 +189,7 @@ class JSToWasmWrapperCache {
  public:
   Handle<Code> CloneOrCompileJSToWasmWrapper(Isolate* isolate,
                                              wasm::WasmModule* module,
-                                             Handle<Code> wasm_code,
+                                             const WasmCode* wasm_code,
                                              uint32_t index);
 
  private:
@@ -281,7 +280,7 @@ class InstanceBuilder {
   // Process the imports, including functions, tables, globals, and memory, in
   // order, loading them from the {ffi_} object. Returns the number of imported
   // functions.
-  int ProcessImports(Handle<FixedArray> code_table,
+  int ProcessImports(std::vector<WasmCode*>* code_table,
                      Handle<WasmInstanceObject> instance);
 
   template <typename T>
@@ -303,7 +302,7 @@ class InstanceBuilder {
   void InitializeTables(Handle<WasmInstanceObject> instance,
                         CodeSpecialization* code_specialization);
 
-  void LoadTableSegments(Handle<FixedArray> code_table,
+  void LoadTableSegments(std::vector<WasmCode*>* code_table,
                          Handle<WasmInstanceObject> instance);
 };
 
@@ -351,7 +350,7 @@ class AsyncCompileJob {
   std::vector<DeferredHandles*> deferred_handles_;
   Handle<WasmModuleObject> module_object_;
   Handle<WasmCompiledModule> compiled_module_;
-  Handle<FixedArray> code_table_;
+  std::vector<WasmCode*> code_table_;
   Handle<FixedArray> export_wrappers_;
   size_t outstanding_units_ = 0;
   std::unique_ptr<CompileStep> step_;

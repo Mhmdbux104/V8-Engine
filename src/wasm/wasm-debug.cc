@@ -140,27 +140,21 @@ class InterpreterHandle {
     DisallowHeapAllocation no_gc;
     WasmCompiledModule* compiled_module =
         debug_info->wasm_instance()->compiled_module();
-    return compiled_module->has_embedded_mem_size()
-               ? compiled_module->embedded_mem_size()
-               : 0;
+    return compiled_module->spec_data()->embedded_mem_size;
   }
 
   static byte* GetMemStart(WasmDebugInfo* debug_info) {
     DisallowHeapAllocation no_gc;
     WasmCompiledModule* compiled_module =
         debug_info->wasm_instance()->compiled_module();
-    return reinterpret_cast<byte*>(compiled_module->has_embedded_mem_start()
-                                       ? compiled_module->embedded_mem_start()
-                                       : 0);
+    return compiled_module->spec_data()->embedded_mem_start;
   }
 
   static byte* GetGlobalsStart(WasmDebugInfo* debug_info) {
     DisallowHeapAllocation no_gc;
     WasmCompiledModule* compiled_module =
         debug_info->wasm_instance()->compiled_module();
-    return reinterpret_cast<byte*>(compiled_module->has_globals_start()
-                                       ? compiled_module->globals_start()
-                                       : 0);
+    return compiled_module->spec_data()->globals_start;
   }
 
  public:
@@ -608,18 +602,29 @@ Handle<FixedArray> GetOrCreateInterpretedFunctions(
   return new_arr;
 }
 
-using CodeRelocationMap = IdentityMap<Handle<Code>, FreeStoreAllocationPolicy>;
+using CodeRelocationMap = std::map<Address, Address>;
 
-void RedirectCallsitesInCode(Code* code, CodeRelocationMap& map) {
+void RedirectCallsitesInCode(Isolate* isolate, const wasm::WasmCode* code,
+                             CodeRelocationMap& map) {
   DisallowHeapAllocation no_gc;
-  for (RelocIterator it(code, RelocInfo::kCodeTargetMask); !it.done();
-       it.next()) {
-    DCHECK(RelocInfo::IsCodeTarget(it.rinfo()->rmode()));
-    Code* target = Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
-    Handle<Code>* new_target = map.Find(target);
-    if (!new_target) continue;
-    it.rinfo()->set_target_address(code->GetIsolate(),
-                                   (*new_target)->instruction_start());
+  for (RelocIterator it(*code, RelocInfo::ModeMask(RelocInfo::WASM_CALL));
+       !it.done(); it.next()) {
+    Address target = it.rinfo()->wasm_target_address();
+    auto new_target = map.find(target);
+    if (new_target == map.end()) continue;
+    it.rinfo()->set_wasm_target_address(isolate, new_target->second);
+  }
+}
+
+void RedirectCallsitesInCode(Isolate* isolate, Code* code,
+                             CodeRelocationMap& map) {
+  DisallowHeapAllocation no_gc;
+  for (RelocIterator it(code, RelocInfo::ModeMask(RelocInfo::WASM_CALL));
+       !it.done(); it.next()) {
+    Address target = it.rinfo()->wasm_target_address();
+    auto new_target = map.find(target);
+    if (new_target == map.end()) continue;
+    it.rinfo()->set_wasm_target_address(isolate, new_target->second);
   }
 }
 
@@ -627,9 +632,13 @@ void RedirectCallsitesInInstance(Isolate* isolate, WasmInstanceObject* instance,
                                  CodeRelocationMap& map) {
   DisallowHeapAllocation no_gc;
   // Redirect all calls in wasm functions.
-  FixedArray* code_table = instance->compiled_module()->ptr_to_code_table();
-  for (int i = 0, e = GetNumFunctions(instance); i < e; ++i) {
-    RedirectCallsitesInCode(Code::cast(code_table->get(i)), map);
+  std::vector<wasm::WasmCode*>& code_table =
+      instance->compiled_module()->spec_data()->code_table;
+  for (size_t
+           i = instance->compiled_module()->spec_data()->num_imported_functions,
+           e = GetNumFunctions(instance);
+       i < e; ++i) {
+    RedirectCallsitesInCode(isolate, code_table[i], map);
   }
   // TODO(6668): Find instances that imported our code and also patch those.
 
@@ -640,7 +649,7 @@ void RedirectCallsitesInInstance(Isolate* isolate, WasmInstanceObject* instance,
     WeakCell* weak_function = WeakCell::cast(weak_exported_functions->get(i));
     if (weak_function->cleared()) continue;
     Code* code = JSFunction::cast(weak_function->value())->code();
-    RedirectCallsitesInCode(code, map);
+    RedirectCallsitesInCode(isolate, code, map);
   }
 }
 
@@ -704,23 +713,27 @@ void WasmDebugInfo::RedirectToInterpreter(Handle<WasmDebugInfo> debug_info,
   Handle<FixedArray> interpreted_functions =
       GetOrCreateInterpretedFunctions(isolate, debug_info);
   Handle<WasmInstanceObject> instance(debug_info->wasm_instance(), isolate);
-  Handle<FixedArray> code_table = instance->compiled_module()->code_table();
-  CodeRelocationMap code_to_relocate(isolate->heap());
+  std::vector<wasm::WasmCode*>& code_table =
+      instance->compiled_module()->spec_data()->code_table;
+  CodeRelocationMap code_to_relocate;
   for (int func_index : func_indexes) {
     DCHECK_LE(0, func_index);
     DCHECK_GT(debug_info->wasm_instance()->module()->functions.size(),
               func_index);
     if (!interpreted_functions->get(func_index)->IsUndefined(isolate)) continue;
 
-    Handle<Code> new_code = compiler::CompileWasmInterpreterEntry(
+    const wasm::WasmCode* new_code = compiler::CompileWasmInterpreterEntry(
         isolate, func_index,
         instance->compiled_module()->module()->functions[func_index].sig,
         instance);
 
-    Code* old_code = Code::cast(code_table->get(func_index));
-    interpreted_functions->set(func_index, *new_code);
-    DCHECK_NULL(code_to_relocate.Find(old_code));
-    code_to_relocate.Set(old_code, new_code);
+    const wasm::WasmCode* old_code = code_table[func_index];
+    interpreted_functions->set(
+        func_index,
+        *isolate->factory()->NewForeign(new_code->instructions().start()));
+    DCHECK_EQ(0, code_to_relocate.count(old_code->instructions().start()));
+    code_to_relocate.insert(std::make_pair(old_code->instructions().start(),
+                                           new_code->instructions().start()));
   }
   RedirectCallsitesInInstance(isolate, *instance, code_to_relocate);
 }

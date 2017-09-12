@@ -14,6 +14,7 @@
 #include "src/parsing/preparse-data.h"
 
 #include "src/wasm/signature-map.h"
+#include "src/wasm/wasm-code.h"
 #include "src/wasm/wasm-opcodes.h"
 
 namespace v8 {
@@ -345,14 +346,14 @@ void DetachWebAssemblyMemoryBuffer(Isolate* isolate,
 WasmFunction* GetWasmFunctionForExport(Isolate* isolate, Handle<Object> target);
 
 // {export_wrapper} is known to be an export.
-Handle<Code> UnwrapExportWrapper(Handle<JSFunction> export_wrapper);
+Address UnwrapExportWrapper(Handle<JSFunction> export_wrapper);
 
 void TableSet(ErrorThrower* thrower, Isolate* isolate,
               Handle<WasmTableObject> table, int64_t index,
               Handle<JSFunction> function);
 
 void UpdateDispatchTables(Isolate* isolate, Handle<FixedArray> dispatch_tables,
-                          int index, WasmFunction* function, Handle<Code> code);
+                          int index, WasmFunction* function, Foreign* code);
 
 //============================================================================
 //== Compilation and instantiation ===========================================
@@ -396,7 +397,7 @@ inline bool EnableGuardRegions() {
 }
 
 void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
-                                            Handle<FixedArray> code_table);
+                                            std::vector<Code*>* code_table);
 
 // Triggered by the WasmCompileLazy builtin.
 // Walks the stack (top three frames) to determine the wasm instance involved
@@ -407,7 +408,7 @@ void UnpackAndRegisterProtectedInstructions(Isolate* isolate,
 // an error occurred. In the latter case, a pending exception has been set,
 // which will be triggered when returning from the runtime function, i.e. the
 // Illegal builtin will never be called.
-Handle<Code> CompileLazy(Isolate* isolate);
+Address CompileLazy(Isolate* isolate);
 
 // This class orchestrates the lazy compilation of wasm functions. It is
 // triggered by the WasmCompileLazy builtin.
@@ -420,9 +421,12 @@ class LazyCompilationOrchestrator {
   void CompileFunction(Isolate*, Handle<WasmInstanceObject>, int func_index);
 
  public:
-  Handle<Code> CompileLazy(Isolate*, Handle<WasmInstanceObject>,
-                           Handle<Code> caller, int call_offset,
-                           int exported_func_index, bool patch_caller);
+  wasm::WasmCode* CompileLazy(Isolate*, Handle<WasmInstanceObject>,
+                              Handle<Code> js_to_wasm_caller, int call_offset,
+                              int exported_func_index);
+  wasm::WasmCode* CompileLazy(Isolate*, Handle<WasmInstanceObject>,
+                              const WasmCode* wasm_caller, int call_offset,
+                              int exported_func_index, bool patch_caller);
 };
 
 const char* ExternalKindName(WasmExternalKind);

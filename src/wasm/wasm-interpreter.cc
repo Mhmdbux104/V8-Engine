@@ -630,15 +630,10 @@ inline int32_t ExecuteGrowMemory(uint32_t delta_pages,
   // object's view.
   uint32_t cached_size = mem_info->mem_size;
   byte* cached_start = mem_info->mem_start;
-  uint32_t instance_size =
-      instance->compiled_module()->has_embedded_mem_size()
-          ? instance->compiled_module()->embedded_mem_size()
-          : 0;
+  size_t instance_size =
+      instance->compiled_module()->spec_data()->embedded_mem_size;
   byte* instance_start =
-      instance->compiled_module()->has_embedded_mem_start()
-          ? reinterpret_cast<byte*>(
-                instance->compiled_module()->embedded_mem_start())
-          : nullptr;
+      instance->compiled_module()->spec_data()->embedded_mem_start;
   CHECK_EQ(cached_size, instance_size);
   CHECK_EQ(cached_start, instance_start);
 #endif
@@ -1009,11 +1004,12 @@ class CodeMap {
                           : MaybeHandle<WasmInstanceObject>();
   }
 
-  Code* GetImportedFunction(uint32_t function_index) {
+  Address GetImportedFunction(uint32_t function_index) {
     DCHECK(has_instance());
     DCHECK_GT(module_->num_imported_functions, function_index);
-    FixedArray* code_table = instance()->compiled_module()->ptr_to_code_table();
-    return Code::cast(code_table->get(static_cast<int>(function_index)));
+    std::vector<Address>& imports =
+        instance()->compiled_module()->spec_data()->imports;
+    return imports[function_index];
   }
 
   InterpreterCode* GetCode(const WasmFunction* function) {
@@ -2162,8 +2158,7 @@ class ThreadImpl {
     return {ExternalCallResult::EXTERNAL_RETURNED};
   }
 
-  ExternalCallResult CallExternalWasmFunction(Isolate* isolate,
-                                              Handle<Code> code,
+  ExternalCallResult CallExternalWasmFunction(Isolate* isolate, Address code,
                                               FunctionSig* sig) {
     Handle<WasmDebugInfo> debug_info(codemap()->instance()->debug_info(),
                                      isolate);
@@ -2214,7 +2209,8 @@ class ThreadImpl {
     DCHECK(!arg_buffer_obj->IsHeapObject());
 
     Handle<Object> args[compiler::CWasmEntryParameters::kNumParameters];
-    args[compiler::CWasmEntryParameters::kCodeObject] = code;
+    args[compiler::CWasmEntryParameters::kCodeObject] =
+        isolate->factory()->NewForeign(code);
     args[compiler::CWasmEntryParameters::kArgumentsBuffer] = arg_buffer_obj;
 
     Handle<Object> receiver = isolate->factory()->undefined_value();
@@ -2248,26 +2244,20 @@ class ThreadImpl {
     return {ExternalCallResult::EXTERNAL_RETURNED};
   }
 
-  ExternalCallResult CallCodeObject(Isolate* isolate, Handle<Code> code,
-                                    FunctionSig* signature) {
+  ExternalCallResult CallWasmCode(Isolate* isolate, Address code,
+                                  FunctionSig* signature) {
     DCHECK(AllowHandleAllocation::IsAllowed());
     DCHECK(AllowHeapAllocation::IsAllowed());
 
-    if (code->kind() == Code::WASM_FUNCTION) {
-      FixedArray* deopt_data = code->deoptimization_data();
-      DCHECK_EQ(2, deopt_data->length());
-      WasmInstanceObject* target_instance =
-          WasmInstanceObject::cast(WeakCell::cast(deopt_data->get(0))->value());
-      if (target_instance != codemap()->instance()) {
-        return CallExternalWasmFunction(isolate, code, signature);
-      }
-      int target_func_idx = Smi::ToInt(deopt_data->get(1));
-      DCHECK_LE(0, target_func_idx);
-      return {ExternalCallResult::INTERNAL,
-              codemap()->GetCode(target_func_idx)};
+    std::pair<SpecializationData*, const WasmCode*> data =
+        wasm::WasmHeap::Instance()->GetDeoptData(code);
+    WasmInstanceObject* target_instance =
+        *(data.first->js_compiled_module->owning_instance());
+    if (target_instance != codemap()->instance()) {
+      return CallExternalWasmFunction(isolate, code, signature);
     }
-
-    return CallExternalJSFunction(isolate, code, signature);
+    return {ExternalCallResult::INTERNAL,
+            codemap()->GetCode(data.second->index)};
   }
 
   ExternalCallResult CallImportedFunction(uint32_t function_index) {
@@ -2276,17 +2266,19 @@ class ThreadImpl {
     Isolate* isolate = codemap()->instance()->GetIsolate();
     HandleScope handle_scope(isolate);
 
-    Handle<Code> target(codemap()->GetImportedFunction(function_index),
-                        isolate);
-    return CallCodeObject(isolate, target,
-                          codemap()->module()->functions[function_index].sig);
+    Address target = codemap()->GetImportedFunction(function_index);
+    return CallWasmCode(isolate, target,
+                        codemap()->module()->functions[function_index].sig);
   }
 
   ExternalCallResult CallIndirectFunction(uint32_t table_index,
                                           uint32_t entry_index,
                                           uint32_t sig_index) {
-    if (!codemap()->has_instance() ||
-        !codemap()->instance()->compiled_module()->has_function_tables()) {
+    if (!codemap()->has_instance() || codemap()
+                                          ->instance()
+                                          ->compiled_module()
+                                          ->spec_data()
+                                          ->function_tables.empty()) {
       // No instance. Rely on the information stored in the WasmModule.
       // TODO(wasm): This is only needed for testing. Refactor testing to use
       // the same paths as production.
@@ -2312,7 +2304,7 @@ class ThreadImpl {
         codemap()->instance()->compiled_module();
     Isolate* isolate = compiled_module->GetIsolate();
 
-    Code* target;
+    Address target = nullptr;
     {
       DisallowHeapAllocation no_gc;
       // Get function to be called directly from the live instance to see latest
@@ -2326,16 +2318,17 @@ class ThreadImpl {
       uint32_t canonical_sig_index = table->map.Find(sig);
 
       // Check signature.
-      FixedArray* sig_tables = compiled_module->ptr_to_signature_tables();
-      if (table_index >= static_cast<uint32_t>(sig_tables->length())) {
+      std::vector<GlobalHandleAddress>& sig_tables =
+          compiled_module->spec_data()->signature_tables;
+      if (table_index >= sig_tables.size()) {
         return {ExternalCallResult::INVALID_FUNC};
       }
       // Reconstitute the global handle to sig_table, and, further below,
       // to the function table, from the address stored in the
       // respective table of tables.
       int table_index_as_int = static_cast<int>(table_index);
-      Handle<FixedArray> sig_table(reinterpret_cast<FixedArray**>(
-          WasmCompiledModule::GetTableValue(sig_tables, table_index_as_int)));
+      Handle<FixedArray> sig_table(
+          reinterpret_cast<FixedArray**>(sig_tables[table_index_as_int]));
       if (entry_index >= static_cast<uint32_t>(sig_table->length())) {
         return {ExternalCallResult::INVALID_FUNC};
       }
@@ -2345,12 +2338,14 @@ class ThreadImpl {
       }
 
       // Get code object.
-      FixedArray* fun_tables = compiled_module->ptr_to_function_tables();
-      DCHECK_EQ(sig_tables->length(), fun_tables->length());
-      Handle<FixedArray> fun_table(reinterpret_cast<FixedArray**>(
-          WasmCompiledModule::GetTableValue(fun_tables, table_index_as_int)));
+      std::vector<GlobalHandleAddress>& fun_tables =
+          compiled_module->spec_data()->function_tables;
+      DCHECK_EQ(sig_tables.size(), fun_tables.size());
+      Handle<FixedArray> fun_table(
+          reinterpret_cast<FixedArray**>(fun_tables[table_index_as_int]));
       DCHECK_EQ(sig_table->length(), fun_table->length());
-      target = Code::cast(fun_table->get(static_cast<int>(entry_index)));
+      target = Foreign::cast(fun_table->get(static_cast<int>(entry_index)))
+                   ->foreign_address();
     }
 
     // Call the code object. Use a new HandleScope to avoid leaking /
@@ -2358,7 +2353,7 @@ class ThreadImpl {
     HandleScope handle_scope(isolate);
     FunctionSig* signature =
         &codemap()->module()->signatures[table_index][sig_index];
-    return CallCodeObject(isolate, handle(target, isolate), signature);
+    return CallWasmCode(isolate, target, signature);
   }
 
   inline Activation current_activation() {

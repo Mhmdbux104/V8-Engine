@@ -21,6 +21,7 @@
 #include "src/snapshot/snapshot.h"
 #include "src/v8.h"
 #include "src/vm-state-inl.h"
+#include "src/wasm/wasm-code.h"
 
 namespace v8 {
 namespace internal {
@@ -140,19 +141,37 @@ bool CodeRange::SetUp(size_t requested) {
   }
   Address aligned_base = ::RoundUp(base, MemoryChunk::kAlignment);
   size_t size = reservation.size() - (aligned_base - base) - reserved_area;
-  allocation_list_.emplace_back(aligned_base, size);
+  size_t wasm_size = ::RoundDown(size - size / 4, MemoryChunk::kAlignment);
+  wasm_start_ = ::RoundUp(aligned_base + size / 4, MemoryChunk::kAlignment);
+  wasm_end_ = wasm_start_ + wasm_size;
+  wasm_current_ = wasm_end_;
+
+  wasm::WasmHeap::Init(this);
+  allocation_list_.emplace_back(aligned_base, size / 4);
   current_allocation_block_index_ = 0;
 
   LOG(isolate_, NewEvent("CodeRange", reservation.address(), requested));
   virtual_memory_.TakeControl(&reservation);
+  if (!virtual_memory_.Commit(wasm_start_, wasm_size, true)) {
+    return false;
+  }
+
   return true;
+}
+
+Address CodeRange::AllocateWasmMemory(size_t size) {
+  Address new_current = wasm_current_ - size;
+  if (new_current < wasm_start_) return nullptr;
+
+  wasm_current_ = new_current;
+  printf("Allocated wasm code at address %p, size %zu\n", wasm_current_, size);
+  return wasm_current_;
 }
 
 bool CodeRange::CompareFreeBlockAddress(const FreeBlock& left,
                                         const FreeBlock& right) {
   return left.start < right.start;
 }
-
 
 bool CodeRange::GetNextAllocationBlock(size_t requested) {
   for (current_allocation_block_index_++;

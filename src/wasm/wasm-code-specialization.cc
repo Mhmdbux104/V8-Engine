@@ -42,12 +42,11 @@ int AdvanceSourcePositionTableIterator(SourcePositionTableIterator& iterator,
 
 class PatchDirectCallsHelper {
  public:
-  PatchDirectCallsHelper(WasmInstanceObject* instance, Code* code)
-      : source_pos_it(code->SourcePositionTable()), decoder(nullptr, nullptr) {
-    FixedArray* deopt_data = code->deoptimization_data();
-    DCHECK_EQ(2, deopt_data->length());
+  PatchDirectCallsHelper(WasmInstanceObject* instance, const WasmCode& code)
+      : source_pos_it(*reinterpret_cast<ByteArray**>(code.source_positions)),
+        decoder(nullptr, nullptr) {
+    uint32_t func_index = code.index;
     WasmCompiledModule* comp_mod = instance->compiled_module();
-    int func_index = Smi::ToInt(deopt_data->get(1));
     func_bytes = comp_mod->module_bytes()->GetChars() +
                  comp_mod->module()->functions[func_index].code.offset();
   }
@@ -57,19 +56,9 @@ class PatchDirectCallsHelper {
   const byte* func_bytes;
 };
 
-bool IsAtWasmDirectCallTarget(RelocIterator& it) {
-  DCHECK(RelocInfo::IsCodeTarget(it.rinfo()->rmode()));
-  Code* code = Code::GetCodeFromTargetAddress(it.rinfo()->target_address());
-  return code->kind() == Code::WASM_FUNCTION ||
-         code->kind() == Code::WASM_TO_JS_FUNCTION ||
-         code->kind() == Code::WASM_INTERPRETER_ENTRY ||
-         code->builtin_index() == Builtins::kIllegal ||
-         code->builtin_index() == Builtins::kWasmCompileLazy;
-}
-
 }  // namespace
 
-CodeSpecialization::CodeSpecialization(Isolate* isolate, Zone* zone) {}
+CodeSpecialization::CodeSpecialization(Isolate* isolate) : isolate_(isolate) {}
 
 CodeSpecialization::~CodeSpecialization() {}
 
@@ -112,11 +101,11 @@ bool CodeSpecialization::ApplyToWholeInstance(
     WasmInstanceObject* instance, ICacheFlushMode icache_flush_mode) {
   DisallowHeapAllocation no_gc;
   WasmCompiledModule* compiled_module = instance->compiled_module();
-  FixedArray* code_table = compiled_module->ptr_to_code_table();
+  std::vector<WasmCode*>& code_table = compiled_module->spec_data()->code_table;
   WasmModule* module = compiled_module->module();
   std::vector<WasmFunction>* wasm_functions =
       &compiled_module->module()->functions;
-  DCHECK_EQ(wasm_functions->size(), code_table->length());
+  DCHECK_EQ(wasm_functions->size(), code_table.size());
   DCHECK_EQ(compiled_module->export_wrappers()->length(),
             compiled_module->module()->num_exported_functions);
 
@@ -126,9 +115,9 @@ bool CodeSpecialization::ApplyToWholeInstance(
   // Patch all wasm functions.
   for (int num_wasm_functions = static_cast<int>(wasm_functions->size());
        func_index < num_wasm_functions; ++func_index) {
-    Code* wasm_function = Code::cast(code_table->get(func_index));
-    if (wasm_function->kind() != Code::WASM_FUNCTION) continue;
-    changed |= ApplyToWasmCode(wasm_function, icache_flush_mode);
+    const WasmCode* wasm_function = code_table[func_index];
+    //    if (wasm_function->kind() != Code::WASM_FUNCTION) continue;
+    changed |= ApplyToWasmCode(*wasm_function, icache_flush_mode);
   }
 
   // Patch all exported functions (if we shall relocate direct calls).
@@ -145,30 +134,26 @@ bool CodeSpecialization::ApplyToWholeInstance(
       DCHECK_EQ(Code::JS_TO_WASM_FUNCTION, export_wrapper->kind());
       // There must be exactly one call to WASM_FUNCTION or WASM_TO_JS_FUNCTION.
       for (RelocIterator it(export_wrapper,
-                            RelocInfo::ModeMask(RelocInfo::CODE_TARGET));
+                            RelocInfo::ModeMask(RelocInfo::WASM_CALL));
            ; it.next()) {
         DCHECK(!it.done());
-        // Ignore calls to other builtins like ToNumber.
-        if (!IsAtWasmDirectCallTarget(it)) continue;
-        Code* new_code = Code::cast(code_table->get(exp.index));
-        it.rinfo()->set_target_address(new_code->GetIsolate(),
-                                       new_code->instruction_start(),
-                                       UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
+        Address new_code = code_table[exp.index]->instructions().start();
+        it.rinfo()->set_wasm_target_address(isolate_, new_code,
+                                            SKIP_ICACHE_FLUSH);
         break;
       }
       changed = true;
       ++wrapper_index;
     }
-    DCHECK_EQ(code_table->length(), func_index);
+    DCHECK_EQ(code_table.size(), func_index);
     DCHECK_EQ(compiled_module->export_wrappers()->length(), wrapper_index);
   }
   return changed;
 }
 
-bool CodeSpecialization::ApplyToWasmCode(Code* code,
+bool CodeSpecialization::ApplyToWasmCode(const WasmCode& code,
                                          ICacheFlushMode icache_flush_mode) {
   DisallowHeapAllocation no_gc;
-  DCHECK_EQ(Code::WASM_FUNCTION, code->kind());
 
   bool reloc_mem_addr = old_mem_start != new_mem_start;
   bool reloc_mem_size = old_mem_size != new_mem_size;
@@ -185,7 +170,7 @@ bool CodeSpecialization::ApplyToWasmCode(Code* code,
   add_mode(reloc_mem_size, RelocInfo::WASM_MEMORY_SIZE_REFERENCE);
   add_mode(reloc_globals, RelocInfo::WASM_GLOBAL_REFERENCE);
   add_mode(patch_table_size, RelocInfo::WASM_FUNCTION_TABLE_SIZE_REFERENCE);
-  add_mode(reloc_direct_calls, RelocInfo::CODE_TARGET);
+  add_mode(reloc_direct_calls, RelocInfo::WASM_CALL);
   add_mode(reloc_pointers, RelocInfo::WASM_GLOBAL_HANDLE);
 
   std::unique_ptr<PatchDirectCallsHelper> patch_direct_calls_helper;
@@ -196,34 +181,30 @@ bool CodeSpecialization::ApplyToWasmCode(Code* code,
     switch (mode) {
       case RelocInfo::WASM_MEMORY_REFERENCE:
         DCHECK(reloc_mem_addr);
-        it.rinfo()->update_wasm_memory_reference(code->GetIsolate(),
-                                                 old_mem_start, new_mem_start,
-                                                 icache_flush_mode);
+        it.rinfo()->update_wasm_memory_reference(
+            isolate_, old_mem_start, new_mem_start, icache_flush_mode);
         changed = true;
         break;
       case RelocInfo::WASM_MEMORY_SIZE_REFERENCE:
         DCHECK(reloc_mem_size);
-        it.rinfo()->update_wasm_memory_size(code->GetIsolate(), old_mem_size,
+        it.rinfo()->update_wasm_memory_size(isolate_, old_mem_size,
                                             new_mem_size, icache_flush_mode);
         changed = true;
         break;
       case RelocInfo::WASM_GLOBAL_REFERENCE:
         DCHECK(reloc_globals);
         it.rinfo()->update_wasm_global_reference(
-            code->GetIsolate(), old_globals_start, new_globals_start,
-            icache_flush_mode);
+            isolate_, old_globals_start, new_globals_start, icache_flush_mode);
         changed = true;
         break;
-      case RelocInfo::CODE_TARGET: {
+      case RelocInfo::WASM_CALL: {
         DCHECK(reloc_direct_calls);
-        // Skip everything which is not a wasm call (stack checks, traps, ...).
-        if (!IsAtWasmDirectCallTarget(it)) continue;
         // Iterate simultaneously over the relocation information and the source
         // position table. For each call in the reloc info, move the source
         // position iterator forward to that position to find the byte offset of
         // the respective call. Then extract the call index from the module wire
         // bytes to find the new compiled function.
-        size_t offset = it.rinfo()->pc() - code->instruction_start();
+        size_t offset = it.rinfo()->pc() - code.instructions().start();
         if (!patch_direct_calls_helper) {
           patch_direct_calls_helper.reset(new PatchDirectCallsHelper(
               *relocate_direct_calls_instance, code));
@@ -233,13 +214,18 @@ bool CodeSpecialization::ApplyToWasmCode(Code* code,
         int called_func_index = ExtractDirectCallIndex(
             patch_direct_calls_helper->decoder,
             patch_direct_calls_helper->func_bytes + byte_pos);
-        FixedArray* code_table =
+        std::vector<WasmCode*>& code_table =
             relocate_direct_calls_instance->compiled_module()
-                ->ptr_to_code_table();
-        Code* new_code = Code::cast(code_table->get(called_func_index));
-        it.rinfo()->set_target_address(new_code->GetIsolate(),
-                                       new_code->instruction_start(),
-                                       UPDATE_WRITE_BARRIER, icache_flush_mode);
+                ->spec_data()
+                ->code_table;
+        const WasmCode* new_code = code_table[called_func_index];
+        Address new_address =
+            new_code ? new_code->instructions().start()
+                     : relocate_direct_calls_instance->compiled_module()
+                           ->spec_data()
+                           ->imports[called_func_index];
+        it.rinfo()->set_wasm_target_address(isolate_, new_address,
+                                            icache_flush_mode);
         changed = true;
       } break;
       case RelocInfo::WASM_GLOBAL_HANDLE: {
@@ -247,16 +233,15 @@ bool CodeSpecialization::ApplyToWasmCode(Code* code,
         Address old_ptr = it.rinfo()->global_handle();
         if (pointers_to_relocate.count(old_ptr) == 1) {
           Address new_ptr = pointers_to_relocate[old_ptr];
-          it.rinfo()->set_global_handle(code->GetIsolate(), new_ptr,
-                                        icache_flush_mode);
+          it.rinfo()->set_global_handle(isolate_, new_ptr, icache_flush_mode);
           changed = true;
         }
       } break;
       case RelocInfo::WASM_FUNCTION_TABLE_SIZE_REFERENCE:
         DCHECK(patch_table_size);
         it.rinfo()->update_wasm_function_table_size_reference(
-            code->GetIsolate(), old_function_table_size,
-            new_function_table_size, icache_flush_mode);
+            isolate_, old_function_table_size, new_function_table_size,
+            icache_flush_mode);
         changed = true;
         break;
       default:
