@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a506487d_b2feab1f",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-12T20:17:44Z",
+      "side": 1,
+      "message": "arg, this should be  IsEmptyObjectLiteral()..",
+      "revId": "c9928a2c7c0dec6eab8778f44b1f8381c3a1fae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
