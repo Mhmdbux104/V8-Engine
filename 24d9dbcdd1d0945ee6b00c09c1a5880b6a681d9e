@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e9992d21_438dc8fc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2236ad4_15a93edf",
+      "range": {
+        "startLine": 1844,
+        "startChar": 27,
+        "endLine": 1844,
+        "endChar": 28
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc563c0c_7dcd9a0b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 13
@@ -39,6 +63,24 @@
       "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5538c610_10affb69",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3247,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc563c0c_7dcd9a0b",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "76a1b60b_2bdcad3d",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "They are not standardized, because the proposal hasn\u0027t been standardized yet. On the other hand, this is the only way to create JS string constants in the V8. Hence I put them here.",
+      "parentUuid": "63154b94_de912712",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17304f13_96632f99",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 13
@@ -70,6 +130,30 @@
       "writtenOn": "2017-09-12T09:55:29Z",
       "side": 1,
       "message": "Please pass Vector by value.",
+      "range": {
+        "startLine": 543,
+        "startChar": 4,
+        "endLine": 543,
+        "endChar": 29
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2abb4a11_a1165121",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "Why is this any different that the argument ExceptionIndexOperand\u003c\u003e?. According to the Google C++ Style guide, a const reference is fine, and should be done to not cause an unnecessary (expensive) copy.",
+      "parentUuid": "17304f13_96632f99",
       "range": {
         "startLine": 543,
         "startChar": 4,
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "42545662_2678fa5f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "Ok. Fixed the problem by breaking this into two interface functions:\n\nCatchException() - Generates code to catch the thrown exception\n\nSetCaughtValue() - Generates code to get each value associated with the caught exception.",
+      "parentUuid": "16e10240_6c7e9e5b",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 43
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82c94e05_3a5187cf",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 13
@@ -116,6 +224,24 @@
       "writtenOn": "2017-09-12T09:55:29Z",
       "side": 1,
       "message": "This will not work. If {Push()} grows the underlying vector, all pointers you got previously are invalidated.\nMaybe just pass a single Value* pointing to the first pushed element? It can be accessed like an array inside the Catch method in the interface.",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c2437df_d4addaee",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "Good catch. I did not see this subtle interaction. I fixed this problem by calling CatchException() first, and then call SetCaughtException() with each pushed value, avoiding this problem.",
+      "parentUuid": "82c94e05_3a5187cf",
       "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "ec2fb8b3_87c2bdfc",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a78825_7b0b0b86",
+      "range": {
+        "startLine": 144,
+        "startChar": 68,
+        "endLine": 144,
+        "endChar": 72
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0689e3f4_84b42146",
         "filename": "src/wasm/function-body-decoder.cc",
         "patchSetId": 13
@@ -165,6 +315,30 @@
       "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039b4c84_ada1ad8e",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0689e3f4_84b42146",
+      "range": {
+        "startLine": 378,
+        "startChar": 4,
+        "endLine": 378,
+        "endChar": 16
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "ea4e03a8_1241d689",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "Actually, it is intended to be a conversion method. The fact that the signature is stored like a function signature is an implementation detail. In general, exceptions are not function signatures. We only used function signatures because code already existed. In particular, an exception does not have a return type.\n\nFor this reason, I\u0027m changing to \"ToFunctionSig()\".",
+      "parentUuid": "c96da0e3_4bedf89c",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 28
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3a0eaad_b015ca23",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 13
@@ -202,6 +400,24 @@
       "writtenOn": "2017-09-12T09:55:29Z",
       "side": 1,
       "message": "If you don\u0027t want to test the tracing itself, you should omit that. It adds significant overhead to the execution of the test, and is only needed to debug the test itself. If you need to do this, just call it the unittest binary with --trace-wasm-decoder.",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde1b4bf_681ffb4c",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-12T21:17:44Z",
+      "side": 1,
+      "message": "Your right. I should remove this. It was added to debug this when it was broken.\n\nHowever, if you look at what what FLAG_SCOPE does, it does the same thing, but restores its previous value so that you do not break other tests.\n\nRemoving.",
+      "parentUuid": "c3a0eaad_b015ca23",
       "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
