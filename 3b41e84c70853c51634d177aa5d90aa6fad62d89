@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fa425fe_186e958b",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-12T12:04:11Z",
+      "side": 1,
+      "message": "Is this short for beef? :O",
+      "range": {
+        "startLine": 99,
+        "startChar": 11,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "3b41e84c70853c51634d177aa5d90aa6fad62d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b230efa6_d6502482",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-12T12:04:11Z",
+      "side": 1,
+      "message": "Please leave this out of the CL.",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 45
+      },
+      "revId": "3b41e84c70853c51634d177aa5d90aa6fad62d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f10fcc4_4b467405",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-12T12:04:11Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of the HalfDigit constants?",
+      "revId": "3b41e84c70853c51634d177aa5d90aa6fad62d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22dc0c58_02d4d85d",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-12T12:04:11Z",
+      "side": 1,
+      "message": "I assume true means non-negative and false means negative? Please add a comment.",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "3b41e84c70853c51634d177aa5d90aa6fad62d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34fd9505_400dc97c",
+        "filename": "src/runtime/runtime-bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-12T12:04:11Z",
+      "side": 1,
+      "message": "We must also set the sign. (For a length of 0, maybe NewBigInt could do this directly.)",
+      "revId": "3b41e84c70853c51634d177aa5d90aa6fad62d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
