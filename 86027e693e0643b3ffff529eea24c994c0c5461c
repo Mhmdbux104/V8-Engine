@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c07b4336_e14e3486",
+        "filename": "src/debug/debug-scope-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-12T07:15:26Z",
+      "side": 1,
+      "message": "Could you add a brief comment about this case? Which functions don\u0027t have a context, and why?",
+      "revId": "86027e693e0643b3ffff529eea24c994c0c5461c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
