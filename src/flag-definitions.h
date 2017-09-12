@@ -215,7 +215,8 @@ DEFINE_IMPLICATION(es_staging, harmony)
     "constructor")                                                      \
   V(harmony_dynamic_import, "harmony dynamic import")                   \
   V(harmony_async_iteration, "harmony async iteration")                 \
-  V(harmony_promise_finally, "harmony Promise.prototype.finally")
+  V(harmony_promise_finally, "harmony Promise.prototype.finally")       \
+  V(harmony_optional_catch_binding, "allow omitting binding in catch blocks")
 
 // Features that are shipping (turned on by default, but internal flag remains).
 #define HARMONY_SHIPPING(V)                                              \
