@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "0816bf19_281dccd3",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-12T12:25:42Z",
+      "side": 1,
+      "message": "Now I\u0027m thinking you probably meant it the other way around.",
+      "parentUuid": "22dc0c58_02d4d85d",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "3b41e84c70853c51634d177aa5d90aa6fad62d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34fd9505_400dc97c",
         "filename": "src/runtime/runtime-bigint.cc",
         "patchSetId": 4
@@ -99,6 +123,24 @@
       "writtenOn": "2017-09-12T12:04:11Z",
       "side": 1,
       "message": "We must also set the sign. (For a length of 0, maybe NewBigInt could do this directly.)",
+      "revId": "3b41e84c70853c51634d177aa5d90aa6fad62d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "138f36c4_cd007734",
+        "filename": "src/runtime/runtime-bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-12T12:25:42Z",
+      "side": 1,
+      "message": "... in which case NewBigInt(0) doesn\u0027t need to anything else. Still, set_value should be changed to set the sign for a negative number and then negate the value before setting it as a digit. I understand this is a temporary function only but it\u0027s better if we can have tests involving negative numbers.",
+      "parentUuid": "34fd9505_400dc97c",
       "revId": "3b41e84c70853c51634d177aa5d90aa6fad62d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
