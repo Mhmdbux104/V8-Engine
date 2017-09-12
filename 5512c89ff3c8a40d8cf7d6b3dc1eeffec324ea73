@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a8111eb2_6b39b48b",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-12T03:46:31Z",
+      "side": 1,
+      "message": "Done. See PS3: https://chromium-review.googlesource.com/c/v8/v8/+/659097/2..3",
+      "parentUuid": "2ea36b4b_7b89661d",
+      "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea798e97_8784cb1a",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "407e7764_d5e97cc1",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-12T03:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea798e97_8784cb1a",
+      "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0668278f_273390b3",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-12T03:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2da72e0_7b4bfd68",
+      "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f59404b_1e4f325d",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2017-09-11T14:05:11Z",
       "side": 1,
       "message": "This can probably be simplified to just throw. ToInteger should canonicalize values within Smi range to Smis. You can DCHECK that with IsNumberNormalized. And AFAIK string lengths are also Smis.",
+      "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b914ed3_3de1f213",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-12T03:46:31Z",
+      "side": 1,
+      "message": "This was a slight annoyance... :)\nThe reason for not simply throwing on a heap number, was to handle an empty string receiver differently...\n\n// mjsunit/es6/string-repeat.js\nassertThrows(\u0027\"a\".repeat(Math.pow(2, 40))\u0027, RangeError);\nassertEquals(\"\", \"\".repeat(Math.pow(2, 40)));\n\n// test262/built-ins/String/prototype/repeat/empty-string-returns-empty.js\nvar maxSafe32bitInt \u003d 2147483647;\nassert.sameValue(\u0027\u0027.repeat(maxSafe32bitInt), \u0027\u0027, \u0027\"\".repeat(maxSafe32bitInt)\u0027);",
+      "parentUuid": "3f59404b_1e4f325d",
       "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
