@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e6ba138c_4824f9d5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T11:00:44Z",
+      "side": 1,
+      "message": "Partially done :)\nI keep the name \"runtime_exception_support_\", as this is no boolean value, but enum. But checking !runtime_exception_support_ is indeed nicer and much more concise.",
+      "parentUuid": "4e84ab7d_bd61229b",
+      "revId": "ee1ef0bd7624f6a96b1992f37e61240554f0ba9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12fa19b9_6f64be21",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "ee1ef0bd7624f6a96b1992f37e61240554f0ba9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5884c5fa_3290ae92",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T11:00:44Z",
+      "side": 1,
+      "message": "Done. At first I was skeptical, but even with this change, we still cannot use a boolean value (or anything that converts to bool) accidentally. So we still get all type safety.",
+      "parentUuid": "12fa19b9_6f64be21",
+      "revId": "ee1ef0bd7624f6a96b1992f37e61240554f0ba9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
