@@ -1285,6 +1285,9 @@ bool FunctionTemplateInfo::IsTemplateFor(Map* map) {
   if (cons_obj->IsJSFunction()) {
     JSFunction* fun = JSFunction::cast(cons_obj);
     type = fun->shared()->function_data();
+    if (!type->IsFunctionTemplateInfo()) {
+      return false;
+    }
   } else if (cons_obj->IsFunctionTemplateInfo()) {
     type = FunctionTemplateInfo::cast(cons_obj);
   } else {
@@ -1292,10 +1295,11 @@ bool FunctionTemplateInfo::IsTemplateFor(Map* map) {
   }
   // Iterate through the chain of inheriting function templates to
   // see if the required one occurs.
-  while (type->IsFunctionTemplateInfo()) {
+  Object* undefined = GetHeap()->undefined_value();
+  do {
     if (type == this) return true;
     type = FunctionTemplateInfo::cast(type)->parent_template();
-  }
+  } while (type != undefined);
   // Didn't find the required type in the inheritance chain.
   return false;
 }
