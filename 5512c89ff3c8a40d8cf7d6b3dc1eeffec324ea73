@@ -139,6 +139,24 @@
       "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076caa43_4e76f24d",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-12T09:06:03Z",
+      "side": 1,
+      "message": "I see. I assume the remaining code here tests for Infinity? We could simplify by adding Infinity to the HEAP_CONSTANT_LIST in c-s-a.h and then branching on IsInfinity(node).\n\nPlease also assert IsNumberNormalized in this branch.",
+      "parentUuid": "2b914ed3_3de1f213",
+      "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
