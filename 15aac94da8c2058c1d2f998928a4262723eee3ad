@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "ccb75366_3245d577",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-12T09:05:05Z",
+      "side": 1,
+      "message": "Why not just actually negate (subtract from 0). This should be faster for non-optimized code and generate a lot less code. Can be done as a followup if you prefer, but please add a TODO.",
+      "range": {
+        "startLine": 1234,
+        "startChar": 19,
+        "endLine": 1234,
+        "endChar": 25
+      },
+      "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0dbb1ec_b5f4ad59",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-12T09:05:05Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 1247,
+        "startChar": 8,
+        "endLine": 1247,
+        "endChar": 19
+      },
+      "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1eaa192a_5af1c002",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 1
@@ -30,6 +76,29 @@
       "writtenOn": "2017-09-12T08:11:29Z",
       "side": 1,
       "message": "Nit: you could remove this label and instead do something like\n\nvar_type_feedback.Bind(SelectSmiConstant(\n        is_oddball, BinaryOperationFeedback::kNumberOrOddball,\n        BinaryOperationFeedback::kAny));",
+      "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488b509d_7b773248",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-12T09:05:05Z",
+      "side": 1,
+      "message": "nit - Could you move this near the other bitwise operators please",
+      "range": {
+        "startLine": 1292,
+        "startChar": 17,
+        "endLine": 1292,
+        "endChar": 27
+      },
       "revId": "15aac94da8c2058c1d2f998928a4262723eee3ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
