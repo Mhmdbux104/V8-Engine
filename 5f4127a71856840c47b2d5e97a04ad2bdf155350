@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "338c3623_946743df",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-12T09:46:15Z",
+      "side": 1,
+      "message": ".. and probably implement it the same way.",
+      "parentUuid": "cbeabdb2_75ecac0f",
+      "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8dcbb19_21191a81",
         "filename": "src/base/logging.cc",
         "patchSetId": 5
@@ -47,6 +65,23 @@
       "writtenOn": "2017-09-12T09:43:46Z",
       "side": 1,
       "message": "I\u0027d drop this and just go with the following code stowed away in Utils::ReportDcheckFailure.",
+      "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73fb35a7_a689512e",
+        "filename": "test/unittests/base/logging-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-12T09:46:15Z",
+      "side": 1,
+      "message": "Cool a DCHECK test! :)",
       "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
