@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61797c01_758f746d",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T16:09:18Z",
+      "side": 1,
+      "message": "It\u0027s surprising that this is the only instantiation that is ever being used.\nIf there is just one instantiation of this template, does this need to be a template in the first place?",
+      "revId": "321bab98110a737d0673f9650f4416ecb1bd279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
