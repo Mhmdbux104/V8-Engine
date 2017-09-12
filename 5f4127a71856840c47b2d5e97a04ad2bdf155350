@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "2ee20325_128bac8e",
+        "filename": "test/unittests/base/logging-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2017-09-12T15:15:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "73fb35a7_a689512e",
+      "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ca96431_ca461555",
         "filename": "test/unittests/base/logging-unittest.cc",
         "patchSetId": 5
@@ -99,6 +117,24 @@
       "writtenOn": "2017-09-12T00:39:13Z",
       "side": 1,
       "message": "Do you mean:\n\n... DCHECK_WITH_MSG(false, \"Dread pirate\"), ...\n\nhere?\n\nOtherwise the message expectation needs to be \u0027false \u0026\u0026 \"Dread pirate\"\u0027, I think.",
+      "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0721f15e_36b488e7",
+        "filename": "test/unittests/base/logging-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2017-09-12T15:15:30Z",
+      "side": 1,
+      "message": "The check is a substring match. This is failing in release, because DCHECK is non-fatal in release (duh;).",
+      "parentUuid": "2ca96431_ca461555",
       "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
