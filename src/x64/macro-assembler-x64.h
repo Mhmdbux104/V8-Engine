@@ -86,8 +86,11 @@ struct SmiIndex {
 class TurboAssembler : public Assembler {
  public:
   TurboAssembler(Isolate* isolate, void* buffer, int buffer_size,
-                 CodeObjectRequired create_code_object)
-      : Assembler(isolate, buffer, buffer_size), isolate_(isolate) {
+                 CodeObjectRequired create_code_object,
+                 bool builtins_as_far_calls = false)
+      : Assembler(isolate, buffer, buffer_size),
+        isolate_(isolate),
+        builtins_as_far_calls_(builtins_as_far_calls) {
     if (create_code_object == CodeObjectRequired::kYes) {
       code_object_ =
           Handle<HeapObject>::New(isolate->heap()->undefined_value(), isolate);
@@ -458,6 +461,7 @@ class TurboAssembler : public Assembler {
   // This handle will be patched with the code object on installation.
   Handle<HeapObject> code_object_;
   Isolate* const isolate_;
+  bool builtins_as_far_calls_ = false;
 };
 
 // MacroAssembler implements a collection of frequently used macros.

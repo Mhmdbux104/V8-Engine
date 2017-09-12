@@ -2182,14 +2182,22 @@ void TurboAssembler::Call(Address destination, RelocInfo::Mode rmode) {
 }
 
 void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
+  int builtin_index = code_object->builtin_index();
+  if (builtins_as_far_calls_ && (builtin_index != Builtins::kIllegal &&
+                                 builtin_index != Builtins::kWasmCompileLazy)) {
+    Move(kScratchRegister, code_object->instruction_start(),
+         RelocInfo::EXTERNAL_REFERENCE);
+    call(kScratchRegister);
+  } else {
 #ifdef DEBUG
-  int end_position = pc_offset() + CallSize(code_object);
+    int end_position = pc_offset() + CallSize(code_object);
 #endif
-  DCHECK(RelocInfo::IsCodeTarget(rmode));
-  call(code_object, rmode);
+    DCHECK(RelocInfo::IsCodeTarget(rmode));
+    call(code_object, rmode);
 #ifdef DEBUG
-  CHECK_EQ(end_position, pc_offset());
+    CHECK_EQ(end_position, pc_offset());
 #endif
+  }
 }
 
 void TurboAssembler::Pextrd(Register dst, XMMRegister src, int8_t imm8) {
