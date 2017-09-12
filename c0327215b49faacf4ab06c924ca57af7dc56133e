@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d29d83a_a3711779",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7621,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2017-09-12T18:09:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure how to test this api - suggestions?",
+      "range": {
+        "startLine": 7621,
+        "startChar": 5,
+        "endLine": 7621,
+        "endChar": 9
+      },
+      "revId": "c0327215b49faacf4ab06c924ca57af7dc56133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

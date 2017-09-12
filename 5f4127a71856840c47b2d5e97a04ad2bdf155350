@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70afd808_7e3ee135",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7870,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2017-09-12T18:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d567ddb_3e9fc82c",
+      "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbeabdb2_75ecac0f",
         "filename": "src/api.cc",
         "patchSetId": 5
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "8b6cd5d2_2f63331a",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2017-09-12T18:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "338c3623_946743df",
+      "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8dcbb19_21191a81",
         "filename": "src/base/logging.cc",
         "patchSetId": 5
@@ -65,6 +101,24 @@
       "writtenOn": "2017-09-12T09:43:46Z",
       "side": 1,
       "message": "I\u0027d drop this and just go with the following code stowed away in Utils::ReportDcheckFailure.",
+      "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f64362_b1d01819",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2017-09-12T18:09:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this can use Utils - that seems like a layering violation?",
+      "parentUuid": "d8dcbb19_21191a81",
       "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +192,24 @@
       "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f46f7834_adffeddb",
+        "filename": "test/unittests/base/logging-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2017-09-12T18:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0721f15e_36b488e7",
+      "revId": "5f4127a71856840c47b2d5e97a04ad2bdf155350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
