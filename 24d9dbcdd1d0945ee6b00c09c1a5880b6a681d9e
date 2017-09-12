@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d2236ad4_15a93edf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T09:55:29Z",
+      "side": 1,
+      "message": "No need for this block here.",
+      "range": {
+        "startLine": 1844,
+        "startChar": 27,
+        "endLine": 1844,
+        "endChar": 28
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc563c0c_7dcd9a0b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 13
@@ -30,6 +53,155 @@
       "writtenOn": "2017-09-11T23:20:23Z",
       "side": 1,
       "message": "These names are standardized somehow?",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17304f13_96632f99",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T09:55:29Z",
+      "side": 1,
+      "message": "Please pass Vector by value.",
+      "range": {
+        "startLine": 543,
+        "startChar": 4,
+        "endLine": 543,
+        "endChar": 29
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e10240_6c7e9e5b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T09:55:29Z",
+      "side": 1,
+      "message": "This is a weird type to pass in an interface, but as noted below, needs to be changed anyway.",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 43
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c94e05_3a5187cf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T09:55:29Z",
+      "side": 1,
+      "message": "This will not work. If {Push()} grows the underlying vector, all pointers you got previously are invalidated.\nMaybe just pass a single Value* pointing to the first pushed element? It can be accessed like an array inside the Catch method in the interface.",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a78825_7b0b0b86",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T09:55:29Z",
+      "side": 1,
+      "message": "through",
+      "range": {
+        "startLine": 144,
+        "startChar": 68,
+        "endLine": 144,
+        "endChar": 72
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0689e3f4_84b42146",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T09:55:29Z",
+      "side": 1,
+      "message": "This should also be a ZoneVector. Use {decoder-\u003ezone()}.",
+      "range": {
+        "startLine": 378,
+        "startChar": 4,
+        "endLine": 378,
+        "endChar": 16
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96da0e3_4bedf89c",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T09:55:29Z",
+      "side": 1,
+      "message": "This is not how we name functions. This is just a getter, right? So maybe just \"sig\" or \"function_sig\"?",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 28
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3a0eaad_b015ca23",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-12T09:55:29Z",
+      "side": 1,
+      "message": "If you don\u0027t want to test the tracing itself, you should omit that. It adds significant overhead to the execution of the test, and is only needed to debug the test itself. If you need to do this, just call it the unittest binary with --trace-wasm-decoder.",
       "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
