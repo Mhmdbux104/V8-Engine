@@ -752,6 +752,10 @@ class PipelineWasmCompilationJob final : public CompilationJob {
         linkage_(descriptor),
         wasm_origin_(wasm_origin) {}
 
+  compiler::CodeGenerator* code_generator() override {
+    return data_.code_generator();
+  }
+
  protected:
   Status PrepareJobImpl() final;
   Status ExecuteJobImpl() final;
@@ -819,9 +823,7 @@ size_t PipelineWasmCompilationJob::AllocatedMemory() const {
 
 PipelineWasmCompilationJob::Status
 PipelineWasmCompilationJob::FinalizeJobImpl() {
-  pipeline_.FinalizeCode();
-  ValidateImmovableEmbeddedObjects();
-  return SUCCEEDED;
+  UNREACHABLE();
 }
 
 void PipelineWasmCompilationJob::ValidateImmovableEmbeddedObjects() const {
@@ -1536,10 +1538,10 @@ struct FinalizeCodePhase {
   static const char* phase_name() { return "finalize code"; }
 
   void Run(PipelineData* data, Zone* temp_zone) {
+    DCHECK(!data->info()->IsWasm());
     data->set_code(data->code_generator()->FinalizeCode());
   }
 };
-
 
 struct PrintGraphPhase {
   static const char* phase_name() { return nullptr; }

@@ -31,9 +31,10 @@ WasmInstanceObject* GetWasmInstanceOnStackTop(Isolate* isolate) {
   const Address entry = Isolate::c_entry_fp(isolate->thread_local_top());
   Address pc =
       Memory::Address_at(entry + StandardFrameConstants::kCallerPCOffset);
-  Code* code = isolate->inner_pointer_to_code_cache()->GetCacheEntry(pc)->code;
-  DCHECK_EQ(Code::WASM_FUNCTION, code->kind());
-  WasmInstanceObject* owning_instance = wasm::GetOwningWasmInstance(code);
+  std::pair<SpecializationData*, const wasm::WasmCode*> data =
+      wasm::WasmHeap::Instance()->GetDeoptData(pc);
+  WasmInstanceObject* owning_instance =
+      *data.first->js_compiled_module->owning_instance();
   CHECK_NOT_NULL(owning_instance);
   return owning_instance;
 }
@@ -231,7 +232,7 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
     DCHECK_EQ(StackFrame::EXIT, it.frame()->type());
     it.Advance();
     // Next: the wasm interpreter entry.
-    DCHECK_EQ(StackFrame::WASM_INTERPRETER_ENTRY, it.frame()->type());
+    //    DCHECK_EQ(StackFrame::WASM_INTERPRETER_ENTRY, it.frame()->type());
     frame_pointer = it.frame()->fp();
   }
 
@@ -271,7 +272,8 @@ RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
   DCHECK(args.length() == 0);
   HandleScope scope(isolate);
 
-  return *wasm::CompileLazy(isolate);
+  Address new_func = wasm::CompileLazy(isolate);
+  return *isolate->factory()->NewForeign(new_func);
 }
 
 }  // namespace internal

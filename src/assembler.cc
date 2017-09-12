@@ -67,6 +67,7 @@
 #include "src/simulator.h"  // For flushing instruction cache.
 #include "src/snapshot/serializer-common.h"
 #include "src/string-search.h"
+#include "src/wasm/wasm-code.h"
 #include "src/wasm/wasm-external-refs.h"
 
 // Include native regexp-macro-assembler.
@@ -362,6 +363,11 @@ Address RelocInfo::wasm_memory_reference() const {
   return embedded_address();
 }
 
+Address RelocInfo::wasm_target_address() const {
+  DCHECK_EQ(rmode_, WASM_CALL);
+  return embedded_address();
+}
+
 void RelocInfo::update_wasm_function_table_size_reference(
     Isolate* isolate, uint32_t old_size, uint32_t new_size,
     ICacheFlushMode icache_flush_mode) {
@@ -381,6 +387,12 @@ void RelocInfo::set_target_address(Isolate* isolate, Address target,
     host()->GetHeap()->incremental_marking()->RecordWriteIntoCode(host(), this,
                                                                   target_code);
   }
+}
+
+void RelocInfo::set_wasm_target_address(Isolate* isolate, Address target,
+                                        ICacheFlushMode icache_flush_mode) {
+  DCHECK(rmode_ == WASM_CALL);
+  set_embedded_address(isolate, target, icache_flush_mode);
 }
 
 uint32_t RelocInfoWriter::WriteLongPCJump(uint32_t pc_delta) {
@@ -598,6 +610,18 @@ RelocIterator::RelocIterator(Code* code, int mode_mask) {
   next();
 }
 
+RelocIterator::RelocIterator(const wasm::WasmCode& code, int mode_mask) {
+  rinfo_.pc_ = code.instructions().start();
+  rinfo_.data_ = 0;
+  // Relocation info is read backwards.
+  pos_ = code.reloc_info().start() + code.reloc_info().size();
+  end_ = code.reloc_info().start();
+  done_ = false;
+  mode_mask_ = mode_mask;
+  if (mode_mask_ == 0) pos_ = end_;
+  next();
+}
+
 RelocIterator::RelocIterator(const CodeDesc& desc, int mode_mask) {
   rinfo_.pc_ = desc.buffer;
   rinfo_.data_ = 0;
@@ -671,6 +695,8 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
       return "wasm protected instruction landing";
     case WASM_GLOBAL_HANDLE:
       return "global handle";
+    case WASM_CALL:
+      return "wasm call";
     case NUMBER_OF_MODES:
     case PC_JUMP:
       UNREACHABLE();
@@ -755,6 +781,7 @@ void RelocInfo::Verify(Isolate* isolate) {
     case WASM_GLOBAL_REFERENCE:
     case WASM_FUNCTION_TABLE_SIZE_REFERENCE:
     case WASM_GLOBAL_HANDLE:
+    case WASM_CALL:
     case WASM_PROTECTED_INSTRUCTION_LANDING:
     // TODO(eholk): make sure the protected instruction is in range.
     case NONE32:
