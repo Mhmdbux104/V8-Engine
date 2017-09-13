@@ -417,6 +417,7 @@ typedef std::vector<HeapObject*> DebugObjectCache;
   /* Assembler state. */                                                      \
   V(FatalErrorCallback, exception_behavior, nullptr)                          \
   V(OOMErrorCallback, oom_behavior, nullptr)                                  \
+  V(DcheckErrorCallback, dcheck_behavior, nullptr)                            \
   V(LogEventCallback, event_logger, nullptr)                                  \
   V(AllowCodeGenerationFromStringsCallback, allow_code_gen_callback, nullptr) \
   V(ExtensionCallback, wasm_module_callback, &NoExtension)                    \
@@ -536,6 +537,8 @@ class Isolate {
     DCHECK_NOT_NULL(isolate);
     return isolate;
   }
+  // Returns the isolate inside which the current thread is running, if any.
+  static Isolate* UncheckedCurrent();
 
   // Usually called by Init(), but can be called early e.g. to allow
   // testing components that require logging but not the whole

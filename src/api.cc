@@ -20,6 +20,7 @@
 #include "src/assert-scope.h"
 #include "src/background-parsing-task.h"
 #include "src/base/functional.h"
+#include "src/base/logging.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
 #include "src/base/safe_conversions.h"
@@ -428,6 +429,19 @@ void Utils::ReportOOMFailure(const char* location, bool is_heap_oom) {
     oom_callback(location, is_heap_oom);
   }
   isolate->SignalFatalError();
+}
+
+void Utils::ReportDcheckFailure(const char* file, int line,
+                                const char* message) {
+  i::Isolate* isolate = i::Isolate::UncheckedCurrent();
+
+  DcheckErrorCallback callback = nullptr;
+  if (isolate) callback = isolate->dcheck_behavior();
+  if (callback == nullptr) {
+    V8_Fatal(file, line, "Debug check failed: %s.", message);
+  } else {
+    callback(file, line, message);
+  }
 }
 
 static inline bool IsExecutionTerminatingCheck(i::Isolate* isolate) {
@@ -9153,6 +9167,13 @@ void Isolate::SetFatalErrorHandler(FatalErrorCallback that) {
 void Isolate::SetOOMErrorHandler(OOMErrorCallback that) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->set_oom_behavior(that);
+}
+
+void Isolate::SetDcheckErrorHandler(DcheckErrorCallback that) {
+  if (that) v8::base::SetDcheckFunction(Utils::ReportDcheckFailure);
+
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->set_dcheck_behavior(that);
 }
 
 void Isolate::SetAllowCodeGenerationFromStringsCallback(
