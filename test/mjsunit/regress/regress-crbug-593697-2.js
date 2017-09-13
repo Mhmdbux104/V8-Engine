@@ -6,8 +6,6 @@
 
 "use strict";
 
-%SetForceInlineFlag(Math.cos);
-
 var f5 = (function f6(stdlib) {
   "use asm";
   var cos = stdlib.Math.cos;
