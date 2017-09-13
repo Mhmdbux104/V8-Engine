@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b7fdcae_6ce28be5",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-13T19:04:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7dff2c6c_6ec58932",
+      "revId": "dc09de2ccd234b46f2893f9725a73e94e6e08fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8b1a335_84b7fcfd",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a16b4125_0d8fb9b5",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-13T19:04:49Z",
+      "side": 1,
+      "message": "Done, is this sufficient? https://chromium-review.googlesource.com/c/v8/v8/+/659097/6..7/src/builtins/builtins-string-gen.cc",
+      "parentUuid": "d8b1a335_84b7fcfd",
+      "revId": "dc09de2ccd234b46f2893f9725a73e94e6e08fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aef02583_b6014549",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "dc09de2ccd234b46f2893f9725a73e94e6e08fba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33e92db8_d87709b9",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-13T19:04:49Z",
+      "side": 1,
+      "message": "Done, is this sufficient? https://chromium-review.googlesource.com/c/v8/v8/+/659097/6..7/src/builtins/builtins-string-gen.cc",
+      "parentUuid": "aef02583_b6014549",
+      "revId": "dc09de2ccd234b46f2893f9725a73e94e6e08fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

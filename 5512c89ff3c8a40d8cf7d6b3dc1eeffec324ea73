@@ -157,6 +157,24 @@
       "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee74132_9b67229c",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2017-09-13T19:04:49Z",
+      "side": 1,
+      "message": "I attempted to add Infinity and MinusInfinity in PS8: https://chromium-review.googlesource.com/c/v8/v8/+/659097/7..8/\n\nUnfortunately, IsInfinity/IsMinusInfinity don\u0027t work as I expected them to...\n\n// Works\nassertThrows(\u0027\"\".repeat(Infinity)\u0027, RangeError);\n\n// Does not work....\nassertThrows(\u0027\"\".repeat(Number.POSITIVE_INFINITY)\u0027, RangeError);\nassertThrows(\u0027\"\".repeat(Number.NEGATIVE_INFINITY)\u0027, RangeError);\nassertThrows(\u0027\"\".repeat(-Infinity)\u0027, RangeError);\n\nAny ideas what I\u0027m doing wrong?  Thanks.",
+      "parentUuid": "076caa43_4e76f24d",
+      "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
