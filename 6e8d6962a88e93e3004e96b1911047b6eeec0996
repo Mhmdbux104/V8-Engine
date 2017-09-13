@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "1f142b2d_1c8e2fc9",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T10:28:04Z",
+      "side": 1,
+      "message": "nit: We only have one use-site, I\u0027d vote to not provide default arguments.",
+      "range": {
+        "startLine": 151,
+        "startChar": 57,
+        "endLine": 151,
+        "endChar": 64
+      },
+      "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db43395e_cfd80dfa",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T10:28:04Z",
+      "side": 1,
+      "message": "nit: Can never fire, otherwise the de-refs a couple of lines above (e.g. the \"code-\u003ekind()\" call) would have crashed aleady. I vote to drop this DCHECK.",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebd7ca0_f78a3f22",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T10:28:04Z",
+      "side": 1,
+      "message": "nit: s/code/source/, otherwise this is easily confused with \"machine code\".",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 19
+      },
+      "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21d8d5e2_a58a12fc",
         "filename": "test/cctest/test-lockers.cc",
         "patchSetId": 13
@@ -48,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "2ff408f1_64001fc8",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T10:28:04Z",
+      "side": 1,
+      "message": "nit: We could just use \"v8::Isolate::Scope isolate_scope(isolate)\" here (and in the two other tests below), instead of the explicit \"Enter\" and \"Exit\" call in the scope.",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bacc64f3_1dcb68d6",
         "filename": "test/cctest/test-lockers.cc",
         "patchSetId": 13
@@ -64,6 +156,53 @@
         "startChar": 21,
         "endLine": 152,
         "endChar": 78
+      },
+      "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53490529_5dfd9db3",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T10:28:04Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "bacc64f3_1dcb68d6",
+      "range": {
+        "startLine": 152,
+        "startChar": 21,
+        "endLine": 152,
+        "endChar": 78
+      },
+      "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9013655a_97078de1",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T10:28:04Z",
+      "side": 1,
+      "message": "nit: I am confused about this explicit deoptimization here. IIUC then the thread should have already triggered the eager deoptimization. If possible I would vote for removing this call.",
+      "range": {
+        "startLine": 218,
+        "startChar": 40,
+        "endLine": 218,
+        "endChar": 63
       },
       "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
