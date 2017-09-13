@@ -2,6 +2,80 @@
   "comments": [
     {
       "key": {
+        "uuid": "8121e2f4_9a8b2dad",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-13T21:33:03Z",
+      "side": 1,
+      "message": "OffsetOfElementAt is static, so you don\u0027t need to pass global_js_imports_table.",
+      "range": {
+        "startLine": 2714,
+        "startChar": 31,
+        "endLine": 2714,
+        "endChar": 48
+      },
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c95c36d_6492185a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2767,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-13T21:33:03Z",
+      "side": 1,
+      "message": "Please replace \"3\" and \"1\" with descriptive constants, for example \"kImportDataSize\" and \"kImportsOffset\" or something like that.\n\nAlso, for separation of concerns, please set global_js_imports_table before calling here: the caller is then responsible for setting everything up; here, we just consume data and produce code.",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ba8364_624a165b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-13T21:33:03Z",
+      "side": 1,
+      "message": "you could encapsulate the offset calculation in FetchAtIndex, if it took an extra parameter that indicated what you\u0027re fetching. That param could be an enum, and then you have descriptive calls, e.g. (assuming a rename, and also not needing to pass the global imports for the caluclation of the offset, since OffsetAt)\n\nFetchImportData(index, kTarget, load_table)\nFetchImportData(index, kContext, load_table)\netc",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7edc4a_9d447503",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2795,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-13T21:33:03Z",
+      "side": 1,
+      "message": "see comment before - let the caller prep up global_js_imports_table. Ideally, it\u0027d use the same constants FetchImportData does.",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdb9f0e7_d7430e35",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -19,6 +93,64 @@
         "endLine": 3963,
         "endChar": 9
       },
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff5a964_8e42465f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-13T21:33:03Z",
+      "side": 1,
+      "message": "Sorry, it\u0027s quite cryptic, indeed.\n\nI think it\u0027s the result of copy and paste. Just remove the comment.",
+      "parentUuid": "bdb9f0e7_d7430e35",
+      "range": {
+        "startLine": 3963,
+        "startChar": 5,
+        "endLine": 3963,
+        "endChar": 9
+      },
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "972cb722_a19e619f",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-13T21:33:03Z",
+      "side": 1,
+      "message": "Rename to more specific, e.g. FetchImportDataAtIndex maybe?",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b75e60bc_dfb934b7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-13T21:33:03Z",
+      "side": 1,
+      "message": "probably this, and line 1318, and then with the comments before, about pre-setting up func_table, you can get this all factored into a separate function.",
       "revId": "cd0af7a432d3326264857358dae24c1642097387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
