@@ -1091,6 +1091,7 @@ template <class C> inline bool Is(Object* obj);
   V(Symbol)                               \
   V(TemplateInfo)                         \
   V(TemplateList)                         \
+  V(TemplateObjectDescription)            \
   V(ThinString)                           \
   V(TransitionArray)                      \
   V(TypeFeedbackInfo)                     \

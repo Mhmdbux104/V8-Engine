@@ -1064,6 +1064,13 @@ void Genesis::CreateRoots() {
   AddToWeakNativeContextList(*native_context());
   isolate()->set_context(*native_context());
 
+  // Allocate empty [[TemplateMap]].
+  {
+    Handle<ArrayList> template_object_list =
+        Handle<ArrayList>::cast(factory()->empty_fixed_array());
+    native_context()->set_template_object_list(*template_object_list);
+  }
+
   // Allocate the message listeners object.
   {
     Handle<TemplateList> list = TemplateList::New(isolate(), 1);

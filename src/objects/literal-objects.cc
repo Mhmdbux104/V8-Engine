@@ -7,6 +7,7 @@
 #include "src/factory.h"
 #include "src/isolate.h"
 #include "src/objects-inl.h"
+#include "src/property-descriptor.h"
 
 namespace v8 {
 namespace internal {
@@ -49,6 +50,74 @@ void BoilerplateDescription::set_backing_store_size(Isolate* isolate,
 
 bool BoilerplateDescription::has_number_of_properties() const {
   return length() % 2 != 0;
+}
+
+bool TemplateObjectDescription::Equals(
+    TemplateObjectDescription const* that) const {
+  if (this->raw_strings()->length() == that->raw_strings()->length()) {
+    for (int i = this->raw_strings()->length(); --i >= 0;) {
+      if (this->raw_strings()->get(i) != that->raw_strings()->get(i)) {
+        return false;
+      }
+    }
+    return true;
+  }
+  return false;
+}
+
+// static
+Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
+    Handle<TemplateObjectDescription> description,
+    Handle<Context> native_context) {
+  DCHECK(native_context->IsNativeContext());
+  Isolate* const isolate = native_context->GetIsolate();
+  Handle<ArrayList> template_object_list(native_context->template_object_list(),
+                                         isolate);
+  DCHECK_EQ(0, template_object_list->Length() % 2);
+
+  // TODO(bmeurer): Use a proper hash table.
+  for (int i = 0; i < template_object_list->Length(); i += 2) {
+    if (TemplateObjectDescription::cast(template_object_list->Get(i))
+            ->Equals(*description)) {
+      return handle(JSArray::cast(template_object_list->Get(i + 1)), isolate);
+    }
+  }
+
+  // Create the raw object from the {raw_strings}.
+  Handle<FixedArray> raw_strings(description->raw_strings(), isolate);
+  Handle<JSArray> raw_object = isolate->factory()->NewJSArrayWithElements(
+      raw_strings, PACKED_ELEMENTS, raw_strings->length(), TENURED);
+
+  // Create the template object from the {cooked_strings}.
+  Handle<FixedArray> cooked_strings(description->cooked_strings(), isolate);
+  Handle<JSArray> template_object = isolate->factory()->NewJSArrayWithElements(
+      cooked_strings, PACKED_ELEMENTS, cooked_strings->length(), TENURED);
+
+  // Freeze the {raw_object}.
+  JSObject::SetIntegrityLevel(raw_object, FROZEN, Object::THROW_ON_ERROR)
+      .ToChecked();
+
+  // Install a "raw" data property for {raw_object} on {template_object}.
+  PropertyDescriptor raw_desc;
+  raw_desc.set_value(raw_object);
+  raw_desc.set_configurable(false);
+  raw_desc.set_enumerable(false);
+  raw_desc.set_writable(false);
+  JSArray::DefineOwnProperty(isolate, template_object,
+                             isolate->factory()->raw_string(), &raw_desc,
+                             Object::THROW_ON_ERROR)
+      .ToChecked();
+
+  // Freeze the {template_object} as well.
+  JSObject::SetIntegrityLevel(template_object, FROZEN, Object::THROW_ON_ERROR)
+      .ToChecked();
+
+  // Remember the {template_object} in the {template_object_list}.
+  template_object_list = ArrayList::Add(template_object_list, description);
+  template_object_list = ArrayList::Add(template_object_list, template_object);
+  native_context->set_template_object_list(*template_object_list);
+
+  return template_object;
 }
 
 }  // namespace internal

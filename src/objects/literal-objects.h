@@ -56,6 +56,31 @@ class ConstantElementsPair : public Tuple2 {
   DISALLOW_IMPLICIT_CONSTRUCTORS(ConstantElementsPair);
 };
 
+// TemplateObjectDescription is a triple of hash, raw strings and cooked
+// strings for tagged template literals. Used to communicate with the runtime
+// for template object creation within the {Runtime_GetTemplateObject} method.
+class TemplateObjectDescription : public Tuple3 {
+ public:
+  DECL_INT_ACCESSORS(hash)
+  DECL_ACCESSORS(raw_strings, FixedArray)
+  DECL_ACCESSORS(cooked_strings, FixedArray)
+
+  bool Equals(TemplateObjectDescription const* that) const;
+
+  static Handle<JSArray> GetTemplateObject(
+      Handle<TemplateObjectDescription> description,
+      Handle<Context> native_context);
+
+  DECL_CAST(TemplateObjectDescription)
+
+  static const int kHashOffset = kValue1Offset;
+  static const int kRawStringsOffset = kValue2Offset;
+  static const int kCookedStringsOffset = kValue3Offset;
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(TemplateObjectDescription);
+};
+
 }  // namespace internal
 }  // namespace v8
 
