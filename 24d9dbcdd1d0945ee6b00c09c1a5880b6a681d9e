@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "e764293c_b13184e9",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-13T17:11:54Z",
+      "side": 1,
+      "message": "That\u0027s not true, you can always just use {isolate-\u003efactory()-\u003eInternalizeUtf8String(\"WasmExceptionRuntimeId\")}, and given that this is just a prototype and it\u0027s absolutely not performance critical, it\u0027s probably better to just do so. We can later still define the string constant here for maximum performance.",
+      "parentUuid": "76a1b60b_2bdcad3d",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17304f13_96632f99",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 13
@@ -154,6 +172,30 @@
       "side": 1,
       "message": "Why is this any different that the argument ExceptionIndexOperand\u003c\u003e?. According to the Google C++ Style guide, a const reference is fine, and should be done to not cause an unnecessary (expensive) copy.",
       "parentUuid": "17304f13_96632f99",
+      "range": {
+        "startLine": 543,
+        "startChar": 4,
+        "endLine": 543,
+        "endChar": 29
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28da5442_1dc7a16e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-13T17:11:54Z",
+      "side": 1,
+      "message": "The Vector type (defined in src/vector.h) does not own the memory, it\u0027s really just a {ptr, size} pair. Hence, it\u0027s cheap to copy and small enough to be passed by value. I would assume that in most cases it\u0027s actually cheaper to pass it by value, because otherwise it has to be spilled on the caller stack to pass a reference.\nThe std::vector on the other hand is quite expensive to copy, so we generally pass it as const reference. Other types like ExceptionIndexOperand are somewhere in between. But since it\u0027s unclear, and you don\u0027t want to check each single type for it\u0027s size and whether it\u0027s trivially copyable (in C++ speak), it\u0027s better to follow the general advise and pass them by const reference.",
+      "parentUuid": "2abb4a11_a1165121",
       "range": {
         "startLine": 543,
         "startChar": 4,
@@ -386,6 +428,30 @@
       "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51aaa769_a886702d",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-13T17:11:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea4e03a8_1241d689",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 28
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

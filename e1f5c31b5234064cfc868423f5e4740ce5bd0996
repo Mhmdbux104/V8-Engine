@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3bf728a_af9bad4f",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-13T17:11:54Z",
+      "side": 1,
+      "message": "If the vector itself is not supposed to be changed, but the values in that vector, then better pass this as Vector\u003cNode*\u003e. The nice thing about a Vector is that it just points at some array that someone else owns, no matter what specific type is used to store that array. In this case, we don\u0027t care that it\u0027s a ZoneVector.",
+      "range": {
+        "startLine": 218,
+        "startChar": 14,
+        "endLine": 218,
+        "endChar": 45
+      },
+      "revId": "e1f5c31b5234064cfc868423f5e4740ce5bd0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
