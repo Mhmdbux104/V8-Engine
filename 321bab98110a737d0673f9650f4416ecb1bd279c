@@ -34,6 +34,24 @@
       "revId": "321bab98110a737d0673f9650f4416ecb1bd279c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d1e74e_9ab16c07",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T10:52:52Z",
+      "side": 1,
+      "message": "I just talked with Igor and learned that there is potential work in the pipeline that will use the \"StaticFeedbackVectorSpec\" with actual slots (i.e. not just as an \"empty spec\"). I\u0027ll just go ahead and add explicit instantiations here to make sure it is ready to be used.",
+      "parentUuid": "c6a11873_654e0a0d",
+      "revId": "321bab98110a737d0673f9650f4416ecb1bd279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
