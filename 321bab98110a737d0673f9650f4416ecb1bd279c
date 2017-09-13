@@ -52,6 +52,24 @@
       "revId": "321bab98110a737d0673f9650f4416ecb1bd279c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4489ee1e_adf20b7f",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T10:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d1e74e_9ab16c07",
+      "revId": "321bab98110a737d0673f9650f4416ecb1bd279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
