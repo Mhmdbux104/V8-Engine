@@ -15,7 +15,8 @@
 namespace v8 {
 namespace internal {
 
-CallPrinter::CallPrinter(Isolate* isolate, bool is_user_js)
+CallPrinter::CallPrinter(Isolate* isolate, bool is_user_js,
+                         bool print_only_args)
     : builder_(isolate) {
   isolate_ = isolate;
   position_ = 0;
@@ -26,6 +27,7 @@ CallPrinter::CallPrinter(Isolate* isolate, bool is_user_js)
   is_iterator_error_ = false;
   is_async_iterator_error_ = false;
   is_user_js_ = is_user_js;
+  print_only_args_ = print_only_args;
   InitializeAstVisitor(isolate);
 }
 
@@ -307,12 +309,16 @@ void CallPrinter::VisitCall(Call* node) {
     }
     found_ = true;
   }
-  Find(node->expression(), true);
+
+  if (!was_found || !print_only_args_) {
+    Find(node->expression(), true);
+  }
   if (!was_found) Print("(...)");
-  FindArguments(node->arguments());
+  FindArguments(node->arguments(), print_only_args_);
   if (was_found) {
     done_ = true;
     found_ = false;
+    print_only_args_ = false;
   }
 }
 
@@ -332,11 +338,14 @@ void CallPrinter::VisitCallNew(CallNew* node) {
     }
     found_ = true;
   }
-  Find(node->expression(), was_found);
-  FindArguments(node->arguments());
+  if (!was_found || !print_only_args_) {
+    Find(node->expression(), was_found);
+  }
+  FindArguments(node->arguments(), was_found && print_only_args_);
   if (was_found) {
     done_ = true;
     found_ = false;
+    print_only_args_ = false;
   }
 }
 
@@ -446,11 +455,10 @@ void CallPrinter::FindStatements(ZoneList<Statement*>* statements) {
   }
 }
 
-
-void CallPrinter::FindArguments(ZoneList<Expression*>* arguments) {
-  if (found_) return;
+void CallPrinter::FindArguments(ZoneList<Expression*>* arguments, bool print) {
+  if (!print && found_) return;
   for (int i = 0; i < arguments->length(); i++) {
-    Find(arguments->at(i));
+    Find(arguments->at(i), print);
   }
 }
 

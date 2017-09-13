@@ -15,7 +15,7 @@ namespace internal {
 
 class CallPrinter final : public AstVisitor<CallPrinter> {
  public:
-  explicit CallPrinter(Isolate* isolate, bool is_user_js);
+  explicit CallPrinter(Isolate* isolate, bool is_user_js, bool print_only_args);
 
   // The following routine prints the node with position |position| into a
   // string.
@@ -50,13 +50,14 @@ class CallPrinter final : public AstVisitor<CallPrinter> {
   bool is_iterator_error_;
   bool is_async_iterator_error_;
   bool is_call_error_;
+  bool print_only_args_;
   DEFINE_AST_VISITOR_SUBCLASS_MEMBERS();
 
  protected:
   void PrintLiteral(Handle<Object> value, bool quote);
   void PrintLiteral(const AstRawString* value, bool quote);
   void FindStatements(ZoneList<Statement*>* statements);
-  void FindArguments(ZoneList<Expression*>* arguments);
+  void FindArguments(ZoneList<Expression*>* arguments, bool print = false);
 };
 
 
