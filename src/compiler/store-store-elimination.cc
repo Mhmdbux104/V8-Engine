@@ -36,6 +36,7 @@ namespace compiler {
   } while (0)
 
 #ifdef DEBUG
+// TODO(siggi): DO NOT SUBMIT, is this worth rewriting for DEBUG?
 #define DCHECK_EXTRA(condition, fmt, ...) \
   CHECK_EXTRA(condition, fmt, ##__VA_ARGS__)
 #else
