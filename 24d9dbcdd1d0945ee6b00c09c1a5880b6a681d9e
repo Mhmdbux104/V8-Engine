@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "60e7db38_8458ba29",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-13T18:05:44Z",
+      "side": 1,
+      "message": "Sounds reasonable. Changing as suggested.",
+      "parentUuid": "e764293c_b13184e9",
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17304f13_96632f99",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 13
@@ -196,6 +214,30 @@
       "side": 1,
       "message": "The Vector type (defined in src/vector.h) does not own the memory, it\u0027s really just a {ptr, size} pair. Hence, it\u0027s cheap to copy and small enough to be passed by value. I would assume that in most cases it\u0027s actually cheaper to pass it by value, because otherwise it has to be spilled on the caller stack to pass a reference.\nThe std::vector on the other hand is quite expensive to copy, so we generally pass it as const reference. Other types like ExceptionIndexOperand are somewhere in between. But since it\u0027s unclear, and you don\u0027t want to check each single type for it\u0027s size and whether it\u0027s trivially copyable (in C++ speak), it\u0027s better to follow the general advise and pass them by const reference.",
       "parentUuid": "2abb4a11_a1165121",
+      "range": {
+        "startLine": 543,
+        "startChar": 4,
+        "endLine": 543,
+        "endChar": 29
+      },
+      "revId": "24d9dbcdd1d0945ee6b00c09c1a5880b6a681d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "815f97bc_388ed58b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1224119
+      },
+      "writtenOn": "2017-09-13T18:05:44Z",
+      "side": 1,
+      "message": "Fixed to use Vector type.",
+      "parentUuid": "28da5442_1dc7a16e",
       "range": {
         "startLine": 543,
         "startChar": 4,
