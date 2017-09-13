@@ -1312,6 +1312,7 @@ Object* Isolate::UnwindAndFindHandler() {
         if (!catchable_by_js) break;
         InterpretedFrame* js_frame = static_cast<InterpretedFrame*>(frame);
         int register_slots = js_frame->GetBytecodeArray()->register_count();
+        if (FLAG_align_stack) register_slots = RoundUp(register_slots, 2);
         int context_reg = 0;  // Will contain register index holding context.
         int offset =
             js_frame->LookupExceptionHandlerInTable(&context_reg, nullptr);

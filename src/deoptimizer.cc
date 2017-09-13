@@ -706,8 +706,14 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
   int bytecode_offset = translated_frame->node_id().ToInt();
   unsigned height = translated_frame->height();
   unsigned height_in_bytes = height * kPointerSize;
+  unsigned register_count = height - 1;  // Exclude accumulator.
+  bool register_padding_needed = FLAG_align_stack && (register_count % 2 != 0);
 
-  // All tranlations for interpreted frames contain the accumulator and hence
+  if (register_padding_needed) {
+    height_in_bytes += kPointerSize;
+  }
+
+  // All translations for interpreted frames contain the accumulator and hence
   // are assumed to be in bailout state {BailoutState::TOS_REGISTER}. However
   // such a state is only supported for the topmost frame. We need to skip
   // pushing the accumulator for any non-topmost frame.
@@ -880,10 +886,15 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
   }
 
   // Translate the rest of the interpreter registers in the frame.
-  for (unsigned i = 0; i < height - 1; ++i) {
+  for (unsigned i = 0; i < register_count; ++i) {
     output_offset -= kPointerSize;
     WriteTranslatedValueToOutput(&value_iterator, &input_index, frame_index,
                                  output_offset);
+  }
+
+  if (register_padding_needed) {
+    output_offset -= kPointerSize;
+    WriteValueToOutput(nullptr, 0, frame_index, output_offset, "padding ");
   }
 
   // Translate the accumulator register (depending on frame position).

@@ -99,6 +99,14 @@ namespace internal {
 #define V8_EMBEDDED_CONSTANT_POOL 0
 #endif
 
+// Determine whether the architecture requires a stack alignment of
+// 16 bytes.
+#if V8_TARGET_ARCH_ARM64
+#define V8_ALIGN_STACK 1
+#else
+#define V8_ALIGN_STACK 0
+#endif
+
 #ifdef V8_TARGET_ARCH_ARM
 // Set stack limit lower for ARM than for other architectures because
 // stack allocating MacroAssembler takes 120K bytes.

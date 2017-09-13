@@ -19,7 +19,9 @@ OsrHelper::OsrHelper(CompilationInfo* info)
           info->shared_info()->bytecode_array()->parameter_count()),
       stack_slot_count_(
           info->shared_info()->bytecode_array()->register_count() +
-          InterpreterFrameConstants::kExtraSlotCount) {}
+          InterpreterFrameConstants::kExtraSlotCount) {
+  if (FLAG_align_stack) stack_slot_count_ = RoundUp(stack_slot_count_, 2);
+}
 
 void OsrHelper::SetupFrame(Frame* frame) {
   // The optimized frame will subsume the unoptimized frame. Do so by reserving
