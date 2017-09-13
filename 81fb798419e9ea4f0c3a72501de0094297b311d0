@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b482750b_ae9dfa0f",
+        "filename": "src/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T11:39:09Z",
+      "side": 1,
+      "message": "nit: Please add a comment that \"raw\" in this case just means \"uninitialized digits\" but otherwise partially initialized (e.g. similar to the comment near NewRawOneByteString). This avoids confusion with the internal \"raw\" allocators that leave the object in an inconsistent state from the GC perspective.",
+      "range": {
+        "startLine": 478,
+        "startChar": 17,
+        "endLine": 478,
+        "endChar": 29
+      },
+      "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08d1016b_bcd367c3",
+        "filename": "src/objects/bigint-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T11:39:09Z",
+      "side": 1,
+      "message": "nit: Lets use FIELD_ADDR(kDigitsOffset + n * kDigitSize) for this.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd12c3c4_231fd11d",
+        "filename": "src/objects/bigint-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T11:39:09Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 58
+      },
+      "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa0b416b_7e06ff8a",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T11:39:09Z",
+      "side": 1,
+      "message": "nit: Would be nice to have a \"BigInt::kHeaderSize\" for this, or alternatively just use \"kDigitsOffset\" here.",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
