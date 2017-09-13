@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc2cdec6_6a9b4c95",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-13T18:00:55Z",
+      "side": 1,
+      "message": "So, in the C++ version, if an exception was thrown and not caught be JS, it would get propagated to the Execution::TryCall try/catch, which would in turn invoke ReportPendingMessages.\n\nThe goal here is to make this kind of work from within JS, but I\u0027m pretty sure it\u0027s not exactly right. For one thing, `message_obj` is afaik never a JSMessageObject, which it should be (I think). The fact that this doesn\u0027t cause problems seems to indicate that the proper path is never taken. It\u0027s possible/likely that as-is, this will prevent messages from being posted to the web console when uncaught exceptions occur in RunMicrotasks.\n\nThat said, this is just a feeling I have, and it\u0027s a bit hard to verify without building chrome/mini-browser (which will invariably take up my entire day, so I prefer not to).",
+      "revId": "65f3b4bca662f3fa0aed9d887d95ae21454c1047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
