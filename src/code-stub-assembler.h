@@ -45,6 +45,8 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(GlobalPropertyCellMap, global_property_cell_map, PropertyCellMap)    \
   V(has_instance_symbol, has_instance_symbol, HasInstanceSymbol)         \
   V(HeapNumberMap, heap_number_map, HeapNumberMap)                       \
+  V(InfinityValue, infinity_value, Infinity)                             \
+  V(MinusInfinityValue, minus_infinity_value, MinusInfinity)             \
   V(length_string, length_string, LengthString)                          \
   V(ManyClosuresCellMap, many_closures_cell_map, ManyClosuresCellMap)    \
   V(MetaMap, meta_map, MetaMap)                                          \
