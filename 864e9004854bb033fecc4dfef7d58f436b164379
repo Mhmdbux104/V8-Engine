@@ -51,6 +51,24 @@
       "revId": "864e9004854bb033fecc4dfef7d58f436b164379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4b9532_0155a7a2",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-13T23:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73bd53a3_deef0df2",
+      "revId": "864e9004854bb033fecc4dfef7d58f436b164379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
