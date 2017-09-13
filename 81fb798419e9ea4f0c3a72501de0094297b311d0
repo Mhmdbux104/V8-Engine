@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f9e3aed_9693a598",
+        "filename": "src/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-13T21:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b482750b_ae9dfa0f",
+      "range": {
+        "startLine": 478,
+        "startChar": 17,
+        "endLine": 478,
+        "endChar": 29
+      },
+      "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d1016b_bcd367c3",
         "filename": "src/objects/bigint-inl.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417f8ca2_88796cfc",
+        "filename": "src/objects/bigint-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-13T21:33:06Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestion; somehow I didn\u0027t see FIELD_ADDR when I looked for an applicable macro.",
+      "parentUuid": "08d1016b_bcd367c3",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "245f1a47_c023e1b0",
+        "filename": "src/objects/bigint-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-13T21:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd12c3c4_231fd11d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 58
+      },
+      "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa0b416b_7e06ff8a",
         "filename": "src/objects/bigint.h",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4870d3_585d8d7a",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-13T21:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0b416b_7e06ff8a",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "81fb798419e9ea4f0c3a72501de0094297b311d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
