@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdb9f0e7_d7430e35",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-09-13T21:06:49Z",
+      "side": 1,
+      "message": "@Mircea, I didn\u0027t understand this comment.",
+      "range": {
+        "startLine": 3963,
+        "startChar": 5,
+        "endLine": 3963,
+        "endChar": 9
+      },
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
