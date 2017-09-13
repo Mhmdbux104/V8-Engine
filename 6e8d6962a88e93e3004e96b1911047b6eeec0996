@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21d8d5e2_a58a12fc",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-13T04:39:52Z",
+      "side": 1,
+      "message": "Would not it be better to just pass the raw pointer to the constructor of the {deoptimizer} unique pointer\u003e? (Rather than calling reset.)\n\nMaybe it would be even better to leave the lifetime management of DeoptimizeCodeThread to the test itself, and just use a raw pointer here?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 68
+      },
+      "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f015126d_3b3f5e38",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-13T04:39:52Z",
+      "side": 1,
+      "message": "Is this necessary? GetData(1) should be already initialized to that pointer.",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacc64f3_1dcb68d6",
+        "filename": "test/cctest/test-lockers.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-13T04:39:52Z",
+      "side": 1,
+      "message": "As suggested above, would not it be better to just say here\n\nDeoptimizeCodeThread deoptimize_thread(isolate, context, trigger_deopt);\nisolate-\u003eSetData(0, \u0026deoptimize_thread);\n\nThen you do not have to do the unique_ptr dance above.",
+      "range": {
+        "startLine": 152,
+        "startChar": 21,
+        "endLine": 152,
+        "endChar": 78
+      },
+      "revId": "6e8d6962a88e93e3004e96b1911047b6eeec0996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
