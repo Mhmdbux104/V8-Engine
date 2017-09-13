@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "97d45df6_f2bfa8e9",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7621,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2017-09-13T14:16:17Z",
+      "side": 1,
+      "message": "Ah - yeah. I wasn\u0027t sure whether the isolate would be active/activated here, and whether I\u0027d need to somehow dispatch into V8 and do a DCHECK from there. I guess the fact that the DCHECK doesn\u0027t hit on the builders is proof enough that the routing is working, now that you point this out :).",
+      "parentUuid": "aeee91f2_92ef29b6",
+      "range": {
+        "startLine": 7621,
+        "startChar": 5,
+        "endLine": 7621,
+        "endChar": 9
+      },
+      "revId": "c0327215b49faacf4ab06c924ca57af7dc56133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39f12b4d_ee6926d8",
         "filename": "test/unittests/base/logging-unittest.cc",
         "patchSetId": 7
@@ -60,6 +84,30 @@
       "writtenOn": "2017-09-12T20:38:46Z",
       "side": 1,
       "message": "I think DCHECK(\"non-null string\") is non-fatal anyway :-)\nDid you mean:\n\nDCHECK(false \u0026\u0026 \"I\u0027m a benign teapot.\");",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "c0327215b49faacf4ab06c924ca57af7dc56133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9906c72_bcc0a200",
+        "filename": "test/unittests/base/logging-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2017-09-13T14:16:17Z",
+      "side": 1,
+      "message": "Huh, great catch.\nTesting a negative negatively without positive results - eh?\nThanks!",
+      "parentUuid": "39f12b4d_ee6926d8",
       "range": {
         "startLine": 107,
         "startChar": 2,
