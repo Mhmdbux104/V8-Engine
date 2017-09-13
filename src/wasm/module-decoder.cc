@@ -475,6 +475,9 @@ class ModuleDecoder : public Decoder {
               "memory", "pages", FLAG_wasm_max_mem_pages,
               &module_->initial_pages, &module_->has_maximum_pages,
               kSpecMaxWasmMemoryPages, &module_->maximum_pages);
+          if (FLAG_experimental_wasm_threads) {
+            module_->has_shared_memory = consume_shared_flag();
+          }
           break;
         }
         case kExternalGlobal: {
@@ -543,6 +546,9 @@ class ModuleDecoder : public Decoder {
           "memory", "pages", FLAG_wasm_max_mem_pages, &module_->initial_pages,
           &module_->has_maximum_pages, kSpecMaxWasmMemoryPages,
           &module_->maximum_pages);
+      if (FLAG_experimental_wasm_threads) {
+        module_->has_shared_memory = consume_shared_flag();
+      }
     }
   }
 
@@ -1113,6 +1119,12 @@ class ModuleDecoder : public Decoder {
       *has_max = false;
       *maximum = max_initial;
     }
+  }
+
+  bool consume_shared_flag() {
+    byte shared = consume_u8("shared memory flag");
+    if (shared & 0xfe) error(pc_ - 1, "invalid shared memory flag");
+    return shared != 0;
   }
 
   bool expect_u8(const char* name, uint8_t expected) {
