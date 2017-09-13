@@ -125,6 +125,8 @@ class Utils {
     return condition;
   }
   static void ReportOOMFailure(const char* location, bool is_heap_oom);
+  static void ReportDcheckFailure(const char* file, int line,
+                                  const char* message);
 
   static inline Local<Context> ToLocal(
       v8::internal::Handle<v8::internal::Context> obj);
