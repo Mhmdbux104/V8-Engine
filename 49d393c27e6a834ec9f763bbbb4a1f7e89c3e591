@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "598df3cc_266e7795",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-09-13T21:03:21Z",
+      "side": 1,
+      "message": "Kinda weird to use ^ for this. Can you just use !\u003d?",
+      "revId": "49d393c27e6a834ec9f763bbbb4a1f7e89c3e591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "088b89aa_534a92ff",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-09-13T21:03:21Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right. Because we can\u0027t change the binary format we can\u0027t add another byte. Instead we add the bit to the limits. So you\u0027ll have to modify consume_resizable_limits, I think.",
+      "revId": "49d393c27e6a834ec9f763bbbb4a1f7e89c3e591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b20d9d95_403cde71",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-09-13T21:03:21Z",
+      "side": 1,
+      "message": "Might be nice to pass this as an optional object instead so it\u0027s clearer what `true` means.",
+      "revId": "49d393c27e6a834ec9f763bbbb4a1f7e89c3e591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "620b0a5b_a27b19ca",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2017-09-13T21:03:21Z",
+      "side": 1,
+      "message": "Needs to be emitted as bit 1 of flags.",
+      "revId": "49d393c27e6a834ec9f763bbbb4a1f7e89c3e591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
