@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8dc122e_5ad06a85",
+        "filename": "src/mips/constants-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-09-13T14:23:57Z",
+      "side": 1,
+      "message": "You should use 63U instead of 63 like in other places",
+      "revId": "fa5c7260c803715151f0cf150d9177fe18faa398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673eabad_70367fc1",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-09-13T14:23:57Z",
+      "side": 1,
+      "message": "If this is a bug that has been here for a long time, please confirm that this doesn\u0027t break anything .Execute all tests both on simulator and under qemu and verify they behave same.",
+      "revId": "fa5c7260c803715151f0cf150d9177fe18faa398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e27ed9a_97779955",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1613,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-09-13T14:23:57Z",
+      "side": 1,
+      "message": "Please rewrite these four functions and use one template function for all of them:\n\ntemplate \u003ctypename F1, typename F2, typename I\u003e \nvoid Simulator::round_according_to_msacsr(F1 toRound, F2\u0026 rounded,\n                                          I\u0026 rounded_int)",
+      "revId": "fa5c7260c803715151f0cf150d9177fe18faa398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
