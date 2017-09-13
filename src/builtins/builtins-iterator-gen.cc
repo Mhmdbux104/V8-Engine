@@ -15,6 +15,9 @@ Node* IteratorBuiltinsAssembler::GetIterator(Node* context, Node* object,
   Node* method = GetProperty(context, object, factory()->iterator_symbol());
   GotoIfException(method, if_exception, exception);
 
+  Label if_notcallable(this, Label::kDeferred);
+  GotoIf(TaggedIsSmi(method), &if_notcallable);
+  GotoIfNot(IsCallable(method), &if_notcallable);
   Callable callable = CodeFactory::Call(isolate());
   Node* iterator = CallJS(callable, context, method, object);
   GotoIfException(iterator, if_exception, exception);
@@ -27,7 +30,15 @@ Node* IteratorBuiltinsAssembler::GetIterator(Node* context, Node* object,
   {
     Node* ret =
         CallRuntime(Runtime::kThrowTypeError, context,
-                    SmiConstant(MessageTemplate::kNotAnIterator), iterator);
+                    SmiConstant(MessageTemplate::kNotAnIterator), object);
+    GotoIfException(ret, if_exception, exception);
+    Unreachable();
+  }
+
+  BIND(&if_notcallable);
+  {
+    Node* ret =
+        CallRuntime(Runtime::kThrowIteratorNotIterable, context, object);
     GotoIfException(ret, if_exception, exception);
     Unreachable();
   }

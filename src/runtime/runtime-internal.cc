@@ -365,36 +365,44 @@ RUNTIME_FUNCTION(Runtime_IS_VAR) {
 namespace {
 
 bool ComputeLocation(Isolate* isolate, MessageLocation* target) {
-  JavaScriptFrameIterator it(isolate);
-  if (!it.done()) {
+  for (JavaScriptFrameIterator it(isolate); !it.done(); it.Advance()) {
     // Compute the location from the function and the relocation info of the
     // baseline code. For optimized code this will use the deoptimization
     // information to get canonical location information.
     std::vector<FrameSummary> frames;
     frames.reserve(FLAG_max_inlining_levels + 1);
     it.frame()->Summarize(&frames);
-    auto& summary = frames.back().AsJavaScript();
-    Handle<SharedFunctionInfo> shared(summary.function()->shared());
-    Handle<Object> script(shared->script(), isolate);
-    int pos = summary.abstract_code()->SourcePosition(summary.code_offset());
-    if (script->IsScript() &&
-        !(Handle<Script>::cast(script)->source()->IsUndefined(isolate))) {
-      Handle<Script> casted_script = Handle<Script>::cast(script);
-      *target = MessageLocation(casted_script, pos, pos + 1, shared);
-      return true;
+    for (size_t i = frames.size(); i != 0; i--) {
+      const auto& summ = frames[i - 1];
+      // TODO(gsathya): Is this check needed?
+      if (!summ.IsJavaScript()) {
+        continue;
+      }
+      auto& summary = summ.AsJavaScript();
+      Handle<SharedFunctionInfo> shared(summary.function()->shared());
+      Handle<Object> script(shared->script(), isolate);
+      int pos = summary.abstract_code()->SourcePosition(summary.code_offset());
+      if (script->IsScript() &&
+          !(Handle<Script>::cast(script)->source()->IsUndefined(isolate))) {
+        Handle<Script> casted_script = Handle<Script>::cast(script);
+        *target = MessageLocation(casted_script, pos, pos + 1, shared);
+        return true;
+      }
     }
   }
   return false;
 }
 
 Handle<String> RenderCallSite(Isolate* isolate, Handle<Object> object,
-                              CallPrinter::ErrorHint* hint) {
+                              CallPrinter::ErrorHint* hint,
+                              bool print_only_args = false) {
   MessageLocation location;
   if (ComputeLocation(isolate, &location)) {
     ParseInfo info(location.shared());
     if (parsing::ParseAny(&info, location.shared(), isolate)) {
       info.ast_value_factory()->Internalize(isolate);
-      CallPrinter printer(isolate, location.shared()->IsUserJavaScript());
+      CallPrinter printer(isolate, location.shared()->IsUserJavaScript(),
+                          print_only_args);
       Handle<String> str = printer.Print(info.literal(), location.start_pos());
       *hint = printer.GetErrorHint();
       if (str->length() > 0) return str;
@@ -442,6 +450,16 @@ MaybeHandle<Object> Runtime::ThrowIteratorError(Isolate* isolate,
 
   id = UpdateErrorTemplate(hint, id);
   THROW_NEW_ERROR(isolate, NewTypeError(id, callsite), Object);
+}
+
+RUNTIME_FUNCTION(Runtime_ThrowIteratorNotIterable) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+  CallPrinter::ErrorHint hint = CallPrinter::kNone;
+  Handle<String> callsite = RenderCallSite(isolate, object, &hint, true);
+  MessageTemplate::Template id = MessageTemplate::kNotIterable;
+  THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewTypeError(id, callsite));
 }
 
 RUNTIME_FUNCTION(Runtime_ThrowCalledNonCallable) {
