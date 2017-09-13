@@ -126,6 +126,9 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
             // return to the landing pad.
             context->uc_mcontext.gregs[REG_RIP] =
                 data->instructions[i].landing_offset + base;
+
+            gRecoveredTrapCount++;
+
             return true;
           }
         }
