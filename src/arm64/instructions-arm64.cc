@@ -4,14 +4,32 @@
 
 #if V8_TARGET_ARCH_ARM64
 
-#define ARM64_DEFINE_FP_STATICS
-
 #include "src/arm64/assembler-arm64-inl.h"
 #include "src/arm64/instructions-arm64.h"
 
 namespace v8 {
 namespace internal {
 
+extern const float16 kFP16PositiveInfinity = 0x7c00;
+extern const float16 kFP16NegativeInfinity = 0xfc00;
+extern const float kFP32PositiveInfinity = 0x7f800000;
+extern const float kFP32NegativeInfinity = 0xff800000;
+extern const double kFP64PositiveInfinity = 0x7ff0000000000000UL;
+extern const double kFP64NegativeInfinity = 0xfff0000000000000UL;
+
+// This value is a signalling NaN as both a double and as a float (taking the
+// least-significant word).
+extern const double kFP64SignallingNaN = 0x7ff000007f800001;
+extern const float kFP32SignallingNaN = 0x7f800001;
+
+// A similar value, but as a quiet NaN.
+extern const double kFP64QuietNaN = 0x7ff800007fc00001;
+extern const float kFP32QuietNaN = 0x7fc00001;
+
+// The default NaN values (for FPCR.DN=1).
+extern const double kFP64DefaultNaN = 0x7ff8000000000000UL;
+extern const float kFP32DefaultNaN = 0x7fc00000;
+extern const float16 kFP16DefaultNaN = 0x7e00;
 
 bool Instruction::IsLoad() const {
   if (Mask(LoadStoreAnyFMask) != LoadStoreAnyFixed) {
