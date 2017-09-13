@@ -16,6 +16,24 @@
       "revId": "321bab98110a737d0673f9650f4416ecb1bd279c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6a11873_654e0a0d",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2017-09-13T10:45:17Z",
+      "side": 1,
+      "message": "I was wondering the same thing. It is definitely something to follow-up with. There is a second template instantiate of the class (i.e. StaticFeedbackVectorSpec) but none of the \"Add\" methods seem to be called on that one ever. Since this base class is essentially just providing these \"Add\" methods and nothing else, I am also doubting the need for this base class. I\u0027ll chat with Michael Stanton about a potential simplification. In the meantime, I\u0027d still like to get this change landed and defer to a follow-up CL.",
+      "parentUuid": "61797c01_758f746d",
+      "revId": "321bab98110a737d0673f9650f4416ecb1bd279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
