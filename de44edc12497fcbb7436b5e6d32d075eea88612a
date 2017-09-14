@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bc9613b_d9a34e43",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-14T22:10:59Z",
+      "side": 1,
+      "message": "I like this. You\u0027re encapsulating the fact you\u0027re optimizing the storing of the native context in one place. \n\nCan you add a comment somewhere describing the intent? Here, for example. That way, the \"3\" below is also explained.\n\nYou could consider having a WasmGraphBuilder::GetNativeContext(Node* load_table), then you won\u0027t need to pass \"0\" for the index, nor have an enum value for it.",
+      "range": {
+        "startLine": 2865,
+        "startChar": 4,
+        "endLine": 2865,
+        "endChar": 5
+      },
+      "revId": "de44edc12497fcbb7436b5e6d32d075eea88612a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1944c486_d48ec9ea",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-14T22:10:59Z",
+      "side": 1,
+      "message": "comment to explain why \"3\" and \"1\"",
+      "revId": "de44edc12497fcbb7436b5e6d32d075eea88612a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
