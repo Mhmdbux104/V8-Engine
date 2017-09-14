@@ -3159,11 +3159,11 @@ void Parser::DeclareClassProperty(const AstRawString* class_name,
     return;
   }
 
-  if (property->kind() == ClassLiteralProperty::FIELD) {
-    DCHECK(allow_harmony_class_fields());
-    // TODO(littledan): Implement class fields
+  if (kind == ClassLiteralProperty::FIELD && !is_static) {
+    class_info->instance_fields->Add(property, zone());
+  } else {
+    class_info->properties->Add(property, zone());
   }
-  class_info->properties->Add(property, zone());
 }
 
 // This method generates a ClassLiteral AST node.
@@ -3194,6 +3194,11 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
     class_info->proxy->var()->set_initializer_position(end_pos);
   }
 
+  InstanceFields* instance_fields =
+      factory()->NewInstanceFields(class_info->instance_fields);
+  class_info->constructor->body()->InsertAt(
+      0, factory()->NewExpressionStatement(instance_fields, kNoSourcePosition),
+      zone());
   ClassLiteral* class_literal = factory()->NewClassLiteral(
       block_scope, class_info->proxy, class_info->extends,
       class_info->constructor, class_info->properties, pos, end_pos,

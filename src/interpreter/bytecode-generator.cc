@@ -1205,6 +1205,36 @@ void BytecodeGenerator::VisitModuleNamespaceImports() {
   }
 }
 
+// TODO(gsathya): Support properties in derived class.
+void BytecodeGenerator::VisitInstanceFields(InstanceFields* fields) {
+  ZoneList<ClassLiteral::Property*>* properties = fields->fields();
+  Register receiver = builder()->Receiver();
+  for (int i = 0; i < properties->length(); i++) {
+    ClassLiteral::Property* property = properties->at(i);
+    DCHECK(property->kind() == ClassLiteral::Property::FIELD);
+    BuildClassField(receiver, property);
+  }
+}
+
+// TODO(gsathya): Handle computed properties.
+void BytecodeGenerator::BuildClassField(Register receiver,
+                                        ClassLiteral::Property* property) {
+  RegisterAllocationScope register_scope(this);
+  // TODO(gsathya): Should this register be allocated outside this
+  // function because we're calling this in a loop? What about
+  // liveness?
+  Register value = register_allocator()->NewRegister();
+
+  FeedbackSlot slot = property->GetSlot(0);
+  DCHECK(!slot.IsInvalid());
+
+  VisitForAccumulatorValue(property->value());
+  builder()->StoreAccumulatorInRegister(value).StoreNamedOwnProperty(
+      receiver, property->key()->AsLiteral()->AsRawPropertyName(),
+      feedback_index(slot));
+  VisitSetHomeObject(value, receiver, property);
+}
+
 void BytecodeGenerator::VisitDeclarations(Declaration::List* declarations) {
   RegisterAllocationScope register_scope(this);
   DCHECK(globals_builder()->empty());
@@ -1769,6 +1799,10 @@ void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
   for (int i = 0; i < expr->properties()->length(); i++) {
     ClassLiteral::Property* property = expr->properties()->at(i);
 
+    // Only static class fields are processed here.
+    DCHECK_IMPLIES(property->kind() == ClassLiteral::Property::FIELD,
+                   property->is_static());
+
     // Set-up receiver.
     Register new_receiver = property->is_static() ? constructor : prototype;
     if (new_receiver != old_receiver) {
@@ -1826,7 +1860,8 @@ void BytecodeGenerator::VisitClassLiteralProperties(ClassLiteral* expr,
         break;
       }
       case ClassLiteral::Property::FIELD: {
-        UNREACHABLE();
+        DCHECK(property->is_static());
+        BuildClassField(new_receiver, property);
         break;
       }
     }

@@ -162,7 +162,6 @@ void Processor::VisitExpressionStatement(ExpressionStatement* node) {
   replacement_ = node;
 }
 
-
 void Processor::VisitIfStatement(IfStatement* node) {
   // Rewrite both branches.
   bool set_after = is_set_;

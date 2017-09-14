@@ -368,12 +368,40 @@ void ClassLiteral::AssignFeedbackSlots(FeedbackVectorSpec* spec,
 
   for (int i = 0; i < properties()->length(); i++) {
     ClassLiteral::Property* property = properties()->at(i);
+
     Expression* value = property->value();
     if (FunctionLiteral::NeedsHomeObject(value)) {
       property->SetSlot(spec->AddStoreICSlot(language_mode));
     }
-    property->SetStoreDataPropertySlot(
-        spec->AddStoreDataPropertyInLiteralICSlot());
+
+    if (property->kind() == ClassLiteral::Property::FIELD) {
+      // Only static class fields are assigned feedback slots here.
+      DCHECK(property->is_static());
+      property->SetSlot(spec->AddStoreOwnICSlot());
+    } else {
+      property->SetStoreDataPropertySlot(
+          spec->AddStoreDataPropertyInLiteralICSlot());
+    }
+  }
+}
+
+void InstanceFields::AssignFeedbackSlots(FeedbackVectorSpec* spec,
+                                         LanguageMode language_mode,
+                                         FunctionKind kind,
+                                         FeedbackSlotCache* cache) {
+  ZoneList<ClassLiteral::Property*>* properties = fields();
+  for (int i = 0; i < properties->length(); i++) {
+    ClassLiteral::Property* property = properties->at(i);
+
+    DCHECK(property->kind() == ClassLiteralProperty::FIELD);
+    DCHECK(!property->is_static());
+
+    Expression* value = property->value();
+    if (FunctionLiteral::NeedsHomeObject(value)) {
+      property->SetSlot(spec->AddStoreICSlot(language_mode));
+    }
+
+    property->SetSlot(spec->AddStoreOwnICSlot());
   }
 }
 

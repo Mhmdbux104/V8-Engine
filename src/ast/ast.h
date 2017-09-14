@@ -98,7 +98,8 @@ namespace internal {
   V(UnaryOperation)             \
   V(VariableProxy)              \
   V(Yield)                      \
-  V(YieldStar)
+  V(YieldStar)                  \
+  V(InstanceFields)
 
 #define AST_NODE_LIST(V)                        \
   DECLARATION_NODE_LIST(V)                      \
@@ -109,6 +110,7 @@ namespace internal {
 class AstNodeFactory;
 class Declaration;
 class BreakableStatement;
+class ClassLiteralProperty;
 class Expression;
 class IterationStatement;
 class MaterializedLiteral;
@@ -2501,6 +2503,23 @@ class FunctionLiteral final : public Expression {
   ProducedPreParsedScopeData* produced_preparsed_scope_data_;
 };
 
+class InstanceFields final : public Expression {
+ public:
+  ZoneList<ClassLiteralProperty*>* fields() { return fields_; }
+
+  friend class AstNodeFactory;
+
+  void AssignFeedbackSlots(FeedbackVectorSpec* spec, LanguageMode language_mode,
+                           FunctionKind kind, FeedbackSlotCache* cache);
+
+  explicit InstanceFields(ZoneList<ClassLiteralProperty*>* fields)
+      : Expression(kNoSourcePosition, kInstanceFields), fields_(fields) {}
+
+ private:
+  DeclarationScope* scope_;
+  ZoneList<ClassLiteralProperty*>* fields_;
+};
+
 // Property is used for passing information
 // about a class literal's properties from the parser to the code generator.
 class ClassLiteralProperty final : public LiteralProperty {
@@ -2979,6 +2998,10 @@ class AstNodeFactory final BASE_EMBEDDED {
   STATEMENT_WITH_LABELS(WhileStatement)
   STATEMENT_WITH_LABELS(ForStatement)
 #undef STATEMENT_WITH_LABELS
+
+  InstanceFields* NewInstanceFields(ZoneList<ClassLiteralProperty*>* fields) {
+    return new (zone_) InstanceFields(fields);
+  }
 
   SwitchStatement* NewSwitchStatement(ZoneList<const AstRawString*>* labels,
                                       Expression* tag, int pos) {
