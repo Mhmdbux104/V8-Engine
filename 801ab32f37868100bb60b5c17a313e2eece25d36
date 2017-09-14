@@ -33,6 +33,24 @@
       "revId": "801ab32f37868100bb60b5c17a313e2eece25d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ebd677_895aee7d",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-09-14T09:36:57Z",
+      "side": 1,
+      "message": "Here\u0027s an example where multiple nodes with the same position confuses it:\n\n[...new Map(1)]\n    ^\nTypeError: (intermediate value) is not iterable\n    at new Map (\u003canonymous\u003e)\n    at (d8):1:5\n\nThe same with for (let i of new Map(1)) break",
+      "parentUuid": "e6778fca_a099a875",
+      "revId": "801ab32f37868100bb60b5c17a313e2eece25d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
