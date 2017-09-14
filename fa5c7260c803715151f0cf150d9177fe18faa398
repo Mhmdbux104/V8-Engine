@@ -50,6 +50,23 @@
       "revId": "fa5c7260c803715151f0cf150d9177fe18faa398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a21cbf24_fc3e99b8",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5441,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2017-09-14T10:43:42Z",
+      "side": 1,
+      "message": "This code is getting way to complicated because it uses nested macros. I believe it can be done differently and more readable. Have a look at how Simulator::DecodeTypeMsaBIT is implemented. It used template method MsaBitInstrHelper to implement the operations for each type. Can you do the same?",
+      "revId": "fa5c7260c803715151f0cf150d9177fe18faa398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
