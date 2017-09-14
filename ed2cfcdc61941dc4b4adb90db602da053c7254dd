@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5d018fb_4b7a8598",
+        "filename": "src/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2017-09-14T18:21:08Z",
+      "side": 1,
+      "message": "This is no longer needed, right?",
+      "range": {
+        "startLine": 541,
+        "startChar": 18,
+        "endLine": 541,
+        "endChar": 34
+      },
+      "revId": "ed2cfcdc61941dc4b4adb90db602da053c7254dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
