@@ -701,7 +701,16 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
     __ Call(BUILTIN_CODE(isolate(), JSConstructEntryTrampoline),
             RelocInfo::CODE_TARGET);
   } else {
+    // If the target function is the `RunMicrotasks` code stub, invoke that
+    // rather than JSEntryTrampoline.
+    Label call_js, cont;
+    __ Cmp(x1, BUILTIN_CODE(isolate(), RunMicrotasks));
+    __ B(ne, &call_js);
+    __ Call(BUILTIN_CODE(isolate(), RunMicrotasks), RelocInfo::CODE_TARGET);
+    __ B(&cont);
+    __ Bind(&call_js);
     __ Call(BUILTIN_CODE(isolate(), JSEntryTrampoline), RelocInfo::CODE_TARGET);
+    __ Bind(&cont);
   }
 
   // Pop the stack handler and unlink this frame from the handler chain.
