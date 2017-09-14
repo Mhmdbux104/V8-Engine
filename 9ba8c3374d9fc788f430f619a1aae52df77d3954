@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf7a4dc7_254d0ba0",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-09-14T14:56:37Z",
+      "side": 0,
+      "message": "UpdateAllocationInfo is a bit difficult to understand because it is called from two places with different pre/post conditions (hence the need for \"mark_black\" and \"new_area\" flags)\n\nHow about extracting the parts that compute the limit into a pure function?\n\nThen this part would look like:\nAddress start \u003d new_node-\u003eaddress();\nAddress end \u003d new_node-\u003eaddress() + new_node_size;\nAddress limit \u003d owner_-\u003eComputeLimit(start, end, size_in_bytes);\nDCHECK_LE(size_in_bytes, limit - start);\nif (limit !\u003d end) owner-\u003eFree(limit, end);\nowner-\u003eSetAllocationInfo(start, limit);\n\n\nThe StartNextInlineAllocationStep() would look like:\n  if (!allocation_observers_paused_) {\n    top_on_previous_step_ \u003d allocation_observers_.empty() ? 0 : top();\n    DecreaseLimit(owner_-\u003eComputeLimit(top(), limit(), 0));\n  }\n\nwhere DecreaseLimit(Address new_limit) does:\n    Address old_limit \u003d limit();\n    if (new_limit !\u003d old_limit) {\n      SetTopAndLimit(top(), new_limit);\n      Free(new_limit, old_limit);\n      if (heap()-\u003eincremental_marking()-\u003eblack_allocation()) {\n        // Destroy black area (new_limit, limit).\n      }\n    }\n  }",
+      "range": {
+        "startLine": 2909,
+        "startChar": 2,
+        "endLine": 2909,
+        "endChar": 4
+      },
+      "revId": "9ba8c3374d9fc788f430f619a1aae52df77d3954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
