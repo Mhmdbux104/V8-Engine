@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ccad2214_6e488dec",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-09-14T21:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8121e2f4_9a8b2dad",
+      "range": {
+        "startLine": 2714,
+        "startChar": 31,
+        "endLine": 2714,
+        "endChar": 48
+      },
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c95c36d_6492185a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "cd0af7a432d3326264857358dae24c1642097387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0651bcd4_c3fbb70c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2767,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-09-14T21:32:16Z",
+      "side": 1,
+      "message": "Done. Leaving setting up of global_js_imports_table as is since the values are set based on specific conditions. No point doing the same checks in two places.",
+      "parentUuid": "3c95c36d_6492185a",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "5b5a8c20_7a0a480e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-09-14T21:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ba8364_624a165b",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7edc4a_9d447503",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "cd0af7a432d3326264857358dae24c1642097387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c9e938_21be163e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2795,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-09-14T21:32:16Z",
+      "side": 1,
+      "message": "Ack. Leaving it as is. These values are set in specific conditions. So, we\u0027ll have to run the same checks in the caller. This function is anyways called only from the caller so doesn\u0027t muddy up the public API much.",
+      "parentUuid": "1f7edc4a_9d447503",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "a90193b4_cdf0992d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-09-14T21:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ff5a964_8e42465f",
+      "range": {
+        "startLine": 3963,
+        "startChar": 5,
+        "endLine": 3963,
+        "endChar": 9
+      },
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "972cb722_a19e619f",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 1
@@ -140,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "cf2193cd_9821fcb0",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-09-14T21:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "972cb722_a19e619f",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b75e60bc_dfb934b7",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -154,6 +274,24 @@
       "revId": "cd0af7a432d3326264857358dae24c1642097387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb8cd6ee_294f8d28",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2017-09-14T21:32:16Z",
+      "side": 1,
+      "message": "Done. Pre-setting of func table skipped (explained in wasm-compiler.cc)",
+      "parentUuid": "b75e60bc_dfb934b7",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
