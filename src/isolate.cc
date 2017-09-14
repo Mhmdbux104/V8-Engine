@@ -2663,6 +2663,12 @@ bool Isolate::PropagatePendingExceptionToExternalTryCatch() {
   return true;
 }
 
+Isolate* Isolate::UncheckedCurrent() {
+  Isolate* isolate = reinterpret_cast<Isolate*>(
+      base::Thread::GetExistingThreadLocal(isolate_key_));
+  return isolate;
+}
+
 bool Isolate::InitializeCounters() {
   if (async_counters_) return false;
   async_counters_ = std::make_shared<Counters>(this);
