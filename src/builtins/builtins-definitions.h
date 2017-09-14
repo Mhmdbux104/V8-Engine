@@ -933,6 +933,32 @@ namespace internal {
   TFJ(StringPrototypeValueOf, 0)                                               \
   /* ES6 #sec-string.prototype-@@iterator */                                   \
   TFJ(StringPrototypeIterator, 0)                                              \
+  /* ES #sec-string.prototype.anchor */                                        \
+  TFJ(StringPrototypeAnchor, 1, kValue)                                        \
+  /* ES #sec-string.prototype.big */                                           \
+  TFJ(StringPrototypeBig, 0)                                                   \
+  /* ES #sec-string.prototype.blink */                                         \
+  TFJ(StringPrototypeBlink, 0)                                                 \
+  /* ES #sec-string.prototype.bold */                                          \
+  TFJ(StringPrototypeBold, 0)                                                  \
+  /* ES #sec-string.prototype.fontcolor */                                     \
+  TFJ(StringPrototypeFontcolor, 1, kValue)                                     \
+  /* ES #sec-string.prototype.fontsize */                                      \
+  TFJ(StringPrototypeFontsize, 1, kValue)                                      \
+  /* ES #sec-string.prototype.fixed */                                         \
+  TFJ(StringPrototypeFixed, 0)                                                 \
+  /* ES #sec-string.prototype.italics */                                       \
+  TFJ(StringPrototypeItalics, 0)                                               \
+  /* ES #sec-string.prototype.link */                                          \
+  TFJ(StringPrototypeLink, 1, kValue)                                          \
+  /* ES #sec-string.prototype.small */                                         \
+  TFJ(StringPrototypeSmall, 0)                                                 \
+  /* ES #sec-string.prototype.strike */                                        \
+  TFJ(StringPrototypeStrike, 0)                                                \
+  /* ES #sec-string.prototype.sub */                                           \
+  TFJ(StringPrototypeSub, 0)                                                   \
+  /* ES #sec-string.prototype.sup */                                           \
+  TFJ(StringPrototypeSup, 0)                                                   \
                                                                                \
   /* StringIterator */                                                         \
   /* ES6 #sec-%stringiteratorprototype%.next */                                \

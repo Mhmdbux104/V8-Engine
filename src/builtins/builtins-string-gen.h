@@ -125,6 +125,21 @@ class StringTrimAssembler : public StringBuiltinsAssembler {
                  std::function<Node*(Node*)> get_character);
 };
 
+class StringHtmlAssembler : public StringBuiltinsAssembler {
+ public:
+  explicit StringHtmlAssembler(compiler::CodeAssemblerState* state)
+      : StringBuiltinsAssembler(state) {}
+
+ protected:
+  void Generate(Node* const context, Node* const receiver,
+                const char* method_name, const char* tag_name);
+  void GenerateWithAttribute(Node* const context, Node* const receiver,
+                             const char* method_name, const char* tag_name,
+                             const char* attr, Node* const value);
+  Node* ConcatStrings(Node* const context, Node** strings, int len);
+  Node* EscapeQuotes(Node* const context, Node* const string);
+};
+
 }  // namespace internal
 }  // namespace v8
 
