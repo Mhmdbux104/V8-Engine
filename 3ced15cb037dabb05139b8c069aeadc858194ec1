@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2ac7d7b_b58d0ba4",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-09-14T09:21:04Z",
+      "side": 0,
+      "message": "I don\u0027t think this works, since you can walk across frames that you don\u0027t understand. E.g.:\n\nMap \u003d Map.bind(undefined, 1);\nnew Map(\"bla\") // prints \"bla\" is not iterable with your CL; while \"1\" is actually the non-iterable thing. (\"bla\" actually is iterable, it just doesn\u0027t return entries...)",
+      "revId": "3ced15cb037dabb05139b8c069aeadc858194ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

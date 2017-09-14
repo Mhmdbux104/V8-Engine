@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00141ecc_e48ff645",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-09-14T09:21:04Z",
+      "side": 1,
+      "message": "This change isn\u0027t necessary for this CL since Map can only be called with \"new\" right?",
+      "revId": "801ab32f37868100bb60b5c17a313e2eece25d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6778fca_a099a875",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2017-09-14T09:21:04Z",
+      "side": 1,
+      "message": "I don\u0027t think this is what you want to do:\n\nnew Map(1, 2, 3)\n^\nTypeError: 123 is not iterable\n\nAlso, are you sure that the first arg is supposed to be the iterable thing for all CSA functions that use GetIterable?...\n\nI don\u0027t really like this hacking into the printer in this way. I\u0027m having a hard time convincing myself this will print the corrent first argument in all possible notations; since \"pos\" can be the same for multiple nodes...",
+      "revId": "801ab32f37868100bb60b5c17a313e2eece25d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
