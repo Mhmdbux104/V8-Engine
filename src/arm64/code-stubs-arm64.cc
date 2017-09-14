@@ -601,6 +601,9 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
   // Set up the reserved register for 0.0.
   __ Fmov(fp_zero, 0.0);
 
+  // Initialize the root array register
+  __ InitializeRootRegister();
+
   // Build an entry frame (see layout below).
   StackFrame::Type marker = type();
   int64_t bad_frame_pointer = -1L;  // Bad frame pointer to fail if it is used.
@@ -701,7 +704,17 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
     __ Call(BUILTIN_CODE(isolate(), JSConstructEntryTrampoline),
             RelocInfo::CODE_TARGET);
   } else {
+    // If the target function is the `RunMicrotasks` code stub, invoke that
+    // rather than JSEntryTrampoline.
+    Label call_js, cont;
+    __ JumpIfNotRoot(x1, Heap::kJsRunMicrotasksCodeRootIndex, &call_js);
+    __ Call(BUILTIN_CODE(isolate(), RunMicrotasks), RelocInfo::CODE_TARGET);
+    __ B(&cont);
+
+    __ Bind(&call_js);
     __ Call(BUILTIN_CODE(isolate(), JSEntryTrampoline), RelocInfo::CODE_TARGET);
+
+    __ Bind(&cont);
   }
 
   // Pop the stack handler and unlink this frame from the handler chain.

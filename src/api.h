@@ -551,10 +551,25 @@ class HandleScopeImplementer {
 
   friend class DeferredHandles;
   friend class DeferredHandleScope;
+  friend class HandleScopeImplementerOffsets;
 
   DISALLOW_COPY_AND_ASSIGN(HandleScopeImplementer);
 };
 
+class HandleScopeImplementerOffsets {
+ public:
+  enum Offsets {
+    kMicrotaskContext = offsetof(HandleScopeImplementer, microtask_context_),
+    kEnteredContexts = offsetof(HandleScopeImplementer, entered_contexts_),
+    kEnteredContextCountDuringMicrotasks = offsetof(
+        HandleScopeImplementer, entered_context_count_during_microtasks_)
+  };
+
+  HandleScopeImplementerOffsets() = delete;
+  HandleScopeImplementerOffsets(const HandleScopeImplementerOffsets&) = delete;
+  HandleScopeImplementerOffsets(HandleScopeImplementerOffsets&&) = delete;
+  ~HandleScopeImplementerOffsets() = delete;
+};
 
 const int kHandleBlockSize = v8::internal::KB - 2;  // fit in one page
 

@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "src/api.h"
 #include "src/arguments.h"
 #include "src/ast/prettyprinter.h"
 #include "src/bootstrapper.h"
@@ -641,6 +642,36 @@ RUNTIME_FUNCTION(Runtime_CreateAsyncFromSyncIterator) {
 
   return *isolate->factory()->NewJSAsyncFromSyncIterator(
       Handle<JSReceiver>::cast(sync_iterator));
+}
+
+RUNTIME_FUNCTION(Runtime_CallHandlerInfo) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  CONVERT_ARG_HANDLE_CHECKED(CallHandlerInfo, info, 0);
+  v8::MicrotaskCallback callback =
+      reinterpret_cast<v8::MicrotaskCallback>(reinterpret_cast<intptr_t>(
+          v8::internal::Foreign::cast(info->callback())->foreign_address()));
+  void* data = v8::ToCData<void*>(info->data());
+  callback(data);
+  return isolate->heap()->undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_ReportMessage) {
+  // Helper to report messages and continue JS execution. This is intended to
+  // behave similarly to reporting exceptions which reach the top-level in
+  // Execution.cc, but allow the JS code to continue. This is useful for
+  // implementing algorithms such as RunMicrotasks in JS.
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  CONVERT_ARG_HANDLE_CHECKED(Object, message_obj, 0);
+
+  DCHECK(!isolate->has_pending_exception());
+  isolate->set_pending_exception(*message_obj);
+  isolate->ReportPendingMessagesFromJavaScript();
+  isolate->clear_pending_exception();
+  return isolate->heap()->undefined_value();
 }
 
 }  // namespace internal
