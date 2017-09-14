@@ -22,6 +22,30 @@
       "revId": "c5137a61e501286600423b3924d95cf4a068a9e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa89455d_f2994b0b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-09-14T14:30:45Z",
+      "side": 0,
+      "message": "Yes, we need to return on interpreted frames.",
+      "parentUuid": "518a0b53_698d30e9",
+      "range": {
+        "startLine": 1964,
+        "startChar": 0,
+        "endLine": 1966,
+        "endChar": 5
+      },
+      "revId": "c5137a61e501286600423b3924d95cf4a068a9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
