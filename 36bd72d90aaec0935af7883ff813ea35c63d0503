@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c7c04a5_91d42385",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-14T10:58:50Z",
+      "side": 1,
+      "message": "Isn\u0027t this always equal to radix?",
+      "range": {
+        "startLine": 122,
+        "startChar": 24,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "36bd72d90aaec0935af7883ff813ea35c63d0503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0fdd8e3_dc6cff7a",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-14T10:58:50Z",
+      "side": 1,
+      "message": "Can you rename chars to chars_for_msd and put its computation into a block? That makes it easier to see what\u0027s going on. Down below you can then do something like \"int const chars \u003d sign + chars_for_msd + (len - 1) * chars_per_digit\".",
+      "revId": "36bd72d90aaec0935af7883ff813ea35c63d0503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad9d0bd_aa676163",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2017-09-14T10:58:50Z",
+      "side": 1,
+      "message": "chars_per_digit",
+      "range": {
+        "startLine": 132,
+        "startChar": 27,
+        "endLine": 132,
+        "endChar": 53
+      },
+      "revId": "36bd72d90aaec0935af7883ff813ea35c63d0503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
