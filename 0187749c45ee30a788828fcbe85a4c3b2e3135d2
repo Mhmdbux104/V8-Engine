@@ -16,6 +16,24 @@
       "revId": "0187749c45ee30a788828fcbe85a4c3b2e3135d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740ac6de_efc53ea2",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-14T07:54:36Z",
+      "side": 1,
+      "message": "Yes. I don\u0027t think this is necessary. We iterate with a JavaScriptFrameIterator after all.",
+      "parentUuid": "a563b779_fd9ea6b9",
+      "revId": "0187749c45ee30a788828fcbe85a4c3b2e3135d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
