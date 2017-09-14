@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24434c66_b1b739f8",
+        "filename": "src/accessors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2017-09-14T04:39:29Z",
+      "side": 1,
+      "message": "I am confused, this looks like it takes the first hidden/non-JavaScript function, rather than skipping them... But that would not work even for the simplest cases, so I must be missing something?",
+      "range": {
+        "startLine": 1048,
+        "startChar": 7,
+        "endLine": 1048,
+        "endChar": 43
+      },
+      "revId": "1d84eba14867aba1ec3bb7d970b6421519ac6745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
