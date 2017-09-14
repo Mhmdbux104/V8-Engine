@@ -22,6 +22,30 @@
       "revId": "24189424ac5f4ef802de95d4ca9e369aafbbe7cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f75ba7_ede1af67",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1148031
+      },
+      "writtenOn": "2017-09-14T16:04:19Z",
+      "side": 1,
+      "message": "My understanding is that inline allocation is only possible for OLD_SPACE. Code space and map space cannot do inline allocation. Is that correct?",
+      "parentUuid": "92c31c0a_88767ea2",
+      "range": {
+        "startLine": 1646,
+        "startChar": 39,
+        "endLine": 1646,
+        "endChar": 62
+      },
+      "revId": "24189424ac5f4ef802de95d4ca9e369aafbbe7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
