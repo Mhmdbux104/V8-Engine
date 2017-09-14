@@ -175,6 +175,24 @@
       "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e87625a_28fb0e28",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-14T09:32:13Z",
+      "side": 1,
+      "message": "Ah, my mistake, we don\u0027t normalize Infinity so simple pointer comparison is not sufficient. Good catch!",
+      "parentUuid": "bee74132_9b67229c",
+      "revId": "5512c89ff3c8a40d8cf7d6b3dc1eeffec324ea73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

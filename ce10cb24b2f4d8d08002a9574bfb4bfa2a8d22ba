@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3406673f_11921a62",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-14T09:32:13Z",
+      "side": 1,
+      "message": "Please assert IsNumberNormalized.",
+      "revId": "ce10cb24b2f4d8d08002a9574bfb4bfa2a8d22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a626bedc_29ea9448",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2017-09-14T09:32:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we throw a RangeError whenever number_value \u003c 0.0?",
+      "revId": "ce10cb24b2f4d8d08002a9574bfb4bfa2a8d22ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
