@@ -270,6 +270,14 @@ class WasmGraphBuilder {
                      wasm::WasmCodePosition position);
 
   void BuildJSToWasmWrapper(Handle<Code> wasm_code);
+  enum ImportDataType {
+    kFunction = 1,
+    kGlobalProxy = 2,
+    kFunctionContext = 3,
+  };
+  Node* FetchImportDataAtOffset(int offset, Node* load_table);
+  Node* FetchNativeContext(Node* load_table);
+  Node* FetchImportData(int index, ImportDataType type, Node* load_table);
   bool BuildWasmToJSWrapper(Handle<JSReceiver> target,
                             Handle<FixedArray> global_js_imports_table,
                             int index);
