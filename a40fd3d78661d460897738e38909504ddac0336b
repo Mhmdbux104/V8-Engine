@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "648bc092_9c6002d6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-14T22:51:46Z",
+      "side": 1,
+      "message": "add a comment here why the 3 * index + 1",
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
