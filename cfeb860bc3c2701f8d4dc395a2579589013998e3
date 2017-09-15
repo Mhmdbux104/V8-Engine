@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dd1b251_71801977",
+        "filename": "src/compiler/osr.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-15T10:35:13Z",
+      "side": 1,
+      "message": "Rather than making this a flag, how about making a function in InterpreterFrameConstants that is StackSlotsCount(int register_count) which is defined in the architecture specific parts and does the rounding up for Arm64 (and do the call in the initializer list)?",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "cfeb860bc3c2701f8d4dc395a2579589013998e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eea8a21_1c8f7194",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-15T10:35:13Z",
+      "side": 1,
+      "message": "How about reworking this, plus some of the logic below as:\n\nunsigned register_count \u003d height - 1;  // Exclude accumulator.\nunsigned register_stack_slot_count \u003d InterpreterFrameConstants::RegisterStackSlotCount(register_count);\nunsigned height_in_bytes \u003d register_stack_slots * kPointerSize;\n\n// \u003cupdate comment...\u003e\nif (is_topmost) height_in_bytes +\u003d kPointerSize;\n\n...\n\nint register_slots_written \u003d register_count;\nDCHECK_LE(register_slots_written, register_stack_slot_count);\n// Some architectures must pad the stack frame with extra stack slots\n// to ensure the stack frame is aligned. Do this now.\nwhile (register_slots_written \u003c register_stack_slot_count) {\n    output_offset -\u003d kPointerSize;\n    WriteValueToOutput(nullptr, 0, frame_index, output_offset, \"padding \");\n}",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 3
+      },
+      "revId": "cfeb860bc3c2701f8d4dc395a2579589013998e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce20d973_8250e4ec",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-15T10:35:13Z",
+      "side": 1,
+      "message": "Similarly, let\u0027s call InterpreterFrameConstants::RegisterStackSlotCount(register_count) here",
+      "range": {
+        "startLine": 1314,
+        "startChar": 12,
+        "endLine": 1314,
+        "endChar": 26
+      },
+      "revId": "cfeb860bc3c2701f8d4dc395a2579589013998e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
