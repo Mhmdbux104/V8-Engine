@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "506cfa91_2678846a",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3358,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2017-09-15T23:42:31Z",
+      "side": 1,
+      "message": "Do I need to follow the above pattern for these larger slot swaps?",
+      "range": {
+        "startLine": 3358,
+        "startChar": 10,
+        "endLine": 3358,
+        "endChar": 11
+      },
+      "revId": "e21026dc8110a56bf073db4d7d63f2e44e6c5633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
