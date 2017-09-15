@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcb1401e_bde86691",
+        "filename": "src/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2017-09-15T11:41:04Z",
+      "side": 1,
+      "message": "Should we choose INTERPRETED here (most closely matches JAVA_SCRIPT when FCG was about)?",
+      "range": {
+        "startLine": 246,
+        "startChar": 25,
+        "endLine": 246,
+        "endChar": 34
+      },
+      "revId": "d4db60ba1ed34a93fc31675219948fa7f19fc295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
