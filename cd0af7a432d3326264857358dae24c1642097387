@@ -260,6 +260,24 @@
     },
     {
       "key": {
+        "uuid": "db16f6ea_6c1edfca",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "This methods seems to be quite generic, so why not \"LoadFixedArrayElement\"?",
+      "parentUuid": "972cb722_a19e619f",
+      "revId": "cd0af7a432d3326264857358dae24c1642097387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b75e60bc_dfb934b7",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1

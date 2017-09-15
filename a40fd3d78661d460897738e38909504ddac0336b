@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "69852356_adc6a822",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2866,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "This is not necessarily a target address.",
+      "range": {
+        "startLine": 2866,
+        "startChar": 8,
+        "endLine": 2866,
+        "endChar": 22
+      },
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e126de46_48ab5aa2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2881,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "This comment does not match the enum defined above.",
+      "range": {
+        "startLine": 2880,
+        "startChar": 26,
+        "endLine": 2881,
+        "endChar": 62
+      },
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a96cb0_d054d679",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "This would be \"js_table_ptr\", or just \"table_ptr\".",
+      "range": {
+        "startLine": 2910,
+        "startChar": 8,
+        "endLine": 2910,
+        "endChar": 16
+      },
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777104e6_6cb5e73b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2912,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "and this is \"table\".",
+      "range": {
+        "startLine": 2912,
+        "startChar": 8,
+        "endLine": 2912,
+        "endChar": 18
+      },
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "233e0575_921ffc74",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "This can be constexpr.",
+      "range": {
+        "startLine": 4129,
+        "startChar": 9,
+        "endLine": 4129,
+        "endChar": 14
+      },
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "648bc092_9c6002d6",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -13,6 +128,132 @@
       "writtenOn": "2017-09-14T22:51:46Z",
       "side": 1,
       "message": "add a comment here why the 3 * index + 1",
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a40f93_c1115f00",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4234,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "It\u0027s enough to check this once (and this is already done 11 lines above). It\u0027s totally independent of the deoptimization info.",
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d6179f_a799367c",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \"Load[...]\" instead of \"Fetch[...]\"?",
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4140212_ab194c4c",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "Please just name this \"table\" (here and below). Nodes are named after the value they represent, not how it was computed.",
+      "range": {
+        "startLine": 278,
+        "startChar": 50,
+        "endLine": 278,
+        "endChar": 60
+      },
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3092381f_7d2dc91c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "This again does not match the enum.",
+      "range": {
+        "startLine": 1305,
+        "startChar": 27,
+        "endLine": 1306,
+        "endChar": 61
+      },
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c384c426_07bbac71",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "typo: \"array size is\", not \"array is size\".",
+      "range": {
+        "startLine": 1307,
+        "startChar": 14,
+        "endLine": 1307,
+        "endChar": 18
+      },
+      "revId": "a40fd3d78661d460897738e38909504ddac0336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cef230a_96bf29df",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-15T09:41:06Z",
+      "side": 1,
+      "message": "Can you please CHECK that this does not overflow?",
+      "range": {
+        "startLine": 1309,
+        "startChar": 6,
+        "endLine": 1309,
+        "endChar": 60
+      },
       "revId": "a40fd3d78661d460897738e38909504ddac0336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
