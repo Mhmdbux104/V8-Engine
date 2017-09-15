@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d908dc92_f3a7168c",
+        "filename": "src/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-09-15T08:05:46Z",
+      "side": 1,
+      "message": "Hi Yang,\nI went ahead and removed the comment, and kept setting the type to OPTIMIZED.\nThe safe iterator has to handle the strangest conditions and I don\u0027t want to remove it\u0027s \"bailout\" case xD.",
+      "parentUuid": "f380ea9e_8b5fa48a",
+      "range": {
+        "startLine": 244,
+        "startChar": 9,
+        "endLine": 244,
+        "endChar": 13
+      },
+      "revId": "12cc88123ee327ba61796e84d6dfb22588d3f21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc112962_d97e0cfe",
         "filename": "src/isolate.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "12cc88123ee327ba61796e84d6dfb22588d3f21b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5609560_58cb300f",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-09-15T08:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc112962_d97e0cfe",
+      "range": {
+        "startLine": 1341,
+        "startChar": 15,
+        "endLine": 1341,
+        "endChar": 25
+      },
+      "revId": "12cc88123ee327ba61796e84d6dfb22588d3f21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

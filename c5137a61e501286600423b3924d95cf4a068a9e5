@@ -46,6 +46,30 @@
       "revId": "c5137a61e501286600423b3924d95cf4a068a9e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b6bfea_13c389f9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2017-09-15T08:05:46Z",
+      "side": 0,
+      "message": "Okay, I\u0027ll restore the code with StackFrame::INTERPRETED.",
+      "parentUuid": "aa89455d_f2994b0b",
+      "range": {
+        "startLine": 1964,
+        "startChar": 0,
+        "endLine": 1966,
+        "endChar": 5
+      },
+      "revId": "c5137a61e501286600423b3924d95cf4a068a9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
