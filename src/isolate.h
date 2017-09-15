@@ -1048,6 +1048,8 @@ class Isolate {
 
   void SetCodeCoverageList(Object* value);
 
+  void InitializeCodeCoverageList();
+
   double time_millis_since_init() {
     return heap_.MonotonicallyIncreasingTimeInMs() - time_millis_at_init_;
   }
