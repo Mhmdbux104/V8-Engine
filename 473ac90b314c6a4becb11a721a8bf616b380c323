@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afdb4f52_56c7d12d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-15T20:33:57Z",
+      "side": 1,
+      "message": "Maybe a little more description on the motivation + the kind of allocator.",
+      "revId": "473ac90b314c6a4becb11a721a8bf616b380c323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ccc4b3_606bf59f",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-15T20:33:57Z",
+      "side": 1,
+      "message": "This would make more sense to me flipped to an LT, but maybe I\u0027m weird.",
+      "revId": "473ac90b314c6a4becb11a721a8bf616b380c323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df63b9b9_0b556609",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-15T20:33:57Z",
+      "side": 1,
+      "message": "AddressRange?",
+      "revId": "473ac90b314c6a4becb11a721a8bf616b380c323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f9cc1c_16571aea",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-15T20:33:57Z",
+      "side": 1,
+      "message": "Maybe DisjointAllocationPool ?",
+      "revId": "473ac90b314c6a4becb11a721a8bf616b380c323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a270c2_47e170d4",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-15T20:33:57Z",
+      "side": 1,
+      "message": "Maybe skip a line here.",
+      "revId": "473ac90b314c6a4becb11a721a8bf616b380c323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75fe34b5_113b8bf5",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-15T20:33:57Z",
+      "side": 1,
+      "message": "The mode flag is weird. How about hide this as an implementation detail and surface Allocate (for a single chunk), and AllocatePool for a non-contiguous chunk?",
+      "revId": "473ac90b314c6a4becb11a721a8bf616b380c323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0b8ee86_1f8706e9",
+        "filename": "test/unittests/wasm/wasm-heap-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-15T20:33:57Z",
+      "side": 1,
+      "message": "Add tests for:\n* 2 extracts followed by release of first\n* allocation resulting in fragmentation\n* The 4 cases of merging (maybe comment to explain them)",
+      "revId": "473ac90b314c6a4becb11a721a8bf616b380c323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
