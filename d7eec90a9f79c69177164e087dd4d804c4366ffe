@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "639916d8_82d5bb9f",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000804
+      },
+      "writtenOn": "2017-09-15T21:18:46Z",
+      "side": 1,
+      "message": "Release? Unsure, mix of implementation vs intended use.",
+      "revId": "d7eec90a9f79c69177164e087dd4d804c4366ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
