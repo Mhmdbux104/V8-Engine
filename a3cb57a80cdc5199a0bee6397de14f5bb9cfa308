@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4de9e05_d311ab81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-15T22:46:05Z",
+      "side": 1,
+      "message": "Please update the CL description to explain the new approach.",
+      "revId": "a3cb57a80cdc5199a0bee6397de14f5bb9cfa308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36333d17_2348330f",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5481,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2017-09-15T22:46:05Z",
+      "side": 1,
+      "message": "I\u0027m wondering if you need this down below, too (or a slight refactoring).\n\nPlease add tests with a break statement to a label, e.g.:\n\nfoo: try { } catch { break foo }\n\nI think it might be broken.",
+      "revId": "a3cb57a80cdc5199a0bee6397de14f5bb9cfa308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
