@@ -46,6 +46,30 @@
       "revId": "24189424ac5f4ef802de95d4ca9e369aafbbe7cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e2f5bf_9dfe3f94",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-09-15T08:52:03Z",
+      "side": 1,
+      "message": "It depends on definition of \"inline allocation\" :)\nGenerated code allocates only in new space and old space.\nAllocations in code space and map space happen in runtime.\nBut runtime allocations also use the linear allocation area (see PagedSpace::AllocateRaw).\nIf we don\u0027t set up top_on_previous_step_ here for code and map spaces then bytes_since_last will be incorrect for them.",
+      "parentUuid": "d3f75ba7_ede1af67",
+      "range": {
+        "startLine": 1646,
+        "startChar": 39,
+        "endLine": 1646,
+        "endChar": 62
+      },
+      "revId": "24189424ac5f4ef802de95d4ca9e369aafbbe7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
