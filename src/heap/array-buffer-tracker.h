@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_ARRAY_BUFFER_TRACKER_H_
 #define V8_HEAP_ARRAY_BUFFER_TRACKER_H_
 
+#include <algorithm>
 #include <unordered_set>
 
 #include "src/allocation.h"
@@ -95,13 +96,14 @@ class LocalArrayBufferTracker {
   bool IsEmpty() const { return array_buffers_.empty(); }
 
   bool IsTracked(JSArrayBuffer* buffer) const {
-    return array_buffers_.find(buffer) != array_buffers_.end();
+    return std::find(array_buffers_.begin(), array_buffers_.end(), buffer) !=
+           array_buffers_.end();
   }
 
   size_t retained_size() const { return retained_size_; }
 
  private:
-  typedef std::unordered_set<JSArrayBuffer*> TrackingData;
+  typedef std::vector<JSArrayBuffer*> TrackingData;
 
   Heap* heap_;
   // The set contains raw heap pointers which are removed by the GC upon
