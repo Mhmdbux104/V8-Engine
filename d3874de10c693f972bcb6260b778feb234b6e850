@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82b90d91_733b7835",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-15T23:09:23Z",
+      "side": 1,
+      "message": "Should these iterators be auto\u0026 to make sure they don\u0027t copy?",
+      "revId": "d3874de10c693f972bcb6260b778feb234b6e850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29714dc_c2cf3eb5",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-15T23:09:23Z",
+      "side": 1,
+      "message": "Would DISALLOW_COPY_AND_ASSIGN or whatever it is work here?",
+      "revId": "d3874de10c693f972bcb6260b778feb234b6e850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fa56d9_001adc0f",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-15T23:09:23Z",
+      "side": 1,
+      "message": "Does this make a copy of ranges?",
+      "revId": "d3874de10c693f972bcb6260b778feb234b6e850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "178fd925_2cbc4d8a",
+        "filename": "test/unittests/wasm/wasm-heap-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1144619
+      },
+      "writtenOn": "2017-09-15T23:09:23Z",
+      "side": 1,
+      "message": "I was looking forward to requesting a test, but you beat me too it! Thanks :)",
+      "revId": "d3874de10c693f972bcb6260b778feb234b6e850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
