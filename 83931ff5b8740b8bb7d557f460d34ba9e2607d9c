@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2953f0c8_f91721de",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-15T12:05:30Z",
+      "side": 1,
+      "message": "Probably something like using the kMinValue / kMaxValue would already help in the dict-elements case.",
+      "parentUuid": "ef3c405d_072e515e",
+      "revId": "83931ff5b8740b8bb7d557f460d34ba9e2607d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2db6aac5_9b9d6c2b",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7854ad91_d0da75b5",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-15T12:05:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2db6aac5_9b9d6c2b",
+      "revId": "83931ff5b8740b8bb7d557f460d34ba9e2607d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da63a061_b4d53e3d",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2017-09-11T16:26:00Z",
       "side": 1,
       "message": "This function is currently used only in CSA_ASSERT but still it could be more efficient if it uses the knowledge about the shape of the constant boundaries.",
+      "revId": "83931ff5b8740b8bb7d557f460d34ba9e2607d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e3cc54_0700a044",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3845,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-15T12:05:30Z",
+      "side": 1,
+      "message": "I think I\u0027ll leave it for now. But indeed, the whole heapnumber/checks could be avoided in most cases.",
+      "parentUuid": "da63a061_b4d53e3d",
       "revId": "83931ff5b8740b8bb7d557f460d34ba9e2607d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
