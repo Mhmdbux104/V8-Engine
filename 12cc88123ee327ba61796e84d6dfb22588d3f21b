@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f380ea9e_8b5fa48a",
+        "filename": "src/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-15T04:56:32Z",
+      "side": 1,
+      "message": "not sure. I think the premise of this SafeStackTraceIterator is that you can iterate the stack even if it\u0027s in an inconsistent state. So in this case we may not have a valid frame_marker?",
+      "range": {
+        "startLine": 244,
+        "startChar": 9,
+        "endLine": 244,
+        "endChar": 13
+      },
+      "revId": "12cc88123ee327ba61796e84d6dfb22588d3f21b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc112962_d97e0cfe",
         "filename": "src/isolate.cc",
         "patchSetId": 2
