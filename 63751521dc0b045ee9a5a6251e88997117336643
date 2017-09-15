@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dceb385_348714e0",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-09-15T10:45:26Z",
+      "side": 1,
+      "message": "DCHECK_IMPLIES(!HasInlineAllocation(), bytes_since_last \u003d\u003d 0);",
+      "range": {
+        "startLine": 373,
+        "startChar": 9,
+        "endLine": 373,
+        "endChar": 25
+      },
+      "revId": "63751521dc0b045ee9a5a6251e88997117336643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b5763f_82cfcf41",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-09-15T10:45:26Z",
+      "side": 1,
+      "message": "Let\u0027s also DCHECK_LE(top(), new_limit);",
+      "range": {
+        "startLine": 1609,
+        "startChar": 2,
+        "endLine": 1609,
+        "endChar": 11
+      },
+      "revId": "63751521dc0b045ee9a5a6251e88997117336643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c85484_b5932c27",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-09-15T10:45:26Z",
+      "side": 1,
+      "message": "Let\u0027s extract this into a predicate PagedSpace::HasInlineAllocation (or SupportsInlinedAllocation).",
+      "range": {
+        "startLine": 1642,
+        "startChar": 39,
+        "endLine": 1642,
+        "endChar": 62
+      },
+      "revId": "63751521dc0b045ee9a5a6251e88997117336643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d46ab3_ffbd67f5",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2017-09-15T10:45:26Z",
+      "side": 1,
+      "message": "Let\u0027s also DCHECK_LE(size_in_bytes, limit - start);",
+      "range": {
+        "startLine": 2966,
+        "startChar": 2,
+        "endLine": 2966,
+        "endChar": 11
+      },
+      "revId": "63751521dc0b045ee9a5a6251e88997117336643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
