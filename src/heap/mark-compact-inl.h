@@ -8,6 +8,7 @@
 #include "src/base/bits.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/remembered-set.h"
+#include "src/heap/store-buffer.h"
 
 namespace v8 {
 namespace internal {
@@ -52,8 +53,8 @@ void MarkCompactCollector::RecordSlot(HeapObject* object, Object** slot,
   Page* source_page = Page::FromAddress(reinterpret_cast<Address>(object));
   if (target_page->IsEvacuationCandidate<AccessMode::ATOMIC>() &&
       !source_page->ShouldSkipEvacuationSlotRecording<AccessMode::ATOMIC>()) {
-    RememberedSet<OLD_TO_OLD>::Insert(source_page,
-                                      reinterpret_cast<Address>(slot));
+    object->GetHeap()->incremental_marking_store_buffer()->InsertEntry(
+        reinterpret_cast<Address>(slot));
   }
 }
 

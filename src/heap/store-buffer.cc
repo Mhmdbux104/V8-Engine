@@ -16,8 +16,12 @@
 namespace v8 {
 namespace internal {
 
-StoreBuffer::StoreBuffer(Heap* heap)
-    : heap_(heap), top_(nullptr), current_(0), mode_(NOT_IN_GC) {
+StoreBuffer::StoreBuffer(Heap* heap, bool for_incremental_marking)
+    : heap_(heap),
+      top_(nullptr),
+      for_incremental_marking_(for_incremental_marking),
+      current_(0),
+      mode_(NOT_IN_GC) {
   for (int i = 0; i < kStoreBuffers; i++) {
     start_[i] = nullptr;
     limit_[i] = nullptr;
@@ -84,6 +88,15 @@ int StoreBuffer::StoreBufferOverflow(Isolate* isolate) {
   return 0;
 }
 
+int StoreBuffer::IncrementalMarkingStoreBufferOverflow(Isolate* isolate) {
+  isolate->heap()->incremental_marking_store_buffer()->FlipStoreBuffers();
+  isolate->counters()
+      ->incremental_marking_store_buffer_overflows()
+      ->Increment();
+  // Called by RecordWriteCodeStubAssembler, which doesnt accept void type
+  return 0;
+}
+
 void StoreBuffer::FlipStoreBuffers() {
   base::LockGuard<base::Mutex> guard(&mutex_);
   int other = (current_ + 1) % kStoreBuffers;
@@ -115,21 +128,43 @@ void StoreBuffer::MoveEntriesToRememberedSet(int index) {
       Address end = *current;
       DCHECK(!IsDeletionAddress(end));
       addr = UnmarkDeletionAddress(addr);
-      if (end) {
-        RememberedSet<OLD_TO_NEW>::RemoveRange(page, addr, end,
-                                               SlotSet::PREFREE_EMPTY_BUCKETS);
-      } else {
-        RememberedSet<OLD_TO_NEW>::Remove(page, addr);
-      }
+      RememberSetRemove(page, addr, end);
     } else {
       DCHECK(!IsDeletionAddress(addr));
       if (addr != last_inserted_addr) {
-        RememberedSet<OLD_TO_NEW>::Insert(page, addr);
+        RememberSetInsert(page, addr);
         last_inserted_addr = addr;
       }
     }
   }
   lazy_top_[index] = nullptr;
+}
+
+void StoreBuffer::RememberSetInsert(MemoryChunk* page, Address addr) {
+  if (for_incremental_marking_) {
+    RememberedSet<OLD_TO_OLD>::Insert(page, addr);
+  } else {
+    RememberedSet<OLD_TO_NEW>::Insert(page, addr);
+  }
+}
+
+void StoreBuffer::RememberSetRemove(MemoryChunk* page, Address addr,
+                                    Address end) {
+  if (for_incremental_marking_) {
+    if (end) {
+      RememberedSet<OLD_TO_OLD>::RemoveRange(page, addr, end,
+                                             SlotSet::PREFREE_EMPTY_BUCKETS);
+    } else {
+      RememberedSet<OLD_TO_OLD>::Remove(page, addr);
+    }
+  } else {
+    if (end) {
+      RememberedSet<OLD_TO_NEW>::RemoveRange(page, addr, end,
+                                             SlotSet::PREFREE_EMPTY_BUCKETS);
+    } else {
+      RememberedSet<OLD_TO_NEW>::Remove(page, addr);
+    }
+  }
 }
 
 void StoreBuffer::MoveAllEntriesToRememberedSet() {

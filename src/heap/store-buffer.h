@@ -32,8 +32,10 @@ class StoreBuffer {
   static const intptr_t kDeletionTag = 1;
 
   V8_EXPORT_PRIVATE static int StoreBufferOverflow(Isolate* isolate);
+  V8_EXPORT_PRIVATE static int IncrementalMarkingStoreBufferOverflow(
+      Isolate* isolate);
 
-  explicit StoreBuffer(Heap* heap);
+  explicit StoreBuffer(Heap* heap, bool for_incremental_marking = false);
   void SetUp();
   void TearDown();
 
@@ -78,12 +80,7 @@ class StoreBuffer {
     DCHECK(store_buffer->Empty());
     DCHECK(store_buffer->mode() != StoreBuffer::NOT_IN_GC);
     Page* page = Page::FromAddress(start);
-    if (end) {
-      RememberedSet<OLD_TO_NEW>::RemoveRange(page, start, end,
-                                             SlotSet::PREFREE_EMPTY_BUCKETS);
-    } else {
-      RememberedSet<OLD_TO_NEW>::Remove(page, start);
-    }
+    store_buffer->RememberSetRemove(page, start, end);
   }
 
   static void DeleteDuringRuntime(StoreBuffer* store_buffer, Address start,
@@ -94,7 +91,11 @@ class StoreBuffer {
 
   void InsertDeletionIntoStoreBuffer(Address start, Address end) {
     if (top_ + sizeof(Address) * 2 > limit_[current_]) {
-      StoreBufferOverflow(heap_->isolate());
+      if (for_incremental_marking_) {
+        IncrementalMarkingStoreBufferOverflow(heap_->isolate());
+      } else {
+        StoreBufferOverflow(heap_->isolate());
+      }
     }
     *top_ = MarkDeletionAddress(start);
     top_++;
@@ -105,7 +106,8 @@ class StoreBuffer {
   static void InsertDuringGarbageCollection(StoreBuffer* store_buffer,
                                             Address slot) {
     DCHECK(store_buffer->mode() != StoreBuffer::NOT_IN_GC);
-    RememberedSet<OLD_TO_NEW>::Insert(Page::FromAddress(slot), slot);
+    store_buffer->RememberSetInsert(
+        Page::FromAnyPointerAddress(store_buffer->heap(), slot), slot);
   }
 
   static void InsertDuringRuntime(StoreBuffer* store_buffer, Address slot) {
@@ -115,7 +117,11 @@ class StoreBuffer {
 
   void InsertIntoStoreBuffer(Address slot) {
     if (top_ + sizeof(Address) > limit_[current_]) {
-      StoreBufferOverflow(heap_->isolate());
+      if (for_incremental_marking_) {
+        IncrementalMarkingStoreBufferOverflow(heap_->isolate());
+      } else {
+        StoreBufferOverflow(heap_->isolate());
+      }
     }
     *top_ = slot;
     top_++;
@@ -178,6 +184,9 @@ class StoreBuffer {
     DISALLOW_COPY_AND_ASSIGN(Task);
   };
 
+  void RememberSetInsert(MemoryChunk* page, Address addr);
+  void RememberSetRemove(MemoryChunk* page, Address addr, Address end);
+
   StoreBufferMode mode() const { return mode_; }
 
   void FlipStoreBuffers();
@@ -199,6 +208,9 @@ class StoreBuffer {
 
   // We only want to have at most one concurrent processing tas running.
   bool task_running_;
+
+  // True if this store buffer is used for incremental marking barrier.
+  const bool for_incremental_marking_;
 
   // Points to the current buffer in use.
   int current_;

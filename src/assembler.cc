@@ -856,6 +856,13 @@ ExternalReference ExternalReference::store_buffer_overflow_function(
       isolate,
       FUNCTION_ADDR(StoreBuffer::StoreBufferOverflow)));
 }
+ExternalReference
+ExternalReference::incremental_marking_store_buffer_overflow_function(
+    Isolate* isolate) {
+  return ExternalReference(Redirect(
+      isolate,
+      FUNCTION_ADDR(StoreBuffer::IncrementalMarkingStoreBufferOverflow)));
+}
 
 ExternalReference ExternalReference::delete_handle_scope_extensions(
     Isolate* isolate) {
@@ -1094,6 +1101,11 @@ ExternalReference ExternalReference::address_of_regexp_dotall_flag(
 }
 
 ExternalReference ExternalReference::store_buffer_top(Isolate* isolate) {
+  return ExternalReference(isolate->heap()->store_buffer_top_address());
+}
+
+ExternalReference ExternalReference::incremental_marking_store_buffer_top(
+    Isolate* isolate) {
   return ExternalReference(isolate->heap()->store_buffer_top_address());
 }
 
