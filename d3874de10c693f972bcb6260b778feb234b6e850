@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4926683f_281d1a02",
+        "filename": "src/wasm/wasm-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-16T03:58:35Z",
+      "side": 1,
+      "message": "won\u0027t work without being const if they are lvalue, and then const won\u0027t work because we need to increment them.",
+      "parentUuid": "82b90d91_733b7835",
+      "revId": "d3874de10c693f972bcb6260b778feb234b6e850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29714dc_c2cf3eb5",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "61b656cc_0aefc975",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-16T03:58:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29714dc_c2cf3eb5",
+      "revId": "d3874de10c693f972bcb6260b778feb234b6e850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47fa56d9_001adc0f",
         "filename": "src/wasm/wasm-heap.h",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2017-09-15T23:09:23Z",
       "side": 1,
       "message": "Does this make a copy of ranges?",
+      "revId": "d3874de10c693f972bcb6260b778feb234b6e850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "972af117_d910209a",
+        "filename": "src/wasm/wasm-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1125279
+      },
+      "writtenOn": "2017-09-16T03:58:35Z",
+      "side": 1,
+      "message": "oh... let\u0027s correct that. Good catch. Thanks!",
+      "parentUuid": "47fa56d9_001adc0f",
       "revId": "d3874de10c693f972bcb6260b778feb234b6e850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
