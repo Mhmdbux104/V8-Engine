@@ -1199,6 +1199,8 @@
         'objects/string-inl.h',
         'objects/string.h',
         'objects/string-table.h',
+        'objects/template-objects.cc',
+        'objects/template-objects.h',
         'ostreams.cc',
         'ostreams.h',
         'parsing/duplicate-finder.h',
