@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b63bb6df_84c7708f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-17T18:40:09Z",
+      "side": 1,
+      "message": "Does this check introduce a performance hit? If yes, we could duplicate JSEntryStub and Invoke (in execution.cc) to work around it.",
+      "revId": "0bee100916537222e164737dc1509227e9a0ff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88225a32_e1c3286d",
+        "filename": "src/arm64/code-stubs-arm64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-17T18:40:09Z",
+      "side": 1,
+      "message": "Do we put this code object on the root list just for this comparison? If yes, why not embed it here for comparison, i.e cmpq(x1, BUILTIN_CODE(isolate, RunMicrotasks)?",
+      "range": {
+        "startLine": 710,
+        "startChar": 31,
+        "endLine": 710,
+        "endChar": 60
+      },
+      "revId": "0bee100916537222e164737dc1509227e9a0ff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
