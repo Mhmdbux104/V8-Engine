@@ -39,6 +39,30 @@
       "revId": "0bee100916537222e164737dc1509227e9a0ff5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abdefb05_a8d0d061",
+        "filename": "src/arm64/code-stubs-arm64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2017-09-17T19:20:05Z",
+      "side": 1,
+      "message": "It is in the root list, but doing that seemed to cause problems for the arm64 port, at least in the simulator. Not sure why. Maybe moving InitializeRootRegister on arm64 fixed that, though.",
+      "parentUuid": "88225a32_e1c3286d",
+      "range": {
+        "startLine": 710,
+        "startChar": 31,
+        "endLine": 710,
+        "endChar": 60
+      },
+      "revId": "0bee100916537222e164737dc1509227e9a0ff5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
