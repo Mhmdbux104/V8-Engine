@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a6228d3_4cc73466",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-17T18:27:50Z",
+      "side": 1,
+      "message": "It appears to me that the logic for this is (still) too widely spread.\n\nHow about having one Isolate::RefreshFeedbackVectorList that does this:\n- if code coverage or type profile is enabled\n  - if list is undefined, iterate the heap and collect the list\n  - if list already exists, do nothing\n- if neither code coverage nor type profile is enabled, set list to undefined.\n\nThat way, every time we change the state of code coverage or type profile, we simply call Isolate::RefreshFeedbackVectorList and it will do the right thing.",
+      "range": {
+        "startLine": 388,
+        "startChar": 16,
+        "endLine": 388,
+        "endChar": 42
+      },
+      "revId": "9462f04724459b6626afa12a27c17dea2330111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588a44b3_d62ac504",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-17T18:27:50Z",
+      "side": 1,
+      "message": "Can we rename this to SetFeedbackVectorList?",
+      "range": {
+        "startLine": 393,
+        "startChar": 13,
+        "endLine": 393,
+        "endChar": 26
+      },
+      "revId": "9462f04724459b6626afa12a27c17dea2330111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3257539_552e6c8c",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2017-09-17T18:27:50Z",
+      "side": 1,
+      "message": "same here. I would prefer feedback_vector_list",
+      "range": {
+        "startLine": 414,
+        "startChar": 33,
+        "endLine": 414,
+        "endChar": 44
+      },
+      "revId": "9462f04724459b6626afa12a27c17dea2330111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
