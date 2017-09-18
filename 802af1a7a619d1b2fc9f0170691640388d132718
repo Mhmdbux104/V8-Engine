@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "846355c8_cd12e8b1",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-18T12:12:36Z",
+      "side": 1,
+      "message": "Yeah, went for the alternative you suggested; now out_of_data is more accurate.\n\nThe right condition to add though is:\n\ncurrent_.pos.incomplete_char \u003d\u003d 0\n\nDoes that make sense to you?",
+      "parentUuid": "01e9f497_77d19d33",
+      "range": {
+        "startLine": 452,
+        "startChar": 3,
+        "endLine": 452,
+        "endChar": 0
+      },
+      "revId": "802af1a7a619d1b2fc9f0170691640388d132718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c5be5ff_dd6d290c",
         "filename": "test/cctest/parsing/test-scanner-streams.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "802af1a7a619d1b2fc9f0170691640388d132718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bacb773_fe5c0da2",
+        "filename": "test/cctest/parsing/test-scanner-streams.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2017-09-18T12:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c5be5ff_dd6d290c",
+      "range": {
+        "startLine": 466,
+        "startChar": 67,
+        "endLine": 466,
+        "endChar": 74
+      },
+      "revId": "802af1a7a619d1b2fc9f0170691640388d132718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
