@@ -240,9 +240,9 @@ void CheckTreeContainsValues(Node* tree, Node** values, size_t count,
   auto itend = access.end();
   for (i = 0; it != itend; ++it, ++i) {
     if (liveness == nullptr || liveness->Contains(liveness_offset + i)) {
-      CHECK((*it).node == values[i]);
+      CHECK_EQ((*it).node, values[i]);
     } else {
-      CHECK((*it).node == nullptr);
+      CHECK_NULL((*it).node);
     }
   }
   CHECK_EQ(static_cast<size_t>(i), count);
@@ -311,8 +311,8 @@ StateValuesAccess::iterator::iterator(Node* node) : current_depth_(0) {
 }
 
 SparseInputMask::InputIterator* StateValuesAccess::iterator::Top() {
-  DCHECK(current_depth_ >= 0);
-  DCHECK(current_depth_ < kMaxInlineDepth);
+  DCHECK_LE(0, current_depth_);
+  DCHECK_GT(kMaxInlineDepth, current_depth_);
   return &(stack_[current_depth_]);
 }
 
@@ -325,7 +325,7 @@ void StateValuesAccess::iterator::Push(Node* node) {
 
 
 void StateValuesAccess::iterator::Pop() {
-  DCHECK(current_depth_ >= 0);
+  DCHECK_LE(0, current_depth_);
   current_depth_--;
 }
 

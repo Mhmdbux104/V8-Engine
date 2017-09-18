@@ -769,7 +769,7 @@ const VirtualObject* EscapeAnalysisResult::GetVirtualObject(Node* node) {
 VirtualObject::VirtualObject(VariableTracker* var_states, VirtualObject::Id id,
                              int size)
     : Dependable(var_states->zone()), id_(id), fields_(var_states->zone()) {
-  DCHECK(size % kPointerSize == 0);
+  DCHECK_EQ(0, size % kPointerSize);
   TRACE("Creating VirtualObject id:%d size:%d\n", id, size);
   int num_fields = size / kPointerSize;
   fields_.reserve(num_fields);

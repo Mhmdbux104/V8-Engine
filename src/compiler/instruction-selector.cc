@@ -2511,7 +2511,7 @@ void InstructionSelector::VisitProjection(Node* node) {
       if (ProjectionIndexOf(node->op()) == 0u) {
         Emit(kArchNop, g.DefineSameAsFirst(node), g.Use(value));
       } else {
-        DCHECK(ProjectionIndexOf(node->op()) == 1u);
+        DCHECK_EQ(1u, ProjectionIndexOf(node->op()));
         MarkAsUsed(value);
       }
       break;
