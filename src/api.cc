@@ -10025,7 +10025,7 @@ Local<Function> debug::GetBuiltin(Isolate* v8_isolate, Builtin builtin) {
       name = i::Builtins::kObjectGetPrototypeOf;
       break;
     case kObjectGetOwnPropertyDescriptor:
-      name = i::Builtins::kObjectGetOwnPropertyDescriptor;
+      name = i::Builtins::kGetOwnPropertyDescriptor;
       break;
     case kObjectGetOwnPropertyNames:
       name = i::Builtins::kObjectGetOwnPropertyNames;

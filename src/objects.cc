@@ -6951,7 +6951,8 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
       if (!current->writable()) {
         // 8a ii 1. Return false, if the [[Value]] field of Desc is present and
         // SameValue(Desc.[[Value]], current.[[Value]]) is false.
-        if (desc->has_value() && !desc->value()->SameValue(*current->value())) {
+        if (desc->has_value() && current->has_value() &&
+            !desc->value()->SameValue(*current->value())) {
           RETURN_FAILURE(
               isolate, should_throw,
               NewTypeError(MessageTemplate::kRedefineDisallowed,

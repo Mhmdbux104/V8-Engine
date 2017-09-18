@@ -110,6 +110,12 @@ class PropertyDescriptor {
         (has_writable() && !writable() ? READ_ONLY : NONE));
   }
 
+  void FromAttributes(PropertyAttributes attr) {
+    set_enumerable(!(attr & DONT_ENUM));
+    set_configurable(!(attr & DONT_DELETE));
+    set_writable(!(attr & READ_ONLY));
+  }
+
  private:
   bool enumerable_ : 1;
   bool has_enumerable_ : 1;
