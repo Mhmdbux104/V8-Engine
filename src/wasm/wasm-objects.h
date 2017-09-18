@@ -336,6 +336,11 @@ class WasmCompiledModule : public FixedArray {
  private:                                  \
   inline void set_##NAME(TYPE value);
 
+#define WCM_SMALL_NUMBER(TYPE, NAME) \
+ public:                             \
+  inline TYPE NAME() const;          \
+  inline void set_##NAME(TYPE value);
+
 #define WCM_WEAK_LINK(TYPE, NAME)                                          \
   WCM_OBJECT_OR_WEAK(WeakCell, weak_##NAME, kID_##NAME, obj->IsWeakCell(), \
                      public)                                               \
@@ -359,6 +364,7 @@ class WasmCompiledModule : public FixedArray {
   MACRO(WASM_OBJECT, WasmSharedModuleData, shared)            \
   MACRO(OBJECT, Context, native_context)                      \
   MACRO(SMALL_CONST_NUMBER, uint32_t, num_imported_functions) \
+  MACRO(SMALL_NUMBER, bool, free)                             \
   MACRO(CONST_OBJECT, FixedArray, code_table)                 \
   MACRO(CONST_OBJECT, FixedArray, export_wrappers)            \
   MACRO(OBJECT, FixedArray, weak_exported_functions)          \
@@ -647,6 +653,7 @@ class WasmDebugInfo : public FixedArray {
 #undef WCM_LARGE_NUMBER
 #undef WCM_OBJECT_OR_WEAK
 #undef WCM_SMALL_CONST_NUMBER
+#undef WCM_SMALL_NUMBER
 #undef WCM_WEAK_LINK
 
 #include "src/objects/object-macros-undef.h"

@@ -853,6 +853,7 @@ Handle<WasmCompiledModule> WasmCompiledModule::New(
   compiled_module->InitId();
   compiled_module->set_shared(shared);
   compiled_module->set_native_context(isolate->native_context());
+  compiled_module->set_free(true);
   compiled_module->set_code_table(code_table);
   compiled_module->set_export_wrappers(export_wrappers);
   // TODO(mtrofin): we copy these because the order of finalization isn't

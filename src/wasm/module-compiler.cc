@@ -781,6 +781,18 @@ InstanceBuilder::InstanceBuilder(
 
 // Build an instance, in all of its glory.
 MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
+  // We do not expect to go to out to js, except in a few specific places.
+  DisallowJavascriptExecution no_js(isolate_);
+
+  struct OriginalSpecManager {
+    explicit OriginalSpecManager(Handle<WasmCompiledModule> original)
+        : original_(original) {
+      original_->set_free(false);
+    }
+    ~OriginalSpecManager() { original_->set_free(true); }
+    Handle<WasmCompiledModule> original_;
+  };
+
   // Check that an imports argument was provided, if the module requires it.
   // No point in continuing otherwise.
   if (!module_->import_table.empty() && ffi_.is_null()) {
@@ -806,15 +818,15 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   Handle<FixedArray> old_code_table;
   MaybeHandle<WasmInstanceObject> owner;
 
+  // Root the owner, if any, before doing any allocations, which
+  // may trigger GC.
+  // Both owner and original template need to be in sync. Even
+  // after we lose the original template handle, the code
+  // objects we copied from it have data relative to the
+  // instance - such as globals addresses.
+  Handle<WasmCompiledModule> original;
   TRACE("Starting new module instantiation\n");
   {
-    // Root the owner, if any, before doing any allocations, which
-    // may trigger GC.
-    // Both owner and original template need to be in sync. Even
-    // after we lose the original template handle, the code
-    // objects we copied from it have data relative to the
-    // instance - such as globals addresses.
-    Handle<WasmCompiledModule> original;
     {
       DisallowHeapAllocation no_gc;
       original = handle(module_object_->compiled_module());
@@ -824,6 +836,12 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
       }
     }
     DCHECK(!original.is_null());
+    if (!original->free()) {
+      thrower_->RangeError(
+          "creating a second instance of the same module while instantiating "
+          "it is not currently supported");
+      return {};
+    }
     if (original->has_weak_owning_instance()) {
       // Clone, but don't insert yet the clone in the instances chain.
       // We do that last. Since we are holding on to the owner instance,
@@ -887,6 +905,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     compiled_module_->set_native_context(isolate_->native_context());
   }
 
+  OriginalSpecManager original_manager(original);
   //--------------------------------------------------------------------------
   // Allocate the instance object.
   //--------------------------------------------------------------------------
@@ -937,7 +956,12 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   // Process the imports for the module.
   //--------------------------------------------------------------------------
-  int num_imported_functions = ProcessImports(code_table, instance);
+  int num_imported_functions = -1;
+  {
+    // finding exports may mean executing JS getters.
+    AllowJavascriptExecution allow_js(isolate_);
+    num_imported_functions = ProcessImports(code_table, instance);
+  }
   if (num_imported_functions < 0) return {};
 
   //--------------------------------------------------------------------------
@@ -1163,16 +1187,19 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     RecordStats(*startup_code, counters());
     // Call the JS function.
     Handle<Object> undefined = factory->undefined_value();
-    MaybeHandle<Object> retval =
-        Execution::Call(isolate_, startup_fct, undefined, 0, nullptr);
+    {
+      AllowJavascriptExecution allow_js(isolate_);
+      MaybeHandle<Object> retval =
+          Execution::Call(isolate_, startup_fct, undefined, 0, nullptr);
 
-    if (retval.is_null()) {
-      DCHECK(isolate_->has_pending_exception());
-      // It's unfortunate that the new instance is already linked in the
-      // chain. However, we need to set up everything before executing the
-      // start function, such that stack trace information can be generated
-      // correctly already in the start function.
-      return {};
+      if (retval.is_null()) {
+        DCHECK(isolate_->has_pending_exception());
+        // It's unfortunate that the new instance is already linked in the
+        // chain. However, we need to set up everything before executing the
+        // start function, such that stack trace information can be generated
+        // correctly already in the start function.
+        return {};
+      }
     }
   }
 
