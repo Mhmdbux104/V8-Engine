@@ -294,7 +294,58 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
     }
   }
 
-  void InsertToStoreBufferAndGoto(Node* isolate, Node* slot, Label* next) {
+  void CallCFunction1WithCallerSavedRegistersMode(MachineType return_type,
+      MachineType arg0_type,
+      Node* function, Node* arg0, Node* mode, Label* next) {
+    Label dont_save_fp(this), save_fp(this);
+    Branch(WordEqual(mode, IntPtrConstant(kDontSaveFPRegs)), &dont_save_fp, &save_fp);
+    BIND(&dont_save_fp);
+    {
+      CallCFunction1WithCallerSavedRegisters(
+          return_type, arg0_type, function, arg0, kDontSaveFPRegs);
+      // CallCFunction1WithCallerSavedRegisters(
+      //     return_type, arg0_type, function, arg0, kSaveFPRegs);
+      Goto(next);
+    }
+
+    BIND(&save_fp);
+    {
+      CallCFunction1WithCallerSavedRegisters(
+          return_type, arg0_type, function, arg0, kSaveFPRegs);
+      Goto(next);
+    }
+  }
+
+  void CallCFunction3WithCallerSavedRegistersMode(MachineType return_type,
+      MachineType arg0_type,
+      MachineType arg1_type,
+      MachineType arg2_type,
+      Node* function, Node* arg0,
+      Node* arg1, Node* arg2, Node* mode, Label *next) {
+
+    Label dont_save_fp(this), save_fp(this);
+    Branch(WordEqual(mode, IntPtrConstant(kDontSaveFPRegs)), &dont_save_fp, &save_fp);
+    BIND(&dont_save_fp);
+    {
+      CallCFunction3WithCallerSavedRegisters(
+          return_type, arg0_type, arg1_type, arg2_type,
+          function, arg0, arg1, arg2, kDontSaveFPRegs);
+      // CallCFunction3WithCallerSavedRegisters(
+      //     return_type, arg0_type, arg1_type, arg2_type,
+      //     function, arg0, arg1, arg2, kSaveFPRegs);
+      Goto(next);
+    }
+
+    BIND(&save_fp);
+    {
+      CallCFunction3WithCallerSavedRegisters(
+          return_type, arg0_type, arg1_type, arg2_type,
+          function, arg0, arg1, arg2, kSaveFPRegs);
+      Goto(next);
+    }
+  }
+
+  void InsertToStoreBufferAndGoto(Node* isolate, Node* slot, Node* mode, Label* next) {
     Node* store_buffer_top_addr =
         ExternalConstant(ExternalReference::store_buffer_top(this->isolate()));
     Node* store_buffer_top =
@@ -316,9 +367,8 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
     {
       Node* function = ExternalConstant(
           ExternalReference::store_buffer_overflow_function(this->isolate()));
-      CallCFunction1WithCallerSavedRegisters(
-          MachineType::Int32(), MachineType::Pointer(), function, isolate);
-      Goto(next);
+      CallCFunction1WithCallerSavedRegistersMode(
+          MachineType::Int32(), MachineType::Pointer(), function, isolate, mode, next);
     }
   }
 };
@@ -327,6 +377,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
   Node* object = BitcastTaggedToWord(Parameter(Descriptor::kObject));
   Node* slot = Parameter(Descriptor::kSlot);
   Node* isolate = Parameter(Descriptor::kIsolate);
+  Node* fp_mode = Parameter(Descriptor::kFPMode);
   Node* value;
 
   Label test_old_to_new_flags(this);
@@ -359,10 +410,10 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
   }
 
   BIND(&store_buffer_exit);
-  { InsertToStoreBufferAndGoto(isolate, slot, &exit); }
+  { InsertToStoreBufferAndGoto(isolate, slot, fp_mode, &exit); }
 
   BIND(&store_buffer_incremental_wb);
-  { InsertToStoreBufferAndGoto(isolate, slot, &incremental_wb); }
+  { InsertToStoreBufferAndGoto(isolate, slot, fp_mode, &incremental_wb); }
 
   BIND(&incremental_wb);
   {
@@ -390,11 +441,10 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
     {
       Node* function = ExternalConstant(
           ExternalReference::incremental_marking_record_write_function(
-              this->isolate()));
-      CallCFunction3WithCallerSavedRegisters(
+            this->isolate()));
+      CallCFunction3WithCallerSavedRegistersMode(
           MachineType::Int32(), MachineType::Pointer(), MachineType::Pointer(),
-          MachineType::Pointer(), function, object, slot, isolate);
-      Goto(&exit);
+          MachineType::Pointer(), function, object, slot, isolate, fp_mode, &exit);
     }
   }
 

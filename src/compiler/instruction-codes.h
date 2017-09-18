@@ -246,6 +246,10 @@ typedef BitField<AddressingMode, 9, 5> AddressingModeField;
 typedef BitField<FlagsMode, 14, 3> FlagsModeField;
 typedef BitField<FlagsCondition, 17, 5> FlagsConditionField;
 typedef BitField<int, 22, 10> MiscField;
+// Note: overlapped on purpose, when FPModeField is used, MiscField is used for
+// #args, so never uses up its full space
+typedef BitField<int, 22, 8> ArgCountField;
+typedef BitField<int, 30, 1> FPModeField;
 
 }  // namespace compiler
 }  // namespace internal

@@ -5923,6 +5923,12 @@ void Heap::RecordWritesIntoCode(Code* code) {
   }
 }
 
+int Heap::RecordWriteFromGeneratedCode(Object* object, Object** slot, Isolate* isolate) {
+  // printf("albert rw1, %p  %p\n", object, *slot);
+  isolate->heap()->RecordWrite(object, slot, *slot);
+  return 0;
+}
+
 Space* AllSpaces::next() {
   switch (counter_++) {
     case NEW_SPACE:

@@ -2573,8 +2573,9 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   switch (descriptor->kind()) {
     case CallDescriptor::kCallAddress:
       opcode =
-          kArchCallCFunction |
-          MiscField::encode(static_cast<int>(descriptor->ParameterCount()));
+        kArchCallCFunction
+        | ArgCountField::encode(static_cast<int>(descriptor->ParameterCount()))
+        | FPModeField::encode(static_cast<int>(descriptor->get_save_fp_mode()));
       break;
     case CallDescriptor::kCallCodeObject:
       opcode = kArchCallCodeObject | MiscField::encode(flags);
@@ -2597,10 +2598,13 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
 void InstructionSelector::VisitCallWithCallerSavedRegisters(
     Node* node, BasicBlock* handler) {
   OperandGenerator g(this);
+  const CallDescriptor* descriptor = CallDescriptorOf(node->op());
 
-  Emit(kArchSaveCallerRegisters, g.NoOutput());
+  Emit(kArchSaveCallerRegisters
+       | FPModeField::encode(static_cast<int>(descriptor->get_save_fp_mode())), g.NoOutput());
   VisitCall(node, handler);
-  Emit(kArchRestoreCallerRegisters, g.NoOutput());
+  Emit(kArchRestoreCallerRegisters
+       | FPModeField::encode(static_cast<int>(descriptor->get_save_fp_mode())), g.NoOutput());
 }
 
 void InstructionSelector::VisitTailCall(Node* node) {

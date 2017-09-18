@@ -924,8 +924,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchSaveCallerRegisters: {
+      auto const save_fp_mode = static_cast<SaveFPRegsMode>(FPModeField::decode(instr->opcode()));
       // kReturnRegister0 should have been saved before entering the stub.
-      int bytes = __ PushCallerSaved(kSaveFPRegs, kReturnRegister0);
+      int bytes = __ PushCallerSaved(save_fp_mode, kReturnRegister0);
       DCHECK(bytes % kPointerSize == 0);
       DCHECK(frame_access_state()->sp_delta() == 0);
       frame_access_state()->IncreaseSPDelta(bytes / kPointerSize);
@@ -934,8 +935,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchRestoreCallerRegisters: {
+      auto const save_fp_mode = static_cast<SaveFPRegsMode>(FPModeField::decode(instr->opcode()));
       // Don't overwrite the returned value.
-      int bytes = __ PopCallerSaved(kSaveFPRegs, kReturnRegister0);
+      int bytes = __ PopCallerSaved(save_fp_mode, kReturnRegister0);
       frame_access_state()->IncreaseSPDelta(-(bytes / kPointerSize));
       DCHECK(frame_access_state()->sp_delta() == 0);
       DCHECK(caller_registers_saved_);
@@ -946,7 +948,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       AssemblePrepareTailCall();
       break;
     case kArchCallCFunction: {
-      int const num_parameters = MiscField::decode(instr->opcode());
+      auto const save_fp_mode = static_cast<SaveFPRegsMode>(FPModeField::decode(instr->opcode()));
+      int const num_parameters = ArgCountField::decode(instr->opcode());
       if (HasImmediateInput(instr, 0)) {
         ExternalReference ref = i.InputExternalReference(0);
         __ CallCFunction(ref, num_parameters);
@@ -964,7 +967,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (caller_registers_saved_) {
         // Need to re-sync SP delta introduced in kArchSaveCallerRegisters.
         int bytes =
-            __ RequiredStackSizeForCallerSaved(kSaveFPRegs, kReturnRegister0);
+            __ RequiredStackSizeForCallerSaved(save_fp_mode, kReturnRegister0);
         frame_access_state()->IncreaseSPDelta(bytes / kPointerSize);
       }
       break;

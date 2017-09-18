@@ -335,6 +335,8 @@ void TurboAssembler::CallRecordWriteStub(
       callable.descriptor().GetRegisterParameter(RecordWriteDescriptor::kSlot));
   Register isolate_parameter(callable.descriptor().GetRegisterParameter(
       RecordWriteDescriptor::kIsolate));
+  Register fp_mode_parameter(callable.descriptor().GetRegisterParameter(
+      RecordWriteDescriptor::kFPMode));
 
   pushq(object);
   pushq(address);
@@ -343,6 +345,7 @@ void TurboAssembler::CallRecordWriteStub(
   popq(object_parameter);
 
   LoadAddress(isolate_parameter, ExternalReference::isolate_address(isolate()));
+  Move(fp_mode_parameter, Smi::FromEnum(fp_mode));
   Call(callable.code(), RelocInfo::CODE_TARGET);
 
   RestoreRegisters(registers);
