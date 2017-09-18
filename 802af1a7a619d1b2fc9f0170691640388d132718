@@ -93,6 +93,23 @@
       "revId": "802af1a7a619d1b2fc9f0170691640388d132718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e3eac17_9d57971a",
+        "filename": "test/cctest/parsing/test-scanner-streams.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2017-09-18T12:14:49Z",
+      "side": 1,
+      "message": "I think we have an arraysize(..) helper",
+      "revId": "802af1a7a619d1b2fc9f0170691640388d132718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
