@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72964a05_8070f0e0",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2017-09-18T07:01:36Z",
+      "side": 1,
+      "message": "Are you aware that this returns exactly the same (empty) handle as before?",
+      "revId": "70efab1b65fc0c90d60abc5ec9696711eee5aa9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
